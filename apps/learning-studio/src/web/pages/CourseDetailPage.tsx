@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { createCatalogClient, type CatalogClient } from "../api/catalog-client.js";
 import { statusLabel } from "../status.js";
+import { Collapse } from "../ui/Collapse.js";
 import type { CourseSummary, ImportWarning } from "../../shared/api-contracts.js";
 
 type DetailState =
@@ -55,88 +56,88 @@ export function CourseDetailPage({ client: clientProp }: { client?: CatalogClien
             <span className="status-badge" data-status={state.course.status}>
               {statusLabel(state.course.status)}
             </span>
+            <span className="detail-meta-inline">
+              当前版本 {state.course.currentVersion ?? "—"} · 共 {state.course.versions.length} 个版本
+            </span>
           </p>
-          <dl className="meta-list">
-            <div>
-              <dt>来源路径</dt>
-              <dd>
-                <code>{state.course.sourcePath}</code>
-              </dd>
-            </div>
-            <div>
-              <dt>当前版本</dt>
-              <dd>{state.course.currentVersion ?? "—"}</dd>
-            </div>
-            <div>
-              <dt>版本数</dt>
-              <dd>{state.course.versions.length}</dd>
-            </div>
-          </dl>
 
           {state.warnings.length > 0 && (
-            <section className="warning-panel" aria-labelledby="import-warnings-heading">
-              <h2 id="import-warnings-heading">{state.warnings.length} 条导入提醒</h2>
-              <ul>
-                {state.warnings.map((warning) => (
-                  <li key={`${warning.code}-${warning.path}`}>
-                    <span className="warning-code">{warning.code}</span> {warning.message}{" "}
-                    <code>{warning.path}</code>
-                  </li>
-                ))}
-              </ul>
-            </section>
+            <p className="import-notice">
+              <span>导入时发现 {state.warnings.length} 项待处理问题</span>
+              <Link to="/author/courses">在制作工作区查看</Link>
+            </p>
           )}
 
-          {state.course.legacyAssets.filter((asset) => asset.kind === "progress").length > 0 && (
-            <section aria-labelledby="course-progress-heading">
-              <h2 id="course-progress-heading">课程进度页</h2>
-              <ul className="asset-list">
+          <section aria-labelledby="learnable-heading">
+            <h2 id="learnable-heading">可学习内容</h2>
+            {state.course.versions.every((version) => version.legacyAssets.length === 0) &&
+              state.course.legacyAssets.length === 0 && (
+                <p className="muted">本课程尚未生成可学习页面。</p>
+              )}
+            {state.course.legacyAssets.filter((asset) => asset.kind === "progress").length > 0 && (
+              <p className="progress-links">
                 {state.course.legacyAssets
                   .filter((asset) => asset.kind === "progress")
                   .map((asset) => (
-                    <li key={asset.id}>
-                      <Link
-                        to={`/learn/courses/${state.course.id}/legacy/${asset.id}`}
-                        className="legacy-link"
-                      >
-                        打开旧版进度页：{asset.label}
-                      </Link>
+                    <Link
+                      key={asset.id}
+                      to={`/learn/courses/${state.course.id}/legacy/${asset.id}`}
+                      className="legacy-link"
+                    >
+                      打开旧版进度页：{asset.label}
+                    </Link>
+                  ))}
+              </p>
+            )}
+            <ol className="version-list">
+              {state.course.versions
+                .filter((version) => version.legacyAssets.length > 0)
+                .map((version) => (
+                  <li key={version.id} className="version-row">
+                    <span className="version-id">{version.id}</span>
+                    <span className="version-title">{version.title}</span>
+                    <span className="status-badge" data-status={version.status}>
+                      {statusLabel(version.status)}
+                    </span>
+                    <span className="version-assets">
+                      {version.legacyAssets.map((asset) => (
+                        <Link
+                          key={asset.id}
+                          to={`/learn/courses/${state.course.id}/legacy/${asset.id}`}
+                          className="legacy-link"
+                        >
+                          {asset.kind === "lesson" ? "打开旧版学习页：" : "打开旧版总结页："}
+                          {asset.label}
+                        </Link>
+                      ))}
+                    </span>
+                  </li>
+                ))}
+            </ol>
+          </section>
+
+          {state.course.versions.some((version) => version.legacyAssets.length === 0) && (
+            <Collapse
+              className="pending-versions"
+              summary={`另有 ${
+                state.course.versions.filter((version) => version.legacyAssets.length === 0).length
+              } 个版本尚未生成课程页面`}
+            >
+              <ul className="pending-version-list">
+                {state.course.versions
+                  .filter((version) => version.legacyAssets.length === 0)
+                  .map((version) => (
+                    <li key={version.id}>
+                      <span className="version-id">{version.id}</span>
+                      <span className="version-title">{version.title}</span>
+                      <span className="status-badge" data-status={version.status}>
+                        {statusLabel(version.status)}
+                      </span>
                     </li>
                   ))}
               </ul>
-            </section>
+            </Collapse>
           )}
-
-          <section aria-labelledby="versions-heading">
-            <h2 id="versions-heading">版本</h2>
-            {state.course.versions.length === 0 && <p className="muted">没有可显示的版本（导入报告见上方）。</p>}
-            <ol className="version-list">
-              {state.course.versions.map((version) => (
-                <li key={version.id} className="version-row">
-                  <span className="version-id">{version.id}</span>
-                  <span className="version-title">{version.title}</span>
-                  <span className="status-badge" data-status={version.status}>
-                    {statusLabel(version.status)}
-                  </span>
-                  <span className="version-assets">
-                    {version.legacyAssets.map((asset) => (
-                      <Link
-                        key={asset.id}
-                        to={`/learn/courses/${state.course.id}/legacy/${asset.id}`}
-                        className="legacy-link"
-                      >
-                        {asset.kind === "lesson" ? "打开旧版学习页：" : "打开旧版总结页："}
-                        {asset.label}
-                      </Link>
-                    ))}
-                    {version.legacyAssets.length === 0 && (
-                      <span className="muted">暂无已生成的旧版 HTML</span>
-                    )}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </section>
 
           <p className="footnote">旧版 HTML 以只读沙箱 iframe 打开；Slice 1 不记录学习进度或答题数据。</p>
         </>

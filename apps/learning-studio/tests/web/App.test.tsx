@@ -121,8 +121,8 @@ async function renderApp(fetchMock: FetchMock = createFetchMock()) {
 }
 
 describe("Learning Studio workspace shell", () => {
-  it("defaults to the 学习 workspace and lists discovered courses", async () => {
-    const user = await renderApp();
+  it("defaults to the 学习 workspace and lists courses without technical paths", async () => {
+    await renderApp();
 
     await waitFor(() => {
       expect(screen.getByText("JLPT N5 日语渐进式学习课程")).toBeInTheDocument();
@@ -135,18 +135,34 @@ describe("Learning Studio workspace shell", () => {
     expect(screen.getByText("从零实现一个渐进式区块链")).toBeInTheDocument();
     expect(screen.getByText("学习中")).toBeInTheDocument();
     expect(screen.getByText("未开始")).toBeInTheDocument();
+
+    // Import diagnostics and source paths belong to the authoring workspace only.
+    expect(screen.queryByText(/languages\/japanese\/jlpt-n5/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/条导入提醒/)).not.toBeInTheDocument();
   });
 
-  it("shows normalized versions and import warnings when selecting a course", async () => {
+  it("prioritizes learnable content on the course detail page", async () => {
     const user = await renderApp();
 
     await user.click(await screen.findByText("JLPT N5 日语渐进式学习课程"));
 
-    expect(await screen.findByText("课程导学与学习方法")).toBeInTheDocument();
-    expect(screen.getByText("平假名基础")).toBeInTheDocument();
+    // Learnable versions appear above everything else.
+    expect(await screen.findByRole("heading", { name: "可学习内容" })).toBeInTheDocument();
+    expect(screen.getByText("课程导学与学习方法")).toBeInTheDocument();
     expect(screen.getAllByText("待复习").length).toBeGreaterThan(0);
-    expect(screen.getByText("2 条导入提醒")).toBeInTheDocument();
-    expect(screen.getAllByText(/docs\/v2_summary\.html/).length).toBeGreaterThan(0);
+
+    // Import diagnostics are reduced to one compact notice linking to the authoring workspace.
+    expect(screen.getByText("导入时发现 2 项待处理问题")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "在制作工作区查看" })).toHaveAttribute("href", "/author/courses");
+    expect(screen.queryByText(/was not found/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/docs\/v2_summary\.html/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/MISSING_LEGACY_FILE/)).not.toBeInTheDocument();
+
+    // Versions without generated HTML are collapsed into a single line until expanded.
+    expect(screen.queryByText("平假名基础")).not.toBeInTheDocument();
+    const pendingToggle = screen.getByRole("button", { name: "另有 1 个版本尚未生成课程页面" });
+    await user.click(pendingToggle);
+    expect(screen.getByText("平假名基础")).toBeInTheDocument();
   });
 
   it("opens a legacy lesson inside a sandboxed iframe", async () => {
@@ -162,7 +178,7 @@ describe("Learning Studio workspace shell", () => {
     expect(screen.getByText(/沙箱/)).toBeInTheDocument();
   });
 
-  it("switches to the 制作 workspace with a dry-run import scan and no learning controls", async () => {
+  it("switches to the 制作 workspace with a grouped dry-run import report", async () => {
     const fetchMock = createFetchMock();
     const user = await renderApp(fetchMock);
 
@@ -175,15 +191,31 @@ describe("Learning Studio workspace shell", () => {
 
     await user.click(scanButton);
 
+    // Summary line with totals, no raw warnings rendered by default.
     await waitFor(() => {
       expect(screen.getByText(/共发现 2 门课程/)).toBeInTheDocument();
     });
+    expect(screen.getByText(/3 条提醒/)).toBeInTheDocument();
+    expect(screen.getByText(/0 个错误/)).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledWith(
       "/api/authoring/imports",
       expect.objectContaining({ method: "POST" })
     );
-    expect(screen.getByText(/version-ready/)).toBeInTheDocument();
-    expect(screen.getAllByText(/只读预演/).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/version-ready/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/was not found/)).not.toBeInTheDocument();
+
+    // Course groups are collapsed; opening one shows Chinese aggregates per problem type.
+    await user.click(screen.getByRole("button", { name: /JLPT N5 日语渐进式学习课程/ }));
+    expect(screen.getByText("缺少旧版页面 × 2")).toBeInTheDocument();
+
+    // Technical details stay hidden until explicitly expanded.
+    expect(screen.queryByText(/docs\/v2_summary\.html/)).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "技术详情" }));
+    expect(screen.getAllByText(/was not found/).length).toBeGreaterThan(0);
+
+    // A second course group aggregates its own problem type.
+    await user.click(screen.getByRole("button", { name: /从零实现一个渐进式区块链/ }));
+    expect(screen.getByText("未知学习状态 × 1")).toBeInTheDocument();
   });
 
   it("shows a retry action on API failure instead of an empty success state", async () => {

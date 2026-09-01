@@ -59,9 +59,8 @@ export function CourseCatalogPage({ client: clientProp }: { client?: CatalogClie
                   {statusLabel(course.status)}
                 </span>
                 <span className="course-meta">
-                  当前版本 {course.currentVersion ?? "—"} · 共 {course.versions.length} 个版本 · {course.sourcePath}
+                  当前版本 {course.currentVersion ?? "—"} · 共 {course.versions.length} 个版本
                 </span>
-                {course.warningCount > 0 && <span className="warning-chip">{course.warningCount} 条导入提醒</span>}
               </Link>
             </li>
           ))}
