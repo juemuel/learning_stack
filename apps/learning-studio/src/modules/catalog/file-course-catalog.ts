@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readdir, readFile, stat } from "node:fs/promises";
+import { readdir, readFile, realpath, stat } from "node:fs/promises";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import type {
   CatalogSnapshot,
@@ -269,8 +269,42 @@ export class FileCourseCatalog implements CourseCatalog {
       return null;
     }
 
+    // Symlink defense: the lexical check above is defeated by a symlink or a
+    // Windows junction planted inside the course tree (stat/readFile follow
+    // links). Only the real paths may be compared, and only the verified real
+    // path is ever registered for serving.
+    let realAssetPath: string;
+    try {
+      const [realCourseRoot, realCandidate] = await Promise.all([
+        realpath(courseRootAbsolute),
+        realpath(absolutePath)
+      ]);
+      if (realCandidate !== realCourseRoot && !realCandidate.startsWith(realCourseRoot + sep)) {
+        if (warnWhenMissing) {
+          warnings.push({
+            code: "MISSING_LEGACY_FILE",
+            courseId,
+            path: normalized,
+            message: `Legacy asset path "${normalized}" resolves through a symlink or junction outside the course directory and was not imported.`
+          });
+        }
+        return null;
+      }
+      realAssetPath = realCandidate;
+    } catch {
+      if (warnWhenMissing) {
+        warnings.push({
+          code: "MISSING_LEGACY_FILE",
+          courseId,
+          path: normalized,
+          message: `Legacy asset "${normalized}" referenced by course-state.json was not found.`
+        });
+      }
+      return null;
+    }
+
     const id = createLegacyAssetId(courseId, normalized);
-    assets.set(id, { id, courseId, absolutePath, contentType: "text/html; charset=utf-8" });
+    assets.set(id, { id, courseId, absolutePath: realAssetPath, contentType: "text/html; charset=utf-8" });
     return versionId === undefined ? { id, kind, label } : { id, kind, label, versionId };
   }
 }

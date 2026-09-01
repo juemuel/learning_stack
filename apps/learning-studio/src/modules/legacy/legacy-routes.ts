@@ -23,7 +23,13 @@ export async function registerLegacyRoutes(
   app.get<{ Params: { courseId: string; assetId: string } }>(
     "/api/courses/:courseId/legacy/:assetId",
     async (request, reply) => {
-      const html = await service.readHtml(request.params.courseId, request.params.assetId);
+      let html: string | null;
+      try {
+        html = await service.readHtml(request.params.courseId, request.params.assetId);
+      } catch {
+        // e.g. the file disappeared after discovery; never leak filesystem details.
+        return await reply.code(404).send({ code: "LEGACY_ASSET_NOT_FOUND" });
+      }
       if (html === null) {
         return await reply.code(404).send({ code: "LEGACY_ASSET_NOT_FOUND" });
       }

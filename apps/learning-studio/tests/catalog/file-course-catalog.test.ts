@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
@@ -173,5 +173,98 @@ describe("FileCourseCatalog", () => {
     const snapshot = await catalog.scan();
     expect(snapshot.courses).toEqual([]);
     expect(snapshot.warnings).toEqual([]);
+  });
+
+  describe("hostile course state files", () => {
+    function hostileState(learnHtml: string) {
+      return {
+        course: "Hostile Course",
+        state: "teaching",
+        currentVersion: "v1",
+        versions: [{ id: "v1", title: "Trap", status: "planned", learnHtml }]
+      };
+    }
+
+    async function createHostileFixture(): Promise<{ root: string; courseRoot: string; docs: string }> {
+      const root = await mkdtemp(join(tmpdir(), "learning-studio-hostile-"));
+      tempRoots.push(root);
+      const courseRoot = join(root, "evil", "course");
+      const docs = join(courseRoot, "docs");
+      await mkdir(docs, { recursive: true });
+      const secretDir = join(root, "outside");
+      await mkdir(secretDir, { recursive: true });
+      await writeFile(join(secretDir, "secret.html"), "SECRET OUTSIDE COURSE ROOT", "utf8");
+      return { root, courseRoot, docs };
+    }
+
+    async function writeState(docs: string, learnHtml: string): Promise<void> {
+      await writeFile(join(docs, "course-state.json"), JSON.stringify(hostileState(learnHtml)), "utf8");
+    }
+
+    async function expectAssetRejected(root: string, learnHtml: string): Promise<void> {
+      const catalog = new FileCourseCatalog(root);
+      const snapshot = await catalog.scan();
+      expect(snapshot.courses).toHaveLength(1);
+      const course = snapshot.courses[0];
+      expect(course.versions[0].legacyAssets).toEqual([]);
+      const posixLearnHtml = learnHtml.replaceAll("\\", "/");
+      expect(
+        snapshot.warnings.some(
+          (warning) => warning.code === "MISSING_LEGACY_FILE" && warning.path === posixLearnHtml
+        )
+      ).toBe(true);
+    }
+
+    it("rejects relative paths that escape the course root with ../", async () => {
+      const { root, docs } = await createHostileFixture();
+      const learnHtml = "../../outside/secret.html";
+      await writeState(docs, learnHtml);
+      await expectAssetRejected(root, learnHtml);
+    });
+
+    it("rejects absolute paths", async () => {
+      const { root, docs } = await createHostileFixture();
+      const learnHtml = join(root, "outside", "secret.html");
+      await writeState(docs, learnHtml);
+      await expectAssetRejected(root, learnHtml);
+    });
+
+    it("rejects sibling directories whose name is a prefix of the course root", async () => {
+      const { root, courseRoot, docs } = await createHostileFixture();
+      const siblingDir = join(root, "evil", "course-evil");
+      await mkdir(siblingDir, { recursive: true });
+      await writeFile(join(siblingDir, "secret.html"), "SECRET SIBLING", "utf8");
+      const learnHtml = "../course-evil/secret.html";
+      await writeState(docs, learnHtml);
+      expect(courseRoot).toBeTruthy();
+      await expectAssetRejected(root, learnHtml);
+    });
+
+    it("rejects assets reached through a symlink or junction inside the course", async () => {
+      const { root, docs } = await createHostileFixture();
+      const secretDir = join(root, "outside");
+      const linkPath = join(docs, "link");
+      const linkType = process.platform === "win32" ? "junction" : "dir";
+      try {
+        await symlink(secretDir, linkPath, linkType);
+      } catch {
+        // Environments without symlink permission cannot exercise this guarantee.
+        return;
+      }
+
+      const learnHtml = "docs/link/secret.html";
+      await writeState(docs, learnHtml);
+      await expectAssetRejected(root, learnHtml);
+
+      const catalog = new FileCourseCatalog(root);
+      const course = await catalog.getCourse("evil--course");
+      const assetIds = [
+        ...(course?.legacyAssets ?? []),
+        ...(course?.versions.flatMap((version) => version.legacyAssets) ?? [])
+      ].map((asset) => asset.id);
+      for (const assetId of assetIds) {
+        expect(await catalog.getLegacyAsset("evil--course", assetId)).toBeNull();
+      }
+    });
   });
 });

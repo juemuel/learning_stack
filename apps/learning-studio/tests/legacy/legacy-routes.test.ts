@@ -115,6 +115,24 @@ describe("GET /api/courses/:courseId/legacy/:assetId", () => {
     await app.close();
   });
 
+  it("returns 404 without leaking filesystem paths when the asset disappears after scan", async () => {
+    const { catalog, lessonAssetId } = await createFixture();
+    const resolved = await catalog.getLegacyAsset(COURSE_ID, lessonAssetId);
+    expect(resolved).not.toBeNull();
+    await rm(resolved!.absolutePath);
+
+    const app = await buildServer({ catalog });
+    const response = await app.inject({
+      method: "GET",
+      url: `/api/courses/${COURSE_ID}/legacy/${lessonAssetId}`
+    });
+
+    expect(response.statusCode).toBe(404);
+    expect(response.json()).toEqual({ code: "LEGACY_ASSET_NOT_FOUND" });
+    expect(response.body).not.toContain(resolved!.absolutePath);
+    await app.close();
+  });
+
   it("rejects path traversal values without ever reading them from the filesystem", async () => {
     const { catalog, lessonAssetId } = await createFixture();
     const app = await buildServer({ catalog });
