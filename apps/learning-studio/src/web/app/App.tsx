@@ -1,0 +1,57 @@
+import { BrowserRouter, Navigate, NavLink, Route, Routes } from "react-router-dom";
+import { AuthoringCoursesPage } from "../pages/AuthoringCoursesPage.js";
+import { CourseCatalogPage } from "../pages/CourseCatalogPage.js";
+import { CourseDetailPage } from "../pages/CourseDetailPage.js";
+import { LegacyLessonPage } from "../pages/LegacyLessonPage.js";
+
+/**
+ * Workspace shell: 学习 / 制作. In Slice 1 the Learning workspace only lists
+ * imported courses and opens legacy HTML read-only; the Authoring workspace only
+ * runs a dry-run import scan. No dashboard statistics or fake learning progress.
+ */
+export function App() {
+  return (
+    <BrowserRouter>
+      <div className="app-shell">
+        <a className="skip-link" href="#main-content">
+          跳到主要内容
+        </a>
+        <header className="workspace-bar">
+          <p className="app-title">Learning Studio</p>
+          <nav className="workspace-switch" aria-label="工作区切换">
+            <NavLink to="/learn/courses">学习</NavLink>
+            <NavLink to="/author/courses">制作</NavLink>
+          </nav>
+        </header>
+        <div className="workspace-body">
+          <nav className="side-nav" aria-label="工作区导航">
+            <p className="side-nav-group">学习</p>
+            <NavLink to="/learn/courses">课程</NavLink>
+            <p className="side-nav-group">制作</p>
+            <NavLink to="/author/courses">课程库</NavLink>
+          </nav>
+          <main className="content" id="main-content">
+            <Routes>
+              <Route path="/" element={<Navigate to="/learn/courses" replace />} />
+              <Route path="/learn/courses" element={<CourseCatalogPage />} />
+              <Route path="/learn/courses/:courseId" element={<CourseDetailPage />} />
+              <Route path="/learn/courses/:courseId/legacy/:assetId" element={<LegacyLessonPage />} />
+              <Route path="/author/courses" element={<AuthoringCoursesPage />} />
+              <Route
+                path="*"
+                element={
+                  <section>
+                    <h1>页面不存在</h1>
+                    <p>
+                      这个地址没有对应的内容。<NavLink to="/learn/courses">返回课程列表</NavLink>
+                    </p>
+                  </section>
+                }
+              />
+            </Routes>
+          </main>
+        </div>
+      </div>
+    </BrowserRouter>
+  );
+}
