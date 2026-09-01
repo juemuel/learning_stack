@@ -1,7 +1,7 @@
 # Learning Studio 第一版设计规范
 
 日期：2026-09-02  
-状态：待最终审阅
+状态：设计审批通过
 
 ## 1. 背景
 
@@ -259,13 +259,15 @@ H5 不是桌面双栏的等比缩小版：
 
 #### 布局预设
 
-第一版至少支持：
+布局预设注册表可以保留以下方向：
 
 - `workbook-two-column`：JLPT 等讲义/工作簿课程
 - `exam-prep`：CFA 等公式、案例与考试训练课程
 - `narrative`：中华术数等叙事、关系解释课程
 - `code-lab`：OpenCV、Bitcoin、量化等技术实验课程
 - `focused-practice`：复习、抽认和模拟测试
+
+第一版实际实现范围收紧为三个预设：`workbook-two-column`、`focused-practice`，以及由第二门样本课程确定的 `exam-prep` 或 `code-lab`。其他名称属于后续扩展位，不计入第一版验收。
 
 #### 主题令牌
 
@@ -320,6 +322,7 @@ Course
   ],
   "questionBindings": [
     {
+      "id": "jlpt-n5-v1-a1-binding-1",
       "questionId": "jlpt-n5-q-v1-001",
       "placement": "activity-end",
       "required": true,
@@ -361,11 +364,40 @@ Course
 - self-check
 - recall-prompt
 
-开放题答案由规则或 AI Gateway 评价；AI 返回结构化评分、依据和改进建议，不能直接改写用户历史答案。
+开放题通过 `evaluationPolicy` 明确评价方式：
+
+- `rule`：规则判定
+- `ai-assisted`：AI 评价，失败时进入待评队列或转为 self-check
+- `self-check`：用户按 rubric 自检
+- `ai-required`：必须等待 AI 评价，仅允许用于不阻塞 Activity 的可选题
+
+必做题不能仅依赖 `ai-required`。AI 不可用时，系统必须采用题目声明的排队待评、规则判定或 self-check 降级规则，不能永久阻塞 Activity。AI 返回结构化评分、依据和改进建议，但不能直接改写用户历史答案。
 
 ### 9.4 稳定标识
 
-Course、Lesson、Activity、ContentBlock 和 Question 都使用稳定 ID。学习记录只引用稳定 ID，不引用显示标题、文件路径或数组下标。发布新 revision 时，未改变语义的对象保留 ID。
+Course、Lesson、Activity、ContentBlock、QuestionBinding 和 Question 都使用稳定 ID。学习记录只引用稳定 ID，不引用显示标题、文件路径或数组下标。发布新 revision 时，未改变语义的对象保留 ID。
+
+QuestionBinding 的稳定 ID 用于区分同一道 Question 在不同 Activity、位置和完成规则下的使用。章节学习中的每次 attempt 必须记录：
+
+- `questionId`
+- `bindingId`
+- `activityId`
+- `lessonId`
+- `contentRevisionId`
+- `mode`：`lesson`、`review`、`wrong-answer` 或 `mock`
+
+从复习队列发起的 attempt 还要记录 `reviewItemId`，并保留生成该复习项的原始 `bindingId`。这样题目复用不会混淆 Activity 完成度、版本规则或统计来源。
+
+### 9.5 学习端内容隔离
+
+内容服务必须区分内部/制作 DTO 与学习 DTO。学习端获取 Lesson 和 Question 时不得返回：
+
+- 正确答案
+- 评分 rubric 的判定细节
+- 未提交前的完整反馈
+- 只供制作端使用的生成提示和审核信息
+
+答案和评分只能在服务端判定。attempt API 在提交后返回该次作答允许展示的结果、反馈和后续动作，不能依靠前端隐藏答案字段。
 
 ## 10. 内容生成与发布生命周期
 
@@ -401,6 +433,8 @@ Course、Lesson、Activity、ContentBlock 和 Question 都使用稳定 ID。学�
 - 发布失败时继续提供上一 revision。
 - 可以回滚到上一已发布 revision。
 - 学习中的用户继续使用进入章节时的 revision，重新进入后再采用新版，避免页面中途变化。
+- 创建 LearningSession 时固定 `contentRevisionId`；章节读取、作答、Activity 完成和断点恢复都必须使用该 revision。
+- 被 LearningSession、attempt 或学习历史引用的 revision 不得物理删除，只能停止新会话使用。
 
 ### 10.3 AI 任务状态
 
@@ -428,6 +462,8 @@ queued/running -> cancelled
 - 原章节 HTML 可通过 `legacy-html` 只读打开
 - 原始 Markdown 和 HTML 继续作为审计与迁移依据
 - 导入过程不覆盖原课程文件
+- 第一版对 legacy HTML 只记录打开、阅读时长和用户手动标记完成；内嵌旧题目不能直接写入结构化答题或 Activity 进度
+- 需要细粒度题目、错题和掌握记录的章节必须先转换为结构化 Lesson
 
 ### 阶段三：结构化转换
 
@@ -478,6 +514,8 @@ SQLite 至少保存：
 - app_events
 
 运行数据位于 `.learning-studio/`，不写入 `data/` 中的发布课程包。
+
+`learning_sessions` 必须包含固定的 `contentRevisionId`。同一会话中的内容读取、attempt 和完成记录都引用该 revision；恢复会话时不能静默切换到最新发布版本。
 
 ## 13. 技术架构
 
@@ -566,9 +604,9 @@ GET  /api/lessons/:lessonId/resume
 
 POST /api/learning/sessions
 POST /api/learning/activities/:activityId/complete
-POST /api/learning/questions/:questionId/attempts
+POST /api/learning/question-bindings/:bindingId/attempts
 GET  /api/learning/reviews
-POST /api/learning/reviews/:reviewItemId/attempts
+POST /api/learning/review-items/:reviewItemId/attempts
 GET  /api/learning/history
 
 POST /api/ai/explanations
@@ -584,7 +622,7 @@ POST /api/authoring/lessons/:lessonId/publish
 POST /api/authoring/lessons/:lessonId/rollback
 ```
 
-所有写入 API 使用客户端请求 ID 或业务幂等键，防止双击和重试产生重复进度或重复发布。
+章节 attempt 请求必须携带 `learningSessionId`；服务端从会话解析并校验 `lessonId`、`activityId` 和 `contentRevisionId`，拒绝 Binding、会话和 revision 不匹配的提交。所有写入 API 使用客户端请求 ID 或业务幂等键，防止双击和重试产生重复进度或重复发布。
 
 ## 15. 错误处理与恢复
 
@@ -593,7 +631,7 @@ POST /api/authoring/lessons/:lessonId/rollback
 - 提交答案失败：保留当前选择，显示可重试状态。
 - 进度保存失败：本地暂存操作，恢复连接后重放；不能假装保存成功。
 - AI 解释失败：显示普通课程内容和重试入口，不阻塞学习。
-- 内容 revision 缺失：回退到最近可用已发布 revision，并记录诊断事件。
+- 固定 revision 缺失：停止恢复该会话并显示受控恢复提示；保留旧学习记录，由用户明确选择“以当前版本重新开始”。不能把旧 attempt 静默套用到其他 revision。
 
 ### 15.2 制作端
 
