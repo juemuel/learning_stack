@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
-import { mkdir, readFile, rename, rm } from "node:fs/promises";
+import { cp, mkdir, readFile, readdir, rename, rm } from "node:fs/promises";
 import { join } from "node:path";
-import type { CourseCatalog, ResolvedLegacyAsset } from "../../shared/api-contracts.js";
+import type { AuthoringCourseSummary, CourseCatalog, IntegrityResult, ResolvedLegacyAsset } from "../../shared/api-contracts.js";
 import type { CreateCourseInput, CourseDraft, IdempotencyEvent, PublishResult } from "../../shared/authoring-contracts.js";
 import { AuthoringError } from "./errors.js";
 import { DraftStore } from "./draft-store.js";
@@ -9,6 +9,7 @@ import { EventLog } from "./event-log.js";
 import { PublishedStore, revisionNumber } from "./published-store.js";
 import { CourseLock } from "./course-lock.js";
 import { writePublishedRevision } from "./publish-writer.js";
+import { checkPublishedIntegrity } from "./integrity.js";
 import { courseDraftSchema, createCourseInputSchema, parseCourseId, validateDraft } from "./draft-schema.js";
 
 export interface AuthoringServiceDeps {
@@ -560,5 +561,158 @@ export class AuthoringService {
 
   async publishedRootForTest(): Promise<string> {
     return join(this.deps.runtimeRoot, "published");
+  }
+
+  // ---- startup recovery ----
+
+  /**
+   * Spec §6.5. `reconcileOne` (create/publish/rollback, Tasks 8/11) already
+   * decides each started event's outcome from durable state; this orchestrates
+   * the four steps and the non-blocking integrity pass.
+   */
+  async startupRecovery(): Promise<{ reconciled: number; quarantined: string[] }> {
+    const { runtimeRoot } = this.deps;
+    const publishedRoot = join(runtimeRoot, "published");
+
+    // 1. Clean .publishing-* temp dirs left by a crashed publish.
+    const courseDirs = await readdir(publishedRoot, { withFileTypes: true }).catch(() => []);
+    for (const entry of courseDirs) {
+      if (!entry.isDirectory()) continue;
+      const courseDir = join(publishedRoot, entry.name);
+      const children = await readdir(courseDir).catch(() => []);
+      for (const child of children) {
+        if (child.startsWith(".publishing-")) {
+          await rm(join(courseDir, child), { recursive: true, force: true });
+        }
+      }
+    }
+
+    // 2. Reconcile started events (§6.5 step 2).
+    const started = await this.deps.events.startedEvents();
+    for (const event of started) {
+      try {
+        await this.reconcileOne(event);
+      } catch {
+        // A reconcile that fails (quarantine/repair I/O) leaves the started event
+        // OPEN — the durable signal a later pass retries. Continue so one wedged
+        // event cannot starve the orphan sweep or the integrity pass for the rest
+        // of the library.
+      }
+    }
+
+    // 3. Quarantine orphan revisions: not the current pointer AND no completed
+    //    event for their manifest idempotency (§6.5 step 3). Reuses the same
+    //    quarantineRevision helper reconcileOne calls on an aborted publish, so
+    //    runtime closure and startup recovery move orphans the same way.
+    const quarantined: string[] = [];
+    for (const entry of courseDirs) {
+      if (!entry.isDirectory()) continue;
+      const courseId = entry.name;
+      const pointer = await this.deps.published.readPointer(courseId);
+      const revisions = await this.deps.published.listRevisions(courseId);
+      for (const rev of revisions) {
+        if (rev === pointer.revisionId) continue; // current revision is handled by reconcile
+        const manifest = await this.deps.published.readManifest(courseId, rev);
+        if (manifest === null) continue;
+        const idem = manifest.idempotency;
+        if (idem === undefined) continue; // cannot attribute; leave for the integrity endpoint
+        const completed = await this.deps.events.completedEvent(idem.key);
+        const committed = completed !== null && completed.requestHash === idem.requestHash;
+        if (!committed) {
+          try {
+            await this.quarantineRevision(courseId, rev);
+            quarantined.push(`${courseId}-${rev}`);
+          } catch {
+            // Quarantine I/O failed: leave the orphan for the next recovery pass and do
+            // NOT report a quarantine that never happened.
+          }
+        }
+      }
+    }
+
+    // 4. Rebuild nothing in memory (readAll is stateless) and run a
+    //    warning-level integrity pass that does not block startup (§6.5 step 5).
+    //    checkPublishedIntegrity can still throw on an exotic corrupt state (a
+    //    declared file path that is actually a directory → EISDIR at the
+    //    integrity readFile), and that must never abort recovery AFTER reconcile
+    //    and quarantine already did their work — the standalone runIntegrity()
+    //    endpoint surfaces such trees to the operator instead.
+    try {
+      await this.runIntegrity();
+    } catch {
+      // Startup continues; the integrity endpoint reports the corrupt tree.
+    }
+
+    return { reconciled: started.length, quarantined };
+  }
+
+  // ---- summary ----
+
+  private async listDraftIds(): Promise<string[]> {
+    return (await readdir(join(this.deps.runtimeRoot, "drafts"), { withFileTypes: true }).catch(() => []))
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name);
+  }
+
+  private async listPublishedIds(): Promise<string[]> {
+    return (await readdir(join(this.deps.runtimeRoot, "published"), { withFileTypes: true }).catch(() => []))
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name);
+  }
+
+  async summarize(): Promise<AuthoringCourseSummary[]> {
+    const scan = await this.deps.catalog.scan();
+    const legacyById = new Map(scan.courses.map((course) => [course.id, course]));
+    const draftIds = new Set(await this.listDraftIds());
+    const publishedIds = new Set(await this.listPublishedIds());
+    const allIds = new Set([...legacyById.keys(), ...draftIds, ...publishedIds]);
+
+    const rows: AuthoringCourseSummary[] = [];
+    for (const id of allIds) {
+      const legacy = legacyById.get(id);
+      const draft = draftIds.has(id) ? await this.deps.drafts.get(id) : null;
+      const pointer = publishedIds.has(id) ? await this.deps.published.readPointer(id) : null;
+      const manifest = pointer?.revisionId ? await this.deps.published.readManifest(id, pointer.revisionId) : null;
+      rows.push({
+        id,
+        title: draft?.title ?? manifest?.course.title ?? legacy?.title ?? id,
+        kind: legacy ? "legacy" : "authored",
+        legacy: legacy ? { importWarningCount: legacy.warningCount } : undefined,
+        draft: draft ? { draftRevision: draft.draftRevision, updatedAt: draft.updatedAt } : undefined,
+        published: pointer?.revisionId && manifest ? { revisionId: pointer.revisionId, publishedAt: manifest.publishedAt } : undefined,
+        // Spec §6.7: derived, never persisted. Never-published with a draft → true.
+        hasUnpublishedChanges: draft ? draft.draftRevision !== (manifest?.draftRevision ?? -1) : false
+      });
+    }
+    rows.sort((a, b) => a.id.localeCompare(b.id));
+    return rows;
+  }
+
+  // ---- integrity + export + reads ----
+
+  async runIntegrity(): Promise<IntegrityResult> {
+    return checkPublishedIntegrity(join(this.deps.runtimeRoot, "published"));
+  }
+
+  async exportCourse(courseId: string, revisionId: string): Promise<{ exportPath: string }> {
+    const source = join(this.deps.runtimeRoot, "published", courseId, revisionId);
+    const dest = join(this.deps.runtimeRoot, "exports", courseId, revisionId);
+    await mkdir(dest, { recursive: true });
+    await cp(source, dest, { recursive: true });
+    return { exportPath: dest };
+  }
+
+  async readPointer(courseId: string) {
+    return this.deps.published.readPointer(courseId);
+  }
+
+  async listPublishedRevisions(courseId: string): Promise<Array<{ revisionId: string; publishedAt: string }>> {
+    const revisions = await this.deps.published.listRevisions(courseId);
+    const rows: Array<{ revisionId: string; publishedAt: string }> = [];
+    for (const rev of revisions) {
+      const manifest = await this.deps.published.readManifest(courseId, rev);
+      rows.push({ revisionId: rev, publishedAt: manifest?.publishedAt ?? "" });
+    }
+    return rows;
   }
 }
