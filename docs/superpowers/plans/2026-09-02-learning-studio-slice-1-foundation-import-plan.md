@@ -915,6 +915,6 @@ Create separate plans after Slice 1 is verified:
 
 1. Slice 2 — structured JLPT N5 V1 content, Activity/QuestionBinding, attempts, and resume.
 2. Slice 3 — responsive chapter experience, review queue, recall, mastery, and history.
-3. Slice 4 — authoring drafts, validation, preview, immutable revision publish, and rollback.
+3. Slice 4 — authoring workspace with course creation as the primary flow: 课程库 → 新建课程 → 分步向导 → 保存草稿 → 课程地图编辑 → 校验与预览 → 发布 (library → new course → step wizard → save draft → course-map editing → validation and preview → publish); plus drafts, validation, immutable revision publish, and rollback. Do not ship a "new course" entry point without the follow-on capabilities behind it.
 4. Slice 5 — AI Gateway, explanation, evaluation, extra practice, and second course preset.
 5. Slice 6 — seven-course hardening, backup/recovery, accessibility, and release readiness.
