@@ -7,7 +7,7 @@ import { DraftStore } from "./draft-store.js";
 import { EventLog } from "./event-log.js";
 import { PublishedStore } from "./published-store.js";
 import { CourseLock } from "./course-lock.js";
-import { courseDraftSchema, createCourseInputSchema, parseCourseId } from "./draft-schema.js";
+import { courseDraftSchema, createCourseInputSchema, parseCourseId, validateDraft } from "./draft-schema.js";
 
 export interface AuthoringServiceDeps {
   catalog: CourseCatalog;
@@ -268,5 +268,30 @@ export class AuthoringService {
       if (lesson) return lesson;
     }
     return null;
+  }
+
+  // ---- validation ----
+
+  async validateDraft(courseId: string): Promise<{ valid: boolean; errors: Array<{ code: string; message: string }> }> {
+    const draft = await this.getDraft(courseId);
+    const errors = validateDraft(draft, (lessonId) => {
+      const file = this.deps.drafts.readLessonFileSync(courseId, lessonId);
+      return file !== null && file.trim() !== "";
+    });
+    return { valid: errors.length === 0, errors };
+  }
+
+  async previewLessonMeta(courseId: string, lessonId: string) {
+    const draft = await this.getDraft(courseId);
+    const lesson = this.findLesson(draft, lessonId);
+    if (!lesson) return null;
+    if (!lesson.content) return { id: lesson.id, title: lesson.title, goal: lesson.goal, renderer: "legacy-html", contentRef: { assetId: "" } };
+    return {
+      id: lesson.id,
+      title: lesson.title,
+      goal: lesson.goal,
+      renderer: lesson.content.type,
+      contentRef: { assetId: lesson.content.type === "legacy-html" ? lesson.content.assetId : lessonId }
+    };
   }
 }
