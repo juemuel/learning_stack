@@ -658,3 +658,66 @@ h2 {
     min-height: 70dvh;
   }
 }
+
+/* Create-course wizard narrow stacking (UI pause #1). Scoped under
+   .wizard-step so the learning/library pages and the rest of 制作 are
+   untouched. No visual polish — only structural stacking at narrow widths. */
+@media (max-width: 560px) {
+  .wizard-step {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .wizard-step label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+  }
+
+  .wizard-step input,
+  .wizard-step textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .wizard-step textarea {
+    min-height: 96px;
+  }
+
+  .wizard-step .module-block {
+    min-width: 0;
+    margin: 0;
+    padding: 10px 12px;
+  }
+
+  .wizard-step .module-block + .module-block {
+    margin-top: 12px;
+  }
+
+  .wizard-step .module-block > .button {
+    margin-top: 8px;
+  }
+
+  .wizard-step .lesson-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 10px 0 0;
+    padding: 0;
+  }
+
+  .wizard-step .lesson-list li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .wizard-step .lesson-list li .button {
+    align-self: flex-start;
+  }
+}
