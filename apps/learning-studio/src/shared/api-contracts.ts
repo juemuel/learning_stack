@@ -67,3 +67,49 @@ export type AuthoringErrorCode =
   | "LESSON_NOT_FOUND"
   | "REVISION_NOT_FOUND"
   | "INVALID_DRAFT";
+
+/** Legacy entries reuse the full Slice 1 CourseSummary shape, tagged with source. */
+export type LegacyLearningCourseSummary = CourseSummary & { source: "legacy" };
+
+export interface PublishedLearningCourseSummary {
+  source: "published";
+  id: string;
+  title: string;
+  status: LearningStatus; // always "not-started" in Slice 4
+  publishedRevisionId: string;
+  publishedAt: string;
+  language: string;
+  layoutPreset: string;
+  modules: Array<{ id: string; title: string; lessons: Array<{ id: string; title: string }> }>;
+}
+
+export type LearningCourseSummary = LegacyLearningCourseSummary | PublishedLearningCourseSummary;
+
+export interface PublishedLessonMeta {
+  id: string;
+  title: string;
+  goal?: string;
+  renderer: "legacy-html" | "structured";
+  contentRef: { assetId: string };
+}
+
+export interface AuthoringCourseSummary {
+  id: string;
+  title: string;
+  kind: "legacy" | "authored";
+  legacy?: { importWarningCount: number };
+  draft?: { draftRevision: number; updatedAt: string };
+  published?: { revisionId: string; publishedAt: string };
+  hasUnpublishedChanges: boolean;
+}
+
+export interface IntegrityCourseResult {
+  courseId: string;
+  ok: boolean;
+  warnings: string[];
+  errors: string[];
+}
+
+export interface IntegrityResult {
+  courses: IntegrityCourseResult[];
+}
