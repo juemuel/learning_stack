@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 >
-> **Revision 2** — incorporates the final design review: EventLog shared started/completed id + auto-created parent dir (Tasks 3/8/11/12), publish runtime-I/O exception closure (Task 11), no-op publish for unchanged drafts per spec §9.1 (Tasks 11/22), the five §9.2 crash-point fault-injection tests (Task 12), and spec §3.3 author slug charset without underscore (Tasks 2/17).
+> **Revision 3** — incorporates the second execution review on top of Revision 2: a dedicated create DTO whose lessons omit `content` plus server-side `content: null` materialization (Tasks 2/8/10/17); durable started→completed records for no-op publish with restart-replay and same-key-different-body 409 tests (Task 11); a complete §6.2 runtime closure — create catches draft-write and completed-log failures and reconciles immediately, publish reconcile repairs the draft baseline **before** closing the started event (a failed repair leaves the event open for a later recovery pass), and an aborted publish immediately quarantines its orphan revision instead of waiting for next startup (Tasks 8/11); and runtime fault-injection tests that break **real** publish/create/rollback calls with injected I/O failures (Task 12). Task 22 (acceptance) is expected to pass on first run and must never be weakened if red.
 
 **Goal:** Turn the 制作 workspace from a read-only import report into a complete authoring loop — create a new course, edit its map (skeleton + legacy content mounts), validate, publish immutable revisions to `.learning-studio/published/`, roll back, and have published courses appear in the 学习 workspace.
 
@@ -65,7 +65,7 @@ apps/learning-studio/
 │           ├── CourseDetailPage.tsx      # MODIFY: published branch
 │           └── PublishedLessonPage.tsx   # NEW
 └── tests/
-    ├── authoring/                        # NEW unit tests per module (+ crash-point fault injection)
+    ├── authoring/                        # NEW unit tests per module (+ §9.2 crash points + runtime fault injection)
     ├── registry/                         # NEW registry + published learning routes tests
     ├── server/                           # MODIFY: keep existing tests green
     ├── web/                              # MODIFY: keep legacy coverage green
@@ -88,6 +88,7 @@ export interface LessonDraft {
   id: string;
   title: string;
   goal?: string;
+  /** Always present on a stored draft; null means the lesson is not yet mounted. */
   content: LessonContent | null;
 }
 
@@ -149,13 +150,32 @@ export interface PublishedManifest {
   files: Array<{ path: string; size: number; sha256: string }>;
 }
 
+/**
+ * Create payload — lessons deliberately carry NO content: a new course is an
+ * unmounted skeleton and the service materializes content: null when writing
+ * the draft (mounting happens later in the map editor). Reusing CreateModuleInput
+ * here keeps the type system from demanding a content field that the wizard,
+ * route tests, and acceptance flow never send.
+ */
+export interface CreateLessonInput {
+  id: string;
+  title: string;
+  goal?: string;
+}
+
+export interface CreateModuleInput {
+  id: string;
+  title: string;
+  lessons: CreateLessonInput[];
+}
+
 export interface CreateCourseInput {
   id: string;
   title: string;
   description: string;
   language: string;
   layoutPreset: LayoutPreset;
-  modules: ModuleDraft[];
+  modules: CreateModuleInput[];
 }
 
 export interface PublishInput {
@@ -387,9 +407,11 @@ git commit -m "feat(authoring): add course lock, fs utils, and AuthoringError"
 ```ts
 // tests/authoring/draft-schema.test.ts
 import { describe, expect, it } from "vitest";
-import { courseDraftSchema, parseCourseId } from "../../src/modules/authoring/draft-schema.js";
+import { courseDraftSchema, createCourseInputSchema, parseCourseId } from "../../src/modules/authoring/draft-schema.js";
 import type { CourseDraft } from "../../src/shared/authoring-contracts.js";
 
+// A stored draft ALWAYS carries an explicit content key on every lesson
+// (null = unmounted). Fixtures below include content: null where applicable.
 const validDraft: CourseDraft = {
   id: "my-course",
   title: "示例课程",
@@ -397,7 +419,7 @@ const validDraft: CourseDraft = {
   language: "zh-CN",
   layoutPreset: "workbook-two-column",
   modules: [
-    { id: "m1", title: "模块一", lessons: [{ id: "m1--l1", title: "第一课", goal: "" }] }
+    { id: "m1", title: "模块一", lessons: [{ id: "m1--l1", title: "第一课", goal: "", content: null }] }
   ],
   draftRevision: 1,
   createdByIdempotency: { key: "k1", requestHash: "h1" },
@@ -427,11 +449,18 @@ describe("courseDraftSchema", () => {
     const dup: CourseDraft = {
       ...validDraft,
       modules: [
-        { id: "m1", title: "M1", lessons: [{ id: "l", title: "L1" }] },
-        { id: "m2", title: "M2", lessons: [{ id: "l", title: "L2" }] }
+        { id: "m1", title: "M1", lessons: [{ id: "l", title: "L1", content: null }] },
+        { id: "m2", title: "M2", lessons: [{ id: "l", title: "L2", content: null }] }
       ]
     };
     expect(courseDraftSchema.safeParse(dup).success).toBe(false);
+  });
+  it("rejects a draft whose lesson omits the content key entirely", () => {
+    const missingContent = {
+      ...validDraft,
+      modules: [{ id: "m1", title: "M1", lessons: [{ id: "l1", title: "L1" }] }]
+    };
+    expect(courseDraftSchema.safeParse(missingContent).success).toBe(false);
   });
   it("accepts legacy-html content with a lessons/ file path", () => {
     const withLegacy: CourseDraft = {
@@ -445,6 +474,31 @@ describe("courseDraftSchema", () => {
       ]
     };
     expect(courseDraftSchema.safeParse(withLegacy).success).toBe(true);
+  });
+});
+
+describe("createCourseInputSchema", () => {
+  it("accepts a skeleton whose lessons omit content (mounting comes later)", () => {
+    const skeleton = {
+      id: "my-course",
+      title: "T",
+      description: "",
+      language: "zh-CN",
+      layoutPreset: "workbook-two-column",
+      modules: [{ id: "m1", title: "M", lessons: [{ id: "m1--l1", title: "L", goal: "" }] }]
+    };
+    expect(createCourseInputSchema.safeParse(skeleton).success).toBe(true);
+  });
+  it("rejects an invalid course id slug", () => {
+    const bad = {
+      id: "my_course",
+      title: "T",
+      description: "",
+      language: "zh-CN",
+      layoutPreset: "workbook-two-column",
+      modules: []
+    };
+    expect(createCourseInputSchema.safeParse(bad).success).toBe(false);
   });
 });
 ```
@@ -530,6 +584,33 @@ export const courseDraftSchema = z
     }
   });
 
+/**
+ * Create payload schema — mirrors CreateCourseInput. Lessons carry NO content
+ * field: a created course is an unmounted skeleton, and the service validates
+ * the create payload with this schema before materializing each lesson with
+ * content: null in the CourseDraft it stores.
+ */
+export const createLessonSchema = z.object({
+  id: childIdSchema,
+  title: z.string(),
+  goal: z.string().optional()
+});
+
+export const createModuleSchema = z.object({
+  id: childIdSchema,
+  title: z.string(),
+  lessons: z.array(createLessonSchema)
+});
+
+export const createCourseInputSchema = z.object({
+  id: z.string().min(1).max(64).regex(COURSE_ID_RE),
+  title: z.string(),
+  description: z.string(),
+  language: z.string(),
+  layoutPreset: z.literal("workbook-two-column"),
+  modules: z.array(createModuleSchema)
+});
+
 export type DraftValidationError = { code: string; message: string };
 
 /**
@@ -569,7 +650,7 @@ export function validateDraft(
 - [ ] **Step 4: Run the test to verify it passes**
 
 Run: `cd apps/learning-studio && pnpm exec vitest run tests/authoring/draft-schema.test.ts`
-Expected: PASS (4 tests).
+Expected: PASS (8 tests).
 
 - [ ] **Step 5: Run typecheck + full suite**
 
@@ -1687,7 +1768,7 @@ import { DraftStore } from "./draft-store.js";
 import { EventLog } from "./event-log.js";
 import { PublishedStore } from "./published-store.js";
 import { CourseLock } from "./course-lock.js";
-import { courseDraftSchema, parseCourseId } from "./draft-schema.js";
+import { courseDraftSchema, createCourseInputSchema, parseCourseId } from "./draft-schema.js";
 
 export interface AuthoringServiceDeps {
   catalog: CourseCatalog;
@@ -1709,7 +1790,11 @@ export class AuthoringService {
 
   async createCourse(input: CreateCourseInput, idempotencyKey: string): Promise<CourseDraft> {
     const courseId = parseCourseId(input.id);
-    const requestHash = hashRequest({ courseId, action: "create", body: input });
+    const parsedInput = createCourseInputSchema.safeParse(input);
+    if (!parsedInput.success) {
+      throw new AuthoringError(400, "INVALID_DRAFT", "create payload failed validation");
+    }
+    const requestHash = hashRequest({ courseId, action: "create", body: parsedInput.data });
 
     return this.deps.lock.withLock(courseId, async () => {
       const outcome = await this.replayGate(idempotencyKey, requestHash);
@@ -1724,13 +1809,25 @@ export class AuthoringService {
         throw new AuthoringError(409, "COURSE_ID_TAKEN");
       }
 
+      // Spec §3: a created course is an unmounted skeleton — every lesson is
+      // materialized with content: null. Content is attached later by the map
+      // editor via mount/unmount, never in the create payload.
       const draft: CourseDraft = {
         id: courseId,
-        title: input.title,
-        description: input.description,
-        language: input.language,
-        layoutPreset: input.layoutPreset,
-        modules: input.modules,
+        title: parsedInput.data.title,
+        description: parsedInput.data.description,
+        language: parsedInput.data.language,
+        layoutPreset: parsedInput.data.layoutPreset,
+        modules: parsedInput.data.modules.map((module) => ({
+          id: module.id,
+          title: module.title,
+          lessons: module.lessons.map((lesson) => ({
+            id: lesson.id,
+            title: lesson.title,
+            goal: lesson.goal,
+            content: null
+          }))
+        })),
         draftRevision: 1,
         createdByIdempotency: { key: idempotencyKey, requestHash },
         baseContentRevisionId: null,
@@ -1740,14 +1837,26 @@ export class AuthoringService {
       courseDraftSchema.parse(draft);
 
       const started = await this.deps.events.appendStarted({ key: idempotencyKey, courseId, action: "create", requestHash });
-      const created = await this.deps.drafts.create(courseId, draft);
-      if (created === null) {
-        // Atomic dir lost the race: nothing of ours is committed — close as aborted.
-        await this.deps.events.appendTerminal(started, "aborted");
-        throw new AuthoringError(409, "COURSE_ID_TAKEN");
+      try {
+        const created = await this.deps.drafts.create(courseId, draft);
+        if (created === null) {
+          // Atomic dir lost the race: nothing of ours is committed.
+          await this.deps.events.appendTerminal(started, "aborted").catch(() => {});
+          throw new AuthoringError(409, "COURSE_ID_TAKEN");
+        }
+        await this.deps.events.appendTerminal(started, "completed", { draftRevision: created.draftRevision });
+        return created;
+      } catch (error) {
+        if (error instanceof AuthoringError && error.code === "COURSE_ID_TAKEN") throw error;
+        // §6.2 runtime closure: the draft write or the completed-log write
+        // failed. The outcome is decided from durable state NOW — draft.json
+        // present with our createdByIdempotency means committed (reconcileOne
+        // appends completed), otherwise aborted — then the original error is
+        // surfaced. reconcileOne is best-effort here: if IT fails, the started
+        // event stays open and a later recovery pass retries it.
+        await this.reconcileOne(started).catch(() => {});
+        throw error;
       }
-      await this.deps.events.appendTerminal(started, "completed", { draftRevision: created.draftRevision });
-      return created;
     });
   }
 
@@ -2166,9 +2275,15 @@ describe("AuthoringService.validateDraft", () => {
       description: "",
       language: "zh-CN",
       layoutPreset: "workbook-two-column",
-      modules: [{ id: "m1", title: "M", lessons: [{ id: "m1--l1", title: "L", content: { type: "structured", file: "lessons/m1--l1.json" } }] }]
+      modules: [{ id: "m1", title: "M", lessons: [{ id: "m1--l1", title: "L" }] }]
     };
     await service.createCourse(input, "k-create");
+    // Structured content cannot arrive through the create payload (which has no
+    // content field); it reaches a draft via the map editor's structure save,
+    // which is exactly what Slice 4 validation must reject.
+    await service.saveDraftStructure("c", 1, [
+      { id: "m1", title: "M", lessons: [{ id: "m1--l1", title: "L", content: { type: "structured", file: "lessons/m1--l1.json" } }] }
+    ]);
     const result = await service.validateDraft("c");
     expect(result.errors.some((error) => error.code === "STRUCTURED_UNSUPPORTED")).toBe(true);
   });
@@ -2259,15 +2374,9 @@ afterAll(async () => {
   await Promise.all(tempRoots.map((root) => rm(root, { recursive: true, force: true })));
 });
 
-/**
- * A course ready to publish: draft exists (draftRevision 1) and one lesson is
- * mounted (draftRevision 2). Subsequent draft changes go through saveDraft so
- * each bump is unambiguous.
- */
-async function makePublishedCourse(): Promise<AuthoringService> {
-  const root = await mkdtemp(join(tmpdir(), "authoring-svc-pub-"));
-  tempRoots.push(root);
-  const assetPath = join(root, "legacy.html");
+/** Build a service over an EXISTING runtime tree (used to simulate a restart). */
+async function makeServiceOver(runtimeRoot: string): Promise<AuthoringService> {
+  const assetPath = join(runtimeRoot, "legacy.html");
   await writeFile(assetPath, "<!doctype html><title>旧页</title>", "utf8");
   const courses: CourseSummary[] = [{
     id: "src-course",
@@ -2280,14 +2389,25 @@ async function makePublishedCourse(): Promise<AuthoringService> {
     warningCount: 0
   }];
   const assets = new Map<string, ResolvedLegacyAsset>([["src-course/legacy-1", { id: "legacy-1", courseId: "src-course", absolutePath: assetPath, contentType: "text/html; charset=utf-8" }]]);
-  const service = new AuthoringService({
+  return new AuthoringService({
     catalog: createFakeCatalog({ courses, assets }),
-    drafts: new DraftStore(join(root, "drafts")),
-    published: new PublishedStore(join(root, "published")),
-    events: new EventLog(join(root, "authoring", "events.jsonl")),
+    drafts: new DraftStore(join(runtimeRoot, "drafts")),
+    published: new PublishedStore(join(runtimeRoot, "published")),
+    events: new EventLog(join(runtimeRoot, "authoring", "events.jsonl")),
     lock: new CourseLock(),
-    runtimeRoot: root
+    runtimeRoot
   });
+}
+
+/**
+ * A course ready to publish: draft exists (draftRevision 1) and one lesson is
+ * mounted (draftRevision 2). Subsequent draft changes go through saveDraft so
+ * each bump is unambiguous.
+ */
+async function makePublishedCourse(): Promise<{ service: AuthoringService; runtimeRoot: string }> {
+  const runtimeRoot = await mkdtemp(join(tmpdir(), "authoring-svc-pub-"));
+  tempRoots.push(runtimeRoot);
+  const service = await makeServiceOver(runtimeRoot);
   const input: CreateCourseInput = {
     id: "c",
     title: "课程",
@@ -2298,7 +2418,7 @@ async function makePublishedCourse(): Promise<AuthoringService> {
   };
   await service.createCourse(input, "create-1");                    // draftRevision 1
   await service.mountContent("c", "m1--l1", "legacy-1", 1);          // draftRevision 2
-  return service;
+  return { service, runtimeRoot };
 }
 
 async function bumpDraft(service: AuthoringService, from: number, title: string): Promise<void> {
@@ -2307,7 +2427,7 @@ async function bumpDraft(service: AuthoringService, from: number, title: string)
 
 describe("AuthoringService.publish", () => {
   it("first publish succeeds when baseline, token, and pointer are all null", async () => {
-    const service = await makePublishedCourse();
+    const { service } = await makePublishedCourse();
     const result = await service.publish("c", { draftRevision: 2, expectedPublishedRevisionId: null }, "publish-1");
     expect(result.revisionId).toBe("rev-1");
     expect(typeof result.publishedAt).toBe("string");
@@ -2319,31 +2439,56 @@ describe("AuthoringService.publish", () => {
   });
 
   it("replays the same revision for the same idempotency key", async () => {
-    const service = await makePublishedCourse();
+    const { service } = await makePublishedCourse();
     const first = await service.publish("c", { draftRevision: 2, expectedPublishedRevisionId: null }, "publish-replay");
     const second = await service.publish("c", { draftRevision: 2, expectedPublishedRevisionId: null }, "publish-replay");
     expect(second).toEqual(first);
   });
 
   it("rejects a stale draft revision with DRAFT_STALE", async () => {
-    const service = await makePublishedCourse();
+    const { service } = await makePublishedCourse();
     await expect(service.publish("c", { draftRevision: 0, expectedPublishedRevisionId: null }, "publish-stale")).rejects.toMatchObject({ status: 409, code: "DRAFT_STALE" });
   });
 
   it("publishing an unchanged draft returns the current revision without creating a new one (spec §9.1)", async () => {
-    const service = await makePublishedCourse();
+    const { service, runtimeRoot } = await makePublishedCourse();
     await service.publish("c", { draftRevision: 2, expectedPublishedRevisionId: null }, "publish-1"); // rev-1
 
     // Same draft, NEW key → existing revision returned, no rev-2.
     const again = await service.publish("c", { draftRevision: 2, expectedPublishedRevisionId: "rev-1" }, "publish-1b");
     expect(again.revisionId).toBe("rev-1");
 
-    const dirs = await readdir(join(await service.publishedRootForTest(), "c"));
+    const dirs = await readdir(join(runtimeRoot, "published", "c"));
+    expect(dirs.filter((name) => /^rev-\d+$/.test(name))).toEqual(["rev-1"]);
+  });
+
+  it("no-op publish is durable: restart replay works and a different body on the same key returns 409", async () => {
+    const { service, runtimeRoot } = await makePublishedCourse();
+    await service.publish("c", { draftRevision: 2, expectedPublishedRevisionId: null }, "publish-1"); // rev-1
+
+    // Same draft, NEW key → no-op returns rev-1, creates no rev-2, and records
+    // a shared-id started→completed event under publish-1b.
+    const noop = await service.publish("c", { draftRevision: 2, expectedPublishedRevisionId: "rev-1" }, "publish-1b");
+    expect(noop.revisionId).toBe("rev-1");
+
+    // Restart: a brand-new service over the same runtime tree.
+    const restarted = await makeServiceOver(runtimeRoot);
+
+    // Same key + same body replays the completed event (rev-1 back, no error).
+    const replay = await restarted.publish("c", { draftRevision: 2, expectedPublishedRevisionId: "rev-1" }, "publish-1b");
+    expect(replay.revisionId).toBe("rev-1");
+
+    // Same key + DIFFERENT body → the durable record is detected: 409 reuse.
+    await expect(
+      restarted.publish("c", { draftRevision: 2, expectedPublishedRevisionId: null }, "publish-1b")
+    ).rejects.toMatchObject({ status: 409, code: "IDEMPOTENCY_KEY_REUSED" });
+
+    const dirs = await readdir(join(runtimeRoot, "published", "c"));
     expect(dirs.filter((name) => /^rev-\d+$/.test(name))).toEqual(["rev-1"]);
   });
 
   it("rejects a stale concurrency token with PUBLISHED_CHANGED once the pointer moved AND the draft changed", async () => {
-    const service = await makePublishedCourse();
+    const { service } = await makePublishedCourse();
     await service.publish("c", { draftRevision: 2, expectedPublishedRevisionId: null }, "publish-1"); // rev-1
     await bumpDraft(service, 2, "标题 2");                                                            // draftRevision 3
     await service.publish("c", { draftRevision: 3, expectedPublishedRevisionId: "rev-1" }, "publish-2"); // rev-2
@@ -2354,7 +2499,7 @@ describe("AuthoringService.publish", () => {
   });
 
   it("rejects publishing after a rollback with BASELINE_CHANGED, then succeeds after rebase", async () => {
-    const service = await makePublishedCourse();
+    const { service } = await makePublishedCourse();
     await service.publish("c", { draftRevision: 2, expectedPublishedRevisionId: null }, "publish-1"); // rev-1
     await bumpDraft(service, 2, "标题 2");                                                            // draftRevision 3
     await service.publish("c", { draftRevision: 3, expectedPublishedRevisionId: "rev-1" }, "publish-2"); // rev-2
@@ -2373,7 +2518,7 @@ describe("AuthoringService.publish", () => {
   });
 
   it("rollback moves the pointer backward and keeps old revisions", async () => {
-    const service = await makePublishedCourse();
+    const { service } = await makePublishedCourse();
     await service.publish("c", { draftRevision: 2, expectedPublishedRevisionId: null }, "publish-1");
     await bumpDraft(service, 2, "标题 2");
     await service.publish("c", { draftRevision: 3, expectedPublishedRevisionId: "rev-1" }, "publish-2");
@@ -2386,7 +2531,7 @@ describe("AuthoringService.publish", () => {
   });
 
   it("rejects rollback when fromRevisionId does not match the pointer", async () => {
-    const service = await makePublishedCourse();
+    const { service } = await makePublishedCourse();
     await service.publish("c", { draftRevision: 2, expectedPublishedRevisionId: null }, "publish-1");
     await expect(service.rollback("c", { fromRevisionId: "rev-9" }, "rollback-x")).rejects.toMatchObject({ status: 409, code: "PUBLISHED_CHANGED" });
   });
@@ -2402,7 +2547,7 @@ Expected: FAIL — method missing.
 
 - [ ] **Step 3: Write the implementation (append to authoring-service.ts)**
 
-Add imports: `import { writePublishedRevision } from "./publish-writer.js";`, `import { revisionNumber } from "./published-store.js";`, and `import type { PublishResult } from "../../shared/authoring-contracts.js";`
+Add imports: `import { writePublishedRevision } from "./publish-writer.js";`, `import { revisionNumber } from "./published-store.js";`, `import type { PublishResult } from "../../shared/authoring-contracts.js";`, and add `mkdir`, `rename`, `rm` to the existing `node:fs/promises` import (required by the orphan-quarantine helper below).
 
 ```ts
   // ---- publish ----
@@ -2419,12 +2564,30 @@ Add imports: `import { writePublishedRevision } from "./publish-writer.js";`, `i
       if (draft.draftRevision !== input.draftRevision) throw new AuthoringError(409, "DRAFT_STALE");
 
       const pointer = await this.deps.published.readPointer(courseId);
+      const currentManifest = pointer.revisionId !== null
+        ? await this.deps.published.readManifest(courseId, pointer.revisionId)
+        : null;
 
-      // Spec §9.1: the current revision already packages this exact draft.
-      if (pointer.revisionId !== null) {
-        const manifest = await this.deps.published.readManifest(courseId, pointer.revisionId);
-        if (manifest !== null && manifest.draftRevision === draft.draftRevision) {
-          return { revisionId: pointer.revisionId, publishedAt: manifest.publishedAt };
+      // Spec §9.1: the current revision already packages this exact draft. This
+      // is a no-op, but it MUST still emit a shared-id started→completed record
+      // under the request key — the key then survives a restart (durable replay)
+      // and a later reuse with a different body returns 409 instead of being
+      // silently accepted.
+      if (currentManifest !== null && currentManifest.draftRevision === draft.draftRevision) {
+        const result: PublishResult = {
+          revisionId: pointer.revisionId!,
+          publishedAt: currentManifest.publishedAt
+        };
+        const started = await this.deps.events.appendStarted({ key: idempotencyKey, courseId, action: "publish", requestHash });
+        try {
+          await this.deps.events.appendTerminal(started, "completed", result);
+          return result;
+        } catch (error) {
+          // No durable mutation happened; if the terminal write itself failed,
+          // close the started event (reconcileOne marks it aborted because the
+          // pointer's idempotency cannot match a fresh key) and surface.
+          await this.reconcileOne(started).catch(() => {});
+          throw error;
         }
       }
 
@@ -2475,9 +2638,11 @@ Add imports: `import { writePublishedRevision } from "./publish-writer.js";`, `i
       } catch (error) {
         // Spec §6.2 runtime-I/O closure: a mid-flight write error leaves the
         // outcome uncertain, so decide it from durable state NOW — committed if
-        // current.json carries our idempotency (completes + repairs the draft
-        // baseline via reconcileOne), otherwise aborted. Then surface the error.
-        await this.reconcileOne(started);
+        // current.json carries our idempotency (reconcileOne completes AND
+        // repairs the draft baseline), otherwise aborted (reconcileOne also
+        // quarantines any revision package we already wrote). reconcileOne is
+        // best-effort here; then the original error surfaces.
+        await this.reconcileOne(started).catch(() => {});
         throw error;
       }
     });
@@ -2497,6 +2662,22 @@ Add imports: `import { writePublishedRevision } from "./publish-writer.js";`, `i
       }
     }
     return files;
+  }
+
+  /**
+   * Move an orphan revision package out of the live published tree. Called by
+   * reconcileOne the moment an aborted publish is detected — so the orphan is
+   * quarantined immediately, not only at the next startup — and reused by
+   * startupRecovery's step-3 sweep for orphans without an open started event.
+   */
+  private async quarantineRevision(courseId: string, revisionId: string): Promise<void> {
+    const publishedRoot = join(this.deps.runtimeRoot, "published");
+    const quarantineRoot = join(this.deps.runtimeRoot, "quarantine");
+    await mkdir(quarantineRoot, { recursive: true });
+    const source = join(publishedRoot, courseId, revisionId);
+    const dest = join(quarantineRoot, `${courseId}-${revisionId}`);
+    await rm(dest, { recursive: true, force: true });
+    await rename(source, dest);
   }
 
   // ---- rollback ----
@@ -2526,7 +2707,7 @@ Add imports: `import { writePublishedRevision } from "./publish-writer.js";`, `i
         await this.deps.events.appendTerminal(started, "completed", result);
         return result;
       } catch (error) {
-        await this.reconcileOne(started); // same §6.2 closure as publish
+        await this.reconcileOne(started).catch(() => {}); // same §6.2 closure as publish
         throw error;
       }
     });
@@ -2542,7 +2723,9 @@ Then **replace** the Task 8 create-only `reconcileOne` with the three-branch ver
 ```ts
   /**
    * Reconcile a started event from durable state (spec §6.5 step 2). Terminal
-   * events are appended under the started event's id.
+   * events are appended under the started event's id. This runs from three
+   * places: a runtime catch (best-effort, §6.2), a same-key retry's replayGate,
+   * and startupRecovery.
    */
   protected async reconcileOne(event: IdempotencyEvent): Promise<void> {
     if (event.phase !== "started") return;
@@ -2570,21 +2753,36 @@ Then **replace** the Task 8 create-only `reconcileOne` with the three-branch ver
         pointer.idempotency.key === key &&
         pointer.idempotency.requestHash === requestHash;
       if (committed) {
-        const manifest = await this.deps.published.readManifest(courseId, pointer.revisionId);
-        await this.deps.events.appendTerminal(event, "completed", {
-          revisionId: pointer.revisionId,
-          publishedAt: manifest?.publishedAt ?? ""
-        });
-        // Crash point ⑤ (§6.3 step 8): pointer updated but the draft baseline
-        // metadata was never saved — repair it here. draftRevision unchanged.
+        // Crash point ⑤ (§6.3 step 8): the pointer is committed but the draft
+        // baseline metadata may never have been saved. Repair it BEFORE closing
+        // the started event, so a repair failure leaves the event open and a
+        // later pass (startupRecovery or a same-key retry) retries the repair.
         const draft = await this.deps.drafts.get(courseId);
         if (draft && draft.baseContentRevisionId !== pointer.revisionId) {
           draft.baseContentRevisionId = pointer.revisionId;
           draft.updatedAt = new Date().toISOString();
           await this.deps.drafts.save(courseId, draft);
         }
+        const manifest = await this.deps.published.readManifest(courseId, pointer.revisionId);
+        await this.deps.events.appendTerminal(event, "completed", {
+          revisionId: pointer.revisionId,
+          publishedAt: manifest?.publishedAt ?? ""
+        });
       } else {
+        // Crash point ① (§9.2): not committed — the pointer never carried our
+        // idempotency. Close as aborted, then IMMEDIATELY quarantine any
+        // revision package we wrote before the pointer update failed, so the
+        // orphan is never served and never counted as a revision.
         await this.deps.events.appendTerminal(event, "aborted");
+        const revisions = await this.deps.published.listRevisions(courseId).catch(() => []);
+        for (const rev of revisions) {
+          if (rev === pointer.revisionId) continue;
+          const manifest = await this.deps.published.readManifest(courseId, rev);
+          if (manifest === null) continue;
+          if (manifest.idempotency.key === key && manifest.idempotency.requestHash === requestHash) {
+            await this.quarantineRevision(courseId, rev).catch(() => {});
+          }
+        }
       }
       return;
     }
@@ -2607,7 +2805,7 @@ Then **replace** the Task 8 create-only `reconcileOne` with the three-branch ver
 - [ ] **Step 4: Run the test to verify it passes**
 
 Run: `cd apps/learning-studio && pnpm exec vitest run tests/authoring/authoring-service-publish.test.ts`
-Expected: PASS (8 tests).
+Expected: PASS (9 tests).
 
 - [ ] **Step 5: Run typecheck + full suite**
 
@@ -2629,9 +2827,10 @@ git commit -m "feat(authoring): publish with dual baseline check, no-op replay, 
 **Files:**
 - Modify: `src/modules/authoring/authoring-service.ts` (startupRecovery / summarize / integrity / export / reads)
 - Test: `tests/authoring/authoring-service-recovery.test.ts` (rewrite)
-- Test: `tests/authoring/authoring-service-crashpoints.test.ts` (NEW — the five §9.2 fault-injection points)
+- Test: `tests/authoring/authoring-service-crashpoints.test.ts` (NEW — the five §9.2 crash-points, each hand-built post-crash durable state)
+- Test: `tests/authoring/authoring-service-runtime-faults.test.ts` (NEW — I/O faults injected into real publish/create/rollback calls)
 
-> `reconcileOne` already handles all three actions (create from Task 8; publish + rollback from Task 11). This task adds `startupRecovery`, which drives it, plus summary/integrity/export reads, and the crash-point tests that prove the runtime-I/O closure and startup recovery produce correct outcomes.
+> `reconcileOne` already handles all three actions (create from Task 8; publish + rollback from Task 11). This task adds `startupRecovery`, which drives it, plus summary/integrity/export reads. Three test files prove the closure: the rewrite exercises recovery + summarize on hand-built states; the crash-points file hand-builds each §9.2 post-crash state and runs `startupRecovery`; the runtime-faults file injects real I/O failures into live create/publish/rollback calls so the runtime catch → reconcileOne closure is proven, not just the startup path.
 
 - [ ] **Step 1: Write the failing tests**
 
@@ -2932,14 +3131,222 @@ describe("Slice 4 crash-point fault injection (§9.2)", () => {
 });
 ```
 
+```ts
+// tests/authoring/authoring-service-runtime-faults.test.ts
+// Spec §6.2 runtime-I/O closure. Unlike the crash-point tests above (which
+// hand-build a post-crash durable state and then run startupRecovery), these
+// inject real I/O failures at individual store calls DURING real
+// create/publish/rollback calls via vi.spyOn on the actual store instances.
+// They prove the runtime catch closure closes each started event immediately
+// (reconcileOne), quarantines an orphan the moment an aborted publish is
+// detected, and leaves the event open when the reconcile repair itself fails so
+// a later startupRecovery pass can retry it.
+import { mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterAll, describe, expect, it, vi } from "vitest";
+import { AuthoringService } from "../../src/modules/authoring/authoring-service.js";
+import { CourseLock } from "../../src/modules/authoring/course-lock.js";
+import { DraftStore } from "../../src/modules/authoring/draft-store.js";
+import { EventLog } from "../../src/modules/authoring/event-log.js";
+import { PublishedStore } from "../../src/modules/authoring/published-store.js";
+import { createFakeCatalog } from "./fake-catalog.js";
+import type { CourseSummary, ResolvedLegacyAsset } from "../../src/shared/api-contracts.js";
+import type { CreateCourseInput } from "../../src/shared/authoring-contracts.js";
+
+const tempRoots: string[] = [];
+afterAll(async () => {
+  await Promise.all(tempRoots.map((root) => rm(root, { recursive: true, force: true })));
+});
+
+async function makeHarness() {
+  const runtimeRoot = await mkdtemp(join(tmpdir(), "authoring-fault-"));
+  tempRoots.push(runtimeRoot);
+  // The tree carries one legacy asset course so real mountContent/publish calls
+  // have content to copy into the revision package.
+  const assetPath = join(runtimeRoot, "legacy.html");
+  await writeFile(assetPath, "<!doctype html><title>旧页</title>", "utf8");
+  const courses: CourseSummary[] = [{
+    id: "src-course",
+    title: "旧课程",
+    sourcePath: "src-course",
+    status: "not-started",
+    currentVersion: null,
+    legacyAssets: [{ id: "legacy-1", kind: "lesson", label: "旧学习页" }],
+    versions: [],
+    warningCount: 0
+  }];
+  const assets = new Map<string, ResolvedLegacyAsset>([["src-course/legacy-1", { id: "legacy-1", courseId: "src-course", absolutePath: assetPath, contentType: "text/html; charset=utf-8" }]]);
+  const drafts = new DraftStore(join(runtimeRoot, "drafts"));
+  const published = new PublishedStore(join(runtimeRoot, "published"));
+  const events = new EventLog(join(runtimeRoot, "authoring", "events.jsonl"));
+  const service = new AuthoringService({
+    catalog: createFakeCatalog({ courses, assets }),
+    drafts,
+    published,
+    events,
+    lock: new CourseLock(),
+    runtimeRoot
+  });
+  return { service, runtimeRoot, drafts, published, events };
+}
+
+const INPUT: CreateCourseInput = {
+  id: "c",
+  title: "课程",
+  description: "",
+  language: "zh-CN",
+  layoutPreset: "workbook-two-column",
+  modules: [{ id: "m1", title: "M", lessons: [{ id: "m1--l1", title: "L" }] }]
+};
+
+/** Bring a course to draftRevision 2 with one mounted lesson so publish can run. */
+async function publishable(h: Awaited<ReturnType<typeof makeHarness>>): Promise<void> {
+  await h.service.createCourse(INPUT, "create-1");                 // draftRevision 1
+  await h.service.mountContent("c", "m1--l1", "legacy-1", 1);       // draftRevision 2
+}
+
+describe("AuthoringService runtime I/O closure (§6.2)", () => {
+  it("create: a draft-write failure aborts the started event and the same key may retry", async () => {
+    const h = await makeHarness();
+    vi.spyOn(h.drafts, "create").mockRejectedValueOnce(new Error("disk full"));
+    await expect(h.service.createCourse(INPUT, "create-1")).rejects.toThrow("disk full");
+    vi.mocked(h.drafts.create).mockRestore();
+
+    expect((await h.events.latestTerminal("create-1"))?.phase).toBe("aborted");
+    // The started event was closed as aborted → the same key may retry cleanly.
+    await expect(h.service.createCourse(INPUT, "create-1")).resolves.toMatchObject({ id: "c" });
+    expect((await h.events.latestTerminal("create-1"))?.phase).toBe("completed");
+  });
+
+  it("create: a completed-log failure still leaves the draft committed (retry replays)", async () => {
+    const h = await makeHarness();
+    vi.spyOn(h.events, "appendTerminal").mockRejectedValueOnce(new Error("log full"));
+    await expect(h.service.createCourse(INPUT, "create-1")).rejects.toThrow("log full");
+    vi.mocked(h.events.appendTerminal).mockRestore();
+
+    // The draft was already written, so reconcileOne closes the event as completed.
+    expect((await h.events.latestTerminal("create-1"))?.phase).toBe("completed");
+    const replay = await h.service.createCourse(INPUT, "create-1"); // same key → replay, never COURSE_ID_TAKEN
+    expect(replay.id).toBe("c");
+  });
+
+  it("publish: a pointer-write failure aborts and immediately quarantines the orphan revision", async () => {
+    const h = await makeHarness();
+    await publishable(h);
+    vi.spyOn(h.published, "writePointer").mockRejectedValueOnce(new Error("disk full"));
+    await expect(
+      h.service.publish("c", { draftRevision: 2, expectedPublishedRevisionId: null }, "publish-1")
+    ).rejects.toThrow("disk full");
+    vi.mocked(h.published.writePointer).mockRestore();
+
+    // rev-1 was written before the pointer step failed → an orphan. reconcileOne
+    // closes publish-1 as aborted and moves rev-1 to quarantine immediately — no
+    // startup pass required.
+    expect((await h.events.latestTerminal("publish-1"))?.phase).toBe("aborted");
+    expect(await readdir(join(h.runtimeRoot, "published", "c"))).not.toContain("rev-1");
+    expect(await readdir(join(h.runtimeRoot, "quarantine"))).toContain("c-rev-1");
+    expect(await h.service.getDraft("c")).toMatchObject({ draftRevision: 2, baseContentRevisionId: null });
+  });
+
+  it("publish: a completed-log failure after the pointer commits → completed, nothing quarantined", async () => {
+    const h = await makeHarness();
+    await publishable(h);
+    vi.spyOn(h.events, "appendTerminal").mockRejectedValueOnce(new Error("log full"));
+    await expect(
+      h.service.publish("c", { draftRevision: 2, expectedPublishedRevisionId: null }, "publish-1")
+    ).rejects.toThrow("log full");
+    vi.mocked(h.events.appendTerminal).mockRestore();
+
+    // current.json carries publish-1's idempotency, so reconcileOne closes it as
+    // completed (and repairs the draft baseline) instead of quarantining rev-1.
+    expect((await h.events.latestTerminal("publish-1"))?.phase).toBe("completed");
+    expect(await readdir(join(h.runtimeRoot, "quarantine")).catch(() => [])).toHaveLength(0);
+    expect(await h.service.getDraft("c")).toMatchObject({ baseContentRevisionId: "rev-1" });
+  });
+
+  it("publish: a one-off baseline-save failure is repaired by reconcileOne, then completed", async () => {
+    const h = await makeHarness();
+    await publishable(h);
+    // The main path saves the baseline after the pointer commit (spec §9.2 ⑤).
+    // Make exactly that one save fail; reconcileOne's repair retries it.
+    vi.spyOn(h.drafts, "save").mockRejectedValueOnce(new Error("disk full"));
+    await expect(
+      h.service.publish("c", { draftRevision: 2, expectedPublishedRevisionId: null }, "publish-1")
+    ).rejects.toThrow("disk full");
+    vi.mocked(h.drafts.save).mockRestore();
+
+    expect((await h.events.latestTerminal("publish-1"))?.phase).toBe("completed");
+    expect((await h.service.getDraft("c")).baseContentRevisionId).toBe("rev-1");
+    expect(await readdir(join(h.runtimeRoot, "quarantine")).catch(() => [])).toHaveLength(0);
+  });
+
+  it("publish: when the reconcile repair ALSO fails, the started event stays open and startupRecovery retries it", async () => {
+    const h = await makeHarness();
+    await publishable(h);
+    // Persistent failure: both the main-path baseline save AND reconcileOne's
+    // repair throw, so the started event can never be closed right now.
+    const saveSpy = vi.spyOn(h.drafts, "save").mockImplementation(async () => {
+      throw new Error("disk still full");
+    });
+    await expect(
+      h.service.publish("c", { draftRevision: 2, expectedPublishedRevisionId: null }, "publish-1")
+    ).rejects.toThrow("disk still full");
+    saveSpy.mockRestore();
+
+    // Started event is still OPEN (reconcileOne must NOT have closed it before
+    // the repair succeeded — that is the ordering fix). A later recovery pass on
+    // a healthy disk completes it.
+    expect((await h.events.latestTerminal("publish-1"))?.phase).toBeUndefined();
+    await h.service.startupRecovery();
+    expect((await h.events.latestTerminal("publish-1"))?.phase).toBe("completed");
+    expect((await h.service.getDraft("c")).baseContentRevisionId).toBe("rev-1");
+  });
+
+  it("rollback: a pointer-write failure aborts and leaves the pointer untouched", async () => {
+    const h = await makeHarness();
+    await publishable(h);
+    await h.service.publish("c", { draftRevision: 2, expectedPublishedRevisionId: null }, "publish-1");   // rev-1
+    const rebased = await h.service.rebase("c", 2);                                                       // draftRevision 3
+    await h.service.publish("c", { draftRevision: rebased.draftRevision, expectedPublishedRevisionId: "rev-1" }, "publish-2"); // rev-2
+
+    vi.spyOn(h.published, "writePointer").mockRejectedValueOnce(new Error("disk full"));
+    await expect(h.service.rollback("c", { fromRevisionId: "rev-2" }, "rollback-1")).rejects.toThrow("disk full");
+    vi.mocked(h.published.writePointer).mockRestore();
+
+    expect((await h.events.latestTerminal("rollback-1"))?.phase).toBe("aborted");
+    expect((await h.service.readPointer("c")).revisionId).toBe("rev-2"); // rollback never committed
+    expect(await readdir(join(h.runtimeRoot, "published", "c"))).toEqual(expect.arrayContaining(["rev-1", "rev-2"]));
+  });
+
+  it("rollback: a completed-log failure after the pointer moved → completed at rev-1", async () => {
+    const h = await makeHarness();
+    await publishable(h);
+    await h.service.publish("c", { draftRevision: 2, expectedPublishedRevisionId: null }, "publish-1");   // rev-1
+    const rebased = await h.service.rebase("c", 2);                                                       // draftRevision 3
+    await h.service.publish("c", { draftRevision: rebased.draftRevision, expectedPublishedRevisionId: "rev-1" }, "publish-2"); // rev-2
+
+    vi.spyOn(h.events, "appendTerminal").mockRejectedValueOnce(new Error("log full"));
+    await expect(h.service.rollback("c", { fromRevisionId: "rev-2" }, "rollback-1")).rejects.toThrow("log full");
+    vi.mocked(h.events.appendTerminal).mockRestore();
+
+    // current.json already points at rev-1 under rollback-1's idempotency.
+    const terminal = await h.events.latestTerminal("rollback-1");
+    expect(terminal?.phase).toBe("completed");
+    expect(terminal?.result).toEqual({ revisionId: "rev-1" });
+    expect(await readdir(join(h.runtimeRoot, "quarantine")).catch(() => [])).toHaveLength(0);
+  });
+});
+```
+
 - [ ] **Step 2: Run the tests to verify they fail**
 
-Run: `cd apps/learning-studio && pnpm exec vitest run tests/authoring/authoring-service-recovery.test.ts tests/authoring/authoring-service-crashpoints.test.ts`
+Run: `cd apps/learning-studio && pnpm exec vitest run tests/authoring/authoring-service-recovery.test.ts tests/authoring/authoring-service-crashpoints.test.ts tests/authoring/authoring-service-runtime-faults.test.ts`
 Expected: FAIL — `startupRecovery` / `summarize` missing (imports of `synthDraft` / helpers are fine).
 
 - [ ] **Step 3: Write the implementation**
 
-Add imports to `authoring-service.ts`: `import { checkPublishedIntegrity } from "./integrity.js";`, `import type { AuthoringCourseSummary, IntegrityResult } from "../../shared/api-contracts.js";`, and from `node:fs/promises` add `cp, mkdir, readdir, rename, rm`. Keep `import { join } from "node:path";`.
+Add imports to `authoring-service.ts`: `import { checkPublishedIntegrity } from "./integrity.js";`, `import type { AuthoringCourseSummary, IntegrityResult } from "../../shared/api-contracts.js";`, and add `cp` and `readdir` to the existing `node:fs/promises` import (`mkdir` / `rename` / `rm` are already there from the Task 11 quarantine helper, and `mkdir` is reused by `exportCourse`). Keep `import { join } from "node:path";`.
 
 ```ts
   // ---- startup recovery ----
@@ -2973,7 +3380,9 @@ Add imports to `authoring-service.ts`: `import { checkPublishedIntegrity } from 
     }
 
     // 3. Quarantine orphan revisions: not the current pointer AND no completed
-    //    event for their manifest idempotency (§6.5 step 3).
+    //    event for their manifest idempotency (§6.5 step 3). Reuses the same
+    //    quarantineRevision helper reconcileOne calls on an aborted publish, so
+    //    runtime closure and startup recovery move orphans the same way.
     const quarantined: string[] = [];
     for (const entry of courseDirs) {
       if (!entry.isDirectory()) continue;
@@ -2987,11 +3396,7 @@ Add imports to `authoring-service.ts`: `import { checkPublishedIntegrity } from 
         const completed = await this.deps.events.completedEvent(manifest.idempotency.key);
         const committed = completed !== null && completed.requestHash === manifest.idempotency.requestHash;
         if (!committed) {
-          const quarantineDir = join(runtimeRoot, "quarantine");
-          await mkdir(quarantineDir, { recursive: true });
-          const dest = join(quarantineDir, `${courseId}-${rev}`);
-          await rm(dest, { recursive: true, force: true });
-          await rename(join(publishedRoot, courseId, rev), dest);
+          await this.quarantineRevision(courseId, rev).catch(() => {});
           quarantined.push(`${courseId}-${rev}`);
         }
       }
@@ -3077,8 +3482,8 @@ Add imports to `authoring-service.ts`: `import { checkPublishedIntegrity } from 
 
 - [ ] **Step 4: Run the tests to verify they pass**
 
-Run: `cd apps/learning-studio && pnpm exec vitest run tests/authoring/authoring-service-recovery.test.ts tests/authoring/authoring-service-crashpoints.test.ts`
-Expected: PASS (3 recovery tests + 5 crash-point tests).
+Run: `cd apps/learning-studio && pnpm exec vitest run tests/authoring/authoring-service-recovery.test.ts tests/authoring/authoring-service-crashpoints.test.ts tests/authoring/authoring-service-runtime-faults.test.ts`
+Expected: PASS (3 recovery tests + 5 crash-point tests + 8 runtime-fault tests).
 
 - [ ] **Step 5: Run typecheck + full suite**
 
@@ -3089,7 +3494,7 @@ Expected: PASS.
 
 ```bash
 cd /d/proj/learning_stack
-git add apps/learning-studio/src/modules/authoring/authoring-service.ts apps/learning-studio/tests/authoring/authoring-service-recovery.test.ts apps/learning-studio/tests/authoring/authoring-service-crashpoints.test.ts
+git add apps/learning-studio/src/modules/authoring/authoring-service.ts apps/learning-studio/tests/authoring/authoring-service-recovery.test.ts apps/learning-studio/tests/authoring/authoring-service-crashpoints.test.ts apps/learning-studio/tests/authoring/authoring-service-runtime-faults.test.ts
 git commit -m "feat(authoring): startup recovery with §9.2 crash-point reconciliation"
 ```
 
@@ -5598,26 +6003,19 @@ describe("Slice 4 end-to-end acceptance", () => {
 });
 ```
 
-- [ ] **Step 2: Run the test to verify it fails**
+- [ ] **Step 2: Run the test — first-run PASS expected**
 
 Run: `cd apps/learning-studio && pnpm exec vitest run tests/acceptance/slice-4.test.ts`
-Expected: FAIL on the first run if any endpoint is missing; each route already exists from Tasks 13–14, so the only failures should reveal real gaps (route shape mismatches).
+Expected: PASS on the **first** run. Every route, store method, and behavioral guarantee this suite exercises was written and turned green in Tasks 2–21, so the suite must pass exactly as written — this is the final verification that the pieces compose, not a red→green step.
 
-- [ ] **Step 3: Make it pass**
+If any assertion is RED, STOP implementing: this is a real gap in an earlier task, not a defect in the test. Diagnose which task owns the failing route or behavior (route shape, idempotency, revision bookkeeping, baseline semantics), fix that underlying implementation, and re-run. Do **NOT** weaken or delete the assertion to force a green, and do not paper over the gap in this file.
 
-All routes exist. Fix any assertion that surfaces a real gap, then re-run. No new production code expected unless a gap is found.
-
-- [ ] **Step 4: Run the test to verify it passes**
-
-Run: `cd apps/learning-studio && pnpm exec vitest run tests/acceptance/slice-4.test.ts`
-Expected: PASS.
-
-- [ ] **Step 5: Run typecheck + full suite + build**
+- [ ] **Step 3: Run typecheck + full suite + build**
 
 Run: `cd apps/learning-studio && pnpm typecheck && pnpm test && pnpm build`
 Expected: PASS (all tests).
 
-- [ ] **Step 6: Commit**
+- [ ] **Step 4: Commit**
 
 ```bash
 cd /d/proj/learning_stack
@@ -5670,11 +6068,14 @@ git commit -m "docs(learning-studio): slice 4 authoring and publish operations"
 ## Self-Review
 
 **Spec coverage:**
-- §3.1 draft fields → Tasks 2, 8, 9 · §3.2 LessonContent union → Tasks 2, 10 · §3.3 slug rules/conflicts (`^[a-z0-9][a-z0-9-]*$`, no underscore) → Tasks 2, 8, 17 · §3.4 manifest/pointer → Tasks 5, 6 · §4.1 learning DTOs/routes → Tasks 13, 21 · §4.2 authoring routes → Tasks 14–20 · §4.3 error codes → Tasks 2, 14 · §5 validation → Tasks 10, 19 · §6.1 write classification → Tasks 8, 11, 12 · §6.2 three-state events (started/terminal share one id), runtime-I/O closure (abort when nothing committed, reconcile immediately when outcome unknown, never leave duplicate started events), auto-created log dir → Tasks 3, 11 · §6.3 publish steps + dual baseline + crash-point repair of draft metadata → Task 11 · §6.4 rollback (pointer switch, old revisions kept, draft untouched) → Task 11 · §6.5 startup recovery + baseline repair + orphan quarantine + `.publishing-*` cleanup → Task 12 · §6.6 concurrency semantics → Tasks 8, 11, 12 · §6.7 state transitions + rebase + no-silent-refresh + `hasUnpublishedChanges` derived → Tasks 9, 11, 12, 20 · §7 web UI → Tasks 16–21 · §8 backup/restore/integrity → Tasks 7, 12, 23 · §9.1 unit matrix including "same draft already published → return existing revision" → Task 11 test #4 · §9.2 concurrency incl. the five fault-injection crash points + runtime-I/O closure tests → Task 12 crashpoints file · §9.3 integration → Task 22 · §9.4 API/Web/acceptance → Tasks 14, 22.
+- §3.1 draft fields → Tasks 2, 8, 9 · §3.2 LessonContent union → Tasks 2, 10 · §3.3 slug rules/conflicts (`^[a-z0-9][a-z0-9-]*$`, no underscore) → Tasks 2, 8, 17 · §3.4 manifest/pointer → Tasks 5, 6 · §4.1 learning DTOs/routes → Tasks 13, 21 · §4.2 authoring routes → Tasks 14–20 · §4.3 error codes → Tasks 2, 14 · §5 validation → Tasks 10, 19 · §6.1 write classification → Tasks 8, 11, 12 · §6.2 three-state events (started/terminal share one id), runtime-I/O closure (abort when nothing committed, reconcile immediately when outcome unknown, never leave duplicate started events), auto-created log dir → Tasks 3, 8, 11, 12 · §6.3 publish steps + dual baseline + crash-point repair of draft metadata → Task 11 · §6.4 rollback (pointer switch, old revisions kept, draft untouched) → Task 11 · §6.5 startup recovery + baseline repair + orphan quarantine + `.publishing-*` cleanup → Task 12 · §6.6 concurrency semantics → Tasks 8, 11, 12 · §6.7 state transitions + rebase + no-silent-refresh + `hasUnpublishedChanges` derived → Tasks 9, 11, 12, 20 · §7 web UI → Tasks 16–21 · §8 backup/restore/integrity → Tasks 7, 12, 23 · §9.1 unit matrix including "same draft already published → return existing revision" + durable no-op key record → Task 11 tests #4–5 · §9.2 concurrency incl. the five fault-injection crash points + runtime-I/O closure tests → Task 12 crashpoints + runtime-faults files · §9.3 integration → Task 22 (first-run PASS) · §9.4 API/Web/acceptance → Tasks 14, 22.
 - **Approved convention:** `expectedPublishedRevisionId` is computed on GET draft (Task 14 route) and never written back; saves only persist the informational mirror (Task 9 `commitDraft`).
-- **No-op publish (spec §9.1):** publish returns the existing revision when the current `manifest.draftRevision` already equals the draft's `draftRevision` (Task 11 implementation + test #4 + acceptance step 6).
+- **Create DTO separation (fix #1):** `CreateCourseInput.modules` is typed `CreateModuleInput[]` whose lessons carry NO `content`; `LessonDraft.content` stays required (`LessonContent | null`) on stored drafts. The service parses `createCourseInputSchema` and materializes `content: null` when building the skeleton draft, so the wizard/tests can never typecheck or validate a draft with a missing content key (Tasks 2, 8; schema tests in Task 2; web client sends no content in Tasks 16–17).
+- **No-op publish is durable (spec §9.1, fix #2):** publish returns the existing revision when the current `manifest.draftRevision` already equals the draft's `draftRevision`, AND emits a shared-id started→completed event under the request key (Task 11 implementation + test #4 = unchanged-draft behavior, test #5 = restart replay + same-key-different-body → 409 + acceptance step 6). The key therefore survives a restart and can never be silently reused.
 - **Event id sharing & log dir:** terminal events explicitly carry the started event's id; the `authoring/` parent is auto-created (Task 3). The aborted branch is asserted via `latestTerminal` (Task 3, Task 12).
-- **Runtime-I/O closure (spec §6.2):** publish/rollback wrap their durable-mutation sequence in try/catch and call `reconcileOne(started)` on any mid-flight error, which decides completed (pointer committed) vs aborted from durable state; the same key may retry after aborted (Task 11). The five §9.2 crash-point tests hand-build each post-crash durable state and verify startup recovery (Task 12).
+- **Complete runtime-I/O closure (spec §6.2, fix #3):** create (Task 8), publish, and rollback (Task 11) each wrap their durable-mutation sequence in try/catch and call `await this.reconcileOne(started).catch(() => {})` on any mid-flight error, then rethrow. `reconcileOne`'s publish-committed branch REPAIRS the draft baseline BEFORE appending completed — a failed repair leaves the started event OPEN so a later startupRecovery pass retries it instead of closing a broken record; its publish-aborted branch calls `quarantineRevision` immediately, so a revision written before a failed pointer write is moved to quarantine the moment the aborted outcome is detected. The same key may retry after aborted. `startupRecovery`'s step-3 orphan sweep reuses `quarantineRevision` (Task 12).
 - **UI pause points:** Task 17 (create wizard) and Task 18 (map editor) each end with an explicit STOP for user review.
 - **Dependency order:** Slice 4 → Slice 2 → Slice 5. No structured content is produced in Slice 4 (validation rejects it, Task 10).
-- **Type consistency:** `readPointer`/`listPublishedRevisions` are added in Task 12 and consumed by routes in Task 14; `revisionNumber` is defined in Task 5 and used in Tasks 11–12; `AuthoringClient` methods match the service methods and the route paths exactly; `LearningCourseSummary` is defined in Task 2 and consumed in Tasks 13/21; the crash-point tests reuse `writePointerForTest` from Task 9 and `writePublishedRevision` from Task 6.
+- **Type consistency:** `readPointer`/`listPublishedRevisions` are added in Task 12 and consumed by routes in Task 14; `revisionNumber` is defined in Task 5 and used in Tasks 11–12; `AuthoringClient` methods match the service methods and the route paths exactly; `LearningCourseSummary` is defined in Task 2 and consumed in Tasks 13/21; the crash-point tests reuse `writePointerForTest` from Task 9 and `writePublishedRevision` from Task 6; the runtime-fault tests spy on the exact store methods used by the service (`DraftStore.create`/`save`, `PublishedStore.writePointer`, `EventLog.appendTerminal`), so the `vi.spyOn(storeInstance, method)` names match the real `AuthoringService` deps.
+- **Runtime-fault proof (fix #4):** Task 12's `authoring-service-runtime-faults.test.ts` injects one-shot and persistent I/O failures into REAL create/publish/rollback calls (not hand-built states), proving each started event is closed immediately by the runtime catch closure — create draft-write fail → aborted+retry; create completed-log fail → completed+replay; publish pointer-write fail → aborted + orphan already in quarantine; publish completed-log fail → completed, nothing quarantined; one-off baseline-save fail → repaired+completed; persistent repair fail → event stays OPEN until `startupRecovery` completes it; rollback pointer-write fail → aborted, pointer untouched; rollback completed-log fail → completed at rev-1.
+- **Task 22 first-run green (fix #4):** the acceptance suite is expected to PASS on its FIRST run. A red assertion means STOP and diagnose the owning task — the plan forbids weakening an assertion to force green.
