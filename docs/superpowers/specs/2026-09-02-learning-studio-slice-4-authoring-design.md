@@ -1,0 +1,381 @@
+# Learning Studio Slice 4 设计规范（制作与发布闭环）
+
+日期：2026-09-02  
+状态：设计审批通过（有条件批准，9 项约束与 5 项技术修正已全部纳入本版）
+前置规范：[2026-09-02-learning-studio-design.md](./2026-09-02-learning-studio-design.md)
+
+## 1. 背景与目标
+
+Slice 1 已完成只读导入：扫描 `data/` 现有课程、规范化状态、沙箱查看 legacy HTML、制作区导入报告。
+本 slice 让制作工作区可以**创建并发布新课程**，走通完整制作闭环：
+
+```text
+课程库 → 新建课程（三步向导）→ 保存草稿 → 课程地图编辑（骨架 + 旧内容挂载）
+      → 校验与预览 → 课程级发布（不可变修订）→ 回滚
+```
+
+### 1.1 范围内
+
+- 新建课程的完整生命周期：草稿 → 校验 → 预览 → 发布 → 回滚。
+- 课程地图编辑：模块/章节的增删改、排序、标题、目标。
+- 每章挂载已有 legacy HTML 作为内容（快照进草稿包），学习端经沙箱查看。
+- `.learning-studio/published/` 定义为持久内容，配套备份、恢复、完整性检查与迁移策略。
+- 发布课程出现在学习端课程列表，可查看课程地图并打开挂载内容。
+
+### 1.2 范围外（明确不做）
+
+- AI 生成内容（Slice 5）。
+- 结构化学习播放器与学习进度（Slice 2 / 3）。
+- 旧课程结构化迁移（规范"阶段三"）。
+- 可视化拖拽 / WYSIWYG 编辑器（规范 16.2 延后项）。
+- 多用户、权限、云端同步。
+
+## 2. 核心决策
+
+1. **发布内容写入 `.learning-studio/published/`**，`data/` 保持只读归档。这是对原规范 13.2 节"发布课程内容继续位于 data/"的显式偏差（见 §10）。
+2. **草稿与当前发布修订可以同时存在**。草稿记录 `draftRevision`、`baseContentRevisionId`、`currentPublishedRevisionId` 三个字段。
+3. **课程级发布**；发布生成不可变修订 + 原子指针（`current.json`），回滚 = 指针切回上一修订。
+4. **文件包 + manifest.json + 内容快照**。挂载 legacy 内容时把文件复制进草稿包，发布包自包含、不可变。
+5. **旧内容挂载只接受 catalog 已发现的 opaque `assetId`**，不接受任意路径。
+6. **学习 DTO 与制作 DTO 完全分离**（见 §4）。
+7. **空骨架不得发布**：学习端可见章节必须有可渲染内容。
+8. **幂等**：publish / rollback 使用持久化 `Idempotency-Key` + 课程级锁；普通草稿保存依赖 `draftRevision` 乐观锁。
+9. **`.learning-studio/published/` 为持久内容**，配套备份 / 恢复 / 完整性 / 迁移策略。
+10. **Lesson 内容使用 `legacy-html | structured` 联合类型**，为 Slice 5 预留入口，但 Slice 4 只产生 `legacy-html`，`structured` 出现即校验拒绝。
+
+## 3. 数据模型
+
+### 3.1 草稿（`.learning-studio/drafts/<courseId>/draft.json`）
+
+```ts
+interface CourseDraft {
+  id: string;                      // 用户提供的 slug，见 §3.3
+  title: string;
+  description: string;
+  language: string;
+  layoutPreset: LayoutPreset;      // 默认 "workbook-two-column"
+  modules: ModuleDraft[];
+  draftRevision: number;           // 每次保存递增，乐观锁
+  baseContentRevisionId: string | null;    // 草稿分叉自哪个发布修订；从未发布则为 null
+  currentPublishedRevisionId: string | null; // 最近一次加载/保存时 current.json 的镜像
+  updatedAt: string;
+}
+
+interface ModuleDraft {
+  id: string;
+  title: string;
+  lessons: LessonDraft[];
+}
+
+interface LessonDraft {
+  id: string;
+  title: string;
+  goal?: string;
+  content: LessonContent | null;   // null = 无内容，不可发布
+}
+```
+
+### 3.2 Lesson 内容联合类型
+
+```ts
+type LessonContent =
+  | { type: "legacy-html"; assetId: string; file: "lessons/<lessonId>.html" }
+  | { type: "structured";   file: "lessons/<lessonId>.json" }; // 仅预留，Slice 4 校验拒绝
+```
+
+- `structured` 变体**只作为预留指针**，具体 Activity Schema 复用 Slice 2 的定义，**Slice 4 不创建第二套临时结构**。
+- Slice 4 校验遇到 `structured` 一律拒绝（"该内容类型由后续切片支持"）。
+- **聚合关系必须与原规范一致**：`Lesson → Activity[] → (ContentBlock[] | QuestionBinding[])`。任何实现都不得在 Lesson 级直接挂 QuestionBinding 或扁平化 Activity。
+
+### 3.3 稳定标识
+
+- `courseId`：用户在向导中提供的 slug，正则 `^[a-z0-9][a-z0-9-]*$`，写入时跨 `data/`（legacy 课程）+ `.learning-studio/drafts/` + `.learning-studio/published/` 查重；冲突返回 `409 COURSE_ID_TAKEN`。
+- `moduleId` / `lessonId`：稳定 ID，沿用 `createCourseId` 的 `--` 拼接规则。
+- `assetId`：挂载来源沿用 catalog 发现的 opaque legacy 资产 ID；包内资源 ID 沿用 `createLegacyAssetId`（SHA-256 派生）规则。
+
+### 3.4 发布修订（`.learning-studio/published/<courseId>/`）
+
+```text
+published/<courseId>/
+├── current.json            # { "revisionId": "rev-3" } —— 原子指针
+└── rev-3/                  # 不可变完整包快照
+    ├── manifest.json
+    └── lessons/<lessonId>.html
+```
+
+`manifest.json`：
+
+```json
+{
+  "schemaVersion": 1,
+  "contentRevisionId": "rev-3",
+  "draftRevision": 7,
+  "publishedAt": "2026-09-02T00:00:00.000Z",
+  "course": {
+    "id": "my-course",
+    "title": "示例课程",
+    "description": "",
+    "language": "zh-CN",
+    "layoutPreset": "workbook-two-column",
+    "modules": [
+      {
+        "id": "m1",
+        "title": "模块一",
+        "lessons": [
+          {
+            "id": "l1",
+            "title": "第一课",
+            "goal": "",
+            "content": { "type": "legacy-html", "assetId": "SBTBQ8iI_Qa4oIlsO-bloo", "file": "lessons/l1.html" }
+          }
+        ]
+      }
+    ]
+  },
+  "files": [
+    { "path": "lessons/l1.html", "size": 12345, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" }
+  ]
+}
+```
+
+- `files[]` 记录每个包内文件的 `size` 与 `sha256`，用于完整性检查（见 §8）。
+- 修订号 `rev-N` 单调递增；**编号不连续只记为警告**，不判定整个课程不可用。
+- 发布采用"先写临时目录 `.publishing-<courseId>-<uuid>`，完成后 rename 为 `rev-N`"，临时目录由启动恢复逻辑识别并清理。
+
+## 4. 目录 / API
+
+### 4.1 学习端（learning DTO，不含任何制作诊断）
+
+```text
+GET /api/courses
+    -> { courses: (LegacyLearningCourseSummary | PublishedLearningCourseSummary)[] }
+GET /api/courses/:courseId
+    -> { course: (LegacyLearningCourseSummary | PublishedLearningCourseSummary) }   // 判别联合
+GET /api/courses/:courseId/revisions/:revisionId/lessons/:lessonId
+    -> Lesson 元数据 JSON（id、title、goal、renderer: "legacy-html" | "structured"、contentRef.assetId）
+GET /api/content/courses/:courseId/revisions/:revisionId/assets/:assetId
+    -> sandbox HTML（与 legacy 查看器相同 CSP）
+```
+
+```ts
+interface LegacyLearningCourseSummary {
+  source: "legacy";
+  id: string; title: string;
+  status: LearningStatus;
+  currentVersion: string | null;
+  versions: CourseVersionSummary[];   // 含 legacyAssets
+}
+interface PublishedLearningCourseSummary {
+  source: "published";
+  id: string; title: string;
+  status: LearningStatus;             // Slice 4 恒为 "not-started"（无学习记录）
+  publishedRevisionId: string;
+  publishedAt: string;
+  language: string;
+  layoutPreset: string;
+  modules: Array<{ id: string; title: string; lessons: Array<{ id: string; title: string }> }>;
+}
+```
+
+- 学习 DTO **不包含** `sourcePath`、`warningCount`、草稿状态、修订计数等制作诊断字段。
+- **正式内容读取必须携带固定 `revisionId`**（置于路径中）。课程详情 DTO 提供 `publishedRevisionId`，客户端据其请求。由于 revision 在路径中恒存在，不存在的修订 → `404 REVISION_NOT_FOUND`；课程尚无发布修订时请求章节/资源 → 同样 `404 REVISION_NOT_FOUND`（该课程没有可用的发布内容）。
+- JSON 元数据接口与 HTML 资源接口严格分离：`.../lessons/:lessonId` 只返回 JSON，`.../assets/:assetId` 只返回 HTML，避免同一接口时而 JSON 时而 HTML。
+
+### 4.2 制作端（authoring DTO）
+
+```text
+POST /api/authoring/courses                                  # 三步向导第 3 步：建草稿（按 slug 幂等）
+GET  /api/authoring/courses                                  # AuthoringCourseSummary[]，每课一行
+GET  /api/authoring/courses/:courseId/draft                  # 读草稿（无草稿 → 404）
+PUT  /api/authoring/courses/:courseId/draft                  # 存草稿（draftRevision 乐观锁）
+POST /api/authoring/courses/:courseId/draft/mount            # { lessonId, assetId } 挂载旧内容
+DELETE /api/authoring/courses/:courseId/draft/lessons/:lessonId/content   # 卸载
+POST /api/authoring/courses/:courseId/validate               # 校验草稿，返回 { valid, errors[] }
+GET  /api/authoring/courses/:courseId/preview/:lessonId      # 草稿 Lesson 元数据 JSON
+GET  /api/authoring/courses/:courseId/draft/assets/:assetId  # 草稿 sandbox HTML（预览资源）
+POST /api/authoring/courses/:courseId/publish                # 见 §6（Idempotency-Key 必填）
+POST /api/authoring/courses/:courseId/rollback               # 见 §6（Idempotency-Key 必填）
+GET  /api/authoring/courses/:courseId/revisions              # 发布记录（rev-N、publishedAt、current 标记）
+POST /api/authoring/integrity                                # 全库完整性检查（见 §8）
+POST /api/authoring/export                                   # 一致性导出（备份，见 §8）
+```
+
+```ts
+interface AuthoringCourseSummary {
+  id: string;
+  title: string;
+  kind: "legacy" | "authored";
+  legacy?: { importWarningCount: number };                    // kind === "legacy"
+  draft?: { draftRevision: number; updatedAt: string };       // kind === "authored"
+  published?: { revisionId: string; publishedAt: string };    // 可选
+  hasUnpublishedChanges: boolean;                             // 草稿与发布基线不一致
+}
+```
+
+**同一门新课程同时存在草稿和发布版本时，制作课程库只显示一行**，合并呈现，例如：
+
+```text
+示例课程 · 已发布 rev-3 · 存在未发布草稿 draftRevision 8
+```
+
+不得把同一课程分别显示成"草稿课程"与"已发布课程"两行。
+
+### 4.3 错误码（约定）
+
+| 码 | 含义 |
+|---|---|
+| `COURSE_ID_TAKEN` | slug 冲突 |
+| `DRAFT_NOT_FOUND` | 无草稿 |
+| `DRAFT_STALE` | draftRevision 过期（草稿已被他人保存） |
+| `PUBLISHED_CHANGED` | 发布/回滚基线已变（发布后发生其他发布/回滚） |
+| `IDEMPOTENCY_KEY_REUSED` | 同一 key 携带不同请求内容 |
+| `ASSET_NOT_FOUND` / `LESSON_NOT_FOUND` | 资源/章节不存在 |
+| `REVISION_REQUIRED` / `REVISION_NOT_FOUND` | 缺 revisionId / 修订不存在 |
+| `INVALID_DRAFT` | 校验失败（附 errors[]） |
+
+## 5. 校验规则
+
+**发布前置条件（全部满足才算 `valid`，否则 `INVALID_DRAFT` 且不发布）：**
+
+1. 课程标题非空。
+2. 至少 1 个模块；每模块标题非空且至少 1 个章节。
+3. 每章节标题非空；模块/章节 ID 在课程内唯一。
+4. **每章节必须有可渲染内容**：`content` 存在且类型为 `legacy-html`；`structured` 出现 → 校验拒绝。
+5. `content.file` 指向草稿包内存在的文件，且文件非空。
+
+**完整性检查（integrity，见 §8）独立于草稿校验。**
+
+## 6. 发布 / 回滚 / 幂等 / 并发
+
+### 6.1 写操作分类
+
+- **普通草稿写**（create / save / mount / unmount）：主要依赖 `draftRevision` 乐观锁。`create` 按 slug 幂等（slug 已存在 → 返回既有草稿）。
+- **publish / rollback**：`Idempotency-Key` **必填** + 课程级锁 + 基线检查。
+
+### 6.2 幂等记录持久化
+
+- 幂等结果**持久化到 authoring 事件日志**：`.learning-studio/authoring/events.jsonl`（追加式）。
+- 每条：`{ id, ts, key, courseId, action: "publish" | "rollback", requestHash, result: { status, body } }`。
+- `requestHash` = 请求正文（courseId + action + body）的 SHA-256。
+- 启动时重建内存索引（key → entry），因此**应用重启后使用相同 key 仍返回原结果**。
+- 同一 key 命中但 `requestHash` 不一致 → `409 IDEMPOTENCY_KEY_REUSED`。
+
+### 6.3 publish 流程（持课程锁）
+
+1. 幂等查找：命中且 hash 一致 → 重放原结果；命中但 hash 不一致 → `409 IDEMPOTENCY_KEY_REUSED`；未命中 → 继续。
+2. 校验 `draftRevision` 与最新草稿一致，否则 `409 DRAFT_STALE`。
+3. 校验请求携带的 `currentPublishedRevisionId` 与服务端 `current.json` 一致，否则 `409 PUBLISHED_CHANGED`。**首次发布**（课程从未发布、无 `current.json`）时请求与服务端都应为 `null`；请求携带非 null 而服务端无发布 → `409 PUBLISHED_CHANGED`。
+4. 执行草稿校验（§5）；不通过 → `400 INVALID_DRAFT`，指针不动。
+5. 写 `rev-<n+1>`：先写临时目录 `.publishing-<courseId>-<uuid>`，计算每个文件 `size`/`sha256` 写入 `manifest.json`，完成后 rename 为 `rev-<n+1>`。
+6. 临时文件 + rename 原子更新 `current.json`。
+7. 追加事件日志。
+8. 返回 `{ revisionId, publishedAt }`。
+
+### 6.4 rollback 流程（持课程锁）
+
+- 幂等查找同 publish。
+- 校验请求携带的 `fromRevisionId` === `current.json.revisionId`，否则 `409 PUBLISHED_CHANGED`。
+- 将指针原子切到上一修订；**旧修订文件保留**（被历史引用的修订不物理删除）。
+- 追加事件日志。
+
+### 6.5 启动恢复
+
+- 启动时：清理 `.publishing-*` 临时目录 → 重建幂等索引 → 跑一次完整性检查（告警级日志，不阻断启动）。
+
+### 6.6 并发语义（测试基线）
+
+- **同一 `Idempotency-Key` 并发发布** → 只产生一个修订，其他请求重放相同结果。
+- **不同 key、相同 `draftRevision` 并发发布** → 第一个成功；第二个获得课程锁后，因发布基线（`current.json`）已变化，返回 `409 PUBLISHED_CHANGED`。（这是"基线变化被拒绝"，**不是**"被幂等拒绝"——幂等拒绝专指同 key 重放/复用语义。）
+- **发布与回滚并发** → 课程级锁串行化，后到者按 §6.3/§6.4 的基线检查处理。
+
+## 7. Web UI
+
+沿用既有样式系统与响应式/无障碍约束（H5 单列、44px 目标、状态=文字+形状+颜色、表单语义化）。
+
+- **制作侧栏导航**：课程库 / 草稿 / 发布记录 / AI 任务（占位，Slice 5）。
+- **课程库**（`/author/courses`）：`AuthoringCourseSummary[]` 合并列表；「新建课程」为主按钮；每行按 §4.2 合并展示发布与草稿状态；legacy 行保持只读并显示导入提醒数。
+- **新建课程向导**（三步）：
+  1. 基本信息：标题、slug（实时预览完整 ID）、描述、语言、布局预设下拉。
+  2. 模块与章节：添加模块，模块内添加章节（标题+目标）。
+  3. 确认与保存：摘要 → 保存草稿 → 跳转课程地图编辑器。
+- **课程地图编辑器**（`/author/courses/:courseId/map`）：模块/章节树，增删改/排序；每章「挂载内容」从 catalog 已发现资产中选择（assetId）、沙箱预览、卸载；「校验」按钮内联展示错误；「保存」展示 draftRevision；遇 `PUBLISHED_CHANGED` 提示刷新。
+- **发布与发布记录**（`/author/revisions`）：每课修订历史、当前标记、「回滚」、完整性检查与导出按钮。
+
+## 8. 备份 / 恢复 / 完整性 / 迁移
+
+### 8.1 持久内容定义
+
+`.learning-studio/published/` 是**权威发布存储**，应用重启后仍为当前已发布内容；drafts 与事件日志同属持久运行数据。
+
+### 8.2 备份
+
+- **推荐使用一致性导出**：`POST /api/authoring/export` 在持有课程锁（或要求服务空闲）时，把指定课程/修订复制为一致快照到 `.learning-studio/exports/<courseId>/<revisionId>/`。**不要随意复制正在被修改的目录。**
+- 完整离线备份：在**应用停止**状态下复制 `.learning-studio/`。
+- 操作说明写入 README 与运维文档。
+
+### 8.3 恢复
+
+- 替换 `.learning-studio/`（或其中的 published 目录）后，运行 `POST /api/authoring/integrity` 验证；指针指向的修订缺失时进入受控恢复，保留其他修订。
+
+### 8.4 完整性检查（`POST /api/authoring/integrity`）
+
+对每门已发布课程检查：
+
+- `current.json` 指向存在的修订目录；
+- `manifest.json` 可解析且 `schemaVersion` 匹配；
+- `files[]` 中每个 `path` 存在、`size` 一致、**`sha256` 一致**；
+- 无孤儿文件（包内存在但未在 `files[]` 声明的文件）；
+- 修订编号不连续 → **仅警告**，不判为不可用。
+
+结果：`{ courses: Array<{ courseId, ok, warnings[], errors[] }> }`。启动时自动跑一次（告警级），发布记录页可手动触发。
+
+### 8.5 迁移策略
+
+- 现阶段权威发布存储为 `.learning-studio/published/`。
+- 未来若要迁回 `data/`（原规范 13.2）或切换到远程 ContentRepository：走**「导出 published → 导入目标存储 → 切换 catalog 读取源」**的显式步骤。
+- 迁移前以完整性检查保证数据可信。此决策对原规范的偏差见 §10.1。
+
+## 9. 测试策略
+
+### 9.1 单元
+
+- ID 生成与 slug 查重；draft schema（Zod）；mount 仅接受 opaque assetId（未知 → 404）。
+- 校验规则（含"空骨架不可发布"、`structured` 拒绝）。
+- 修订编号、幂等发布判定（同草稿已发布 → 返回既有修订）、回滚指针切换、`PUBLISHED_CHANGED` / `DRAFT_STALE` 判定。
+- 内容联合类型与聚合关系约束（Lesson → Activity → ContentBlock | QuestionBinding）。
+
+### 9.2 并发
+
+- 同 key 并发发布 → 单修订，其他请求重放同一结果。
+- 不同 key、同 draftRevision 并发发布 → 第一个成功，第二个 `409 PUBLISHED_CHANGED`。
+- 发布与回滚并发 → 课程锁串行化。
+- 重启后同 key 重试 → 返回原结果（幂等持久化）。
+
+### 9.3 集成（临时目录）
+
+- 创建 → 挂载 → 保存 → 校验 → 发布 → 按 revisionId 读取 → 回滚 全链路。
+- `data/` 字节级不变；发布包自包含（移动 published 目录后仍可读取）。
+- 启动恢复：`.publishing-*` 临时目录被清理。
+
+### 9.4 API / Web / 验收
+
+- API：全部作者端路由的 404 / 400 / 409；幂等键重放与复用。
+- Web（Testing Library）：向导建草稿、地图编辑保存、校验报错、发布成功、已发布课程出现在学习端列表（单行合并展示）。
+- 验收：临时运行时目录完整跑通「创建 → … → 发布 → 学习端可见」；沙箱头存在；备份/完整性冒烟。
+- 响应式 / 无障碍：390 / 768 / 1280 断点覆盖向导、地图编辑器与发布记录。
+
+## 10. 对已批准规范的偏差（显式记录）
+
+1. **13.2 存储位置**：原"发布课程内容位于 data/" → 本 slice 发布到 `.learning-studio/published/`，`data/` 保持只读。经用户确认，并配套备份 / 恢复 / 完整性 / 迁移（§8）。
+2. **14 发布粒度**：原 lesson 级 publish（`POST /api/authoring/lessons/:lessonId/publish`）→ 本 slice 采用**课程级发布**；lesson 级留待后续。
+3. **5.3 / 12.1 状态流水线**：`generating` / `in-review` / `changes-requested` 不在本 slice；仅 `draft → published`，AI（Slice 5）引入后补齐。
+4. **16.1 结构化草稿生成**：由 AI（Slice 5）承担；本 slice 提供手动骨架 + legacy 挂载，`structured` 内容变体仅作预留。
+5. **内容读取带固定 revisionId**：提前对齐规范 10.2 意图（LearningSession 固定 `contentRevisionId` 由 Slice 2 落地）。
+6. **交付顺序调整 + 依赖门**：原规范 21 节顺序为 2（学习闭环）→ 4（制作）→ 5（AI），本 slice 按用户决策把 4 / 5 提前。**硬性依赖门**：Slice 5 可以提前规划，但 AI 生成的结构化章节要进入学习端，**必须依赖 Slice 2 的 Lesson、Activity、QuestionBinding Schema 与播放器**；不得在 Slice 5 重新定义一套结构化内容协议。
+
+## 11. 固定约束与后续
+
+- 发布课程的内容由文件快照构成；`data/` 永不因本 slice 被写入。
+- 学习记录（SQLite）不属本 slice。
+- 实现前依据本规范编写分阶段实施计划；每个任务按 TDD 独立提交。
+- 后续：Slice 5（AI 生成，依赖门见 §10.6）、Slice 2（结构化学习闭环，被 §10.6 依赖）。
