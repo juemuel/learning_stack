@@ -65,3 +65,7 @@ app.*.map.json
 **/android/app/debug
 **/android/app/profile
 **/android/app/release
+
+# Learning Studio 运行时与设计草稿目录
+.learning-studio/
+.superpowers/
