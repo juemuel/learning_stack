@@ -1,12 +1,14 @@
 import { createHash } from "node:crypto";
-import { readFile } from "node:fs/promises";
+import { mkdir, readFile, rename, rm } from "node:fs/promises";
+import { join } from "node:path";
 import type { CourseCatalog, ResolvedLegacyAsset } from "../../shared/api-contracts.js";
-import type { CreateCourseInput, CourseDraft, IdempotencyEvent } from "../../shared/authoring-contracts.js";
+import type { CreateCourseInput, CourseDraft, IdempotencyEvent, PublishResult } from "../../shared/authoring-contracts.js";
 import { AuthoringError } from "./errors.js";
 import { DraftStore } from "./draft-store.js";
 import { EventLog } from "./event-log.js";
-import { PublishedStore } from "./published-store.js";
+import { PublishedStore, revisionNumber } from "./published-store.js";
 import { CourseLock } from "./course-lock.js";
+import { writePublishedRevision } from "./publish-writer.js";
 import { courseDraftSchema, createCourseInputSchema, parseCourseId, validateDraft } from "./draft-schema.js";
 
 export interface AuthoringServiceDeps {
@@ -144,8 +146,10 @@ export class AuthoringService {
   }
 
   /**
-   * Reconcile a single started event from durable state. Create branch lands in
-   * this task; publish + rollback branches are added in Task 11.
+   * Reconcile a started event from durable state (spec §6.5 step 2). Terminal
+   * events are appended under the started event's id. This runs from three
+   * places: a runtime catch (best-effort, §6.2), a same-key retry's replayGate,
+   * and startupRecovery.
    */
   protected async reconcileOne(event: IdempotencyEvent): Promise<void> {
     if (event.phase !== "started") return;
@@ -161,6 +165,75 @@ export class AuthoringService {
         event,
         committed ? "completed" : "aborted",
         committed ? { draftRevision: draft.draftRevision } : undefined
+      );
+      return;
+    }
+
+    if (action === "publish") {
+      const pointer = await this.deps.published.readPointer(courseId);
+      // Optional chaining: current.json may predate idempotency or be corrupted
+      // (revisionId present, idempotency absent → undefined). A missing
+      // idempotency must read as "not committed by this key", never crash.
+      const committed =
+        pointer.revisionId !== null &&
+        pointer.idempotency?.key === key &&
+        pointer.idempotency?.requestHash === requestHash;
+      if (committed) {
+        // Crash point ⑤ (§6.3 step 8): the pointer is committed but the draft
+        // baseline metadata may never have been saved. Repair it BEFORE closing
+        // the started event, so a repair failure leaves the event open and a
+        // later pass (startupRecovery or a same-key retry) retries the repair.
+        const draft = await this.deps.drafts.get(courseId);
+        if (draft && draft.baseContentRevisionId !== pointer.revisionId) {
+          draft.baseContentRevisionId = pointer.revisionId;
+          draft.updatedAt = new Date().toISOString();
+          await this.deps.drafts.save(courseId, draft);
+        }
+        const manifest = await this.deps.published.readManifest(courseId, pointer.revisionId!);
+        await this.deps.events.appendTerminal(event, "completed", {
+          revisionId: pointer.revisionId,
+          publishedAt: manifest?.publishedAt ?? ""
+        });
+      } else {
+        // Crash point ① (§9.2): not committed — the pointer never carried our
+        // idempotency. Quarantine any orphan revision package we wrote BEFORE
+        // closing the started event, so an orphan can never survive with its
+        // event already closed. Quarantine/listing errors therefore PROPAGATE,
+        // leaving the event OPEN for a later pass (startupRecovery or a same-key
+        // retry) to retry the move; only after every matching orphan is safely
+        // quarantined is aborted appended. Quarantine moves are idempotent across
+        // passes: the pointer is always skipped, and any revision already moved
+        // by an earlier pass (a prior runtime-catch or a startupRecovery run) no
+        // longer matches — each pass visits the snapshot once and closes the
+        // event only after every still-present matching orphan is moved.
+        const revisions = await this.deps.published.listRevisions(courseId);
+        for (const rev of revisions) {
+          if (rev === pointer.revisionId) continue;
+          const manifest = await this.deps.published.readManifest(courseId, rev);
+          if (manifest === null) continue;
+          // Optional chaining, same rationale as the pointer check above: a
+          // well-formed manifest may predate idempotency or be corrupted
+          // (valid JSON, no idempotency key). It must read as "not written by
+          // this key", never crash the quarantine loop with a raw TypeError.
+          if (manifest.idempotency?.key === key && manifest.idempotency?.requestHash === requestHash) {
+            await this.quarantineRevision(courseId, rev);
+          }
+        }
+        await this.deps.events.appendTerminal(event, "aborted");
+      }
+      return;
+    }
+
+    if (action === "rollback") {
+      const pointer = await this.deps.published.readPointer(courseId);
+      // Optional chaining, same rationale as the publish branch above.
+      const committed =
+        pointer.idempotency?.key === key &&
+        pointer.idempotency?.requestHash === requestHash;
+      await this.deps.events.appendTerminal(
+        event,
+        committed ? "completed" : "aborted",
+        committed ? { revisionId: pointer.revisionId } : undefined
       );
     }
   }
@@ -236,8 +309,13 @@ export class AuthoringService {
       const lesson = this.findLesson(draft, lessonId);
       if (!lesson) throw new AuthoringError(404, "LESSON_NOT_FOUND");
       lesson.content = null;
-      await this.deps.drafts.removeLessonFile(courseId, lessonId);
-      return this.commitDraft(draft);
+      // Durable metadata (content: null) commits FIRST: a crash here leaves only
+      // a harmless orphan file, never a draft that references a removed snapshot.
+      const committed = await this.commitDraft(draft);
+      // Best-effort cleanup: a failed removal must NOT fail the unmount, and the
+      // residual file stays unreachable because the draft now binds to nothing.
+      await this.deps.drafts.removeLessonFile(courseId, lessonId).catch(() => {});
+      return committed;
     });
   }
 
@@ -254,6 +332,13 @@ export class AuthoringService {
   }
 
   async readDraftLessonFile(courseId: string, lessonId: string): Promise<string | null> {
+    const draft = await this.getDraft(courseId);
+    const lesson = this.findLesson(draft, lessonId);
+    if (!lesson) throw new AuthoringError(404, "LESSON_NOT_FOUND");
+    const content = lesson.content;
+    if (content === null) return null; // unmounted: never surface a residual/stale snapshot
+    if (content.type !== "legacy-html") throw new AuthoringError(404, "LESSON_NOT_FOUND");
+    if (content.file !== `lessons/${lessonId}.html`) throw new AuthoringError(404, "LESSON_NOT_FOUND");
     return this.deps.drafts.readLessonFile(courseId, lessonId);
   }
 
@@ -293,5 +378,187 @@ export class AuthoringService {
       renderer: lesson.content.type,
       contentRef: { assetId: lesson.content.type === "legacy-html" ? lesson.content.assetId : lessonId }
     };
+  }
+
+  // ---- publish ----
+
+  async publish(courseId: string, input: { draftRevision: number; expectedPublishedRevisionId: string | null }, idempotencyKey: string): Promise<PublishResult> {
+    const requestHash = hashRequest({ courseId, action: "publish", body: input });
+    return this.deps.lock.withLock(courseId, async () => {
+      const outcome = await this.replayGate(idempotencyKey, requestHash);
+      if (outcome) {
+        return outcome.result as PublishResult; // completed publish: replay its revision
+      }
+
+      const draft = await this.getDraft(courseId);
+      if (draft.draftRevision !== input.draftRevision) throw new AuthoringError(409, "DRAFT_STALE");
+
+      const pointer = await this.deps.published.readPointer(courseId);
+      const currentManifest = pointer.revisionId !== null
+        ? await this.deps.published.readManifest(courseId, pointer.revisionId)
+        : null;
+
+      // Spec §6.3 step 3: dual baseline check runs BEFORE the §9.1 no-op short
+      // circuit, so a stale concurrency token or a forked baseline can never be
+      // silently accepted just because the draft happens to be unchanged.
+      if (input.expectedPublishedRevisionId !== pointer.revisionId) {
+        throw new AuthoringError(409, "PUBLISHED_CHANGED");
+      }
+      if (draft.baseContentRevisionId !== pointer.revisionId) {
+        throw new AuthoringError(409, "BASELINE_CHANGED");
+      }
+
+      // Spec §9.1: only now — token and baseline verified — may an unchanged
+      // draft short-circuit to the current revision. It MUST still emit a
+      // shared-id started→completed record under the request key, so the key
+      // survives a restart (durable replay) and a later reuse with a different
+      // body returns 409 instead of being silently accepted.
+      if (currentManifest !== null && currentManifest.draftRevision === draft.draftRevision) {
+        const result: PublishResult = {
+          revisionId: pointer.revisionId!,
+          publishedAt: currentManifest.publishedAt
+        };
+        const started = await this.deps.events.appendStarted({ key: idempotencyKey, courseId, action: "publish", requestHash });
+        try {
+          await this.deps.events.appendTerminal(started, "completed", result);
+          return result;
+        } catch (error) {
+          // No durable mutation happened; if the terminal write itself failed,
+          // close the started event (reconcileOne marks it aborted because the
+          // pointer's idempotency cannot match a fresh key) and surface.
+          await this.reconcileOne(started).catch(() => {});
+          throw error;
+        }
+      }
+
+      const validation = await this.validateDraft(courseId);
+      if (!validation.valid) {
+        throw new AuthoringError(400, "INVALID_DRAFT", validation.errors.map((error) => error.message).join("; "));
+      }
+      // Read + validate the lesson snapshots BEFORE the started event so a bad
+      // package can never leave a dangling started event.
+      const files = await this.collectLessonFiles(draft);
+
+      const revisions = await this.deps.published.listRevisions(courseId);
+      const maxNumber = revisions.reduce((max, rev) => Math.max(max, Number(rev.replace("rev-", ""))), 0);
+      const revisionId = `rev-${maxNumber + 1}`;
+      const publishedAt = new Date().toISOString();
+      const idempotency = { key: idempotencyKey, requestHash };
+
+      const started = await this.deps.events.appendStarted({ key: idempotencyKey, courseId, action: "publish", requestHash });
+      try {
+        await writePublishedRevision({
+          publishedRoot: join(this.deps.runtimeRoot, "published"),
+          courseId,
+          revisionId,
+          draft,
+          files,
+          idempotency,
+          publishedAt
+        });
+        await this.deps.published.writePointer(courseId, { revisionId, idempotency });
+        const updated: CourseDraft = {
+          ...draft,
+          baseContentRevisionId: revisionId,
+          expectedPublishedRevisionId: revisionId,
+          updatedAt: new Date().toISOString()
+        };
+        await this.deps.drafts.save(courseId, updated);
+        const result: PublishResult = { revisionId, publishedAt };
+        await this.deps.events.appendTerminal(started, "completed", result);
+        return result;
+      } catch (error) {
+        // Spec §6.2 runtime-I/O closure: a mid-flight write error leaves the
+        // outcome uncertain, so decide it from durable state NOW — committed if
+        // current.json carries our idempotency (reconcileOne completes AND
+        // repairs the draft baseline), otherwise aborted (reconcileOne also
+        // quarantines any revision package we already wrote). reconcileOne is
+        // best-effort here. Then report the DURABLE truth: a committed publish
+        // returns its persistent result instead of surfacing the transient
+        // write error as a false 5xx; only an aborted or still-open terminal
+        // rethrows the original error.
+        await this.reconcileOne(started).catch(() => {});
+        const terminal = await this.deps.events.latestTerminal(idempotencyKey);
+        if (terminal !== null && terminal.phase === "completed") {
+          return terminal.result as PublishResult; // durable success
+        }
+        throw error;
+      }
+    });
+  }
+
+  private async collectLessonFiles(draft: CourseDraft): Promise<Map<string, Buffer>> {
+    const files = new Map<string, Buffer>();
+    for (const module of draft.modules) {
+      for (const lesson of module.lessons) {
+        if (lesson.content?.type === "legacy-html") {
+          const html = await this.deps.drafts.readLessonFile(draft.id, lesson.id);
+          if (html === null || html.trim() === "") {
+            throw new AuthoringError(400, "INVALID_DRAFT", `lesson "${lesson.id}" content file missing or empty`);
+          }
+          files.set(`lessons/${lesson.id}.html`, Buffer.from(html, "utf8"));
+        }
+      }
+    }
+    return files;
+  }
+
+  /**
+   * Move an orphan revision package out of the live published tree. Called by
+   * reconcileOne the moment an aborted publish is detected — so the orphan is
+   * quarantined immediately, not only at the next startup — and reused by
+   * startupRecovery's step-3 sweep for orphans without an open started event.
+   */
+  private async quarantineRevision(courseId: string, revisionId: string): Promise<void> {
+    const publishedRoot = join(this.deps.runtimeRoot, "published");
+    const quarantineRoot = join(this.deps.runtimeRoot, "quarantine");
+    await mkdir(quarantineRoot, { recursive: true });
+    const source = join(publishedRoot, courseId, revisionId);
+    const dest = join(quarantineRoot, `${courseId}-${revisionId}`);
+    await rm(dest, { recursive: true, force: true });
+    await rename(source, dest);
+  }
+
+  // ---- rollback ----
+
+  async rollback(courseId: string, input: { fromRevisionId: string }, idempotencyKey: string): Promise<{ revisionId: string }> {
+    const requestHash = hashRequest({ courseId, action: "rollback", body: input });
+    return this.deps.lock.withLock(courseId, async () => {
+      const outcome = await this.replayGate(idempotencyKey, requestHash);
+      if (outcome) {
+        return outcome.result as { revisionId: string };
+      }
+
+      const pointer = await this.deps.published.readPointer(courseId);
+      if (!pointer.revisionId) throw new AuthoringError(404, "REVISION_NOT_FOUND");
+      if (input.fromRevisionId !== pointer.revisionId) throw new AuthoringError(409, "PUBLISHED_CHANGED");
+
+      const revisions = await this.deps.published.listRevisions(courseId);
+      const fromNumber = revisionNumber(input.fromRevisionId);
+      const lower = revisions.filter((rev) => revisionNumber(rev) < fromNumber);
+      const previous = lower[lower.length - 1]; // nearest older revision (list is ascending)
+      if (!previous) throw new AuthoringError(404, "REVISION_NOT_FOUND");
+
+      const started = await this.deps.events.appendStarted({ key: idempotencyKey, courseId, action: "rollback", requestHash });
+      try {
+        await this.deps.published.writePointer(courseId, { revisionId: previous, idempotency: { key: idempotencyKey, requestHash } });
+        const result = { revisionId: previous };
+        await this.deps.events.appendTerminal(started, "completed", result);
+        return result;
+      } catch (error) {
+        await this.reconcileOne(started).catch(() => {}); // same §6.2 closure as publish
+        // A committed rollback (pointer already under our idempotency) returns
+        // its durable result; only an aborted or still-open terminal rethrows.
+        const terminal = await this.deps.events.latestTerminal(idempotencyKey);
+        if (terminal !== null && terminal.phase === "completed") {
+          return terminal.result as { revisionId: string }; // durable success
+        }
+        throw error;
+      }
+    });
+  }
+
+  async publishedRootForTest(): Promise<string> {
+    return join(this.deps.runtimeRoot, "published");
   }
 }
