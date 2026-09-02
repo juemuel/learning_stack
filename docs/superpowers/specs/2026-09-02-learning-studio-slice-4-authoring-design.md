@@ -1,7 +1,7 @@
 # Learning Studio Slice 4 设计规范（制作与发布闭环）
 
 日期：2026-09-02  
-状态：待最终审批（已纳入 9 项约束、5 项技术修正、正式审阅 5 项阻塞 + 2 项文档修正，以及复审 3 项：基线/指针概念分离、aborted 事件状态、create 并发原子性）
+状态：设计审批通过（已纳入 9 项约束、5 项技术修正、正式审阅 5 项阻塞 + 2 项文档修正、复审 3 项；最终审批通过，进入实施计划编写）
 前置规范：[2026-09-02-learning-studio-design.md](./2026-09-02-learning-studio-design.md)
 
 ## 1. 背景与目标
@@ -58,7 +58,7 @@ interface CourseDraft {
   draftRevision: number;           // 每次保存递增，乐观锁
   createdByIdempotency: { key: string; requestHash: string }; // 建草稿请求的幂等记录，用于启动对账（§6.5）
   baseContentRevisionId: string | null;    // 草稿真正分叉自哪个发布修订；持久化，不因普通读/写/保存/回滚而改变；首次发布成功时更新；显式重设基线时更新（§6.7）
-  expectedPublishedRevisionId: string | null; // 客户端最后看到的 current 指针镜像；每次读草稿时由服务端刷新为 current.json 实际值；只用于发布按钮期间的并发变化防护（§6.3 step 3），不代表基线有效
+  expectedPublishedRevisionId: string | null; // 并发令牌：读取时由服务端按 current.json 在内存中计算并返回，GET 不回写 draft.json；保存时可随草稿落盘仅作参考；只用于发布按钮期间的并发变化防护（§6.3 step 3），不代表基线有效
   updatedAt: string;
 }
 
@@ -189,7 +189,7 @@ interface PublishedLearningCourseSummary {
 ```text
 POST /api/authoring/courses                                  # 三步向导第 3 步：建草稿（Idempotency-Key 持久化幂等；slug 冲突见 §3.3/§6.1）
 GET  /api/authoring/courses                                  # AuthoringCourseSummary[]，每课一行
-GET  /api/authoring/courses/:courseId/draft                  # 读草稿（无草稿 → 404；服务端刷新 expectedPublishedRevisionId 镜像）
+GET  /api/authoring/courses/:courseId/draft                  # 读草稿（无草稿 → 404；服务端按 current.json 在内存中计算 expectedPublishedRevisionId 令牌并返回，**不回写 draft.json**）
 PUT  /api/authoring/courses/:courseId/draft                  # 存草稿（仅 draftRevision 乐观锁；允许发布指针已变化；不触碰 baseContentRevisionId）
 POST /api/authoring/courses/:courseId/draft/mount            # { lessonId, assetId } 挂载旧内容
 DELETE /api/authoring/courses/:courseId/draft/lessons/:lessonId/content   # 卸载
@@ -331,13 +331,13 @@ interface AuthoringCourseSummary {
 两个基线概念职责分开（**不可混用**，否则回滚后的基线冲突会被静默刷新掉）：
 
 - `baseContentRevisionId`：草稿**真正分叉自**哪个发布修订。持久化，普通读/写、保存、回滚一律不变；只在 ①首次发布成功 ②再次发布成功 ③用户显式「以当前版本为新基线」（rebase）时更新。
-- `expectedPublishedRevisionId`：客户端最后看到的 current 指针镜像。派生值，每次读草稿时由服务端刷新为 `current.json` 实际值并返回；**只用于发布按钮期间的并发变化防护**，不代表基线有效。
+- `expectedPublishedRevisionId`：**并发令牌**。读取草稿时由服务端按 `current.json` 在内存中计算并返回（GET 不回写 draft.json）；**只用于发布按钮期间的并发变化防护**，不代表基线有效。
 
 状态转换：
 
 - **首次发布成功后**：`baseContentRevisionId = expectedPublishedRevisionId = 新修订`；`draftRevision` 不变。此后编辑即视为"分叉自该修订"。
 - **修改已发布课程时**：`hasUnpublishedChanges` 是派生值，不落盘：`hasUnpublishedChanges = (草稿 draftRevision) !== (current manifest.draftRevision)`（课程有发布时）；课程从未发布但有草稿 → `true`。
-- **保存草稿（PUT）**：只校验 `draftRevision`（`409 DRAFT_STALE`）；保存/读取刷新 `expectedPublishedRevisionId` 镜像，但**不**触碰 `baseContentRevisionId`——普通保存不得把基线冲突静默刷新掉。
+- **保存草稿（PUT）**：只校验 `draftRevision`（`409 DRAFT_STALE`）；读取时服务端按 `current.json` 在内存中计算 `expectedPublishedRevisionId` 并发令牌并返回（GET 不回写 draft.json），保存时将其随草稿落盘仅作参考；**不**触碰 `baseContentRevisionId`——普通保存不得把基线冲突静默刷新掉。
 - **发布时**：双重检查（§6.3 step 3）——`expectedPublishedRevisionId === current`（并发防护）与 `baseContentRevisionId === current`（基线校验）必须同时成立。
 - **回滚后发布**：`baseContentRevisionId`（旧修订）与 current（回滚后的修订）不一致 → `409 BASELINE_CHANGED`，UI 显示明确冲突；用户显式选择「以当前版本为新基线」（`POST .../draft/rebase`，将 `baseContentRevisionId` 更新为当前修订）或放弃草稿后，才能发布。
 - **发布成功但草稿元数据更新失败**：`expectedPublishedRevisionId` 由下次读草稿自愈；`baseContentRevisionId` 由启动对账按已提交 manifest 修复（§6.5 step 2）。两者都**不会**在普通读/写上静默刷新。发布结果已由指针 + `completed` 事件持久化，无数据丢失。
