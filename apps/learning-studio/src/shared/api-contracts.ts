@@ -55,3 +55,15 @@ export interface ResolvedLegacyAsset {
   absolutePath: string;
   contentType: "text/html; charset=utf-8";
 }
+
+export type AuthoringErrorCode =
+  | "COURSE_ID_TAKEN"
+  | "DRAFT_NOT_FOUND"
+  | "DRAFT_STALE"
+  | "PUBLISHED_CHANGED"
+  | "BASELINE_CHANGED"
+  | "IDEMPOTENCY_KEY_REUSED"
+  | "ASSET_NOT_FOUND"
+  | "LESSON_NOT_FOUND"
+  | "REVISION_NOT_FOUND"
+  | "INVALID_DRAFT";
