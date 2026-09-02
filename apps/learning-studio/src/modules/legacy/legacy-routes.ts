@@ -1,13 +1,11 @@
 import type { FastifyInstance } from "fastify";
 import type { CourseCatalog } from "../../shared/api-contracts.js";
+import { SANDBOX_CSP } from "../../shared/sandbox.js";
 import { LegacyAssetService } from "./legacy-asset-service.js";
 
 export interface LegacyRouteOptions {
   catalog: CourseCatalog;
 }
-
-const SANDBOX_CSP =
-  "sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:";
 
 /**
  * Read-only legacy HTML viewer endpoint. Responses are hard-sandboxed: no scripts,

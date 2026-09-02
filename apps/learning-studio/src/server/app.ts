@@ -4,25 +4,31 @@ import fastifyStatic from "@fastify/static";
 import Fastify, { type FastifyInstance } from "fastify";
 import { registerCatalogRoutes } from "../modules/catalog/catalog-routes.js";
 import { registerLegacyRoutes } from "../modules/legacy/legacy-routes.js";
+import { CourseRegistry } from "../modules/registry/course-registry.js";
+import { registerPublishedLearningRoutes } from "../modules/registry/published-learning-routes.js";
+import { PublishedStore } from "../modules/authoring/published-store.js";
 import type { CourseCatalog } from "../shared/api-contracts.js";
 
 export interface BuildServerOptions {
   catalog: CourseCatalog;
+  /** When set, enables authoring + published-learning routes over this runtime tree. */
+  runtimeRoot?: string;
   logger?: boolean;
-  /**
-   * Root of the built web app (dist/web). When present and containing an
-   * index.html, the server serves the SPA: existing static assets are served
-   * directly and every other non-API GET falls back to index.html so deep
-   * links work. API 404s always stay JSON and never fall through to React.
-   */
   webRoot?: string;
 }
 
 export async function buildServer(options: BuildServerOptions): Promise<FastifyInstance> {
   const app = Fastify({ logger: options.logger ?? false });
   app.get("/api/health", async () => ({ status: "ok" as const }));
-  await registerCatalogRoutes(app, { catalog: options.catalog });
+
+  const registry = options.runtimeRoot ? new CourseRegistry(options.catalog, options.runtimeRoot) : undefined;
+  await registerCatalogRoutes(app, { catalog: options.catalog, registry });
   await registerLegacyRoutes(app, { catalog: options.catalog });
+
+  if (options.runtimeRoot) {
+    const published = new PublishedStore(join(options.runtimeRoot, "published"));
+    await registerPublishedLearningRoutes(app, { published });
+  }
 
   if (options.webRoot) {
     const indexHtml = join(options.webRoot, "index.html");
