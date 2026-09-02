@@ -94,11 +94,12 @@ function createFetchMock(options: { failCourses?: boolean } = {}): FetchMock {
       });
     }
 
-    if (url === "/api/authoring/imports" && method === "POST") {
+    if (url === "/api/authoring/courses" && method === "GET") {
       return jsonResponse({
-        dryRun: true,
-        courses: [JLPT_COURSE, BITCOIN_COURSE],
-        warnings: IMPORT_WARNINGS
+        courses: [
+          { id: JLPT_COURSE.id, title: JLPT_COURSE.title, kind: "legacy", legacy: { importWarningCount: 2 }, hasUnpublishedChanges: false },
+          { id: BITCOIN_COURSE.id, title: BITCOIN_COURSE.title, kind: "legacy", legacy: { importWarningCount: 1 }, hasUnpublishedChanges: false }
+        ]
       });
     }
 
@@ -178,44 +179,18 @@ describe("Learning Studio workspace shell", () => {
     expect(screen.getByText(/沙箱/)).toBeInTheDocument();
   });
 
-  it("switches to the 制作 workspace with a grouped dry-run import report", async () => {
-    const fetchMock = createFetchMock();
-    const user = await renderApp(fetchMock);
+  it("switches to the 制作 workspace with the merged course library", async () => {
+    const user = await renderApp(createFetchMock());
 
     await user.click(screen.getByRole("link", { name: "制作" }));
 
     expect(screen.getByRole("heading", { name: "课程库" })).toBeInTheDocument();
-    const scanButton = screen.getByRole("button", { name: "执行导入扫描（只读预演）" });
-    expect(scanButton).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /继续学习/ })).not.toBeInTheDocument();
-
-    await user.click(scanButton);
-
-    // Summary line with totals, no raw warnings rendered by default.
     await waitFor(() => {
-      expect(screen.getByText(/共发现 2 门课程/)).toBeInTheDocument();
+      expect(screen.getByText("JLPT N5 日语渐进式学习课程")).toBeInTheDocument();
     });
-    expect(screen.getByText(/3 条提醒/)).toBeInTheDocument();
-    expect(screen.getByText(/0 个错误/)).toBeInTheDocument();
-    expect(fetchMock).toHaveBeenCalledWith(
-      "/api/authoring/imports",
-      expect.objectContaining({ method: "POST" })
-    );
-    expect(screen.queryByText(/version-ready/)).not.toBeInTheDocument();
-    expect(screen.queryByText(/was not found/)).not.toBeInTheDocument();
-
-    // Course groups are collapsed; opening one shows Chinese aggregates per problem type.
-    await user.click(screen.getByRole("button", { name: /JLPT N5 日语渐进式学习课程/ }));
-    expect(screen.getByText("缺少旧版页面 × 2")).toBeInTheDocument();
-
-    // Technical details stay hidden until explicitly expanded.
-    expect(screen.queryByText(/docs\/v2_summary\.html/)).not.toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "技术详情" }));
-    expect(screen.getAllByText(/was not found/).length).toBeGreaterThan(0);
-
-    // A second course group aggregates its own problem type.
-    await user.click(screen.getByRole("button", { name: /从零实现一个渐进式区块链/ }));
-    expect(screen.getByText("未知学习状态 × 1")).toBeInTheDocument();
+    expect(screen.getByText(/旧课程 · 2 条导入提醒/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "新建课程" })).toHaveAttribute("href", "/author/courses/new");
+    expect(screen.queryByRole("button", { name: /继续学习/ })).not.toBeInTheDocument();
   });
 
   it("shows a retry action on API failure instead of an empty success state", async () => {

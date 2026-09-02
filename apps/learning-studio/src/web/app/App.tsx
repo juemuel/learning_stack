@@ -1,13 +1,17 @@
 import { BrowserRouter, Navigate, NavLink, Route, Routes } from "react-router-dom";
 import { AuthoringCoursesPage } from "../pages/AuthoringCoursesPage.js";
+import { AuthorRevisionsPage } from "../pages/AuthorRevisionsPage.js";
 import { CourseCatalogPage } from "../pages/CourseCatalogPage.js";
 import { CourseDetailPage } from "../pages/CourseDetailPage.js";
+import { CourseMapEditorPage } from "../pages/CourseMapEditorPage.js";
+import { CreateCourseWizardPage } from "../pages/CreateCourseWizardPage.js";
 import { LegacyLessonPage } from "../pages/LegacyLessonPage.js";
 
 /**
- * Workspace shell: 学习 / 制作. In Slice 1 the Learning workspace only lists
- * imported courses and opens legacy HTML read-only; the Authoring workspace only
- * runs a dry-run import scan. No dashboard statistics or fake learning progress.
+ * Workspace shell: 学习 / 制作. 学习 lists imported courses and opens legacy HTML
+ * read-only; 制作 hosts the merged course library (legacy read-only rows + authored
+ * drafts/published) with routes for the create wizard, map editor, and revision
+ * history. No dashboard statistics or fake learning progress.
  */
 export function App() {
   return (
@@ -29,6 +33,8 @@ export function App() {
             <NavLink to="/learn/courses">课程</NavLink>
             <p className="side-nav-group">制作</p>
             <NavLink to="/author/courses">课程库</NavLink>
+            <NavLink to="/author/revisions">发布记录</NavLink>
+            <span className="side-nav-disabled">AI 任务（Slice 5）</span>
           </nav>
           <main className="content" id="main-content">
             <Routes>
@@ -37,6 +43,9 @@ export function App() {
               <Route path="/learn/courses/:courseId" element={<CourseDetailPage />} />
               <Route path="/learn/courses/:courseId/legacy/:assetId" element={<LegacyLessonPage />} />
               <Route path="/author/courses" element={<AuthoringCoursesPage />} />
+              <Route path="/author/courses/new" element={<CreateCourseWizardPage />} />
+              <Route path="/author/courses/:courseId/map" element={<CourseMapEditorPage />} />
+              <Route path="/author/revisions" element={<AuthorRevisionsPage />} />
               <Route
                 path="*"
                 element={

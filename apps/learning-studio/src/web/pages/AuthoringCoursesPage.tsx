@@ -1,123 +1,82 @@
-import { useCallback, useState } from "react";
-import { createCatalogClient, type CatalogClient } from "../api/catalog-client.js";
-import { warningLabel } from "../status.js";
-import { Collapse } from "../ui/Collapse.js";
-import type { CourseSummary, ImportWarning } from "../../shared/api-contracts.js";
+import { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { createAuthoringClient, type AuthoringClient } from "../api/authoring-client.js";
+import type { AuthoringCourseSummary } from "../../shared/api-contracts.js";
 
-type ScanState =
-  | { phase: "idle" }
-  | { phase: "scanning" }
+type LibraryState =
+  | { phase: "loading" }
   | { phase: "error"; message: string }
-  | { phase: "done"; courses: CourseSummary[]; warnings: ImportWarning[] };
+  | { phase: "done"; courses: AuthoringCourseSummary[] };
 
-function aggregateByCode(warnings: ImportWarning[]): Array<{ code: ImportWarning["code"]; count: number }> {
-  const counts = new Map<ImportWarning["code"], number>();
-  for (const warning of warnings) {
-    counts.set(warning.code, (counts.get(warning.code) ?? 0) + 1);
-  }
-  return [...counts.entries()]
-    .map(([code, count]) => ({ code, count }))
-    .sort((a, b) => b.count - a.count || a.code.localeCompare(b.code));
-}
+export function AuthoringCoursesPage({ client: clientProp }: { client?: AuthoringClient }) {
+  const [client] = useState<AuthoringClient>(() => clientProp ?? createAuthoringClient());
+  const [state, setState] = useState<LibraryState>({ phase: "loading" });
 
-/**
- * Authoring workspace course library for Slice 1: a read-only dry-run import scan
- * that produces a grouped import report (summary -> per-course groups -> per-code
- * aggregates -> expandable technical details). Raw warnings are only rendered
- * inside an explicitly expanded 技术详情 so the default page stays compact.
- */
-export function AuthoringCoursesPage({ client: clientProp }: { client?: CatalogClient }) {
-  const [client] = useState<CatalogClient>(() => clientProp ?? createCatalogClient());
-  const [state, setState] = useState<ScanState>({ phase: "idle" });
-
-  const scan = useCallback(async () => {
-    setState({ phase: "scanning" });
+  const load = useCallback(async () => {
+    setState({ phase: "loading" });
     try {
-      const result = await client.scanImports();
-      setState({ phase: "done", courses: result.courses, warnings: result.warnings });
+      const courses = await client.listCourses();
+      setState({ phase: "done", courses });
     } catch (error) {
       setState({ phase: "error", message: error instanceof Error ? error.message : "未知错误" });
     }
   }, [client]);
 
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  const statusText = (course: AuthoringCourseSummary): string => {
+    if (course.kind === "legacy" && course.legacy) {
+      return course.legacy.importWarningCount > 0
+        ? `旧课程 · ${course.legacy.importWarningCount} 条导入提醒`
+        : "旧课程 · 无导入提醒";
+    }
+    if (course.draft && course.published) {
+      return course.hasUnpublishedChanges
+        ? `已发布 ${course.published.revisionId} · 存在未发布草稿 draftRevision ${course.draft.draftRevision}`
+        : `已发布 ${course.published.revisionId} · 草稿已同步（draftRevision ${course.draft.draftRevision}）`;
+    }
+    if (course.draft) return `未发布 · 草稿 draftRevision ${course.draft.draftRevision}`;
+    return "";
+  };
+
   return (
     <section>
       <h1>课程库</h1>
-      <p className="page-meta">
-        对 data/ 中的现有课程执行只读导入预演（dry-run）：生成导入报告，不修改任何课程文件。
-      </p>
-
+      <p className="page-meta">创建新课程、编辑草稿并发布；旧课程保持只读。</p>
       <p>
-        <button type="button" className="button" onClick={() => void scan()} disabled={state.phase === "scanning"}>
-          {state.phase === "scanning" ? "正在扫描…" : "执行导入扫描（只读预演）"}
-        </button>
+        <Link className="button" to="/author/courses/new">新建课程</Link>
       </p>
 
       {state.phase === "error" && (
         <div className="error-panel" role="alert">
-          <span>导入扫描失败：{state.message}</span>
-          <button type="button" className="button secondary" onClick={() => void scan()}>
-            重试
-          </button>
+          <span>加载失败：{state.message}</span>
+          <button type="button" className="button secondary" onClick={() => void load()}>重试</button>
         </div>
       )}
 
       {state.phase === "done" && (
-        <>
-          <p className="scan-summary" role="status">
-            共发现 {state.courses.length} 门课程 · {state.warnings.length} 条提醒 ·{" "}
-            {state.warnings.filter((warning) => warning.code === "INVALID_STATE_FILE").length} 个错误
-            （只读预演，未写入任何文件）
-          </p>
-
-          <ul className="report-course-list">
-            {state.courses.map((course) => {
-              const courseWarnings = state.warnings.filter((warning) => warning.courseId === course.id);
-              return (
-                <li key={course.id}>
-                  <Collapse
-                    className="report-course"
-                    summary={
-                      <>
-                        <span className="course-title">{course.title}</span>
-                        <span className={courseWarnings.length > 0 ? "report-count" : "report-count ok"}>
-                          {courseWarnings.length > 0 ? `${courseWarnings.length} 条提醒` : "无导入提醒"}
-                        </span>
-                      </>
-                    }
-                  >
-                    {courseWarnings.length === 0 ? (
-                      <p className="muted">该课程导入时未发现问题。</p>
-                    ) : (
-                      <>
-                        <ul className="report-aggregates">
-                          {aggregateByCode(courseWarnings).map(({ code, count }) => (
-                            <li key={code}>
-                              {warningLabel(code)} × {count}
-                            </li>
-                          ))}
-                        </ul>
-                        <Collapse summary="技术详情" className="tech-details">
-                          <ul>
-                            {courseWarnings.map((warning) => (
-                              <li key={`${warning.code}-${warning.path}`}>
-                                <span className="warning-code">{warning.code}</span> {warning.message}{" "}
-                                <code>{warning.path}</code>
-                              </li>
-                            ))}
-                          </ul>
-                        </Collapse>
-                      </>
-                    )}
-                  </Collapse>
-                </li>
-              );
-            })}
-          </ul>
-        </>
+        <ul className="author-course-list">
+          {state.courses.map((course) => (
+            <li key={course.id} className="author-course-row">
+              <div className="author-course-main">
+                <span className="course-title">{course.title}</span>
+                <span className="course-id">{course.id}</span>
+              </div>
+              <p className="author-course-status">{statusText(course)}</p>
+              {course.kind === "authored" && (
+                <p className="author-course-actions">
+                  <Link to={`/author/courses/${course.id}/map`}>编辑地图</Link>
+                  {course.published && <Link to={`/author/revisions?course=${course.id}`}>发布记录</Link>}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
       )}
 
-      <p className="footnote">草稿、审核、发布与 AI 任务在后续切片提供；当前导入仅为只读预演。</p>
+      {state.phase === "loading" && <p role="status">正在加载课程库…</p>}
     </section>
   );
 }
