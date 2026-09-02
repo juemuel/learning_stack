@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
-import type { CourseCatalog } from "../../shared/api-contracts.js";
+import { readFile } from "node:fs/promises";
+import type { CourseCatalog, ResolvedLegacyAsset } from "../../shared/api-contracts.js";
 import type { CreateCourseInput, CourseDraft, IdempotencyEvent } from "../../shared/authoring-contracts.js";
 import { AuthoringError } from "./errors.js";
 import { DraftStore } from "./draft-store.js";
@@ -162,5 +163,110 @@ export class AuthoringService {
         committed ? { draftRevision: draft.draftRevision } : undefined
       );
     }
+  }
+
+  // ---- draft writes ----
+
+  private async commitDraft(draft: CourseDraft): Promise<CourseDraft> {
+    const pointer = await this.deps.published.readPointer(draft.id);
+    const next: CourseDraft = {
+      ...draft,
+      expectedPublishedRevisionId: pointer.revisionId, // informational mirror only
+      draftRevision: draft.draftRevision + 1,
+      updatedAt: new Date().toISOString()
+    };
+    await this.deps.drafts.save(draft.id, next);
+    return next;
+  }
+
+  async saveDraft(courseId: string, expectedDraftRevision: number, body: { title: string; description: string }): Promise<CourseDraft> {
+    return this.deps.lock.withLock(courseId, async () => {
+      const draft = await this.getDraft(courseId);
+      if (draft.draftRevision !== expectedDraftRevision) throw new AuthoringError(409, "DRAFT_STALE");
+      draft.title = body.title;
+      draft.description = body.description;
+      courseDraftSchema.parse(draft);
+      return this.commitDraft(draft);
+    });
+  }
+
+  async saveDraftStructure(courseId: string, expectedDraftRevision: number, modules: CourseDraft["modules"]): Promise<CourseDraft> {
+    return this.deps.lock.withLock(courseId, async () => {
+      const draft = await this.getDraft(courseId);
+      if (draft.draftRevision !== expectedDraftRevision) throw new AuthoringError(409, "DRAFT_STALE");
+      draft.modules = modules;
+      courseDraftSchema.parse(draft);
+      return this.commitDraft(draft);
+    });
+  }
+
+  /** Resolve a catalog asset by id across ALL legacy courses (cross-course mount). */
+  private async resolveAsset(assetId: string): Promise<ResolvedLegacyAsset | null> {
+    const snapshot = await this.deps.catalog.scan();
+    for (const course of snapshot.courses) {
+      const owned =
+        course.legacyAssets.some((asset) => asset.id === assetId) ||
+        course.versions.some((version) => version.legacyAssets.some((asset) => asset.id === assetId));
+      if (owned) {
+        return this.deps.catalog.getLegacyAsset(course.id, assetId);
+      }
+    }
+    return null;
+  }
+
+  async mountContent(courseId: string, lessonId: string, assetId: string, expectedDraftRevision: number): Promise<CourseDraft> {
+    return this.deps.lock.withLock(courseId, async () => {
+      const draft = await this.getDraft(courseId);
+      if (draft.draftRevision !== expectedDraftRevision) throw new AuthoringError(409, "DRAFT_STALE");
+      const lesson = this.findLesson(draft, lessonId);
+      if (!lesson) throw new AuthoringError(404, "LESSON_NOT_FOUND");
+      const asset = await this.resolveAsset(assetId);
+      if (!asset) throw new AuthoringError(404, "ASSET_NOT_FOUND");
+      const html = await readFile(asset.absolutePath, "utf8");
+      await this.deps.drafts.writeLessonFile(courseId, lessonId, html);
+      lesson.content = { type: "legacy-html", assetId, file: `lessons/${lessonId}.html` };
+      return this.commitDraft(draft);
+    });
+  }
+
+  async unmountContent(courseId: string, lessonId: string, expectedDraftRevision: number): Promise<CourseDraft> {
+    return this.deps.lock.withLock(courseId, async () => {
+      const draft = await this.getDraft(courseId);
+      if (draft.draftRevision !== expectedDraftRevision) throw new AuthoringError(409, "DRAFT_STALE");
+      const lesson = this.findLesson(draft, lessonId);
+      if (!lesson) throw new AuthoringError(404, "LESSON_NOT_FOUND");
+      lesson.content = null;
+      await this.deps.drafts.removeLessonFile(courseId, lessonId);
+      return this.commitDraft(draft);
+    });
+  }
+
+  async rebase(courseId: string, expectedDraftRevision: number): Promise<CourseDraft> {
+    return this.deps.lock.withLock(courseId, async () => {
+      const draft = await this.getDraft(courseId);
+      if (draft.draftRevision !== expectedDraftRevision) throw new AuthoringError(409, "DRAFT_STALE");
+      const pointer = await this.deps.published.readPointer(courseId);
+      if (pointer.revisionId !== null) {
+        draft.baseContentRevisionId = pointer.revisionId; // no-op when never published
+      }
+      return this.commitDraft(draft);
+    });
+  }
+
+  async readDraftLessonFile(courseId: string, lessonId: string): Promise<string | null> {
+    return this.deps.drafts.readLessonFile(courseId, lessonId);
+  }
+
+  /** Test helper: write the current pointer directly (also used by Task 12 crash-point tests). */
+  async writePointerForTest(courseId: string, revisionId: string, idempotency?: { key: string; requestHash: string }): Promise<void> {
+    await this.deps.published.writePointer(courseId, { revisionId, idempotency: idempotency ?? null });
+  }
+
+  private findLesson(draft: CourseDraft, lessonId: string): CourseDraft["modules"][number]["lessons"][number] | null {
+    for (const module of draft.modules) {
+      const lesson = module.lessons.find((entry) => entry.id === lessonId);
+      if (lesson) return lesson;
+    }
+    return null;
   }
 }
