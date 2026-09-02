@@ -259,7 +259,10 @@ export class AuthoringService {
       if (draft.draftRevision !== expectedDraftRevision) throw new AuthoringError(409, "DRAFT_STALE");
       draft.title = body.title;
       draft.description = body.description;
-      courseDraftSchema.parse(draft);
+      const saved = courseDraftSchema.safeParse(draft);
+      if (!saved.success) {
+        throw new AuthoringError(400, "INVALID_DRAFT", saved.error.issues.map((issue) => issue.message).join("; "));
+      }
       return this.commitDraft(draft);
     });
   }
@@ -269,7 +272,10 @@ export class AuthoringService {
       const draft = await this.getDraft(courseId);
       if (draft.draftRevision !== expectedDraftRevision) throw new AuthoringError(409, "DRAFT_STALE");
       draft.modules = modules;
-      courseDraftSchema.parse(draft);
+      const saved = courseDraftSchema.safeParse(draft);
+      if (!saved.success) {
+        throw new AuthoringError(400, "INVALID_DRAFT", saved.error.issues.map((issue) => issue.message).join("; "));
+      }
       return this.commitDraft(draft);
     });
   }

@@ -6,6 +6,11 @@ import { registerCatalogRoutes } from "../modules/catalog/catalog-routes.js";
 import { registerLegacyRoutes } from "../modules/legacy/legacy-routes.js";
 import { CourseRegistry } from "../modules/registry/course-registry.js";
 import { registerPublishedLearningRoutes } from "../modules/registry/published-learning-routes.js";
+import { AuthoringService } from "../modules/authoring/authoring-service.js";
+import { registerAuthoringRoutes } from "../modules/authoring/authoring-routes.js";
+import { CourseLock } from "../modules/authoring/course-lock.js";
+import { DraftStore } from "../modules/authoring/draft-store.js";
+import { EventLog } from "../modules/authoring/event-log.js";
 import { PublishedStore } from "../modules/authoring/published-store.js";
 import type { CourseCatalog } from "../shared/api-contracts.js";
 
@@ -27,6 +32,16 @@ export async function buildServer(options: BuildServerOptions): Promise<FastifyI
 
   if (options.runtimeRoot) {
     const published = new PublishedStore(join(options.runtimeRoot, "published"));
+    const service = new AuthoringService({
+      catalog: options.catalog,
+      drafts: new DraftStore(join(options.runtimeRoot, "drafts")),
+      published,
+      events: new EventLog(join(options.runtimeRoot, "authoring", "events.jsonl")),
+      lock: new CourseLock(),
+      runtimeRoot: options.runtimeRoot
+    });
+    await service.startupRecovery();
+    await registerAuthoringRoutes(app, service);
     await registerPublishedLearningRoutes(app, { published });
   }
 
