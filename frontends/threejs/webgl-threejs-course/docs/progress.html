@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebGL 与 Three.js 渐进式学习课程 - Learning Progress</title>
+  <style>
+    :root {
+      --bg: #f7f8fb;
+      --panel: #ffffff;
+      --text: #17202a;
+      --muted: #667085;
+      --line: #d9dee7;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --ready: #1d4ed8;
+      --todo: #64748b;
+      --risk: #b45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    header {
+      padding: 32px max(24px, calc((100vw - 1120px) / 2));
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+    }
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: 24px auto 48px;
+      display: grid;
+      gap: 20px;
+    }
+    h1, h2, h3 { margin: 0 0 12px; line-height: 1.25; }
+    p { margin: 0 0 12px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .meta, .muted { color: var(--muted); }
+    .command-help {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+      cursor: help;
+    }
+    .command-help::before {
+      content: "?";
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .command-help .command-popover {
+      position: absolute;
+      z-index: 10;
+      top: calc(100% + 8px);
+      left: 0;
+      width: min(460px, calc(100vw - 40px));
+      padding: 14px;
+      background: #111827;
+      color: #f9fafb;
+      border-radius: 8px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+    }
+    .command-help:hover .command-popover,
+    .command-help:focus-within .command-popover {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .command-help code {
+      color: #bfdbfe;
+      font-family: "Cascadia Code", Consolas, monospace;
+      white-space: nowrap;
+    }
+    .command-help ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+    .command-help li { margin: 4px 0; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat, .panel, .version {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .stat strong {
+      display: block;
+      font-size: 28px;
+      line-height: 1.1;
+    }
+    .progress-bar {
+      height: 12px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      background: var(--accent);
+    }
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+    .version {
+      display: grid;
+      gap: 8px;
+    }
+    .version.ready {
+      border-color: #93c5fd;
+      background: #eff6ff;
+    }
+    .status {
+      width: fit-content;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: #eef2f7;
+      color: var(--todo);
+    }
+    .ready .status {
+      background: var(--accent-soft);
+      color: var(--ready);
+    }
+    .risk {
+      width: fit-content;
+      color: var(--risk);
+      font-size: 13px;
+      font-weight: 650;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #eef2f7;
+      color: #344054;
+      font-size: 13px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f1f5f9; }
+    code {
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 0.95em;
+    }
+    @media (max-width: 760px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      header { padding: 24px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="meta">@webgl-threejs · frontends/threejs/webgl-threejs-course · updated 2026-06-16</p>
+    <h1>WebGL 与 Three.js 渐进式学习课程</h1>
+    <div class="command-help" tabindex="0" aria-label="Course command help">
+      课程指令
+      <div class="command-popover" role="tooltip">
+        <strong>常用语义化指令</strong>
+        <ul>
+          <li><code>/course review-outline @webgl-threejs</code> 评审大纲</li>
+          <li><code>/course approve-outline @webgl-threejs</code> 确认大纲</li>
+          <li><code>/course teach vN @webgl-threejs</code> 开始某版本教学</li>
+          <li><code>/course continue @webgl-threejs</code> 继续当前小步</li>
+          <li><code>/course complete-version vN @webgl-threejs</code> 生成记录并进入复习</li>
+          <li><code>/course recall vN @webgl-threejs</code> 闭卷回忆检查</li>
+          <li><code>/course mark-mastered vN @webgl-threejs</code> 标记掌握</li>
+          <li><code>/course show-progress @webgl-threejs</code> 刷新进度页</li>
+        </ul>
+      </div>
+    </div>
+    <p>从 WebGL 底层渲染管线、GLSL、MVP 矩阵、纹理和光照开始，逐步过渡到 Three.js 场景、材质、光源、粒子、后期处理，再进入 WebGPU、TSL、性能优化和完整数字孪生项目。</p>
+  </header>
+
+  <main>
+    <section class="stats" aria-label="Course stats">
+      <div class="stat"><strong>0</strong><span>completed</span></div>
+      <div class="stat"><strong>22</strong><span>versions</span></div>
+      <div class="stat"><strong>v1</strong><span>current version</span></div>
+      <div class="stat"><strong>0%</strong><span>progress</span></div>
+    </section>
+
+    <section class="panel">
+      <h2>Progress</h2>
+      <p class="muted">Teaching v1. Continue with: <code>/course continue @webgl-threejs</code></p>
+      <div class="progress-bar" aria-label="Progress"><span></span></div>
+    </section>
+
+    <section class="panel">
+      <h2>Version Roadmap</h2>
+      <div class="roadmap">
+        <article class="version ready"><h3>v1 · 导学、环境与 3D 坐标</h3><span class="status">teaching</span><p>搭建环境，理解坐标系、向量和矩阵的最小必要知识。</p></article>
+        <article class="version"><h3>v2 · WebGL 最小三角形</h3><span class="status">planned</span><p>用 WebGL 上下文、shader、buffer 和 draw call 画出三角形。</p></article>
+        <article class="version"><h3>v3 · 图形渲染管线</h3><span class="status">planned</span><p>理解顶点处理、裁剪、光栅化、片元处理和 gl_Position。</p></article>
+        <article class="version"><h3>v4 · GLSL ES 基础</h3><span class="status">planned</span><p>掌握 attribute、uniform、varying 与 ShaderMaterial。</p><span class="risk">Risk: shader syntax and data flow</span></article>
+        <article class="version"><h3>v5 · 多物体绘制与动画</h3><span class="status">planned</span><p>理解多物体绘制、requestAnimationFrame 和 TRS 变换。</p></article>
+        <article class="version"><h3>v6 · 颜色与纹理</h3><span class="status">planned</span><p>掌握 UV、采样、过滤、环绕和纹理调试。</p><span class="risk">Risk: texture loading and sampling</span></article>
+        <article class="version"><h3>v7 · MVP 与相机</h3><span class="status">planned</span><p>手写模型、视图、投影矩阵和基础相机。</p><span class="risk">Risk: matrix order and camera position</span></article>
+        <article class="version"><h3>v8 · 手写光照</h3><span class="status">planned</span><p>实现 Phong 光照，理解法线和法线矩阵。</p><span class="risk">Risk: normal transform</span></article>
+        <article class="version"><h3>v9 · Three.js 场景树</h3><span class="status">planned</span><p>理解 Scene、Camera、Renderer、Mesh、Geometry、Material、Light。</p></article>
+        <article class="version"><h3>v10 · 几何体与 BufferGeometry</h3><span class="status">planned</span><p>从 WebGL buffer 迁移到 Three.js 几何体模型。</p></article>
+        <article class="version"><h3>v11 · 光源与阴影</h3><span class="status">planned</span><p>掌握光源类型、阴影映射和性能风险。</p><span class="risk">Risk: shadow quality and performance</span></article>
+        <article class="version"><h3>v12 · 材质系统与 PBR</h3><span class="status">planned</span><p>理解常见材质和 PBR 参数。</p></article>
+        <article class="version"><h3>v13 · 纹理高级应用</h3><span class="status">planned</span><p>组合多种贴图并了解 KTX2、CanvasTexture、VideoTexture。</p><span class="risk">Risk: asset formats and color space</span></article>
+        <article class="version"><h3>v14 · 控制器与动画</h3><span class="status">planned</span><p>使用控制器、Clock delta 和 Tween 完成动画。</p></article>
+        <article class="version"><h3>v15 · 粒子系统</h3><span class="status">planned</span><p>实现 Shader 粒子和交互式星云。</p><span class="risk">Risk: buffer updates and GPU cost</span></article>
+        <article class="version"><h3>v16 · 雾、阴影与后期</h3><span class="status">planned</span><p>使用雾、EffectComposer、Bloom、景深和颜色校正。</p><span class="risk">Risk: postprocessing pipeline</span></article>
+        <article class="version"><h3>v17 · WebGPU 渲染器入门</h3><span class="status">planned</span><p>理解 WebGPU、WebGPURenderer、兼容性和降级。</p><span class="risk">Risk: fast-moving API</span></article>
+        <article class="version"><h3>v18 · TSL 与节点材质</h3><span class="status">planned</span><p>用 TSL / Node Material 实现呼吸发光材质。</p><span class="risk">Risk: fast-moving API</span></article>
+        <article class="version"><h3>v19 · 高性能场景优化</h3><span class="status">planned</span><p>使用 InstancedMesh、LOD、剔除和性能分析。</p><span class="risk">Risk: profiling and trade-offs</span></article>
+        <article class="version"><h3>v20 · 智慧城市数字孪生项目</h3><span class="status">planned</span><p>整合 glTF、粒子交通、点击信息、镜头漫游和性能调优。</p><span class="risk">Risk: integration complexity</span></article>
+        <article class="version"><h3>v21 · 数学与调试番外</h3><span class="status">planned</span><p>深入四元数、Raycaster、曲线动画和黑屏诊断。</p><span class="risk">Risk: abstract math concepts</span></article>
+        <article class="version"><h3>v22 · AI 辅助学习工作流</h3><span class="status">planned</span><p>用 AI 辅助 Demo、错误解释、概念图解、性能分析和版本跟踪。</p></article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Knowledge Map</h2>
+      <div class="tags">
+        <span class="tag">WebGL</span><span class="tag">GLSL ES</span><span class="tag">渲染管线</span><span class="tag">MVP</span><span class="tag">纹理</span><span class="tag">光照</span><span class="tag">Three.js</span><span class="tag">Scene Graph</span><span class="tag">Geometry</span><span class="tag">Material</span><span class="tag">PBR</span><span class="tag">Particle</span><span class="tag">Postprocessing</span><span class="tag">WebGPU</span><span class="tag">TSL</span><span class="tag">Performance</span><span class="tag">Digital Twin</span><span class="tag">AI Workflow</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Learning Records</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Version</th>
+            <th>Teaching</th>
+            <th>Summary</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>v1</td><td>docs/v1_learn.md</td><td>docs/v1_summary.md</td><td>teaching</td></tr>
+          <tr><td>v2-v22</td><td colspan="2">Version records will be created when each version is taught and completed.</td><td>planned</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
