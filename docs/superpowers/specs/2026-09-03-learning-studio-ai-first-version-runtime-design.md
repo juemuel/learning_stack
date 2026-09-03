@@ -1,7 +1,7 @@
 # Learning Studio AI-First Version Runtime 设计规范（架构纠偏）
 
 日期：2026-09-03
-状态：草稿 v3（2026-09-03 第二轮复审收口后修订，待最终审批）
+状态：草稿 v4（2026-09-03 第三轮协议闭合收口后修订，待最终审批）
 前置规范（部分条款被本规范取代，逐条见 §13）：
 - [2026-09-02-learning-studio-design.md](./2026-09-02-learning-studio-design.md)（旧总规范）
 - [2026-09-02-learning-studio-slice-4-authoring-design.md](./2026-09-02-learning-studio-slice-4-authoring-design.md)（Slice 4 制作与发布规范）
@@ -222,8 +222,10 @@ VersionBlueprint **不得**携带：Activity 标题、Activity 数量、题目�
 
 激活是一个事件化的 durable mutation，与生成提交共用同一套「事件日志 → 持久化 → 对账」原语（§9.5）：
 
-- 事件序列：`started`（记录 `eventId / key / requestHash / 目标 syllabusRevisionId`）→ **durable mutation**（新大纲 rev-N 包落盘 + `current.json` 指针原子更新）→ `completed`（或 `aborted`）。
-- **指针已更新、completed 未写（崩溃窗口）**：启动对账读取 `current.json` 与对应 rev-N 大纲包；包存在且完整 → 补写 `completed`；同 key 重试**返回原激活结果**（幂等，不重复激活、不报 5xx）。
+- 事件序列：`started`（记录 `eventId / key / requestHash / targetSyllabusRevisionId`）→ **durable mutation**（新大纲 rev-N 包落盘 + `current.json` 指针原子更新）→ `completed`（或 `aborted`）。
+- **激活结果与事件唯一绑定（activation identity）**：rev-N 大纲包 **manifest** 与 `current.json` 指针**都记录同一组身份**——`eventId + key + requestHash + targetSyllabusRevisionId`。单凭「指针存在 + 大纲包存在」不能证明二者属于本次 `started` 事件，必须三元对账（§9.5 同款判定）。
+- **指针已更新、completed 未写（崩溃窗口）**：启动对账同时读取 events.jsonl 的 `started` 事件、`rev-N/` 大纲包 manifest、`current.json`——三者的 `eventId/key/requestHash` **全部一致**、大纲包完整、且指针确实指向 `targetSyllabusRevisionId` → 才补写 `completed`；同 key 重试**返回原激活结果**（幂等，不重复激活、不报 5xx）。
+- **身份不匹配（含目标 revision 相同但 eventId 或 requestHash 不同）或完整性失败** → 保持 `started` / 隔离（quarantine），**不补 completed、不重复激活**，交由运维依事件日志裁决（§15 有该反例测试）。
 - durable mutation 完成前崩溃：无已提交状态；清理后写 `aborted`，原大纲保持有效。
 - `current.json` 只能通过原子替换更新，指针绝不指向不存在的大纲包——大纲包写入失败时保持 `started`（对账可判定），不产生半激活的可见状态。
 
@@ -324,6 +326,7 @@ interface Activity {
 
 - kind 建议首批（沿用旧总规范 §6.2 的 Activity 语义，非卡片）：`orientation`、`concept`、`vocabulary`、`dialogue`、`formula`、`case`、`experiment`、`summary`，并允许按学科注册扩展 kind。
 - 完成规则：`required-questions-correct`（默认 = 该 Activity 全部 `required` binding 判对）、`content-read`（读到末尾一次「继续」）、`review-checkpoint`（明确检查点操作）。可选题不阻塞完成（§7.6）。
+- **completionRule 与 binding 自洽**：含 `required: true` binding 的 Activity 必须 `completionRule: "required-questions-correct"`；`content-read` / `review-checkpoint` 只能挂可选题（无 `required` binding）。违规由质量门检查 2 拦下（§7.5/§9.8#2）。
 - **MVP：Activity 不设 required/optional 字段**——Version 内**所有 Activity 都参与完成**；Version 完成 = 全部 Activity 的 completionRule 达标（§8.2）。「必做/可做」只发生在 binding/题目粒度（§7.5）。
 
 ### 7.3 ContentBlock（语义内容块）
@@ -340,33 +343,42 @@ interface Activity {
 - 块**不含**页面 CSS/布局决定；布局由「布局预设 + 主题令牌」（§10）在渲染层决定。
 - legacy 无法结构化的页面只允许走 sandbox `legacy-html` 只读渲染器（§12），不得成为新课程主内容形态。
 
-### 7.4 Question（封闭联合类型；语义独立、随快照留存）
+### 7.4 Question（QuestionCommon & QuestionVariant；语义独立、随快照留存）
 
 Question 在**语义上独立**（有稳定 `questionId`、可跨用途复用），在**物理上随快照留存**（MVP：`questions.json` 与快照一体，§14.2）。QuestionBinding 引用**本快照内**的 questionId；复习引用 = `sourceSnapshotId + questionId`。集中题库未来可以是可重建索引，不是权威数据源。
 
-Question 是**按题型区分的封闭联合类型**：判定所需载荷随题型闭合，不设自由 `answer` 字段。
+Question 是**封闭判别联合**：`QuestionCommon & QuestionVariant`——公共字段进入 `QuestionCommon`、成为类型的一部分，题型专属判定载荷闭合在 `QuestionVariant`，不设自由 `answer` 字段。
 
 ```ts
-type Question =
-  | { type: "single-choice";    id: string; prompt: string;
-      choices: { id: string; text: string }[]; correctChoiceId: string }
-  | { type: "multiple-choice";  id: string; prompt: string;
-      choices: { id: string; text: string }[]; correctChoiceIds: string[] }
+interface QuestionCommon {
+  id: string;                    // 语义独立 questionId
+  prompt: string;
+  feedback: { correct: string; incorrect: string };
+  knowledgePointIds: string[];   // 仅标签，不驱动调度（§8.4）
+  reviewable: boolean;           // 是否可进入复习轨复用
+}
+
+type QuestionVariant =
+  | { type: "single-choice";   choices: { id: string; text: string }[]; correctChoiceId: string }
+  | { type: "multiple-choice"; choices: { id: string; text: string }[]; correctChoiceIds: string[] }
       // 判定：所选集合与正确集合全等
-  | { type: "short-answer";     id: string; prompt: string;
-      accepted: { normalize: "trim" | "trim-lower" | "none"; values: string[] } }
-  | { type: "self-check";       id: string; prompt: string; rubric: string[] }
-  | { type: "recall-prompt";    id: string; prompt: string; hints: string[] };
+  | { type: "short-answer";    accepted: { normalize: "trim" | "trim-lower" | "none"; values: string[] };
+      aiEnhanceFeedback: boolean }
+      // false = 纯 rule；true = 允许在该次 rule 判定结果之上追加 AI 结构化反馈
+  | { type: "self-check";      rubric: string[] }
+  | { type: "recall-prompt";   hints: string[] };
+
+type Question = QuestionCommon & QuestionVariant;
 ```
 
-各分支共享 `feedback: { correct: string; incorrect: string }`、`knowledgePointIds: string[]`（仅标签，不驱动调度，§8.4）、`reviewable: boolean`。答案与判定载荷只在服务端判定与保存（§14.4）。
+`feedback / knowledgePointIds / reviewable` 是 **`QuestionCommon` 类型的一部分**，不是游离的旁路字段。答案与判定载荷只在服务端判定与保存（§14.4）。
 
 - **判定策略与题型绑定**（旧 `evaluationPolicy` 三值的落地，由题型推导、不再保留独立字段，避免字段与类型矛盾）：
   - 客观题（single/multiple）→ `rule`，确定性判定。
-  - short-answer → `rule`（模型答案归一匹配）；可声明 `ai-assisted` 增强——**rule 判定为基线，AI 只作结构化反馈增强，绝不成为唯一完成条件**，AI 不可用也不阻塞判定。
+  - short-answer → `rule`（模型答案归一匹配）为**基线判定**；`aiEnhanceFeedback: false` 时全程纯 rule；`true` 时允许 AI 只作**结构化反馈增强**——绝不成为完成条件，AI 不可用时回落 rule 结果、仅省略 AI 反馈，不阻塞判定。
   - self-check / recall-prompt → `self-check`（学习者自评）。
   全程不存在「必须等待 AI 才能判定」的形态。
-- **必做约束**：`required` binding（§7.5）只能挂 `rule` 判定的题——必做题必须有**确定性完成结果**；`self-check`/`recall-prompt` 只能作可选题或复习轨题目。AI 结构化反馈不改写学习者历史答案、不改变 rule 判定结果。
+- **必做约束**：`required` binding（§7.5）只能挂 `rule` 判定的题——必做题必须有**确定性完成结果**；short-answer 无论是否开启 `aiEnhanceFeedback`，基线判定恒为 rule，可作必做题；`self-check`/`recall-prompt` 只能作可选题或复习轨题目。AI 结构化反馈不改写学习者历史答案、不改变 rule 判定结果。
 - 掌握/复习复用依赖 `sourceSnapshotId + questionId`，使复习可从任意来源快照复用原题。
 
 ### 7.5 QuestionBinding
@@ -382,7 +394,7 @@ interface QuestionBinding {
 ```
 
 - 一个 binding 恰好绑定**一道题**：**不存在 `min-correct`/`total` 之类的单题聚合规则**。`required-questions-correct` 的 Activity 完成条件 = 其全部 `required` binding 判对；若未来需要「N 题答对 M 道」式聚合，聚合属于 Activity 完成规则（§7.2），不回落到单题 binding（MVP 不实现）。
-- `required: true` 的 binding 只能引用 `rule` 判定的题（§7.4）；`self-check`/`recall-prompt` 只作可选题或复习轨题目。
+- `required: true` 的 binding 只能引用 `rule` 判定的题（§7.4）；`self-check`/`recall-prompt` 只作可选题或复习轨题目。**Activity 完成规则与 binding 自洽**：含 `required` binding 的 Activity 必须 `completionRule: "required-questions-correct"`；`content-read`/`review-checkpoint` 的 Activity 只能挂可选题（§7.2/§9.8#2）。
 - 呈现规则：默认 `activity-end` —— 先完成讲解/示例/小结，再进入绑定题。**必做题不得放在桌面侧栏**；右栏只承载目录、进度、笔记、AI 助教。
 - `anchorBlockId`（字段统一名）只用于需要立即回忆的微型题（假名辨认、公式代入、代码输出判断），必须指向所属 Activity 内已存在的 `contentBlock.blockId`（质量门检查引用闭合，§9.8）。
 - 题目的判分、反馈与 attempt 记录只发生在服务端（§14.4）；不依赖前端隐藏答案字段。
@@ -441,7 +453,7 @@ interface LearningSession {
 
 - 创建 LearningSession 时固定 `generatedVersionSnapshotId`；同一会话的内容读取、作答、Activity 完成、断点恢复都使用该快照，不静默切换到其他快照/新大纲。
 - **归属校验**：attempt / activity complete / version complete 请求都必须携带 `learningSessionId`；服务端从会话解析并校验 session → snapshot → activity → binding 归属一致，拒绝跨快照/跨 Activity 提交（§14.4）。
-- **会话创建的服务端校验**：`POST /learning/sessions` 时服务端校验请求快照属于当前大纲（`metadata.syllabusRevisionId` = 课程当前激活修订；MVP 单一修订线）且该 Version 已解锁（首个版本，或上一版本主线已完成）；并发重复创建 → **幂等恢复已有进行中会话**，不产生双会话（§14.3）。
+- **会话创建的服务端校验**：`POST /learning/sessions` 时服务端一并校验——请求快照属于当前大纲（`metadata.syllabusRevisionId` = 课程当前激活修订；MVP 单一修订线）；目标是**当前最早未完成（或进行中断点）的 Version**（§6.1 主线目标）；该 Version **尚未 completed**（已完成 Version 只能经复习/历史入口进入，§8.4）；同一学习者 + snapshot + mainline 下**最多一个未结束会话**，以 SQLite **唯一约束兜底并发**。并发/幂等键重复创建 → **幂等恢复已有进行中会话**，不产生双会话（§14.3）。
 - 中途退出：恢复到最后一次 Activity（`lastActivityId` 优先于快照顶部）。
 
 ### 8.4 ReviewSession 与 ReviewItem（复习行为记录）
@@ -487,24 +499,29 @@ interface ReviewSession {
 
 - 一个 VersionBlueprint 的生成是**整版一次**的：一次 `generate(context)` 产出该 Version 全部 Activities 与 Questions，随后整体通过 Schema 校验与机器质量门（§9.8）再整体落盘。第一版不做 Activity 分批生成。
 - 生成以**异步任务**运行：`POST …/generation` → `202 Accepted` + `jobId`。**Job 记录必须先持久化（`queued`）再返回 202**——202 只可能发出在 Job 已可见之后。
-- **一组身份在操作全生命周期绑定**，Job 记录、`started` 事件与快照 `manifest.json` **三方记录同一组绑定**（§9.2/§9.5）：
+- **两组身份，寿命不同**：
+  - **Job 级身份全生命周期稳定**：`jobId`（API/运行标识：202 返回、状态查询、retry 寻址）与 `businessIdentity`（`courseId + syllabusRevisionId + versionBlueprintId`）在 Job 一生中不变；Job 不换业务身份。
+  - **Attempt 级身份每次执行新生成**：Job 的**每次执行 attempt** 有递增 `attemptNo` 与**新 `eventId`**（该 attempt `started` 事件的标识；activate 与 generation 共用事件谱系，§5.7）。Job 记录按 attempt 追加绑定与结果，**不覆盖**历史 attempt。
 
   | 身份 | 角色 |
   |---|---|
-  | `jobId` | 任务的 API/运行标识（202 返回、状态查询、retry 寻址） |
-  | `eventId` | 事件日志中该操作 `started` 事件的标识（activate 与 generation 共用事件谱系，§5.7） |
-  | `idempotencyKey` | 客户端幂等键（缺省服务端生成并随 202 返回） |
-  | `businessIdentity` | `courseId + syllabusRevisionId + versionBlueprintId` |
+  | `jobId` | Job 生命周期 API 标识（稳定；202 返回、状态查询、retry 寻址） |
+  | `businessIdentity` | `courseId + syllabusRevisionId + versionBlueprintId`（稳定） |
+  | `jobIdempotencyKey` | **标识 Job 的创建**：原 generate 请求幂等键；同键同体重放返回原 Job 与当前状态，同键异请求体 → `409`（§9.5） |
+  | `attemptNo` / `eventId` | 每次执行 attempt 的序号与该 attempt 的 `started` 事件标识（每次 retry 递增 attemptNo、新 eventId） |
 
 - Job 状态机（**MVP 无用户取消**）：
 
   ```text
-  queued -> running -> succeeded | failed
+  queued -> running -> succeeded | failed | recovery-required
+  failed(retryable) --显式 retry--> queued -> running
   ```
 
-  不存在 `cancelled`；取消能力未来需要时再引入（届时补充取消端点及其与 rename 的竞争规则）。`failed` 携带结构化 `errorCode`：`AI_UNAVAILABLE` / `SCHEMA_FAILED` / `QUALITY_GATE_FAILED` / `ID_CONFLICT` / `SYLLABUS_CHANGED`。任务记录输入摘要、模型配置、结果位置、错误与重试次数，不记录密钥。
-- **retry 语义**：`…/generation-jobs/:jobId/retry` **恢复原 Job**（同一 `jobId`、同一幂等键重放），**不创建新 Job**；仅在业务身份仍有效（无已留存快照且大纲未变）时允许。大纲已变时原 Job 保持 `failed(SYLLABUS_CHANGED)`，用户只能基于新大纲发起新业务身份 → 新 Job 的生成。
-- **202 之后的大纲变化不是迟到的 HTTP 409**：任务在最终提交的锁内重核（§9.2）发现 `current.syllabusRevisionId` 与业务身份不一致 → 丢弃临时包，Job 置 `failed`，`errorCode=SYLLABUS_CHANGED`，客户端经任务状态查询可见（§9.5）。
+  不存在 `cancelled`；取消能力未来需要时再引入（届时补充取消端点及其与 rename 的竞争规则）。`failed` 携带结构化 `errorCode` 与 `retryable` 标志：`AI_UNAVAILABLE` / `SCHEMA_FAILED` / `QUALITY_GATE_FAILED` / `ID_CONFLICT` / `SYLLABUS_CHANGED`（retryable）。**`recovery-required` 是终态**——对账无法安全恢复（started 未决、quarantine 或 unknown）时的落点，**拒绝 retry、绝不再次生成**，以事件日志人工裁决。每次 attempt 记录输入摘要、模型配置、结果位置与错误，不记录密钥。
+- **重启恢复**：`queued` Job 重启后**自动继续调度**；`running` Job 由事件/manifest 对账裁决成 `succeeded`/`failed`/`recovery-required`（§9.5）。
+- **retry 语义（新 attempt，非重放）**：`…/generation-jobs/:jobId/retry` **恢复原 Job**（同一 `jobId`/`businessIdentity`，attemptNo+1、新 eventId），**不创建新 Job**；**retry 请求使用自己的幂等键**，不用原 generate 键重放（避免与「同键异请求体 → 409」冲突、避免两个 attempt 争同一 eventId）。仅当 (a) 已确认**无 durable mutation**（无 manifest / 无已提交状态）、(b) 事件已 `aborted`、或 (c) `failed(retryable)`（AI/SCHEMA/质量门等机器判定失败）时允许 retry；`recovery-required` 一律拒绝。业务身份仍有效（无已留存快照且大纲未变）才允许 retry；大纲已变时原 Job 保持 `failed(SYLLABUS_CHANGED)`，用户只能基于新大纲发起新业务身份 → 新 Job 的生成。
+- **manifest 绑定成功 attempt**：快照 `manifest.json` 记录**最终成功那次 attempt** 的 `attemptNo + eventId` 与同组 `key / requestHash / businessIdentity`（§9.2/§9.5），不是「第一次 started 的 eventId」。
+- **202 之后的大纲变化不是迟到的 HTTP 409**：任务在最终提交的锁内重核（§9.2）发现 `current.syllabusRevisionId` 与业务身份不一致 → 丢弃临时包，Job 置 `failed(SYLLABUS_CHANGED)`，客户端经任务状态查询可见（§9.5）。
 
 ### 9.2 成功持久化（锁内提交、原子落盘、事件身份）
 
@@ -514,7 +531,7 @@ interface ReviewSession {
   3. 重核不一致 → **丢弃临时包**，Job 置 `failed`，`errorCode=SYLLABUS_CHANGED`（§9.5）；
   4. 一致 → GeneratedVersionSnapshot **整体原子落盘**（临时目录写入 → 原子改名；复用 §12 保留的不可变快照模式）；
   5. 释放锁。
-- **事件身份贯通**：任务 `started` 事件保存 `eventId / key / requestHash / businessIdentity`；快照 `manifest.json` **显式写入与 started 相同的 `eventId`**，连同同组 `key / requestHash / businessIdentity`。这是崩溃恢复的判定证据，**但不是充分证据**——是否补写 `completed` 还需通过完整性校验（§9.5）。
+- **事件身份贯通（成功 attempt 绑定）**：本次成功 attempt 的 `started` 事件保存 `attemptNo / eventId / key / requestHash / businessIdentity`；快照 `manifest.json` **显式写入该成功 attempt 的 `attemptNo + eventId`**，连同同组 `key / requestHash / businessIdentity`。这是崩溃恢复的判定证据，**但不是充分证据**——是否补写 `completed` 还需通过完整性校验（§9.5）。
 - 未整体落盘前，任何版本都不算已生成。
 
 ### 9.3 不重复生成与不可覆盖（MVP 留存语义）
@@ -529,19 +546,19 @@ interface ReviewSession {
 
 ### 9.5 失败处理、幂等与崩溃恢复闭环（统一 activate 与 generation）
 
-- **统一事件化 durable mutation**：syllabus activate（§5.7）与 generation commit（本小节）共用同一原语——`started` 事件（含 `eventId / key / requestHash / businessIdentity`）→ durable mutation（大纲指针原子更新 / 快照 rename）→ `completed | aborted`；启动对账据此裁决。重启后所有 `running` Job 由事件/manifest 对账成 `succeeded` 或 `failed`（含 `SYLLABUS_CHANGED`），不存在悬空 `running`。
+- **统一事件化 durable mutation**：syllabus activate（§5.7）与 generation commit（本小节）共用同一原语——attempt `started` 事件（含该 attempt 的 `attemptNo + eventId` 与 `key / requestHash / businessIdentity`）→ durable mutation（大纲指针原子更新 / 快照 rename）→ `completed | aborted`；启动对账据此裁决。重启后 `running` Job 由事件/manifest 对账成 `succeeded`/`failed`/`recovery-required`，`queued` Job **自动继续调度**——不存在悬空 `running`、也不丢弃排队任务。
 - **生成失败不留半成品**：进程中断/超时只留下可识别、可清理的临时态（临时目录 + 启动清理复用），不产生可见的「半个 Version」。
 - **崩溃窗口闭环**（rename 之后、completed 之前崩溃必须有证据可判）：
-  1. `started` 事件保存 `eventId / key / requestHash / businessIdentity`；Job 记录同步保存同组绑定（§9.1）；
-  2. 快照 `manifest.json` 写入与 started **相同的 `eventId`** 及同组 `key / requestHash / businessIdentity`；
-  3. **rename 后崩溃**：启动对账读 manifest——`eventId/key/requestHash/businessIdentity` **全部匹配**，**且**目录身份、文件清单、sha256、引用完整性（`questionId`/`anchorBlockId` 引用与 QA 一致性）校验通过 → 才补写 `completed` 并重放快照结果；**仅凭「manifest 存在」不判成功**；
-  4. **manifest 校验不通过**（身份不符或完整性失败）→ 快照隔离（quarantine），任务保持 `started`，绝不补写 completed、也绝不自动重生成，交由运维依事件日志裁决；
-  5. **未提交**（无 manifest / 仅临时目录残留）：清理临时目录后写 `aborted`；
-  6. **状态未知**（对账无法判定）：保持 `started`，不重生成；以事件日志为准人工裁决；
-  7. **同 key 异请求体** → `409 IDEMPOTENCY_KEY_REUSED`；
+  1. 每次执行 attempt 先持久化 `started` 事件（新 `attemptNo + eventId`），Job 记录同步追加该 attempt 绑定（§9.1），再执行；
+  2. 快照 `manifest.json` 写入**本次成功 attempt 的 `attemptNo + eventId`** 及同组 `key / requestHash / businessIdentity`；
+  3. **rename 后崩溃**：启动对账读 manifest，与**该 Job 最近一次 attempt** 的 `attemptNo/eventId/key/requestHash/businessIdentity` **全部匹配**，**且**目录身份、文件清单、sha256、引用完整性（`questionId`/`anchorBlockId` 引用与 QA 一致性）校验通过 → 才补写 `completed` 并重放快照结果；**仅凭「manifest 存在」不判成功**；
+  4. **manifest 校验不通过**（身份不符或完整性失败）→ 快照隔离（quarantine），Job 置 **`recovery-required`**，绝不补写 completed、**拒绝 retry、绝不自动重生成**，交由运维依事件日志裁决；
+  5. **未提交**（无 manifest / 仅临时目录残留）：清理临时目录后该 attempt 写 `aborted`，Job 回落 `failed(retryable)` 供显式 retry；
+  6. **状态未知**（对账无法判定）：Job 置 **`recovery-required`**，不重生成；以事件日志为准人工裁决；
+  7. **generate 同键同体** → 返回原 Job 与当前状态（不新建）；**同键异请求体** → `409 IDEMPOTENCY_KEY_REUSED`；retry 请求用自己的幂等键（§9.1）；
   8. **不同 key、相同业务身份**也只能产生一个快照（课程级 + 业务身份级锁串行化，后到者重放或返回在途 Job）。
-- **机器校验失败**：先做确定性自动修复。**ID 冲突不得静默重排**——若自动修复会改动 id 或引用，必须同步重写全部引用并**重新跑完整质量门**（§9.8），否则判失败（`SCHEMA_FAILED`/`ID_CONFLICT`）并让模型有限重试（≤2 次，新的生成请求）；达到上限后进入受控失败态，不推进主线。
-- **AI 不可用**：任务 `failed(AI_UNAVAILABLE)` 并记录错误；学习端显示受控错误与「重试进入」入口（恢复原 Job，§9.1）；不推进学习进度、不创建半成品、不写失败快照。
+- **机器校验失败**：先做确定性自动修复。**ID 冲突不得静默重排**——若自动修复会改动 id 或引用，必须同步重写全部引用并**重新跑完整质量门**（§9.8），否则判失败（`SCHEMA_FAILED`/`ID_CONFLICT`）并让模型有限重试（同一 Job 内 ≤2 次新 attempt，attemptNo+1、新 eventId）；达到上限后进入受控 `failed(retryable)`，不推进主线。
+- **AI 不可用**：该 attempt `failed(AI_UNAVAILABLE)`（retryable）并记录错误；学习端显示受控错误与「重试进入」入口（同一 Job、新 attempt，§9.1）；不推进学习进度、不创建半成品、不写失败快照。
 - 用户不需要执行「内容审核」或「发布 Version」——内容通过机器校验即视为可进入学习。
 
 ### 9.6 对 §12 已有能力的复用
@@ -557,7 +574,7 @@ interface ReviewSession {
 用户不审核 Version 内容，因此自动质量门必须比「JSON 结构合法」更强——它是**机器审核**，不增加任何用户审核步骤。任一必要检查不通过，快照不得进入学习（不落盘 / 不视为已生成）。
 
 1. **Schema 与引用完整性**：GeneratedVersionSnapshot（content + questions）全量 Schema 校验；Activity/Block/Binding 引用闭合；`QuestionBinding.questionId` 必须落在本快照 `questions.json`；`anchorBlockId` 落在所属 Activity 的 `contentBlock.blockId`。
-2. **结构关系一致性**：`completionRule` 与 required bindings 自洽（`required-questions-correct` 的活动至少含一道必做题）；必做题 placement/order 合法；`activity-end` 默认位置成立。
+2. **结构关系一致性**：Activity 的 `completionRule` 与 binding 的 `required` **完全自洽**——含 `required: true` binding 的 Activity 必须用 `required-questions-correct`；`content-read` / `review-checkpoint` 只能挂可选题（无 `required` binding）；`required-questions-correct` 的活动至少含一道必做题，且该必做题只能引用 `rule` 判定的题（§7.4）；必做题 placement/order 合法；`activity-end` 默认位置成立。
 3. **内容与答案一致性**：题目 prompt/答案与相关讲解 Block 不互相矛盾（服务端启发式检查 + AI 复核）。
 4. **teachingNorms 满足**：负载上限（如 10–15 词、1–3 语法点）、必备内容集（如 legacy 映射课程的假名/词汇卡、语法卡、例句、小练习、复盘等）在 activities 中得到满足。
 5. **专业 / 安全 / 版权边界**：`VersionBlueprint.boundaries` 与 course 级边界不被越界。
@@ -777,7 +794,7 @@ data/                                   # 只读 legacy 归档，永不写入
 ├── learning.sqlite                      # LearningSession / ReviewSession / ReviewItem / attempts
 ├── authoring/
 │   ├── events.jsonl                     # 幂等事件日志（syllabus activate、generation 的 started/completed/aborted）
-│   └── jobs.jsonl                       # 异步 Job 记录（先持久化再 202；jobId↔eventId↔key↔businessIdentity）
+│   └── jobs.jsonl                       # 异步 Job 记录（先持久化再 202；Job 级 jobId/businessIdentity 稳定，attempt 级 attemptNo+eventId 每执行新生成）
 └── exports/ quarantine/
 ```
 
@@ -796,8 +813,8 @@ GET  /api/courses/:courseId/syllabus/current     # 当前大纲（审阅 DTO + �
 
 Version 生成（异步）：
 POST /api/courses/:courseId/versions/:blueprintId/generation        # 202 + jobId（服务端固定业务身份）
-GET  /api/courses/:courseId/generation-jobs/:jobId                  # 任务状态（queued/running/succeeded/failed）
-POST /api/courses/:courseId/generation-jobs/:jobId/retry            # 重试 = 恢复原 Job（同 jobId/同幂等键重放，§9.1）
+GET  /api/courses/:courseId/generation-jobs/:jobId                  # 任务状态（queued/running/succeeded/failed/recovery-required）
+POST /api/courses/:courseId/generation-jobs/:jobId/retry            # 重试 = 原 Job 的新 attempt（同 jobId/businessIdentity，attemptNo+1/新 eventId；retry 用自有幂等键，§9.1）
 GET  /api/courses/:courseId/snapshots/:snapshotId/snapshot          # 已生成快照读取（学习 DTO；snapshotId 主键）
 
 学习 / 复习（写操作均携带 learningSessionId / reviewSessionId）：
@@ -811,8 +828,8 @@ GET  /api/learning/history
 ```
 
 - 学习 DTO 与制作/诊断 DTO 分离；快照读取（学习 DTO）永不返回答案与判定细节。
-- 新增错误码：`SYLLABUS_LOCKED`（已有快照后换大纲被拒）、`SYLLABUS_CHANGED`（激活令牌不一致；也是 Job 的失败 `errorCode`——202 后大纲变化以 Job 失败呈现，不作为迟到的 HTTP 409）、`GENERATION_IN_PROGRESS` / `JOB_NOT_FOUND`（任务在途或不存在）、`IDEMPOTENCY_KEY_REUSED`（同 key 异请求）。
-- `POST /api/learning/sessions` 由服务端校验：请求快照属于当前大纲（`metadata.syllabusRevisionId` = 课程当前激活修订；MVP 单一修订线）且该 Version 已解锁（首版或上一版主线完成）；并发重复创建 → **幂等恢复已有进行中会话**，不产生双会话（§8.3）。
+- 新增错误码：`SYLLABUS_LOCKED`（已有快照后换大纲被拒）、`SYLLABUS_CHANGED`（激活令牌不一致；也是 Job 的失败 `errorCode`——202 后大纲变化以 Job 失败呈现，不作为迟到的 HTTP 409）、`GENERATION_IN_PROGRESS` / `JOB_NOT_FOUND`（任务在途或不存在）、`IDEMPOTENCY_KEY_REUSED`（同 key 异请求）、`RECOVERY_REQUIRED`（Job 终态：对账无法安全恢复，拒绝 retry 与再次生成）。
+- `POST /api/learning/sessions` 由服务端校验：请求快照属于当前大纲（`metadata.syllabusRevisionId` = 课程当前激活修订；MVP 单一修订线）；目标是**当前最早未完成（或进行中断点）的 Version**；该 Version **尚未 completed**（已完成 Version 仅复习/历史入口可达）；同一学习者 + snapshot + mainline 最多一个未结束会话，以 SQLite **唯一约束兜底并发**；并发/幂等键重复创建 → **幂等恢复已有进行中会话**，不产生双会话（§8.3）。
 
 ### 14.4 边界与安全
 
@@ -827,14 +844,14 @@ GET  /api/learning/history
 
 ## 15. 测试策略
 
-- **Schema 与质量门测试**：GeneratedVersionSnapshot/Activity/ContentBlock/Question/QuestionBinding 的校验与自动修复规则；`anchorBlockId`/`questionId` 引用闭合；Question 封闭联合各题型正/反例与「必做 binding 只挂 `rule` 判定题」约束；GeneratedContentQualityGate 各检查项的正/反例（§7/§9.8）。
+- **Schema 与质量门测试**：GeneratedVersionSnapshot/Activity/ContentBlock/Question/QuestionBinding 的校验与自动修复规则；`anchorBlockId`/`questionId` 引用闭合；Question 封闭联合各题型正/反例、`QuestionCommon` 公共字段与 `QuestionVariant` 判定载荷分离、short-answer `aiEnhanceFeedback` 语义，及「必做 binding 只挂 `rule` 判定题」约束；`completionRule` 与 binding `required` **自洽**（含必做的 Activity 必须 `required-questions-correct`；`content-read`/`review-checkpoint` 只能挂可选题）；GeneratedContentQualityGate 各检查项的正/反例（§7/§9.8）。
 - **身份与锁定**：同 blueprint 在不同 syllabusRevision 下产生互不寻址的快照；已有快照后激活 → `SYLLABUS_LOCKED`；激活乐观令牌并发 → `SYLLABUS_CHANGED`；快照读取只认 `snapshotId`（§4.5/§5.6/§6.1）。
 - **激活/生成交错顺序（两种顺序）**：(a) rev-1 生成中 → rev-2 activate 成功（token 一致、仍无快照）→ rev-1 最终提交锁内重核发现大纲已变 → 丢弃临时包、Job `failed(SYLLABUS_CHANGED)`；(b) rev-1 快照已落盘 → rev-2 activate 被 `SYLLABUS_LOCKED` 拒绝（§5.6/§9.2）。
-- **Job/事件/manifest 统一绑定**：Job 先持久化再 202；`jobId↔eventId↔key↔businessIdentity` 三方一致；retry 恢复原 Job（不新建）；202 后大纲变化 → Job `failed(SYLLABUS_CHANGED)` 而非迟到 409；重启后 `running` Job 对账成 `succeeded`/`failed`，无悬空 `running`（§9.1/§9.5）。
+- **Job/attempt/事件/manifest 统一绑定**：Job 先持久化再 202；`jobId`/`businessIdentity` 全生命周期稳定；**每次 retry 为同一 Job 的新 attempt（attemptNo+1、新 eventId）**；retry 请求用**自己的幂等键**、generate 原键只标识 Job 创建；重启后 `running` 对账成 `succeeded`/`failed`/`recovery-required`、`queued` **自动继续调度**，无悬空 `running`；manifest 绑定**最终成功 attempt** 的 `attemptNo + eventId`；`failed(retryable)` → 显式 retry → `queued`；started 未决/quarantine/unknown → `recovery-required`（拒绝 retry、不重新生成）；202 后大纲变化 → Job `failed(SYLLABUS_CHANGED)` 而非迟到 409（§9.1/§9.5）。
 - **生成幂等与留存**：同业务身份并发/重试 generate → 单快照重放；不同 key 同业务身份也只产生一个快照；成功落盘后重启不重生成；失败不留半成品；AI 不可用受控态不推进主线（§9）。
-- **崩溃恢复故障注入**：started 写入后崩溃（无 manifest）→ 清理临时 + `aborted`；rename 成功、completed 前崩溃 → manifest 身份与完整性校验通过才补 `completed`、失败则 quarantine 保持 started；AI 返回后崩溃；临时包写入崩溃；completed 写后崩溃 → 同 key 重放原结果；同 key 异请求体 → `409`；**syllabus activate 崩溃窗口**（指针已更新、completed 未写 → 对账补写 completed；同 key 重试返回原结果、不报 5xx）；大纲激活并发（§9.5/§5.7/§5.6）。
+- **崩溃恢复故障注入**：started 写入后崩溃（无 manifest）→ 清理临时 + attempt `aborted`、Job 回落 `failed(retryable)`；rename 成功、completed 前崩溃 → manifest 身份与完整性校验通过才补 `completed`、失败则 quarantine 且 Job `recovery-required`；AI 返回后崩溃；临时包写入崩溃；completed 写后崩溃 → generate 原键重放原结果；generate 同键异请求体 → `409`；**syllabus activate 崩溃窗口**（指针已更新、completed 未写 → 事件/manifest/current.json 三元身份对账通过才补写 completed；同 key 重试返回原结果、不报 5xx）；**激活身份反例：目标 revision 相同但 eventId 或 requestHash 不同 → 保持 started/隔离、不补 completed、不重复激活**；大纲激活并发（§9.5/§5.7/§5.6）。
 - **不可变覆盖**：已进入学习的快照不被静默覆盖；MVP 无「编辑/重生成」入口；新快照不破坏旧引用（§9.3）。
-- **主线/复习分轨与推导完成**：Version 完成 = 快照**全部 Activity** 的 completionRule 达标（任一未达标不可声明完成）；主线 completing 不等待 reviewing/needs-review；复习创建不阻塞主线下一版本；已完版本不作为自动「继续学习」入口；attempt/activity/version 写请求缺 `learningSessionId` 或归属不符被拒；`POST /learning/sessions` 校验大纲归属 + 版本解锁 + 幂等恢复进行中会话（§8.2–8.5）。
+- **主线/复习分轨与推导完成**：Version 完成 = 快照**全部 Activity** 的 completionRule 达标（任一未达标不可声明完成）；主线 completing 不等待 reviewing/needs-review；复习创建不阻塞主线下一版本；已完版本不作为自动「继续学习」入口；attempt/activity/version 写请求缺 `learningSessionId` 或归属不符被拒；`POST /learning/sessions` 校验大纲归属 + **目标为当前最早未完成 Version** + **Version 未 completed** + 每 (学习者/snapshot/mainline) 至多一个未结束会话（**SQLite 唯一约束**并发反例）+ 幂等恢复进行中会话；**重新进入已完成 V1 的会话创建请求被拒**，已完成 Version 只能经复习/历史入口（§8.2–8.5/§14.3）。
 - **复习对象**：MVP 复习仅复用来源快照原题（`sourceSnapshotId + questionId`），无游离「补充题」（§8.4）。
 - **断点恢复**：中途退出恢复到 lastActivityId；完成版本进入复习轨而非主线继续学习入口（§8.3–8.4）。
 - **策略不变量（共享 contract suite）**：Activity/ContentBlock/Question Schema、学习页、答题协议、学习/复习记录与存储结构由同一份契约测试套件锁定；任何 strategy（含新增的第二个）都必须通过同一 contract suite（§6.3）。
@@ -861,7 +878,7 @@ GET  /api/learning/history
 
 ## 附录 A：自审记录
 
-（v3 第二轮复审收口后已重跑）
+（v4 第三轮协议闭合收口后已重跑）
 
 - [x] 无占位符与待办遗留：全文无占位符式字段、悬空待办或未决问题；涉及「实施计划展开项」（持久化字段、目录名、领域块扩展）处均给出确定方向与默认值，只做展开、不做新决策。
 - [x] 无 Unit/Lesson/Chapter 活概念残留：出现处均为「被删除对象」「legacy 旧名（仅 adapter）」「冻结旧协议」或逐条 supersession 引用；新协议 attempt 的 `mode` 已用 `mainline`，无 `lesson` 残留。
@@ -873,7 +890,8 @@ GET  /api/learning/history
 - [x] 新旧规范冲突均有明确取代关系：§13A/B/C 逐条；§13 规则明确「冲突时新规范优先、差异表不保证穷举」。
 - [x] 机器校验高于 Schema：GeneratedContentQualityGate 定义于 §9.8，落盘前全绿。
 - [x] v3 收口落实：激活与生成提交共用课程级锁、锁内重核（§5.6/§9.2）；syllabus activate 崩溃闭环（§5.7）；Job/事件/manifest 统一绑定、Job 先持久化再 202、retry 恢复原 Job、MVP 去 cancelled（§9.1/§9.5）；复习 MVP 只复用原题（§8.4）；Version 完成 = 全部 Activity 达标（§7.2/§8.2）；Question 封闭联合 + 必做确定性 + 单题 binding 无聚合（§7.4/§7.5）；manifest 恢复证据含同 eventId + 完整性校验（§9.5）；snapshotId 属性固定、去冒号示例（§4.5/§7.1）；学习会话服务端校验与幂等恢复（§8.3/§14.3）；策略不变量改共享 contract suite（§15）。
-- [x] 附录 B 六项裁定已全部落体（见下）；附录 C 记录本轮收口。
+- [x] v4 协议闭合落实：Job/attempt/事件身份分离——jobId/businessIdentity 全生命周期稳定、每次执行 attempt 新 attemptNo+eventId、retry 用自己的幂等键、`failed(retryable) → queued → running`、重启 queued 自动继续、`recovery-required` 终态拒绝 retry/不再生成、manifest 绑定最终成功 attempt 的 eventId（§9.1/§9.2/§9.5）；activate 结果与事件唯一绑定——rev-N manifest 与 current.json 同记 activation identity、三元对账全匹配才补 completed、身份不匹配保持 started/隔离（§5.7）；学习会话创建补齐四重校验——目标 = 当前最早未完成 Version、Version 未 completed、每 (学习者/snapshot/mainline) 至多一个未结束会话（SQLite 唯一约束）、已完成 Version 仅复习/历史可达（§8.3/§14.3）；`completionRule` 与 binding 自洽约束（§7.2/§7.5/§9.8#2）；Question 改为 `QuestionCommon & QuestionVariant`、公共字段入类型、short-answer 显式 `aiEnhanceFeedback` 字段（§7.4）。
+- [x] 附录 B 六项裁定已全部落体（见下）；附录 C 记录第二轮收口；附录 D 记录第三轮协议闭合。
 
 ## 附录 B：第一轮复审裁定记录（2026-09-03）
 
@@ -898,3 +916,15 @@ GET  /api/learning/history
 | 6 | 收紧恢复证据：manifest 必须含**同一 eventId**；eventId/key/requestHash/businessIdentity 全部匹配 + 目录身份/文件清单/哈希/引用完整性通过才补 completed；仅凭 manifest 存在不判成功 | §9.2/§9.5 |
 
 同步修正：`POST /learning/sessions` 服务端校验快照属当前大纲、版本已解锁，幂等恢复进行中会话（§8.3/§14.3）；旧规范头部统一「冲突以 AI-first 新规范为准」（旧文件头部与 §13）；旧 Slice 4 §8 只保留备份/恢复/路径安全原则，不整体保留 published 根语义（§13B）；snapshotId 算法留实施计划但先固定属性（不透明、不可变、全局唯一、URL/路径安全、去冒号示例）（§4.5/§7.1）；「第二个 strategy diff 为空」改为共享 contract suite 测试（§15）。
+
+## 附录 D：第三轮协议闭合收口记录（2026-09-03）
+
+| # | 阻塞问题 | 修订落点 |
+|---|---|---|
+| 1 | Job 重试与事件身份冲突：jobId/businessIdentity 全生命周期稳定；每次执行 attempt 用新 attemptNo + eventId；原 generate 幂等键标识 Job 创建、retry 请求用自己的幂等键；状态机补 `failed(retryable) → queued → running`；重启 queued 自动继续调度；仅「无 durable mutation / 事件 aborted / AI·Schema·质量门失败」可 retry；started 未决、quarantine、unknown → `recovery-required`（拒绝 retry、不再生成）；manifest 绑定最终成功 attempt 的 eventId | §9.1/§9.2/§9.5/§14.2/§14.3 |
+| 2 | Activate 持久化结果未与事件唯一绑定：rev-N manifest 与 current.json 都记录 activation identity（eventId + key + requestHash + targetSyllabusRevisionId）；对账在身份全部匹配 + 大纲包完整 + 指针确实指向目标 revision 才补 completed；不匹配保持 started/隔离；新增「目标 revision 相同但 eventId 或 requestHash 不同」反例测试 | §5.7/§9.5/§15 |
+| 3 | LearningSession 可重新进入已完成的 V1：会话创建须目标 = 当前最早未完成 Version、Version 尚未 completed、每 (学习者/snapshot/mainline) 至多一个未结束会话（SQLite 唯一约束）、已完成 Version 仅复习/历史入口 | §8.3/§14.3/§15 |
+
+Schema 收紧：含 `required: true` binding 的 Activity 必须 `required-questions-correct`；`content-read`/`review-checkpoint` 只能挂可选题；质量门检查 2 同步验证（§7.2/§7.5/§9.8）；Question 改为真正的 `QuestionCommon & QuestionVariant`（`feedback`/`knowledgePointIds`/`reviewable` 纳入类型），short-answer 以显式 `aiEnhanceFeedback: boolean` 字段落地 AI 增强协议，删除「可声明 ai-assisted」的悬空协议承诺（§7.4）。
+
+已复核无需再改：共锁与 TOCTOU、快照身份、Question 自包含、复习只复用原题、Version 全 Activity 完成、snapshotId 约束、旧规范 supersession、学习写入归属校验、共享 contract suite。Tasks 19–23 维持暂停。
