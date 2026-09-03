@@ -195,6 +195,23 @@ describe("authoring routes", () => {
     await app.close();
   });
 
+  it("returns 400 INVALID_DRAFT (not a raw ZodError 500) when a create body has duplicate lesson ids", async () => {
+    const { app } = await makeApp();
+
+    // The body passes createCourseInputSchema (no uniqueness check there) but
+    // the materialized draft violates courseDraftSchema's duplicate-lesson
+    // superRefine — previously leaked as a raw ZodError → 500.
+    const dupLessons = await app.inject({
+      method: "POST",
+      url: "/api/authoring/courses",
+      headers: { "idempotency-key": "k-dup" },
+      payload: { id: "dup-course", title: "D", description: "", language: "zh-CN", layoutPreset: "workbook-two-column", modules: [{ id: "m1", title: "M", lessons: [{ id: "m1--l1", title: "A", goal: "" }, { id: "m1--l1", title: "B", goal: "" }] }] }
+    });
+    expect(dupLessons.statusCode).toBe(400);
+    expect(dupLessons.json().code).toBe("INVALID_DRAFT");
+    await app.close();
+  });
+
   it("returns 404 REVISION_NOT_FOUND (not 500 ERR_FS_CP_EINVAL) when export courseId escapes the runtime tree", async () => {
     const { app } = await makeApp();
     await app.inject({ method: "POST", url: "/api/authoring/courses", headers: { "idempotency-key": "k1" }, payload: COURSE_BODY });

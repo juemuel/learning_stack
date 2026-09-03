@@ -80,7 +80,10 @@ export class AuthoringService {
         expectedPublishedRevisionId: null,
         updatedAt: new Date().toISOString()
       };
-      courseDraftSchema.parse(draft);
+      const parsedDraft = courseDraftSchema.safeParse(draft);
+      if (!parsedDraft.success) {
+        throw new AuthoringError(400, "INVALID_DRAFT", parsedDraft.error.issues.map((issue) => issue.message).join("; "));
+      }
 
       const started = await this.deps.events.appendStarted({ key: idempotencyKey, courseId, action: "create", requestHash });
       try {
