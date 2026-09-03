@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>V2 学习记录 · JLPT N5</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --panel: #ffffff;
+      --text: #1f2937;
+      --muted: #64748b;
+      --line: #d9e2ec;
+      --primary: #2563eb;
+      --soft: #eff6ff;
+      --accent: #0f766e;
+      --task: #fff7ed;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #1d4ed8, #0f766e);
+      color: #fff;
+      padding: 32px 24px;
+    }
+    .wrap {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    main.wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, .85fr);
+      gap: 16px;
+      margin-top: 24px;
+      margin-bottom: 48px;
+    }
+    h1, h2, h3 { line-height: 1.25; margin: 0 0 12px; }
+    p { margin: 0 0 12px; }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, .08);
+      font-family: Consolas, "Courier New", monospace;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, .05);
+    }
+    .status {
+      display: inline-flex;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: #1d4ed8;
+      font-size: 13px;
+      font-weight: 650;
+    }
+    .muted { color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px;
+      font-size: 14px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 9px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f8fafc; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      border-radius: 8px;
+      padding: 14px;
+      overflow: auto;
+    }
+    .kana-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .kana-grid div {
+      text-align: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 6px;
+      background: var(--soft);
+    }
+    .kana-grid strong {
+      display: block;
+      font-size: 28px;
+    }
+    .note {
+      border-left: 4px solid var(--accent);
+      background: #ecfdf5;
+      padding: 12px;
+      border-radius: 6px;
+    }
+    .task {
+      background: var(--task);
+      border-color: #fed7aa;
+    }
+    ol, ul { padding-left: 22px; }
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    @media (max-width: 860px) {
+      main.wrap { grid-template-columns: 1fr; }
+      .kana-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>V2：平假名基础</h1>
+      <p>Course: <code>@jlpt-n5</code> · Mode: Teacher · State: <strong>waiting-confirmation</strong></p>
+      <p>Step 1：复习 あ行，学习 か行、さ行，并读简单假名单词。</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <article class="card">
+        <p><span class="status">Step 1 · 读音格子到读词</span></p>
+        <h2>本次只学两行</h2>
+        <p>V2 不一次吞完整五十音。今天先复习 あ行，再加 か行、さ行。重点是看见假名马上发短音。</p>
+        <pre>あ い う え お
+a  i  u  e  o</pre>
+      </article>
+
+      <article class="card">
+        <h2>假名/词汇卡</h2>
+        <h3>か行</h3>
+        <div class="kana-grid">
+          <div><strong>か</strong><span>ka</span></div>
+          <div><strong>き</strong><span>ki</span></div>
+          <div><strong>く</strong><span>ku</span></div>
+          <div><strong>け</strong><span>ke</span></div>
+          <div><strong>こ</strong><span>ko</span></div>
+        </div>
+        <h3>さ行</h3>
+        <div class="kana-grid">
+          <div><strong>さ</strong><span>sa</span></div>
+          <div><strong>し</strong><span>shi</span></div>
+          <div><strong>す</strong><span>su</span></div>
+          <div><strong>せ</strong><span>se</span></div>
+          <div><strong>そ</strong><span>so</span></div>
+        </div>
+        <table>
+          <thead><tr><th>日语</th><th>读音</th><th>中文</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>あさ</td><td>asa</td><td>早上</td><td>あ + さ</td></tr>
+            <tr><td>いす</td><td>isu</td><td>椅子</td><td>い + す</td></tr>
+            <tr><td>すし</td><td>sushi</td><td>寿司</td><td>す + し</td></tr>
+            <tr><td>かさ</td><td>kasa</td><td>伞</td><td>か + さ</td></tr>
+            <tr><td>そこ</td><td>soko</td><td>那里</td><td>そ + こ</td></tr>
+            <tr><td>ここ</td><td>koko</td><td>这里</td><td>こ + こ</td></tr>
+            <tr><td>せき</td><td>seki</td><td>座位</td><td>先记“座位”</td></tr>
+            <tr><td>すき</td><td>suki</td><td>喜欢</td><td>V13 会正式学</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card">
+        <h2>语法卡：Xです</h2>
+        <p><strong>接续：</strong>名词 X + <code>です</code></p>
+        <p><strong>中文含义：</strong>是 X。语境明确时，日语常省略主语。</p>
+        <p><strong>使用场景：</strong>指着某个东西说明，或回答“这是什么”。</p>
+        <table>
+          <thead><tr><th>例句</th><th>读音</th><th>中文</th></tr></thead>
+          <tbody>
+            <tr><td>かさです。</td><td>kasa desu</td><td>是伞。</td></tr>
+            <tr><td>すしです。</td><td>sushi desu</td><td>是寿司。</td></tr>
+          </tbody>
+        </table>
+        <div class="note">易错点：先不要纠结“主语去哪了”。日语经常省略场景里已经知道的主语。</div>
+      </article>
+
+      <article class="card">
+        <h2>短阅读</h2>
+        <p>先读短文，再回答问题。解析下一步再给。</p>
+        <pre>あさです。
+ここは せきです。
+これは かさです。</pre>
+        <ol>
+          <li>短文里出现了哪个时间词？</li>
+          <li><code>ここは せきです。</code> 里的 <code>せき</code> 先按哪个意思记？</li>
+          <li><code>これは かさです。</code> 是“这是伞”还是“这是寿司”？</li>
+        </ol>
+      </article>
+
+      <article class="card">
+        <h2>阅读反馈与解析</h2>
+        <p>学习者回答：<code>あさ</code>；座位；这是伞。</p>
+        <ul>
+          <li>正确：<code>あさ</code> 是“早上”。</li>
+          <li>正确：<code>せき</code> 这一步先按“座位”记。</li>
+          <li>正确：<code>これは かさです。</code> 是“这是伞”。</li>
+        </ul>
+        <table>
+          <thead><tr><th>日语</th><th>读音</th><th>中文</th></tr></thead>
+          <tbody>
+            <tr><td>あさです。</td><td>asa desu</td><td>是早上。</td></tr>
+            <tr><td>ここは せきです。</td><td>koko wa seki desu</td><td>这里是座位。</td></tr>
+            <tr><td>これは かさです。</td><td>kore wa kasa desu</td><td>这是伞。</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card">
+        <h2>Step 2：た行、な行、は行、ま行</h2>
+        <p>现在增加四行。数量看起来多，但规律还是五个元音换辅音。</p>
+        <pre>た ち つ て と
+な に ぬ ね の
+は ひ ふ へ ほ
+ま み む め も</pre>
+        <div class="note">
+          特别注意：<code>ち = chi</code>，<code>つ = tsu</code>，<code>ふ = fu</code>。<code>は</code> 单独读 ha，但作助词时常读 wa。
+        </div>
+        <table>
+          <thead><tr><th>日语</th><th>读音</th><th>中文</th></tr></thead>
+          <tbody>
+            <tr><td>いぬ</td><td>inu</td><td>狗</td></tr>
+            <tr><td>ねこ</td><td>neko</td><td>猫</td></tr>
+            <tr><td>はな</td><td>hana</td><td>花、鼻</td></tr>
+            <tr><td>ひと</td><td>hito</td><td>人</td></tr>
+            <tr><td>まち</td><td>machi</td><td>城镇、街</td></tr>
+            <tr><td>なつ</td><td>natsu</td><td>夏天</td></tr>
+            <tr><td>ふね</td><td>fune</td><td>船</td></tr>
+            <tr><td>もの</td><td>mono</td><td>东西、物品</td></tr>
+          </tbody>
+        </table>
+      </article>
+    </section>
+
+    <aside>
+      <article class="card task">
+        <h2>小练习</h2>
+        <ol>
+          <li>读出：<code>か、き、く、け、こ</code>。</li>
+          <li>读出：<code>さ、し、す、せ、そ</code>。注意 <code>し = shi</code>。</li>
+          <li>哪个是“寿司”：<code>すし</code> / <code>かさ</code>？</li>
+          <li>把 <code>かさ</code> 放进句子：<code>______ です。</code></li>
+        </ol>
+      </article>
+
+      <article class="card">
+        <h2>练习反馈</h2>
+        <p>学习者回答：<code>kakikukeko</code>；<code>sashisuseso</code>；<code>sushi</code>；<code>kasadesu</code>。</p>
+        <ul>
+          <li>正确：<code>か、き、く、け、こ</code> 对应 ka, ki, ku, ke, ko。</li>
+          <li>正确：<code>さ、し、す、せ、そ</code> 对应 sa, shi, su, se, so。</li>
+          <li>正确：“寿司”用假名写作 <code>すし</code>，罗马音是 sushi。</li>
+          <li>正确：<code>kasadesu</code> 写成假名是 <code>かさです。</code></li>
+        </ul>
+        <p class="muted">从 V2 开始，慢慢把答案从罗马音过渡到假名。可以先写罗马音，我会帮你对照成假名。</p>
+      </article>
+
+      <article class="card">
+        <h2>情景对话</h2>
+        <table>
+          <thead><tr><th>日语</th><th>中文</th></tr></thead>
+          <tbody>
+            <tr><td>A：これは かさですか。</td><td>这是伞吗？</td></tr>
+            <tr><td>B：はい、かさです。</td><td>是，是伞。</td></tr>
+            <tr><td>A：これは すしですか。</td><td>这是寿司吗？</td></tr>
+            <tr><td>B：はい、すしです。</td><td>是，是寿司。</td></tr>
+          </tbody>
+        </table>
+        <p class="muted">本课词汇：かさ、すし、ここ、そこ、せき。</p>
+        <p class="muted">本课语法：<code>Xです</code>，并复现 <code>ですか</code>。</p>
+      </article>
+
+      <article class="card">
+        <h2>复盘检查点</h2>
+        <ul>
+          <li>能读出 か行和 さ行。</li>
+          <li>知道 <code>し</code> 读作 shi。</li>
+          <li>能读 <code>かさ</code>、<code>すし</code>、<code>ここ</code>、<code>そこ</code>。</li>
+          <li>知道 <code>Xです</code> 可以说明“是 X”。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>复习建议</h2>
+        <ul>
+          <li>Day 1：读 3 遍 あ行、か行、さ行；朗读 <code>かさです。</code>、<code>すしです。</code></li>
+          <li>Day 3：遮住罗马音，读 8 个迷你词汇。</li>
+          <li>Day 7：听自己朗读录音，检查 <code>し</code> 有没有读成 si。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>下一步</h2>
+        <p>Step 2 修正完成：<code>inudesu</code> / <code>いぬです。</code> 正确，意思是“是狗”。</p>
+        <ul>
+          <li><code>た、ち、つ、て、と</code> = ta, chi, tsu, te, to，正确。</li>
+          <li><code>な、に、ぬ、ね、の</code> = na, ni, nu, ne, no，正确。</li>
+          <li><code>neko</code> = <code>ねこ</code>，是“猫”，正确。</li>
+          <li><code>はなです。</code> = “是花”，正确。</li>
+          <li><code>いぬです。</code> = “是狗”，已修正。</li>
+        </ul>
+        <h2>Step 3：や行、ら行、わ行、ん</h2>
+        <pre>や    ゆ    よ
+ら り る れ ろ
+わ    を    ん</pre>
+        <p class="muted">注意：<code>を</code> 多作助词，读作 o；<code>ん</code> 是鼻音 n。</p>
+        <table>
+          <thead><tr><th>日语</th><th>读音</th><th>中文</th></tr></thead>
+          <tbody>
+            <tr><td>やま</td><td>yama</td><td>山</td></tr>
+            <tr><td>ゆき</td><td>yuki</td><td>雪</td></tr>
+            <tr><td>よる</td><td>yoru</td><td>夜晚</td></tr>
+            <tr><td>そら</td><td>sora</td><td>天空</td></tr>
+            <tr><td>くるま</td><td>kuruma</td><td>车</td></tr>
+            <tr><td>これ</td><td>kore</td><td>这个</td></tr>
+            <tr><td>わたし</td><td>watashi</td><td>我</td></tr>
+            <tr><td>ほん</td><td>hon</td><td>书</td></tr>
+          </tbody>
+        </table>
+        <p>请回答 Step 3 小练习：</p>
+        <ol>
+          <li>读出：<code>や、ゆ、よ</code>。</li>
+          <li>读出：<code>ら、り、る、れ、ろ</code>。</li>
+          <li><code>ん</code> 的罗马音是什么？</li>
+          <li>哪个是“书”：<code>ほん</code> / <code>やま</code>？</li>
+          <li>把“这是书”写成假名句子：<code>これは ______ です。</code></li>
+        </ol>
+        <h2>Step 3 反馈</h2>
+        <ul>
+          <li><code>YA yu yo</code> 正确，对应 <code>や、ゆ、よ</code>。</li>
+          <li><code>ra ri ru re ro</code> 正确，对应 <code>ら、り、る、れ、ろ</code>。</li>
+          <li><code>ん</code> 的罗马音通常标作 <code>n</code>；输入法里常输入 <code>nn</code> 打出 <code>ん</code>。</li>
+          <li><code>ほん</code> 正确，是“书”。</li>
+          <li><code>これはほんです</code> 正确，更清楚地写作 <code>これは ほんです。</code></li>
+        </ul>
+        <h2>Step 4：浊音、半浊音入门</h2>
+        <p>清音学完后，给部分假名加 <code>゛</code> 变浊音，加 <code>゜</code> 变半浊音。</p>
+        <table>
+          <thead><tr><th>行</th><th>变化</th><th>例子</th></tr></thead>
+          <tbody>
+            <tr><td>か行</td><td>が行</td><td>か → が / ga</td></tr>
+            <tr><td>さ行</td><td>ざ行</td><td>し → じ / ji</td></tr>
+            <tr><td>た行</td><td>だ行</td><td>て → で / de</td></tr>
+            <tr><td>は行</td><td>ば行、ぱ行</td><td>は → ば / ba；は → ぱ / pa</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <thead><tr><th>日语</th><th>读音</th><th>中文</th></tr></thead>
+          <tbody>
+            <tr><td>かぎ</td><td>kagi</td><td>钥匙</td></tr>
+            <tr><td>ごはん</td><td>gohan</td><td>米饭、饭</td></tr>
+            <tr><td>みず</td><td>mizu</td><td>水</td></tr>
+            <tr><td>かぜ</td><td>kaze</td><td>风、感冒</td></tr>
+            <tr><td>でんわ</td><td>denwa</td><td>电话</td></tr>
+            <tr><td>ぶた</td><td>buta</td><td>猪</td></tr>
+            <tr><td>ぱん</td><td>pan</td><td>面包</td></tr>
+            <tr><td>えんぴつ</td><td>enpitsu</td><td>铅笔</td></tr>
+          </tbody>
+        </table>
+        <p>请回答 Step 4 小练习：</p>
+        <ol>
+          <li>读出：<code>が、ぎ、ぐ、げ、ご</code>。</li>
+          <li><code>じ</code> 的罗马音是 <code>ji</code> 还是 <code>zi</code>？</li>
+          <li>哪个是“面包”：<code>ぱん</code> / <code>ぶた</code>？</li>
+          <li>把“这是钥匙”写成假名句子：<code>これは ______ です。</code></li>
+        </ol>
+        <p><a href="progress.html">返回课程进度</a></p>
+      </article>
+    </aside>
+  </main>
+</body>
+</html>

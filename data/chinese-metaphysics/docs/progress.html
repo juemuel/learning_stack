@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中华术数渐进式学习课程 - 学习进度</title>
+  <style>
+    :root {
+      --bg:#f7f7f4; --panel:#fffdf8; --text:#1f2933; --muted:#667085;
+      --line:#ddd6c8; --accent:#8a5a18; --accent-soft:#f3eadb;
+      --risk:#9a3412; --planned:#64748b; --ok:#166534;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; line-height:1.65; }
+    header { padding:34px max(20px,calc((100vw - 1120px)/2)); background:linear-gradient(135deg,#fffdf8,#f4ead8); border-bottom:1px solid var(--line); }
+    main { width:min(1120px,calc(100% - 32px)); margin:24px auto 48px; display:grid; gap:20px; }
+    h1,h2,h3 { margin:0 0 12px; line-height:1.25; }
+    p { margin:0 0 12px; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .meta,.muted { color:var(--muted); }
+    .command-strip { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+    .command-strip code { background:#fffaf1; border:1px solid #e6d7bd; color:#6f4512; }
+    .stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+    .stat,.panel,.version { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px; }
+    .stat strong { display:block; font-size:28px; line-height:1.1; }
+    .progress-bar { height:12px; background:#e7e0d2; border-radius:999px; overflow:hidden; }
+    .progress-bar span { display:block; width:8%; height:100%; background:var(--accent); }
+    .roadmap { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; }
+    .version { display:grid; gap:8px; min-height:190px; }
+    .version.next { border-color:#b98945; background:#fff8ed; }
+    .version.risk { border-color:#f2c08a; }
+    .status { width:fit-content; padding:2px 8px; border-radius:999px; font-size:12px; background:#eef2f7; color:var(--planned); }
+    .next .status { background:var(--accent-soft); color:var(--accent); }
+    .risk .risk-label { color:var(--risk); font-weight:600; }
+    .tags { display:flex; flex-wrap:wrap; gap:8px; }
+    .tag { padding:4px 8px; border-radius:999px; background:#f1eee7; color:#344054; font-size:13px; }
+    table { width:100%; border-collapse:collapse; background:var(--panel); border-radius:8px; overflow:hidden; }
+    th,td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { background:#f2ede4; }
+    code { background:#f1eee7; padding:2px 5px; border-radius:4px; }
+    @media (max-width:760px) {
+      .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      header { padding:24px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="meta">Data / Chinese Metaphysics</p>
+    <h1>中华术数渐进式学习课程</h1>
+    <p>从阴阳五行、天干地支、四柱八字基础出发，逐步进入八字专修、风水环境学、易经占卜、AI 辅助学习工作流与综合实战。V1 已掌握，V2 等待开始。</p>
+    <div class="command-strip" aria-label="Course commands">
+      <code>/course continue @chinese-metaphysics</code>
+      <code>/course explain-again @chinese-metaphysics</code>
+      <code>/course record-step @chinese-metaphysics</code>
+      <code>/course recall v1 @chinese-metaphysics</code>
+      <code>/course teach v2 @chinese-metaphysics</code>
+      <code>/course show-progress @chinese-metaphysics</code>
+    </div>
+  </header>
+  <main>
+    <section class="stats" aria-label="Course stats">
+      <div class="stat"><strong>1</strong><span>已掌握版本</span></div>
+      <div class="stat"><strong>12</strong><span>总版本数</span></div>
+      <div class="stat"><strong>V2</strong><span>下一版本</span></div>
+      <div class="stat"><strong>8%</strong><span>教学进度</span></div>
+    </section>
+
+    <section class="panel">
+      <h2>Progress</h2>
+      <div class="progress-bar" aria-label="Progress"><span></span></div>
+      <p class="muted">当前状态：mastered。V1「阴阳五行：先看关系，不急背结论」已掌握；下一步可使用 <code>/course teach v2 @chinese-metaphysics</code> 开始天干地支。</p>
+    </section>
+
+    <section class="panel">
+      <h2>Outline Review</h2>
+      <p><strong>优点：</strong>原始大纲覆盖完整，顺序大体合理，已把伦理边界和 AI 辅助学习纳入课程核心。</p>
+      <p><strong>调整：</strong>为了适配渐进式教学，将 19 章压缩为 12 个可教学版本；每版只解决一个主问题，并保留“故事/实际问题、概念拆解、表格或图示、小练习、检查点、理性边界”。</p>
+      <p><strong>确认：</strong>12 版本路线图已作为正式课程大纲。正式教学文件将在对应版本教学和完成时再生成。</p>
+    </section>
+
+    <section class="panel">
+      <h2>Version Roadmap</h2>
+      <div class="roadmap">
+        <article class="version next"><span class="status">Mastered</span><h3>V1 阴阳五行：先看关系，不急背结论</h3><p>用对立统一、相生相克、旺衰节律建立第一套结构图。</p><p class="muted">教学、小测、闭卷回忆均已完成。</p></article>
+        <article class="version next"><span class="status">Next</span><h3>V2 天干地支：时间、方位与符号系统</h3><p>理解干支如何编码时间、季节、方位和象意。</p><p class="muted">标签：天干、地支、六十甲子、刑冲合害破</p></article>
+        <article class="version risk"><span class="status">Planned</span><h3>V3 四柱八字入门：一张命盘如何组成</h3><p>读懂年、月、日、时四柱，以及节气分界和排盘逻辑。</p><p class="risk-label">风险点：出生信息隐私</p></article>
+        <article class="version risk"><span class="status">Planned</span><h3>V4 十神、藏干与神煞：关系语言</h3><p>把十神理解为日主与其他五行的关系，不把神煞绝对化。</p><p class="risk-label">风险点：避免人格标签化</p></article>
+        <article class="version risk"><span class="status">Planned</span><h3>V5 日主旺衰与用神：分析框架初成</h3><p>用月令、通根、透干、生克泄耗做强弱判断和喜忌假设。</p><p class="risk-label">风险点：用神是可验证假设</p></article>
+        <article class="version risk"><span class="status">Planned</span><h3>V6 格局与案例：从零散信息到命局叙事</h3><p>用格局、用神、现实验证组合出可讨论的分析框架。</p><p class="risk-label">风险点：避免以偏概全</p></article>
+        <article class="version risk"><span class="status">Planned</span><h3>V7 大运流年：时间中的互动</h3><p>学习大运、流年与原局互动，并用过去事件做非宿命式验证。</p><p class="risk-label">风险点：不作绝对预测</p></article>
+        <article class="version risk"><span class="status">Planned</span><h3>V8 风水基础：环境、动线与心理感受</h3><p>以采光、通风、动线、功能区为核心理解传统风水概念。</p><p class="risk-label">风险点：户型与住址隐私</p></article>
+        <article class="version risk"><span class="status">Planned</span><h3>V9 风水流派与现代空间：八宅、玄空与思辨</h3><p>认识八宅、玄空飞星的基本框架，并比较现代建筑语境。</p><p class="risk-label">风险点：流派判断不可过度确定</p></article>
+        <article class="version risk"><span class="status">Planned</span><h3>V10 八卦与易经占卜入门：象征性决策工具</h3><p>学会八卦象意、起卦流程和问题边界。</p><p class="risk-label">风险点：占卜不替代证据和专业意见</p></article>
+        <article class="version risk"><span class="status">Planned</span><h3>V11 AI 辅助学习工作流：记忆、排盘、案例库</h3><p>搭建提示词、对照表、案例复盘和多模型交叉比较流程。</p><p class="risk-label">风险点：AI 结论需要交叉验证</p></article>
+        <article class="version risk"><span class="status">Planned</span><h3>V12 综合实战与伦理边界：案例库成型</h3><p>完成个人蓝图草案、亲友案例记录模板、工具链与伦理声明。</p><p class="risk-label">风险点：匿名、克制、可撤回</p></article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Knowledge Map</h2>
+      <div class="tags">
+        <span class="tag">阴阳</span>
+        <span class="tag">五行</span>
+        <span class="tag">天干地支</span>
+        <span class="tag">四柱八字</span>
+        <span class="tag">十神</span>
+        <span class="tag">用神</span>
+        <span class="tag">格局</span>
+        <span class="tag">大运流年</span>
+        <span class="tag">风水环境</span>
+        <span class="tag">八卦</span>
+        <span class="tag">易经占卜</span>
+        <span class="tag">AI 学习工作流</span>
+        <span class="tag">伦理边界</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Learning Records</h2>
+      <table>
+        <thead><tr><th>Version</th><th>Teaching Record</th><th>Summary</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>V1</td><td><a href="v1_learn.md">v1_learn.md</a> / <a href="v1_learn.html">v1_learn.html</a></td><td><a href="v1_summary.md">v1_summary.md</a> / <a href="v1_summary.html">v1_summary.html</a></td><td>Mastered</td></tr>
+          <tr><td>V2</td><td>docs/v2_learn.md / docs/v2_learn.html</td><td>docs/v2_summary.md / docs/v2_summary.html</td><td>Next</td></tr>
+          <tr><td>V3-V12</td><td colspan="2">将在对应版本教学与完成时生成</td><td>Planned</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>Rational Boundary</h2>
+      <p>本课程把命理、风水、占卜视为传统文化学习与象征性分析工具。课程内容不构成医学、法律、财务、婚恋或人生重大决策建议；所有判断都需要结合现实证据、专业意见和个人选择。</p>
+    </section>
+  </main>
+</body>
+</html>

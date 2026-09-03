@@ -1,0 +1,217 @@
+{
+  "course": "JLPT N4 日语渐进式学习课程",
+  "courseId": "@jlpt-n4",
+  "coursePath": "data/languages/japanese/jlpt-n4",
+  "state": "teaching",
+  "currentVersion": "v1",
+  "nextVersion": "v1",
+  "totalVersions": 12,
+  "updatedAt": "2026-06-15",
+  "notes": "V1 teaching has started. Continue with /course continue @jlpt-n4, or use /course explain-again @jlpt-n4 if the current step needs another explanation.",
+  "outlineReview": {
+    "strengths": [
+      "The course has a clear JLPT N4 target and correctly prioritizes vocabulary, grammar, and reading.",
+      "The scope control is healthy: each version limits vocabulary and grammar load, which supports gradual acquisition.",
+      "The listening and speaking plan is realistic because it uses dialogue and role play to reinforce knowledge points instead of pretending to replace formal listening training.",
+      "The requirement to record mistakes, confusing points, and review plans creates a review loop instead of treating completion as mastery."
+    ],
+    "adjustments": [
+      "Organize versions by communicative function and reading task, not by isolated textbook chapters.",
+      "Put high-frequency sentence patterns before heavier forms like passive, causative, and honorific expressions.",
+      "Make every version include one short reading passage before questions and explanations, so reading habits are trained from the start.",
+      "Keep status separate: planned, teaching, reviewing, mastered. A completed lesson should move into reviewing before it can become mastered.",
+      "Use vocabulary themes repeatedly across versions so words are seen in examples, readings, dialogues, and review tests."
+    ],
+    "initializationPlan": [
+      "Create data/languages/japanese/jlpt-n4/README.md as the course entry point.",
+      "Create data/languages/japanese/jlpt-n4/docs/course-state.json to store state, roadmap, rules, and reviewed outline.",
+      "Create data/languages/japanese/jlpt-n4/docs/progress.html as the static visual progress page.",
+      "Do not create vN learning or summary files until /course teach and /course complete-version are requested."
+    ]
+  },
+  "versions": [
+    {
+      "id": "v1",
+      "title": "日常寒暄与自我状态",
+      "goal": "用 N4 基础动词、形容词和「ている／てある／ところ」描述正在发生、结果状态和当前阶段。",
+      "status": "teaching",
+      "mastery": "not-started",
+      "focus": ["词汇：日常状态、动作、感受", "语法：ている、てある、ところ", "阅读：短日记", "对话：近况寒暄"],
+      "knowledgeTags": ["状态描述", "ている", "てある", "ところ", "短日记"],
+      "learnMd": "docs/v1_learn.md",
+      "summaryMd": "docs/v1_summary.md",
+      "learnHtml": "docs/v1_learn.html",
+      "summaryHtml": "docs/v1_summary.html"
+    },
+    {
+      "id": "v2",
+      "title": "时间、计划与打算",
+      "goal": "用时间表达、予定、つもり、ことにする／ことになる组织日程、计划和变化。",
+      "status": "planned",
+      "mastery": "not-started",
+      "focus": ["词汇：时间、行程、活动", "语法：予定、つもり、ことにする、ことになる", "阅读：活动通知", "对话：约定计划"],
+      "knowledgeTags": ["时间表达", "予定", "つもり", "ことにする", "通知"],
+      "learnMd": "docs/v2_learn.md",
+      "summaryMd": "docs/v2_summary.md",
+      "learnHtml": "docs/v2_learn.html",
+      "summaryHtml": "docs/v2_summary.html"
+    },
+    {
+      "id": "v3",
+      "title": "请求、许可与禁止",
+      "goal": "掌握「てもいい」「てはいけない」「ないで」「てください」在生活规则中的使用。",
+      "status": "planned",
+      "mastery": "not-started",
+      "focus": ["词汇：公共场所、规则、动作", "语法：てもいい、てはいけない、ないで、てください", "阅读：设施规则", "对话：请求帮忙"],
+      "knowledgeTags": ["请求", "许可", "禁止", "ないで", "规则说明"],
+      "learnMd": "docs/v3_learn.md",
+      "summaryMd": "docs/v3_summary.md",
+      "learnHtml": "docs/v3_learn.html",
+      "summaryHtml": "docs/v3_summary.html"
+    },
+    {
+      "id": "v4",
+      "title": "经验、列举与比较",
+      "goal": "用「たことがある」「たり〜たり」「より／ほど」表达经历、活动组合和比较。",
+      "status": "planned",
+      "mastery": "not-started",
+      "focus": ["词汇：旅行、兴趣、评价", "语法：たことがある、たり、より、ほど", "阅读：旅行邮件", "对话：聊经验"],
+      "knowledgeTags": ["经验", "列举", "比较", "旅行邮件"],
+      "learnMd": "docs/v4_learn.md",
+      "summaryMd": "docs/v4_summary.md",
+      "learnHtml": "docs/v4_learn.html",
+      "summaryHtml": "docs/v4_summary.html"
+    },
+    {
+      "id": "v5",
+      "title": "原因、结果与转折",
+      "goal": "用「から／ので」「のに」「ても」「ために」读懂邮件和通知里的因果关系。",
+      "status": "planned",
+      "mastery": "not-started",
+      "focus": ["词汇：天气、身体、安排变更", "语法：から、ので、のに、ても、ために", "阅读：变更通知", "对话：说明原因"],
+      "knowledgeTags": ["原因", "结果", "转折", "ために", "邮件"],
+      "learnMd": "docs/v5_learn.md",
+      "summaryMd": "docs/v5_summary.md",
+      "learnHtml": "docs/v5_learn.html",
+      "summaryHtml": "docs/v5_summary.html"
+    },
+    {
+      "id": "v6",
+      "title": "条件与假设",
+      "goal": "掌握「たら」「ば」「なら」「と」的接续、场景和易混点。",
+      "status": "planned",
+      "mastery": "not-started",
+      "focus": ["词汇：交通、购物、选择", "语法：たら、ば、なら、と", "阅读：路线说明", "对话：给建议"],
+      "knowledgeTags": ["条件", "たら", "ば", "なら", "と"],
+      "learnMd": "docs/v6_learn.md",
+      "summaryMd": "docs/v6_summary.md",
+      "learnHtml": "docs/v6_learn.html",
+      "summaryHtml": "docs/v6_summary.html"
+    },
+    {
+      "id": "v7",
+      "title": "能力、可能与变化",
+      "goal": "用可能形、「ようになる」「ようにする」描述能力变化和学习习惯。",
+      "status": "planned",
+      "mastery": "not-started",
+      "focus": ["词汇：学习、技能、习惯", "语法：可能形、ようになる、ようにする", "阅读：学习日记", "对话：学习计划"],
+      "knowledgeTags": ["可能形", "变化", "习惯", "学习日记"],
+      "learnMd": "docs/v7_learn.md",
+      "summaryMd": "docs/v7_summary.md",
+      "learnHtml": "docs/v7_learn.html",
+      "summaryHtml": "docs/v7_summary.html"
+    },
+    {
+      "id": "v8",
+      "title": "传闻、样态与推测",
+      "goal": "用「そうだ」「ようだ」「らしい」「かもしれない」区分信息来源和推测强度。",
+      "status": "planned",
+      "mastery": "not-started",
+      "focus": ["词汇：天气、外观、消息", "语法：そうだ、ようだ、らしい、かもしれない", "阅读：消息短文", "对话：推测情况"],
+      "knowledgeTags": ["传闻", "样态", "推测", "らしい", "ようだ"],
+      "learnMd": "docs/v8_learn.md",
+      "summaryMd": "docs/v8_summary.md",
+      "learnHtml": "docs/v8_learn.html",
+      "summaryHtml": "docs/v8_summary.html"
+    },
+    {
+      "id": "v9",
+      "title": "授受、帮忙与关系",
+      "goal": "用「あげる／くれる／もらう」「てあげる／てくれる／てもらう」表达帮忙方向。",
+      "status": "planned",
+      "mastery": "not-started",
+      "focus": ["词汇：礼物、帮忙、人际关系", "语法：授受动词、てあげる、てくれる、てもらう", "阅读：感谢邮件", "对话：表达感谢"],
+      "knowledgeTags": ["授受", "帮忙方向", "感谢邮件", "人际关系"],
+      "learnMd": "docs/v9_learn.md",
+      "summaryMd": "docs/v9_summary.md",
+      "learnHtml": "docs/v9_learn.html",
+      "summaryHtml": "docs/v9_summary.html"
+    },
+    {
+      "id": "v10",
+      "title": "被动、使役与礼貌入口",
+      "goal": "认识 N4 常见被动、使役和基础敬语表达，读懂生活服务场景。",
+      "status": "planned",
+      "mastery": "not-started",
+      "focus": ["词汇：服务、学校、工作", "语法：被动、使役、基础敬语", "阅读：服务说明", "对话：窗口咨询"],
+      "knowledgeTags": ["被动", "使役", "敬语入口", "服务说明"],
+      "learnMd": "docs/v10_learn.md",
+      "summaryMd": "docs/v10_summary.md",
+      "learnHtml": "docs/v10_learn.html",
+      "summaryHtml": "docs/v10_summary.html"
+    },
+    {
+      "id": "v11",
+      "title": "综合阅读：通知、邮件、日记",
+      "goal": "整合词汇和语法，训练先读问题、定位信息、判断语气和意图。",
+      "status": "planned",
+      "mastery": "not-started",
+      "focus": ["词汇：综合复现", "语法：N4 高频混合", "阅读：通知、邮件、日记", "对话：复述信息"],
+      "knowledgeTags": ["综合阅读", "定位信息", "意图判断", "复述"],
+      "learnMd": "docs/v11_learn.md",
+      "summaryMd": "docs/v11_summary.md",
+      "learnHtml": "docs/v11_learn.html",
+      "summaryHtml": "docs/v11_summary.html"
+    },
+    {
+      "id": "v12",
+      "title": "综合复盘与 N4 小测",
+      "goal": "汇总错题、易混语法、词汇主题和阅读策略，建立下一轮复习计划。",
+      "status": "planned",
+      "mastery": "not-started",
+      "focus": ["词汇：高频错词", "语法：易混句型", "阅读：综合小测", "对话：口头复盘"],
+      "knowledgeTags": ["错题复盘", "易混语法", "复习计划", "小测"],
+      "learnMd": "docs/v12_learn.md",
+      "summaryMd": "docs/v12_summary.md",
+      "learnHtml": "docs/v12_learn.html",
+      "summaryHtml": "docs/v12_summary.html"
+    }
+  ],
+  "interactionRules": [
+    "每次先声明 Mode 和 Course。",
+    "如果用户没有明确课程，默认使用 @jlpt-n4。",
+    "不要一次性生成大量词表；每次互动教学控制在 10-20 个新词、2-4 个语法点。",
+    "每个版本可以包含多个小步骤，累计覆盖约 40-70 个词和 4-8 个重点语法/表达。",
+    "每个版本必须包含：词汇卡、语法卡、例句、短阅读、小练习、情景对话、复盘检查点。",
+    "讲语法时必须说明：接续、中文含义、使用场景、例句、易错点。",
+    "阅读训练要先给短文，再给问题，最后再给解析；不要一开始直接给答案。",
+    "情景对话要日中对照，并标注本课词汇和语法。",
+    "用户确认理解后，再进入下一步或下一版本。",
+    "完成版本时，更新 docs/vN_learn.md、docs/vN_summary.md、docs/vN_learn.html、docs/vN_summary.html、docs/progress.html 和 docs/course-state.json。",
+    "HTML 要体现词汇、语法、阅读、对话、错题和复习进度。",
+    "保留 Markdown 作为长期归档，HTML 作为可视化学习界面。",
+    "不要把完成一课视为掌握；完成后进入 reviewing，经过复习和小测后才可标记 mastered。"
+  ],
+  "reviewModel": {
+    "versionCompletionStatus": ["planned", "teaching", "waiting-confirmation", "reviewing", "mastered"],
+    "perInteractionLoad": {
+      "newVocabulary": "10-20",
+      "grammarPoints": "2-4"
+    },
+    "perVersionCoverage": {
+      "vocabulary": "40-70",
+      "grammarOrExpressions": "4-8"
+    },
+    "requiredVersionSections": ["词汇卡", "语法卡", "例句", "短阅读", "小练习", "情景对话", "错题复盘", "复习计划"]
+  }
+}

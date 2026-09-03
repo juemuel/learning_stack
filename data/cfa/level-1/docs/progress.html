@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CFA Level I 渐进式学习课程 - 学习进度</title>
+  <style>
+    :root {
+      --bg:#f7f8fb;
+      --panel:#ffffff;
+      --text:#17202a;
+      --muted:#667085;
+      --line:#d9dee7;
+      --accent:#1d4ed8;
+      --accent-soft:#dbeafe;
+      --done:#15803d;
+      --todo:#64748b;
+      --risk:#b45309;
+      --next:#1d4ed8;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+      line-height:1.6;
+    }
+    header {
+      padding:32px max(24px,calc((100vw - 1120px)/2));
+      background:var(--panel);
+      border-bottom:1px solid var(--line);
+    }
+    main {
+      width:min(1120px,calc(100% - 32px));
+      margin:24px auto 48px;
+      display:grid;
+      gap:20px;
+    }
+    h1,h2,h3 { margin:0 0 12px; line-height:1.25; }
+    p { margin:0 0 12px; }
+    .meta,.muted { color:var(--muted); }
+    .command-help {
+      position:relative;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      margin:0 0 14px;
+      color:var(--muted);
+      font-size:14px;
+      cursor:help;
+    }
+    .command-help::before {
+      content:"?";
+      display:inline-grid;
+      place-items:center;
+      width:20px;
+      height:20px;
+      border-radius:999px;
+      background:var(--accent-soft);
+      color:var(--accent);
+      font-weight:700;
+    }
+    .command-help .command-popover {
+      position:absolute;
+      z-index:10;
+      top:calc(100% + 8px);
+      left:0;
+      width:min(520px,calc(100vw - 40px));
+      padding:14px;
+      background:#111827;
+      color:#f9fafb;
+      border-radius:8px;
+      box-shadow:0 16px 40px rgba(15,23,42,0.22);
+      opacity:0;
+      visibility:hidden;
+      transform:translateY(-4px);
+      transition:opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+    }
+    .command-help:hover .command-popover,
+    .command-help:focus-within .command-popover {
+      opacity:1;
+      visibility:visible;
+      transform:translateY(0);
+    }
+    .command-help code {
+      color:#bfdbfe;
+      font-family:"Cascadia Code",Consolas,monospace;
+      white-space:nowrap;
+    }
+    .command-help ul { margin:8px 0 0; padding-left:18px; }
+    .command-help li { margin:4px 0; }
+    .stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+    .stat,.panel,.version {
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:8px;
+      padding:16px;
+    }
+    .stat strong { display:block; font-size:28px; line-height:1.1; }
+    .progress-bar { height:12px; background:#e5e7eb; border-radius:999px; overflow:hidden; }
+    .progress-bar span { display:block; width:10%; height:100%; background:var(--accent); }
+    .roadmap { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; }
+    .version { display:grid; gap:8px; min-height:188px; }
+    .version.done { border-color:#86efac; background:#f0fdf4; }
+    .version.next { border-color:#93c5fd; background:#eff6ff; }
+    .version.risk { border-color:#fcd34d; }
+    .status { width:fit-content; padding:2px 8px; border-radius:999px; font-size:12px; background:#eef2f7; color:var(--todo); }
+    .done .status { background:#dcfce7; color:var(--done); }
+    .next .status { background:var(--accent-soft); color:var(--next); }
+    .risk .status { background:#fef3c7; color:var(--risk); }
+    .tags { display:flex; flex-wrap:wrap; gap:8px; }
+    .tag { padding:4px 8px; border-radius:999px; background:#eef2f7; color:#344054; font-size:13px; }
+    table { width:100%; border-collapse:collapse; background:var(--panel); border-radius:8px; overflow:hidden; }
+    th,td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { background:#f1f5f9; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    @media (max-width:760px) {
+      .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      header { padding:24px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="meta">Data / CFA Level I / @cfa-level-1</p>
+    <h1>CFA Level I 渐进式学习课程</h1>
+    <div class="command-help" tabindex="0" aria-label="Course command help">
+      课程指令
+      <div class="command-popover" role="tooltip">
+        <strong>常用课程指令</strong>
+        <ul>
+          <li><code>/course review-outline @cfa-level-1</code> 评审大纲</li>
+          <li><code>/course approve-outline @cfa-level-1</code> 确认大纲</li>
+          <li><code>/course teach vN @cfa-level-1</code> 开始某版本教学</li>
+          <li><code>/course continue @cfa-level-1</code> 继续当前步骤</li>
+          <li><code>/course record-step @cfa-level-1</code> 记录互动片段</li>
+          <li><code>/course complete-version vN @cfa-level-1</code> 完成版本并生成总结</li>
+          <li><code>/course show-progress @cfa-level-1</code> 查看或刷新进度</li>
+        </ul>
+      </div>
+    </div>
+    <p>把 CFA Level I 的 10 个科目拆成可学习、可练习、可复盘、可视化记录的版本路线图。V2 Quantitative Methods 正在教学中。</p>
+    <p class="muted">边界：本课程仅用于考试学习，不构成投资建议；原创讲解与自制练习，不复制官方教材原文或题库原题。</p>
+  </header>
+  <main>
+    <section class="stats" aria-label="Course stats">
+      <div class="stat"><strong>1</strong><span>已完成版本</span></div>
+      <div class="stat"><strong>10</strong><span>总版本数</span></div>
+      <div class="stat"><strong>V2</strong><span>当前版本</span></div>
+      <div class="stat"><strong>10%</strong><span>总体进度</span></div>
+    </section>
+
+    <section class="panel">
+      <h2>Progress</h2>
+      <div class="progress-bar" aria-label="Progress"><span></span></div>
+      <p class="muted">当前状态：V2 Quantitative Methods 教学中。先从货币时间价值 TVM 建立“今天的钱 vs 未来的钱”的换算直觉。</p>
+    </section>
+
+    <section class="panel">
+      <h2>Officially Verified Baseline</h2>
+      <p>已按 CFA Institute Level I Exam 页面核对科目权重与考试格式。写入日期：2026-06-15。未来涉及年份、LOS、GIPS、准则或考试规则时，应重新核实官方或可靠来源。</p>
+      <div class="tags">
+        <span class="tag">180 multiple-choice questions</span>
+        <span class="tag">2 sessions</span>
+        <span class="tag">135 minutes each</span>
+        <span class="tag">No penalty for wrong answers</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Version Roadmap</h2>
+      <div class="roadmap">
+        <article class="version done"><span class="status">Completed</span><h3>V1 Ethics</h3><p>准则识别与案例判断，建立“事实-准则-行动”答题框架。</p><p><a href="v1_learn.html">学习记录</a> / <a href="v1_summary.html">版本总结</a></p><p class="muted">考试权重：15-20%</p></article>
+        <article class="version next"><span class="status">Teaching</span><h3>V2 Quantitative Methods</h3><p>TVM、收益率、描述性统计、概率和估计基础。</p><p class="muted">考试权重：6-9%</p></article>
+        <article class="version"><span class="status">Planned</span><h3>V3 Financial Statement Analysis</h3><p>三大报表、财务比率、存货、长期资产、所得税与财务质量。</p><p class="muted">考试权重：11-14%</p></article>
+        <article class="version"><span class="status">Planned</span><h3>V4 Economics</h3><p>供需、市场结构、GDP、通胀、货币政策、汇率与贸易。</p><p class="muted">考试权重：6-9%</p></article>
+        <article class="version"><span class="status">Planned</span><h3>V5 Corporate Issuers</h3><p>资本预算、资本成本、杠杆、营运资本、治理与 ESG。</p><p class="muted">考试权重：6-9%</p></article>
+        <article class="version"><span class="status">Planned</span><h3>V6 Equity Investments</h3><p>市场结构、指数、行业与公司分析、股利贴现和自由现金流模型。</p><p class="muted">考试权重：11-14%</p></article>
+        <article class="version"><span class="status">Planned</span><h3>V7 Fixed Income</h3><p>债券特征、定价、收益率、久期、凸性、信用风险和 ABS。</p><p class="muted">考试权重：11-14%</p></article>
+        <article class="version"><span class="status">Planned</span><h3>V8 Derivatives</h3><p>远期、期货、期权、互换的基础定价与风险管理。</p><p class="muted">考试权重：5-8%</p></article>
+        <article class="version"><span class="status">Planned</span><h3>V9 Alternative Investments</h3><p>对冲基金、私募股权、房地产、大宗商品的特征和风险收益。</p><p class="muted">考试权重：7-10%</p></article>
+        <article class="version"><span class="status">Planned</span><h3>V10 Portfolio Management</h3><p>MPT、CAPM、集合投资工具、风险管理和行为金融基础。</p><p class="muted">考试权重：8-12%</p></article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Learning Records</h2>
+      <table>
+        <thead><tr><th>Version</th><th>Teaching Record</th><th>Summary</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>V1</td><td><a href="v1_learn.md">v1_learn.md</a> / <a href="v1_learn.html">v1_learn.html</a></td><td><a href="v1_summary.md">v1_summary.md</a> / <a href="v1_summary.html">v1_summary.html</a></td><td>Completed</td></tr>
+          <tr><td>V2</td><td>docs/v2_learn.md / docs/v2_learn.html</td><td>docs/v2_summary.md / docs/v2_summary.html</td><td>Teaching</td></tr>
+          <tr><td>V3-V10</td><td>教学开始后逐步生成</td><td>完成版本时生成</td><td>Planned</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

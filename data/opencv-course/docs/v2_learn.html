@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenCV 信用卡数字识别 - V2 摄像头与视频流</title>
+  <style>
+    :root { --bg:#f6f7f9; --panel:#fff; --text:#17202a; --muted:#667085; --line:#d9dee7; --accent:#2563eb; --code-bg:#111827; --code-text:#e5e7eb; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.6; }
+    header { padding:28px max(20px,calc((100vw - 1180px)/2)); background:var(--panel); border-bottom:1px solid var(--line); }
+    main { width:min(1180px,calc(100% - 32px)); margin:24px auto 48px; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr); gap:20px; align-items:start; }
+    h1,h2,h3 { margin:0 0 12px; line-height:1.25; }
+    p { margin:0 0 12px; }
+    .meta,.muted { color:var(--muted); }
+    .panel,.step { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:18px; margin-bottom:16px; }
+    .sidebar { position:sticky; top:16px; }
+    pre { margin:12px 0; padding:14px; overflow-x:auto; background:var(--code-bg); color:var(--code-text); border-radius:8px; font-size:14px; }
+    code { font-family:"Cascadia Code",Consolas,monospace; }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; background:#dbeafe; color:var(--accent); font-size:12px; margin-bottom:8px; }
+    .checklist label { display:block; padding:8px 0; border-bottom:1px solid var(--line); }
+    a { color:var(--accent); text-decoration:none; }
+    @media (max-width:860px) { main { grid-template-columns:1fr; } .sidebar { position:static; } }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="meta">OpenCV 信用卡数字识别</p>
+    <h1>V2：摄像头与视频流</h1>
+    <p>从打开摄像头开始，理解视频是一帧一帧的图像，并搭建可调试的实时预览循环。</p>
+  </header>
+  <main>
+    <section>
+      <article class="step">
+        <span class="badge">Story</span>
+        <h2>先拿到图像，再谈识别</h2>
+        <p>信用卡数字识别的第一步不是识别数字，而是先拿到图像。摄像头不是一次性给你整段视频，而是不断送来一帧帧图片。</p>
+        <pre><code>打开摄像头 -&gt; 读一帧 -&gt; 显示一帧 -&gt; 检查退出 -&gt; 再读下一帧</code></pre>
+      </article>
+      <article class="step">
+        <h2>完整代码</h2>
+        <pre><code>import cv2
+
+
+def preview_camera(camera_id=0):
+    cap = cv2.VideoCapture(camera_id)
+
+    if not cap.isOpened():
+        print("无法打开摄像头")
+        return
+
+    frame_count = 0
+
+    try:
+        while True:
+            ret, frame = cap.read()
+
+            if not ret:
+                print("无法读取摄像头画面")
+                break
+
+            gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+
+            if frame_count == 0:
+                print("color shape:", frame.shape)
+                print("gray shape:", gray.shape)
+
+            frame_count += 1
+
+            cv2.imshow("color video", frame)
+            cv2.imshow("gray video", gray)
+
+            key = cv2.waitKey(1)
+            if key == ord("q"):
+                break
+    finally:
+        cap.release()
+        cv2.destroyAllWindows()
+
+
+preview_camera()</code></pre>
+      </article>
+      <article class="step">
+        <h2>逐段解释</h2>
+        <p><code>cv2.VideoCapture(camera_id)</code> 打开摄像头。<code>cap.isOpened()</code> 是设备级检查，确认摄像头是否打开。</p>
+        <p><code>cap.read()</code> 每轮读取一帧。<code>ret</code> 是帧级检查，确认当前这一帧是否读成功。</p>
+        <p><code>cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)</code> 把 BGR 彩色图转成灰度图。灰度图每个像素只有一个亮度值。</p>
+        <p><code>cv2.waitKey(1)</code> 等待约 1ms、刷新窗口，并读取键盘输入。按下 <code>q</code> 时，返回值等于 <code>ord("q")</code>。</p>
+        <p><code>finally</code> 负责收尾：释放摄像头并关闭窗口。它覆盖普通异常和正常退出，但不保证能处理强杀进程或断电。</p>
+      </article>
+      <article class="step">
+        <h2>互动记录</h2>
+        <p>学习者确认：没有摄像头时 <code>ret</code> 通常是 <code>False</code>；<code>waitKey(0)</code> 是单帧暂停，<code>waitKey(1)</code> 适合实时预览。</p>
+        <p>学习者疑问：<code>waitKey(1)</code> 为什么能和按键相等？解释后确认它会返回按键编码，没按键时通常是 <code>-1</code>。</p>
+        <p>学习者确认：<code>cap.isOpened()</code> 判断设备是否打开，<code>ret</code> 判断是否成功读到画面。</p>
+        <p>学习者修正理解：灰度图每个像素存的是亮度值，不是两个颜色通道。</p>
+      </article>
+    </section>
+    <aside class="sidebar">
+      <div class="panel">
+        <span class="badge">Learning Target</span>
+        <h2>本版目标</h2>
+        <p>能写出最小摄像头循环，并知道图像处理应该插在读帧成功之后、显示之前。</p>
+      </div>
+      <div class="panel">
+        <h2>小实验</h2>
+        <p>把 <code>waitKey(1)</code> 改成 <code>waitKey(2000)</code>，观察视频变成每 2 秒更新一次。</p>
+        <p>把退出键从 <code>q</code> 改成 <code>Esc</code>：<code>key == 27</code>。</p>
+        <p>把 <code>frame_count == 0</code> 改成 <code>frame_count &lt; 5</code>，打印前 5 帧的 shape。</p>
+      </div>
+      <div class="panel checklist">
+        <h2>Checkpoint</h2>
+        <label><input type="checkbox" checked> 理解视频是连续很多帧图像</label>
+        <label><input type="checkbox" checked> 理解 <code>ret</code> 和 <code>frame</code></label>
+        <label><input type="checkbox" checked> 理解 <code>waitKey()</code> 的等待、刷新、读键盘作用</label>
+        <label><input type="checkbox" checked> 理解灰度图存亮度值</label>
+        <label><input type="checkbox" checked> 能说明处理入口在读帧后、显示前</label>
+      </div>
+      <div class="panel">
+        <h2>导航</h2>
+        <p><a href="v2_summary.html">查看 V2 总结</a></p>
+        <p><a href="progress.html">返回课程进度</a></p>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitcoin Core Chain - 学习进度</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --text: #17202a;
+      --muted: #667085;
+      --line: #d9dee7;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --done: #15803d;
+      --todo: #64748b;
+      --risk: #b45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    header {
+      padding: 32px max(24px, calc((100vw - 1120px) / 2));
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+    }
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: 24px auto 48px;
+      display: grid;
+      gap: 20px;
+    }
+    h1, h2, h3 { margin: 0 0 12px; line-height: 1.25; }
+    p { margin: 0 0 12px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .meta, .muted { color: var(--muted); }
+    .command-help {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+      cursor: help;
+    }
+    .command-help::before {
+      content: "?";
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .command-popover {
+      position: absolute;
+      z-index: 10;
+      top: calc(100% + 8px);
+      left: 0;
+      width: min(460px, calc(100vw - 40px));
+      padding: 14px;
+      background: #111827;
+      color: #f9fafb;
+      border-radius: 8px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+    }
+    .command-help:hover .command-popover,
+    .command-help:focus-within .command-popover {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .command-popover code {
+      color: #bfdbfe;
+      font-family: "Cascadia Code", Consolas, monospace;
+      white-space: nowrap;
+    }
+    .command-popover ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat, .panel, .version {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .stat strong {
+      display: block;
+      font-size: 28px;
+      line-height: 1.1;
+    }
+    .progress-bar {
+      height: 12px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      background: var(--accent);
+    }
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .version {
+      display: grid;
+      gap: 8px;
+    }
+    .version.current { border-color: #93c5fd; background: #eff6ff; }
+    .status {
+      width: fit-content;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: #eef2f7;
+      color: var(--todo);
+    }
+    .current .status { background: var(--accent-soft); color: var(--accent); }
+    .risk {
+      color: var(--risk);
+      font-weight: 600;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #eef2f7;
+      color: #344054;
+      font-size: 13px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f1f5f9; }
+    code { font-family: "Cascadia Code", Consolas, monospace; }
+    @media (max-width: 760px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      header { padding: 24px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="meta">@bitcoin-core-chain · data/bitcoin/v1_core_chain</p>
+    <h1>从零实现一个渐进式区块链 / 比特币核心概念项目</h1>
+    <div class="command-help" tabindex="0" aria-label="Course command help">
+      课程指令
+      <div class="command-popover" role="tooltip">
+        <strong>常用语义化指令</strong>
+        <ul>
+          <li><code>/course review-outline @bitcoin-core-chain</code> 评审大纲</li>
+          <li><code>/course teach v1 @bitcoin-core-chain</code> 开始 V1 教学</li>
+          <li><code>/course complete-version v1 @bitcoin-core-chain</code> 完成 V1 归档</li>
+          <li><code>/course show-progress @bitcoin-core-chain</code> 查看进度</li>
+        </ul>
+      </div>
+    </div>
+    <p>课程从区块结构、哈希链、链验证开始，逐步扩展到交易、Merkle Tree、工作量证明、钱包、签名、UTXO、P2P 同步和简化节点。密码学、签名、PoW 与共识部分均按教学简化版讲解，不等同于生产级安全实现。</p>
+  </header>
+
+  <main>
+    <section class="stats" aria-label="Course stats">
+      <div class="stat"><strong>0</strong><span>completed</span></div>
+      <div class="stat"><strong>10</strong><span>versions</span></div>
+      <div class="stat"><strong>v1</strong><span>current version</span></div>
+      <div class="stat"><strong>0%</strong><span>progress</span></div>
+    </section>
+
+    <section class="panel">
+      <h2>Progress</h2>
+      <div class="progress-bar" aria-label="Progress"><span></span></div>
+      <p class="muted">V1 的 Python 实现已存在，但课程记录、版本总结和 HTML 学习页还未生成，因此当前按“待正式教学/完成归档”处理。</p>
+    </section>
+
+    <section class="panel">
+      <h2>Version Roadmap</h2>
+      <div class="roadmap">
+        <article class="version current"><span class="status">current</span><h3>V1 · 区块结构、哈希链与链验证</h3><p>理解区块如何保存数据、如何用 previous_hash 串联成链，并能验证篡改。</p><p class="muted">Tags: Block, SHA-256, previous_hash, genesis block, chain validation</p></article>
+        <article class="version"><span class="status">planned</span><h3>V2 · 交易模型与区块数据</h3><p>把字符串数据升级为教学版交易对象，理解交易记录和区块载荷的关系。</p><p class="muted">Tags: transaction, payload, serialization</p></article>
+        <article class="version"><span class="status">planned</span><h3>V3 · Merkle Tree 与交易摘要</h3><p>用 Merkle Root 汇总多笔交易，理解轻节点为什么能验证包含性。</p><p class="muted">Tags: Merkle Tree, Merkle Root, inclusion proof</p></article>
+        <article class="version"><span class="status">planned</span><h3>V4 · 教学版工作量证明</h3><p>理解 nonce、difficulty 和前导零目标，知道这只是教学简化版 PoW。</p><p class="risk">Risk: 教学简化，不等同生产级挖矿或共识安全。</p></article>
+        <article class="version"><span class="status">planned</span><h3>V5 · 钱包、密钥与地址</h3><p>用教学版密钥模型理解钱包身份、地址生成和公私钥角色。</p><p class="risk">Risk: 教学密码学，不可用于真实资产。</p></article>
+        <article class="version"><span class="status">planned</span><h3>V6 · 签名与交易授权</h3><p>理解签名证明“谁授权了这笔交易”，并区分教学签名与生产级安全实现。</p><p class="risk">Risk: 签名流程为教学模型。</p></article>
+        <article class="version"><span class="status">planned</span><h3>V7 · UTXO 与余额计算</h3><p>从账户余额思维切换到 UTXO 思维，能追踪未花费输出。</p><p class="muted">Tags: UTXO, input, output, double spend</p></article>
+        <article class="version"><span class="status">planned</span><h3>V8 · 交易池与区块打包</h3><p>理解 pending transactions 如何进入新区块，以及打包前后的状态变化。</p><p class="muted">Tags: mempool, block assembly, state transition</p></article>
+        <article class="version"><span class="status">planned</span><h3>V9 · P2P 同步与最长链规则</h3><p>模拟多个节点同步区块，理解教学版共识和链选择规则。</p><p class="risk">Risk: 共识机制为简化模型。</p></article>
+        <article class="version"><span class="status">planned</span><h3>V10 · 简化节点与轻量验证</h3><p>构建教学版简化节点，理解只保存必要信息时能验证什么、不能验证什么。</p><p class="risk">Risk: 需要明确轻节点的信任边界。</p></article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Knowledge Map</h2>
+      <div class="tags">
+        <span class="tag">Block</span>
+        <span class="tag">SHA-256</span>
+        <span class="tag">Hash Chain</span>
+        <span class="tag">Chain Validation</span>
+        <span class="tag">Transaction</span>
+        <span class="tag">Merkle Tree</span>
+        <span class="tag">Proof of Work</span>
+        <span class="tag">Wallet</span>
+        <span class="tag">Signature</span>
+        <span class="tag">UTXO</span>
+        <span class="tag">P2P Sync</span>
+        <span class="tag">Light Node</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Learning Records</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Version</th>
+            <th>Teaching</th>
+            <th>Summary</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>v1</td><td>docs/v1_learn.md / docs/v1_learn.html</td><td>docs/v1_summary.md / docs/v1_summary.html</td><td>current, not generated yet</td></tr>
+          <tr><td>v2-v10</td><td colspan="2">will be generated one version at a time</td><td>planned</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

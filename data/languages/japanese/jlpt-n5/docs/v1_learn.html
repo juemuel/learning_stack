@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>V1 学习记录 · JLPT N5</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --panel: #ffffff;
+      --text: #1f2937;
+      --muted: #64748b;
+      --line: #d9e2ec;
+      --primary: #2563eb;
+      --soft: #eff6ff;
+      --accent: #0f766e;
+      --warn: #fff7ed;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #1d4ed8, #0f766e);
+      color: white;
+      padding: 32px 24px;
+    }
+    .wrap {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    main.wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(300px, .8fr);
+      gap: 16px;
+      margin-top: 24px;
+      margin-bottom: 48px;
+    }
+    h1, h2, h3 { line-height: 1.25; margin: 0 0 12px; }
+    p { margin: 0 0 12px; }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, .08);
+      font-family: Consolas, "Courier New", monospace;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, .05);
+    }
+    .status {
+      display: inline-flex;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: #1d4ed8;
+      font-size: 13px;
+      font-weight: 650;
+    }
+    .muted { color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px;
+      font-size: 14px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 9px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f8fafc; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      border-radius: 8px;
+      padding: 14px;
+      overflow: auto;
+    }
+    .kana {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .kana div {
+      text-align: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 6px;
+      background: var(--soft);
+    }
+    .kana strong {
+      display: block;
+      font-size: 28px;
+    }
+    .note {
+      border-left: 4px solid var(--accent);
+      background: #ecfdf5;
+      padding: 12px;
+      border-radius: 6px;
+    }
+    .task {
+      background: var(--warn);
+      border-color: #fed7aa;
+    }
+    ul, ol { padding-left: 22px; }
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    @media (max-width: 860px) {
+      main.wrap { grid-template-columns: 1fr; }
+      .kana { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>V1：课程导学与学习方法</h1>
+      <p>Course: <code>@jlpt-n5</code> · Mode: Teacher · State: <strong>reviewing</strong></p>
+      <p>目标：理解 N5 学习地图，并体验 あ行、迷你词汇和 `A は B です`。</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <article class="card">
+        <p><span class="status">Step 1 · 最小学习闭环</span></p>
+        <h2>先把 N5 看成一张地图</h2>
+        <p>N5 不是一堆孤立词义，而是一条链：假名给你读音，词汇给你材料，语法给你组装方式，阅读和对话让它进入真实场景。</p>
+        <ol>
+          <li>假名：看到 <code>あ</code> 能读出 a。</li>
+          <li>词汇：知道 <code>わたし</code> 是“我”。</li>
+          <li>语法：知道 <code>A は B です</code> 是“A 是 B”。</li>
+          <li>阅读：能把词和语法连起来理解短文。</li>
+          <li>对话：能在真实场景里说出来。</li>
+        </ol>
+      </article>
+
+      <article class="card">
+        <h2>假名/词汇卡</h2>
+        <h3>あ行平假名</h3>
+        <div class="kana">
+          <div><strong>あ</strong><span>a</span></div>
+          <div><strong>い</strong><span>i</span></div>
+          <div><strong>う</strong><span>u</span></div>
+          <div><strong>え</strong><span>e</span></div>
+          <div><strong>お</strong><span>o</span></div>
+        </div>
+        <h3>迷你词汇</h3>
+        <table>
+          <thead><tr><th>日语</th><th>读音</th><th>中文</th><th>放进句子</th></tr></thead>
+          <tbody>
+            <tr><td>わたし</td><td>watashi</td><td>我</td><td>わたしは がくせいです。</td></tr>
+            <tr><td>がくせい</td><td>gakusei</td><td>学生</td><td>我是学生。</td></tr>
+            <tr><td>せんせい</td><td>sensei</td><td>老师</td><td>田中先生是老师。</td></tr>
+            <tr><td>にほんご</td><td>nihongo</td><td>日语</td><td>日语学习</td></tr>
+            <tr><td>はい</td><td>hai</td><td>是、好的</td><td>回答“是”</td></tr>
+            <tr><td>いいえ</td><td>iie</td><td>不、不是</td><td>回答“不是”</td></tr>
+            <tr><td>はじめまして</td><td>hajimemashite</td><td>初次见面</td><td>自我介绍开头</td></tr>
+            <tr><td>よろしくおねがいします</td><td>yoroshiku onegaishimasu</td><td>请多关照</td><td>自我介绍结尾</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card">
+        <h2>语法卡：A は B です</h2>
+        <p><strong>接续：</strong>名词 A + <code>は</code> + 名词 B + <code>です</code></p>
+        <p><strong>中文含义：</strong>A 是 B。更自然地理解为：“至于 A，身份/性质是 B。”</p>
+        <p><strong>使用场景：</strong>自我介绍、介绍别人、说明身份或类别。</p>
+        <table>
+          <thead><tr><th>例句</th><th>读音</th><th>中文</th></tr></thead>
+          <tbody>
+            <tr><td>わたしは がくせいです。</td><td>watashi wa gakusei desu</td><td>我是学生。</td></tr>
+            <tr><td>たなかさんは せんせいです。</td><td>Tanaka-san wa sensei desu</td><td>田中先生/女士是老师。</td></tr>
+          </tbody>
+        </table>
+        <div class="note">
+          易错点：<code>は</code> 在这个句型里写作 は，但读作 wa。初期先完整说主语，帮助建立句型。
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>短阅读</h2>
+        <p>先读短文，再看问题。解析会在你回答或继续后给出。</p>
+        <pre>はじめまして。
+わたしは がくせいです。
+にほんごを べんきょうします。
+よろしくおねがいします。</pre>
+        <ol>
+          <li>说话的人是学生吗？</li>
+          <li>说话的人学习什么？</li>
+          <li>哪一句适合放在自我介绍的最后？</li>
+        </ol>
+      </article>
+
+      <article class="card">
+        <h2>阅读反馈与解析</h2>
+        <p>学习者回答：是学生；学日语；<code>よろしくおねがいします。</code></p>
+        <ul>
+          <li>正确：<code>わたしは がくせいです。</code> 表示“我是学生”。</li>
+          <li>正确：<code>にほんごを べんきょうします。</code> 表示“学习日语”。</li>
+          <li>正确：<code>よろしくおねがいします。</code> 常放在自我介绍最后。</li>
+        </ul>
+        <table>
+          <thead><tr><th>日语</th><th>读音</th><th>中文</th><th>作用</th></tr></thead>
+          <tbody>
+            <tr><td>はじめまして。</td><td>hajimemashite</td><td>初次见面。</td><td>自我介绍开头</td></tr>
+            <tr><td>わたしは がくせいです。</td><td>watashi wa gakusei desu</td><td>我是学生。</td><td>说明身份</td></tr>
+            <tr><td>にほんごを べんきょうします。</td><td>nihongo o benkyou shimasu</td><td>学习日语。</td><td>说明学习内容</td></tr>
+            <tr><td>よろしくおねがいします。</td><td>yoroshiku onegaishimasu</td><td>请多关照。</td><td>自我介绍结尾</td></tr>
+          </tbody>
+        </table>
+      </article>
+    </section>
+
+    <aside>
+      <article class="card task">
+        <h2>小练习</h2>
+        <ol>
+          <li>读出：あ、い、う、え、お。</li>
+          <li>补完整：<code>わたしは ______ です。</code></li>
+          <li><code>わたしは</code> 里的 <code>は</code> 读作 wa 还是 ha？</li>
+        </ol>
+      </article>
+
+      <article class="card">
+        <h2>练习反馈</h2>
+        <p>学习者回答：<code>aiueo</code>；<code>がくせい</code> 或 <code>せんせい</code>；<code>wa</code>。</p>
+        <ul>
+          <li>正确：あ、い、う、え、お 对应 a, i, u, e, o。</li>
+          <li>正确：<code>がくせい</code> 和 <code>せんせい</code> 都可以放进 <code>A は B です</code> 的 B 位。</li>
+          <li>正确：<code>わたしは</code> 里的 <code>は</code> 作为助词读作 wa。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>情景对话</h2>
+        <table>
+          <thead><tr><th>日语</th><th>中文</th></tr></thead>
+          <tbody>
+            <tr><td>A：はじめまして。</td><td>初次见面。</td></tr>
+            <tr><td>A：わたしは がくせいです。</td><td>我是学生。</td></tr>
+            <tr><td>B：はじめまして。</td><td>初次见面。</td></tr>
+            <tr><td>B：よろしくおねがいします。</td><td>请多关照。</td></tr>
+          </tbody>
+        </table>
+        <p class="muted">本课词汇：はじめまして、わたし、がくせい、よろしくおねがいします。</p>
+        <p class="muted">本课语法：<code>A は B です</code>。</p>
+      </article>
+
+      <article class="card">
+        <h2>复盘检查点</h2>
+        <ul>
+          <li>能读出 あ、い、う、え、お。</li>
+          <li>知道 <code>わたしは</code> 的 <code>は</code> 读作 wa。</li>
+          <li>能说 <code>わたしは がくせいです。</code></li>
+          <li>知道完成一页只是开始，还需要复习和小测。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>复习建议</h2>
+        <ul>
+          <li>Day 1：读 3 遍 あ行；朗读 <code>わたしは がくせいです。</code></li>
+          <li>Day 3：遮住罗马音，只看假名读短文；回答 3 个阅读问题。</li>
+          <li>Day 7：不用看材料，口头说出一段两句自我介绍。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>下一步</h2>
+        <p>两句自我介绍输出已完成。学习者选择 A，并正确理解为：初次见面，我是学生，请多多关照。</p>
+        <p><strong>版本 A</strong></p>
+        <pre>はじめまして。
+わたしは がくせいです。
+よろしくおねがいします。</pre>
+        <p>V1 已进入 <code>reviewing</code>，还不是 <code>mastered</code>。请按 Day 1 / Day 3 / Day 7 复习。</p>
+        <p><a href="v1_summary.html">打开 V1 总结</a></p>
+        <p><a href="progress.html">返回课程进度</a></p>
+      </article>
+    </aside>
+  </main>
+</body>
+</html>

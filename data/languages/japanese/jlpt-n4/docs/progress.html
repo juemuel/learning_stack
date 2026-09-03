@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JLPT N4 日语渐进式学习课程 - Progress</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --panel: #ffffff;
+      --text: #17202a;
+      --muted: #667085;
+      --line: #d9dee7;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --todo: #64748b;
+      --review: #b45309;
+      --done: #15803d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.6;
+    }
+    header {
+      padding: 32px max(20px, calc((100vw - 1120px) / 2));
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+    }
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: 24px auto 48px;
+      display: grid;
+      gap: 18px;
+    }
+    h1, h2, h3 { margin: 0 0 10px; line-height: 1.25; }
+    p { margin: 0 0 10px; }
+    code { font-family: "Cascadia Code", Consolas, monospace; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .meta, .muted { color: var(--muted); }
+    .command-help {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+      cursor: help;
+    }
+    .command-help::before {
+      content: "?";
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .command-help .command-popover {
+      position: absolute;
+      z-index: 10;
+      top: calc(100% + 8px);
+      left: 0;
+      width: min(460px, calc(100vw - 40px));
+      padding: 14px;
+      background: #111827;
+      color: #f9fafb;
+      border-radius: 8px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+    }
+    .command-help:hover .command-popover,
+    .command-help:focus-within .command-popover {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .command-help code {
+      color: #bfdbfe;
+      white-space: nowrap;
+    }
+    .command-help ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+    .command-help li { margin: 4px 0; }
+    .panel, .stat, .version {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat strong { display: block; font-size: 28px; line-height: 1.1; }
+    .progress-bar {
+      height: 12px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      background: var(--accent);
+    }
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+    .version { display: grid; gap: 8px; }
+    .status {
+      width: fit-content;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: #eef2f7;
+      color: var(--todo);
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #eef2f7;
+      color: #344054;
+      font-size: 13px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f1f5f9; }
+    @media (max-width: 760px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      header { padding: 24px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="meta">Course: <code>@jlpt-n4</code> · Mode: Teacher · State: teaching</p>
+    <h1>JLPT N4 日语渐进式学习课程</h1>
+    <div class="command-help" tabindex="0" aria-label="Course command help">
+      课程指令
+      <div class="command-popover" role="tooltip">
+        <strong>JLPT N4 常用指令</strong>
+        <ul>
+          <li><code>/course review-outline @jlpt-n4</code> 评审或优化大纲</li>
+          <li><code>/course approve-outline @jlpt-n4</code> 确认大纲</li>
+          <li><code>/course teach vN @jlpt-n4</code> 开始第 N 版教学</li>
+          <li><code>/course continue @jlpt-n4</code> 继续当前步骤</li>
+          <li><code>/course explain-again @jlpt-n4</code> 换一种方式重讲</li>
+          <li><code>/course record-step @jlpt-n4</code> 记录当前互动</li>
+          <li><code>/course complete-version vN @jlpt-n4</code> 完成本版本归档</li>
+          <li><code>/course show-progress @jlpt-n4</code> 查看或刷新进度</li>
+        </ul>
+      </div>
+    </div>
+    <p>围绕 N4 级别，重点提升词汇、语法、阅读能力；听力和口语通过情景对话与角色扮演辅助练习。</p>
+    <p class="muted">V1 教学中。建议下一步：<code>/course continue @jlpt-n4</code>；如果需要重讲当前步骤，用 <code>/course explain-again @jlpt-n4</code>。</p>
+  </header>
+  <main>
+    <section class="stats" aria-label="Course stats">
+      <div class="stat"><strong>0</strong><span>mastered</span></div>
+      <div class="stat"><strong>12</strong><span>versions</span></div>
+      <div class="stat"><strong>v1</strong><span>current version</span></div>
+      <div class="stat"><strong>0%</strong><span>progress</span></div>
+    </section>
+
+    <section class="panel">
+      <h2>Progress</h2>
+      <div class="progress-bar" aria-label="Progress"><span></span></div>
+      <p class="muted">完成版本后先进入 reviewing；经过复习和小测后才可标记 mastered。</p>
+    </section>
+
+    <section class="panel">
+      <h2>Outline Review</h2>
+      <p>评审结论：大纲适合作为 N4 渐进式学习课程。建议按功能场景和阅读任务拆成 12 个版本；单次互动控制负荷，每个版本通过多个小步骤累计覆盖足够的词汇和语法，并固定加入阅读、对话、错题和复习环节。</p>
+      <div class="tags">
+        <span class="tag">单次 10-20 个新词</span>
+        <span class="tag">单次 2-4 个语法点</span>
+        <span class="tag">每版约 40-70 个词</span>
+        <span class="tag">每版约 4-8 个语法/表达</span>
+        <span class="tag">阅读先题后解</span>
+        <span class="tag">日中对照对话</span>
+        <span class="tag">reviewing ≠ mastered</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Version Roadmap</h2>
+      <div class="roadmap">
+        <article class="version" style="border-color:#93c5fd;background:#eff6ff;"><span class="status" style="background:#dbeafe;color:#2563eb;">teaching</span><h3>V1 日常寒暄与自我状态</h3><p>状态描述、ている、てある、ところ；短日记与近况寒暄。</p></article>
+        <article class="version"><span class="status">planned</span><h3>V2 时间、计划与打算</h3><p>时间表达、予定、つもり、ことにする／ことになる；活动通知。</p></article>
+        <article class="version"><span class="status">planned</span><h3>V3 请求、许可与禁止</h3><p>てもいい、てはいけない、ないで、てください；设施规则。</p></article>
+        <article class="version"><span class="status">planned</span><h3>V4 经验、列举与比较</h3><p>たことがある、たり、より、ほど；旅行邮件。</p></article>
+        <article class="version"><span class="status">planned</span><h3>V5 原因、结果与转折</h3><p>から、ので、のに、ても、ために；变更通知。</p></article>
+        <article class="version"><span class="status">planned</span><h3>V6 条件与假设</h3><p>たら、ば、なら、と；路线说明与建议。</p></article>
+        <article class="version"><span class="status">planned</span><h3>V7 能力、可能与变化</h3><p>可能形、ようになる、ようにする；学习日记。</p></article>
+        <article class="version"><span class="status">planned</span><h3>V8 传闻、样态与推测</h3><p>そうだ、ようだ、らしい、かもしれない；消息短文。</p></article>
+        <article class="version"><span class="status">planned</span><h3>V9 授受、帮忙与关系</h3><p>あげる、くれる、もらう 与帮忙方向；感谢邮件。</p></article>
+        <article class="version"><span class="status">planned</span><h3>V10 被动、使役与礼貌入口</h3><p>常见被动、使役、基础敬语；服务说明。</p></article>
+        <article class="version"><span class="status">planned</span><h3>V11 综合阅读</h3><p>通知、邮件、日记；定位信息和判断意图。</p></article>
+        <article class="version"><span class="status">planned</span><h3>V12 综合复盘与 N4 小测</h3><p>错题、易混语法、词汇主题和下一轮复习计划。</p></article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Learning Records</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Version</th>
+            <th>Vocabulary</th>
+            <th>Grammar</th>
+            <th>Reading</th>
+            <th>Dialogue</th>
+            <th>Mistakes & Review</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>V1</td><td>第一小步：状态与动作词</td><td>第一小步：ている</td><td>短日记训练中</td><td>近况寒暄待展开</td><td>待本步练习后记录</td><td>teaching</td></tr>
+          <tr><td>V2-V12</td><td>待教学生成</td><td>待教学生成</td><td>待教学生成</td><td>待教学生成</td><td>待复盘记录</td><td>planned</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

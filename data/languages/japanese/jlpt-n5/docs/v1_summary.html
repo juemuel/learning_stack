@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>V1 总结 · JLPT N5</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --panel: #ffffff;
+      --text: #1f2937;
+      --muted: #64748b;
+      --line: #d9e2ec;
+      --primary: #2563eb;
+      --soft: #eff6ff;
+      --ok: #ecfdf5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #1d4ed8, #0f766e);
+      color: #fff;
+      padding: 32px 24px;
+    }
+    .wrap {
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    main.wrap { margin-top: 24px; margin-bottom: 48px; }
+    h1, h2, h3 { line-height: 1.25; margin: 0 0 12px; }
+    p { margin: 0 0 12px; }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, .08);
+      font-family: Consolas, "Courier New", monospace;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+    .card {
+      grid-column: span 6;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, .05);
+    }
+    .wide { grid-column: span 12; }
+    .status {
+      display: inline-flex;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ok);
+      color: #15803d;
+      font-size: 13px;
+      font-weight: 650;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 9px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f8fafc; }
+    pre {
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      border-radius: 8px;
+      padding: 14px;
+      overflow: auto;
+    }
+    ul { padding-left: 22px; margin-top: 8px; }
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .muted { color: var(--muted); }
+    @media (max-width: 760px) {
+      .card, .wide { grid-column: span 12; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>V1 总结：课程导学与学习方法</h1>
+      <p>Course: <code>@jlpt-n5</code> · State: <strong>reviewing</strong></p>
+      <p>完成教学闭环，但还不标记 mastered。接下来靠复习和小测把它变稳。</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid">
+      <article class="card wide">
+        <p><span class="status">V1 Reviewing</span></p>
+        <h2>完成情况</h2>
+        <p>已完成假名体验、迷你词汇、基础判断句、短阅读、小练习、情景对话和自我介绍输出。</p>
+      </article>
+
+      <article class="card">
+        <h2>假名与词汇</h2>
+        <table>
+          <thead><tr><th>日语</th><th>读音</th><th>中文</th></tr></thead>
+          <tbody>
+            <tr><td>あ、い、う、え、お</td><td>a, i, u, e, o</td><td>あ行</td></tr>
+            <tr><td>わたし</td><td>watashi</td><td>我</td></tr>
+            <tr><td>がくせい</td><td>gakusei</td><td>学生</td></tr>
+            <tr><td>せんせい</td><td>sensei</td><td>老师</td></tr>
+            <tr><td>にほんご</td><td>nihongo</td><td>日语</td></tr>
+            <tr><td>はじめまして</td><td>hajimemashite</td><td>初次见面</td></tr>
+            <tr><td>よろしくおねがいします</td><td>yoroshiku onegaishimasu</td><td>请多关照</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card">
+        <h2>语法卡</h2>
+        <h3>A は B です</h3>
+        <p><strong>接续：</strong>名词 A + <code>は</code> + 名词 B + <code>です</code></p>
+        <p><strong>含义：</strong>A 是 B。</p>
+        <p><strong>场景：</strong>自我介绍、介绍身份、职业或类别。</p>
+        <p><strong>例句：</strong><code>わたしは がくせいです。</code></p>
+        <p><strong>易错点：</strong><code>は</code> 写作 ha 行假名，但作为助词读作 wa。</p>
+      </article>
+
+      <article class="card">
+        <h2>阅读与输出</h2>
+        <pre>はじめまして。
+わたしは がくせいです。
+にほんごを べんきょうします。
+よろしくおねがいします。</pre>
+        <ul>
+          <li>说话的人是学生。</li>
+          <li>说话的人学习日语。</li>
+          <li><code>よろしくおねがいします。</code> 适合放在最后。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>错题与易混点</h2>
+        <p>当前没有错题。</p>
+        <ul>
+          <li>继续注意 <code>わたしは</code> 中的 <code>は</code> 读作 wa。</li>
+          <li><code>です</code> 先作为礼貌结尾固定使用。</li>
+          <li>完成一课不等于掌握，需要复习和小测。</li>
+        </ul>
+      </article>
+
+      <article class="card wide">
+        <h2>复习计划</h2>
+        <ul>
+          <li>Day 1：读 3 遍 あ行；朗读 <code>わたしは がくせいです。</code></li>
+          <li>Day 3：遮住罗马音，只看假名读短文；回答阅读 3 问。</li>
+          <li>Day 7：不用看材料，口头说出两句自我介绍。</li>
+        </ul>
+        <p class="muted">建议下一步：<code>/course teach v2 @jlpt-n5</code></p>
+        <p><a href="v1_learn.html">返回 V1 学习记录</a> · <a href="progress.html">返回课程进度</a></p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

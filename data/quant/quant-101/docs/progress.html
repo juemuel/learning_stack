@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quant 101 - 学习进度</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --text: #17202a;
+      --muted: #667085;
+      --line: #d9dee7;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --done: #15803d;
+      --todo: #64748b;
+      --risk: #b45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    header {
+      padding: 32px max(24px, calc((100vw - 1120px) / 2));
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+    }
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: 24px auto 48px;
+      display: grid;
+      gap: 20px;
+    }
+    h1, h2, h3 { margin: 0 0 12px; line-height: 1.25; }
+    p { margin: 0 0 12px; }
+    .meta, .muted { color: var(--muted); }
+    .command-help {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+      cursor: help;
+    }
+    .command-help::before {
+      content: "?";
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .command-help .command-popover {
+      position: absolute;
+      z-index: 10;
+      top: calc(100% + 8px);
+      left: 0;
+      width: min(460px, calc(100vw - 40px));
+      padding: 14px;
+      background: #111827;
+      color: #f9fafb;
+      border-radius: 8px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+    }
+    .command-help:hover .command-popover,
+    .command-help:focus-within .command-popover {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .command-help code {
+      color: #bfdbfe;
+      font-family: "Cascadia Code", Consolas, monospace;
+      white-space: nowrap;
+    }
+    .command-help ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+    .command-help li { margin: 4px 0; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat, .panel, .version {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .stat strong {
+      display: block;
+      font-size: 28px;
+      line-height: 1.1;
+    }
+    .progress-bar {
+      height: 12px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      background: var(--accent);
+    }
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .version {
+      display: grid;
+      gap: 8px;
+      min-height: 178px;
+    }
+    .version.done { border-color: #86efac; }
+    .version.current { border-color: #93c5fd; background: #eff6ff; }
+    .version.risk { border-color: #fcd34d; }
+    .status {
+      width: fit-content;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: #eef2f7;
+      color: var(--todo);
+    }
+    .done .status { background: #dcfce7; color: var(--done); }
+    .current .status { background: var(--accent-soft); color: var(--accent); }
+    .risk .status { background: #fef3c7; color: var(--risk); }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #eef2f7;
+      color: #344054;
+      font-size: 13px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f1f5f9; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    @media (max-width: 760px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      header { padding: 24px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="meta">Data / Quant Course</p>
+    <h1>Quant 101</h1>
+    <div class="command-help" tabindex="0" aria-label="Course command help">
+      课程指令
+      <div class="command-popover" role="tooltip">
+        <strong>常用语义化指令</strong>
+        <ul>
+          <li><code>/course review-outline @quant-101</code> 评审或调整大纲</li>
+          <li><code>/course approve-outline @quant-101</code> 确认大纲并更新进度</li>
+          <li><code>/course continue @quant-101</code> 继续 V1 渐进式教学</li>
+          <li><code>/course show-progress --course data/quant/quant-101</code> 查看或刷新进度页</li>
+        </ul>
+      </div>
+    </div>
+    <p>从价格数据、收益率、因子、回测、多因子组合、风险优化，到自动化因子研究的渐进式量化投资课程。所有策略和数据实验仅用于教学示例，不构成投资建议。</p>
+  </header>
+
+  <main>
+    <section class="stats" aria-label="Course stats">
+      <div class="stat"><strong>0</strong><span>已完成版本</span></div>
+      <div class="stat"><strong>9</strong><span>总版本数</span></div>
+      <div class="stat"><strong>V1</strong><span>当前版本</span></div>
+      <div class="stat"><strong>0%</strong><span>总体进度</span></div>
+    </section>
+
+    <section class="panel">
+      <h2>Progress</h2>
+      <div class="progress-bar" aria-label="Progress"><span></span></div>
+      <p class="muted">当前状态：V1 价格数据获取正在教学中。先理解一行行情数据，再进入下载、检查和画图实验。</p>
+    </section>
+
+    <section class="panel">
+      <h2>Version Roadmap</h2>
+      <div class="roadmap">
+        <article class="version current">
+          <span class="status">Teaching</span>
+          <h3>V1 价格数据获取</h3>
+          <p>用 yfinance 下载行情，理解 DataFrame、OHLCV 和复权价格。</p>
+          <p class="muted">已有记录：<a href="../v1-market-data/lecture-record.md">lecture-record.md</a></p>
+        </article>
+        <article class="version">
+          <span class="status">Planned</span>
+          <h3>V2 收益率计算</h3>
+          <p>区分简单收益和对数收益，观察收益分布、正态性和肥尾现象。</p>
+          <p class="muted">预计代码量：约 40 行</p>
+        </article>
+        <article class="version">
+          <span class="status">Planned</span>
+          <h3>V3 单因子入门</h3>
+          <p>计算动量因子，观察因子值与未来收益之间的关系。</p>
+          <p class="muted">关键概念：秩相关系数</p>
+        </article>
+        <article class="version risk">
+          <span class="status">Risk Point</span>
+          <h3>V4 回测框架</h3>
+          <p>把信号、持仓、收益、净值曲线和最大回撤串成最小回测循环。</p>
+          <p class="muted">风险：容易把预测信号和未来数据混用。</p>
+        </article>
+        <article class="version risk">
+          <span class="status">Risk Point</span>
+          <h3>V5 多因子合成</h3>
+          <p>比较等权、IC 加权和优化权重，识别因子共线性问题。</p>
+          <p class="muted">风险：相关性矩阵和权重解释需要慢慢拆。</p>
+        </article>
+        <article class="version risk">
+          <span class="status">Risk Point</span>
+          <h3>V6 因子评价</h3>
+          <p>用 IC/ICIR、分层回测、换手率和 Fama-MacBeth 入门评价因子。</p>
+          <p class="muted">风险：指标多，必须结合实验理解。</p>
+        </article>
+        <article class="version risk">
+          <span class="status">Risk Point</span>
+          <h3>V7 风险优化</h3>
+          <p>学习均值-方差优化、风险预算、约束条件和有效前沿。</p>
+          <p class="muted">风险：数学抽象更强，需要图形化。</p>
+        </article>
+        <article class="version risk">
+          <span class="status">Risk Point</span>
+          <h3>V8 交易成本与市场规则</h3>
+          <p>把滑点、手续费、市场冲击、涨跌停和 T+1/T+0 规则纳入回测。</p>
+          <p class="muted">注意：市场规则可能变化，使用前需要核实。</p>
+        </article>
+        <article class="version risk">
+          <span class="status">Risk Point</span>
+          <h3>V9 自动化因子研究</h3>
+          <p>设计因子库，理解自动化因子搜索、多重假设检验和样本外验证。</p>
+          <p class="muted">风险：最容易过拟合，必须强调验证纪律。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Knowledge Map</h2>
+      <div class="tags">
+        <span class="tag">yfinance</span>
+        <span class="tag">OHLCV</span>
+        <span class="tag">复权价格</span>
+        <span class="tag">简单收益</span>
+        <span class="tag">对数收益</span>
+        <span class="tag">动量因子</span>
+        <span class="tag">回测循环</span>
+        <span class="tag">交易成本</span>
+        <span class="tag">IC / ICIR</span>
+        <span class="tag">多因子组合</span>
+        <span class="tag">风险优化</span>
+        <span class="tag">样本外验证</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Learning Records</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Version</th>
+            <th>Teaching Record</th>
+            <th>Summary</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>V1</td>
+            <td><a href="../v1-market-data/lecture-record.md">v1-market-data/lecture-record.md</a></td>
+            <td>待完成版本后生成 docs/v1_summary.md / docs/v1_summary.html</td>
+            <td>Ready</td>
+          </tr>
+          <tr>
+            <td>V2-V9</td>
+            <td>待对应版本开始后生成</td>
+            <td>待对应版本完成后生成</td>
+            <td>Planned</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

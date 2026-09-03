@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenCV 信用卡数字识别 - V2 总结</title>
+  <style>
+    :root { --bg:#f6f7f9; --panel:#fff; --text:#17202a; --muted:#667085; --line:#d9dee7; --accent:#2563eb; --code-bg:#111827; --code-text:#e5e7eb; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.6; }
+    header { padding:28px max(20px,calc((100vw - 980px)/2)); background:var(--panel); border-bottom:1px solid var(--line); }
+    main { width:min(980px,calc(100% - 32px)); margin:24px auto 48px; display:grid; gap:16px; }
+    h1,h2,h3 { margin:0 0 12px; line-height:1.25; }
+    p { margin:0 0 12px; }
+    .meta,.muted { color:var(--muted); }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:18px; }
+    pre { margin:12px 0; padding:14px; overflow-x:auto; background:var(--code-bg); color:var(--code-text); border-radius:8px; font-size:14px; }
+    code { font-family:"Cascadia Code",Consolas,monospace; }
+    table { width:100%; border-collapse:collapse; }
+    th,td { padding:9px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { background:#f1f5f9; }
+    a { color:var(--accent); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="meta">OpenCV 信用卡数字识别</p>
+    <h1>V2 总结：摄像头与视频流</h1>
+    <p>本版本完成了实时摄像头预览、灰度转换、按键退出和资源释放。</p>
+  </header>
+  <main>
+    <section class="panel">
+      <h2>核心概念</h2>
+      <p>视频是连续很多帧图像。<code>cap.read()</code> 返回 <code>ret</code> 和 <code>frame</code>，前者表示是否读成功，后者是图像数组。</p>
+      <p>OpenCV 默认彩色顺序是 BGR。灰度图每个像素只有一个亮度值，通常范围是 0 到 255。</p>
+      <p><code>cv2.waitKey()</code> 负责等待、刷新窗口并读取按键输入。<code>cap.isOpened()</code> 是设备级检查，<code>ret</code> 是帧级检查。</p>
+    </section>
+    <section class="panel">
+      <h2>最终代码</h2>
+      <pre><code>import cv2
+
+
+def preview_camera(camera_id=0):
+    cap = cv2.VideoCapture(camera_id)
+
+    if not cap.isOpened():
+        print("无法打开摄像头")
+        return
+
+    frame_count = 0
+
+    try:
+        while True:
+            ret, frame = cap.read()
+
+            if not ret:
+                print("无法读取摄像头画面")
+                break
+
+            gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+
+            if frame_count == 0:
+                print("color shape:", frame.shape)
+                print("gray shape:", gray.shape)
+
+            frame_count += 1
+
+            cv2.imshow("color video", frame)
+            cv2.imshow("gray video", gray)
+
+            key = cv2.waitKey(1)
+            if key == ord("q"):
+                break
+    finally:
+        cap.release()
+        cv2.destroyAllWindows()
+
+
+preview_camera()</code></pre>
+    </section>
+    <section class="panel">
+      <h2>OpenCV 函数表</h2>
+      <table>
+        <thead><tr><th>函数</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td><code>cv2.VideoCapture(0)</code></td><td>打开第 0 个摄像头</td></tr>
+          <tr><td><code>cap.isOpened()</code></td><td>判断摄像头设备是否成功打开</td></tr>
+          <tr><td><code>cap.read()</code></td><td>从摄像头读取一帧</td></tr>
+          <tr><td><code>cv2.imshow()</code></td><td>显示图像窗口</td></tr>
+          <tr><td><code>cv2.waitKey()</code></td><td>等待、刷新窗口并读取按键</td></tr>
+          <tr><td><code>cv2.cvtColor()</code></td><td>转换颜色空间</td></tr>
+          <tr><td><code>cap.release()</code></td><td>释放摄像头</td></tr>
+          <tr><td><code>cv2.destroyAllWindows()</code></td><td>关闭 OpenCV 窗口</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="panel">
+      <h2>常见错误</h2>
+      <p>把 BGR 误认为 RGB；忘记判断 <code>ret</code>；忘记 <code>waitKey()</code>；把 <code>waitKey(1)</code> 当成严格 FPS 控制；误以为灰度图有两个通道；忘记释放摄像头。</p>
+    </section>
+    <section class="panel">
+      <h2>下一版本</h2>
+      <p>V3：图像基础。下一步会理解像素、坐标、通道和 NumPy 数组。</p>
+      <p><a href="v2_learn.html">返回 V2 教学记录</a> · <a href="progress.html">返回课程进度</a></p>
+    </section>
+  </main>
+</body>
+</html>

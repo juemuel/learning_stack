@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>V1 总结 - 阴阳五行</title>
+  <style>
+    :root { --bg:#f7f7f4; --panel:#fffdf8; --text:#1f2933; --muted:#667085; --line:#ddd6c8; --accent:#8a5a18; --soft:#f3eadb; --risk:#9a3412; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; line-height:1.7; }
+    header { padding:32px max(20px,calc((100vw - 980px)/2)); background:linear-gradient(135deg,#fffdf8,#f4ead8); border-bottom:1px solid var(--line); }
+    main { width:min(980px,calc(100% - 32px)); margin:24px auto 48px; display:grid; gap:18px; }
+    section { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:18px; }
+    h1,h2 { margin:0 0 12px; line-height:1.25; }
+    p { margin:0 0 12px; }
+    table { width:100%; border-collapse:collapse; margin:10px 0 14px; }
+    th,td { border-bottom:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:#f2ede4; }
+    code, pre { background:#f1eee7; border-radius:6px; }
+    code { padding:2px 5px; }
+    pre { padding:12px; overflow:auto; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+    .card { border:1px solid var(--line); border-radius:8px; padding:14px; background:#fffaf1; }
+    .boundary { border-color:#f2c08a; background:#fff8ed; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <p>Course: @chinese-metaphysics</p>
+    <h1>V1 总结：阴阳五行，先看关系，不急背结论</h1>
+    <p>版本状态：mastered。教学、小测与闭卷回忆已完成，并已标记掌握。</p>
+    <p><a href="progress.html">返回进度页</a> · <a href="v1_learn.html">查看学习记录</a></p>
+  </header>
+  <main>
+    <section>
+      <h2>核心目标</h2>
+      <p>建立第一套命理学结构语言：用阴阳观察状态，用五行观察趋势，用生克观察支持与制约，用旺相休囚死观察力量是否足够。</p>
+    </section>
+
+    <section>
+      <h2>核心概念</h2>
+      <div class="grid">
+        <div class="card"><strong>阴阳</strong><br>观察动静、内外、收放等相对状态。</div>
+        <div class="card"><strong>五行</strong><br>木生发，火显现，土承载，金边界，水滋养。</div>
+        <div class="card"><strong>相生</strong><br>一种趋势支持、孕育、转化为下一种趋势。</div>
+        <div class="card"><strong>相克</strong><br>一种趋势提供约束、降温、边界或疏通。</div>
+        <div class="card"><strong>旺相休囚死</strong><br>判断某一五行在特定季节语境中有没有力量。</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>关键结构</h2>
+      <pre><code>相生：木 -> 火 -> 土 -> 金 -> 水 -> 木
+
+相克：
+木克土
+土克水
+水克火
+火克金
+金克木</code></pre>
+      <table>
+        <thead><tr><th>季节</th><th>旺</th><th>相</th><th>休</th><th>囚</th><th>死</th></tr></thead>
+        <tbody>
+          <tr><td>春</td><td>木</td><td>火</td><td>水</td><td>土</td><td>金</td></tr>
+          <tr><td>夏</td><td>火</td><td>土</td><td>木</td><td>金</td><td>水</td></tr>
+          <tr><td>秋</td><td>金</td><td>水</td><td>土</td><td>木</td><td>火</td></tr>
+          <tr><td>冬</td><td>水</td><td>木</td><td>金</td><td>火</td><td>土</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>小测结果</h2>
+      <p>小测通过。学习者能用自己的话说明阴阳、相生、相克、旺相休囚死，并能分析“资料很多、方向很多、无法坚持”的学习场景。</p>
+      <p>待强化：阴阳不只是动静，还包括内外、收放、明暗、寒热等相对状态；旺相休囚死要从规则推导，不靠死背。</p>
+    </section>
+
+    <section>
+      <h2>常见误区</h2>
+      <table>
+        <thead><tr><th>误区</th><th>修正</th></tr></thead>
+        <tbody>
+          <tr><td>把五行当成固定物质</td><td>五行先理解为趋势和关系。</td></tr>
+          <tr><td>认为相生一定好</td><td>相生过度也会失衡。</td></tr>
+          <tr><td>认为相克一定坏</td><td>相克也可以是边界、降温和调节。</td></tr>
+          <tr><td>只看谁克谁</td><td>还要看有没有力量克得动。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="boundary">
+      <h2>理性边界</h2>
+      <p>本版本内容属于传统文化学习与象征性分析，不构成医学、法律、财务、婚恋或人生重大决策建议。使用时应结合现实证据、专业意见和个人选择。</p>
+    </section>
+
+    <section>
+      <h2>闭卷回忆卡</h2>
+      <p>状态：已通过，并已标记掌握。回忆得分：4/4。</p>
+      <pre><code>/course teach v2 @chinese-metaphysics</code></pre>
+      <p>掌握标记时间：2026-06-17。下一次复习建议：2026-06-18，做三点提纲复述。</p>
+      <table>
+        <thead><tr><th>时间</th><th>复习任务</th></tr></thead>
+        <tbody>
+          <tr><td>Day 0</td><td>闭卷回忆 V1</td></tr>
+          <tr><td>Day 1</td><td>写出三点提纲</td></tr>
+          <tr><td>Day 3</td><td>重新分析一个学习或工作失衡案例</td></tr>
+          <tr><td>Day 7</td><td>混合复习相生、相克、旺相休囚死</td></tr>
+          <tr><td>Day 14</td><td>与 V2 天干地支一起复盘</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

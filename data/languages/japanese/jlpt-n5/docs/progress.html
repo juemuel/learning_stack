@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JLPT N5 日语渐进式学习课程 · Progress</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7fb;
+      --panel: #ffffff;
+      --text: #1f2937;
+      --muted: #64748b;
+      --line: #d9e2ec;
+      --primary: #2563eb;
+      --primary-soft: #dbeafe;
+      --ok: #15803d;
+      --warn: #b45309;
+      --chip: #eef2ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #1d4ed8, #0f766e);
+      color: #fff;
+      padding: 36px 24px;
+    }
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 24px auto 48px;
+    }
+    h1, h2, h3 { line-height: 1.25; margin: 0 0 12px; }
+    p { margin: 0 0 12px; }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, .08);
+      font-family: Consolas, "Courier New", monospace;
+    }
+    .hero {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    .meta { opacity: .9; }
+    .command-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, .24);
+    }
+    .command-strip span {
+      width: 100%;
+      font-weight: 700;
+      opacity: .95;
+    }
+    .command-strip code {
+      background: rgba(255, 255, 255, .16);
+      color: #fff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, .05);
+    }
+    .span-4 { grid-column: span 4; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+    .muted { color: var(--muted); }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 650;
+      background: var(--primary-soft);
+      color: #1d4ed8;
+    }
+    .progress {
+      height: 12px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      overflow: hidden;
+      margin: 10px 0 4px;
+    }
+    .bar {
+      width: 0%;
+      height: 100%;
+      background: var(--primary);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .chip {
+      border-radius: 999px;
+      padding: 4px 10px;
+      background: var(--chip);
+      color: #3730a3;
+      font-size: 13px;
+    }
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+    .version {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fff;
+    }
+    .version h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+    .version .tag {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 650;
+    }
+    .version.next {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+    ul { padding-left: 20px; margin: 8px 0 0; }
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { color: #334155; background: #f8fafc; }
+    @media (max-width: 780px) {
+      .span-4, .span-8, .span-12 { grid-column: span 12; }
+      header { padding: 28px 18px; }
+      main { width: min(100% - 24px, 1180px); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <h1>JLPT N5 日语渐进式学习课程</h1>
+      <p class="meta">Course: <code>@jlpt-n5</code> · Mode: Teacher · State: <strong>waiting-confirmation</strong></p>
+      <p>从假名、基础词汇和核心句型开始，逐步进入阅读、生活场景对话和 N5 综合复盘。</p>
+      <div class="command-strip" aria-label="课程指令">
+        <span>课程指令</span>
+        <code>/course continue @jlpt-n5</code>
+        <code>/course explain-again @jlpt-n5</code>
+        <code>/course record-step @jlpt-n5</code>
+        <code>/course complete-version v2 @jlpt-n5</code>
+        <code>/course show-progress @jlpt-n5</code>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid">
+      <div class="panel span-4">
+        <h2>当前进度</h2>
+        <p><span class="status">V2 教学中，等待确认</span></p>
+        <div class="progress" aria-label="课程完成度"><div class="bar" style="width:5%"></div></div>
+        <p class="muted">版本学习进度：1 / 20 已进入 reviewing。mastered 仍为 0 / 20，需要复习和小测后再标记。</p>
+      </div>
+
+      <div class="panel span-4">
+        <h2>下一步</h2>
+        <p>完成 V2 Step 4 小练习后，可进入 V2 总结与 reviewing。</p>
+        <p><code>/course continue @jlpt-n5</code></p>
+        <p><a href="v2_learn.html">打开 V2 学习记录</a></p>
+      </div>
+
+      <div class="panel span-4">
+        <h2>学习负载</h2>
+        <p>每次互动控制在 10-15 个词、1-3 个语法点。</p>
+        <p class="muted">V1-V6 会更照顾零基础，日语例句提供假名读音，必要时补充罗马音。</p>
+      </div>
+
+      <div class="panel span-8">
+        <h2>知识地图</h2>
+        <div class="chips">
+          <span class="chip">平假名</span>
+          <span class="chip">片假名</span>
+          <span class="chip">长音</span>
+          <span class="chip">促音</span>
+          <span class="chip">拨音</span>
+          <span class="chip">拗音</span>
+          <span class="chip">判断句</span>
+          <span class="chip">こそあど</span>
+          <span class="chip">存在句</span>
+          <span class="chip">基础助词</span>
+          <span class="chip">ます形</span>
+          <span class="chip">形容词</span>
+          <span class="chip">て形入门</span>
+          <span class="chip">阅读</span>
+          <span class="chip">情景对话</span>
+          <span class="chip">错题复盘</span>
+        </div>
+      </div>
+
+      <div class="panel span-4">
+        <h2>风险点</h2>
+        <ul>
+          <li>假名阶段容易只会背表，不会读词。</li>
+          <li>助词容易靠中文直译误判。</li>
+          <li>完成一课不等于掌握，需要 Day 1 / Day 3 / Day 7 复习。</li>
+        </ul>
+      </div>
+
+      <div class="panel span-12">
+        <h2>版本路线</h2>
+        <div class="roadmap">
+          <article class="version"><span class="tag">V1 · Reviewing</span><h3><a href="v1_learn.html">课程导学与学习方法</a></h3><p>已完成课堂学习闭环。<a href="v1_summary.html">查看总结</a></p></article>
+          <article class="version next"><span class="tag">V2 · Waiting Confirmation</span><h3><a href="v2_learn.html">平假名基础</a></h3><p>Step 4：认识浊音、半浊音，读 かぎ、みず、ぱん、でんわ 等假名单词。</p></article>
+          <article class="version"><span class="tag">V3 · Planned</span><h3>片假名与外来语</h3><p>掌握片假名，能读常见外来语、人名、地名。</p></article>
+          <article class="version"><span class="tag">V4 · Planned</span><h3>数字、时间与日期</h3><p>掌握数字、价格、时间、星期、月份、日期表达。</p></article>
+          <article class="version"><span class="tag">V5 · Planned</span><h3>自我介绍与判断句</h3><p>掌握 A は B です、否定和疑问句。</p></article>
+          <article class="version"><span class="tag">V6 · Planned</span><h3>こそあど体系与名词修饰</h3><p>掌握指示词、名词修饰和地点指示。</p></article>
+          <article class="version"><span class="tag">V7 · Planned</span><h3>存在句与地点表达</h3><p>用 あります/います 描述某处有什么人或物。</p></article>
+          <article class="version"><span class="tag">V8 · Planned</span><h3>基础助词一</h3><p>掌握 は、が、を、に、で 的基础区别。</p></article>
+          <article class="version"><span class="tag">V9 · Planned</span><h3>动词ます形与日常动作</h3><p>掌握常见动词和ます形的现在、过去、否定。</p></article>
+          <article class="version"><span class="tag">V10 · Planned</span><h3>移动动词与方向表达</h3><p>掌握 行きます、来ます、帰ります 和方向表达。</p></article>
+          <article class="version"><span class="tag">V11 · Planned</span><h3>形容词基础</h3><p>掌握 い形容词、な形容词的基础变化。</p></article>
+          <article class="version"><span class="tag">V12 · Planned</span><h3>て形入门</h3><p>理解基础て形，使用 〜てください、〜ています。</p></article>
+          <article class="version"><span class="tag">V13 · Planned</span><h3>喜欢、能力与愿望</h3><p>表达喜欢、擅长、能做、想要和想做。</p></article>
+          <article class="version"><span class="tag">V14 · Planned</span><h3>邀请与建议</h3><p>掌握 〜ませんか、〜ましょう、〜ましょうか。</p></article>
+          <article class="version"><span class="tag">V15 · Planned</span><h3>原因、顺序与连接</h3><p>使用 から、そして、でも、それから 连接信息。</p></article>
+          <article class="version"><span class="tag">V16 · Planned</span><h3>阅读专题一：通知与短消息</h3><p>读懂简单通知、便条、短消息。</p></article>
+          <article class="version"><span class="tag">V17 · Planned</span><h3>阅读专题二：日记与生活短文</h3><p>读懂 100-200 字左右的简单生活短文。</p></article>
+          <article class="version"><span class="tag">V18 · Planned</span><h3>情景对话一：购物与点餐</h3><p>完成基础购物、价格询问、点餐对话。</p></article>
+          <article class="version"><span class="tag">V19 · Planned</span><h3>情景对话二：问路与约时间</h3><p>能问地点、说明时间、约见面。</p></article>
+          <article class="version"><span class="tag">V20 · Planned</span><h3>N5 综合模拟与错题复盘</h3><p>整合词汇、语法、阅读与对话，形成复习计划并衔接 N4。</p></article>
+        </div>
+      </div>
+
+      <div class="panel span-12">
+        <h2>学习记录文件</h2>
+        <table>
+          <thead>
+            <tr><th>类型</th><th>说明</th><th>生成时机</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Markdown 长期归档</td><td><code>docs/vN_learn.md</code>、<code>docs/vN_summary.md</code></td><td>教学和完成版本时生成</td></tr>
+            <tr><td>HTML 可视化界面</td><td><code>docs/vN_learn.html</code>、<code>docs/vN_summary.html</code></td><td>完成版本时更新</td></tr>
+            <tr><td>课程状态</td><td><code>docs/course-state.json</code></td><td>每次状态变化时更新</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel span-12">
+        <h2>可用指令</h2>
+        <ul>
+          <li><code>/course continue @jlpt-n5</code> 继续 V2 平假名基础</li>
+          <li><code>/course explain-again @jlpt-n5</code> 换一种方式重讲当前步骤</li>
+          <li><code>/course revise-version v1 @jlpt-n5</code> 修改 V1 记录或展示</li>
+          <li><code>/course show-progress @jlpt-n5</code> 查看或刷新进度</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{
+  "course": "OpenCV 信用卡数字识别",
+  "courseId": "@opencv-course",
+  "coursePath": "data/opencv-course",
+  "state": "version-completed",
+  "currentVersion": "v2",
+  "totalVersions": 14,
+  "updatedAt": "2026-06-14",
+  "versions": [
+    {
+      "id": "v1",
+      "title": "机器视觉前言",
+      "status": "completed",
+      "learnMd": "v1_machine-vision-intro/lecture-record.md",
+      "summaryMd": "v1_machine-vision-intro/summary.md"
+    },
+    {
+      "id": "v2",
+      "title": "摄像头与视频流",
+      "status": "completed",
+      "learnMd": "docs/v2_learn.md",
+      "summaryMd": "docs/v2_summary.md",
+      "learnHtml": "docs/v2_learn.html",
+      "summaryHtml": "docs/v2_summary.html"
+    },
+    {
+      "id": "v3",
+      "title": "图像基础：像素与数据结构",
+      "status": "planned"
+    },
+    {
+      "id": "v4",
+      "title": "色彩空间与灰度转换",
+      "status": "planned"
+    },
+    {
+      "id": "v5",
+      "title": "图像绘图与标注",
+      "status": "planned"
+    },
+    {
+      "id": "v6",
+      "title": "图像滤波：模糊与平滑",
+      "status": "planned"
+    },
+    {
+      "id": "v7",
+      "title": "二值化与自适应阈值",
+      "status": "planned"
+    },
+    {
+      "id": "v8",
+      "title": "几何变换：仿射与透视",
+      "status": "planned"
+    },
+    {
+      "id": "v9",
+      "title": "边缘检测",
+      "status": "planned"
+    },
+    {
+      "id": "v10",
+      "title": "形态学操作",
+      "status": "planned"
+    },
+    {
+      "id": "v11",
+      "title": "轮廓提取与筛选",
+      "status": "planned"
+    },
+    {
+      "id": "v12",
+      "title": "ROI 定位与数字分割",
+      "status": "planned"
+    },
+    {
+      "id": "v13",
+      "title": "模板匹配与数字识别",
+      "status": "planned"
+    },
+    {
+      "id": "v14",
+      "title": "集成：信用卡数字识别",
+      "status": "planned"
+    }
+  ]
+}

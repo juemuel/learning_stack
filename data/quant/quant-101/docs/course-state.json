@@ -1,0 +1,101 @@
+{
+  "course": "Quant 101",
+  "courseId": "@quant-101",
+  "coursePath": "data/quant/quant-101",
+  "state": "teaching",
+  "currentVersion": "v1",
+  "totalVersions": 9,
+  "updatedAt": "2026-06-14",
+  "notes": "Inferred from README.md and v1-market-data/lecture-record.md. V1 has a teaching record draft, but no completed summary or course-local docs HTML yet, so it is treated as ready rather than completed.",
+  "versions": [
+    {
+      "id": "v1",
+      "title": "价格数据获取",
+      "goal": "理解 OHLCV、复权价格与最小行情下载流程。",
+      "status": "teaching",
+      "risk": false,
+      "knowledgeTags": ["yfinance", "OHLCV", "DataFrame", "复权价格"],
+      "learnMd": "v1-market-data/lecture-record.md",
+      "summaryMd": null,
+      "learnHtml": null,
+      "summaryHtml": null,
+      "projectDir": "v1-market-data"
+    },
+    {
+      "id": "v2",
+      "title": "收益率计算",
+      "goal": "区分简单收益与对数收益，观察收益分布和肥尾现象。",
+      "status": "planned",
+      "risk": false,
+      "knowledgeTags": ["简单收益", "对数收益", "收益分布", "肥尾"],
+      "learnMd": "docs/v2_learn.md",
+      "summaryMd": "docs/v2_summary.md",
+      "learnHtml": "docs/v2_learn.html",
+      "summaryHtml": "docs/v2_summary.html",
+      "projectDir": "v2-returns"
+    },
+    {
+      "id": "v3",
+      "title": "单因子入门",
+      "goal": "计算动量因子，并观察因子值与未来收益的关系。",
+      "status": "planned",
+      "risk": false,
+      "knowledgeTags": ["动量", "因子值", "未来收益", "秩相关"],
+      "projectDir": "v3-single-factor"
+    },
+    {
+      "id": "v4",
+      "title": "回测框架",
+      "goal": "把信号、持仓、收益和净值曲线串成最小回测循环。",
+      "status": "planned",
+      "risk": true,
+      "knowledgeTags": ["信号", "持仓", "回测", "最大回撤"],
+      "projectDir": "v4-backtest-framework"
+    },
+    {
+      "id": "v5",
+      "title": "多因子合成",
+      "goal": "比较等权、IC 加权和优化权重，并识别因子共线性。",
+      "status": "planned",
+      "risk": true,
+      "knowledgeTags": ["多因子", "IC 加权", "相关矩阵", "共线性"],
+      "projectDir": "v5-multi-factor"
+    },
+    {
+      "id": "v6",
+      "title": "因子评价",
+      "goal": "用 IC/ICIR、分层回测和换手率评价因子质量。",
+      "status": "planned",
+      "risk": true,
+      "knowledgeTags": ["IC", "ICIR", "分层回测", "换手率"],
+      "projectDir": "v6-factor-evaluation"
+    },
+    {
+      "id": "v7",
+      "title": "风险优化",
+      "goal": "理解均值-方差优化、风险预算和约束条件。",
+      "status": "planned",
+      "risk": true,
+      "knowledgeTags": ["均值-方差", "风险预算", "约束优化", "有效前沿"],
+      "projectDir": "v7-risk-optimization"
+    },
+    {
+      "id": "v8",
+      "title": "交易成本与市场规则",
+      "goal": "把滑点、手续费、市场冲击和交易制度纳入回测。",
+      "status": "planned",
+      "risk": true,
+      "knowledgeTags": ["滑点", "手续费", "市场冲击", "交易规则"],
+      "projectDir": "v8-trading-frictions"
+    },
+    {
+      "id": "v9",
+      "title": "自动化因子研究",
+      "goal": "设计因子库，理解自动化搜索和样本外验证。",
+      "status": "planned",
+      "risk": true,
+      "knowledgeTags": ["因子库", "遗传规划", "多重假设检验", "样本外验证"],
+      "projectDir": "v9-factor-automation"
+    }
+  ]
+}

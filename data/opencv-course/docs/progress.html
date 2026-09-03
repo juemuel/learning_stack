@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenCV 信用卡数字识别 - 学习进度</title>
+  <style>
+    :root { --bg:#f6f7f9; --panel:#fff; --text:#17202a; --muted:#667085; --line:#d9dee7; --accent:#2563eb; --accent-soft:#dbeafe; --done:#15803d; --todo:#64748b; --risk:#b45309; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.6; }
+    header { padding:32px max(24px,calc((100vw - 1120px)/2)); background:var(--panel); border-bottom:1px solid var(--line); }
+    main { width:min(1120px,calc(100% - 32px)); margin:24px auto 48px; display:grid; gap:20px; }
+    h1,h2,h3 { margin:0 0 12px; line-height:1.25; }
+    p { margin:0 0 12px; }
+    .meta,.muted { color:var(--muted); }
+    .command-help {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+      cursor: help;
+    }
+    .command-help::before {
+      content: "?";
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .command-help .command-popover {
+      position: absolute;
+      z-index: 10;
+      top: calc(100% + 8px);
+      left: 0;
+      width: min(420px, calc(100vw - 40px));
+      padding: 14px;
+      background: #111827;
+      color: #f9fafb;
+      border-radius: 8px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+    }
+    .command-help:hover .command-popover,
+    .command-help:focus-within .command-popover {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .command-help code {
+      color: #bfdbfe;
+      font-family: "Cascadia Code", Consolas, monospace;
+      white-space: nowrap;
+    }
+    .command-help ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+    .command-help li { margin: 4px 0; }
+    .stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+    .stat,.panel,.version { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px; }
+    .stat strong { display:block; font-size:28px; line-height:1.1; }
+    .progress-bar { height:12px; background:#e5e7eb; border-radius:999px; overflow:hidden; }
+    .progress-bar span { display:block; width:14%; height:100%; background:var(--accent); }
+    .roadmap { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+    .version { display:grid; gap:8px; min-height:168px; }
+    .version.done { border-color:#86efac; }
+    .version.current { border-color:#93c5fd; background:#eff6ff; }
+    .version.risk { border-color:#fcd34d; }
+    .status { width:fit-content; padding:2px 8px; border-radius:999px; font-size:12px; background:#eef2f7; color:var(--todo); }
+    .done .status { background:#dcfce7; color:var(--done); }
+    .current .status { background:var(--accent-soft); color:var(--accent); }
+    .risk .status { background:#fef3c7; color:var(--risk); }
+    .tags { display:flex; flex-wrap:wrap; gap:8px; }
+    .tag { padding:4px 8px; border-radius:999px; background:#eef2f7; color:#344054; font-size:13px; }
+    table { width:100%; border-collapse:collapse; background:var(--panel); border-radius:8px; overflow:hidden; }
+    th,td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { background:#f1f5f9; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    @media (max-width:760px) { .stats { grid-template-columns:repeat(2,minmax(0,1fr)); } header { padding:24px 16px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="meta">Data / OpenCV Course</p>
+    <h1>OpenCV 信用卡数字识别</h1>
+    <div class="command-help" tabindex="0" aria-label="Course command help">
+      课程指令
+      <div class="command-popover" role="tooltip">
+        <strong>常用语义化指令</strong>
+        <ul>
+          <li><code>/course review-outline @opencv-course</code> 评审或调整大纲</li>
+          <li><code>/course approve-outline @opencv-course</code> 确认大纲并更新进度</li>
+          <li><code>/course teach v3 @opencv-course</code> 开始 V3 渐进式教学</li>
+          <li><code>/course recall v2 @opencv-course</code> 进行 V2 闭卷复述</li>
+          <li><code>/course show-progress @opencv-course</code> 查看或刷新进度页</li>
+        </ul>
+      </div>
+    </div>
+    <p>从机器视觉前言开始，逐步构建一条经典 CV 流水线：图像读取、预处理、边缘、形态学、轮廓、ROI、模板匹配，最终完成信用卡数字识别项目。</p>
+  </header>
+  <main>
+    <section class="stats" aria-label="Course stats">
+      <div class="stat"><strong>2</strong><span>已完成版本</span></div>
+      <div class="stat"><strong>14</strong><span>总版本数</span></div>
+      <div class="stat"><strong>V3</strong><span>下一版本</span></div>
+      <div class="stat"><strong>14%</strong><span>总体进度</span></div>
+    </section>
+    <section class="panel">
+      <h2>Progress</h2>
+      <div class="progress-bar" aria-label="Progress"><span></span></div>
+      <p class="muted">当前状态：V1、V2 已完成，V3 图像基础等待开始。</p>
+    </section>
+    <section class="panel">
+      <h2>Version Roadmap</h2>
+      <div class="roadmap">
+        <article class="version done"><span class="status">Completed</span><h3>V1 机器视觉前言</h3><p>理解信用卡数字识别的完整流水线和学习路线。</p><p class="muted">代码量：0 行</p></article>
+        <article class="version done"><span class="status">Completed</span><h3>V2 摄像头与视频流</h3><p>理解视频帧、窗口显示、按键退出、资源释放和灰度处理入口。</p><p class="muted">代码量：约 40 行</p></article>
+        <article class="version current"><span class="status">Next</span><h3>V3 图像基础</h3><p>认识像素、通道、NumPy 数组、图像尺寸和坐标系。</p><p class="muted">预计代码量：30-50 行</p></article>
+        <article class="version"><span class="status">Planned</span><h3>V4 色彩空间与灰度</h3><p>从 BGR 到灰度，为二值化和边缘检测准备输入。</p><p class="muted">关键函数：cv2.cvtColor</p></article>
+        <article class="version"><span class="status">Planned</span><h3>V5 图像绘图与标注</h3><p>在图像上画线、框、文字，用于调试中间结果。</p><p class="muted">关键函数：cv2.rectangle, cv2.putText</p></article>
+        <article class="version"><span class="status">Planned</span><h3>V6 图像滤波</h3><p>用模糊和平滑减少噪点，为稳定边缘打基础。</p><p class="muted">关键函数：cv2.GaussianBlur</p></article>
+        <article class="version"><span class="status">Planned</span><h3>V7 二值化</h3><p>把灰度图转成黑白图，理解阈值和自适应阈值。</p><p class="muted">关键函数：cv2.threshold, cv2.adaptiveThreshold</p></article>
+        <article class="version risk"><span class="status">Risk Point</span><h3>V8 几何变换</h3><p>处理倾斜和透视，理解仿射、透视变换的输入点。</p><p class="muted">风险：数学抽象感较强，需要拆小实验。</p></article>
+        <article class="version"><span class="status">Planned</span><h3>V9 边缘检测</h3><p>用 Canny 找到数字和卡片边缘，理解阈值影响。</p><p class="muted">关键函数：cv2.Canny</p></article>
+        <article class="version"><span class="status">Planned</span><h3>V10 形态学操作</h3><p>用膨胀、腐蚀、闭运算把破碎边缘连接起来。</p><p class="muted">关键函数：cv2.morphologyEx</p></article>
+        <article class="version risk"><span class="status">Risk Point</span><h3>V11 轮廓提取与筛选</h3><p>提取轮廓并按面积、长宽比筛选候选区域。</p><p class="muted">风险：层级结构和排序容易混乱。</p></article>
+        <article class="version"><span class="status">Planned</span><h3>V12 ROI 与数字分割</h3><p>定位数字组，再把每组切成单个数字。</p><p class="muted">关键函数：cv2.boundingRect</p></article>
+        <article class="version"><span class="status">Planned</span><h3>V13 模板匹配</h3><p>把单个数字与 0-9 模板比较，输出最相似数字。</p><p class="muted">关键函数：cv2.matchTemplate</p></article>
+        <article class="version"><span class="status">Planned</span><h3>V14 完整集成</h3><p>串联所有模块，完成信用卡数字识别端到端项目。</p><p class="muted">产物：可运行识别脚本 + 完整总结</p></article>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Knowledge Map</h2>
+      <div class="tags">
+        <span class="tag">机器视觉流水线</span>
+        <span class="tag">摄像头视频流</span>
+        <span class="tag">BGR / 灰度</span>
+        <span class="tag">NumPy 图像数组</span>
+        <span class="tag">滤波</span>
+        <span class="tag">二值化</span>
+        <span class="tag">透视变换</span>
+        <span class="tag">Canny</span>
+        <span class="tag">形态学</span>
+        <span class="tag">轮廓</span>
+        <span class="tag">ROI</span>
+        <span class="tag">模板匹配</span>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Learning Records</h2>
+      <table>
+        <thead><tr><th>Version</th><th>Teaching Record</th><th>Summary</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>V1</td><td><a href="../v1_machine-vision-intro/lecture-record.md">lecture-record.md</a></td><td><a href="../v1_machine-vision-intro/summary.md">summary.md</a></td><td>Completed</td></tr>
+          <tr><td>V2</td><td><a href="v2_learn.md">v2_learn.md</a> / <a href="v2_learn.html">v2_learn.html</a></td><td><a href="v2_summary.md">v2_summary.md</a> / <a href="v2_summary.html">v2_summary.html</a></td><td>Completed</td></tr>
+          <tr><td>V3</td><td>docs/v3_learn.md / docs/v3_learn.html</td><td>docs/v3_summary.md / docs/v3_summary.html</td><td>Next</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

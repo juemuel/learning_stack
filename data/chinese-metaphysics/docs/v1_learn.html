@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>V1 学习记录 - 阴阳五行</title>
+  <style>
+    :root { --bg:#f7f7f4; --panel:#fffdf8; --text:#1f2933; --muted:#667085; --line:#ddd6c8; --accent:#8a5a18; --soft:#f3eadb; --risk:#9a3412; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; line-height:1.7; }
+    header { padding:32px max(20px,calc((100vw - 1120px)/2)); background:linear-gradient(135deg,#fffdf8,#f4ead8); border-bottom:1px solid var(--line); }
+    main { width:min(1120px,calc(100% - 32px)); margin:24px auto 48px; display:grid; grid-template-columns:1.25fr .75fr; gap:20px; align-items:start; }
+    section, aside { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:18px; }
+    .stack { display:grid; gap:16px; }
+    h1,h2,h3 { margin:0 0 12px; line-height:1.25; }
+    p { margin:0 0 12px; }
+    table { width:100%; border-collapse:collapse; margin:10px 0 14px; }
+    th,td { border-bottom:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:#f2ede4; }
+    code, pre { background:#f1eee7; border-radius:6px; }
+    code { padding:2px 5px; }
+    pre { padding:12px; overflow:auto; }
+    .tag { display:inline-block; padding:4px 8px; margin:0 6px 6px 0; border-radius:999px; background:var(--soft); color:#6f4512; font-size:13px; }
+    .note { border-left:4px solid var(--accent); padding-left:12px; color:#344054; }
+    .boundary { border-color:#f2c08a; background:#fff8ed; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    @media (max-width:860px) { main { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <p>Course: @chinese-metaphysics</p>
+    <h1>V1 学习记录：阴阳五行，先看关系，不急背结论</h1>
+    <p>版本目标：用对立统一、相生相克、旺衰节律建立第一套结构图。当前状态：mastered，已通过闭卷回忆。</p>
+    <p><a href="progress.html">返回进度页</a> · <a href="v1_summary.html">查看总结</a></p>
+  </header>
+  <main>
+    <div class="stack">
+      <section>
+        <h2>1. 故事入口</h2>
+        <p>从房间观察开始：窗边阳光强，人容易兴奋；角落阴暗安静，人容易沉下来。V1 不先问“这是什么东西”，而先问它偏动还是偏静、偏扩张还是偏收敛、和周围形成支持还是失衡。</p>
+        <table>
+          <thead><tr><th>符号</th><th>先理解成</th></tr></thead>
+          <tbody>
+            <tr><td>阴</td><td>收敛、安静、内向、保存</td></tr>
+            <tr><td>阳</td><td>发散、活跃、外向、推动</td></tr>
+            <tr><td>木</td><td>生发、伸展、规划、向上</td></tr>
+            <tr><td>火</td><td>明亮、表达、热度、显现</td></tr>
+            <tr><td>土</td><td>承载、转化、稳定、居中</td></tr>
+            <tr><td>金</td><td>收敛、规则、切割、边界</td></tr>
+            <tr><td>水</td><td>流动、潜藏、滋养、向下</td></tr>
+          </tbody>
+        </table>
+        <p class="note">检查点：阴阳五行不是简单标签，而是描述状态、变化方向和相互关系的一套符号语言。</p>
+      </section>
+
+      <section>
+        <h2>2. 相生：生产链</h2>
+        <pre><code>木 -> 火 -> 土 -> 金 -> 水 -> 木</code></pre>
+        <p>相生不是简单的吉利关系，而是资源如何转化为行动、行动如何显现、显现如何沉淀、沉淀如何形成规则、规则又如何回到新资源的循环。</p>
+        <table>
+          <thead><tr><th>学习阶段</th><th>五行趋势</th></tr></thead>
+          <tbody>
+            <tr><td>资料积累</td><td>水</td></tr>
+            <tr><td>开始计划</td><td>木</td></tr>
+            <tr><td>公开表达/练习</td><td>火</td></tr>
+            <tr><td>沉淀笔记</td><td>土</td></tr>
+            <tr><td>归纳复盘</td><td>金</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>3. 相克：调节机制</h2>
+        <pre><code>木克土
+土克水
+水克火
+火克金
+金克木</code></pre>
+        <p>相克不是坏事，而是当某一行过于旺盛、使系统失衡时，用另一种趋势提供约束、边界、降温或疏通，让系统重新稳定运转。</p>
+        <table>
+          <thead><tr><th>场景</th><th>调节</th></tr></thead>
+          <tbody>
+            <tr><td>想法太多，项目不断开新坑</td><td>木旺用金克木；水旺用土克水</td></tr>
+            <tr><td>情绪和表达太热，容易争论</td><td>火旺用水克火</td></tr>
+            <tr><td>规则太死，流程僵硬</td><td>土重用木克土；金旺用火克金</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>4. 旺相休囚死：力量判断</h2>
+        <pre><code>当季五行 = 旺
+当季所生 = 相
+生当季者 = 休
+当季所克 = 囚
+克当季者 = 死</code></pre>
+        <table>
+          <thead><tr><th>季节</th><th>旺</th><th>相</th><th>休</th><th>囚</th><th>死</th></tr></thead>
+          <tbody>
+            <tr><td>春</td><td>木</td><td>火</td><td>水</td><td>土</td><td>金</td></tr>
+            <tr><td>夏</td><td>火</td><td>土</td><td>木</td><td>金</td><td>水</td></tr>
+            <tr><td>秋</td><td>金</td><td>水</td><td>土</td><td>木</td><td>火</td></tr>
+            <tr><td>冬</td><td>水</td><td>木</td><td>金</td><td>火</td><td>土</td></tr>
+          </tbody>
+        </table>
+        <p class="note">关键句：五行关系告诉我们“谁能影响谁”，旺相休囚死告诉我们“此时有没有力量影响”。</p>
+      </section>
+
+      <section>
+        <h2>5. 综合框架</h2>
+        <table>
+          <thead><tr><th>观察问题</th><th>对应结构</th></tr></thead>
+          <tbody>
+            <tr><td>整体偏躁动还是停滞？</td><td>阴阳</td></tr>
+            <tr><td>哪个趋势最强？</td><td>五行</td></tr>
+            <tr><td>是在支持系统还是失衡？</td><td>相生/相克</td></tr>
+            <tr><td>调节力量够不够？</td><td>旺相休囚死</td></tr>
+          </tbody>
+        </table>
+        <p>学习者总结的方法论：木代表多方向、支线；土代表限定容器；金代表约束路径、删支线；火代表输出理解；水代表保留、滋养、查资料。</p>
+      </section>
+    </div>
+
+    <aside class="stack">
+      <section>
+        <h2>互动记录</h2>
+        <p><span class="tag">木</span>学习、规划、启动新项目。</p>
+        <p><span class="tag">火</span>会议、表达、争论。</p>
+        <p><span class="tag">土重</span>杂物堆积、行动变慢。</p>
+        <p><span class="tag">水木过旺</span>资料多、方向多、无法坚持。</p>
+      </section>
+
+      <section>
+        <h2>小测结果</h2>
+        <p>小测通过。学习者能说明阴阳、相生、相克、旺相休囚死，并能用水旺木旺、土克水、金克木分析学习失衡场景。</p>
+      </section>
+
+      <section class="boundary">
+        <h2>理性边界</h2>
+        <p>本版本只把阴阳五行作为传统文化学习和结构化观察语言，不构成医学、法律、财务、婚恋或人生重大决策建议。</p>
+      </section>
+
+      <section>
+        <h2>下一步</h2>
+        <p>V1 已掌握。下一步进入 V2：</p>
+        <pre><code>/course teach v2 @chinese-metaphysics</code></pre>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>

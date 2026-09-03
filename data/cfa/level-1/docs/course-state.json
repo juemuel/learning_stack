@@ -1,0 +1,154 @@
+{
+  "course": "CFA Level I 渐进式学习课程",
+  "courseId": "@cfa-level-1",
+  "coursePath": "data/cfa/level-1",
+  "state": "teaching",
+  "currentVersion": "v2",
+  "nextVersion": null,
+  "totalVersions": 10,
+  "updatedAt": "2026-06-17",
+  "officialReference": {
+    "source": "CFA Institute Level I Exam",
+    "url": "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam",
+    "verifiedAt": "2026-06-15",
+    "notes": "Topic weights and exam format are treated as changeable and should be re-verified before writing future dated rules, LOS, GIPS, or Standards updates."
+  },
+  "gipsReference": {
+    "source": "GIPS Standards",
+    "url": "https://www.gipsstandards.org/",
+    "verifiedAt": "2026-06-17",
+    "notes": "V1 uses only high-level performance-presentation learning intuition; detailed GIPS rules should be re-verified before future rule-level teaching."
+  },
+  "examLearningBoundary": {
+    "purpose": "CFA Level I 考试学习、概念训练、原创练习与复盘。",
+    "notInvestmentAdvice": true,
+    "copyrightRule": "不复制 CFA 官方教材原文或题库原题；使用原创解释、原创例题、概念总结和自制练习。"
+  },
+  "examFormat": {
+    "questions": 180,
+    "sessions": 2,
+    "minutesPerSession": 135,
+    "questionType": "multiple choice",
+    "penaltyForWrongAnswers": false
+  },
+  "versions": [
+    {
+      "id": "v1",
+      "title": "Ethics：准则识别与案例判断",
+      "topic": "Ethical and Professional Standards",
+      "examWeight": "15-20%",
+      "goal": "建立“事实-准则-行动”答题框架，练习原创伦理案例判断。",
+      "status": "completed",
+      "completedAt": "2026-06-17",
+      "risk": true,
+      "riskReason": "伦理准则、GIPS 和案例边界可能随年份变化，教学前需核实当前官方材料。",
+      "knowledgeTags": ["Standards I-VII", "professional conduct", "GIPS", "case analysis"],
+      "learnMd": "docs/v1_learn.md",
+      "summaryMd": "docs/v1_summary.md",
+      "learnHtml": "docs/v1_learn.html",
+      "summaryHtml": "docs/v1_summary.html"
+    },
+    {
+      "id": "v2",
+      "title": "Quantitative Methods：TVM、收益率、统计描述",
+      "topic": "Quantitative Methods",
+      "examWeight": "6-9%",
+      "goal": "打牢计算器逻辑、货币时间价值和基础统计。",
+      "status": "teaching",
+      "risk": false,
+      "knowledgeTags": ["time value of money", "returns", "statistics", "probability"]
+    },
+    {
+      "id": "v3",
+      "title": "Financial Statement Analysis：三表与比率",
+      "topic": "Financial Statement Analysis",
+      "examWeight": "11-14%",
+      "goal": "建立资产负债表、利润表、现金流量表的联动视角。",
+      "status": "planned",
+      "risk": false,
+      "knowledgeTags": ["financial statements", "ratios", "inventory", "taxes", "quality of earnings"]
+    },
+    {
+      "id": "v4",
+      "title": "Economics：微观、宏观、国际经济",
+      "topic": "Economics",
+      "examWeight": "6-9%",
+      "goal": "用供需、市场结构、宏观指标和汇率贸易关系解释经济问题。",
+      "status": "planned",
+      "risk": false,
+      "knowledgeTags": ["supply and demand", "market structure", "GDP", "inflation", "FX"]
+    },
+    {
+      "id": "v5",
+      "title": "Corporate Issuers：企业财务与治理",
+      "topic": "Corporate Issuers",
+      "examWeight": "6-9%",
+      "goal": "理解资本预算、资本成本、营运资本、杠杆、治理与 ESG。",
+      "status": "planned",
+      "risk": false,
+      "knowledgeTags": ["capital budgeting", "cost of capital", "leverage", "working capital", "governance"]
+    },
+    {
+      "id": "v6",
+      "title": "Equity Investments：市场、行业与估值",
+      "topic": "Equity Investments",
+      "examWeight": "11-14%",
+      "goal": "理解证券市场、指数、行业公司分析和股权估值模型。",
+      "status": "planned",
+      "risk": false,
+      "knowledgeTags": ["market organization", "indexes", "industry analysis", "DDM", "FCF"]
+    },
+    {
+      "id": "v7",
+      "title": "Fixed Income：债券定价与风险",
+      "topic": "Fixed Income",
+      "examWeight": "11-14%",
+      "goal": "掌握债券特征、收益率、久期、凸性、信用风险和资产支持证券。",
+      "status": "planned",
+      "risk": false,
+      "knowledgeTags": ["bonds", "yield", "duration", "convexity", "credit spread", "ABS"]
+    },
+    {
+      "id": "v8",
+      "title": "Derivatives：基础合约与风险管理",
+      "topic": "Derivatives",
+      "examWeight": "5-8%",
+      "goal": "理解远期、期货、期权、互换的定价直觉和风险管理用途。",
+      "status": "planned",
+      "risk": false,
+      "knowledgeTags": ["forwards", "futures", "options", "swaps", "hedging"]
+    },
+    {
+      "id": "v9",
+      "title": "Alternative Investments：另类资产",
+      "topic": "Alternative Investments",
+      "examWeight": "7-10%",
+      "goal": "理解对冲基金、私募股权、房地产、大宗商品的特征和风险收益。",
+      "status": "planned",
+      "risk": false,
+      "knowledgeTags": ["hedge funds", "private equity", "real estate", "commodities"]
+    },
+    {
+      "id": "v10",
+      "title": "Portfolio Management：组合与风险",
+      "topic": "Portfolio Management",
+      "examWeight": "8-12%",
+      "goal": "掌握 MPT、CAPM、集合投资工具、风险管理和行为金融基础。",
+      "status": "planned",
+      "risk": false,
+      "knowledgeTags": ["MPT", "CAPM", "risk management", "behavioral finance"]
+    }
+  ],
+  "interactionRules": [
+    "每次先声明 Mode 和 Course。",
+    "如果没有明确课程，默认使用 @cfa-level-1。",
+    "不要一次性生成多个教学文件；教学时一小步一小步推进。",
+    "讲解必须包含故事/实际问题、概念拆解、公式或表格、小练习、检查点。",
+    "学员确认理解后，再进入下一步或下一版本。",
+    "完成版本时，更新 docs/vN_learn.md、docs/vN_summary.md、docs/vN_learn.html、docs/vN_summary.html、docs/progress.html 和 docs/course-state.json。",
+    "CFA 内容必须区分考试学习和投资建议。",
+    "不要复制 CFA 官方教材原文或题库原题。",
+    "年份、权重、LOS、考试规则、GIPS 或准则如可能变动，需要先核实官方或可靠来源再写入课程状态。",
+    "保留 Markdown 作为长期归档，HTML 作为可视化学习界面。"
+  ]
+}
