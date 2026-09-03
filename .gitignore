@@ -73,3 +73,6 @@ app.*.map.json
 # AI 工具会话状态
 .mimosa/
 .skill-dock/
+
+# 本地私密配置（API key 等）
+frontends/web-components/image-demo-2/02config.js

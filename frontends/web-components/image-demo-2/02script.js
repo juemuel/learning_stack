@@ -6,8 +6,9 @@ const loadMoreBtn = document.querySelector(".load-more");
 const closePreviewBtn = document.querySelector(".lightbox");
 const downloadPreviewBtn = document.querySelector(".bi-box-arrow-down");
 
-// 使用pexels api
-const apiKey = "G51f9S2QurOeovckJpCbKeScgBUWqkqz5DsjHVMsj2H7mRof19N2PwHb";
+// 使用pexels api：key 从本地 02config.js 读取（已 gitignore，不入库）
+// 首次使用：复制 02config.example.js 为 02config.js，填入自己的 key（申请地址见该文件内注释）
+const apiKey = window.PEXELS_API_KEY ?? "";
 let currentPage = 1;
 let searchTerm = null;
 const perPage = 7;
