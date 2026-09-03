@@ -1,7 +1,7 @@
 # Learning Studio AI-First Version Runtime 设计规范（架构纠偏）
 
 日期：2026-09-03
-状态：草稿 v4（2026-09-03 第三轮协议闭合收口后修订，待最终审批）
+状态：设计审批通过（2026-09-03 v4 协议闭合收口；批准基线 52fefc19，进入 S-A→S-F writing-plans）
 前置规范（部分条款被本规范取代，逐条见 §13）：
 - [2026-09-02-learning-studio-design.md](./2026-09-02-learning-studio-design.md)（旧总规范）
 - [2026-09-02-learning-studio-slice-4-authoring-design.md](./2026-09-02-learning-studio-slice-4-authoring-design.md)（Slice 4 制作与发布规范）
@@ -517,7 +517,7 @@ interface ReviewSession {
   failed(retryable) --显式 retry--> queued -> running
   ```
 
-  不存在 `cancelled`；取消能力未来需要时再引入（届时补充取消端点及其与 rename 的竞争规则）。`failed` 携带结构化 `errorCode` 与 `retryable` 标志：`AI_UNAVAILABLE` / `SCHEMA_FAILED` / `QUALITY_GATE_FAILED` / `ID_CONFLICT` / `SYLLABUS_CHANGED`（retryable）。**`recovery-required` 是终态**——对账无法安全恢复（started 未决、quarantine 或 unknown）时的落点，**拒绝 retry、绝不再次生成**，以事件日志人工裁决。每次 attempt 记录输入摘要、模型配置、结果位置与错误，不记录密钥。
+  不存在 `cancelled`；取消能力未来需要时再引入（届时补充取消端点及其与 rename 的竞争规则）。`failed` 携带结构化 `errorCode` 与 `retryable` 标志：`AI_UNAVAILABLE` / `SCHEMA_FAILED` / `QUALITY_GATE_FAILED` / `ID_CONFLICT` 为 `retryable: true`；**`SYLLABUS_CHANGED` 为 `retryable: false`**（业务身份已失效，同 Job retry 无意义；用户只能基于新大纲发起新业务身份 → 新 Job，见下第 4 行）。**`recovery-required` 是终态**——对账无法安全恢复（started 未决、quarantine 或 unknown）时的落点，**拒绝 retry、绝不再次生成**，以事件日志人工裁决。每次 attempt 记录输入摘要、模型配置、结果位置与错误，不记录密钥。
 - **重启恢复**：`queued` Job 重启后**自动继续调度**；`running` Job 由事件/manifest 对账裁决成 `succeeded`/`failed`/`recovery-required`（§9.5）。
 - **retry 语义（新 attempt，非重放）**：`…/generation-jobs/:jobId/retry` **恢复原 Job**（同一 `jobId`/`businessIdentity`，attemptNo+1、新 eventId），**不创建新 Job**；**retry 请求使用自己的幂等键**，不用原 generate 键重放（避免与「同键异请求体 → 409」冲突、避免两个 attempt 争同一 eventId）。仅当 (a) 已确认**无 durable mutation**（无 manifest / 无已提交状态）、(b) 事件已 `aborted`、或 (c) `failed(retryable)`（AI/SCHEMA/质量门等机器判定失败）时允许 retry；`recovery-required` 一律拒绝。业务身份仍有效（无已留存快照且大纲未变）才允许 retry；大纲已变时原 Job 保持 `failed(SYLLABUS_CHANGED)`，用户只能基于新大纲发起新业务身份 → 新 Job 的生成。
 - **manifest 绑定成功 attempt**：快照 `manifest.json` 记录**最终成功那次 attempt** 的 `attemptNo + eventId` 与同组 `key / requestHash / businessIdentity`（§9.2/§9.5），不是「第一次 started 的 eventId」。
@@ -863,12 +863,12 @@ GET  /api/learning/history
 
 ## 16. 后续实施切片建议
 
-> 前置门：本规范获批前不实施。获批后据本规范另写分阶段实施计划；旧计划 Task 19–23 维持暂停。
+> 前置门：本规范已获批（批准基线 52fefc19，2026-09-03 设计审批通过）；据此另写分阶段实施计划（S-A 先行 writing-plans）；旧计划 Task 19–23 维持暂停，不恢复旧制作/发布主线。
 
 建议切片（每切片保持应用可启动、独立验收、独立提交）：
 
 - **S-A 大纲闭环**：NL 大纲生成 → 草案审阅 → NL 微调 → 激活 SyllabusRevision（乐观令牌 + 快照锁定语义，**激活在课程级锁内原子完成** + activate 崩溃闭环 §5.6/§5.7）→ 课程大纲页（VersionBlueprint 路线）。**NL 大纲页是普通用户唯一的新建课程入口**；向导/地图编辑器退出主导航，仅保留内部诊断访问（§12#7-8）。
-- **S-B Version 生成底座**：`VersionGenerationStrategy` 接口 + `OneShotVersionGenerator` + fake AIGateway；异步 Job（**先持久化再 202**；`jobId↔eventId↔key↔businessIdentity` 三方绑定；状态查询；retry 恢复原 Job；重启对账）；快照持久化（复用 rev-N/临时目录/完整性，快照 = manifest + content.json + questions.json，manifest 含同 eventId 与完整性证据）；**生成提交与 activate 共用课程级锁并在 rename 前锁内重核**（不一致 → Job `failed(SYLLABUS_CHANGED)`）；机器校验 + GeneratedContentQualityGate + 自动修复/有限重试；业务身份（courseId + syllabusRevisionId + blueprintId）与 snapshotId 寻址。
+- **S-B Version 生成底座**：`VersionGenerationStrategy` 接口 + `OneShotVersionGenerator` + fake AIGateway；异步 Job（**先持久化再 202**；**Job 级稳定身份（jobId/businessIdentity）+ Attempt 级新身份（attemptNo/eventId，retry 时 attemptNo+1、新 eventId、retry 用自有幂等键）**；状态查询；`failed(retryable) → queued → running`；重启 queued 自动继续 / running 对账；manifest 绑定**最终成功 attempt 的 eventId**）；快照持久化（复用 rev-N/临时目录/完整性，快照 = manifest + content.json + questions.json，manifest 含成功 attempt 的 attemptNo/eventId 与完整性证据）；**生成提交与 activate 共用课程级锁并在 rename 前锁内重核**（不一致 → Job `failed(SYLLABUS_CHANGED)`，`retryable: false`）；机器校验 + GeneratedContentQualityGate + 自动修复/有限重试；业务身份（courseId + syllabusRevisionId + blueprintId）与 snapshotId 寻址。
 - **S-C 结构化 Version 学习播放**：快照读取 DTO + Activity/ContentBlock/QuestionBinding 渲染（第一布局预设）+ 答题协议（learningSessionId 归属校验）+ LearningSession 断点 + Version 主线完成（服务端推导）解锁下一版本。吸收旧「Slice 2/学习闭环」并在 Version 范围实现。
 - **S-D 复习分轨 UI**：ReviewSession/ReviewItem（题目为主、知识点标签、Version 聚合展示）、复习入口、错题/闭卷回忆、mastered/needs-review、调度；确认与主线完全解耦。
 - **S-E legacy adapter**：旧课程只读进入 + 导入报告语义映射（§11）+ 大纲 grounding（过滤个人内容后输出）；升级路径 = 基于旧课创建新的 AI 课程（§3.3），`data/` 只读。
