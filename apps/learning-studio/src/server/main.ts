@@ -9,7 +9,8 @@ const config = loadConfig(process.env, dirname(fileURLToPath(import.meta.url)));
 const app = await buildServer({
   catalog: new FileCourseCatalog(config.dataRoot),
   logger: true,
-  webRoot: config.webRoot
+  webRoot: config.webRoot,
+  runtimeRoot: config.runtimeRoot
 });
 
 app.listen({ port: config.port, host: config.host }).catch((error) => {
