@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{COURSE_TITLE}} - V{{VERSION_NUMBER}} Summary</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --text: #17202a;
+      --muted: #667085;
+      --line: #d9dee7;
+      --accent: #2563eb;
+      --code-bg: #111827;
+      --code-text: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    header {
+      padding: 28px max(20px, calc((100vw - 1080px) / 2));
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+    }
+    main {
+      width: min(1080px, calc(100% - 32px));
+      margin: 24px auto 48px;
+      display: grid;
+      gap: 18px;
+    }
+    h1, h2, h3 { margin: 0 0 12px; line-height: 1.25; }
+    p { margin: 0 0 12px; }
+    .meta, .muted { color: var(--muted); }
+    .command-help {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+      cursor: help;
+    }
+    .command-help::before {
+      content: "?";
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .command-help .command-popover {
+      position: absolute;
+      z-index: 10;
+      top: calc(100% + 8px);
+      left: 0;
+      width: min(430px, calc(100vw - 40px));
+      padding: 14px;
+      background: #111827;
+      color: #f9fafb;
+      border-radius: 8px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+    }
+    .command-help:hover .command-popover,
+    .command-help:focus-within .command-popover {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .command-help code {
+      color: #bfdbfe;
+      font-family: "Cascadia Code", Consolas, monospace;
+      white-space: nowrap;
+    }
+    .command-help ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+    .command-help li { margin: 4px 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    pre {
+      margin: 12px 0;
+      padding: 14px;
+      overflow-x: auto;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    code { font-family: "Cascadia Code", Consolas, monospace; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f1f5f9; }
+    a { color: var(--accent); text-decoration: none; }
+    @media (max-width: 780px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="meta">{{COURSE_TITLE}}</p>
+    <h1>V{{VERSION_NUMBER}} Summary: {{VERSION_NAME}}</h1>
+    <div class="command-help" tabindex="0" aria-label="Course command help">
+      课程指令
+      <div class="command-popover" role="tooltip">
+        <strong>总结页常用指令</strong>
+        <ul>
+          <li><code>/course recall vN @course-id</code> 闭卷复述本版本</li>
+          <li><code>/course mark-mastered vN @course-id</code> 标记已掌握</li>
+          <li><code>/course revise-version vN @course-id</code> 修改本版本记录</li>
+          <li><code>/course teach vN+1 @course-id</code> 开始下一版本</li>
+          <li><code>/course show-progress @course-id</code> 返回课程进度</li>
+        </ul>
+      </div>
+    </div>
+    <p>{{VERSION_OUTCOME}}</p>
+  </header>
+
+  <main>
+    <section class="grid">
+      <div class="panel">
+        <h2>Core Concepts</h2>
+        {{CORE_CONCEPTS}}
+      </div>
+      <div class="panel">
+        <h2>Checkpoint</h2>
+        {{CHECKPOINTS}}
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Final Code</h2>
+      {{FINAL_CODE}}
+    </section>
+
+    <section class="panel">
+      <h2>Experiment Log</h2>
+      {{EXPERIMENT_LOG}}
+    </section>
+
+    <section class="panel">
+      <h2>Common Mistakes</h2>
+      {{COMMON_MISTAKES}}
+    </section>
+
+    <section class="panel">
+      <h2>Next Version</h2>
+      <p>{{NEXT_VERSION}}</p>
+    </section>
+  </main>
+</body>
+</html>

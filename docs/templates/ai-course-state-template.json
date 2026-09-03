@@ -1,0 +1,32 @@
+{
+  "courseId": "course-id",
+  "course": "Course title",
+  "coursePath": "data/<course-name>",
+  "state": "outline-draft",
+  "currentVersion": null,
+  "totalVersions": 0,
+  "updatedAt": "YYYY-MM-DD",
+  "versions": [
+    {
+      "id": "v1",
+      "title": "Version title",
+      "goal": "What the learner can do after this version",
+      "status": "planned",
+      "risk": false,
+      "knowledgeTags": ["concept"],
+      "recall": {
+        "status": "not-started",
+        "lastReviewedAt": null,
+        "nextReviewAt": null,
+        "attempts": 0,
+        "score": null,
+        "reviewPlan": ["day-0", "day-1", "day-3", "day-7", "day-14"]
+      },
+      "learnMd": "docs/v1_learn.md",
+      "summaryMd": "docs/v1_summary.md",
+      "learnHtml": "docs/v1_learn.html",
+      "summaryHtml": "docs/v1_summary.html",
+      "projectDir": "v1_topic-name"
+    }
+  ]
+}
