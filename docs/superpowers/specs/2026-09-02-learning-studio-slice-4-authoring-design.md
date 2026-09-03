@@ -2,7 +2,7 @@
 
 日期：2026-09-02  
 状态：设计审批通过（已纳入 9 项约束、5 项技术修正、正式审阅 5 项阻塞 + 2 项文档修正、复审 3 项；最终审批通过，进入实施计划编写）  
-状态补充（2026-09-03）：部分条款被 [2026-09-03-learning-studio-ai-first-version-runtime-design.md](./2026-09-03-learning-studio-ai-first-version-runtime-design.md) 取代，逐条见其 §13B；未列入条款继续有效。
+状态补充（2026-09-03）：**冲突一律以 AI-first 新规范为准**（[2026-09-03-learning-studio-ai-first-version-runtime-design.md](./2026-09-03-learning-studio-ai-first-version-runtime-design.md)）；其 §13B 为明确差异表而非保证穷举；未冲突条款继续有效。其中 §8 仅保留备份、恢复、路径安全原则，published 根目录语义不整体保留（以新规范 §14.2 `.learning-studio/` 布局为准）。
 前置规范：[2026-09-02-learning-studio-design.md](./2026-09-02-learning-studio-design.md)
 
 ## 1. 背景与目标

@@ -12,7 +12,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-09-02-learning-studio-slice-4-authoring-design.md`
 
-> ⏸ **架构纠偏（2026-09-03）**：Task 19–23 已暂停，新规范批准前不得继续实施。逐 Task 处置见 [2026-09-03-learning-studio-ai-first-version-runtime-design.md](../specs/2026-09-03-learning-studio-ai-first-version-runtime-design.md) §13C 及其 §12（已完成 Task 1–18 的保留/冻结/废弃表）。Task 18 停在 UI 暂停点 #2，不再继续打磨。
+> ⏸ **架构纠偏（2026-09-03）**：Task 19–23 已暂停，新规范批准前不得继续实施；**冲突一律以 AI-first 新规范为准**。逐 Task 处置见 [2026-09-03-learning-studio-ai-first-version-runtime-design.md](../specs/2026-09-03-learning-studio-ai-first-version-runtime-design.md) §13C 及其 §12（已完成 Task 1–18 的保留/冻结/废弃表）。Task 18 停在 UI 暂停点 #2，不再继续打磨。
 
 ## Global Constraints
 
