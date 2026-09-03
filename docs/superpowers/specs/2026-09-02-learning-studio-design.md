@@ -1,7 +1,8 @@
 # Learning Studio 第一版设计规范
 
 日期：2026-09-02  
-状态：设计审批通过
+状态：设计审批通过  
+状态补充（2026-09-03）：部分条款被 [2026-09-03-learning-studio-ai-first-version-runtime-design.md](./2026-09-03-learning-studio-ai-first-version-runtime-design.md) 取代，逐条见其 §13A；未列入条款继续有效。
 
 ## 1. 背景
 

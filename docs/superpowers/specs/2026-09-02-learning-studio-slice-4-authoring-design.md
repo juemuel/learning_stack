@@ -1,7 +1,8 @@
 # Learning Studio Slice 4 设计规范（制作与发布闭环）
 
 日期：2026-09-02  
-状态：设计审批通过（已纳入 9 项约束、5 项技术修正、正式审阅 5 项阻塞 + 2 项文档修正、复审 3 项；最终审批通过，进入实施计划编写）
+状态：设计审批通过（已纳入 9 项约束、5 项技术修正、正式审阅 5 项阻塞 + 2 项文档修正、复审 3 项；最终审批通过，进入实施计划编写）  
+状态补充（2026-09-03）：部分条款被 [2026-09-03-learning-studio-ai-first-version-runtime-design.md](./2026-09-03-learning-studio-ai-first-version-runtime-design.md) 取代，逐条见其 §13B；未列入条款继续有效。
 前置规范：[2026-09-02-learning-studio-design.md](./2026-09-02-learning-studio-design.md)
 
 ## 1. 背景与目标
