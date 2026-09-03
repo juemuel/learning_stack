@@ -69,3 +69,7 @@ app.*.map.json
 # Learning Studio 运行时与设计草稿目录
 .learning-studio/
 .superpowers/
+
+# AI 工具会话状态
+.mimosa/
+.skill-dock/
