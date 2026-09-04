@@ -71,6 +71,26 @@ describe("SyllabusService.activate（事件化激活）", () => {
     expect(await store.listRevisions(gen.courseId)).toEqual(["rev-1"]);
   });
 
+  it("重放返回**原激活结果**（v2 评审修复）：A 激活 rev-1 后 B 激活 rev-2，重放 A 仍得 rev-1 而非当前 rev-2", async () => {
+    const { service, store } = await makeService();
+    const gen = await service.generateOutline({ userBrief: "我想学日语五十音" }, "act-gen-3b");
+    const a = await service.activate(gen.courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 }, "act-key-3b");
+    const syl1 = a.overview.current!.syllabusRevisionId;
+    await service.fineTune(gen.courseId, { feedback: "再加一版", expectedDraftRevision: 0 }, "tune-key-3b");
+    const b = await service.activate(gen.courseId, { expectedCurrentSyllabusRevisionId: syl1, expectedDraftRevision: 1 }, "act-key-3c");
+    expect(b.overview.current?.revisionNumber).toBe(2);
+
+    // key A 的重放（响应丢失重试）：返回它自己的 rev-1，而不是当前 rev-2
+    const replayA = await service.activate(gen.courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 }, "act-key-3b");
+    expect(replayA.overview.current?.revisionNumber).toBe(1);
+    expect(replayA.overview.current?.syllabusRevisionId).toBe(syl1);
+    expect(replayA.overview.expectedCurrentSyllabusRevisionId).toBe(syl1);
+    expect(replayA.overview.draft).toBeNull();
+    // 磁盘状态不受重放影响
+    expect(await store.listRevisions(gen.courseId)).toEqual(["rev-1", "rev-2"]);
+    expect((await store.readCurrentPointer(gen.courseId)).revisionNumber).toBe(2);
+  });
+
   it("同 key 复用为不同请求体 → IDEMPOTENCY_KEY_REUSED", async () => {
     const { service } = await makeService();
     const gen = await service.generateOutline({ userBrief: "我想学日语" }, "act-gen-4");

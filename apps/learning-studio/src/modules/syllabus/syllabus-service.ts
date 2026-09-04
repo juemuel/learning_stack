@@ -102,6 +102,37 @@ export class SyllabusService {
   }
 
   /**
+   * 幂等重放视图（v2 评审修复）：按 completed 事件 result 记录的修订重建**原激活结果**，
+   * 而非课程当前状态——即便此后已有更新的激活（rev-2），旧 key 的重放仍返回它自己的 rev-1。
+   * rev 包不可变且从不删除（孤儿只隔离未闭合者），result 指向的包必然可读；
+   * 防御性兜底：result 缺失或包不可读时退回当前现状。
+   */
+  private async buildReplayOverview(courseId: string, result: unknown): Promise<SyllabusCourseOverviewDTO> {
+    const activation = result as { syllabusRevisionId?: unknown; revisionNumber?: unknown } | null | undefined;
+    if (
+      activation !== null && typeof activation === "object" &&
+      typeof activation.syllabusRevisionId === "string" &&
+      typeof activation.revisionNumber === "number" && Number.isInteger(activation.revisionNumber) && activation.revisionNumber >= 1
+    ) {
+      const parsed = await this.deps.store.readRevision(courseId, `rev-${activation.revisionNumber}`);
+      if (parsed !== null && parsed.manifest.syllabusRevisionId === activation.syllabusRevisionId) {
+        const hasSnapshots = await this.deps.store.hasAnySnapshot(courseId);
+        return {
+          courseId,
+          title: (await this.requireCourse(courseId)).title,
+          kind: "new",
+          hasSnapshots,
+          locked: hasSnapshots,
+          expectedCurrentSyllabusRevisionId: activation.syllabusRevisionId,
+          draft: null,
+          current: toActivatedDTO(parsed.content, parsed.manifest)
+        };
+      }
+    }
+    return this.buildOverview(courseId);
+  }
+
+  /**
    * 生成大纲（架构决定 #8）：无 courseId，courseId 由 Idempotency-Key 确定性派生，
    * 重放同 key = 既有 course + draft 直接返回（不发事件、不调生成器）。全程课程级锁内。
    */
@@ -317,7 +348,9 @@ export class SyllabusService {
         if (completed.courseId !== courseId || completed.requestHash !== requestHash) {
           throw new AuthoringError(409, "IDEMPOTENCY_KEY_REUSED");
         }
-        return { courseId, overview: await this.buildOverview(courseId) };
+        // 重放返回**本次激活的原结果**（result 记录的修订），不是课程当前状态：
+        // 若此后已有其他激活（rev-2），key A 的重放仍返回 rev-1。
+        return { courseId, overview: await this.buildReplayOverview(courseId, completed.result) };
       }
       const priorStarted = (await this.deps.events.startedEvents()).find(
         (e) => e.key === idempotencyKey && e.action === "syllabus-activate"
@@ -330,7 +363,7 @@ export class SyllabusService {
           if (after.courseId !== courseId || after.requestHash !== requestHash) {
             throw new AuthoringError(409, "IDEMPOTENCY_KEY_REUSED");
           }
-          return { courseId, overview: await this.buildOverview(courseId) };
+          return { courseId, overview: await this.buildReplayOverview(courseId, after.result) };
         }
       }
 
