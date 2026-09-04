@@ -17,6 +17,7 @@ import type {
   SyllabusRevisionContent
 } from "../../shared/syllabus-contracts.js";
 import type { IdempotencyEvent } from "../../shared/authoring-contracts.js";
+import type { IntegrityCourseResult, IntegrityResult } from "../../shared/api-contracts.js";
 import { AIGatewayError } from "../ai/ai-gateway.js";
 import type { CourseLock } from "../authoring/course-lock.js";
 import { AuthoringError } from "../authoring/errors.js";
@@ -490,5 +491,62 @@ export class SyllabusService {
     const dest = join(this.deps.quarantineRoot, `${courseId}-${revisionId}`);
     await rm(dest, { recursive: true, force: true });
     await rename(source, dest);
+  }
+
+  /**
+   * 启动恢复（spec §5.7/§9.5，v2 拆分）：① 清残留 .activating-* 临时目录 →
+   * ② 逐个对账 syllabus-activate 的 started 事件（reconcileActivate；authoring
+   * 事件跳过，skip-guard）→ ③ 孤儿 sweep：activation 无同身份 completed 事件的 rev 包
+   * 一律隔离 → ④ 非阻塞完整性（runSyllabusIntegrity 结果不抛出）。单个事件/包失败不
+   * 阻塞启动：保留 started / 留在原地，下次启动再试。
+   */
+  async startupRecovery(): Promise<{ reconciled: number; quarantined: string[] }> {
+    const quarantined: string[] = [];
+    for (const courseId of await this.deps.store.listCourseIds()) {
+      await this.deps.store.cleanupTempDirs(courseId).catch(() => {});
+    }
+    let reconciled = 0;
+    for (const event of await this.deps.events.startedEvents()) {
+      if (event.action !== "syllabus-activate") continue; // authoring 事件由 AuthoringService 对账（skip-guard）
+      try {
+        await this.reconcileActivate(event);
+        reconciled += 1;
+      } catch {
+        // 对账中收尾失败（IO 等）不阻塞启动；保留 started，下次启动再试
+      }
+    }
+    for (const courseId of await this.deps.store.listCourseIds()) {
+      const pointer = await this.deps.store.readCurrentPointer(courseId);
+      for (const revisionId of await this.deps.store.listRevisions(courseId)) {
+        if (pointer.revisionNumber !== null && revisionId === `rev-${pointer.revisionNumber}`) continue;
+        const manifest = await this.deps.store.readManifest(courseId, revisionId);
+        if (manifest === null) continue;
+        const completed = await this.deps.events.completedEvent(manifest.activation.key);
+        const committed =
+          completed !== null &&
+          completed.action === "syllabus-activate" &&
+          completed.courseId === courseId &&
+          completed.requestHash === manifest.activation.requestHash &&
+          completed.targetSyllabusRevisionId === manifest.activation.targetSyllabusRevisionId;
+        if (!committed) {
+          try {
+            await this.quarantineRevision(courseId, revisionId);
+            quarantined.push(`${courseId}-${revisionId}`);
+          } catch {
+            // 移不动留到下次启动再清
+          }
+        }
+      }
+    }
+    return { reconciled, quarantined };
+  }
+
+  /** S-A 完整性（spec §14.4）：每门课目录的指针 + rev-N 包最小校验（store.checkCourseIntegrity，不经 EventLog）。 */
+  async runSyllabusIntegrity(): Promise<IntegrityResult> {
+    const courses: IntegrityCourseResult[] = [];
+    for (const courseId of await this.deps.store.listCourseIds()) {
+      courses.push(await this.deps.store.checkCourseIntegrity(courseId));
+    }
+    return { courses };
   }
 }
