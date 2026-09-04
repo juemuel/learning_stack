@@ -722,37 +722,38 @@ h2 {
   }
 }
 
-/* ---- NL 大纲创建页（S-A / UI 暂停点 #A 评审修复）----
-   桌面：表单与完成摘要限宽 ~700px，避免输入区过窄、页面重心失衡。
-   移动端（≤560px）：label 纵向堆叠、textarea 全宽 + 约 140px 高，真正适配 H5。
+/* ---- NL 大纲创建页（S-A / UI 暂停点 #A 评审修复，两轮）----
+   桌面与移动端统一：label 纵向堆叠、textarea 全宽（桌面 ≥120px / 移动端 ≥140px 高），
+   表单与完成摘要限宽 ~700px 平衡页面重心。
    作用域挂在 .nl-syllabus-create，不影响学习端/课程库/wizard。 */
-.nl-syllabus-create form,
-.nl-syllabus-create .summary-list {
+.nl-syllabus-create form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   max-width: 700px;
 }
 
+.nl-syllabus-create .summary-list,
 .nl-syllabus-create .error-panel {
   max-width: 700px;
 }
 
+.nl-syllabus-create label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.nl-syllabus-create textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 120px;
+}
+
 @media (max-width: 560px) {
-  .nl-syllabus-create form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .nl-syllabus-create label {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    width: 100%;
-  }
-
   .nl-syllabus-create textarea {
-    box-sizing: border-box;
-    width: 100%;
-    min-width: 0;
     min-height: 140px;
   }
 }
