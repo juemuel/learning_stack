@@ -1,4 +1,5 @@
 import { mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import type { Dirent } from "node:fs";
 import { join } from "node:path";
 import type { IntegrityCourseResult } from "../../shared/api-contracts.js";
 import type {
@@ -262,7 +263,7 @@ export class SyllabusStore {
    */
   async hasAnySnapshot(courseId: string): Promise<boolean> {
     const courseRoot = join(this.versionsRoot, courseId);
-    let top: Awaited<ReturnType<typeof readdir>>;
+    let top: Dirent[];
     try {
       top = await readdir(courseRoot, { withFileTypes: true });
     } catch (error) {
