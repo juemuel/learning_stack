@@ -14,7 +14,8 @@ function friendlyError(error: unknown): string {
     return "这个请求之前已经提交过，请调整描述后重试";
   }
   if (error instanceof ApiError && error.code === "AI_UNAVAILABLE") {
-    return "AI 服务不可用：未配置或暂时无法访问，请稍后重试（管理员需配置 AI_GATEWAY_* 环境变量）";
+    // 用户侧文案不带配置细节（AI_GATEWAY_* 等）；配置详情留在服务端日志/内部诊断
+    return "AI 服务暂时不可用，请稍后重试";
   }
   return error instanceof Error ? error.message : "生成失败";
 }
@@ -58,7 +59,7 @@ export function NlSyllabusCreatePage({ client: clientProp }: { client?: Syllabus
   const canSubmit = brief.trim() !== "" && !busy;
 
   return (
-    <section>
+    <section className="nl-syllabus-create">
       <h1>用 AI 创建大纲</h1>
       <p className="page-meta">描述你想学的主题，AI 先生成课程大纲与学习路线；审阅、微调与激活在下一步提供。</p>
 

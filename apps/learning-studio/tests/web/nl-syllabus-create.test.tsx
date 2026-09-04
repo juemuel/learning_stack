@@ -133,7 +133,7 @@ describe("NL 大纲创建页", () => {
     await user.type(screen.getByLabelText(/你的学习目标/), "我想学日语五十音");
     await user.click(screen.getByRole("button", { name: "生成大纲" }));
 
-    expect(await screen.findByText(/AI 服务不可用/)).toBeInTheDocument();
+    expect(await screen.findByText(/AI 服务暂时不可用/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "重试" }));
     expect(await screen.findByRole("heading", { name: "生成完成" })).toBeInTheDocument();
 
