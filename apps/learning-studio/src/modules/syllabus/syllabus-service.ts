@@ -77,7 +77,7 @@ export class SyllabusService {
       throw new AuthoringError(
         503,
         "AI_UNAVAILABLE",
-        "未配置 AI provider（需 AI_GATEWAY_BASE_URL 与 AI_GATEWAY_MODEL；开发离线模式可设 OUTLINE_GENERATOR=fake）"
+        "未配置 AI provider（需 LEARNING_STUDIO_AI_BASE_URL 与 LEARNING_STUDIO_AI_MODEL；开发离线模式可设 LEARNING_STUDIO_OUTLINE_GENERATOR=fake）"
       );
     }
     return this.deps.generator;

@@ -81,12 +81,12 @@ describe("assertPublicEndpoint / resolvePublicEndpoint", () => {
 describe("aiGatewayConfigFromEnv", () => {
   it("缺 baseUrl 或 model → null；齐备 → config", () => {
     expect(aiGatewayConfigFromEnv({})).toBeNull();
-    expect(aiGatewayConfigFromEnv({ AI_GATEWAY_BASE_URL: "https://public.example.com/v1" })).toBeNull();
-    expect(aiGatewayConfigFromEnv({ AI_GATEWAY_MODEL: "gpt-x" })).toBeNull();
+    expect(aiGatewayConfigFromEnv({ LEARNING_STUDIO_AI_BASE_URL: "https://public.example.com/v1" })).toBeNull();
+    expect(aiGatewayConfigFromEnv({ LEARNING_STUDIO_AI_MODEL: "gpt-x" })).toBeNull();
     expect(aiGatewayConfigFromEnv({
-      AI_GATEWAY_BASE_URL: " https://public.example.com/v1 ",
-      AI_GATEWAY_MODEL: " gpt-x ",
-      AI_GATEWAY_API_KEY: " sk-1 "
+      LEARNING_STUDIO_AI_BASE_URL: " https://public.example.com/v1 ",
+      LEARNING_STUDIO_AI_MODEL: " gpt-x ",
+      LEARNING_STUDIO_AI_API_KEY: " sk-1 "
     })).toEqual({
       baseUrl: "https://public.example.com/v1",
       apiKey: "sk-1",

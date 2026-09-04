@@ -25,7 +25,7 @@ export interface BuildServerOptions {
   runtimeRoot?: string;
   logger?: boolean;
   webRoot?: string;
-  /** 显式注入大纲生成器（测试/开发）；缺省按环境装配（AI_GATEWAY_* / OUTLINE_GENERATOR=fake），未配置 → null（AI_UNAVAILABLE）。 */
+  /** 显式注入大纲生成器（测试/开发）；缺省按环境装配（LEARNING_STUDIO_AI_* / LEARNING_STUDIO_OUTLINE_GENERATOR=fake），未配置 → null（AI_UNAVAILABLE）。 */
   outlineGenerator?: OutlineGenerator | null;
 }
 

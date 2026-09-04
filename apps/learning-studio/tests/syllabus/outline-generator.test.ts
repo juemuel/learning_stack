@@ -115,11 +115,11 @@ describe("AiOutlineGenerator（真实 provider 适配）", () => {
 describe("createOutlineGeneratorFromEnv（装配，绝不静默回落）", () => {
   it("未配置 → null；fake 显式开发模式 → FakeOutlineGenerator；配置网关 → AiOutlineGenerator", () => {
     expect(createOutlineGeneratorFromEnv({})).toBeNull();
-    expect(createOutlineGeneratorFromEnv({ AI_GATEWAY_BASE_URL: "https://x.example.com" })).toBeNull();
-    expect(createOutlineGeneratorFromEnv({ OUTLINE_GENERATOR: "fake" })).toBeInstanceOf(FakeOutlineGenerator);
+    expect(createOutlineGeneratorFromEnv({ LEARNING_STUDIO_AI_BASE_URL: "https://x.example.com" })).toBeNull();
+    expect(createOutlineGeneratorFromEnv({ LEARNING_STUDIO_OUTLINE_GENERATOR: "fake" })).toBeInstanceOf(FakeOutlineGenerator);
     const generator = createOutlineGeneratorFromEnv({
-      AI_GATEWAY_BASE_URL: "https://x.example.com/v1",
-      AI_GATEWAY_MODEL: "gpt-x"
+      LEARNING_STUDIO_AI_BASE_URL: "https://x.example.com/v1",
+      LEARNING_STUDIO_AI_MODEL: "gpt-x"
     });
     expect(generator).toBeInstanceOf(AiOutlineGenerator);
   });

@@ -4,7 +4,7 @@ import type { OutlineDraft, TeachingNorms } from "../../shared/syllabus-contract
  * 大纲生成 seam（架构决定 #7）。首次生成 base=null；NL 微调携带完整现行大纲
  * base（draft 或当前激活修订），生成器整份再生并保留用户已认可路线的稳定
  * blueprint id（spec §5.5）。实现：AiOutlineGenerator（真实 provider，运行默认）
- * 与 FakeOutlineGenerator（仅测试/显式开发模式，OUTLINE_GENERATOR=fake 或测试注入）。
+ * 与 FakeOutlineGenerator（仅测试/显式开发模式，LEARNING_STUDIO_OUTLINE_GENERATOR=fake 或测试注入）。
  */
 export interface OutlineGenerateInput {
   userBrief: string;
@@ -36,7 +36,7 @@ const DEFAULT_NORMS: TeachingNorms = {
 /**
  * 确定性离线生成器：固定 3 条路线（v1/v2/v3），仅 course 级 title/description 与
  * v1 导言嵌入 userBrief；微调 = 反馈并入 description（保留稳定 id）。
- * **仅测试与显式开发模式可用**（OUTLINE_GENERATOR=fake 或 buildServer outlineGenerator
+ * **仅测试与显式开发模式可用**（LEARNING_STUDIO_OUTLINE_GENERATOR=fake 或 buildServer outlineGenerator
  * 注入）；运行装配绝不回落到它（未配置 provider → null → 503 AI_UNAVAILABLE）。
  */
 export class FakeOutlineGenerator implements OutlineGenerator {

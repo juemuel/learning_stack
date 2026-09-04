@@ -146,14 +146,14 @@ export async function resolvePublicEndpoint(
 // ---- env 配置解析 ----
 
 export function aiGatewayConfigFromEnv(env: Record<string, string | undefined>): AIGatewayConfig | null {
-  const baseUrl = env.AI_GATEWAY_BASE_URL?.trim();
-  const model = env.AI_GATEWAY_MODEL?.trim();
+  const baseUrl = env.LEARNING_STUDIO_AI_BASE_URL?.trim();
+  const model = env.LEARNING_STUDIO_AI_MODEL?.trim();
   if (!baseUrl || !model) return null;
   return {
     baseUrl,
-    apiKey: env.AI_GATEWAY_API_KEY?.trim() || undefined,
+    apiKey: env.LEARNING_STUDIO_AI_API_KEY?.trim() || undefined,
     model,
-    timeoutMs: Number(env.AI_GATEWAY_TIMEOUT_MS) || 30_000
+    timeoutMs: Number(env.LEARNING_STUDIO_AI_TIMEOUT_MS) || 30_000
   };
 }
 
