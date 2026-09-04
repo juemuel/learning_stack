@@ -76,7 +76,7 @@
 
 ## 3. 实现步骤（TDD，单任务提交）
 
-1. 新建 `tests/web/syllabus-course-page.test.tsx`：覆盖 U1–U8（fetch-stub 风格镜像 course-map-editor/NL 页测试；GET 判定 `!init?.method`）→ 运行确认全败；
+1. 新建 `tests/web/syllabus-course-page.test.tsx`：覆盖 U1–U9（U1–U8 为行为用例；U9 无障碍基线由 DOM 测试断言承载——`role=alert/status`、`getByLabelText` 关联、标题层级——完整键盘/读屏验证留待专项，不做合规宣称；fetch-stub 风格镜像 course-map-editor/NL 页测试；GET 判定 `!init?.method`）→ 运行确认全败；
 2. 新建 `src/web/pages/SyllabusCoursePage.tsx`（S-11 形态）：GET overview / `client.fineTune(courseId, feedback, expectedDraftRevision, key)`（S-9 四参签名）；微调 key 绑定意图签名 `courseId|expectedDraftRevision|feedback`（同反馈重试复用、变化换新）；错误分派 `actionMessage`（含 AI_UNAVAILABLE 不重载）；视图分支 = 草稿审阅 / 已激活最小 / 锁定 / 无大纲（空态给「用 AI 创建大纲」链接）；
 3. `App.tsx` 追加一条路由 `/author/syllabus/:courseId`（只增一行导入 + 一行路由，不动既有导航——导航改版属 S-13）；
 4. `styles.css` 追加 `.syllabus-course` 作用域（要点见上文断点节）；
