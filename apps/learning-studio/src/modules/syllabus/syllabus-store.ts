@@ -85,11 +85,34 @@ export class SyllabusStore {
 
   // ---- current.json 指针 ----
 
+  /**
+   * 读 current.json 指针（v2 复审收口：fail-closed）：
+   * - 文件不存在（ENOENT）→ 空指针（从未激活，合法态）；
+   * - 文件存在但不可解析 / schema 不符 / 其他 I/O 失败 → **抛错**。
+   *   此前损坏会被当成空指针，可能让激活绕过乐观令牌覆盖既有状态。
+   */
   async readCurrentPointer(courseId: string): Promise<SyllabusCurrentPointer> {
-    const pointer = await readJson<SyllabusCurrentPointer>(this.courseFile(courseId, "current.json"));
-    if (pointer === null) return { syllabusRevisionId: null, revisionNumber: null, activation: null };
-    const parsed = syllabusCurrentPointerSchema.safeParse(pointer);
-    return parsed.success ? parsed.data : { syllabusRevisionId: null, revisionNumber: null, activation: null };
+    const file = this.courseFile(courseId, "current.json");
+    let raw: string;
+    try {
+      raw = await readFile(file, "utf8");
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+        return { syllabusRevisionId: null, revisionNumber: null, activation: null };
+      }
+      throw error;
+    }
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(raw);
+    } catch {
+      throw new Error(`current.json 损坏（无法解析）：${file}`);
+    }
+    const pointer = syllabusCurrentPointerSchema.safeParse(parsed);
+    if (!pointer.success) {
+      throw new Error(`current.json 损坏（schema 不符）：${file}`);
+    }
+    return pointer.data;
   }
 
   async writeCurrentPointer(courseId: string, pointer: SyllabusCurrentPointer): Promise<void> {
@@ -228,30 +251,59 @@ export class SyllabusStore {
   // ---- 快照探针（S-A 恒 false；供 SYLLABUS_LOCKED 与交错顺序测试注入已提交快照）----
 
   /**
-   * 是否存在**完整、已提交**的 Version 快照（v2 修订：任意中间目录不算）。
+   * 是否存在**完整、已提交**的 Version 快照（v2 修订：任意中间目录不算；
+   * v2 复审收口：fail-closed）。
    * spec §14.2 布局 versions/&lt;courseId&gt;/&lt;syllabusRevisionId&gt;/&lt;blueprintId&gt;/snap-xxx/manifest.json；
-   * 已提交 = manifest 可读且含非空 metadata.snapshotId（spec §7.1）。S-A 无生成，恒由测试注入。
+   * 已提交 = manifest 可读且含非空 metadata.snapshotId（spec §7.1）。
+   * - versions/&lt;courseId&gt; 不存在（ENOENT）→ false（从未生成）；
+   * - 其他 I/O 失败（含路径被文件占用等）→ **抛错**，不再当作「无快照」绕过 SYLLABUS_LOCKED；
+   * - manifest.json 存在但不可解析 → **true**（无法排除是已提交快照，按锁定处理）。
+   * S-A 无生成，恒由测试注入。
    */
   async hasAnySnapshot(courseId: string): Promise<boolean> {
     const courseRoot = join(this.versionsRoot, courseId);
+    let top: Awaited<ReturnType<typeof readdir>>;
     try {
-      for (const rev of await readdir(courseRoot, { withFileTypes: true })) {
-        if (!rev.isDirectory()) continue;
-        for (const bp of await readdir(join(courseRoot, rev.name), { withFileTypes: true }).catch(() => [])) {
-          if (!bp.isDirectory()) continue;
-          for (const snap of await readdir(join(courseRoot, rev.name, bp.name), { withFileTypes: true }).catch(() => [])) {
-            if (!snap.isDirectory()) continue;
-            const manifest = await readJson<{ metadata?: { snapshotId?: unknown } }>(
-              join(courseRoot, rev.name, bp.name, snap.name, "manifest.json")
-            );
-            if (manifest !== null && typeof manifest.metadata?.snapshotId === "string" && manifest.metadata.snapshotId !== "") {
-              return true;
-            }
+      top = await readdir(courseRoot, { withFileTypes: true });
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") return false;
+      throw error;
+    }
+    for (const rev of top) {
+      if (!rev.isDirectory()) continue;
+      const bpEntries = await readdir(join(courseRoot, rev.name), { withFileTypes: true }).catch((error: NodeJS.ErrnoException) => {
+        if (error.code === "ENOENT") return null;
+        throw error;
+      });
+      if (bpEntries === null) continue;
+      for (const bp of bpEntries) {
+        if (!bp.isDirectory()) continue;
+        const snapEntries = await readdir(join(courseRoot, rev.name, bp.name), { withFileTypes: true }).catch((error: NodeJS.ErrnoException) => {
+          if (error.code === "ENOENT") return null;
+          throw error;
+        });
+        if (snapEntries === null) continue;
+        for (const snap of snapEntries) {
+          if (!snap.isDirectory()) continue;
+          const manifestPath = join(courseRoot, rev.name, bp.name, snap.name, "manifest.json");
+          let raw: string;
+          try {
+            raw = await readFile(manifestPath, "utf8");
+          } catch (error) {
+            if ((error as NodeJS.ErrnoException).code === "ENOENT") continue; // 无 manifest 的目录不算已提交
+            throw error;
+          }
+          let manifest: { metadata?: { snapshotId?: unknown } };
+          try {
+            manifest = JSON.parse(raw) as { metadata?: { snapshotId?: unknown } };
+          } catch {
+            return true; // 存在但不可解析 → 无法排除是已提交快照 → 按有快照（锁定）处理
+          }
+          if (typeof manifest.metadata?.snapshotId === "string" && manifest.metadata.snapshotId !== "") {
+            return true;
           }
         }
       }
-    } catch {
-      // versions/<courseId> 不存在 → 无快照
     }
     return false;
   }

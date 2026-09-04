@@ -295,7 +295,7 @@ export class SyllabusService {
     };
   }
 
-  /** 制作库「AI 课程」行：按 courseId 升序（store.listCourseIds 已排序）。 */
+  /** 制作库「AI 课程」行：按 courseId 升序（store.listCourseIds 已排序）。单课损坏不拖垮整页（v2 复审收口）。 */
   async listAiCourses(): Promise<AiCourseSummaryRow[]> {
     const rows: AiCourseSummaryRow[] = [];
     for (const courseId of await this.deps.store.listCourseIds()) {
@@ -313,7 +313,21 @@ export class SyllabusService {
         });
         continue;
       }
-      const pointer = await this.deps.store.readCurrentPointer(courseId);
+      let pointer;
+      try {
+        pointer = await this.deps.store.readCurrentPointer(courseId);
+      } catch {
+        // current.json 损坏：降级可见（course.json 镜像字段），不隐藏课程也不中断列表；修复交恢复/运维
+        rows.push({
+          courseId,
+          title: record.title,
+          state: "activated",
+          currentSyllabusRevisionId: record.currentSyllabusRevisionId,
+          draftRevision: null,
+          updatedAt: null
+        });
+        continue;
+      }
       if (pointer.syllabusRevisionId === null || pointer.revisionNumber === null) continue; // 崩溃残留空壳不列
       const parsed = await this.deps.store.readRevision(courseId, `rev-${pointer.revisionNumber}`);
       rows.push({
@@ -558,7 +572,13 @@ export class SyllabusService {
       }
     }
     for (const courseId of await this.deps.store.listCourseIds()) {
-      const pointer = await this.deps.store.readCurrentPointer(courseId);
+      // 单课状态损坏（如 current.json 不可解析）不阻塞整体启动：跳过该课，留在原地待下次/运维
+      let pointer;
+      try {
+        pointer = await this.deps.store.readCurrentPointer(courseId);
+      } catch {
+        continue;
+      }
       for (const revisionId of await this.deps.store.listRevisions(courseId)) {
         if (pointer.revisionNumber !== null && revisionId === `rev-${pointer.revisionNumber}`) continue;
         const manifest = await this.deps.store.readManifest(courseId, revisionId);
