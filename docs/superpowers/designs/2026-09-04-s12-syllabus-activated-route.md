@@ -75,7 +75,7 @@ U1–U8 原样保留（草稿渲染 / 微调 happy / key 绑定 / DRAFT_STALE / 
 
 ## 3. 实现步骤（TDD，单任务提交，S-11→S-12 为整体替换）
 
-1. **整体替换** `tests/web/syllabus-course-page.test.tsx`：保留 U1–U8（U6 断言并入 V2/V5/V7）+ 新增 V1–V8；NL 测试整体替换 `nl-syllabus-create.test.tsx`（成功断言改为跳转到占位审阅页 `<SyllabusProbe/>`，失败路径原样保留 4 例）→ 运行确认新用例失败；
+1. **整体替换** `tests/web/syllabus-course-page.test.tsx`：**保留 U1–U9 全部回归**（含 U9 无障碍基线：`role=alert/status`、label 关联、标题层级——U1 中「无激活入口」的反例断言按 V1 升级为正向断言；U6 最小形态断言并入 V2/V5/V7）+ 新增 V1–V8；V8 只补**新增**按钮的无障碍断言，不替代 U9；NL 测试整体替换 `nl-syllabus-create.test.tsx`（成功断言改为跳转到占位审阅页 `<SyllabusProbe/>`，失败路径原样保留 4 例）→ 运行确认新用例失败；
 2. **整体替换** `src/web/pages/SyllabusCoursePage.tsx`：新增 `submitActivate`（key 绑定激活意图签名，沿用 ref 防闭包旧值——S-11 U5 教训）；`BlueprintList` 增 `showStart` 渲染禁用「开始 {id}」；已激活分支升级（修订号/溯源/起点按钮/`!locked` 时 fork 表单 `expectedDraftRevision=0`）；busy 状态扩为 `"tune" | "activate"`；
 3. **整体替换** `src/web/pages/NlSyllabusCreatePage.tsx`：成功 → `useNavigate` 跳转，删除完成摘要分支；
 4. `App.tsx` 无需改动（路由 S-11 已加）；
