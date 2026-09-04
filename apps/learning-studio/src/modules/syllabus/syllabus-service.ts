@@ -1,21 +1,27 @@
 import { createHash } from "node:crypto";
+import { mkdir, rename, rm } from "node:fs/promises";
+import { join } from "node:path";
 import type {
   ActivatedSyllabusDTO,
+  ActivationIdentity,
+  ActivateSyllabusResult,
   AiCourseSummaryRow,
   GenerateOutlineResult,
   OutlineDraft,
   SyllabusCourseOverviewDTO,
   SyllabusCourseRecord,
+  SyllabusCurrentPointer,
   SyllabusDraft,
   SyllabusDraftDTO,
   SyllabusManifest,
   SyllabusRevisionContent
 } from "../../shared/syllabus-contracts.js";
+import type { IdempotencyEvent } from "../../shared/authoring-contracts.js";
 import { AIGatewayError } from "../ai/ai-gateway.js";
 import type { CourseLock } from "../authoring/course-lock.js";
 import { AuthoringError } from "../authoring/errors.js";
 import type { EventLog } from "../authoring/event-log.js";
-import { courseIdFromKey } from "./ids.js";
+import { courseIdFromKey, newSyllabusRevisionId } from "./ids.js";
 import type { OutlineGenerateInput, OutlineGenerator } from "./outline-generator.js";
 import type { SyllabusStore } from "./syllabus-store.js";
 
@@ -287,5 +293,202 @@ export class SyllabusService {
       });
     }
     return rows;
+  }
+
+  /**
+   * 事件化激活（spec §5.6/§5.7）：课程级锁内完成 appendStarted → durable mutation → completed。
+   * durable mutation 顺序：**原子 rev-N 包 rename 成功之后**才写 current.json 指针（指针绝不
+   * 指向不存在/不完整包，spec §5.7），再删 draft、更新 course、写 completed。
+   * 幂等闸：同 key 已完成 → 直接返回既有结果；同 key 已 started（上次崩溃）→ 先 reconcileActivate
+   * 再决定（§15「绝不跳过 started 事件」）。
+   */
+  async activate(
+    courseId: string,
+    input: { expectedCurrentSyllabusRevisionId: string | null; expectedDraftRevision: number },
+    idempotencyKey: string
+  ): Promise<ActivateSyllabusResult> {
+    const requestHash = hashRequest({ courseId, body: input });
+    return this.deps.lock.withLock(courseId, async () => {
+      await this.requireCourse(courseId);
+
+      const completed = await this.deps.events.completedEvent(idempotencyKey);
+      if (completed !== null && completed.action === "syllabus-activate") {
+        if (completed.courseId !== courseId || completed.requestHash !== requestHash) {
+          throw new AuthoringError(409, "IDEMPOTENCY_KEY_REUSED");
+        }
+        return { courseId, overview: await this.buildOverview(courseId) };
+      }
+      const priorStarted = (await this.deps.events.startedEvents()).find(
+        (e) => e.key === idempotencyKey && e.action === "syllabus-activate"
+      );
+      if (priorStarted !== undefined) {
+        // 从不跳过 started：先对账（§5.7），能闭合则补 completed 并幂等返回
+        await this.reconcileActivate(priorStarted);
+        const after = await this.deps.events.latestTerminal(idempotencyKey);
+        if (after !== null && after.phase === "completed") {
+          if (after.courseId !== courseId || after.requestHash !== requestHash) {
+            throw new AuthoringError(409, "IDEMPOTENCY_KEY_REUSED");
+          }
+          return { courseId, overview: await this.buildOverview(courseId) };
+        }
+      }
+
+      const pointer = await this.deps.store.readCurrentPointer(courseId);
+      if (pointer.syllabusRevisionId !== input.expectedCurrentSyllabusRevisionId) {
+        throw new AuthoringError(409, "SYLLABUS_CHANGED");
+      }
+      if (await this.deps.store.hasAnySnapshot(courseId)) {
+        throw new AuthoringError(409, "SYLLABUS_LOCKED", "该大纲已生成过版本快照并进入锁定；后续修改走版本生成流程（S-B）");
+      }
+      const draft = await this.deps.store.readDraft(courseId);
+      if (draft === null) throw new AuthoringError(404, "DRAFT_NOT_FOUND");
+      if (draft.draftRevision !== input.expectedDraftRevision) {
+        throw new AuthoringError(409, "DRAFT_STALE");
+      }
+
+      const revisionNumber = await this.deps.store.nextRevisionNumber(courseId);
+      const revisionId = `rev-${revisionNumber}`;
+      const targetSyllabusRevisionId = newSyllabusRevisionId();
+      const content: SyllabusRevisionContent = {
+        description: draft.description,
+        userBrief: draft.userBrief,
+        teachingNorms: draft.teachingNorms,
+        versionBlueprints: draft.versionBlueprints
+      };
+
+      const startedEvent = await this.deps.events.appendStarted({
+        key: idempotencyKey,
+        courseId,
+        action: "syllabus-activate",
+        requestHash,
+        targetSyllabusRevisionId
+      });
+      const activation: ActivationIdentity = {
+        eventId: startedEvent.id,
+        key: idempotencyKey,
+        requestHash,
+        targetSyllabusRevisionId
+      };
+
+      try {
+        // ① 原子 rev-N 包（.activating-<eventId>/ → 校验 → rename）
+        await this.deps.store.writeRevisionPackage(courseId, revisionId, content, activation, pointer.syllabusRevisionId);
+        // ② 包 rename 成功后才写指针（指针绝不指向不存在的包）
+        const newPointer: SyllabusCurrentPointer = {
+          syllabusRevisionId: targetSyllabusRevisionId,
+          revisionNumber,
+          activation
+        };
+        await this.deps.store.writeCurrentPointer(courseId, newPointer);
+        // ③④ 收尾：删 draft、更新 course.currentSyllabusRevisionId（任一失败走 catch 对账）
+        await this.deps.store.deleteDraft(courseId);
+        const record = await this.requireCourse(courseId);
+        await this.deps.store.saveCourse({ ...record, title: draft.title, currentSyllabusRevisionId: targetSyllabusRevisionId });
+        // ⑤ completed 只在全部收尾成功后写
+        await this.deps.events.appendTerminal(startedEvent, "completed", {
+          syllabusRevisionId: targetSyllabusRevisionId,
+          revisionNumber
+        });
+        return { courseId, overview: await this.buildOverview(courseId) };
+      } catch (error) {
+        // durable mutation 中途异常：原地对账决定最终状态（已提交 → 补 completed 幂等返回成功；否则写 aborted 后仍抛原始错误）
+        await this.reconcileActivate(startedEvent).catch(() => {});
+        const after = await this.deps.events.latestTerminal(idempotencyKey);
+        if (after !== null && after.phase === "completed") {
+          return { courseId, overview: await this.buildOverview(courseId) };
+        }
+        throw error;
+      }
+    });
+  }
+
+  /**
+   * 激活崩溃闭环（spec §5.7 / §15）：只处理 syllabus-activate 的 started 事件（authoring 事件
+   * 跳过，skip-guard）。三支判定（v2 修订：全字段身份核对 + 收尾不吞错）：
+   * ① current.json 指向 target 且指针 activation identity（eventId/key/requestHash/target）与
+   *    started 全同、rev-N 包完整（manifest 身份全字段匹配 + content.json 实际字节 sha 通过）
+   *    → 依次执行收尾修复（删 draft → 更新 course.currentSyllabusRevisionId）后补 completed；
+   *    **收尾任一步失败即抛出，事件保持 started**（不吞错、不先写 completed），下次对账重试；
+   * ② current.json 指向 target 但身份不同（§15 反例）→ 保持 started，不补 completed、不隔离，
+   *    交运维按日志裁决；
+   * ③ current.json 指向别处/空 → 隔离与本次事件同 key+requestHash 的孤儿 rev 包，写 aborted
+   *    （原大纲保持有效）。
+   */
+  async reconcileActivate(event: IdempotencyEvent): Promise<void> {
+    if (event.action !== "syllabus-activate" || event.phase !== "started") return;
+    if (event.targetSyllabusRevisionId === undefined) return;
+    const { courseId, key, requestHash, targetSyllabusRevisionId } = event;
+    const pointer = await this.deps.store.readCurrentPointer(courseId);
+    const identity = pointer.activation;
+    const pointerIsOurs =
+      pointer.syllabusRevisionId === targetSyllabusRevisionId &&
+      pointer.revisionNumber !== null &&
+      identity !== null &&
+      identity.eventId === event.id &&
+      identity.key === key &&
+      identity.requestHash === requestHash &&
+      identity.targetSyllabusRevisionId === targetSyllabusRevisionId;
+
+    if (pointer.syllabusRevisionId === targetSyllabusRevisionId) {
+      if (!pointerIsOurs) return; // ② 身份不同 → 保持 started
+      if (pointer.revisionNumber === null) return;
+      if (!(await this.activationPackageCommitted(courseId, `rev-${pointer.revisionNumber}`, event))) return; // 包缺/身份不符/sha 不符 → 保持 started
+      // ① 收尾修复：全部成功后才 completed；任一失败抛出 → 事件保持 started，供恢复继续处理
+      await this.deps.store.deleteDraft(courseId);
+      const record = await this.deps.store.readCourse(courseId);
+      if (record === null) throw new Error(`course record missing during activation reconcile: ${courseId}`);
+      if (record.currentSyllabusRevisionId !== targetSyllabusRevisionId) {
+        await this.deps.store.saveCourse({ ...record, currentSyllabusRevisionId: targetSyllabusRevisionId });
+      }
+      await this.deps.events.appendTerminal(event, "completed", {
+        syllabusRevisionId: pointer.syllabusRevisionId,
+        revisionNumber: pointer.revisionNumber
+      });
+      return;
+    }
+    // ③ durable mutation 未完成：隔离孤儿包并写 aborted
+    await this.quarantineOrphansOf(courseId, key, requestHash);
+    await this.deps.events.appendTerminal(event, "aborted");
+  }
+
+  /**
+   * rev-N 包对本次事件是否已提交（v2 修订：全字段身份核对）：
+   * manifest 可读且 schema 合法；revisionId/revisionNumber/courseId 自洽；
+   * activation 的 eventId/key/requestHash/targetSyllabusRevisionId 与事件全同；
+   * content.json **实际字节** sha256 与 manifest.contentSha256 一致。
+   */
+  private async activationPackageCommitted(courseId: string, revisionId: string, event: IdempotencyEvent): Promise<boolean> {
+    const manifest = await this.deps.store.readManifest(courseId, revisionId);
+    if (manifest === null) return false;
+    if (manifest.revisionId !== revisionId) return false;
+    if (manifest.courseId !== event.courseId) return false;
+    if (manifest.revisionNumber !== Number(revisionId.replace("rev-", ""))) return false;
+    if (manifest.activation.eventId !== event.id) return false;
+    if (manifest.activation.key !== event.key) return false;
+    if (manifest.activation.requestHash !== event.requestHash) return false;
+    if (manifest.activation.targetSyllabusRevisionId !== event.targetSyllabusRevisionId) return false;
+    const actualSha = await this.deps.store.contentSha256(courseId, revisionId);
+    return actualSha !== null && actualSha === manifest.contentSha256;
+  }
+
+  /** 隔离与 (key, requestHash) 匹配且非当前指针的孤儿 rev 包（当前指针所在包永不隔离）。 */
+  private async quarantineOrphansOf(courseId: string, key: string, requestHash: string): Promise<void> {
+    const pointer = await this.deps.store.readCurrentPointer(courseId);
+    for (const revisionId of await this.deps.store.listRevisions(courseId)) {
+      if (pointer.revisionNumber !== null && revisionId === `rev-${pointer.revisionNumber}`) continue;
+      const manifest = await this.deps.store.readManifest(courseId, revisionId);
+      if (manifest === null) continue;
+      if (manifest.activation.key !== key || manifest.activation.requestHash !== requestHash) continue;
+      await this.quarantineRevision(courseId, revisionId);
+    }
+  }
+
+  /** 把 rev-N 包目录移入 quarantine/<courseId>-<revisionId>（孤儿隔离）。 */
+  private async quarantineRevision(courseId: string, revisionId: string): Promise<void> {
+    const source = join(this.deps.store.syllabusRoot, courseId, revisionId);
+    await mkdir(this.deps.quarantineRoot, { recursive: true });
+    const dest = join(this.deps.quarantineRoot, `${courseId}-${revisionId}`);
+    await rm(dest, { recursive: true, force: true });
+    await rename(source, dest);
   }
 }
