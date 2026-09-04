@@ -1,0 +1,251 @@
+import { useEffect, useRef, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { ApiError } from "../api/authoring-client.js";
+import { createSyllabusClient } from "../api/syllabus-client.js";
+import type { SyllabusCourseOverviewDTO, TeachingNorms, VersionBlueprint } from "../../shared/syllabus-contracts.js";
+
+function formatTime(iso: string): string {
+  return new Date(iso).toLocaleString("zh-CN");
+}
+
+/** 操作错误 → 「文案 + 是否需重载」；并发/过期类一律自动刷新到最新状态（spec §14.3）。 */
+function actionMessage(error: unknown): { message: string; reload: boolean } {
+  if (error instanceof ApiError) {
+    switch (error.code) {
+      case "SYLLABUS_CHANGED":
+        return { message: "大纲已在其他窗口变更，已刷新为最新状态", reload: true };
+      case "DRAFT_STALE":
+        return { message: "草稿已在其他窗口更新，已刷新为最新状态", reload: true };
+      case "DRAFT_NOT_FOUND":
+        return { message: "没有待处理的草稿（可能已被激活），已刷新为最新状态", reload: true };
+      case "SYLLABUS_LOCKED":
+        return { message: "该大纲已生成版本快照并进入锁定，无法再修改", reload: true };
+      case "IDEMPOTENCY_KEY_REUSED":
+        return { message: "该操作已提交过，已刷新为最新状态", reload: true };
+      case "AI_UNAVAILABLE":
+        // 用户侧文案不带配置细节；配置详情留在服务端日志/内部诊断
+        return { message: "AI 服务暂时不可用，请稍后重试", reload: false };
+      case "COURSE_NOT_FOUND":
+        return { message: "课程不存在或已被删除", reload: false };
+      default:
+        return { message: error.message, reload: false };
+    }
+  }
+  return { message: error instanceof Error ? error.message : "操作失败", reload: false };
+}
+
+/** 学习路线蓝图卡：大纲确认后停止于此（spec §5.2）。S-11 不渲染「开始 {id}」起点（未激活）。 */
+function BlueprintList({ blueprints }: { blueprints: VersionBlueprint[] }) {
+  if (blueprints.length === 0) return <p className="muted">学习路线尚未生成。</p>;
+  return (
+    <ol>
+      {blueprints.map((bp) => (
+        <li key={bp.id}>
+          <h3>
+            {bp.title} <span className="muted">{bp.id}</span>
+          </h3>
+          <p>{bp.introduction}</p>
+          <dl>
+            <dt>学习目标</dt>
+            <dd>{bp.learningGoal}</dd>
+            <dt>内容范围</dt>
+            <dd>{bp.scope}</dd>
+            <dt>预计学习时间</dt>
+            <dd>{bp.estimatedStudyTime}</dd>
+            <dt>专业边界</dt>
+            <dd>{bp.boundaries.professional.join("；") || "—"}</dd>
+            <dt>安全边界</dt>
+            <dd>{bp.boundaries.safety.join("；") || "—"}</dd>
+            <dt>版权边界</dt>
+            <dd>{bp.boundaries.copyright.join("；") || "—"}</dd>
+          </dl>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function NormsList({ norms }: { norms: TeachingNorms }) {
+  return (
+    <dl>
+      <dt>语言风格</dt>
+      <dd>{norms.languageStyle}</dd>
+      <dt>单次交互承载</dt>
+      <dd>
+        新词汇 ≤ {norms.perInteractionLoad.maxNewVocabulary} 个 / 语法点 ≤ {norms.perInteractionLoad.maxGrammarPoints} 个
+      </dd>
+      <dt>互动规则</dt>
+      <dd>{norms.interactionRules.join("；") || "—"}</dd>
+      <dt>必备内容板块</dt>
+      <dd>{norms.requiredContentSections.join("；") || "—"}</dd>
+    </dl>
+  );
+}
+
+/**
+ * 制作端「课程大纲页」（spec §16）：草稿审阅与已激活两种视图共用一条路由。
+ * S-11 形态：草稿审阅 + 微调（PUT 带 Idempotency-Key，意图签名绑定）；已激活先做
+ * 最小渲染（无操作入口）；激活按钮、完整路线页与 fork 微调在 S-12 升级。
+ */
+export function SyllabusCoursePage() {
+  const { courseId = "" } = useParams();
+  const [client] = useState(() => createSyllabusClient());
+  const [overview, setOverview] = useState<SyllabusCourseOverviewDTO | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [actionRetry, setActionRetry] = useState<(() => void) | null>(null);
+  const [busy, setBusy] = useState<"tune" | null>(null);
+  const [feedback, setFeedback] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
+  // 微调幂等 key 绑定「意图签名」：courseId/期望修订/反馈任一变化自动换 key（与 NL 页描述绑定同构）。
+  // 用 ref 保存：错误重试走的是错误发生时存下的闭包，读 state 会拿到旧值（stale closure）。
+  const attemptRef = useRef<{ sig: string; key: string } | null>(null);
+
+  useEffect(() => {
+    let stale = false;
+    setLoadError(null);
+    client
+      .getOverview(courseId)
+      .then((data) => {
+        if (!stale) setOverview(data);
+      })
+      .catch((error) => {
+        if (!stale) setLoadError(actionMessage(error).message);
+      });
+    return () => {
+      stale = true;
+    };
+  }, [courseId, reloadKey]);
+
+  const reload = () => setReloadKey((value) => value + 1);
+
+  const submitTune = async (expectedDraftRevision: number) => {
+    const trimmed = feedback.trim();
+    if (trimmed === "" || busy !== null) return;
+    const sig = `${courseId}|${expectedDraftRevision}|${trimmed}`;
+    const key = attemptRef.current?.sig === sig ? attemptRef.current.key : crypto.randomUUID();
+    if (attemptRef.current?.sig !== sig) attemptRef.current = { sig, key };
+    setBusy("tune");
+    setActionError(null);
+    setActionRetry(null);
+    try {
+      setOverview(await client.fineTune(courseId, trimmed, expectedDraftRevision, key));
+      setFeedback("");
+    } catch (error) {
+      const { message, reload: shouldReload } = actionMessage(error);
+      setActionError(message);
+      setActionRetry(() => () => void submitTune(expectedDraftRevision));
+      if (shouldReload) reload();
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  if (overview === null && loadError === null) {
+    return (
+      <section className="syllabus-course">
+        <p className="muted" role="status">加载中…</p>
+      </section>
+    );
+  }
+  if (loadError !== null) {
+    return (
+      <section className="syllabus-course">
+        <div className="error-panel" role="alert">
+          <span>{loadError}</span>
+          <button type="button" className="button secondary" onClick={reload}>
+            重试
+          </button>
+        </div>
+      </section>
+    );
+  }
+  if (overview === null) return null;
+
+  const { draft, current, locked } = overview;
+  const status = locked ? "已锁定" : draft !== null ? "待审阅草稿" : current !== null ? "已激活" : "无大纲";
+  const nextRevision = current !== null ? current.revisionNumber + 1 : 1;
+
+  return (
+    <section className="syllabus-course">
+      <h1>{overview.title}</h1>
+      <p className="page-meta">
+        课程 ID：{overview.courseId} · 状态：{status}
+      </p>
+
+      {actionError !== null && (
+        <div className="error-panel" role="alert">
+          <span>{actionError}</span>
+          {actionRetry !== null && (
+            <button type="button" className="button secondary" disabled={busy !== null} onClick={actionRetry}>
+              重试
+            </button>
+          )}
+        </div>
+      )}
+
+      {locked && (
+        <p role="status" className="muted">
+          该课程已生成版本快照，大纲已锁定；后续内容走版本生成流程（S-B）。
+        </p>
+      )}
+
+      {!locked && draft !== null ? (
+        <div>
+          <h2>大纲草稿 · 审阅</h2>
+          {current !== null && <p className="muted">基于已激活大纲的工作副本；激活后发布为修订 #{nextRevision}。</p>}
+          {draft.userBrief !== undefined && draft.userBrief !== "" && <p className="muted">你的目标：{draft.userBrief}</p>}
+          <p>{draft.description}</p>
+
+          <h3>课程规范</h3>
+          <NormsList norms={draft.teachingNorms} />
+
+          <h3>学习路线（大纲确认后进入版本生成）</h3>
+          <BlueprintList blueprints={draft.versionBlueprints} />
+
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              void submitTune(draft.draftRevision);
+            }}
+          >
+            <label>
+              微调反馈（告诉 AI 这一版要改什么）
+              <textarea value={feedback} onChange={(event) => setFeedback(event.target.value)} rows={3} />
+            </label>
+            <p>
+              <button type="submit" className="button secondary" disabled={busy !== null || feedback.trim() === ""}>
+                {busy === "tune" ? "微调中…" : "保存微调"}
+              </button>
+            </p>
+            <p className="muted">微调由 AI 结合完整大纲上下文重新生成整份草案；激活入口将在下一步提供。</p>
+          </form>
+        </div>
+      ) : current !== null ? (
+        <div>
+          <h2>课程大纲（已激活）</h2>
+          <p className="page-meta">
+            修订 #{current.revisionNumber} · 激活于 {formatTime(current.activatedAt)}
+          </p>
+          <p>{current.content.description}</p>
+
+          <h3>课程规范</h3>
+          <NormsList norms={current.content.teachingNorms} />
+
+          <h3>学习路线</h3>
+          <BlueprintList blueprints={current.content.versionBlueprints} />
+          <p className="muted">版本学习入口将在下一版本接入（S-C）。</p>
+        </div>
+      ) : (
+        <div>
+          <p className="muted">没有可审阅或已激活的大纲。</p>
+          <p>
+            <Link className="button" to="/author/syllabus/new">
+              用 AI 创建大纲
+            </Link>
+          </p>
+        </div>
+      )}
+    </section>
+  );
+}

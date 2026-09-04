@@ -7,6 +7,7 @@ import { CourseMapEditorPage } from "../pages/CourseMapEditorPage.js";
 import { CreateCourseWizardPage } from "../pages/CreateCourseWizardPage.js";
 import { LegacyLessonPage } from "../pages/LegacyLessonPage.js";
 import { NlSyllabusCreatePage } from "../pages/NlSyllabusCreatePage.js";
+import { SyllabusCoursePage } from "../pages/SyllabusCoursePage.js";
 
 /**
  * Workspace shell: 学习 / 制作. 学习 lists imported courses and opens legacy HTML
@@ -46,6 +47,7 @@ export function App() {
               <Route path="/author/courses" element={<AuthoringCoursesPage />} />
               <Route path="/author/courses/new" element={<CreateCourseWizardPage />} />
               <Route path="/author/syllabus/new" element={<NlSyllabusCreatePage />} />
+              <Route path="/author/syllabus/:courseId" element={<SyllabusCoursePage />} />
               <Route path="/author/courses/:courseId/map" element={<CourseMapEditorPage />} />
               <Route path="/author/revisions" element={<AuthorRevisionsPage />} />
               <Route

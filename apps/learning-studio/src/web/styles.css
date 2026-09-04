@@ -757,3 +757,39 @@ h2 {
     min-height: 140px;
   }
 }
+
+/* ---- 课程大纲页 · 草稿审阅（S-11）----
+   与 .nl-syllabus-create 同构的页面专属作用域：内容列限宽 ~700px，
+   label 纵向 + textarea 全宽为全断点基础样式（≤560px 时加高）。 */
+.syllabus-course form,
+.syllabus-course .error-panel,
+.syllabus-course dl,
+.syllabus-course ol {
+  max-width: 700px;
+}
+
+.syllabus-course form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.syllabus-course label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.syllabus-course textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 96px;
+}
+
+@media (max-width: 560px) {
+  .syllabus-course textarea {
+    min-height: 140px;
+  }
+}
