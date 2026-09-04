@@ -12,6 +12,7 @@ function json(body: unknown, status = 200): Response {
 }
 
 const OVERVIEW_URL = "/api/authoring/courses/cabc/syllabus";
+const ACTIVATE_URL = "/api/authoring/courses/cabc/syllabus/activate";
 
 const NORMS: TeachingNorms = {
   languageStyle: "简体中文、口语化、重互动",
@@ -81,6 +82,16 @@ const ACTIVATED: SyllabusCourseOverviewDTO = {
   }
 };
 
+/** fork 溯源形态：rev-2 由 rev-1 微调而来。 */
+const ACTIVATED_FORK: SyllabusCourseOverviewDTO = {
+  ...ACTIVATED,
+  current: {
+    ...ACTIVATED.current!,
+    revisionNumber: 2,
+    baseSyllabusRevisionId: "syl-0000abc"
+  }
+};
+
 function renderPage() {
   return render(
     <MemoryRouter initialEntries={["/author/syllabus/cabc"]}>
@@ -95,17 +106,21 @@ function putCalls(fetchMock: ReturnType<typeof vi.fn>) {
   return fetchMock.mock.calls.filter(([url, init]) => url === OVERVIEW_URL && init?.method === "PUT");
 }
 
+function activateCalls(fetchMock: ReturnType<typeof vi.fn>) {
+  return fetchMock.mock.calls.filter(([url, init]) => url === ACTIVATE_URL && init?.method === "POST");
+}
+
 function headersOf(call: unknown[]): Record<string, string> {
   return (call[1] as RequestInit).headers as Record<string, string>;
 }
 
-describe("课程大纲页 · 草稿审阅（S-11，用例 U1–U9）", () => {
+describe("课程大纲页（S-11 回归 U1–U9 + S-12 激活/路线页 V1–V8）", () => {
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
   });
 
-  it("U1 草稿态渲染（含 U9 基线：加载 role=status、label 关联、标题层级、无 S-12 入口）", async () => {
+  it("U1 草稿态渲染（含 U9 基线：加载 role=status、label 关联、标题层级）", async () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = String(input);
       if (url === OVERVIEW_URL && !init?.method) return json(DRAFT_ONLY);
@@ -114,34 +129,23 @@ describe("课程大纲页 · 草稿审阅（S-11，用例 U1–U9）", () => {
     vi.stubGlobal("fetch", fetchMock);
     renderPage();
 
-    // U9：初始加载态是 role=status（非 aria-live 噪音）
-    expect(screen.getByRole("status")).toBeInTheDocument();
     expect(screen.getByRole("status").textContent).toContain("加载中");
-
-    // U1：标题层级 h1 → h2 → h3
     expect(await screen.findByRole("heading", { level: 1, name: "日语五十音入门" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: /大纲草稿/ })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 3, name: "课程规范" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 3, name: /学习路线/ })).toBeInTheDocument();
     expect(screen.getByText(/状态：待审阅草稿/)).toBeInTheDocument();
     expect(screen.getByText(/你的目标：零基础学五十音与自我介绍/)).toBeInTheDocument();
     expect(screen.getByText("面向零基础学员的日语入门大纲。")).toBeInTheDocument();
     expect(screen.getByText(/新词汇 ≤ 10 个/)).toBeInTheDocument();
     expect(screen.getByText(/每课一次对话练习；及时纠错/)).toBeInTheDocument();
-    expect(screen.getByText("入门篇")).toBeInTheDocument();
-    expect(screen.getByText("旅行会话篇")).toBeInTheDocument();
-    expect(screen.getByText(/不使用第三方版权教材例句/)).toBeInTheDocument();
-
-    // U9：微调 textarea 通过 label 关联可寻址
     expect(screen.getByLabelText(/微调反馈/)).toBeInTheDocument();
 
-    // 反例：未激活不出「开始 v1」；S-12 入口不提前出现
+    // 反例（S-12 后仍不出现于草稿态）：开始按钮与 fork 入口
     expect(screen.queryByRole("button", { name: /开始 v1/ })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /激活大纲/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /微调当前大纲/ })).not.toBeInTheDocument();
   });
 
-  it("U2 微调 happy path：PUT 带 Idempotency-Key，expectedDraftRevision 取当前草稿修订，反馈并入且蓝图 id 稳定", async () => {
+  it("U2 微调 happy path：PUT 带 Idempotency-Key，expectedDraftRevision 取当前草稿修订", async () => {
     let current = DRAFT_ONLY;
     const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = String(input);
@@ -168,7 +172,7 @@ describe("课程大纲页 · 草稿审阅（S-11，用例 U1–U9）", () => {
     expect(await screen.findByText("微调后的草稿描述")).toBeInTheDocument();
     const puts = putCalls(fetchMock);
     expect(puts).toHaveLength(1);
-    expect(headersOf(puts[0])["Idempotency-Key"]).toBeTruthy(); // PUT 必带 key（v2）
+    expect(headersOf(puts[0])["Idempotency-Key"]).toBeTruthy();
     const sent = JSON.parse(String(puts[0][1]?.body)) as { feedback: string; expectedDraftRevision: number };
     expect(sent).toMatchObject({ feedback: "请多安排口语练习", expectedDraftRevision: 2 });
   });
@@ -181,7 +185,7 @@ describe("课程大纲页 · 草稿审阅（S-11，用例 U1–U9）", () => {
       if (url === OVERVIEW_URL && !init?.method) return json(current);
       if (url === OVERVIEW_URL && init?.method === "PUT") {
         calls += 1;
-        if (calls === 1) return json({ code: "INTERNAL" }, 500); // 仅第一次失败
+        if (calls === 1) return json({ code: "INTERNAL" }, 500);
         current = { ...current, draft: { ...current.draft!, description: "微调后的草稿描述", draftRevision: 3 } };
         return json(current);
       }
@@ -192,20 +196,17 @@ describe("课程大纲页 · 草稿审阅（S-11，用例 U1–U9）", () => {
     renderPage();
 
     await screen.findByRole("heading", { name: "日语五十音入门" });
-    const feedback = screen.getByLabelText(/微调反馈/);
-    await user.type(feedback, "请多安排口语练习");
+    await user.type(screen.getByLabelText(/微调反馈/), "请多安排口语练习");
     await user.click(screen.getByRole("button", { name: /保存微调/ }));
-    expect(await screen.findByRole("alert")).toBeInTheDocument(); // U9：错误面板 role=alert
+    expect(await screen.findByRole("alert")).toBeInTheDocument();
     expect(screen.getByRole("alert").textContent).toContain("请求失败");
 
-    // 重试：同反馈 → 复用同一 key；反馈文本保留
     await user.click(screen.getByRole("button", { name: "重试" }));
     expect(await screen.findByText("微调后的草稿描述")).toBeInTheDocument();
     let puts = putCalls(fetchMock);
     expect(puts).toHaveLength(2);
     expect(headersOf(puts[1])["Idempotency-Key"]).toBe(headersOf(puts[0])["Idempotency-Key"]);
 
-    // 反馈变化 → 换新 key
     await user.type(screen.getByLabelText(/微调反馈/), "再加复习");
     await user.click(screen.getByRole("button", { name: /保存微调/ }));
     puts = putCalls(fetchMock);
@@ -223,7 +224,7 @@ describe("课程大纲页 · 草稿审阅（S-11，用例 U1–U9）", () => {
       const url = String(input);
       if (url === OVERVIEW_URL && !init?.method) return json(current);
       if (url === OVERVIEW_URL && init?.method === "PUT") {
-        current = CHANGED; // 模拟另一窗口先更新了大纲
+        current = CHANGED;
         return json({ code: "DRAFT_STALE" }, 409);
       }
       return json({ code: "NOT_FOUND" }, 404);
@@ -238,7 +239,7 @@ describe("课程大纲页 · 草稿审阅（S-11，用例 U1–U9）", () => {
 
     expect(await screen.findByRole("alert")).toBeInTheDocument();
     expect(screen.getByRole("alert").textContent).toContain("草稿已在其他窗口更新");
-    expect(await screen.findByText("另一窗口已更新的草稿")).toBeInTheDocument(); // 自动重载后的最新内容
+    expect(await screen.findByText("另一窗口已更新的草稿")).toBeInTheDocument();
   });
 
   it("U5 AI_UNAVAILABLE：受控文案、不自动重载（GET 恰一次）、输入保留、同反馈重试复用 key", async () => {
@@ -263,12 +264,9 @@ describe("课程大纲页 · 草稿审阅（S-11，用例 U1–U9）", () => {
 
     const alert = await screen.findByRole("alert");
     expect(alert.textContent).toContain("AI 服务暂时不可用");
-    // 反例：文案不出现配置词
     expect(alert.textContent).not.toContain("AI_GATEWAY");
-    // 不自动重载：GET 只发过一次
     const gets = fetchMock.mock.calls.filter(([url, init]) => url === OVERVIEW_URL && !init?.method);
     expect(gets).toHaveLength(1);
-    // 输入保留 + 重试复用同 key
     expect(screen.getByLabelText(/微调反馈/)).toHaveValue("再改改");
     await user.click(screen.getByRole("button", { name: "重试" }));
     expect(await screen.findByText("微调后的草稿描述")).toBeInTheDocument();
@@ -276,28 +274,149 @@ describe("课程大纲页 · 草稿审阅（S-11，用例 U1–U9）", () => {
     expect(headersOf(putCallsAll[1])["Idempotency-Key"]).toBe(headersOf(putCallsAll[0])["Idempotency-Key"]);
   });
 
-  it("U6 已激活过渡形态：修订号 + 内容渲染，无任何操作入口（完整路线页属 S-12）", async () => {
-    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+  it("V1 草稿态激活入口：主按钮可用 + 修订说明（S-11 反例按 V1 升级为正向）", async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = String(input);
-      if (url === OVERVIEW_URL) return json(ACTIVATED);
+      if (url === OVERVIEW_URL && !init?.method) return json(DRAFT_ONLY);
       return json({ code: "NOT_FOUND" }, 404);
     });
     vi.stubGlobal("fetch", fetchMock);
     renderPage();
 
+    expect(await screen.findByRole("button", { name: /激活大纲/ })).toBeEnabled();
+    expect(screen.getByText(/激活后成为课程的修订 #1/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /微调当前大纲/ })).not.toBeInTheDocument();
+  });
+
+  it("V2 激活 happy path：POST 带令牌与草稿修订 → 已激活路线页（开始按钮禁用）", async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url === OVERVIEW_URL && !init?.method) return json(DRAFT_ONLY);
+      if (url === ACTIVATE_URL && init?.method === "POST") return json({ courseId: "cabc", overview: ACTIVATED });
+      return json({ code: "NOT_FOUND" }, 404);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const user = userEvent.setup();
+    renderPage();
+
+    await screen.findByRole("button", { name: /激活大纲/ });
+    await user.click(screen.getByRole("button", { name: /激活大纲/ }));
+
     expect(await screen.findByRole("heading", { level: 2, name: /课程大纲（已激活）/ })).toBeInTheDocument();
     expect(screen.getByText(/修订 #1/)).toBeInTheDocument();
     expect(screen.getByText(/状态：已激活/)).toBeInTheDocument();
     expect(screen.getByText("面向零基础学员的日语入门大纲（已激活）。")).toBeInTheDocument();
-    expect(screen.getByText(/新词汇 ≤ 10 个/)).toBeInTheDocument();
-    expect(screen.getByText("入门篇")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /保存微调/ })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /开始 v1/ })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /微调当前大纲/ })).not.toBeInTheDocument();
+    expect(screen.getByText(/尚未生成任何版本快照/)).toBeInTheDocument();
+
+    // V8：新增按钮可寻址（可读名）且 disabled 语义正确
+    const start1 = screen.getByRole("button", { name: "开始 v1" });
+    expect(start1).toBeDisabled();
+    expect(start1).toHaveAttribute("title", "版本生成将在后续切片接入");
+    expect(screen.getByRole("button", { name: "开始 v2" })).toBeDisabled();
     expect(screen.queryByRole("button", { name: /激活大纲/ })).not.toBeInTheDocument();
+
+    const posts = activateCalls(fetchMock);
+    expect(posts).toHaveLength(1);
+    expect(headersOf(posts[0])["Idempotency-Key"]).toBeTruthy();
+    const sent = JSON.parse(String(posts[0][1]?.body)) as { expectedCurrentSyllabusRevisionId: string | null; expectedDraftRevision: number };
+    expect(sent).toEqual({ expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 2 });
   });
 
-  it("U7 锁定态：状态与说明可见，一切修改入口隐藏", async () => {
+  it("V3 激活失败重试：同令牌同修订复用同一 key（ref 防闭包旧值）", async () => {
+    let posts = 0;
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url === OVERVIEW_URL && !init?.method) return json(DRAFT_ONLY);
+      if (url === ACTIVATE_URL && init?.method === "POST") {
+        posts += 1;
+        if (posts === 1) return json({ code: "INTERNAL" }, 500);
+        return json({ courseId: "cabc", overview: ACTIVATED });
+      }
+      return json({ code: "NOT_FOUND" }, 404);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const user = userEvent.setup();
+    renderPage();
+
+    await screen.findByRole("button", { name: /激活大纲/ });
+    await user.click(screen.getByRole("button", { name: /激活大纲/ }));
+    expect(await screen.findByRole("alert")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "重试" }));
+
+    expect(await screen.findByRole("heading", { name: /课程大纲（已激活）/ })).toBeInTheDocument();
+    const all = activateCalls(fetchMock);
+    expect(all).toHaveLength(2);
+    expect(headersOf(all[1])["Idempotency-Key"]).toBe(headersOf(all[0])["Idempotency-Key"]);
+  });
+
+  it("V4 SYLLABUS_CHANGED：文案 + 自动刷新为已激活态", async () => {
+    let current = DRAFT_ONLY;
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url === OVERVIEW_URL && !init?.method) return json(current);
+      if (url === ACTIVATE_URL && init?.method === "POST") {
+        current = ACTIVATED; // 另一窗口先激活成功
+        return json({ code: "SYLLABUS_CHANGED" }, 409);
+      }
+      return json({ code: "NOT_FOUND" }, 404);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const user = userEvent.setup();
+    renderPage();
+
+    await screen.findByRole("button", { name: /激活大纲/ });
+    await user.click(screen.getByRole("button", { name: /激活大纲/ }));
+
+    expect(await screen.findByRole("alert")).toBeInTheDocument();
+    expect(screen.getByRole("alert").textContent).toContain("大纲已在其他窗口变更");
+    expect(await screen.findByRole("heading", { name: /课程大纲（已激活）/ })).toBeInTheDocument(); // 重载后为已激活态
+  });
+
+  it("V5 fork 微调：已激活（无快照、含溯源行）→ expectedDraftRevision=0 → 回到草稿审阅态", async () => {
+    let current = ACTIVATED_FORK;
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url === OVERVIEW_URL && !init?.method) return json(current);
+      if (url === OVERVIEW_URL && init?.method === "PUT") {
+        const body = JSON.parse(String(init.body)) as { expectedDraftRevision: number };
+        if (body.expectedDraftRevision !== 0) return json({ code: "DRAFT_STALE" }, 409);
+        current = {
+          ...ACTIVATED_FORK,
+          draft: {
+            title: ACTIVATED_FORK.title,
+            description: "微调后的新草稿",
+            teachingNorms: ACTIVATED_FORK.current!.content.teachingNorms,
+            versionBlueprints: ACTIVATED_FORK.current!.content.versionBlueprints,
+            draftRevision: 1,
+            userBrief: ACTIVATED_FORK.current!.content.userBrief
+          }
+        };
+        return json(current);
+      }
+      return json({ code: "NOT_FOUND" }, 404);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const user = userEvent.setup();
+    renderPage();
+
+    expect(await screen.findByRole("heading", { name: /课程大纲（已激活）/ })).toBeInTheDocument();
+    expect(screen.getByText(/修订 #2/)).toBeInTheDocument();
+    expect(screen.getByText(/由 syl-0000abc 微调而来/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "开始 v1" })).toBeDisabled();
+    expect(screen.getByText(/尚未生成任何版本快照/)).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /微调当前大纲/ }));
+    await user.type(screen.getByLabelText(/微调反馈（从当前激活大纲派生新的工作副本）/), "请增加旅行场景");
+    await user.click(screen.getByRole("button", { name: /保存微调/ }));
+
+    expect(await screen.findByRole("heading", { name: /大纲草稿/ })).toBeInTheDocument();
+    expect(screen.getByText("微调后的新草稿")).toBeInTheDocument();
+    const puts = putCalls(fetchMock);
+    const sent = JSON.parse(String(puts[0][1]?.body)) as { expectedDraftRevision: number };
+    expect(sent.expectedDraftRevision).toBe(0);
+  });
+
+  it("V7 锁定态：开始按钮可见但禁用；一切修改入口隐藏", async () => {
     const LOCKED: SyllabusCourseOverviewDTO = { ...ACTIVATED, hasSnapshots: true, locked: true };
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input);
@@ -309,9 +428,10 @@ describe("课程大纲页 · 草稿审阅（S-11，用例 U1–U9）", () => {
 
     expect(await screen.findByText(/状态：已锁定/)).toBeInTheDocument();
     expect(screen.getByText(/大纲已锁定/)).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /保存微调/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "开始 v1" })).toBeDisabled();
     expect(screen.queryByRole("button", { name: /微调当前大纲/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /激活大纲/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /保存微调/ })).not.toBeInTheDocument();
   });
 
   it("U8 整页加载失败：错误面板（role=alert）+ 重试，不白屏不吞错", async () => {

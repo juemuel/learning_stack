@@ -34,8 +34,8 @@ function actionMessage(error: unknown): { message: string; reload: boolean } {
   return { message: error instanceof Error ? error.message : "操作失败", reload: false };
 }
 
-/** 学习路线蓝图卡：大纲确认后停止于此（spec §5.2）。S-11 不渲染「开始 {id}」起点（未激活）。 */
-function BlueprintList({ blueprints }: { blueprints: VersionBlueprint[] }) {
+/** 学习路线蓝图卡：大纲确认后停止于此（spec §5.2），showStart 时展示禁用的「开始 {id}」起点。 */
+function BlueprintList({ blueprints, showStart }: { blueprints: VersionBlueprint[]; showStart: boolean }) {
   if (blueprints.length === 0) return <p className="muted">学习路线尚未生成。</p>;
   return (
     <ol>
@@ -59,6 +59,13 @@ function BlueprintList({ blueprints }: { blueprints: VersionBlueprint[] }) {
             <dt>版权边界</dt>
             <dd>{bp.boundaries.copyright.join("；") || "—"}</dd>
           </dl>
+          {showStart && (
+            <p>
+              <button type="button" className="button" disabled title="版本生成将在后续切片接入">
+                开始 {bp.id}
+              </button>
+            </p>
+          )}
         </li>
       ))}
     </ol>
@@ -83,9 +90,9 @@ function NormsList({ norms }: { norms: TeachingNorms }) {
 }
 
 /**
- * 制作端「课程大纲页」（spec §16）：草稿审阅与已激活两种视图共用一条路由。
- * S-11 形态：草稿审阅 + 微调（PUT 带 Idempotency-Key，意图签名绑定）；已激活先做
- * 最小渲染（无操作入口）；激活按钮、完整路线页与 fork 微调在 S-12 升级。
+ * 制作端「课程大纲页」（spec §16）：草稿审阅与已激活路线页共用一条路由（S-12 完整形态）。
+ * 幂等 key 各绑定「意图签名」（微调：courseId/期望修订/反馈；激活：期望令牌/草稿修订），
+ * 用 ref 保存：错误重试走错误发生时存下的闭包，读 state 会拿到旧值（stale closure）。
  */
 export function SyllabusCoursePage() {
   const { courseId = "" } = useParams();
@@ -94,12 +101,12 @@ export function SyllabusCoursePage() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [actionRetry, setActionRetry] = useState<(() => void) | null>(null);
-  const [busy, setBusy] = useState<"tune" | null>(null);
+  const [busy, setBusy] = useState<"tune" | "activate" | null>(null);
   const [feedback, setFeedback] = useState("");
+  const [forkOpen, setForkOpen] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
-  // 微调幂等 key 绑定「意图签名」：courseId/期望修订/反馈任一变化自动换 key（与 NL 页描述绑定同构）。
-  // 用 ref 保存：错误重试走的是错误发生时存下的闭包，读 state 会拿到旧值（stale closure）。
-  const attemptRef = useRef<{ sig: string; key: string } | null>(null);
+  const tuneAttemptRef = useRef<{ sig: string; key: string } | null>(null);
+  const activateAttemptRef = useRef<{ sig: string; key: string } | null>(null);
 
   useEffect(() => {
     let stale = false;
@@ -123,8 +130,8 @@ export function SyllabusCoursePage() {
     const trimmed = feedback.trim();
     if (trimmed === "" || busy !== null) return;
     const sig = `${courseId}|${expectedDraftRevision}|${trimmed}`;
-    const key = attemptRef.current?.sig === sig ? attemptRef.current.key : crypto.randomUUID();
-    if (attemptRef.current?.sig !== sig) attemptRef.current = { sig, key };
+    const key = tuneAttemptRef.current?.sig === sig ? tuneAttemptRef.current.key : crypto.randomUUID();
+    if (tuneAttemptRef.current?.sig !== sig) tuneAttemptRef.current = { sig, key };
     setBusy("tune");
     setActionError(null);
     setActionRetry(null);
@@ -135,6 +142,32 @@ export function SyllabusCoursePage() {
       const { message, reload: shouldReload } = actionMessage(error);
       setActionError(message);
       setActionRetry(() => () => void submitTune(expectedDraftRevision));
+      if (shouldReload) reload();
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const submitActivate = async () => {
+    if (overview === null || overview.draft === null || busy !== null) return;
+    const sig = `${overview.expectedCurrentSyllabusRevisionId ?? ""}|${overview.draft.draftRevision}`;
+    const key = activateAttemptRef.current?.sig === sig ? activateAttemptRef.current.key : crypto.randomUUID();
+    if (activateAttemptRef.current?.sig !== sig) activateAttemptRef.current = { sig, key };
+    setBusy("activate");
+    setActionError(null);
+    setActionRetry(null);
+    try {
+      const result = await client.activate(
+        courseId,
+        { expectedCurrentSyllabusRevisionId: overview.expectedCurrentSyllabusRevisionId, expectedDraftRevision: overview.draft.draftRevision },
+        key
+      );
+      setOverview(result.overview);
+      setFeedback("");
+    } catch (error) {
+      const { message, reload: shouldReload } = actionMessage(error);
+      setActionError(message);
+      setActionRetry(() => () => void submitActivate());
       if (shouldReload) reload();
     } finally {
       setBusy(null);
@@ -201,7 +234,7 @@ export function SyllabusCoursePage() {
           <NormsList norms={draft.teachingNorms} />
 
           <h3>学习路线（大纲确认后进入版本生成）</h3>
-          <BlueprintList blueprints={draft.versionBlueprints} />
+          <BlueprintList blueprints={draft.versionBlueprints} showStart={false} />
 
           <form
             onSubmit={(event) => {
@@ -218,8 +251,14 @@ export function SyllabusCoursePage() {
                 {busy === "tune" ? "微调中…" : "保存微调"}
               </button>
             </p>
-            <p className="muted">微调由 AI 结合完整大纲上下文重新生成整份草案；激活入口将在下一步提供。</p>
           </form>
+
+          <p>
+            <button type="button" className="button" disabled={busy !== null} onClick={() => void submitActivate()}>
+              {busy === "activate" ? "激活中…" : "激活大纲"}
+            </button>
+          </p>
+          <p className="muted">激活后成为课程的修订 #{nextRevision}，并向学习端发布这份大纲与学习路线。</p>
         </div>
       ) : current !== null ? (
         <div>
@@ -227,14 +266,47 @@ export function SyllabusCoursePage() {
           <p className="page-meta">
             修订 #{current.revisionNumber} · 激活于 {formatTime(current.activatedAt)}
           </p>
+          {current.baseSyllabusRevisionId !== null && <p className="muted">由 {current.baseSyllabusRevisionId} 微调而来</p>}
           <p>{current.content.description}</p>
 
           <h3>课程规范</h3>
           <NormsList norms={current.content.teachingNorms} />
 
           <h3>学习路线</h3>
-          <BlueprintList blueprints={current.content.versionBlueprints} />
-          <p className="muted">版本学习入口将在下一版本接入（S-C）。</p>
+          <BlueprintList blueprints={current.content.versionBlueprints} showStart />
+
+          {!locked && (
+            <div>
+              <p className="muted">尚未生成任何版本快照——仍可对这份已激活大纲微调并重新激活，升级为新修订。</p>
+              {!forkOpen ? (
+                <p>
+                  <button type="button" className="button secondary" onClick={() => setForkOpen(true)}>
+                    微调当前大纲
+                  </button>
+                </p>
+              ) : (
+                <form
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    void submitTune(0);
+                  }}
+                >
+                  <label>
+                    微调反馈（从当前激活大纲派生新的工作副本）
+                    <textarea value={feedback} onChange={(event) => setFeedback(event.target.value)} rows={3} />
+                  </label>
+                  <p>
+                    <button type="submit" className="button secondary" disabled={busy !== null || feedback.trim() === ""}>
+                      {busy === "tune" ? "微调中…" : "保存微调"}
+                    </button>
+                    <button type="button" className="button secondary" disabled={busy !== null} onClick={() => setForkOpen(false)}>
+                      取消
+                    </button>
+                  </p>
+                </form>
+              )}
+            </div>
+          )}
         </div>
       ) : (
         <div>
