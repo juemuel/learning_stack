@@ -497,6 +497,7 @@ export class SyllabusService {
     if (manifest.revisionId !== revisionId) return false;
     if (manifest.courseId !== event.courseId) return false;
     if (manifest.revisionNumber !== Number(revisionId.replace("rev-", ""))) return false;
+    if (manifest.syllabusRevisionId !== event.targetSyllabusRevisionId) return false; // 顶层修订 id 也必须同源（v2 评审闭合）
     if (manifest.activation.eventId !== event.id) return false;
     if (manifest.activation.key !== event.key) return false;
     if (manifest.activation.requestHash !== event.requestHash) return false;
@@ -558,6 +559,7 @@ export class SyllabusService {
         const committed =
           completed !== null &&
           completed.action === "syllabus-activate" &&
+          completed.id === manifest.activation.eventId && // 终态事件必须就是包内记录的那次 started（v2 评审闭合）
           completed.courseId === courseId &&
           completed.requestHash === manifest.activation.requestHash &&
           completed.targetSyllabusRevisionId === manifest.activation.targetSyllabusRevisionId;

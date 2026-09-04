@@ -1,4 +1,4 @@
-import { mkdtemp, mkdir, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
@@ -112,6 +112,45 @@ describe("SyllabusService 崩溃闭环（§5.7 / §15）", () => {
     expect(await events.latestTerminal("rec-c-key")).toBeNull();
     expect((await events.startedEvents()).some((e) => e.key === "rec-c-key")).toBe(true);
     expect(await store.listRevisions(courseId)).toEqual(["rev-1"]); // 未隔离
+  });
+
+  it("身份闭合反例（v2）：manifest 顶层 syllabusRevisionId 与事件 target 不同 → 保持 started，不补 completed", async () => {
+    const { service, store, events } = await makeService();
+    const { courseId, content } = await generateContent(service, "我想学日语", "rec-c2-gen");
+    const target = "syl-aaaa0000bbbb2222";
+    const requestHash = "a".repeat(64);
+    const started = await craftStarted(events, courseId, "rec-c2-key", target, requestHash);
+    const identity = { eventId: started.id, key: "rec-c2-key", requestHash, targetSyllabusRevisionId: target };
+    await store.writeRevisionPackage(courseId, "rev-1", content, identity, null);
+    await store.writeCurrentPointer(courseId, { syllabusRevisionId: target, revisionNumber: 1, activation: identity });
+
+    // 篡改 manifest 顶层 syllabusRevisionId（activation 块保持一致）→ 全字段核对不通过
+    const manifestPath = join(store.syllabusRoot, courseId, "rev-1", "manifest.json");
+    const manifest = JSON.parse(await readFile(manifestPath, "utf8")) as Record<string, unknown>;
+    manifest.syllabusRevisionId = "syl-tampered000001";
+    await writeFile(manifestPath, JSON.stringify(manifest, null, 2), "utf8");
+
+    await service.startupRecovery();
+    expect(await events.latestTerminal("rec-c2-key")).toBeNull(); // 不补 completed
+    expect(await store.readDraft(courseId)).not.toBeNull(); // 不删 draft
+    expect(await store.listRevisions(courseId)).toEqual(["rev-1"]); // 指针所指包不隔离
+  });
+
+  it("身份闭合反例（v2）：包的 activation.key 有 completed 事件但 eventId 不同 → 孤儿 sweep 隔离", async () => {
+    const { service, store, events, quarantineRoot } = await makeService();
+    const { courseId, content } = await generateContent(service, "我想学日语", "rec-c3-gen");
+    // 同 key 的另一次合法激活已经 completed（eventId 不同）
+    const otherTarget = "syl-bbbb0000cccc3333";
+    const otherStarted = await craftStarted(events, courseId, "rec-c3-key", otherTarget, "e".repeat(64));
+    await events.appendTerminal(otherStarted, "completed", { syllabusRevisionId: otherTarget, revisionNumber: 9 });
+    // 遗留 rev 包冒用同 key，但 eventId 是另一个 → sweep 必须按孤儿隔离
+    const ghostIdentity = { eventId: "evt-ghost-other", key: "rec-c3-key", requestHash: "e".repeat(64), targetSyllabusRevisionId: "syl-bbbb0000cccc4444" };
+    await store.writeRevisionPackage(courseId, "rev-1", content, ghostIdentity, null);
+
+    const { quarantined } = await service.startupRecovery();
+    expect(await store.listRevisions(courseId)).toEqual([]);
+    expect(await readdir(quarantineRoot)).toContain(`${courseId}-rev-1`);
+    expect(quarantined).toContain(`${courseId}-rev-1`);
   });
 
   it("完整性失败（content.json 字节被改、sha 与 manifest 不符）→ 保持 started；指针所指包不被隔离，交运维裁决", async () => {
