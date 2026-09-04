@@ -94,7 +94,7 @@ describe("SyllabusStore", () => {
 
   it("rev-N 包：临时目录写整包 → 校验 → 原子 rename；成功后无 .activating-* 残留", async () => {
     expect(await store.nextRevisionNumber("cabc")).toBe(1);
-    const manifest = await store.writeRevisionPackage("cabc", "rev-1", content, identity, null);
+    const manifest = await store.writeRevisionPackage("cabc", "rev-1", content, identity, null, "日语入门");
     expect(manifest.revisionId).toBe("rev-1");
     expect(manifest.contentSha256).toMatch(/^[0-9a-f]{64}$/);
     // sha256 是对实际写入字节算的：读回 content.json 的字节重算一致
@@ -109,12 +109,12 @@ describe("SyllabusStore", () => {
   });
 
   it("rev-N 不可变：已存在再写抛错；同名 eventId 的残留临时目录被重试清掉", async () => {
-    await expect(store.writeRevisionPackage("cabc", "rev-1", content, identity, null)).rejects.toThrow("already exists");
+    await expect(store.writeRevisionPackage("cabc", "rev-1", content, identity, null, "日语入门")).rejects.toThrow("already exists");
     // 模拟同事件上次写 temp 时崩溃：残留 .activating-evt-1 → 同 eventId 重试应清残留并成功写出 rev-2
     await mkdir(join(root, "syllabus", "cabc", ".activating-evt-1"), { recursive: true });
     await writeFile(join(root, "syllabus", "cabc", ".activating-evt-1", "content.json"), "garbage", "utf8");
     const identity2 = { ...identity, eventId: "evt-1", key: "k-1b", targetSyllabusRevisionId: "syl-0123456789abcdee" };
-    const manifest2 = await store.writeRevisionPackage("cabc", "rev-2", content, identity2, identity.targetSyllabusRevisionId);
+    const manifest2 = await store.writeRevisionPackage("cabc", "rev-2", content, identity2, identity.targetSyllabusRevisionId, "日语入门·微调版");
     expect(manifest2.revisionId).toBe("rev-2");
     expect(manifest2.baseSyllabusRevisionId).toBe(identity.targetSyllabusRevisionId);
     expect(await store.listRevisions("cabc")).toEqual(["rev-1", "rev-2"]);

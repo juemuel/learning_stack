@@ -63,7 +63,7 @@ describe("SyllabusService 崩溃闭环（§5.7 / §15）", () => {
     const requestHash = "a".repeat(64);
     const started = await craftStarted(events, courseId, "rec-a-key", target, requestHash);
     const identity = { eventId: started.id, key: "rec-a-key", requestHash, targetSyllabusRevisionId: target };
-    await store.writeRevisionPackage(courseId, "rev-1", content, identity, null);
+    await store.writeRevisionPackage(courseId, "rev-1", content, identity, null, "日语入门");
     await store.writeCurrentPointer(courseId, { syllabusRevisionId: target, revisionNumber: 1, activation: identity });
     // draft 保留、course.current 未写 = 崩溃窗口残局
 
@@ -82,13 +82,36 @@ describe("SyllabusService 崩溃闭环（§5.7 / §15）", () => {
     expect(again.quarantined).toEqual([]);
   });
 
+  it("标题丢失反例（v2）：draft 已删、course 标题与 current 均未更 → 恢复从 manifest.courseTitle 修复标题并补 completed", async () => {
+    const { service, store, events } = await makeService();
+    const { courseId, content } = await generateContent(service, "我想学日语五十音", "rec-a2-gen");
+    const target = "syl-aaaabbbbcccceeee";
+    const requestHash = "a".repeat(64);
+    const started = await craftStarted(events, courseId, "rec-a2-key", target, requestHash);
+    const identity = { eventId: started.id, key: "rec-a2-key", requestHash, targetSyllabusRevisionId: target };
+    // 微调后的新标题只存在于激活意图中（draft.title）——模拟“删 draft 后、存标题前”崩溃：
+    // 直接以新标题写包，然后把 draft 删掉、course.json 留旧标题与 null current
+    await store.writeRevisionPackage(courseId, "rev-1", content, identity, null, "日语入门·微调后新标题");
+    await store.writeCurrentPointer(courseId, { syllabusRevisionId: target, revisionNumber: 1, activation: identity });
+    await store.deleteDraft(courseId);
+    const stale = await store.readCourse(courseId);
+    expect(stale?.title).not.toBe("日语入门·微调后新标题"); // 旧标题仍在 course.json（标题丢失窗口成立）
+
+    await service.startupRecovery();
+    const record = await store.readCourse(courseId);
+    expect(record?.title).toBe("日语入门·微调后新标题"); // 从不可变 manifest.courseTitle 恢复
+    expect(record?.currentSyllabusRevisionId).toBe(target);
+    expect((await events.latestTerminal("rec-a2-key"))?.phase).toBe("completed");
+    expect((await service.getOverview(courseId)).title).toBe("日语入门·微调后新标题");
+  });
+
   it("窗口 B：只写了孤儿 rev-1、指针未动 → 隔离孤儿包 + 写 aborted，draft 保留", async () => {
     const { service, store, events, quarantineRoot } = await makeService();
     const { courseId, content } = await generateContent(service, "我想学日语五十音", "rec-b-gen");
     const target = "syl-1111222233334444";
     const started = await craftStarted(events, courseId, "rec-b-key", target);
     const identity = { eventId: started.id, key: "rec-b-key", requestHash: "a".repeat(64), targetSyllabusRevisionId: target };
-    await store.writeRevisionPackage(courseId, "rev-1", content, identity, null);
+    await store.writeRevisionPackage(courseId, "rev-1", content, identity, null, "日语入门");
     // 不写 current.json（durable mutation 未完成）
 
     await service.startupRecovery();
@@ -105,7 +128,7 @@ describe("SyllabusService 崩溃闭环（§5.7 / §15）", () => {
     const target = "syl-aaaa0000bbbb1111";
     await craftStarted(events, courseId, "rec-c-key", target);
     const otherIdentity = { eventId: "evt-other-1", key: "rec-c-other", requestHash: "b".repeat(64), targetSyllabusRevisionId: target };
-    await store.writeRevisionPackage(courseId, "rev-1", content, otherIdentity, null);
+    await store.writeRevisionPackage(courseId, "rev-1", content, otherIdentity, null, "日语入门");
     await store.writeCurrentPointer(courseId, { syllabusRevisionId: target, revisionNumber: 1, activation: otherIdentity });
 
     await service.startupRecovery();
@@ -121,7 +144,7 @@ describe("SyllabusService 崩溃闭环（§5.7 / §15）", () => {
     const requestHash = "a".repeat(64);
     const started = await craftStarted(events, courseId, "rec-c2-key", target, requestHash);
     const identity = { eventId: started.id, key: "rec-c2-key", requestHash, targetSyllabusRevisionId: target };
-    await store.writeRevisionPackage(courseId, "rev-1", content, identity, null);
+    await store.writeRevisionPackage(courseId, "rev-1", content, identity, null, "日语入门");
     await store.writeCurrentPointer(courseId, { syllabusRevisionId: target, revisionNumber: 1, activation: identity });
 
     // 篡改 manifest 顶层 syllabusRevisionId（activation 块保持一致）→ 全字段核对不通过
@@ -145,7 +168,7 @@ describe("SyllabusService 崩溃闭环（§5.7 / §15）", () => {
     await events.appendTerminal(otherStarted, "completed", { syllabusRevisionId: otherTarget, revisionNumber: 9 });
     // 遗留 rev 包冒用同 key，但 eventId 是另一个 → sweep 必须按孤儿隔离
     const ghostIdentity = { eventId: "evt-ghost-other", key: "rec-c3-key", requestHash: "e".repeat(64), targetSyllabusRevisionId: "syl-bbbb0000cccc4444" };
-    await store.writeRevisionPackage(courseId, "rev-1", content, ghostIdentity, null);
+    await store.writeRevisionPackage(courseId, "rev-1", content, ghostIdentity, null, "日语入门");
 
     const { quarantined } = await service.startupRecovery();
     expect(await store.listRevisions(courseId)).toEqual([]);
@@ -159,7 +182,7 @@ describe("SyllabusService 崩溃闭环（§5.7 / §15）", () => {
     const target = "syl-cccceeee00002222";
     const started = await craftStarted(events, courseId, "rec-d-key", target);
     const identity = { eventId: started.id, key: "rec-d-key", requestHash: "a".repeat(64), targetSyllabusRevisionId: target };
-    await store.writeRevisionPackage(courseId, "rev-1", content, identity, null);
+    await store.writeRevisionPackage(courseId, "rev-1", content, identity, null, "日语入门");
     await store.writeCurrentPointer(courseId, { syllabusRevisionId: target, revisionNumber: 1, activation: identity });
     await writeFile(join(store.syllabusRoot, courseId, "rev-1", "content.json"), JSON.stringify({ ...content, description: "篡改" }), "utf8");
 
@@ -188,7 +211,7 @@ describe("SyllabusService 崩溃闭环（§5.7 / §15）", () => {
     const { service, store, quarantineRoot } = await makeService();
     const { courseId, content } = await generateContent(service, "我想学日语", "rec-f-gen");
     const ghost = { eventId: "evt-ghost-1", key: "ghost-1", requestHash: "d".repeat(64), targetSyllabusRevisionId: "syl-0000abcdeeeeffff" };
-    await store.writeRevisionPackage(courseId, "rev-1", content, ghost, null);
+    await store.writeRevisionPackage(courseId, "rev-1", content, ghost, null, "日语入门");
     // 事件日志中完全没有这条 key；另留一个崩溃 temp 残留
     await mkdir(join(store.syllabusRoot, courseId, ".activating-evt-ghost-2"), { recursive: true });
 
@@ -206,7 +229,7 @@ describe("SyllabusService 崩溃闭环（§5.7 / §15）", () => {
     await service.activate(a.courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 }, "rec-g-act-a");
     const b = await generateContent(service, "我想学英语", "rec-g-gen-b");
     const identity = { eventId: "evt-g-1", key: "rec-g-ghost", requestHash: "e".repeat(64), targetSyllabusRevisionId: "syl-2222333344445555" };
-    await store.writeRevisionPackage(b.courseId, "rev-1", b.content, identity, null);
+    await store.writeRevisionPackage(b.courseId, "rev-1", b.content, identity, null, "英语入门");
     await store.writeCurrentPointer(b.courseId, { syllabusRevisionId: identity.targetSyllabusRevisionId, revisionNumber: 1, activation: identity });
     await writeFile(join(store.syllabusRoot, b.courseId, "rev-1", "content.json"), JSON.stringify({ ...b.content, description: "篡改" }), "utf8");
 

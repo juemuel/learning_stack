@@ -405,8 +405,8 @@ export class SyllabusService {
       };
 
       try {
-        // ① 原子 rev-N 包（.activating-<eventId>/ → 校验 → rename）
-        await this.deps.store.writeRevisionPackage(courseId, revisionId, content, activation, pointer.syllabusRevisionId);
+        // ① 原子 rev-N 包（.activating-<eventId>/ → 校验 → rename；courseTitle 随包留存）
+        await this.deps.store.writeRevisionPackage(courseId, revisionId, content, activation, pointer.syllabusRevisionId, draft.title);
         // ② 包 rename 成功后才写指针（指针绝不指向不存在的包）
         const newPointer: SyllabusCurrentPointer = {
           syllabusRevisionId: targetSyllabusRevisionId,
@@ -414,10 +414,11 @@ export class SyllabusService {
           activation
         };
         await this.deps.store.writeCurrentPointer(courseId, newPointer);
-        // ③④ 收尾：删 draft、更新 course.currentSyllabusRevisionId（任一失败走 catch 对账）
-        await this.deps.store.deleteDraft(courseId);
+        // ③ 先存标题与 current（courseTitle 已在不可变包里，此后任何崩溃都可恢复）
         const record = await this.requireCourse(courseId);
         await this.deps.store.saveCourse({ ...record, title: draft.title, currentSyllabusRevisionId: targetSyllabusRevisionId });
+        // ④ 再删 draft
+        await this.deps.store.deleteDraft(courseId);
         // ⑤ completed 只在全部收尾成功后写
         await this.deps.events.appendTerminal(startedEvent, "completed", {
           syllabusRevisionId: targetSyllabusRevisionId,
@@ -467,13 +468,19 @@ export class SyllabusService {
       if (!pointerIsOurs) return; // ② 身份不同 → 保持 started
       if (pointer.revisionNumber === null) return;
       if (!(await this.activationPackageCommitted(courseId, `rev-${pointer.revisionNumber}`, event))) return; // 包缺/身份不符/sha 不符 → 保持 started
-      // ① 收尾修复：全部成功后才 completed；任一失败抛出 → 事件保持 started，供恢复继续处理
-      await this.deps.store.deleteDraft(courseId);
+      // ① 收尾修复：标题以不可变 manifest.courseTitle 为准（draft 可能已删），全部成功后才 completed
+      const manifest = await this.deps.store.readManifest(courseId, `rev-${pointer.revisionNumber}`);
+      if (manifest === null) return; // manifest 突然不可读 → 保持 started，下次再试
       const record = await this.deps.store.readCourse(courseId);
       if (record === null) throw new Error(`course record missing during activation reconcile: ${courseId}`);
-      if (record.currentSyllabusRevisionId !== targetSyllabusRevisionId) {
-        await this.deps.store.saveCourse({ ...record, currentSyllabusRevisionId: targetSyllabusRevisionId });
+      if (record.currentSyllabusRevisionId !== targetSyllabusRevisionId || record.title !== manifest.courseTitle) {
+        await this.deps.store.saveCourse({
+          ...record,
+          title: manifest.courseTitle,
+          currentSyllabusRevisionId: targetSyllabusRevisionId
+        });
       }
+      await this.deps.store.deleteDraft(courseId);
       await this.deps.events.appendTerminal(event, "completed", {
         syllabusRevisionId: pointer.syllabusRevisionId,
         revisionNumber: pointer.revisionNumber

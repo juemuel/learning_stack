@@ -133,7 +133,8 @@ export class SyllabusStore {
     revisionId: string,
     content: SyllabusRevisionContent,
     activation: ActivationIdentity,
-    baseSyllabusRevisionId: string | null
+    baseSyllabusRevisionId: string | null,
+    courseTitle: string
   ): Promise<SyllabusManifest> {
     if (!REV_DIR_RE.test(revisionId)) throw new Error(`invalid revision id: ${revisionId}`);
     await mkdir(this.syllabusRoot, { recursive: true });
@@ -154,6 +155,7 @@ export class SyllabusStore {
       syllabusRevisionId: activation.targetSyllabusRevisionId,
       revisionNumber: Number(revisionId.replace("rev-", "")),
       courseId,
+      courseTitle, // title 随不可变包留存：崩溃恢复由此修复 course.json（v2 评审修复）
       activation,
       baseSyllabusRevisionId,
       activatedAt: new Date().toISOString(),

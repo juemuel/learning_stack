@@ -78,6 +78,8 @@ export interface SyllabusManifest {
   syllabusRevisionId: string; // "syl-..." 不透明稳定 id
   revisionNumber: number;
   courseId: string;
+  /** 激活时的课程标题（title 不入 revision content，但必须随不可变包留存——崩溃恢复的修复来源）。 */
+  courseTitle: string;
   activation: ActivationIdentity;
   baseSyllabusRevisionId: string | null;
   activatedAt: string;

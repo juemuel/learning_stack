@@ -87,6 +87,8 @@ export const syllabusManifestSchema = z.object({
   syllabusRevisionId: syllabusRevisionIdSchema,
   revisionNumber: z.number().int().min(1),
   courseId: courseIdSchema,
+  /** 激活时的课程标题（title 属 course.json，但随不可变包留存供崩溃恢复修复）。 */
+  courseTitle: z.string().min(1).max(200),
   activation: activationIdentitySchema,
   baseSyllabusRevisionId: syllabusRevisionIdSchema.nullable(),
   activatedAt: z.string().datetime(),

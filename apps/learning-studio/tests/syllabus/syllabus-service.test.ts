@@ -44,7 +44,7 @@ async function writeActivated(store: SyllabusStore, courseId: string, source: { 
     userBrief: source.userBrief,
     teachingNorms: source.teachingNorms,
     versionBlueprints: source.versionBlueprints
-  } as never, { eventId: "evt-" + key, key, requestHash: "h".repeat(64), targetSyllabusRevisionId }, null);
+  } as never, { eventId: "evt-" + key, key, requestHash: "h".repeat(64), targetSyllabusRevisionId }, null, "已激活课程标题");
   await store.writeCurrentPointer(courseId, {
     syllabusRevisionId: targetSyllabusRevisionId,
     revisionNumber: 1,
