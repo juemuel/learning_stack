@@ -793,3 +793,13 @@ h2 {
     min-height: 140px;
   }
 }
+
+/* ---- 课程库行内操作链接（S-13）：行卡片复用 .course-list/.course-card-link，
+   仅补操作行间距；纯附加，不改既有规则。 ---- */
+.library-row-actions {
+  margin: 10px 0 0;
+}
+
+.library-row-actions a {
+  min-height: 44px;
+}

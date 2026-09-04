@@ -103,6 +103,10 @@ function createFetchMock(options: { failCourses?: boolean } = {}): FetchMock {
       });
     }
 
+    if (url === "/api/authoring/syllabus/courses" && method === "GET") {
+      return jsonResponse({ courses: [] });
+    }
+
     return new Response(JSON.stringify({ code: "NOT_FOUND" }), { status: 404 });
   });
 }
@@ -189,7 +193,31 @@ describe("Learning Studio workspace shell", () => {
       expect(screen.getByText("JLPT N5 日语渐进式学习课程")).toBeInTheDocument();
     });
     expect(screen.getByText(/旧课程 · 2 条导入提醒/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "新建课程" })).toHaveAttribute("href", "/author/courses/new");
+
+    // S-13 / W1：侧栏「制作」组恰两个链接（在 .side-nav 容器内查询）
+    const sideNav = document.querySelector(".side-nav") as HTMLElement;
+    const navLinks = Array.from(sideNav.querySelectorAll("a"));
+    const navHrefs = navLinks.map((link) => link.getAttribute("href"));
+    expect(navHrefs).toEqual(["/learn/courses", "/author/courses", "/author/syllabus/new"]);
+    expect(navLinks.map((link) => link.textContent)).toEqual(["课程", "课程库", "用 AI 创建大纲"]);
+    expect(sideNav.textContent).not.toContain("发布记录");
+    expect(sideNav.textContent).not.toContain("内部诊断");
+    expect(sideNav.textContent).not.toContain("AI 任务");
+
+    // S-13 / W2：主 CTA 指向 NL 页；空态文案出现
+    const aiLinks = screen.getAllByRole("link", { name: "用 AI 创建大纲" });
+    expect(aiLinks.length).toBeGreaterThanOrEqual(2); // 侧栏 + 库页主 CTA
+    for (const link of aiLinks) {
+      expect(link).toHaveAttribute("href", "/author/syllabus/new");
+    }
+    expect(screen.getByText(/还没有 AI 课程/)).toBeInTheDocument();
+
+    // S-13 / W1 反例 + W6：旧入口完全退出普通 UI，旧行只读
+    expect(screen.queryByRole("link", { name: "新建课程" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "新建课程向导" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "发布记录" })).not.toBeInTheDocument();
+    expect(screen.queryByText("内部诊断")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "编辑地图" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /继续学习/ })).not.toBeInTheDocument();
   });
 

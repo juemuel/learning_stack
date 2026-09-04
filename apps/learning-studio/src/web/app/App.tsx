@@ -35,8 +35,7 @@ export function App() {
             <NavLink to="/learn/courses">课程</NavLink>
             <p className="side-nav-group">制作</p>
             <NavLink to="/author/courses">课程库</NavLink>
-            <NavLink to="/author/revisions">发布记录</NavLink>
-            <span className="side-nav-disabled">AI 任务（Slice 5）</span>
+            <NavLink to="/author/syllabus/new">用 AI 创建大纲</NavLink>
           </nav>
           <main className="content" id="main-content">
             <Routes>
