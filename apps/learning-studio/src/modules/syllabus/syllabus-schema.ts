@@ -1,0 +1,114 @@
+import { z } from "zod";
+
+/** 与 authoring 的 slug 字符集一致（courseId/versionBlueprint id 共用）。 */
+export const COURSE_ID_RE = /^[a-z0-9][a-z0-9-]*$/;
+export const SYLLABUS_REVISION_ID_RE = /^syl-[a-z0-9]{1,40}$/;
+
+export const courseIdSchema = z.string().min(1).max(64).regex(COURSE_ID_RE);
+export const syllabusRevisionIdSchema = z.string().regex(SYLLABUS_REVISION_ID_RE);
+
+export const boundariesSchema = z.object({
+  professional: z.array(z.string().min(1).max(200)),
+  safety: z.array(z.string().min(1).max(200)),
+  copyright: z.array(z.string().min(1).max(200))
+});
+
+export const versionBlueprintSchema = z.object({
+  id: courseIdSchema,
+  title: z.string().min(1).max(200),
+  introduction: z.string().min(1).max(1000),
+  learningGoal: z.string().min(1).max(1000),
+  scope: z.string().min(1).max(1000),
+  estimatedStudyTime: z.string().min(1).max(100),
+  boundaries: boundariesSchema
+});
+
+export const versionBlueprintListSchema = z
+  .array(versionBlueprintSchema)
+  .min(1)
+  .superRefine((blueprints, ctx) => {
+    const seen = new Set<string>();
+    blueprints.forEach((blueprint, index) => {
+      if (seen.has(blueprint.id)) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: [index, "id"], message: `duplicate blueprint id: ${blueprint.id}` });
+      }
+      seen.add(blueprint.id);
+    });
+  });
+
+export const teachingNormsSchema = z.object({
+  languageStyle: z.string().min(1).max(200),
+  perInteractionLoad: z.object({
+    maxNewVocabulary: z.number().int().min(0).max(100),
+    maxGrammarPoints: z.number().int().min(0).max(50)
+  }),
+  interactionRules: z.array(z.string().min(1).max(500)),
+  requiredContentSections: z.array(z.string().min(1).max(200))
+});
+
+export const outlineDraftSchema = z.object({
+  title: z.string().min(1).max(200),
+  description: z.string().min(1).max(4000),
+  teachingNorms: teachingNormsSchema,
+  versionBlueprints: versionBlueprintListSchema
+});
+
+/** 微调幂等凭据（架构决定 #8）：同键同体重放判定，仅存 draft.json，不进 DTO。 */
+export const fineTuneRequestStampSchema = z.object({
+  key: z.string().min(1).max(255),
+  requestHash: z.string().min(1).max(128)
+});
+
+export const syllabusDraftSchema = outlineDraftSchema.extend({
+  courseId: courseIdSchema,
+  userBrief: z.string().min(1).max(4000),
+  draftRevision: z.number().int().min(0),
+  updatedAt: z.string().datetime(),
+  lastRequest: fineTuneRequestStampSchema.optional()
+});
+
+export const syllabusRevisionContentSchema = z.object({
+  description: z.string().min(1).max(4000),
+  userBrief: z.string().min(1).max(4000),
+  teachingNorms: teachingNormsSchema,
+  versionBlueprints: versionBlueprintListSchema
+});
+
+export const activationIdentitySchema = z.object({
+  eventId: z.string().min(1).max(64),
+  key: z.string().min(1).max(255),
+  requestHash: z.string().min(1).max(128),
+  targetSyllabusRevisionId: syllabusRevisionIdSchema
+});
+
+export const syllabusManifestSchema = z.object({
+  schemaVersion: z.literal(1),
+  revisionId: z.string().regex(/^rev-\d+$/),
+  syllabusRevisionId: syllabusRevisionIdSchema,
+  revisionNumber: z.number().int().min(1),
+  courseId: courseIdSchema,
+  activation: activationIdentitySchema,
+  baseSyllabusRevisionId: syllabusRevisionIdSchema.nullable(),
+  activatedAt: z.string().datetime(),
+  contentSha256: z.string().regex(/^[0-9a-f]{64}$/)
+});
+
+export const syllabusCurrentPointerSchema = z.object({
+  syllabusRevisionId: syllabusRevisionIdSchema.nullable(),
+  revisionNumber: z.number().int().min(1).nullable(),
+  activation: activationIdentitySchema.nullable()
+});
+
+export const generateOutlineBodySchema = z.object({
+  userBrief: z.string().trim().min(1).max(4000)
+});
+
+export const fineTuneBodySchema = z.object({
+  feedback: z.string().trim().min(1).max(4000),
+  expectedDraftRevision: z.number().int().min(0)
+});
+
+export const activateBodySchema = z.object({
+  expectedCurrentSyllabusRevisionId: syllabusRevisionIdSchema.nullable(),
+  expectedDraftRevision: z.number().int().min(0)
+});

@@ -1,13 +1,15 @@
 import { randomUUID } from "node:crypto";
 import { appendFile, mkdir, readFile } from "node:fs/promises";
 import { dirname } from "node:path";
-import type { AuthoringAction, IdempotencyEvent } from "../../shared/authoring-contracts.js";
+import type { IdempotencyEvent, RuntimeAction } from "../../shared/authoring-contracts.js";
 
 export interface StartedEventInput {
   key: string;
   courseId: string;
-  action: AuthoringAction;
+  action: RuntimeAction;
   requestHash: string;
+  /** syllabus activate 的目标修订（spec §5.7）。authoring 事件不填。 */
+  targetSyllabusRevisionId?: string;
 }
 
 export type TerminalPhase = "completed" | "aborted";

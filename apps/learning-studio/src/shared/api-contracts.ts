@@ -66,7 +66,11 @@ export type AuthoringErrorCode =
   | "ASSET_NOT_FOUND"
   | "LESSON_NOT_FOUND"
   | "REVISION_NOT_FOUND"
-  | "INVALID_DRAFT";
+  | "INVALID_DRAFT"
+  | "COURSE_NOT_FOUND"
+  | "SYLLABUS_CHANGED"
+  | "SYLLABUS_LOCKED"
+  | "AI_UNAVAILABLE";
 
 /** Legacy entries reuse the full Slice 1 CourseSummary shape, tagged with source. */
 export type LegacyLearningCourseSummary = CourseSummary & { source: "legacy" };

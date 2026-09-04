@@ -35,6 +35,7 @@ export interface CourseDraft {
 }
 
 export type AuthoringAction = "create" | "publish" | "rollback";
+export type RuntimeAction = AuthoringAction | "syllabus-activate";
 export type EventPhase = "started" | "completed" | "aborted";
 
 export interface IdempotencyEvent {
@@ -42,10 +43,12 @@ export interface IdempotencyEvent {
   ts: string;
   key: string;
   courseId: string;
-  action: AuthoringAction;
+  action: RuntimeAction;
   requestHash: string;
   phase: EventPhase;
   result?: unknown;
+  /** syllabus activate 的目标修订（activation identity 之一，spec §5.7）。authoring 事件无此字段。 */
+  targetSyllabusRevisionId?: string;
 }
 
 export interface CurrentPointer {
