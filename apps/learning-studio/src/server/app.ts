@@ -12,6 +12,11 @@ import { CourseLock } from "../modules/authoring/course-lock.js";
 import { DraftStore } from "../modules/authoring/draft-store.js";
 import { EventLog } from "../modules/authoring/event-log.js";
 import { PublishedStore } from "../modules/authoring/published-store.js";
+import { createOutlineGeneratorFromEnv } from "../modules/syllabus/outline-provider.js";
+import type { OutlineGenerator } from "../modules/syllabus/outline-generator.js";
+import { registerSyllabusRoutes } from "../modules/syllabus/syllabus-routes.js";
+import { SyllabusService } from "../modules/syllabus/syllabus-service.js";
+import { SyllabusStore } from "../modules/syllabus/syllabus-store.js";
 import type { CourseCatalog } from "../shared/api-contracts.js";
 
 export interface BuildServerOptions {
@@ -20,6 +25,8 @@ export interface BuildServerOptions {
   runtimeRoot?: string;
   logger?: boolean;
   webRoot?: string;
+  /** 显式注入大纲生成器（测试/开发）；缺省按环境装配（AI_GATEWAY_* / OUTLINE_GENERATOR=fake），未配置 → null（AI_UNAVAILABLE）。 */
+  outlineGenerator?: OutlineGenerator | null;
 }
 
 export async function buildServer(options: BuildServerOptions): Promise<FastifyInstance> {
@@ -32,16 +39,31 @@ export async function buildServer(options: BuildServerOptions): Promise<FastifyI
 
   if (options.runtimeRoot) {
     const published = new PublishedStore(join(options.runtimeRoot, "published"));
-    const service = new AuthoringService({
+    // S-A：AuthoringService 与 SyllabusService 共享同一 EventLog / CourseLock（架构决定 #5），
+    // 使未来 S-B 的版本生成与大纲激活在同一把锁上串行化。启动依次跑各自 recovery（各对账自己的 action）。
+    const events = new EventLog(join(options.runtimeRoot, "authoring", "events.jsonl"));
+    const lock = new CourseLock();
+    const authoring = new AuthoringService({
       catalog: options.catalog,
       drafts: new DraftStore(join(options.runtimeRoot, "drafts")),
       published,
-      events: new EventLog(join(options.runtimeRoot, "authoring", "events.jsonl")),
-      lock: new CourseLock(),
+      events,
+      lock,
       runtimeRoot: options.runtimeRoot
     });
-    await service.startupRecovery();
-    await registerAuthoringRoutes(app, service);
+    const syllabus = new SyllabusService({
+      store: new SyllabusStore(join(options.runtimeRoot, "syllabus"), join(options.runtimeRoot, "versions")),
+      // 正常运行 = 环境装配的真实 provider；未配置 = null（503 AI_UNAVAILABLE，不回落模板）。
+      // Fake 只能经本参数显式注入（测试/开发）——v2 BLOCKER 1 修订。
+      generator: options.outlineGenerator !== undefined ? options.outlineGenerator : createOutlineGeneratorFromEnv(process.env),
+      events,
+      lock,
+      quarantineRoot: join(options.runtimeRoot, "quarantine")
+    });
+    await authoring.startupRecovery();
+    await syllabus.startupRecovery();
+    await registerAuthoringRoutes(app, authoring);
+    await registerSyllabusRoutes(app, syllabus);
     await registerPublishedLearningRoutes(app, { published });
   }
 
