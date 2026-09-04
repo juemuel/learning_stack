@@ -104,6 +104,7 @@ export class SyllabusService {
   /**
    * 幂等重放视图（v2 评审修复）：按 completed 事件 result 记录的修订重建**原激活结果**，
    * 而非课程当前状态——即便此后已有更新的激活（rev-2），旧 key 的重放仍返回它自己的 rev-1。
+   * title 也取原修订 manifest.courseTitle（rev-1/rev-2 标题可能不同，当前 course.json 是最新者的）。
    * rev 包不可变且从不删除（孤儿只隔离未闭合者），result 指向的包必然可读；
    * 防御性兜底：result 缺失或包不可读时退回当前现状。
    */
@@ -119,7 +120,7 @@ export class SyllabusService {
         const hasSnapshots = await this.deps.store.hasAnySnapshot(courseId);
         return {
           courseId,
-          title: (await this.requireCourse(courseId)).title,
+          title: parsed.manifest.courseTitle,
           kind: "new",
           hasSnapshots,
           locked: hasSnapshots,

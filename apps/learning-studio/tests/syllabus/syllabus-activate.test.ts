@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -89,6 +90,43 @@ describe("SyllabusService.activate（事件化激活）", () => {
     // 磁盘状态不受重放影响
     expect(await store.listRevisions(gen.courseId)).toEqual(["rev-1", "rev-2"]);
     expect((await store.readCurrentPointer(gen.courseId)).revisionNumber).toBe(2);
+  });
+
+  it("重放标题取原修订 manifest.courseTitle（v2 复审收口）：rev-1/rev-2 标题不同时，重放旧 key 不返回当前标题", async () => {
+    const { service, store, events } = await makeService();
+    const gen = await service.generateOutline({ userBrief: "我想学日语五十音" }, "act-gen-3d");
+    const courseId = gen.courseId;
+    const body = { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 };
+    const requestHash = createHash("sha256").update(JSON.stringify({ courseId, body })).digest("hex");
+    const target = "syl-abc123def4567890";
+
+    // 手工构造：rev-1（标题 T1，key A 已 completed）+ rev-2（标题 T2，当前指针）+ course.json 标题 = T2
+    const content = {
+      description: gen.draft.description,
+      userBrief: gen.draft.userBrief ?? "",
+      teachingNorms: gen.draft.teachingNorms,
+      versionBlueprints: gen.draft.versionBlueprints
+    };
+    const started = await events.appendStarted({ key: "act-key-old", courseId, action: "syllabus-activate", requestHash, targetSyllabusRevisionId: target });
+    const identity1 = { eventId: started.id, key: "act-key-old", requestHash, targetSyllabusRevisionId: target };
+    await store.writeRevisionPackage(courseId, "rev-1", content, identity1, null, "旧标题 T1");
+    await store.writeCurrentPointer(courseId, { syllabusRevisionId: target, revisionNumber: 1, activation: identity1 });
+    await events.appendTerminal(started, "completed", { syllabusRevisionId: target, revisionNumber: 1 });
+
+    const target2 = "syl-abc123def4567891";
+    const identity2 = { eventId: "evt-second", key: "act-key-new", requestHash: "b".repeat(64), targetSyllabusRevisionId: target2 };
+    await store.writeRevisionPackage(courseId, "rev-2", content, identity2, target, "新标题 T2");
+    await store.writeCurrentPointer(courseId, { syllabusRevisionId: target2, revisionNumber: 2, activation: identity2 });
+    await store.deleteDraft(courseId);
+    const record = await store.readCourse(courseId);
+    await store.saveCourse({ ...record!, title: "新标题 T2", currentSyllabusRevisionId: target2 });
+
+    // 重放 key A：返回 rev-1 + 旧标题 T1（不是 course.json 当前的 T2）
+    const replay = await service.activate(courseId, body, "act-key-old");
+    expect(replay.overview.current?.revisionNumber).toBe(1);
+    expect(replay.overview.current?.syllabusRevisionId).toBe(target);
+    expect(replay.overview.title).toBe("旧标题 T1");
+    expect(replay.overview.expectedCurrentSyllabusRevisionId).toBe(target);
   });
 
   it("同 key 复用为不同请求体 → IDEMPOTENCY_KEY_REUSED", async () => {
