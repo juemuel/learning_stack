@@ -558,6 +558,8 @@ export class SyllabusService {
    */
   async startupRecovery(): Promise<{ reconciled: number; quarantined: string[] }> {
     const quarantined: string[] = [];
+    // 先隔离事件日志末行半写（append 中途崩溃的截断残行 → sidecar 保留证据），再对账
+    await this.deps.events.repairTruncatedTail().catch(() => {});
     for (const courseId of await this.deps.store.listCourseIds()) {
       await this.deps.store.cleanupTempDirs(courseId).catch(() => {});
     }

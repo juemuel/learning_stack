@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { appendFile, mkdir, readFile } from "node:fs/promises";
+import { appendFile, mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import type { IdempotencyEvent, RuntimeAction } from "../../shared/authoring-contracts.js";
 
@@ -55,10 +55,60 @@ export class EventLog {
     } catch {
       return [];
     }
-    return content
-      .split("\n")
-      .filter((line) => line.trim() !== "")
-      .map((line) => JSON.parse(line) as IdempotencyEvent);
+    const lines = content.split("\n");
+    const events: IdempotencyEvent[] = [];
+    for (let index = 0; index < lines.length; index++) {
+      const line = lines[index].trim();
+      if (line === "") continue;
+      try {
+        events.push(JSON.parse(line) as IdempotencyEvent);
+      } catch {
+        const isFinalChunk = lines.slice(index + 1).every((later) => later.trim() === "");
+        if (isFinalChunk) break; // 末行半写（append 中途崩溃截断）→ 跳过；证据留在文件里，由 repairTruncatedTail 隔离
+        throw new Error(`events.jsonl 中部损坏（第 ${index + 1} 行无法解析）：${this.filePath}`);
+      }
+    }
+    return events;
+  }
+
+  /**
+   * 隔离末行半写（v2 复审收口）：崩溃若发生在 appendFile 中途，末行是被截断的 JSON。
+   * 残行原文追加到 sidecar（`events.jsonl.corrupt`，带时间戳分隔），主文件原子重写为
+   * 去掉残行的内容——既保证据，也避免后续 append 让残行变成“中部损坏”。
+   * 返回是否发生了修复。仅处理末行；中部损坏不属于截断，交运维按 readAll 的抛错裁决。
+   */
+  async repairTruncatedTail(): Promise<boolean> {
+    let content: string;
+    try {
+      content = await readFile(this.filePath, "utf8");
+    } catch {
+      return false;
+    }
+    const lines = content.split("\n");
+    let badIndex = -1;
+    for (let index = lines.length - 1; index >= 0; index--) {
+      if (lines[index].trim() === "") continue;
+      try {
+        JSON.parse(lines[index]);
+      } catch {
+        badIndex = index;
+      }
+      break; // 只检查最后一段非空内容
+    }
+    if (badIndex === -1) return false;
+
+    const tail = lines.slice(badIndex).join("\n");
+    const kept = lines.slice(0, badIndex);
+    const keptText = kept.length > 0 ? `${kept.join("\n")}\n` : "";
+
+    const sidecar = `${this.filePath}.corrupt`;
+    await mkdir(dirname(sidecar), { recursive: true });
+    await appendFile(sidecar, `# quarantined ${new Date().toISOString()}\n${tail}\n`, "utf8");
+
+    const tmp = `${this.filePath}.${randomUUID()}.tmp`;
+    await writeFile(tmp, keptText, "utf8");
+    await rename(tmp, this.filePath);
+    return true;
   }
 
   /** Latest completed event for a key, or null. Used to detect durable commits. */
