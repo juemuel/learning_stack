@@ -1,5 +1,4 @@
 import { mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
-import { randomUUID } from "node:crypto";
 import type { Dirent } from "node:fs";
 import { join } from "node:path";
 import {
@@ -15,6 +14,7 @@ import {
   type VersionSnapshotValidation
 } from "../../shared/version-contracts.js";
 import { atomicWriteJson, readJson, sha256Hex } from "../authoring/fs-utils.js";
+import { newSnapshotId } from "./ids.js";
 
 const TEMP_DIR_PREFIX = ".generating-";
 const SNAP_DIR_RE = SNAPSHOT_ID_RE;
@@ -158,7 +158,7 @@ export class VersionStore {
     const manifest: VersionSnapshotManifest = {
       schemaVersion: 1,
       metadata: {
-        snapshotId: newSnapshotIdHere(),
+        snapshotId: newSnapshotId(),
         courseId,
         syllabusRevisionId,
         versionBlueprintId: blueprintId,
@@ -261,7 +261,3 @@ export class VersionStore {
   }
 }
 
-/** 与 syllabus/ids.ts 同款实现（snap- + 16 位 hex；不在此放 shared 以保持 shared 环境中立）。 */
-function newSnapshotIdHere(): string {
-  return `snap-${randomUUID().replaceAll("-", "").slice(0, 16)}`;
-}
