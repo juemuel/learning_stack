@@ -1,0 +1,284 @@
+// @vitest-environment jsdom
+import "@testing-library/jest-dom/vitest";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { VersionLearningPage } from "../../src/web/pages/VersionLearningPage.js";
+
+/** 内存学习后端：按服务端语义的最小仿真（会话/判定/完成/生成 Job）。 */
+function makeBackend(options: { withSnapshot?: boolean; failGeneration?: boolean } = {}) {
+  let withSnapshot = options.withSnapshot ?? true;
+  const failGeneration = options.failGeneration ?? false;
+  const activities = [
+    {
+      id: "v1-act-1",
+      title: "概念导入",
+      kind: "orientation",
+      purpose: "建立概念地基",
+      contentBlocks: [
+        { type: "heading", blockId: "b1", level: 1, text: "概念讲解" },
+        { type: "prose", blockId: "b2", paragraphs: ["五十音是日语的地基。"] }
+      ],
+      questionBindings: [],
+      completionRule: { type: "content-read" }
+    },
+    {
+      id: "v1-act-2",
+      title: "核心练习",
+      kind: "practice",
+      purpose: "检验掌握",
+      contentBlocks: [{ type: "prose", blockId: "b3", paragraphs: ["回答以下问题。"] }],
+      questionBindings: [
+        { bindingId: "v1-bind-1", questionId: "v1-q-1", placement: "activity-end", required: true, order: 0 },
+        { bindingId: "v1-bind-2", questionId: "v1-q-2", placement: "activity-end", required: true, order: 1 }
+      ],
+      completionRule: { type: "required-questions-correct" }
+    }
+  ];
+  const questionsFull = [
+    {
+      id: "v1-q-1",
+      type: "single-choice",
+      prompt: "核心学习目标是？",
+      feedback: { correct: "答对了！", incorrect: "再想想。" },
+      knowledgePointIds: [],
+      reviewable: true,
+      choices: [
+        { id: "c-a", text: "学会五十音" },
+        { id: "c-b", text: "学会语法" }
+      ],
+      correctChoiceId: "c-a"
+    },
+    {
+      id: "v1-q-2",
+      type: "single-choice",
+      prompt: "内容范围是？",
+      feedback: { correct: "正确。", incorrect: "范围不对。" },
+      knowledgePointIds: [],
+      reviewable: true,
+      choices: [
+        { id: "c-a", text: "清音与拗音" },
+        { id: "c-b", text: "汉字" }
+      ],
+      correctChoiceId: "c-a"
+    }
+  ];
+  let snapshotId = withSnapshot ? "snap-aaaaaaaaaaaaaaaa" : "";
+  let session: {
+    sessionId: string;
+    lastActivityId: string;
+    activityProgress: Array<{ activityId: string; state: string }>;
+    attempts: Array<{ attemptId: string; bindingId: string; questionId: string; activityId: string; result: string; submittedAt: string }>;
+    startedAt: string;
+    endedAt: string | null;
+  } | null = null;
+  const completed: string[] = [];
+  const correctBindings = new Set<string>();
+  let generationCalls = 0;
+
+  const json = (body: unknown, status = 200) =>
+    new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
+
+  const handler = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+    const url = String(input);
+    const method = init?.method ?? "GET";
+    const body = init?.body ? (JSON.parse(String(init.body)) as Record<string, unknown>) : {};
+
+    // 生成（SB-12 流程：404 后触发；始终 202 queued，由轮询出结果）
+    if (url === "/api/courses/cabc/versions/v1/generation" && method === "POST") {
+      generationCalls += 1;
+      if (!withSnapshot) {
+        snapshotId = "snap-bbbbbbbbbbbbbbbb";
+        withSnapshot = true; // 成功路径：快照就位
+      }
+      return json({ jobId: `job-g-${generationCalls}`, status: "queued" }, 202);
+    }
+    if (/\/generation-jobs\/job-g-\d+$/.test(url)) {
+      if (failGeneration && generationCalls === 1) {
+        return json({ jobId: "job-g-1", status: "failed", errorCode: "AI_UNAVAILABLE" });
+      }
+      return json({ jobId: "job-g-x", status: "succeeded", snapshotId });
+    }
+
+    // 会话
+    if (url === "/api/learning/sessions" && method === "POST") {
+      if (!withSnapshot && generationCalls === 0) return json({ code: "VERSION_NOT_FOUND" }, 404);
+      if (session !== null && session.endedAt === null) return json({ created: false, session });
+      session = {
+        sessionId: `sess-${Math.random().toString(16).slice(2, 18).padEnd(16, "0")}`,
+        lastActivityId: "v1-act-1",
+        activityProgress: activities.map((activity) => ({ activityId: activity.id, state: "not-started" })),
+        attempts: [],
+        startedAt: "2026-09-05T00:00:00.000Z",
+        endedAt: null
+      };
+      return json({ created: true, session });
+    }
+    const viewMatch = /\/api\/learning\/sessions\/(sess-[0-9a-f]+)$/.exec(url);
+    if (viewMatch && method === "GET") {
+      if (session === null || viewMatch[1] !== session.sessionId) return json({ code: "SESSION_NOT_FOUND" }, 404);
+      const sanitized = questionsFull.map(({ correctChoiceId: _c, feedback: _f, ...rest }) => {
+        void _c;
+        void _f;
+        return rest;
+      });
+      return json({ session, activities, questions: sanitized });
+    }
+    const attemptMatch = /\/api\/learning\/sessions\/(sess-[0-9a-f]+)\/question-bindings\/([^/]+)\/attempts/.exec(url);
+    if (attemptMatch && method === "POST") {
+      const bindingId = attemptMatch[2];
+      const question = questionsFull.find((q) => q.id === `v1-q-${bindingId.endsWith("1") ? "1" : "2"}`)!;
+      const result = body.answer === question.correctChoiceId ? "correct" : "incorrect";
+      session!.attempts.push({
+        attemptId: `att-${Math.random().toString(16).slice(2)}`,
+        bindingId,
+        questionId: question.id,
+        activityId: "v1-act-2",
+        result,
+        submittedAt: "2026-09-05T00:01:00.000Z"
+      });
+      let activityCompleted = false;
+      if (result === "correct") {
+        correctBindings.add(bindingId);
+        const required = activities[1].questionBindings.filter((b) => b.required);
+        if (required.every((b) => correctBindings.has(b.bindingId))) {
+          activityCompleted = true;
+          const entry = session!.activityProgress.find((p) => p.activityId === "v1-act-2")!;
+          entry.state = "completed";
+        }
+      }
+      const progressEntry = session!.activityProgress.find((p) => p.activityId === "v1-act-2")!;
+      if (progressEntry.state === "not-started") progressEntry.state = "in-progress";
+      return json({
+        result,
+        feedback: result === "correct" ? question.feedback.correct : question.feedback.incorrect,
+        activityCompleted
+      });
+    }
+    const completeMatch = /\/api\/learning\/sessions\/(sess-[0-9a-f]+)\/activities\/([^/]+)\/complete/.exec(url);
+    if (completeMatch && method === "POST") {
+      const activityId = completeMatch[2];
+      if (activityId === "v1-act-2" && activities[1].questionBindings.filter((b) => b.required).some((b) => !correctBindings.has(b.bindingId))) {
+        return json({ code: "VERSION_INCOMPLETE" }, 409);
+      }
+      completed.push(activityId);
+      const entry = session!.activityProgress.find((p) => p.activityId === activityId)!;
+      entry.state = "completed";
+      return json({ activityId, completed: true });
+    }
+    if (/\/complete-version$/.test(url) && method === "POST") {
+      // 与真实服务端同构：完成推导自会话 activityProgress（而非独立数组）
+      if (session === null || !session.activityProgress.every((entry) => entry.state === "completed")) {
+        return json({ code: "VERSION_INCOMPLETE" }, 409);
+      }
+      session!.endedAt = "2026-09-05T01:00:00.000Z";
+      return json({ completed: true, endedAt: session!.endedAt, nextBlueprintId: "v2" });
+    }
+    return json({ code: "NOT_FOUND" }, 404);
+  };
+  return { handler, stats: { get generationCalls() { return generationCalls; } } };
+}
+
+function renderPage() {
+  return render(
+    <MemoryRouter initialEntries={["/learn/courses/cabc/versions/v1"]}>
+      <Routes>
+        <Route path="/learn/courses/:courseId/versions/:blueprintId" element={<VersionLearningPage />} />
+        <Route path="/author/syllabus/:courseId" element={<p>大纲页</p>} />
+        <Route path="/learn/courses/cabc/versions/v2" element={<p>下一版本 v2</p>} />
+      </Routes>
+    </MemoryRouter>
+  );
+}
+
+describe("版本学习页（SB-12）", () => {
+  let backend: ReturnType<typeof makeBackend>;
+
+  beforeEach(() => {
+    window.sessionStorage.clear();
+  });
+  afterEach(() => {
+    cleanup();
+  });
+
+  it("快照未生成 → 自动触发生成并等待 → 会话建立 → 渲染学习流", async () => {
+    backend = makeBackend({ withSnapshot: false });
+    globalThis.fetch = vi.spyOn(globalThis, "fetch").mockImplementation(backend.handler) as unknown as typeof fetch;
+    const user = userEvent.setup();
+    renderPage();
+
+    expect(await screen.findByText(/正在生成 v1/)).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole("heading", { name: /概念导入/ })).toBeInTheDocument(), { timeout: 3000 });
+    expect(backend.stats.generationCalls).toBe(1);
+    void user;
+  });
+
+  it("学习流：content-read 完成按钮 → 题目先错后对 → Activity 自动完成 → 完成版本 → 完成页（解锁 v2）", async () => {
+    backend = makeBackend();
+    globalThis.fetch = vi.spyOn(globalThis, "fetch").mockImplementation(backend.handler) as unknown as typeof fetch;
+    const user = userEvent.setup();
+    renderPage();
+
+    // 活动 1（content-read）
+    expect(await screen.findByRole("heading", { name: /概念导入/ })).toBeInTheDocument();
+    expect(screen.getByText("五十音是日语的地基。")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "我已读完，继续" }));
+
+    // 活动 2（required-questions-correct，两道必做单选）
+    expect(await screen.findByRole("heading", { name: /核心练习/ })).toBeInTheDocument();
+    const submitButtons = () => screen.getAllByRole("button", { name: "提交答案" });
+
+    await user.click(screen.getAllByRole("radio", { name: "学会语法" })[0]);
+    await user.click(submitButtons()[0]);
+    expect(await screen.findByText(/再想想/)).toBeInTheDocument();
+
+    await user.click(screen.getAllByRole("radio", { name: "学会五十音" })[0]);
+    await user.click(submitButtons()[0]);
+    expect(await screen.findByText(/答对了/)).toBeInTheDocument();
+
+    await user.click(screen.getByRole("radio", { name: "清音与拗音" }));
+    await user.click(submitButtons()[1]);
+    const markers = await screen.findAllByText(/本活动已完成/);
+    expect(markers.length).toBe(2);
+
+    await user.click(screen.getByRole("button", { name: "完成本版本" }));
+    expect(await screen.findByText(/版本完成/)).toBeInTheDocument();
+    await user.click(screen.getByRole("link", { name: /开始下一版本 v2/ }));
+    expect(await screen.findByText("下一版本 v2")).toBeInTheDocument();
+  });
+
+  it("刷新恢复：同一浏览器会话 key 复用 → 回到进行中的会话（断点在活动 2）", async () => {
+    backend = makeBackend();
+    globalThis.fetch = vi.spyOn(globalThis, "fetch").mockImplementation(backend.handler) as unknown as typeof fetch;
+    const user = userEvent.setup();
+    renderPage();
+
+    await screen.findByRole("heading", { name: /概念导入/ });
+    await user.click(screen.getByRole("button", { name: "我已读完，继续" }));
+    await screen.findByRole("heading", { name: /核心练习/ });
+    cleanup();
+
+    // 「刷新」：重新挂载（sessionStorage 保留 → 同一幂等键 → 服务端恢复同一会话）
+    renderPage();
+    expect(await screen.findByRole("heading", { name: /核心练习/ })).toBeInTheDocument();
+    // 已完成活动保留渲染（已完成标记），当前活动 = 核心练习
+    expect(screen.getByText(/v1-act-1/)).toHaveTextContent("已完成");
+  });
+
+  it("生成失败 → 受控错误 + 重试 → 成功后进入学习流", async () => {
+    backend = makeBackend({ withSnapshot: false, failGeneration: true });
+    globalThis.fetch = vi.spyOn(globalThis, "fetch").mockImplementation(backend.handler) as unknown as typeof fetch;
+    const user = userEvent.setup();
+    renderPage();
+
+    expect(await screen.findByText(/生成失败/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "重试生成" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "重试生成" }));
+    await waitFor(
+      async () => expect(screen.queryByRole("heading", { name: /概念导入/ })).not.toBeNull(),
+      { timeout: 3000 }
+    );
+    expect(screen.getByRole("heading", { name: /概念导入/ })).toBeInTheDocument();
+  });
+});

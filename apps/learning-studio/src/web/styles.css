@@ -803,3 +803,22 @@ h2 {
 .library-row-actions a {
   min-height: 44px;
 }
+
+
+/* ---- 版本学习页（S-B）---- 内容列限宽 ~760px；活动块间距。 */
+.version-learning form,
+.version-learning dl,
+.version-learning ol,
+.version-learning ul,
+.version-learning .error-panel {
+  max-width: 760px;
+}
+
+.version-learning-activity {
+  margin-top: 20px;
+}
+
+.version-learning label {
+  display: block;
+  margin: 6px 0;
+}
