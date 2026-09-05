@@ -292,6 +292,16 @@ describe("课程大纲页（S-11 回归 U1–U9 + S-12 激活/路线页 V1–V8�
     const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = String(input);
       if (url === OVERVIEW_URL && !init?.method) return json(DRAFT_ONLY);
+      if (url === "/api/courses/cabc/versions") {
+        return json({
+          courseId: "cabc",
+          syllabusRevisionId: "syl-abc123",
+          versions: [
+            { blueprintId: "v1", title: "入门篇", hasSnapshot: true, completed: false },
+            { blueprintId: "v2", title: "旅行会话篇", hasSnapshot: false, completed: false }
+          ]
+        });
+      }
       if (url === ACTIVATE_URL && init?.method === "POST") return json({ courseId: "cabc", overview: ACTIVATED });
       return json({ code: "NOT_FOUND" }, 404);
     });
@@ -308,11 +318,11 @@ describe("课程大纲页（S-11 回归 U1–U9 + S-12 激活/路线页 V1–V8�
     expect(screen.getByText("面向零基础学员的日语入门大纲（已激活）。")).toBeInTheDocument();
     expect(screen.getByText(/尚未生成任何版本快照/)).toBeInTheDocument();
 
-    // V8：新增按钮可寻址（可读名）且 disabled 语义正确
-    const start1 = screen.getByRole("button", { name: "开始 v1" });
-    expect(start1).toBeDisabled();
-    expect(start1).toHaveAttribute("title", "版本生成将在后续切片接入");
-    expect(screen.getByRole("button", { name: "开始 v2" })).toBeDisabled();
+    // S-B 解锁：v1 已生成 → 继续 v1；v2 未生成 → 开始 v2（学习页入口）
+    const continueV1 = screen.getByRole("link", { name: "继续 v1" });
+    expect(continueV1).toHaveAttribute("href", "/learn/courses/cabc/versions/v1");
+    const startV2 = screen.getByRole("link", { name: "开始 v2" });
+    expect(startV2).toHaveAttribute("href", "/learn/courses/cabc/versions/v2");
     expect(screen.queryByRole("button", { name: /激活大纲/ })).not.toBeInTheDocument();
 
     const posts = activateCalls(fetchMock);
@@ -377,6 +387,16 @@ describe("课程大纲页（S-11 回归 U1–U9 + S-12 激活/路线页 V1–V8�
     const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = String(input);
       if (url === OVERVIEW_URL && !init?.method) return json(current);
+      if (url === "/api/courses/cabc/versions") {
+        return json({
+          courseId: "cabc",
+          syllabusRevisionId: "syl-abc123",
+          versions: [
+            { blueprintId: "v1", title: "入门篇", hasSnapshot: true, completed: false },
+            { blueprintId: "v2", title: "旅行会话篇", hasSnapshot: false, completed: false }
+          ]
+        });
+      }
       if (url === OVERVIEW_URL && init?.method === "PUT") {
         const body = JSON.parse(String(init.body)) as { expectedDraftRevision: number };
         if (body.expectedDraftRevision !== 0) return json({ code: "DRAFT_STALE" }, 409);
@@ -402,7 +422,7 @@ describe("课程大纲页（S-11 回归 U1–U9 + S-12 激活/路线页 V1–V8�
     expect(await screen.findByRole("heading", { name: /课程大纲（已激活）/ })).toBeInTheDocument();
     expect(screen.getByText(/修订 #2/)).toBeInTheDocument();
     expect(screen.getByText(/由 syl-0000abc 微调而来/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "开始 v1" })).toBeDisabled();
+    expect(await screen.findByRole("link", { name: "继续 v1" })).toHaveAttribute("href", "/learn/courses/cabc/versions/v1");
     expect(screen.getByText(/尚未生成任何版本快照/)).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /微调当前大纲/ }));
@@ -416,11 +436,21 @@ describe("课程大纲页（S-11 回归 U1–U9 + S-12 激活/路线页 V1–V8�
     expect(sent.expectedDraftRevision).toBe(0);
   });
 
-  it("V7 锁定态：开始按钮可见但禁用；一切修改入口隐藏", async () => {
+  it("V7 锁定态：版本入口渲染为已完成（禁用）；一切修改入口隐藏", async () => {
     const LOCKED: SyllabusCourseOverviewDTO = { ...ACTIVATED, hasSnapshots: true, locked: true };
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input);
       if (url === OVERVIEW_URL) return json(LOCKED);
+      if (url === "/api/courses/cabc/versions") {
+        return json({
+          courseId: "cabc",
+          syllabusRevisionId: "syl-abc123",
+          versions: [
+            { blueprintId: "v1", title: "入门篇", hasSnapshot: true, completed: true },
+            { blueprintId: "v2", title: "旅行会话篇", hasSnapshot: true, completed: true }
+          ]
+        });
+      }
       return json({ code: "NOT_FOUND" }, 404);
     });
     vi.stubGlobal("fetch", fetchMock);
@@ -428,7 +458,10 @@ describe("课程大纲页（S-11 回归 U1–U9 + S-12 激活/路线页 V1–V8�
 
     expect(await screen.findByText(/状态：已锁定/)).toBeInTheDocument();
     expect(screen.getByText(/大纲已锁定/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "开始 v1" })).toBeDisabled();
+    const doneButtons = await screen.findAllByRole("button", { name: /已完成/ });
+    for (const button of doneButtons) {
+      expect(button).toBeDisabled();
+    }
     expect(screen.queryByRole("button", { name: /微调当前大纲/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /激活大纲/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /保存微调/ })).not.toBeInTheDocument();

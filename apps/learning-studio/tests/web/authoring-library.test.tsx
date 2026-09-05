@@ -106,15 +106,15 @@ describe("authoring course library（S-13：AI 课程 + 其他课程只读，W3�
   });
 
   it("W8 基线：两区 h2 标题；AI 区重试恢复数据", async () => {
-    let failOnce = true;
+    // 学习目录页（learn 工作区）也会调一次 syllabus 端点 → 失败必须落在「制作区」的那次：
+    // 以 URL + 发起序号区分：仅第 2 次 syllabus 调用（authoring 页首载）失败
+    let syllabusCalls = 0;
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input);
       if (url === "/api/authoring/courses") return json({ courses: ROWS });
       if (url === "/api/authoring/syllabus/courses") {
-        if (failOnce) {
-          failOnce = false;
-          return json({ code: "INTERNAL" }, 500);
-        }
+        syllabusCalls += 1;
+        if (syllabusCalls === 2) return json({ code: "INTERNAL" }, 500);
         return json({ courses: AI_ROWS });
       }
       return json({ code: "NOT_FOUND" }, 404);

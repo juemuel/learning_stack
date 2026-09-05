@@ -1,0 +1,136 @@
+import type {
+  ActivityProgressEntry,
+  LearningAttemptRecord,
+  LearningSessionRecord
+} from "../../shared/learning-contracts.js";
+import type { ContentBlock } from "../../shared/version-contracts.js";
+import { ApiError } from "./authoring-client.js";
+
+/** 学习端 HTTP 客户端（SB-11；端点语义见 learning-routes）。 */
+
+export interface VersionStatus {
+  blueprintId: string;
+  title: string;
+  hasSnapshot: boolean;
+  completed: boolean;
+}
+
+export interface VersionStatusesResult {
+  courseId: string;
+  syllabusRevisionId: string;
+  versions: VersionStatus[];
+}
+
+export interface GenerationJobStatus {
+  jobId: string;
+  status: "queued" | "running" | "succeeded" | "failed" | "recovery-required";
+  errorCode?: string;
+  snapshotId?: string | null;
+}
+
+export interface LearningViewDTO {
+  session: {
+    sessionId: string;
+    courseId: string;
+    blueprintId: string;
+    snapshotId: string;
+    lastActivityId: string;
+    activityProgress: ActivityProgressEntry[];
+    attempts: LearningAttemptRecord[];
+    startedAt: string;
+    endedAt: string | null;
+  };
+  activities: Array<{
+    id: string;
+    title: string;
+    kind: string;
+    purpose: string;
+    contentBlocks: ContentBlock[];
+    questionBindings: Array<{ bindingId: string; questionId: string; placement: unknown; required: boolean; order: number }>;
+    completionRule: { type: "required-questions-correct" | "content-read" | "review-checkpoint" };
+  }>;
+  questions: Array<{
+    id: string;
+    type: "single-choice" | "multiple-choice" | "short-answer" | "self-check" | "recall-prompt";
+    prompt: string;
+    knowledgePointIds: string[];
+    reviewable: boolean;
+    choices?: Array<{ id: string; text: string }>;
+    rubric?: string[];
+    hints?: string[];
+  }>;
+}
+
+export interface BlueprintSummary {
+  id: string;
+  title: string;
+  introduction: string;
+  learningGoal: string;
+  scope: string;
+  estimatedStudyTime: string;
+  boundaries: { professional: string[]; safety: string[]; copyright: string[] };
+}
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(path, { ...init, headers: { Accept: "application/json", ...init?.headers } });
+  } catch (cause) {
+    throw new ApiError(0, null, cause instanceof Error ? cause.message : "网络请求失败");
+  }
+  if (!response.ok) {
+    const body = (await response.json().catch(() => null)) as { code?: unknown; message?: unknown } | null;
+    const code = typeof body?.code === "string" ? body.code : null;
+    const message = typeof body?.message === "string" && body.message !== "" ? body.message : `请求失败（HTTP ${response.status}）`;
+    throw new ApiError(response.status, code, message);
+  }
+  return (await response.json()) as T;
+}
+
+function idempotencyHeaders(key: string): Record<string, string> {
+  return { "Idempotency-Key": key, "Content-Type": "application/json" };
+}
+
+export interface LearningClient {
+  /** 当前大纲逐版本状态（无快照 → 学习页触发生成；已生成 → 直接进入）。 */
+  versionStatuses(courseId: string): Promise<VersionStatusesResult>;
+  startGeneration(courseId: string, blueprintId: string, idempotencyKey: string): Promise<{ jobId?: string; snapshotId?: string; status: string }>;
+  getJob(courseId: string, jobId: string): Promise<GenerationJobStatus>;
+  retryGeneration(courseId: string, jobId: string, idempotencyKey: string): Promise<GenerationJobStatus>;
+  createSession(courseId: string, blueprintId: string, idempotencyKey: string): Promise<{ created: boolean; session: LearningSessionRecord }>;
+  getLearningView(sessionId: string): Promise<LearningViewDTO>;
+  completeActivity(sessionId: string, activityId: string): Promise<{ activityId: string; completed: true }>;
+  submitAttempt(sessionId: string, bindingId: string, answer: unknown): Promise<{ result: string; feedback: string; activityCompleted: boolean }>;
+  completeVersion(sessionId: string): Promise<{ completed: true; endedAt: string; nextBlueprintId: string | null }>;
+  /** 大纲修订内容（学习页头部展示 blueprint 元信息用）。 */
+  getOutlineView(courseId: string): Promise<{ current: { content: { versionBlueprints: BlueprintSummary[] } } | null; title: string }>;
+}
+
+export function createLearningClient(): LearningClient {
+  const esc = encodeURIComponent;
+  return {
+    versionStatuses: (courseId) => request(`/api/courses/${esc(courseId)}/versions`),
+    startGeneration: (courseId, blueprintId, key) =>
+      request(`/api/courses/${esc(courseId)}/versions/${esc(blueprintId)}/generation`, { method: "POST", headers: idempotencyHeaders(key) }),
+    getJob: (courseId, jobId) => request(`/api/courses/${esc(courseId)}/generation-jobs/${esc(jobId)}`),
+    retryGeneration: (courseId, jobId, key) =>
+      request(`/api/courses/${esc(courseId)}/generation-jobs/${esc(jobId)}/retry`, { method: "POST", headers: idempotencyHeaders(key) }),
+    createSession: (courseId, blueprintId, key) =>
+      request(`/api/learning/sessions`, { method: "POST", headers: idempotencyHeaders(key), body: JSON.stringify({ courseId, blueprintId }) }),
+    getLearningView: (sessionId) => request(`/api/learning/sessions/${esc(sessionId)}`),
+    completeActivity: (sessionId, activityId) =>
+      request(`/api/learning/sessions/${esc(sessionId)}/activities/${esc(activityId)}/complete`, { method: "POST" }),
+    submitAttempt: (sessionId, bindingId, answer) =>
+      request(`/api/learning/sessions/${esc(sessionId)}/question-bindings/${esc(bindingId)}/attempts`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ answer })
+      }),
+    completeVersion: (sessionId) => request(`/api/learning/sessions/${esc(sessionId)}/complete-version`, { method: "POST" }),
+    getOutlineView: (courseId) =>
+      request(`/api/authoring/courses/${esc(courseId)}/syllabus`) as Promise<{
+        current: { content: { versionBlueprints: BlueprintSummary[] } } | null;
+        title: string;
+      }>
+  };
+}

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ApiError } from "../api/authoring-client.js";
 import { createSyllabusClient } from "../api/syllabus-client.js";
+import { createLearningClient, type VersionStatus } from "../api/learning-client.js";
 import type { SyllabusCourseOverviewDTO, TeachingNorms, VersionBlueprint } from "../../shared/syllabus-contracts.js";
 
 function formatTime(iso: string): string {
@@ -34,8 +35,44 @@ function actionMessage(error: unknown): { message: string; reload: boolean } {
   return { message: error instanceof Error ? error.message : "操作失败", reload: false };
 }
 
-/** 学习路线蓝图卡：大纲确认后停止于此（spec §5.2），showStart 时展示禁用的「开始 {id}」起点。 */
-function BlueprintList({ blueprints, showStart }: { blueprints: VersionBlueprint[]; showStart: boolean }) {
+/** 单版本入口（S-B 解锁）：无快照 → 开始；已生成未完成 → 继续；已完成 → 禁用。 */
+function StartControl({ courseId, blueprintId, status }: { courseId: string; blueprintId: string; status: VersionStatus | undefined }) {
+  if (status === undefined) {
+    return (
+      <button type="button" className="button" disabled>
+        加载中…
+      </button>
+    );
+  }
+  if (status.completed) {
+    return (
+      <button type="button" className="button" disabled title="该版本已完成主线；复习入口将在后续切片提供">
+        已完成
+      </button>
+    );
+  }
+  return (
+    <Link className="button" to={`/learn/courses/${courseId}/versions/${blueprintId}`}>
+      {status.hasSnapshot ? "继续" : "开始"} {blueprintId}
+    </Link>
+  );
+}
+
+/**
+ * 学习路线蓝图卡（spec §5.2）。showStart 时按版本状态渲染入口（S-B 解锁）：
+ * 无快照 → 开始（学习页触发生成）；已生成未完成 → 继续；已完成 → 禁用「已完成」。
+ */
+function BlueprintList({
+  blueprints,
+  showStart,
+  courseId,
+  statuses
+}: {
+  blueprints: VersionBlueprint[];
+  showStart: boolean;
+  courseId: string;
+  statuses: VersionStatus[] | null;
+}) {
   if (blueprints.length === 0) return <p className="muted">学习路线尚未生成。</p>;
   return (
     <ol>
@@ -61,9 +98,11 @@ function BlueprintList({ blueprints, showStart }: { blueprints: VersionBlueprint
           </dl>
           {showStart && (
             <p>
-              <button type="button" className="button" disabled title="版本生成将在后续切片接入">
-                开始 {bp.id}
-              </button>
+              <StartControl
+                courseId={courseId}
+                blueprintId={bp.id}
+                status={statuses?.find((entry) => entry.blueprintId === bp.id)}
+              />
             </p>
           )}
         </li>
@@ -97,6 +136,8 @@ function NormsList({ norms }: { norms: TeachingNorms }) {
 export function SyllabusCoursePage() {
   const { courseId = "" } = useParams();
   const [client] = useState(() => createSyllabusClient());
+  const [learningClient] = useState(() => createLearningClient());
+  const [versionStatuses, setVersionStatuses] = useState<VersionStatus[] | null>(null);
   const [overview, setOverview] = useState<SyllabusCourseOverviewDTO | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -123,6 +164,23 @@ export function SyllabusCoursePage() {
       stale = true;
     };
   }, [courseId, reloadKey]);
+
+  // 已激活大纲：拉取逐版本状态（开始/继续/已完成解锁，spec §6.1 触发点唯一）
+  useEffect(() => {
+    if (overview === null || overview.current === null) return;
+    let stale = false;
+    learningClient
+      .versionStatuses(courseId)
+      .then((data) => {
+        if (!stale) setVersionStatuses(data.versions);
+      })
+      .catch(() => {
+        if (!stale) setVersionStatuses([]);
+      });
+    return () => {
+      stale = true;
+    };
+  }, [overview, courseId, learningClient, reloadKey]);
 
   const reload = () => setReloadKey((value) => value + 1);
 
@@ -234,7 +292,7 @@ export function SyllabusCoursePage() {
           <NormsList norms={draft.teachingNorms} />
 
           <h3>学习路线（大纲确认后进入版本生成）</h3>
-          <BlueprintList blueprints={draft.versionBlueprints} showStart={false} />
+          <BlueprintList blueprints={draft.versionBlueprints} showStart={false} courseId={courseId} statuses={null} />
 
           <form
             onSubmit={(event) => {
@@ -273,7 +331,7 @@ export function SyllabusCoursePage() {
           <NormsList norms={current.content.teachingNorms} />
 
           <h3>学习路线</h3>
-          <BlueprintList blueprints={current.content.versionBlueprints} showStart />
+          <BlueprintList blueprints={current.content.versionBlueprints} showStart courseId={courseId} statuses={versionStatuses} />
 
           {!locked && (
             <div>

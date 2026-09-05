@@ -267,6 +267,34 @@ describe("LearningService.submitAttempt / completeActivity / completeVersion（s
   });
 });
 
+describe("LearningService.versionStatuses（大纲页解锁数据源）", () => {
+  it("当前大纲逐版本 hasSnapshot/completed；生成与完成各自翻转", async () => {
+    const h = await makeHarness();
+    const before = await h.service.versionStatuses(h.courseId);
+    // makeHarness 种子已生成 v1 快照
+    expect(before.versions.map((entry) => [entry.blueprintId, entry.hasSnapshot, entry.completed])).toEqual([
+      ["v1", true, false],
+      ["v2", false, false],
+      ["v3", false, false]
+    ]);
+    const v1SnapshotId = (await h.service.versionStatuses(h.courseId)).versions[0];
+
+    const { session } = await h.service.startOrResumeSession(h.courseId, "v1", "vs-sess");
+    const view = await h.service.getLearningView(session.sessionId);
+    for (const activity of view.activities) {
+      if (activity.completionRule.type === "required-questions-correct") {
+        for (const binding of activity.questionBindings.filter((entry) => entry.required)) {
+          await h.service.submitAttempt(session.sessionId, binding.bindingId, "c-a");
+        }
+      }
+      await h.service.completeActivity(session.sessionId, activity.id);
+    }
+    await h.service.completeVersion(session.sessionId);
+    const done = await h.service.versionStatuses(h.courseId);
+    expect(done.versions[0]).toMatchObject({ blueprintId: "v1", hasSnapshot: true, completed: true });
+  });
+});
+
 /** 从学习视图推导某题的正确答案（仅测试用：Fake 的正确项固定 c-a / 简答=learningGoal）。 */
 function correctAnswer(view: { questions: Array<{ id: string; type: string; choices?: Array<{ id: string; text: string }>; rubric?: string[] }>, activities: unknown[] }, questionId: string): unknown {
   const question = view.questions.find((entry) => entry.id === questionId)!;

@@ -286,6 +286,26 @@ export class LearningService {
     });
   }
 
+  /** 当前大纲逐版本状态（大纲页「开始/继续/已完成」解锁数据源；S-B 设计包 C.1/裁定 3）。 */
+  async versionStatuses(courseId: string): Promise<{
+    courseId: string;
+    syllabusRevisionId: string;
+    versions: Array<{ blueprintId: string; title: string; hasSnapshot: boolean; completed: boolean }>;
+  }> {
+    const { pointer, blueprints } = await this.requireCurrentRevision(courseId);
+    const syllabusRevisionId = pointer.syllabusRevisionId!;
+    const progress = (await this.deps.learning.readProgress(courseId)) ?? emptyProgress(courseId, syllabusRevisionId);
+    const versions = await Promise.all(
+      blueprints.map(async (blueprint) => ({
+        blueprintId: blueprint.id,
+        title: blueprint.title,
+        hasSnapshot: await this.deps.versions.hasSnapshotAt(courseId, syllabusRevisionId, blueprint.id),
+        completed: progress.completedBlueprintIds.includes(blueprint.id)
+      }))
+    );
+    return { courseId, syllabusRevisionId, versions };
+  }
+
   // ---- 私有 helper ----
 
   private requireOpen(session: LearningSessionRecord): void {

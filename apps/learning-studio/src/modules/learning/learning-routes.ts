@@ -50,6 +50,15 @@ async function guard(reply: { code: (code: number) => { send: (body: unknown) =>
  * POST …/complete-version（服务端推导全部达标）
  */
 export async function registerLearningRoutes(app: FastifyInstance, service: LearningService): Promise<void> {
+  // 当前大纲逐版本状态（大纲页/学习目录「开始/继续/已完成」数据源）
+  app.get("/api/courses/:courseId/versions", async (request, reply) => {
+    return guard(reply, async () => {
+      const courseId = (request.params as Record<string, string>).courseId;
+      if (!ID_CHARSET.test(courseId)) throw new AuthoringError(404, "COURSE_NOT_FOUND");
+      return service.versionStatuses(courseId);
+    });
+  });
+
   app.post("/api/learning/sessions", async (request, reply) => {
     return guard(reply, async () => {
       const { courseId, blueprintId } = courseBody(request);
