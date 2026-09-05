@@ -35,7 +35,7 @@ export interface CourseDraft {
 }
 
 export type AuthoringAction = "create" | "publish" | "rollback";
-export type RuntimeAction = AuthoringAction | "syllabus-activate";
+export type RuntimeAction = AuthoringAction | "syllabus-activate" | "version-generate";
 export type EventPhase = "started" | "completed" | "aborted";
 
 export interface IdempotencyEvent {
