@@ -67,6 +67,37 @@ sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; fo
 - **学习**（`/learn/courses`）：课程卡片、课程详情、版本与 legacy 学习入口、沙箱查看器。
 - **制作**（`/author/courses`）：只读导入报告（摘要 → 按课程分组 → 按代码聚合 → 技术详情折叠）。
 
+## AI 运行时（S-A/S-B）
+
+### 环境变量（AI provider）
+
+| 变量 | 说明 |
+| --- | --- |
+| `LEARNING_STUDIO_AI_BASE_URL` + `LEARNING_STUDIO_AI_MODEL` | 配置后启用真实 AI（OpenAI 兼容 `POST {base}/chat/completions`）；二者缺一 → 大纲/版本生成返回 `503 AI_UNAVAILABLE`，绝不静默回落模板 |
+| `LEARNING_STUDIO_AI_API_KEY` | 可选；以 `Authorization: Bearer` 发送 |
+| `LEARNING_STUDIO_AI_TIMEOUT_MS` | 可选；默认 30000 |
+| `LEARNING_STUDIO_OUTLINE_GENERATOR=fake` / `LEARNING_STUDIO_VERSION_GENERATOR=fake` | 显式开发离线模式（确定性 Fake）；测试经 `buildServer` 注入同等效果 |
+
+SSRF 守卫：AI endpoint 仅允许公网 http/https；固定已验证 IP 直连、拒绝重定向与数字字面量 host。
+
+### 运行时布局
+
+```text
+.learning-studio/
+├── authoring/events.jsonl        # 幂等事件（大纲激活 + 版本生成 attempt），末行截断自动隔离 *.corrupt
+├── authoring/jobs.jsonl          # 生成 Job（append-only，状态机 queued→running→succeeded/failed/recovery-required）
+├── syllabus/<courseId>/          # course.json / draft.json / current.json / rev-N（原子包）
+├── versions/<courseId>/<syl>/<bp>/snap-<id>/.   # 不可变 Version 快照（manifest/content/questions）
+├── learning/sessions|progress/   # LearningSession 与主线进度
+└── quarantine/                   # 损坏/身份不符的包隔离区（保留证据，交运维裁决）
+```
+
+### 启动恢复
+
+每次启动依次执行 authoring → syllabus → generation 三个恢复器：临时目录清理、事件对账
+（激活闭环补 completed；生成 Job queued 续跑、running 按快照/manifest/事件对账为
+succeeded / failed(retryable) / recovery-required+隔离）。损坏状态 fail-closed，不自动改写。
+
 ## 说明
 
 - 课程进度、连续天数、统计等目前**一律不展示**——Slice 1 不保存学习进度。
