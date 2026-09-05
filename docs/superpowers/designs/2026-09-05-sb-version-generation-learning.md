@@ -1,7 +1,7 @@
 # S-B 设计与实施规划 —— Version 内容生成与学习页底座
 
 日期：2026-09-05
-状态：**待确认**（A–D 四部分；确认后按 D 逐任务 TDD 实施，保留 UI 审批暂停点）
+状态：**生效**（A–D 已复核；SB-1..SB-3 已验收；四项决策已落档见文末裁定记录；SB-4 起继续逐任务 TDD，保留 UI 审批暂停点）
 前置：S-A 已验收收口（ec1e6de0）；Task 19–23 维持暂停；术语与流程以 AI-first spec（批准基线 52fefc19）§6/§7/§8/§9/§14 为准。
 
 **硬约束（本轮确认）**：① 不恢复手工编排/地图编辑器/发布记录主线；② 用户只审阅大纲，生成内容过机器质量门后直接进入学习端；③ 术语只用 SyllabusRevision / VersionBlueprint / VersionSnapshot / Activity / ContentBlock / Question·QuestionBinding / LearningSession（spec 中 GeneratedVersionSnapshot 在本切片简称 VersionSnapshot，同一概念）；④ 生成失败不得污染已保存快照，同幂等键重放返回原结果；⑤ MVP 无个性化分支/自适应难度/人工内容编辑器/完整复习系统；⑥ Fake 先行，真实 provider 仅 OpenAI 兼容接口，key 不入仓库不进聊天。
@@ -57,21 +57,25 @@
 存储：`versions/<courseId>/<syllabusRevisionId>/<blueprintId>/snap-<id>/`；`snapshotId = "snap-" + 16 hex`（沿用 S-A id 属性：不透明/不可变/路径安全）。
 
 ```ts
-// shared/version-contracts.ts（要点；zod schema 为单一事实源）
+// shared/version-contracts.ts（要点；zod schema 为单一事实源。
+// v2 修订：manifest 为嵌套结构——schemaVersion 在顶层，spec §7.1 字段 1:1 收进 metadata，
+// 与 syllabus manifest 同构；hasAnySnapshot/hasSnapshotAt 探针以 metadata.snapshotId 为「已提交」标志。）
 interface VersionSnapshotManifest {   // manifest.json
   schemaVersion: 1;
-  snapshotId: string;
-  courseId: string;
-  syllabusRevisionId: string;
-  versionBlueprintId: string;
-  generatorStrategy: string;          // "one-shot-v1" | "fake-v1"
-  generatedAt: string;
+  metadata: {                         // spec §7.1 metadata 字段 1:1
+    snapshotId: string;               // "snap-" + 16 hex（唯一内容读取键，§7.1）
+    courseId: string;
+    syllabusRevisionId: string;
+    versionBlueprintId: string;
+    generatorStrategy: string;        // "one-shot-v1" | "fake-v1"
+    generatedAt: string;
+    validation: { status: "valid"; gateVersion: string; checkedAt: string };
+    summaryForNextVersion: string;
+  };
   /** 最终成功 attempt 的身份（spec §9.2：manifest 绑定成功 attempt，非第一次 started） */
   attempt: { attemptNo: number; eventId: string; key: string; requestHash: string };
-  validation: { status: "valid"; gateVersion: string; checkedAt: string };
   contentSha256: string;              // content.json 实际字节
   questionsSha256: string;            // questions.json 实际字节
-  summaryForNextVersion: string;
 }
 interface VersionSnapshotContent { activities: Activity[] }          // content.json
 interface QuestionSet { questions: Question[] }                      // questions.json（语义独立、随快照留存）
@@ -227,9 +231,19 @@ type QuestionVariant =
 
 每任务：失败测试 → 最小实现 → exit=0 双验证 → 单提交；UI 任务前置三件套确认（C 节已含，逐任务开工前如有增量再补）；不触碰冻结文件与术语禁区（Unit/Lesson/Chapter/Module 零出现）。
 
-## 待确认决策点
+## 决策裁定记录（2026-09-05 复核后落档）
 
-1. **SQLite 延后**（B.5）：单机单学习者 MVP 用文件+锁+幂等保证「至多一个未结束会话」，spec §8.3 的 SQLite 条款挂起至多学习者需求——请确认接受此偏离。
-2. **质量门 MVP 收窄**（B.4）：检查 3 语义级一致性、检查 6 领域规则本切片不实现（gateVersion="sb-mvp-1" 显式标记）——请确认。
-3. **学习端目录提前**（C.1）：原留给 S-C 的「学习端列出 AI 课程」提前到本切片（否则「开始 v1」无入口）——请确认。
-4. **D 的执行方式**：先出全码级 plan 文档（同 S-A 模式，评审后再动码），或按本表逐任务直接 TDD——请选择。
+| # | 决策 | 裁定 | 理由与影响 |
+|---|---|---|---|
+| 1 | 学习记录存储（spec §8.3 SQLite 条款） | **SQLite 延后**：MVP 用文件 `learning/sessions\|progress`（原子写）+ 课程级锁串行化 + 会话创建幂等键，保证「同一（学习者, snapshot, mainline）至多一个未结束会话」不变式 | 单机单学习者 MVP；锁+幂等已足够支撑同一不变式。SQLite 唯一约束在多学习者/并发需求出现时（S-D 复习调度或多人）引入，届时迁移 sessions 目录 |
+| 2 | 质量门范围（spec §9.8） | **MVP 收窄**：gateVersion="sb-mvp-1"，仅确定性检查（1/2/4/5/7 + 检查 3 的载荷级降级）；检查 3 语义级一致性、检查 6 领域规则本切片不实现 | 无人工审核前提下先保证结构与引用强校验；语义/AI 复核随 gateVersion 升级（升级必须换 gateVersion） |
+| 3 | 学习端目录 | **提前到本切片**：`/learn/courses` 列出 AI 课程行（原 S-C 项），否则「开始 v1」无入口 | 学习端目录只读展示 kind:"new" 课程；不影响学习端旧课程 |
+| 4 | D 的执行方式 | **逐任务直接 TDD**（SB-1..SB-3 已按此完成并通过复核） | 每任务失败测试 → 最小实现 → exit=0 双验证 → 单提交；UI 任务前置三件套已含于 C 节 |
+
+以上四项经复核确认「已体现在实现方向中」，本表为正式落档；后续任务（SB-4..）按此执行，再变更需重开裁定。
+
+### 补充裁定（同日）
+
+| # | 事项 | 裁定 |
+|---|---|---|
+| 5 | snapshotId 生成实现分叉 | **统一为 `modules/generation/ids.ts` 的 `newSnapshotId()`**；version-store 的私有副本已删除（SB-4 前完成，非阻塞建议采纳） |
