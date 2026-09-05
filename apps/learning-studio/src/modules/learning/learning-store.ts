@@ -21,6 +21,7 @@ export class LearningStore {
 
   /** 原子写会话（整体读改写在服务层课程级锁内进行）。 */
   async saveSession(record: LearningSessionRecord): Promise<void> {
+    await mkdir(this.sessionsRoot, { recursive: true });
     await atomicWriteJson(this.sessionFile(record.sessionId), record);
   }
 
