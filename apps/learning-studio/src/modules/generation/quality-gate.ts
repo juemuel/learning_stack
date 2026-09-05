@@ -1,0 +1,134 @@
+import { validateSnapshotConsistency, versionSnapshotContentSchema, questionSetSchema, type QuestionSet, type VersionSnapshotContent } from "../../shared/version-contracts.js";
+import type { TeachingNorms, VersionBlueprint } from "../../shared/syllabus-contracts.js";
+
+/** 质量门版本（spec §9.8 / 设计包 B.4）：MVP 确定性七项；检查 3 语义级与检查 6 领域规则显式收窄。 */
+export const QUALITY_GATE_VERSION = "sb-mvp-1";
+
+export type DomainRuleChecker = (snapshot: { content: VersionSnapshotContent; questions: QuestionSet }) => string[];
+
+export interface QualityGateInput {
+  /** 生成器原始输出（gate 自持 zod 校验，不信任上游已解析）。 */
+  content: unknown;
+  questions: unknown;
+  blueprint: VersionBlueprint;
+  teachingNorms: TeachingNorms;
+  summaryForNextVersion: string;
+  /** 检查 5 禁用词表（MVP 默认空表=通过；结构就位，spec §9.8#5）。 */
+  bannedTerms?: string[];
+  /** 检查 6 领域规则注册表（MVP 缺省空=通过；留扩展接口）。 */
+  domainRuleCheckers?: DomainRuleChecker[];
+}
+
+export type QualityGateResult =
+  | { ok: true; gateVersion: string; checkedAt: string; content: VersionSnapshotContent; questions: QuestionSet }
+  | { ok: false; gateVersion: string; errorCode: "SCHEMA_FAILED" | "QUALITY_GATE_FAILED"; issues: string[] };
+
+/** 递归收集快照 JSON 里的全部字符串（检查 4 关键词匹配 / 检查 5 禁用词表用）。 */
+function collectTexts(value: unknown, out: string[] = []): string[] {
+  if (typeof value === "string") out.push(value);
+  else if (Array.isArray(value)) for (const item of value) collectTexts(item, out);
+  else if (value !== null && typeof value === "object") for (const item of Object.values(value)) collectTexts(item, out);
+  return out;
+}
+
+function isBlank(value: string): boolean {
+  return value.trim() === "";
+}
+
+/**
+ * 机器质量门（spec §9.8；MVP 范围 gateVersion="sb-mvp-1"，全部确定性检查）：
+ * 1 Schema 与引用完整性（zod + 一致性校验器）→ SCHEMA_FAILED；
+ * 2 结构关系一致性（required↔rule 题、completionRule↔binding、anchor/question 闭合）；
+ * 3 内容与答案一致性 **MVP 降级**：判定载荷非空白（choices/正确答案/accepted.values），
+ *   语义级启发式与 AI 复核留待后续 gateVersion；
+ * 4 teachingNorms：requiredContentSections 关键词匹配 + 词汇/语法负载上限（弱启发式，已知限制）；
+ * 5 边界禁用词表（MVP 空表=通过）；6 领域规则（MVP 空注册表=通过）；
+ * 7 summaryForNextVersion 非空且 ≤ 上限。
+ */
+export function runQualityGate(input: QualityGateInput): QualityGateResult {
+  const checkedAt = new Date().toISOString();
+  const fail = (errorCode: "SCHEMA_FAILED" | "QUALITY_GATE_FAILED", issues: string[]): QualityGateResult => ({
+    ok: false,
+    gateVersion: QUALITY_GATE_VERSION,
+    errorCode,
+    issues
+  });
+
+  // ---- 检查 1：Schema 与引用完整性 ----
+  const content = versionSnapshotContentSchema.safeParse(input.content);
+  if (!content.success) {
+    return fail("SCHEMA_FAILED", [`content.json schema 校验失败：${content.error.issues.map((issue) => `${issue.path.join(".")}: ${issue.message}`).join("; ")}`]);
+  }
+  const questions = questionSetSchema.safeParse(input.questions);
+  if (!questions.success) {
+    return fail("SCHEMA_FAILED", [`questions.json schema 校验失败：${questions.error.issues.map((issue) => `${issue.path.join(".")}: ${issue.message}`).join("; ")}`]);
+  }
+  const consistencyIssues = validateSnapshotConsistency({ content: content.data, questions: questions.data });
+  if (consistencyIssues.length > 0) return fail("SCHEMA_FAILED", consistencyIssues);
+
+  // ---- 检查 2：结构关系一致性（schema 之外的自洽补充：每 Activity 至少有内容或绑定题）----
+  const issues: string[] = [];
+  for (const activity of content.data.activities) {
+    if (activity.contentBlocks.length === 0 && activity.questionBindings.length === 0) {
+      issues.push(`activity ${activity.id}: 既无内容块也无绑定题`);
+    }
+  }
+
+  // ---- 检查 3（MVP 降级）：rule 题判定载荷非空白 ----
+  for (const question of questions.data.questions) {
+    if (question.type === "single-choice" || question.type === "multiple-choice") {
+      if (question.choices.some((choice) => isBlank(choice.text))) issues.push(`question ${question.id}: choice 文本为空白`);
+    }
+    if (question.type === "short-answer" && question.accepted.values.some((value) => isBlank(value))) {
+      issues.push(`question ${question.id}: accepted.values 含空白值`);
+    }
+  }
+
+  // ---- 检查 4：teachingNorms 满足（弱启发式：关键词匹配；已知限制，spec §9.8#4）----
+  const texts = collectTexts({ activities: content.data.activities }).map((text) => text.toLowerCase());
+  const haystack = texts.join("\n");
+  for (const section of input.teachingNorms.requiredContentSections) {
+    if (!haystack.includes(section.toLowerCase())) {
+      issues.push(`teachingNorms.requiredContentSections 未覆盖：${section}`);
+    }
+  }
+  let vocabularyCount = 0;
+  let grammarCount = 0;
+  for (const activity of content.data.activities) {
+    for (const block of activity.contentBlocks) {
+      if (block.type === "vocabulary-grid") vocabularyCount += block.entries.length;
+      if (block.type === "grammar-pattern") grammarCount += 1;
+    }
+  }
+  if (vocabularyCount > input.teachingNorms.perInteractionLoad.maxNewVocabulary) {
+    issues.push(`teachingNorms 负载超限：新词汇 ${vocabularyCount} > 上限 ${input.teachingNorms.perInteractionLoad.maxNewVocabulary}`);
+  }
+  if (grammarCount > input.teachingNorms.perInteractionLoad.maxGrammarPoints) {
+    issues.push(`teachingNorms 负载超限：语法点 ${grammarCount} > 上限 ${input.teachingNorms.perInteractionLoad.maxGrammarPoints}`);
+  }
+
+  // ---- 检查 5：边界禁用词表（blueprint.boundaries 进 prompt 约束由生成器负责；门内校验词表）----
+  const banned = input.bannedTerms ?? [];
+  if (banned.length > 0) {
+    for (const text of texts) {
+      for (const term of banned) {
+        if (term !== "" && text.toLowerCase().includes(term.toLowerCase())) {
+          issues.push(`边界禁用词命中：${term}`);
+        }
+      }
+    }
+  }
+
+  // ---- 检查 6：高风险领域规则（MVP 空注册表=通过；留接口）----
+  for (const checker of input.domainRuleCheckers ?? []) {
+    issues.push(...checker({ content: content.data, questions: questions.data }));
+  }
+
+  // ---- 检查 7：summary 可生成 ----
+  if (isBlank(input.summaryForNextVersion) || input.summaryForNextVersion.length > 4000) {
+    issues.push("summaryForNextVersion 为空或超长（>4000）");
+  }
+
+  if (issues.length > 0) return fail("QUALITY_GATE_FAILED", issues);
+  return { ok: true, gateVersion: QUALITY_GATE_VERSION, checkedAt, content: content.data, questions: questions.data };
+}
