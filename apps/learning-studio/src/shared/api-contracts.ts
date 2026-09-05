@@ -80,6 +80,7 @@ export type AuthoringErrorCode =
   | "ID_CONFLICT"
   | "RECOVERY_REQUIRED"
   | "SESSION_CONFLICT"
+  | "SESSION_NOT_FOUND"
   | "VERSION_INCOMPLETE"
   | "VERSION_LOCKED";
 
