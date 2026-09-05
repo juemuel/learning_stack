@@ -23,6 +23,9 @@ import { GenerationJobStore } from "../modules/generation/job-store.js";
 import { VersionStore } from "../modules/generation/version-store.js";
 import { createVersionGeneratorFromEnv } from "../modules/generation/version-generator-provider.js";
 import type { VersionGenerationStrategy } from "../modules/generation/version-generator.js";
+import { LearningService } from "../modules/learning/learning-service.js";
+import { registerLearningRoutes } from "../modules/learning/learning-routes.js";
+import { LearningStore } from "../modules/learning/learning-store.js";
 import type { CourseCatalog } from "../shared/api-contracts.js";
 
 export interface BuildServerOptions {
@@ -82,9 +85,16 @@ export async function buildServer(options: BuildServerOptions): Promise<FastifyI
     await authoring.startupRecovery();
     await syllabus.startupRecovery();
     await generation.startupGenerationRecovery();
+    const learning = new LearningService({
+      syllabus: syllabusStore,
+      versions: new VersionStore(join(options.runtimeRoot, "versions"), join(options.runtimeRoot, "quarantine")),
+      learning: new LearningStore(join(options.runtimeRoot, "learning", "sessions"), join(options.runtimeRoot, "learning", "progress")),
+      lock
+    });
     await registerAuthoringRoutes(app, authoring);
     await registerSyllabusRoutes(app, syllabus);
     await registerGenerationRoutes(app, generation);
+    await registerLearningRoutes(app, learning);
     await registerPublishedLearningRoutes(app, { published });
   }
 
