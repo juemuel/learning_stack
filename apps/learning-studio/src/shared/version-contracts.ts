@@ -177,20 +177,39 @@ export const generationAttemptIdentitySchema = z.object({
 
 export type GenerationAttemptIdentity = z.infer<typeof generationAttemptIdentitySchema>;
 
-export const versionSnapshotManifestSchema = z.object({
-  schemaVersion: z.literal(1),
+export const versionSnapshotValidationSchema = z.object({
+  status: z.literal("valid"),
+  gateVersion: z.string().min(1).max(64),
+  checkedAt: z.string().datetime()
+});
+
+export type VersionSnapshotValidation = z.infer<typeof versionSnapshotValidationSchema>;
+
+/** spec §7.1 metadata 字段 1:1（schemaVersion 提升到 manifest 顶层，与 syllabus manifest 同构）。 */
+export const versionSnapshotMetadataSchema = z.object({
   snapshotId: snapshotIdSchema,
   courseId: courseIdSchema,
   syllabusRevisionId: syllabusRevisionIdSchema,
   versionBlueprintId: blueprintIdSchema,
   generatorStrategy: z.string().min(1).max(64),
   generatedAt: z.string().datetime(),
-  /** 最终成功 attempt 的身份（不是第一次 started；崩溃恢复判定证据，spec §9.2/§9.5）。 */
-  attempt: generationAttemptIdentitySchema,
-  validation: z.object({ status: z.literal("valid"), gateVersion: z.string().min(1).max(64), checkedAt: z.string().datetime() }),
-  contentSha256: sha256HexSchema,
-  questionsSha256: sha256HexSchema,
+  validation: versionSnapshotValidationSchema,
   summaryForNextVersion: z.string().min(1).max(4000)
+});
+
+export type VersionSnapshotMetadata = z.infer<typeof versionSnapshotMetadataSchema>;
+
+/**
+ * manifest.json（spec §14.2：metadata + 事件身份 + sha256 完整性）。
+ * metadata.snapshotId 是探针（hasAnySnapshot/hasSnapshotAt）认定的「已提交」标志（spec §7.1）；
+ * attempt 是最终成功 attempt 的身份（spec §9.2：绑成功 attempt，不是第一次 started）。
+ */
+export const versionSnapshotManifestSchema = z.object({
+  schemaVersion: z.literal(1),
+  metadata: versionSnapshotMetadataSchema,
+  attempt: generationAttemptIdentitySchema,
+  contentSha256: sha256HexSchema,
+  questionsSha256: sha256HexSchema
 });
 
 export type VersionSnapshotManifest = z.infer<typeof versionSnapshotManifestSchema>;

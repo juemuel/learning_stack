@@ -12,21 +12,23 @@ import {
 
 // ---- 测试工厂：合法最小快照，按用例覆写制造反例 ----
 
-function makeManifest(overrides: Partial<VersionSnapshotManifest> = {}): VersionSnapshotManifest {
+function makeManifest(overrides: Partial<VersionSnapshotManifest["metadata"]> = {}): VersionSnapshotManifest {
   return {
     schemaVersion: 1,
-    snapshotId: "snap-0123456789abcdef",
-    courseId: "c0123456789abcdef",
-    syllabusRevisionId: "syl-0123456789abcdef",
-    versionBlueprintId: "v1",
-    generatorStrategy: "fake-v1",
-    generatedAt: "2026-09-05T00:00:00.000Z",
+    metadata: {
+      snapshotId: "snap-0123456789abcdef",
+      courseId: "c0123456789abcdef",
+      syllabusRevisionId: "syl-0123456789abcdef",
+      versionBlueprintId: "v1",
+      generatorStrategy: "fake-v1",
+      generatedAt: "2026-09-05T00:00:00.000Z",
+      validation: { status: "valid", gateVersion: "sb-mvp-1", checkedAt: "2026-09-05T00:00:01.000Z" },
+      summaryForNextVersion: "已完成五十音入门。",
+      ...overrides
+    },
     attempt: { attemptNo: 1, eventId: "evt-1", key: "idem-key-1", requestHash: "hash-1" },
-    validation: { status: "valid", gateVersion: "sb-mvp-1", checkedAt: "2026-09-05T00:00:01.000Z" },
     contentSha256: "a".repeat(64),
-    questionsSha256: "b".repeat(64),
-    summaryForNextVersion: "已完成五十音入门。",
-    ...overrides
+    questionsSha256: "b".repeat(64)
   };
 }
 
@@ -115,8 +117,8 @@ describe("version-contracts（SB-1：VersionSnapshot 契约，spec §7）", () =
   it("manifest 反例：snapshotId 形态 / schemaVersion / sha256 / 时间格式 / 蓝图 id 全部拒绝", () => {
     expect(versionSnapshotManifestSchema.safeParse(makeManifest({ snapshotId: "snap-short" })).success).toBe(false);
     expect(versionSnapshotManifestSchema.safeParse(makeManifest({ snapshotId: "abc-0123456789abcdef" })).success).toBe(false);
-    expect(versionSnapshotManifestSchema.safeParse(makeManifest({ schemaVersion: 2 })).success).toBe(false);
-    expect(versionSnapshotManifestSchema.safeParse(makeManifest({ contentSha256: "nothex" })).success).toBe(false);
+    expect(versionSnapshotManifestSchema.safeParse({ ...makeManifest(), schemaVersion: 2 }).success).toBe(false);
+    expect(versionSnapshotManifestSchema.safeParse({ ...makeManifest(), contentSha256: "nothex" }).success).toBe(false);
     expect(versionSnapshotManifestSchema.safeParse(makeManifest({ generatedAt: "2026/09/05" })).success).toBe(false);
     expect(versionSnapshotManifestSchema.safeParse(makeManifest({ versionBlueprintId: "V 1" })).success).toBe(false);
     expect(
