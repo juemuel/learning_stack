@@ -70,7 +70,18 @@ export type AuthoringErrorCode =
   | "COURSE_NOT_FOUND"
   | "SYLLABUS_CHANGED"
   | "SYLLABUS_LOCKED"
-  | "AI_UNAVAILABLE";
+  | "AI_UNAVAILABLE"
+  // S-B：Version 生成与学习（HTTP 语义见设计包 B.7）
+  | "VERSION_NOT_FOUND"
+  | "GENERATION_IN_PROGRESS"
+  | "JOB_NOT_FOUND"
+  | "SCHEMA_FAILED"
+  | "QUALITY_GATE_FAILED"
+  | "ID_CONFLICT"
+  | "RECOVERY_REQUIRED"
+  | "SESSION_CONFLICT"
+  | "VERSION_INCOMPLETE"
+  | "VERSION_LOCKED";
 
 /** Legacy entries reuse the full Slice 1 CourseSummary shape, tagged with source. */
 export type LegacyLearningCourseSummary = CourseSummary & { source: "legacy" };
