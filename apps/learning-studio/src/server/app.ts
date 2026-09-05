@@ -17,6 +17,12 @@ import type { OutlineGenerator } from "../modules/syllabus/outline-generator.js"
 import { registerSyllabusRoutes } from "../modules/syllabus/syllabus-routes.js";
 import { SyllabusService } from "../modules/syllabus/syllabus-service.js";
 import { SyllabusStore } from "../modules/syllabus/syllabus-store.js";
+import { GenerationService } from "../modules/generation/generation-service.js";
+import { registerGenerationRoutes } from "../modules/generation/generation-routes.js";
+import { GenerationJobStore } from "../modules/generation/job-store.js";
+import { VersionStore } from "../modules/generation/version-store.js";
+import { createVersionGeneratorFromEnv } from "../modules/generation/version-generator-provider.js";
+import type { VersionGenerationStrategy } from "../modules/generation/version-generator.js";
 import type { CourseCatalog } from "../shared/api-contracts.js";
 
 export interface BuildServerOptions {
@@ -27,6 +33,8 @@ export interface BuildServerOptions {
   webRoot?: string;
   /** 显式注入大纲生成器（测试/开发）；缺省按环境装配（LEARNING_STUDIO_AI_* / LEARNING_STUDIO_OUTLINE_GENERATOR=fake），未配置 → null（AI_UNAVAILABLE）。 */
   outlineGenerator?: OutlineGenerator | null;
+  /** 显式注入 Version 生成器（测试/开发）；缺省按环境装配（LEARNING_STUDIO_AI_* / LEARNING_STUDIO_VERSION_GENERATOR=fake），未配置 → null（AI_UNAVAILABLE）。 */
+  versionGenerator?: VersionGenerationStrategy | null;
 }
 
 export async function buildServer(options: BuildServerOptions): Promise<FastifyInstance> {
@@ -51,8 +59,9 @@ export async function buildServer(options: BuildServerOptions): Promise<FastifyI
       lock,
       runtimeRoot: options.runtimeRoot
     });
+    const syllabusStore = new SyllabusStore(join(options.runtimeRoot, "syllabus"), join(options.runtimeRoot, "versions"));
     const syllabus = new SyllabusService({
-      store: new SyllabusStore(join(options.runtimeRoot, "syllabus"), join(options.runtimeRoot, "versions")),
+      store: syllabusStore,
       // 正常运行 = 环境装配的真实 provider；未配置 = null（503 AI_UNAVAILABLE，不回落模板）。
       // Fake 只能经本参数显式注入（测试/开发）——v2 BLOCKER 1 修订。
       generator: options.outlineGenerator !== undefined ? options.outlineGenerator : createOutlineGeneratorFromEnv(process.env),
@@ -60,10 +69,22 @@ export async function buildServer(options: BuildServerOptions): Promise<FastifyI
       lock,
       quarantineRoot: join(options.runtimeRoot, "quarantine")
     });
+    const generation = new GenerationService({
+      syllabus: syllabusStore,
+      versions: new VersionStore(join(options.runtimeRoot, "versions"), join(options.runtimeRoot, "quarantine")),
+      jobs: new GenerationJobStore(join(options.runtimeRoot, "authoring", "jobs.jsonl")),
+      events,
+      lock,
+      // 同 outline：正常运行 = 环境装配；未配置 = null；Fake 仅显式注入（测试/开发）。
+      generator: options.versionGenerator !== undefined ? options.versionGenerator : createVersionGeneratorFromEnv(process.env),
+      strategyName: options.versionGenerator === undefined ? "one-shot-v1" : "fake-v1"
+    });
     await authoring.startupRecovery();
     await syllabus.startupRecovery();
+    await generation.startupGenerationRecovery();
     await registerAuthoringRoutes(app, authoring);
     await registerSyllabusRoutes(app, syllabus);
+    await registerGenerationRoutes(app, generation);
     await registerPublishedLearningRoutes(app, { published });
   }
 
