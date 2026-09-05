@@ -8,6 +8,7 @@ import { CreateCourseWizardPage } from "../pages/CreateCourseWizardPage.js";
 import { LegacyLessonPage } from "../pages/LegacyLessonPage.js";
 import { NlSyllabusCreatePage } from "../pages/NlSyllabusCreatePage.js";
 import { SyllabusCoursePage } from "../pages/SyllabusCoursePage.js";
+import { VersionLearningPage } from "../pages/VersionLearningPage.js";
 
 /**
  * Workspace shell: 学习 / 制作. 学习 lists imported courses and opens legacy HTML
@@ -42,6 +43,7 @@ export function App() {
               <Route path="/" element={<Navigate to="/learn/courses" replace />} />
               <Route path="/learn/courses" element={<CourseCatalogPage />} />
               <Route path="/learn/courses/:courseId" element={<CourseDetailPage />} />
+              <Route path="/learn/courses/:courseId/versions/:blueprintId" element={<VersionLearningPage />} />
               <Route path="/learn/courses/:courseId/legacy/:assetId" element={<LegacyLessonPage />} />
               <Route path="/author/courses" element={<AuthoringCoursesPage />} />
               <Route path="/author/courses/new" element={<CreateCourseWizardPage />} />
