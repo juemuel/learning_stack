@@ -231,6 +231,47 @@ type QuestionVariant =
 
 每任务：失败测试 → 最小实现 → exit=0 双验证 → 单提交；UI 任务前置三件套确认（C 节已含，逐任务开工前如有增量再补）；不触碰冻结文件与术语禁区（Unit/Lesson/Chapter/Module 零出现）。
 
+## 附录：生成提示词规范 v2.1（2026-09-06，源自 ai-course-coach skill 对齐）
+
+落地位置：`AiOutlineGenerator.SYSTEM_PROMPT` 与 `OneShotVersionGenerator.SYSTEM_PROMPT`。
+测试以断言锁定关键性质；Fake 路径不受影响（离线确定性照旧）。
+
+### 大纲生成提示词要点
+
+- **版本粒度**：一个版本 = 一个可独立完成的学习单元（约数小时，覆盖 2-4 个章节主题）；
+  完整课程通常 8-20 个版本；学习者按阶段组织时，阶段拆分为更细版本（阶段名作 title 前缀），
+  estimatedStudyTime 以小时/天计。
+- **忠实映射大纲草稿**：学习者贴出详细大纲时，阶段划分与章节要点（含原编号）保留进各版本
+  scope；不得丢弃、合并或重排。
+- **teachingNorms.interactionRules 必须包含的教学动作**（版本内容生成逐条执行）：
+  以故事或实际问题开场 / 一次只呈现一个小代码块或概念块 / 新概念新工具首次出现立即解释 /
+  每个概念后一个小实验 / 示例可运行并解释为什么这么写。
+- **敏感主题边界**：命理/医疗/法律/财务等 → boundaries.safety 含
+  "学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"。
+
+### 版本内容生成提示词要点
+
+- **Activity 粒度** = 一个小教学步骤（一个概念 + 一个示例 + 一个小实验）；title 保留学习者
+  原章节编号。
+- **contentBlocks 按 interactionRules 逐条执行**：故事/问题开场 → 小代码块或概念块 →
+  新 API 首次出现就地解释 → 小实验收尾（验证步骤 + 预期结果 + 一个常见错误）→
+  抽象概念附比喻。
+- **题目设计**：required 至少一道"应用到新例子"；每版本至少一道 self-check 且 rubric
+  覆盖闭卷回忆四关（一分钟复述 / 三要点清单 / 新例应用 / 一个常见错误）；
+  rule 判定题 reviewable: true（复习轨复用，spec §8.4）。
+- **summaryForNextVersion 分段模板**：【核心概念】【关键代码】【实验记录】【常见错误】
+  【回忆检查点】（3 个闭卷问题）——喂下一版本衔接，同时作为未来 S-D 复习卡与间隔复习素材。
+
+### 来源对照（ai-course-coach SKILL.md → 提示词）
+
+| SKILL.md | 落点 |
+|---|---|
+| Teaching Rules 2-5（故事开场/小块呈现/API 即时解释/小实验） | 版本提示词·结构规则 |
+| explain-again（降低抽象/比喻/逐行） | 版本提示词·比喻要求 |
+| Recall gates（复述/三要点/应用/错误意识） | 题目设计规则 + self-check rubric |
+| Summary HTML（common mistakes/recall card/experiment log） | summary 分段模板 |
+| 真实课程版本粒度（10-20 版） | 大纲提示词·版本粒度 |
+
 ## 决策裁定记录（2026-09-05 复核后落档）
 
 | # | 决策 | 裁定 | 理由与影响 |

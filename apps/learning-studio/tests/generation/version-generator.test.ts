@@ -152,6 +152,10 @@ describe("OneShotVersionGenerator（真实 provider 适配）", () => {
 
     const call = gateway.complete.mock.calls[0][0] as { system: string; user: string };
     expect(call.system).toContain("JSON");
+    expect(call.system).toContain("小教学步骤"); // v2.1 粒度规则
+    expect(call.system).toContain("小实验"); // 教学动作规则（skill: one small experiment）
+    expect(call.system).toContain("常见错误"); // recall gate: error awareness
+    expect(call.system).toContain("【回忆检查点】"); // summary 分段模板
     expect(call.user).toContain("平假名基础");
     expect(call.user).toContain("能读能写 46 个平假名");
     expect(call.user).toContain("不提供医疗建议"); // boundaries 进约束
