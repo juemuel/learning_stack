@@ -10,6 +10,7 @@ import { GenerationJobStore } from "../../src/modules/generation/job-store.js";
 import { FakeVersionGenerator } from "../../src/modules/generation/version-generator.js";
 import type { GeneratedVersionPayload, VersionGenerationStrategy, VersionGenerationContext } from "../../src/modules/generation/version-generator.js";
 import { GenerationService } from "../../src/modules/generation/generation-service.js";
+import type { LearningDesignReviewer } from "../../src/modules/syllabus/learning-design-quality-gate.js";
 import { VersionStore } from "../../src/modules/generation/version-store.js";
 import { FakeOutlineGenerator } from "../../src/modules/syllabus/outline-generator.js";
 import { SyllabusService } from "../../src/modules/syllabus/syllabus-service.js";
@@ -77,7 +78,7 @@ interface Harness {
   root: string;
 }
 
-async function makeHarness(options: { generator?: VersionGenerationStrategy | null } = {}): Promise<Harness> {
+async function makeHarness(options: { generator?: VersionGenerationStrategy | null; reviewer?: LearningDesignReviewer | null } = {}): Promise<Harness> {
   const root = await mkdtemp(join(tmpdir(), "gen-svc-"));
   tempRoots.push(root);
   const syllabusStore = new SyllabusStore(join(root, "syllabus"), join(root, "versions"));
@@ -99,7 +100,8 @@ async function makeHarness(options: { generator?: VersionGenerationStrategy | nu
     events,
     lock,
     generator: options.generator === undefined ? new FakeVersionGenerator() : options.generator,
-    strategyName: options.generator === undefined ? "fake-v1" : "stub-v1"
+    strategyName: options.generator === undefined ? "fake-v1" : "stub-v1",
+    reviewer: options.reviewer
   });
   const generated = await syllabusService.generateOutline({ userBrief: "我想学日语五十音和自我介绍" }, "seed-gk");
   const activated = await syllabusService.activate(generated.courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 }, "seed-ak");
@@ -191,6 +193,23 @@ describe("GenerationService.trigger（spec §6.1/§9.5）", () => {
       ])
     );
     deferred.settle();
+  });
+
+  it("Reviewer seam：缺省 deterministic-only；语义审查失败 → Job failed(QUALITY_GATE_FAILED)", async () => {
+    const passing = await makeHarness();
+    expect(passing.service.reviewMode).toBe("deterministic-only");
+
+    const reviewer: LearningDesignReviewer = {
+      review: async () => ({ pass: false, issues: ["案例题组覆盖不足"], suggestions: ["补充第二组案例"] })
+    };
+    const h = await makeHarness({ reviewer });
+    expect(h.service.reviewMode).toBe("ai-augmented");
+    const result = await h.service.trigger(h.courseId, "v1", "gen-review-1");
+    if (result.outcome !== "job") throw new Error("expected job");
+    await waitFor(async () => (await jobStatus(h, result.job.jobId)) === "failed");
+    const job = (await h.jobs.get(result.job.jobId))!;
+    expect(job.status).toBe("failed");
+    expect(job.attempts.at(-1)?.errorCode).toBe("QUALITY_GATE_FAILED");
   });
 
   it("同 key 同体重放 → 返回原 Job；同 key 异体 → 409 IDEMPOTENCY_KEY_REUSED", async () => {

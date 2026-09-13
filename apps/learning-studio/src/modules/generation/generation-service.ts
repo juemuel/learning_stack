@@ -9,6 +9,7 @@ import { AuthoringError } from "../authoring/errors.js";
 import type { EventLog } from "../authoring/event-log.js";
 import { newJobId, type GenerationJobRecord, type GenerationJobStore } from "./job-store.js";
 import { runQualityGate, QUALITY_GATE_VERSION } from "./quality-gate.js";
+import type { LearningDesignReviewer } from "../syllabus/learning-design-quality-gate.js";
 import type { VersionGenerationStrategy, VersionGenerationContext } from "./version-generator.js";
 import type { SyllabusStore } from "../syllabus/syllabus-store.js";
 import type { VersionStore } from "./version-store.js";
@@ -33,6 +34,8 @@ export interface GenerationServiceDeps {
   generator: VersionGenerationStrategy | null;
   /** 写入 manifest.metadata.generatorStrategy（"fake-v1" | "one-shot-v1"）。 */
   strategyName: string;
+  /** 可选语义审查器（spec §8.3 seam）：缺省 null = 仅确定性门，显式可观测。 */
+  reviewer?: LearningDesignReviewer | null;
 }
 
 export type TriggerResult =
@@ -55,6 +58,11 @@ export class GenerationService {
   private readonly executing = new Set<string>();
 
   constructor(readonly deps: GenerationServiceDeps) {}
+
+  /** 语义审查模式诊断（spec §8.3：不得静默假装完成语义审查）。 */
+  get reviewMode(): "deterministic-only" | "ai-augmented" {
+    return this.deps.reviewer ? "ai-augmented" : "deterministic-only";
+  }
 
   async trigger(courseId: string, blueprintId: string, idempotencyKey: string): Promise<TriggerResult> {
     const requestHash = hashRequest({ courseId, blueprintId });
@@ -204,10 +212,22 @@ export class GenerationService {
         questions: payload.questions,
         blueprint,
         teachingNorms: revision.teachingNorms,
+        learningDesign: revision.teachingNorms.learningDesign,
         summaryForNextVersion: payload.summaryForNextVersion,
         bannedTerms: Object.values(blueprint.boundaries).flat()
       });
       if (!gate.ok) throw new AuthoringError(502, gate.errorCode, gate.issues.join("; "));
+
+      // ---- 语义审查 seam（spec §8.3）：未配置 = 确定性门独立生效，显式可观测，绝不假装完成语义审查 ----
+      if (this.deps.reviewer) {
+        const review = await this.deps.reviewer.review({
+          learningDesign: revision.teachingNorms.learningDesign,
+          blueprints: revision.versionBlueprints,
+          content: payload.content,
+          questions: payload.questions
+        });
+        if (!review.pass) throw new AuthoringError(502, "QUALITY_GATE_FAILED", review.issues.join("; "));
+      }
 
       // ---- 最终提交：课程级锁内重核 current 指针（spec §9.2，杜绝迟到提交）----
       const manifest: VersionSnapshotManifest | null = await this.deps.lock.withLock(claimed.courseId, async () => {

@@ -66,6 +66,7 @@ function gate(overrides: Partial<Parameters<typeof runQualityGate>[0]> = {}) {
     questions: makeQuestions(),
     blueprint,
     teachingNorms: norms,
+    learningDesign: norms.learningDesign,
     summaryForNextVersion: "完成了五十音总览。",
     ...overrides
   });
@@ -145,6 +146,30 @@ describe("quality-gate（SB-3：B.4 七项 MVP）", () => {
     });
     expect(result.ok).toBe(false);
     if (!result.ok) expect(result.issues).toContain("domain rule violated: 对话表必须成对");
+  });
+
+  it("检查 0（Contract 门）：契约自身不自洽 → QUALITY_GATE_FAILED 且先于内容检查", () => {
+    const conflicted = {
+      ...norms.learningDesign,
+      contentPolicy: { ...norms.learningDesign.contentPolicy, requiredSections: ["五十音"], excludedSections: ["五十音"] }
+    };
+    const result = gate({ learningDesign: conflicted });
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.errorCode).toBe("QUALITY_GATE_FAILED");
+      expect(result.issues.join(";")).toContain("冲突");
+    }
+  });
+
+  it("检查 5b：excludedSections 文本命中内容 → QUALITY_GATE_FAILED", () => {
+    const result = gate({
+      learningDesign: {
+        ...norms.learningDesign,
+        contentPolicy: { ...norms.learningDesign.contentPolicy, excludedSections: ["字母表"] }
+      }
+    });
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.issues.join(";")).toContain("字母表");
   });
 
   it("检查 7：summary 空白 → QUALITY_GATE_FAILED", () => {

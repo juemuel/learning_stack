@@ -53,6 +53,7 @@ describe("FakeVersionGenerator（确定性，仅测试/显式开发模式）", (
       questions: payload.questions,
       blueprint: BLUEPRINT,
       teachingNorms: NORMS,
+      learningDesign: NORMS.learningDesign,
       summaryForNextVersion: payload.summaryForNextVersion
     });
     expect(result.ok).toBe(true);
@@ -105,6 +106,7 @@ describe("FakeVersionGenerator（确定性，仅测试/显式开发模式）", (
       questions: payload.questions,
       blueprint: BLUEPRINT,
       teachingNorms: caps,
+      learningDesign: caps.learningDesign,
       summaryForNextVersion: payload.summaryForNextVersion
     });
     expect(result.ok).toBe(true);

@@ -1,5 +1,6 @@
 import { validateSnapshotConsistency, versionSnapshotContentSchema, questionSetSchema, type QuestionSet, type VersionSnapshotContent } from "../../shared/version-contracts.js";
-import type { TeachingNorms, VersionBlueprint } from "../../shared/syllabus-contracts.js";
+import type { LearningDesignContract, TeachingNorms, VersionBlueprint } from "../../shared/syllabus-contracts.js";
+import { runLearningDesignQualityGate } from "../syllabus/learning-design-quality-gate.js";
 
 /** 质量门版本（spec §9.8 / 设计包 B.4）：MVP 确定性七项；检查 3 语义级与检查 6 领域规则显式收窄。 */
 export const QUALITY_GATE_VERSION = "sb-mvp-1";
@@ -12,6 +13,8 @@ export interface QualityGateInput {
   questions: unknown;
   blueprint: VersionBlueprint;
   teachingNorms: TeachingNorms;
+  /** 学习设计契约（spec §8.2：先 Contract 门再内容门）。 */
+  learningDesign: LearningDesignContract;
   summaryForNextVersion: string;
   /** 检查 5 禁用词表（MVP 默认空表=通过；结构就位，spec §9.8#5）。 */
   bannedTerms?: string[];
@@ -53,6 +56,14 @@ export function runQualityGate(input: QualityGateInput): QualityGateResult {
     errorCode,
     issues
   });
+
+  // ---- 检查 0：Contract 自洽门（spec §8.2：先契约后内容）----
+  const contractGate = runLearningDesignQualityGate({
+    learningDesign: input.learningDesign,
+    teachingNorms: input.teachingNorms,
+    blueprints: [input.blueprint]
+  });
+  if (!contractGate.ok) return fail("QUALITY_GATE_FAILED", contractGate.issues);
 
   // ---- 检查 1：Schema 与引用完整性 ----
   const content = versionSnapshotContentSchema.safeParse(input.content);
@@ -121,6 +132,24 @@ export function runQualityGate(input: QualityGateInput): QualityGateResult {
       for (const term of banned) {
         if (term !== "" && text.toLowerCase().includes(term.toLowerCase())) {
           issues.push(`边界禁用词命中：${term}`);
+        }
+      }
+    }
+  }
+
+  // ---- 检查 5b：Contract excludedSections —— 内容文本不得出现排除板块文字 ----
+  for (const section of input.learningDesign.contentPolicy.excludedSections) {
+    if (section !== "" && haystack.includes(section.toLowerCase())) {
+      issues.push(`contentPolicy.excludedSections 命中内容文本：${section}`);
+    }
+  }
+
+  // ---- 检查 5c：assessment.relationshipPattern === "activity-end" 时全部绑定须为 activity-end ----
+  if (input.learningDesign.assessment.relationshipPattern === "activity-end") {
+    for (const activity of content.data.activities) {
+      for (const binding of activity.questionBindings) {
+        if (typeof binding.placement !== "string") {
+          issues.push(`binding ${binding.bindingId}：契约声明 activity-end，出现 anchor 挂接`);
         }
       }
     }

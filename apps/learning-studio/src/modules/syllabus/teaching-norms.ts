@@ -109,7 +109,7 @@ function contractFromLegacy(legacy: {
     learningUnit: { label: "版本", rationale: "沿用既有课程结构", expectedScope: "既有课程的版本范围" },
     assessment: {
       purpose: "检验既有课程的阶段学习成果",
-      formats: [],
+      formats: ["single-choice"], // 旧课程无评估形态声明；规则判定的选择题是等价保守默认
       relationshipPattern: "unspecified",
       feedbackMode: "rule"
     },
