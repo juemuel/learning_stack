@@ -2,9 +2,17 @@ import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { createCatalogClient, type CatalogClient } from "../api/catalog-client.js";
 import { createSyllabusClient, type SyllabusClient } from "../api/syllabus-client.js";
+import { createLearningClient, type LearningClient, type VersionStatus } from "../api/learning-client.js";
 import type { AiCourseSummaryRow } from "../../shared/syllabus-contracts.js";
 import { statusLabel } from "../status.js";
 import type { CourseSummary } from "../../shared/api-contracts.js";
+
+/** 已激活课程的学习入口：第一个未完成版本；全部完成或状态不可读 → null（无可学内容）。 */
+function learnEntryHref(courseId: string, statuses: VersionStatus[] | null | undefined): string | null {
+  if (statuses === undefined || statuses === null) return null;
+  const next = statuses.find((entry) => !entry.completed);
+  return next === undefined ? null : `/learn/courses/${courseId}/versions/${next.blueprintId}`;
+}
 
 type CatalogState =
   | { phase: "loading" }
@@ -22,16 +30,31 @@ export function CourseCatalogPage({
   // retrigger the load effect in an infinite loop.
   const [client] = useState<CatalogClient>(() => clientProp ?? createCatalogClient());
   const [syllabus] = useState<SyllabusClient>(() => syllabusProp ?? createSyllabusClient());
+  const [learning] = useState<LearningClient>(() => createLearningClient());
   const [aiCourses, setAiCourses] = useState<AiCourseSummaryRow[] | null>(null);
+  const [entryStatuses, setEntryStatuses] = useState<Record<string, VersionStatus[] | null>>({});
   const [state, setState] = useState<CatalogState>({ phase: "loading" });
 
-  // S-B（裁定 3）：学习端目录列出 AI 课程（kind:"new"），入口为版本学习页
+  // S-B（裁定 3）：学习端目录列出 AI 课程（kind:"new"）。入口分流：草稿 → 制作端大纲页；
+  // 已激活 → 版本学习页（第一个未完成版本，状态源与大纲页一致）；无可学入口 → 行不可点击。
   useEffect(() => {
     let stale = false;
     syllabus
       .listAiCourses()
-      .then((rows) => {
-        if (!stale) setAiCourses(rows);
+      .then(async (rows) => {
+        if (stale) return;
+        setAiCourses(rows);
+        const activated = rows.filter((row) => row.state === "activated");
+        const loaded = await Promise.all(
+          activated.map(async (row) => {
+            try {
+              return [row.courseId, (await learning.versionStatuses(row.courseId)).versions] as const;
+            } catch {
+              return [row.courseId, null] as const;
+            }
+          })
+        );
+        if (!stale) setEntryStatuses(Object.fromEntries(loaded));
       })
       .catch(() => {
         if (!stale) setAiCourses([]);
@@ -39,7 +62,7 @@ export function CourseCatalogPage({
     return () => {
       stale = true;
     };
-  }, [syllabus]);
+  }, [syllabus, learning]);
 
   const load = useCallback(async () => {
     setState({ phase: "loading" });
@@ -62,14 +85,37 @@ export function CourseCatalogPage({
         <div>
           <h2>AI 课程</h2>
           <ul className="course-list">
-            {aiCourses.map((row) => (
-              <li key={row.courseId}>
-                <Link to={`/learn/courses/${row.courseId}`} className="course-card-link">
+            {aiCourses.map((row) => {
+              const href =
+                row.state === "draft"
+                  ? `/author/syllabus/${row.courseId}`
+                  : learnEntryHref(row.courseId, entryStatuses[row.courseId]);
+              const meta =
+                row.state === "draft"
+                  ? "大纲草稿中 · 前往审阅"
+                  : href !== null
+                    ? "开始 / 继续学习"
+                    : "主线已全部完成";
+              const card = (
+                <>
                   <span className="course-title">{row.title}</span>
-                  <span className="course-meta">{row.state === "activated" ? "可开始学习" : "大纲草稿中"}</span>
-                </Link>
-              </li>
-            ))}
+                  <span className="course-meta">{meta}</span>
+                </>
+              );
+              return (
+                <li key={row.courseId}>
+                  {href !== null ? (
+                    <Link to={href} className="course-card-link">
+                      {card}
+                    </Link>
+                  ) : (
+                    <div className="course-card-link course-card-static" aria-disabled="true">
+                      {card}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
       )}
