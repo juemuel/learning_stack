@@ -68,6 +68,12 @@ export interface LearningDesignContract {
   };
 }
 
+/** 用户参考资料（B-1 第二层 / spec 2026-09-14）：只来自请求输入，不引入联网检索。 */
+export interface UserReference {
+  label: string;
+  content: string;
+}
+
 /** course 级教学规范（spec §5.4；2026-09-14 起以 learningDesign 为核心）。 */
 export interface TeachingNorms {
   languageStyle: string;

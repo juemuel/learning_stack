@@ -121,3 +121,11 @@ export function parseSyllabusRevisionContent(raw: unknown): SyllabusRevisionCont
   const parsed = syllabusRevisionContentSchema.safeParse(raw);
   return parsed.success ? parsed.data : null;
 }
+
+// ---- 用户参考资料（B-1 第二层 / spec 2026-09-14：只来自请求输入，有界）----
+
+export const userReferenceSchema = z.object({
+  label: z.string().trim().min(1).max(120),
+  content: z.string().min(1).max(4_000)
+});
+export const userReferencesSchema = z.array(userReferenceSchema).max(4);

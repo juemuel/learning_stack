@@ -52,7 +52,7 @@ teachingNorms 规则：
   "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"。`;
 
 /** 剥掉可能的 markdown 代码围栏后解析 JSON。 */
-function extractJson(content: string): unknown {
+export function extractJson(content: string): unknown {
   const normalized = content.replace(/^\uFEFF/, "").trim();
   const fenced = /```(?:json)?\s*([\s\S]*?)```/i.exec(normalized);
   const raw = (fenced ? fenced[1] : normalized).trim().replace(/^\uFEFF/, "");
