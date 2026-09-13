@@ -76,3 +76,6 @@ app.*.map.json
 
 # 本地私密配置（API key 等）
 frontends/web-components/image-demo-2/02config.js
+**/.env
+**/.env.*
+!**/.env.example

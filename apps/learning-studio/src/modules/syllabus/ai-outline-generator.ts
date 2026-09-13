@@ -21,6 +21,9 @@ const SYSTEM_PROMPT = `你是 learning_stack 的课程大纲设计师。学习�
   ]
 }
 
+输出前自检：顶层必须包含 title、description、teachingNorms、versionBlueprints 四个字段，
+不得包裹在 outline、course 或 data 等其他字段中，也不能省略任何字段。
+
 结构规则：
 - title ≤ 40 字；id 依次为 "v1"、"v2"…（小写 slug，不得重复、微调时不得重排已有路线）。
 - 版本粒度：一个版本 = 一个可独立完成的学习单元（约数小时，覆盖 2-4 个章节主题）。
@@ -50,9 +53,55 @@ teachingNorms 规则：
 
 /** 剥掉可能的 markdown 代码围栏后解析 JSON。 */
 function extractJson(content: string): unknown {
-  const fenced = /```(?:json)?\s*([\s\S]*?)```/.exec(content);
-  const raw = (fenced ? fenced[1] : content).trim();
-  return JSON.parse(raw);
+  const normalized = content.replace(/^\uFEFF/, "").trim();
+  const fenced = /```(?:json)?\s*([\s\S]*?)```/i.exec(normalized);
+  const raw = (fenced ? fenced[1] : normalized).trim().replace(/^\uFEFF/, "");
+  try {
+    return JSON.parse(raw);
+  } catch (directError) {
+    // Some OpenAI-compatible providers add a short preamble or suffix around
+    // the JSON despite the prompt. Recover one balanced object without
+    // relaxing the schema validation that follows this parser.
+    for (let start = raw.indexOf("{"); start >= 0; start = raw.indexOf("{", start + 1)) {
+      let depth = 0;
+      let inString = false;
+      let escaped = false;
+      for (let index = start; index < raw.length; index += 1) {
+        const character = raw[index];
+        if (inString) {
+          if (escaped) escaped = false;
+          else if (character === "\\") escaped = true;
+          else if (character === '"') inString = false;
+          continue;
+        }
+        if (character === '"') {
+          inString = true;
+          continue;
+        }
+        if (character === "{") depth += 1;
+        if (character === "}") {
+          depth -= 1;
+          if (depth === 0) {
+            try {
+              return JSON.parse(raw.slice(start, index + 1));
+            } catch {
+              break;
+            }
+          }
+        }
+      }
+    }
+    throw directError;
+  }
+}
+
+function topLevelShape(value: unknown): string {
+  if (Array.isArray(value)) return "数组";
+  if (value !== null && typeof value === "object") {
+    const keys = Object.keys(value).slice(0, 12);
+    return keys.length > 0 ? keys.join(", ") : "空对象";
+  }
+  return typeof value;
 }
 
 /**
@@ -80,7 +129,10 @@ export class AiOutlineGenerator implements OutlineGenerator {
     const draft = outlineDraftSchema.safeParse(parsed);
     if (!draft.success) {
       const issue = draft.error.issues[0];
-      throw new AIGatewayError("INVALID_RESPONSE", `AI 大纲输出未通过 Schema 校验：${issue?.path.join(".")} ${issue?.message ?? ""}`);
+      throw new AIGatewayError(
+        "INVALID_RESPONSE",
+        `AI 大纲输出未通过 Schema 校验：${issue?.path.join(".")} ${issue?.message ?? ""}（返回字段：${topLevelShape(parsed)}）`
+      );
     }
     return draft.data;
   }

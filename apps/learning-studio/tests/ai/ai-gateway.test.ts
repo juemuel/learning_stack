@@ -94,6 +94,18 @@ describe("aiGatewayConfigFromEnv", () => {
       timeoutMs: 30000
     });
   });
+
+  it("支持显式 api-key 认证模式（Dots）", () => {
+    expect(aiGatewayConfigFromEnv({
+      LEARNING_STUDIO_AI_BASE_URL: "https://public.example.com/v1",
+      LEARNING_STUDIO_AI_MODEL: "dots3-note-prev",
+      LEARNING_STUDIO_AI_API_KEY: "secret",
+      LEARNING_STUDIO_AI_AUTH_HEADER: "api-key"
+    })).toMatchObject({
+      apiKey: "secret",
+      apiKeyHeader: "api-key"
+    });
+  });
 });
 
 describe("HttpAIGateway.complete", () => {
@@ -113,7 +125,7 @@ describe("HttpAIGateway.complete", () => {
     expect(postJson).toHaveBeenCalledTimes(1);
     const options = postJson.mock.calls[0][0];
     expect(options.pinnedAddress).toBe("93.184.216.34"); // 只连接本次校验过的地址
-    expect(`${options.url.origin}${options.url.pathname}`).toBe("https://public.example.com/v1");
+    expect(`${options.url.origin}${options.url.pathname}`).toBe("https://public.example.com/v1/chat/completions");
     expect(options.headers.Authorization).toBe("Bearer sk-1");
     const body = JSON.parse(options.body) as { model: string; messages: Array<{ role: string; content: string }> };
     expect(body.model).toBe("gpt-x");
@@ -121,6 +133,42 @@ describe("HttpAIGateway.complete", () => {
       { role: "system", content: "sys" },
       { role: "user", content: "usr" }
     ]);
+  });
+
+  it("Dots 模式发送 api-key 请求头且不发送 Bearer 头", async () => {
+    const postJson = vi.fn(okPost({ choices: [{ message: { content: "{}" } }] }));
+    const gateway = new HttpAIGateway(
+      { baseUrl: "https://public.example.com/v1", model: "dots3-note-prev", apiKey: "dots-secret", apiKeyHeader: "api-key" },
+      { lookupHost: lookup, postJson }
+    );
+
+    await gateway.complete({ system: "sys", user: "usr" });
+
+    const options = postJson.mock.calls[0][0];
+    expect(options.headers["api-key"]).toBe("dots-secret");
+    expect(options.headers.Authorization).toBeUndefined();
+    expect(`${options.url.origin}${options.url.pathname}`).toBe("https://public.example.com/v1/chat/completions");
+    const body = JSON.parse(options.body) as {
+      stream?: boolean;
+      max_tokens?: number;
+      chat_template_kwargs?: { enable_thinking?: boolean };
+    };
+    expect(body.stream).toBe(false);
+    expect(body.max_tokens).toBeGreaterThanOrEqual(8000);
+    expect(body.chat_template_kwargs?.enable_thinking).toBe(false);
+  });
+
+  it("完整 chat/completions 地址不会重复追加路径", async () => {
+    const postJson = vi.fn(okPost({ choices: [{ message: { content: "{}" } }] }));
+    const gateway = new HttpAIGateway(
+      { baseUrl: "https://public.example.com/v1/chat/completions", model: "dots3-note-prev" },
+      { lookupHost: lookup, postJson }
+    );
+
+    await gateway.complete({ system: "sys", user: "usr" });
+
+    const options = postJson.mock.calls[0][0];
+    expect(options.url.pathname).toBe("/v1/chat/completions");
   });
 
   it("重定向（3xx）一律拒绝跟随", async () => {

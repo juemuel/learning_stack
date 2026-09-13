@@ -80,6 +80,7 @@ describe("AiOutlineGenerator（真实 provider 适配）", () => {
     expect(draft.title).toBe("日语五十音入门");
     const call = gateway.complete.mock.calls[0][0] as { system: string; user: string };
     expect(call.system).toContain("大纲");
+    expect(call.system).toContain("顶层必须包含 title");
     expect(call.user).toContain("我想学日语五十音");
   });
 
@@ -100,6 +101,21 @@ describe("AiOutlineGenerator（真实 provider 适配）", () => {
     const dupIds = { ...VALID_DRAFT, versionBlueprints: [VALID_DRAFT.versionBlueprints[0], { ...VALID_DRAFT.versionBlueprints[1], id: "v1" }] };
     const badSchema = new AiOutlineGenerator(stubGateway(JSON.stringify(dupIds)));
     await expect(badSchema.generate({ userBrief: "x".repeat(10), base: null })).rejects.toMatchObject({ reason: "INVALID_RESPONSE" });
+
+    const missingTitle = new AiOutlineGenerator(stubGateway(JSON.stringify({ description: "only description" })));
+    await expect(missingTitle.generate({ userBrief: "x".repeat(10), base: null })).rejects.toThrow(/返回字段：description/);
+  });
+
+  it("兼容 Dots 在 JSON 前后附带说明文字", async () => {
+    const wrapped = new AiOutlineGenerator(stubGateway(`这是生成结果：\n${JSON.stringify(VALID_DRAFT)}\n以上。`));
+    const draft = await wrapped.generate({ userBrief: "我想学日语五十音", base: null });
+    expect(draft.title).toBe("日语五十音入门");
+  });
+
+  it("兼容大写 JSON 围栏与 BOM", async () => {
+    const fenced = new AiOutlineGenerator(stubGateway(String.fromCharCode(0xfeff) + `\`\`\`JSON\n${JSON.stringify(VALID_DRAFT)}\n\`\`\`\n`));
+    const draft = await fenced.generate({ userBrief: "我想学日语五十音", base: null });
+    expect(draft.title).toBe("日语五十音入门");
   });
 
   it("网关失败原样上抛（服务层映射 AI_UNAVAILABLE，绝无模板回落）", async () => {

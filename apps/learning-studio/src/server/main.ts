@@ -1,10 +1,14 @@
-import { dirname } from "node:path";
+import { existsSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FileCourseCatalog } from "../modules/catalog/file-course-catalog.js";
 import { buildServer } from "./app.js";
-import { loadConfig } from "./config.js";
+import { loadConfig, loadDotEnvFile } from "./config.js";
 
-const config = loadConfig(process.env, dirname(fileURLToPath(import.meta.url)));
+const serverDir = dirname(fileURLToPath(import.meta.url));
+const envPath = [join(serverDir, "../../.env"), join(serverDir, "../../../.env")].find(existsSync);
+if (envPath) loadDotEnvFile(envPath);
+const config = loadConfig(process.env, serverDir);
 
 const app = await buildServer({
   catalog: new FileCourseCatalog(config.dataRoot),

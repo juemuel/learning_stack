@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
+import { loadEnvFile } from "node:process";
 
 export interface AppConfig {
   host: string;
@@ -14,6 +15,15 @@ export class ConfigError extends Error {
   constructor(message: string) {
     super(message);
     this.name = "ConfigError";
+  }
+}
+
+/** Load the app-local .env for the server without overriding explicit process env. */
+export function loadDotEnvFile(path: string): void {
+  try {
+    loadEnvFile(path);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
   }
 }
 

@@ -11,6 +11,8 @@ export interface AIGatewayRequest {
 export interface AIGatewayConfig {
   baseUrl: string;
   apiKey?: string;
+  /** API key header used by the provider. Defaults to OpenAI's Bearer auth. */
+  apiKeyHeader?: "authorization" | "api-key";
   model: string;
   timeoutMs?: number;
 }
@@ -149,12 +151,27 @@ export function aiGatewayConfigFromEnv(env: Record<string, string | undefined>):
   const baseUrl = env.LEARNING_STUDIO_AI_BASE_URL?.trim();
   const model = env.LEARNING_STUDIO_AI_MODEL?.trim();
   if (!baseUrl || !model) return null;
+  const apiKeyHeader = env.LEARNING_STUDIO_AI_AUTH_HEADER?.trim().toLowerCase() === "api-key"
+    ? "api-key"
+    : undefined;
   return {
     baseUrl,
     apiKey: env.LEARNING_STUDIO_AI_API_KEY?.trim() || undefined,
+    ...(apiKeyHeader ? { apiKeyHeader } : {}),
     model,
     timeoutMs: Number(env.LEARNING_STUDIO_AI_TIMEOUT_MS) || 30_000
   };
+}
+
+function completionEndpointUrl(baseUrl: URL): URL {
+  const endpoint = new URL(baseUrl.href);
+  const pathname = endpoint.pathname.replace(/\/+$/, "");
+  if (!pathname.endsWith("/chat/completions")) {
+    endpoint.pathname = `${pathname}/chat/completions`;
+  } else {
+    endpoint.pathname = pathname;
+  }
+  return endpoint;
 }
 
 // ---- OpenAI 兼容 HTTP 网关（固定 IP 直连、拒绝重定向） ----
@@ -217,7 +234,19 @@ export class HttpAIGateway implements AIGateway {
 
   async complete(request: AIGatewayRequest): Promise<string> {
     // ① 校验 + 固定连接地址（此后不再有传输层 DNS 解析 → 无 rebinding/TOCTOU 窗口）
-    const { url, addresses } = await resolvePublicEndpoint(this.config.baseUrl, this.lookupHost);
+    const { url: baseUrl, addresses } = await resolvePublicEndpoint(this.config.baseUrl, this.lookupHost);
+    const url = completionEndpointUrl(baseUrl);
+    const apiKeyHeaders: Record<string, string> = {};
+    if (this.config.apiKey) {
+      if (this.config.apiKeyHeader === "api-key") {
+        apiKeyHeaders["api-key"] = this.config.apiKey;
+      } else {
+        apiKeyHeaders.Authorization = `Bearer ${this.config.apiKey}`;
+      }
+    }
+    const providerBody = this.config.apiKeyHeader === "api-key"
+      ? { stream: false, max_tokens: 12_000, chat_template_kwargs: { enable_thinking: false } }
+      : {};
     let response: { status: number; body: string };
     try {
       response = await this.postJson({
@@ -225,14 +254,15 @@ export class HttpAIGateway implements AIGateway {
         pinnedAddress: addresses[0],
         headers: {
           "Content-Type": "application/json",
-          ...(this.config.apiKey ? { Authorization: `Bearer ${this.config.apiKey}` } : {})
+          ...apiKeyHeaders
         },
         body: JSON.stringify({
           model: this.config.model,
           messages: [
             { role: "system", content: request.system },
             { role: "user", content: request.user }
-          ]
+          ],
+          ...providerBody
         }),
         timeoutMs: this.config.timeoutMs ?? 30_000
       });

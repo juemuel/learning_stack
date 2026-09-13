@@ -74,11 +74,21 @@ sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; fo
 | 变量 | 说明 |
 | --- | --- |
 | `LEARNING_STUDIO_AI_BASE_URL` + `LEARNING_STUDIO_AI_MODEL` | 配置后启用真实 AI（OpenAI 兼容 `POST {base}/chat/completions`）；二者缺一 → 大纲/版本生成返回 `503 AI_UNAVAILABLE`，绝不静默回落模板 |
-| `LEARNING_STUDIO_AI_API_KEY` | 可选；以 `Authorization: Bearer` 发送 |
+| `LEARNING_STUDIO_AI_API_KEY` | 可选；默认以 `Authorization: Bearer` 发送 |
+| `LEARNING_STUDIO_AI_AUTH_HEADER=api-key` | Dots 等 provider 使用 `api-key: <key>` 时设置；省略则使用 Bearer |
 | `LEARNING_STUDIO_AI_TIMEOUT_MS` | 可选；默认 30000 |
 | `LEARNING_STUDIO_OUTLINE_GENERATOR=fake` / `LEARNING_STUDIO_VERSION_GENERATOR=fake` | 显式开发离线模式（确定性 Fake）；测试经 `buildServer` 注入同等效果 |
 
 SSRF 守卫：AI endpoint 仅允许公网 http/https；固定已验证 IP 直连、拒绝重定向与数字字面量 host。
+
+服务端启动时会读取 `apps/learning-studio/.env`（显式进程环境变量优先）。Dots OpenAI 兼容配置示例：
+
+```env
+LEARNING_STUDIO_AI_BASE_URL=https://note3-prev-api.askdiandian.com/v1
+LEARNING_STUDIO_AI_MODEL=dots3-note-prev
+LEARNING_STUDIO_AI_API_KEY=your-key
+LEARNING_STUDIO_AI_AUTH_HEADER=api-key
+```
 
 ### 运行时布局
 
