@@ -76,7 +76,8 @@ export const syllabusRevisionContentSchema = z.object({
   description: z.string().min(1).max(4000),
   userBrief: z.string().min(1).max(4000),
   teachingNorms: teachingNormsSchema,
-  versionBlueprints: versionBlueprintListSchema
+  versionBlueprints: versionBlueprintListSchema,
+  references: userReferencesSchema.optional()
 });
 
 export const activationIdentitySchema = z.object({

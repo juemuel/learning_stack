@@ -100,6 +100,21 @@ describe("SyllabusService.generateOutline", () => {
     ).rejects.toMatchObject({ status: 409, code: "IDEMPOTENCY_KEY_REUSED" });
   });
 
+  it("grounding 连续性：生成(带参考资料) → 激活(draft 删除) → fork 微调仍携带原始参考资料", async () => {
+    const generator = new CapturingGenerator();
+    const { service } = await makeService({ generator });
+    const refs = [{ label: "official-outline", content: "CFA Level II topic outline" }];
+    const generated = await service.generateOutline({ userBrief: "备考", references: refs }, "gen-cont-1");
+
+    // 激活后 draft 被删除（激活流程第 ④ 步）
+    await service.activate(generated.courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 }, "act-cont-1");
+
+    const before = generator.calls.length;
+    await service.fineTune(generated.courseId, { feedback: "请增加案例题", expectedDraftRevision: 0 }, "ft-cont-1");
+    const forkCall = generator.calls[before]!;
+    expect(forkCall.references).toEqual(refs); // fork 自激活修订 → references 不丢失
+  });
+
   it("同 key 不同 brief → IDEMPOTENCY_KEY_REUSED；新 key 建新课程", async () => {
     const { service } = await makeService();
     const first = await service.generateOutline({ userBrief: "我想学日语" }, "gen-key-2");

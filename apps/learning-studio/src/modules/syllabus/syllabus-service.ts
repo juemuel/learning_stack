@@ -230,6 +230,7 @@ export class SyllabusService {
           userBrief: activated.content.userBrief,
           teachingNorms: activated.content.teachingNorms,
           versionBlueprints: activated.content.versionBlueprints,
+          references: activated.content.references ?? [],
           draftRevision: 0,
           updatedAt: new Date().toISOString()
         };
@@ -405,7 +406,8 @@ export class SyllabusService {
         description: draft.description,
         userBrief: draft.userBrief,
         teachingNorms: draft.teachingNorms,
-        versionBlueprints: draft.versionBlueprints
+        versionBlueprints: draft.versionBlueprints,
+        references: draft.references
       };
 
       const startedEvent = await this.deps.events.appendStarted({

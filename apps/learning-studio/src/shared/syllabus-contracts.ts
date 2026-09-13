@@ -114,6 +114,8 @@ export interface SyllabusRevisionContent {
   userBrief: string;
   teachingNorms: TeachingNorms;
   versionBlueprints: VersionBlueprint[];
+  /** 生成该修订时使用的用户参考资料（grounding 连续性：激活后 fork 微调仍可回传；legacy 数据无此字段）。 */
+  references?: UserReference[];
 }
 
 /** 激活身份：rev-N manifest 与 current.json 都记录这组（spec §5.7）。 */
