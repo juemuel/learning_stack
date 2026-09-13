@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { LearningDesignContract } from "../../shared/syllabus-contracts.js";
 import { AIGatewayError, type AIGateway } from "../ai/ai-gateway.js";
-import { extractJson } from "./ai-outline-generator.js";
+import { extractJson } from "../ai/extract-json.js";
 import { formatGroundingForPrompt } from "./grounding.js";
 import type { LearningDesignGenerateInput, LearningDesignGenerator } from "./learning-design-generator.js";
 import { learningDesignContractSchema } from "./teaching-norms.js";

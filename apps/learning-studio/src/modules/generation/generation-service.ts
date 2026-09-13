@@ -194,6 +194,7 @@ export class GenerationService {
       const context: VersionGenerationContext = {
         blueprint,
         teachingNorms: revision.teachingNorms,
+        learningDesign: revision.teachingNorms.learningDesign,
         previousSummaries: await this.collectPreviousSummaries(claimed.courseId, claimed.syllabusRevisionId, revision.versionBlueprints, claimed.blueprintId)
       };
       const payload = await this.deps.generator.generate(context);

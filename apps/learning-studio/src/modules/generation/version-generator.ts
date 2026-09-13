@@ -1,4 +1,4 @@
-import type { TeachingNorms, VersionBlueprint } from "../../shared/syllabus-contracts.js";
+import type { LearningDesignContract, TeachingNorms, VersionBlueprint } from "../../shared/syllabus-contracts.js";
 import { declaredMaximum } from "../syllabus/teaching-norms.js";
 
 /**
@@ -10,8 +10,10 @@ import { declaredMaximum } from "../syllabus/teaching-norms.js";
  */
 export interface VersionGenerationContext {
   blueprint: VersionBlueprint;
-  /** course 级教学规范（spec §5.4）：约束如何教（负载上限、必备板块等），生成器必须满足。 */
+  /** course 级教学规范（spec §5.4）：约束如何教（必备板块、互动规则等），生成器必须满足。 */
   teachingNorms: TeachingNorms;
+  /** 学习设计契约（spec 2026-09-14 §6.3，来自归一化后的 teachingNorms.learningDesign）：活动粒度/评估/负载的唯一权威。 */
+  learningDesign: LearningDesignContract;
   /** 之前版本的内容摘要（spec §9.7 summaryForNextVersion 按序），供跨版本上下文。 */
   previousSummaries: string[];
 }
@@ -49,7 +51,7 @@ function placeholderCount(maximum: number | null | undefined): number {
  */
 export class FakeVersionGenerator implements VersionGenerationStrategy {
   async generate(context: VersionGenerationContext): Promise<GeneratedVersionPayload> {
-    const { blueprint, teachingNorms, previousSummaries } = context;
+    const { blueprint, learningDesign, previousSummaries } = context;
     const id = blueprint.id;
 
     const act1Blocks: unknown[] = [
@@ -60,7 +62,7 @@ export class FakeVersionGenerator implements VersionGenerationStrategy {
         paragraphs: [blueprint.introduction, `学习目标：${blueprint.learningGoal}`, `内容范围：${blueprint.scope}`]
       }
     ];
-    for (const section of teachingNorms.requiredContentSections.slice(0, MAX_SECTION_HEADINGS)) {
+    for (const section of learningDesign.contentPolicy.requiredSections.slice(0, MAX_SECTION_HEADINGS)) {
       act1Blocks.push({ type: "heading", blockId: `${id}-act-1-h-${section.length}-${act1Blocks.length}`, level: 2, text: section });
       act1Blocks.push({
         type: "prose",
@@ -86,7 +88,7 @@ export class FakeVersionGenerator implements VersionGenerationStrategy {
       { type: "prose", blockId: `${id}-act-2-b2`, paragraphs: [`完成以下练习以达成「${blueprint.learningGoal}」。`] }
     ];
     // 负载块仅按 Contract 声明的指标生成（未声明的指标不凭空产生内容，spec 2026-09-14 §8.2#3）
-    const vocabCount = placeholderCount(declaredMaximum(teachingNorms.learningDesign, "vocabulary-entry-count"));
+    const vocabCount = placeholderCount(declaredMaximum(learningDesign, "vocabulary-entry-count"));
     if (vocabCount > 0) {
       act2Blocks.push({
         type: "vocabulary-grid",
@@ -97,7 +99,7 @@ export class FakeVersionGenerator implements VersionGenerationStrategy {
         }))
       });
     }
-    const grammarCount = placeholderCount(declaredMaximum(teachingNorms.learningDesign, "grammar-pattern-count"));
+    const grammarCount = placeholderCount(declaredMaximum(learningDesign, "grammar-pattern-count"));
     if (grammarCount > 0) {
       act2Blocks.push({
         type: "grammar-pattern",

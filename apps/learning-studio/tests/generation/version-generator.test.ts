@@ -36,7 +36,7 @@ function normsWithCaps(maxNewVocabulary: number, maxGrammarPoints: number): Teac
 }
 
 function makeContext(overrides: Partial<VersionGenerationContext> = {}): VersionGenerationContext {
-  return { blueprint: BLUEPRINT, teachingNorms: NORMS, previousSummaries: [], ...overrides };
+  return { blueprint: BLUEPRINT, teachingNorms: NORMS, learningDesign: NORMS.learningDesign, previousSummaries: [], ...overrides };
 }
 
 function stubGateway(content: string): AIGateway & { complete: ReturnType<typeof vi.fn> } {
@@ -96,14 +96,15 @@ describe("FakeVersionGenerator（确定性，仅测试/显式开发模式）", (
   });
 
   it("teachingNorms 负载上限被遵守（maxNewVocabulary=0 / maxGrammarPoints=0 时无对应块）", async () => {
+    const caps = normsWithCaps(0, 0);
     const payload = await generator.generate(
-      makeContext({ teachingNorms: normsWithCaps(0, 0) })
+      makeContext({ teachingNorms: caps, learningDesign: caps.learningDesign })
     );
     const result = runQualityGate({
       content: payload.content,
       questions: payload.questions,
       blueprint: BLUEPRINT,
-      teachingNorms: normsWithCaps(0, 0),
+      teachingNorms: caps,
       summaryForNextVersion: payload.summaryForNextVersion
     });
     expect(result.ok).toBe(true);
@@ -156,24 +157,49 @@ describe("OneShotVersionGenerator（真实 provider 适配）", () => {
     summaryForNextVersion: "本版完成了概念导入。"
   };
 
-  it("prompt 携带 blueprint/norms/boundaries/previousSummaries 与硬性规则（禁术语、无布局）", async () => {
+  it("prompt 携带 Contract/blueprint/norms/boundaries/previousSummaries，且无语言/编程模板污染", async () => {
     const gateway = stubGateway(JSON.stringify(VALID_PAYLOAD));
     const generator = new OneShotVersionGenerator(gateway);
     await generator.generate(makeContext({ previousSummaries: ["前版摘要"] }));
 
     const call = gateway.complete.mock.calls[0][0] as { system: string; user: string };
     expect(call.system).toContain("JSON");
-    expect(call.system).toContain("小教学步骤"); // v2.1 粒度规则
-    expect(call.system).toContain("小实验"); // 教学动作规则（skill: one small experiment）
-    expect(call.system).toContain("常见错误"); // recall gate: error awareness
-    expect(call.system).toContain("【回忆检查点】"); // summary 分段模板
+    expect(call.system).toContain("LearningDesignContract"); // 契约驱动
+    // 学科模板禁令（spec 2026-09-14：不得默认语言/编程教学动作）
+    expect(call.system).not.toContain("小代码块");
+    expect(call.system).not.toContain("小实验");
+    expect(call.system).not.toContain("【回忆检查点】");
+    expect(call.system).not.toContain("Lesson");
     expect(call.user).toContain("平假名基础");
     expect(call.user).toContain("能读能写 46 个平假名");
     expect(call.user).toContain("不提供医疗建议"); // boundaries 进约束
     expect(call.user).toContain("前版摘要");
-    expect(call.user).toContain("Unit"); // 术语禁令进入提示词
-    expect(call.system).not.toContain("Lesson");
+    expect(call.user).toContain('"courseMode"'); // Contract 进入 user payload
     expect(call.user).toContain("不得"); // 布局/内容禁令
+  });
+
+  it("exam-prep 契约排除词汇/语法/代码 → Fake 输出不含对应块（模板污染回归）", async () => {
+    const examNorms: TeachingNorms = {
+      ...NORMS,
+      learningDesign: {
+        ...NORMS.learningDesign,
+        courseMode: "exam-prep",
+        contentPolicy: {
+          requiredSections: ["案例题组"],
+          optionalSections: [],
+          excludedSections: ["代码块", "词汇", "语法"],
+          loadRules: []
+        }
+      },
+      requiredContentSections: ["案例题组"] // 由契约推导（spec §5.2），与 Contract 一致
+    };
+    const payload = await new FakeVersionGenerator().generate(
+      makeContext({ teachingNorms: examNorms, learningDesign: examNorms.learningDesign })
+    );
+    const serialized = JSON.stringify(payload.content);
+    expect(serialized).not.toContain("vocabulary-grid");
+    expect(serialized).not.toContain("grammar-pattern");
+    expect(serialized).not.toContain('"type":"code"');
   });
 
   it("合法 JSON（含代码围栏）解析为 payload；summary 非字符串 → INVALID_RESPONSE", async () => {

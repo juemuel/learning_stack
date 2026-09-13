@@ -158,6 +158,41 @@ describe("GenerationService.trigger（spec §6.1/§9.5）", () => {
     expect(eventLog).toContain('"phase":"completed"');
   });
 
+  it("legacy rev-N（无 learningDesign）→ context.learningDesign 为归一化契约（等价负载规则）", async () => {
+    const deferred = deferredGenerator();
+    const h = await makeHarness({ generator: deferred });
+    // 把 rev-1 content.json 改写为 legacy 形态（模拟历史包；读取边界负责归一化）
+    const pointer = await h.syllabusStore.readCurrentPointer(h.courseId);
+    const revDir = join(h.root, "syllabus", h.courseId, `rev-${pointer.revisionNumber}`);
+    const legacy = {
+      description: "d",
+      userBrief: "我想学日语五十音和自我介绍",
+      teachingNorms: {
+        languageStyle: "简体中文",
+        perInteractionLoad: { maxNewVocabulary: 2, maxGrammarPoints: 1 },
+        interactionRules: [],
+        requiredContentSections: ["概念讲解"]
+      },
+      versionBlueprints: [
+        { id: "v1", title: "t", introduction: "i", learningGoal: "g", scope: "s", estimatedStudyTime: "t", boundaries: { professional: [], safety: [], copyright: [] } }
+      ]
+    };
+    const { writeFile: writeFixture } = await import("node:fs/promises");
+    await writeFixture(join(revDir, "content.json"), JSON.stringify(legacy, null, 2));
+
+    const result = await h.service.trigger(h.courseId, "v1", "gen-legacy-1");
+    if (result.outcome !== "job") throw new Error("expected job");
+    await waitFor(() => deferred.calls.length >= 1);
+    expect(deferred.calls[0]!.learningDesign.courseMode).toBe("legacy-course");
+    expect(deferred.calls[0]!.learningDesign.contentPolicy.loadRules).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ metric: "vocabulary-entry-count", maximum: 2 }),
+        expect.objectContaining({ metric: "grammar-pattern-count", maximum: 1 })
+      ])
+    );
+    deferred.settle();
+  });
+
   it("同 key 同体重放 → 返回原 Job；同 key 异体 → 409 IDEMPOTENCY_KEY_REUSED", async () => {
     const h = await makeHarness();
     const first = await h.service.trigger(h.courseId, "v1", "gen-key-2");
@@ -310,6 +345,7 @@ describe("GenerationService 启动恢复（spec §9.5/设计包 B.6）", () => {
     const payload = await new FakeVersionGenerator().generate({
       blueprint: revision!.content.versionBlueprints[0],
       teachingNorms: revision!.content.teachingNorms,
+      learningDesign: revision!.content.teachingNorms.learningDesign,
       previousSummaries: []
     });
     const manifest = await h.versionStore.writeSnapshotPackage({

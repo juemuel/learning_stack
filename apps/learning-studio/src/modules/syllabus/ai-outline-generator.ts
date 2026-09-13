@@ -1,5 +1,6 @@
 import type { OutlineDraft } from "../../shared/syllabus-contracts.js";
 import { AIGatewayError, type AIGateway } from "../ai/ai-gateway.js";
+import { extractJson } from "../ai/extract-json.js";
 import type { OutlineGenerateInput, OutlineGenerator } from "./outline-generator.js";
 import { AiLearningDesignGenerator } from "./ai-learning-design-generator.js";
 import { formatGroundingForPrompt } from "./grounding.js";
@@ -48,50 +49,6 @@ const SYSTEM_PROMPT = `你是 learning_stack 的课程大纲设计师。学习�
 - 医疗 / 法律 / 财务 / 命理心理等敏感主题：boundaries.safety 必须包含
   "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"。`;
 
-
-/** 剥掉可能的 markdown 代码围栏后解析 JSON。 */
-export function extractJson(content: string): unknown {
-  const normalized = content.replace(/^\uFEFF/, "").trim();
-  const fenced = /```(?:json)?\s*([\s\S]*?)```/i.exec(normalized);
-  const raw = (fenced ? fenced[1] : normalized).trim().replace(/^\uFEFF/, "");
-  try {
-    return JSON.parse(raw);
-  } catch (directError) {
-    // Some OpenAI-compatible providers add a short preamble or suffix around
-    // the JSON despite the prompt. Recover one balanced object without
-    // relaxing the schema validation that follows this parser.
-    for (let start = raw.indexOf("{"); start >= 0; start = raw.indexOf("{", start + 1)) {
-      let depth = 0;
-      let inString = false;
-      let escaped = false;
-      for (let index = start; index < raw.length; index += 1) {
-        const character = raw[index];
-        if (inString) {
-          if (escaped) escaped = false;
-          else if (character === "\\") escaped = true;
-          else if (character === '"') inString = false;
-          continue;
-        }
-        if (character === '"') {
-          inString = true;
-          continue;
-        }
-        if (character === "{") depth += 1;
-        if (character === "}") {
-          depth -= 1;
-          if (depth === 0) {
-            try {
-              return JSON.parse(raw.slice(start, index + 1));
-            } catch {
-              break;
-            }
-          }
-        }
-      }
-    }
-    throw directError;
-  }
-}
 
 function topLevelShape(value: unknown): string {
   if (Array.isArray(value)) return "数组";
