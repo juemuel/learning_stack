@@ -87,8 +87,9 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return (await response.json()) as T;
 }
 
+/** 触发/重试是无 body 的 POST：带 Content-Type 会被 Fastify 当空 JSON 拒收。 */
 function idempotencyHeaders(key: string): Record<string, string> {
-  return { "Idempotency-Key": key, "Content-Type": "application/json" };
+  return { "Idempotency-Key": key };
 }
 
 export interface LearningClient {
@@ -116,7 +117,11 @@ export function createLearningClient(): LearningClient {
     retryGeneration: (courseId, jobId, key) =>
       request(`/api/courses/${esc(courseId)}/generation-jobs/${esc(jobId)}/retry`, { method: "POST", headers: idempotencyHeaders(key) }),
     createSession: (courseId, blueprintId, key) =>
-      request(`/api/learning/sessions`, { method: "POST", headers: idempotencyHeaders(key), body: JSON.stringify({ courseId, blueprintId }) }),
+      request(`/api/learning/sessions`, {
+        method: "POST",
+        headers: { ...idempotencyHeaders(key), "Content-Type": "application/json" },
+        body: JSON.stringify({ courseId, blueprintId })
+      }),
     getLearningView: (sessionId) => request(`/api/learning/sessions/${esc(sessionId)}`),
     completeActivity: (sessionId, activityId) =>
       request(`/api/learning/sessions/${esc(sessionId)}/activities/${esc(activityId)}/complete`, { method: "POST" }),
