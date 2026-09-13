@@ -12,10 +12,10 @@ import type {
 } from "../../shared/syllabus-contracts.js";
 import { atomicWriteJson, readJson, sha256Hex } from "../authoring/fs-utils.js";
 import {
+  parseSyllabusDraft,
+  parseSyllabusRevisionContent,
   syllabusCurrentPointerSchema,
-  syllabusDraftSchema,
-  syllabusManifestSchema,
-  syllabusRevisionContentSchema
+  syllabusManifestSchema
 } from "./syllabus-schema.js";
 
 const REV_DIR_RE = /^rev-\d+$/;
@@ -69,10 +69,8 @@ export class SyllabusStore {
   // ---- draft（未激活工作副本）----
 
   async readDraft(courseId: string): Promise<SyllabusDraft | null> {
-    const draft = await readJson<SyllabusDraft>(this.courseFile(courseId, "draft.json"));
-    if (draft === null) return null;
-    const parsed = syllabusDraftSchema.safeParse(draft);
-    return parsed.success ? parsed.data : null;
+    // 兼容归一化（2026-09-14）：legacy teachingNorms 读取即转 Contract，不写回磁盘
+    return parseSyllabusDraft(await readJson<SyllabusDraft>(this.courseFile(courseId, "draft.json")));
   }
 
   async writeDraft(courseId: string, draft: SyllabusDraft): Promise<void> {
@@ -242,11 +240,10 @@ export class SyllabusStore {
     if (rawManifest === null) return null;
     const manifest = syllabusManifestSchema.safeParse(rawManifest);
     if (!manifest.success) return null;
-    const rawContent = await readJson<SyllabusRevisionContent>(join(dir, "content.json"));
-    if (rawContent === null) return null;
-    const content = syllabusRevisionContentSchema.safeParse(rawContent);
-    if (!content.success) return null;
-    return { manifest: manifest.data, content: content.data };
+    // 兼容归一化（2026-09-14）：rev-N 内容读取即转规范形态，不写回历史包
+    const content = parseSyllabusRevisionContent(await readJson<SyllabusRevisionContent>(join(dir, "content.json")));
+    if (content === null) return null;
+    return { manifest: manifest.data, content };
   }
 
   // ---- 快照探针（S-A 恒 false；供 SYLLABUS_LOCKED 与交错顺序测试注入已提交快照）----

@@ -112,13 +112,27 @@ function BlueprintList({
 }
 
 function NormsList({ norms }: { norms: TeachingNorms }) {
+  const METRIC_LABELS: Record<string, string> = {
+    "vocabulary-entry-count": "新词汇",
+    "grammar-pattern-count": "语法点",
+    "content-block-count": "内容块",
+    "question-count": "题目"
+  };
   return (
     <dl>
       <dt>语言风格</dt>
       <dd>{norms.languageStyle}</dd>
       <dt>单次交互承载</dt>
       <dd>
-        新词汇 ≤ {norms.perInteractionLoad.maxNewVocabulary} 个 / 语法点 ≤ {norms.perInteractionLoad.maxGrammarPoints} 个
+        {norms.learningDesign.contentPolicy.loadRules.length === 0
+          ? "—"
+          : norms.learningDesign.contentPolicy.loadRules
+              .map((rule) =>
+                rule.maximum === null
+                  ? `${METRIC_LABELS[rule.metric] ?? rule.metric}：不限`
+                  : `${METRIC_LABELS[rule.metric] ?? rule.metric} ≤ ${rule.maximum} ${rule.unit}`
+              )
+              .join(" / ")}
       </dd>
       <dt>互动规则</dt>
       <dd>{norms.interactionRules.join("；") || "—"}</dd>

@@ -6,6 +6,7 @@ import type { VersionGenerationStrategy, VersionGenerationContext } from "../../
 import { OneShotVersionGenerator } from "../../src/modules/generation/oneshot-version-generator.js";
 import { createVersionGeneratorFromEnv } from "../../src/modules/generation/version-generator-provider.js";
 import type { TeachingNorms, VersionBlueprint } from "../../src/shared/syllabus-contracts.js";
+import { normalizeTeachingNorms } from "../../src/modules/syllabus/teaching-norms.js";
 
 const BLUEPRINT: VersionBlueprint = {
   id: "v1",
@@ -17,12 +18,22 @@ const BLUEPRINT: VersionBlueprint = {
   boundaries: { professional: [], safety: ["不提供医疗建议"], copyright: [] }
 };
 
-const NORMS: TeachingNorms = {
+const NORMS: TeachingNorms = normalizeTeachingNorms({
   languageStyle: "简体中文讲解，保留假名原文",
   perInteractionLoad: { maxNewVocabulary: 10, maxGrammarPoints: 2 },
   interactionRules: ["先给正文再给练习最后解析"],
   requiredContentSections: ["概念讲解", "示例", "小结"]
-};
+});
+
+/** 负载覆盖夹具：声明指定上限的 legacy 规范（经归一化 → loadRules）。 */
+function normsWithCaps(maxNewVocabulary: number, maxGrammarPoints: number): TeachingNorms {
+  return normalizeTeachingNorms({
+    languageStyle: NORMS.languageStyle,
+    perInteractionLoad: { maxNewVocabulary, maxGrammarPoints },
+    interactionRules: NORMS.interactionRules,
+    requiredContentSections: NORMS.requiredContentSections
+  });
+}
 
 function makeContext(overrides: Partial<VersionGenerationContext> = {}): VersionGenerationContext {
   return { blueprint: BLUEPRINT, teachingNorms: NORMS, previousSummaries: [], ...overrides };
@@ -86,13 +97,13 @@ describe("FakeVersionGenerator（确定性，仅测试/显式开发模式）", (
 
   it("teachingNorms 负载上限被遵守（maxNewVocabulary=0 / maxGrammarPoints=0 时无对应块）", async () => {
     const payload = await generator.generate(
-      makeContext({ teachingNorms: { ...NORMS, perInteractionLoad: { maxNewVocabulary: 0, maxGrammarPoints: 0 } } })
+      makeContext({ teachingNorms: normsWithCaps(0, 0) })
     );
     const result = runQualityGate({
       content: payload.content,
       questions: payload.questions,
       blueprint: BLUEPRINT,
-      teachingNorms: { ...NORMS, perInteractionLoad: { maxNewVocabulary: 0, maxGrammarPoints: 0 } },
+      teachingNorms: normsWithCaps(0, 0),
       summaryForNextVersion: payload.summaryForNextVersion
     });
     expect(result.ok).toBe(true);

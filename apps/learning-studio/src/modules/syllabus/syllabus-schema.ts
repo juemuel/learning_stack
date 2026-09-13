@@ -1,4 +1,8 @@
 import { z } from "zod";
+import { teachingNormsSchema } from "./teaching-norms.js";
+import type { SyllabusDraft, SyllabusRevisionContent } from "../../shared/syllabus-contracts.js";
+
+export { teachingNormsSchema };
 
 /** 与 authoring 的 slug 字符集一致（courseId/versionBlueprint id 共用）。 */
 export const COURSE_ID_RE = /^[a-z0-9][a-z0-9-]*$/;
@@ -36,15 +40,6 @@ export const versionBlueprintListSchema = z
     });
   });
 
-export const teachingNormsSchema = z.object({
-  languageStyle: z.string().min(1).max(200),
-  perInteractionLoad: z.object({
-    maxNewVocabulary: z.number().int().min(0).max(100),
-    maxGrammarPoints: z.number().int().min(0).max(50)
-  }),
-  interactionRules: z.array(z.string().min(1).max(500)),
-  requiredContentSections: z.array(z.string().min(1).max(200))
-});
 
 export const outlineDraftSchema = z.object({
   title: z.string().min(1).max(200),
@@ -114,3 +109,15 @@ export const activateBodySchema = z.object({
   expectedCurrentSyllabusRevisionId: syllabusRevisionIdSchema.nullable(),
   expectedDraftRevision: z.number().int().min(0)
 });
+
+// ---- 读边界兼容解析（Task 1：legacy teachingNorms 读取即归一化，不改写历史文件）----
+
+export function parseSyllabusDraft(raw: unknown): SyllabusDraft | null {
+  const parsed = syllabusDraftSchema.safeParse(raw);
+  return parsed.success ? parsed.data : null;
+}
+
+export function parseSyllabusRevisionContent(raw: unknown): SyllabusRevisionContent | null {
+  const parsed = syllabusRevisionContentSchema.safeParse(raw);
+  return parsed.success ? parsed.data : null;
+}

@@ -13,7 +13,7 @@ const overview = {
   hasSnapshots: false,
   locked: false,
   expectedCurrentSyllabusRevisionId: null,
-  draft: { title: "日语入门", description: "d", teachingNorms: { languageStyle: "简体中文", perInteractionLoad: { maxNewVocabulary: 10, maxGrammarPoints: 2 }, interactionRules: [], requiredContentSections: [] }, versionBlueprints: [], draftRevision: 0, userBrief: "我想学日语" },
+  draft: { title: "日语入门", description: "d", teachingNorms: { languageStyle: "简体中文", learningDesign: { courseMode: "legacy-course", learnerLevel: "l", competencyGoal: "完成学习目标", competencyVerbs: ["完成"], progression: [], learningUnit: { label: "版本", rationale: "r", expectedScope: "s" }, assessment: { purpose: "p", formats: [], relationshipPattern: "unspecified", feedbackMode: "rule" }, contentPolicy: { requiredSections: [], optionalSections: [], excludedSections: [], loadRules: [{ metric: "vocabulary-entry-count", target: "vocabulary-grid.entries", maximum: 10, unit: "entries" }, { metric: "grammar-pattern-count", target: "grammar-pattern", maximum: 2, unit: "blocks" }] }, grounding: { userSources: [], authorityBoundary: "a", freshnessRequirement: "f" } }, interactionRules: [], requiredContentSections: [] }, versionBlueprints: [], draftRevision: 0, userBrief: "我想学日语" },
   current: null
 };
 

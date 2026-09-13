@@ -40,7 +40,17 @@ const DRAFT_OVERVIEW = {
     description: "面向 CFA Level 2 考生的系统性复习课程。",
     teachingNorms: {
       languageStyle: "专业严谨的金融教学语言",
-      perInteractionLoad: { maxNewVocabulary: 10, maxGrammarPoints: 2 },
+      learningDesign: {
+        courseMode: "legacy-course",
+        learnerLevel: "l",
+        competencyGoal: "完成学习目标",
+        competencyVerbs: ["完成"],
+        progression: [],
+        learningUnit: { label: "版本", rationale: "r", expectedScope: "s" },
+        assessment: { purpose: "p", formats: [], relationshipPattern: "unspecified", feedbackMode: "rule" },
+        contentPolicy: { requiredSections: ["例题", "练习", "小结"], optionalSections: [], excludedSections: [], loadRules: [{ metric: "vocabulary-entry-count", target: "vocabulary-grid.entries", maximum: 10, unit: "entries" }, { metric: "grammar-pattern-count", target: "grammar-pattern", maximum: 2, unit: "blocks" }] },
+        grounding: { userSources: [], authorityBoundary: "a", freshnessRequirement: "f" }
+      },
       interactionRules: ["每个概念配一道检测题"],
       requiredContentSections: ["例题", "练习", "小结"]
     },

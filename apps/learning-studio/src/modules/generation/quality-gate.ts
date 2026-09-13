@@ -92,19 +92,26 @@ export function runQualityGate(input: QualityGateInput): QualityGateResult {
       issues.push(`teachingNorms.requiredContentSections 未覆盖：${section}`);
     }
   }
-  let vocabularyCount = 0;
-  let grammarCount = 0;
+  // ---- 检查 4（续）：已声明指标的负载校验（未声明指标不设默认限制，spec 2026-09-14 §8.2#3）----
+  const metricCounts: Record<string, number> = {
+    "vocabulary-entry-count": 0,
+    "grammar-pattern-count": 0,
+    "content-block-count": 0,
+    "question-count": questions.data.questions.length
+  };
   for (const activity of content.data.activities) {
     for (const block of activity.contentBlocks) {
-      if (block.type === "vocabulary-grid") vocabularyCount += block.entries.length;
-      if (block.type === "grammar-pattern") grammarCount += 1;
+      metricCounts["content-block-count"] += 1;
+      if (block.type === "vocabulary-grid") metricCounts["vocabulary-entry-count"] += block.entries.length;
+      if (block.type === "grammar-pattern") metricCounts["grammar-pattern-count"] += 1;
     }
   }
-  if (vocabularyCount > input.teachingNorms.perInteractionLoad.maxNewVocabulary) {
-    issues.push(`teachingNorms 负载超限：新词汇 ${vocabularyCount} > 上限 ${input.teachingNorms.perInteractionLoad.maxNewVocabulary}`);
-  }
-  if (grammarCount > input.teachingNorms.perInteractionLoad.maxGrammarPoints) {
-    issues.push(`teachingNorms 负载超限：语法点 ${grammarCount} > 上限 ${input.teachingNorms.perInteractionLoad.maxGrammarPoints}`);
+  for (const rule of input.teachingNorms.learningDesign.contentPolicy.loadRules) {
+    const actual = metricCounts[rule.metric];
+    if (actual === undefined || rule.maximum === null) continue; // 未知指标不可确定性计数；null = 声明但无上限
+    if (actual > rule.maximum) {
+      issues.push(`teachingNorms 负载超限：${rule.metric} ${actual} > 上限 ${rule.maximum}（${rule.unit}）`);
+    }
   }
 
   // ---- 检查 5：边界禁用词表（blueprint.boundaries 进 prompt 约束由生成器负责；门内校验词表）----

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { QUALITY_GATE_VERSION, runQualityGate } from "../../src/modules/generation/quality-gate.js";
 import type { QuestionSet, VersionSnapshotContent } from "../../src/shared/version-contracts.js";
 import type { TeachingNorms, VersionBlueprint } from "../../src/shared/syllabus-contracts.js";
+import { normalizeTeachingNorms } from "../../src/modules/syllabus/teaching-norms.js";
 
 const blueprint: VersionBlueprint = {
   id: "v1",
@@ -13,12 +14,12 @@ const blueprint: VersionBlueprint = {
   boundaries: { professional: ["不说俚语"], safety: [], copyright: [] }
 };
 
-const norms: TeachingNorms = {
+const norms: TeachingNorms = normalizeTeachingNorms({
   languageStyle: "友好、循序渐进",
   perInteractionLoad: { maxNewVocabulary: 5, maxGrammarPoints: 2 },
   interactionRules: ["每次只引入一个新概念"],
   requiredContentSections: ["五十音"]
-};
+});
 
 function makeContent(): VersionSnapshotContent {
   return {

@@ -1,4 +1,5 @@
 import type { TeachingNorms, VersionBlueprint } from "../../shared/syllabus-contracts.js";
+import { declaredMaximum } from "../syllabus/teaching-norms.js";
 
 /**
  * Version 生成 seam（spec §6.2 VersionGenerationStrategy；S-B 设计包 B/D）。
@@ -32,10 +33,17 @@ export interface VersionGenerationStrategy {
 /** 确定性上限：防止异常长的 sections 列表撑爆占位结构（Fake 自身约束，非质量门）。 */
 const MAX_SECTION_HEADINGS = 8;
 
+/** 负载声明 → 占位块数量：未声明 = 0（不生成）；null（无上限）= 2；数值 = min(2, 上限)。 */
+function placeholderCount(maximum: number | null | undefined): number {
+  if (maximum === undefined) return 0;
+  if (maximum === null) return 2;
+  return Math.min(2, maximum);
+}
+
 /**
  * 确定性离线生成器：固定三段结构（content-read → required-questions-correct →
  * review-checkpoint），内容锚定 blueprint 字段并逐一覆盖 teachingNorms.requiredContentSections
- * （保证质量门检查 4）；负载遵守 perInteractionLoad 上限（为 0 则不产生对应块）。
+ * （保证质量门检查 4）；负载块仅按 Contract 声明的 loadRules 指标生成（上限 0 不产生对应块）。
  * **仅测试与显式开发模式可用**（VERSION_GENERATOR=fake 或 buildServer 注入）；
  * 运行装配绝不回落到它（未配置 provider → null → Job 层受控失败）。
  */
@@ -77,18 +85,20 @@ export class FakeVersionGenerator implements VersionGenerationStrategy {
       { type: "heading", blockId: `${id}-act-2-b1`, level: 2, text: `示例` },
       { type: "prose", blockId: `${id}-act-2-b2`, paragraphs: [`完成以下练习以达成「${blueprint.learningGoal}」。`] }
     ];
-    if (teachingNorms.perInteractionLoad.maxNewVocabulary >= 1) {
-      const count = Math.min(2, teachingNorms.perInteractionLoad.maxNewVocabulary);
+    // 负载块仅按 Contract 声明的指标生成（未声明的指标不凭空产生内容，spec 2026-09-14 §8.2#3）
+    const vocabCount = placeholderCount(declaredMaximum(teachingNorms.learningDesign, "vocabulary-entry-count"));
+    if (vocabCount > 0) {
       act2Blocks.push({
         type: "vocabulary-grid",
         blockId: `${id}-act-2-vocab`,
-        entries: Array.from({ length: count }, (_, index) => ({
+        entries: Array.from({ length: vocabCount }, (_, index) => ({
           term: `${id}-术语${index + 1}`,
           meaning: `「${blueprint.scope}」中的关键术语（占位 ${index + 1}）。`
         }))
       });
     }
-    if (teachingNorms.perInteractionLoad.maxGrammarPoints >= 1) {
+    const grammarCount = placeholderCount(declaredMaximum(teachingNorms.learningDesign, "grammar-pattern-count"));
+    if (grammarCount > 0) {
       act2Blocks.push({
         type: "grammar-pattern",
         blockId: `${id}-act-2-gram`,

@@ -16,7 +16,25 @@ const ACTIVATE_URL = "/api/authoring/courses/cabc/syllabus/activate";
 
 const NORMS: TeachingNorms = {
   languageStyle: "简体中文、口语化、重互动",
-  perInteractionLoad: { maxNewVocabulary: 10, maxGrammarPoints: 2 },
+  learningDesign: {
+    courseMode: "legacy-course",
+    learnerLevel: "既有课程（未声明层级）",
+    competencyGoal: "按既有课程安排完成既定学习目标",
+    competencyVerbs: ["完成"],
+    progression: [],
+    learningUnit: { label: "版本", rationale: "沿用既有课程结构", expectedScope: "既有课程的版本范围" },
+    assessment: { purpose: "检验阶段学习成果", formats: [], relationshipPattern: "unspecified", feedbackMode: "rule" },
+    contentPolicy: {
+      requiredSections: ["例句", "练习", "小结"],
+      optionalSections: [],
+      excludedSections: [],
+      loadRules: [
+        { metric: "vocabulary-entry-count", target: "vocabulary-grid.entries", maximum: 10, unit: "entries" },
+        { metric: "grammar-pattern-count", target: "grammar-pattern", maximum: 2, unit: "blocks" }
+      ]
+    },
+    grounding: { userSources: [], authorityBoundary: "无（历史课程，不追溯）", freshnessRequirement: "无" }
+  },
   interactionRules: ["每课一次对话练习", "及时纠错"],
   requiredContentSections: ["例句", "练习", "小结"]
 };
@@ -136,7 +154,7 @@ describe("课程大纲页（S-11 回归 U1–U9 + S-12 激活/路线页 V1–V8�
     expect(screen.getByText(/状态：待审阅草稿/)).toBeInTheDocument();
     expect(screen.getByText(/你的目标：零基础学五十音与自我介绍/)).toBeInTheDocument();
     expect(screen.getByText("面向零基础学员的日语入门大纲。")).toBeInTheDocument();
-    expect(screen.getByText(/新词汇 ≤ 10 个/)).toBeInTheDocument();
+    expect(screen.getByText(/新词汇 ≤ 10 entries/)).toBeInTheDocument();
     expect(screen.getByText(/每课一次对话练习；及时纠错/)).toBeInTheDocument();
     expect(screen.getByLabelText(/微调反馈/)).toBeInTheDocument();
 

@@ -11,6 +11,7 @@ import { VersionStore } from "../../src/modules/generation/version-store.js";
 import { FakeVersionGenerator } from "../../src/modules/generation/version-generator.js";
 import type { VersionGenerationStrategy, VersionGenerationContext, GeneratedVersionPayload } from "../../src/modules/generation/version-generator.js";
 import { FakeOutlineGenerator } from "../../src/modules/syllabus/outline-generator.js";
+import { normalizeTeachingNorms } from "../../src/modules/syllabus/teaching-norms.js";
 
 const tempRoots: string[] = [];
 afterEach(async () => {
@@ -345,12 +346,12 @@ describe("S-B end-to-end acceptance（设计包 B.8 七场景）", () => {
         estimatedStudyTime: "t",
         boundaries: { professional: [], safety: [], copyright: [] }
       },
-      teachingNorms: {
+      teachingNorms: normalizeTeachingNorms({
         languageStyle: "简体中文",
         perInteractionLoad: { maxNewVocabulary: 10, maxGrammarPoints: 2 },
         interactionRules: [],
         requiredContentSections: []
-      },
+      }),
       previousSummaries: []
     });
     const manifest = await versionStore.writeSnapshotPackage({

@@ -17,10 +17,61 @@ export interface VersionBlueprint {
   boundaries: Boundaries;
 }
 
-/** course 级教学/学科规范（spec §5.4；S-B 生成上下文消费；字段可扩展不做闭合）。 */
+/**
+ * 学习负载规则（spec 2026-09-14 §5.1）：metric/target 为开放字符串（如
+ * "vocabulary-entry-count"/"vocabulary-grid.entries"），maximum 为 null = 不设上限；
+ * 未声明的负载维度不得被默认规则约束。
+ */
+export interface LearningLoadRule {
+  metric: string;
+  target: string;
+  maximum: number | null;
+  unit: string;
+}
+
+/**
+ * 通用学习设计契约（spec 2026-09-14 §5.1）：AI 推导的「如何教」中间契约，
+ * 大纲与 Version 生成共同消费。字段全部是开放字符串/数组——courseMode 只是
+ * 模型对教学模式的解释标签，绝不允许成为服务端分支条件（§4.3）。
+ */
+export interface LearningDesignContract {
+  courseMode: string;
+  learnerLevel: string;
+  competencyGoal: string;
+  competencyVerbs: string[];
+  progression: Array<{
+    stage: string;
+    purpose: string;
+    expectedEvidence: string[];
+  }>;
+  learningUnit: {
+    label: string;
+    rationale: string;
+    expectedScope: string;
+  };
+  assessment: {
+    purpose: string;
+    formats: string[];
+    relationshipPattern: string;
+    feedbackMode: string;
+  };
+  contentPolicy: {
+    requiredSections: string[];
+    optionalSections: string[];
+    excludedSections: string[];
+    loadRules: LearningLoadRule[];
+  };
+  grounding: {
+    userSources: string[];
+    authorityBoundary: string;
+    freshnessRequirement: string;
+  };
+}
+
+/** course 级教学规范（spec §5.4；2026-09-14 起以 learningDesign 为核心）。 */
 export interface TeachingNorms {
   languageStyle: string;
-  perInteractionLoad: { maxNewVocabulary: number; maxGrammarPoints: number };
+  learningDesign: LearningDesignContract;
   interactionRules: string[];
   requiredContentSections: string[];
 }

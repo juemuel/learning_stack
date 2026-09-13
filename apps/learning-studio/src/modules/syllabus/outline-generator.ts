@@ -28,7 +28,31 @@ function titleFromBrief(userBrief: string): string {
 
 const DEFAULT_NORMS: TeachingNorms = {
   languageStyle: "简体中文讲解；术语首次出现给出简短解释",
-  perInteractionLoad: { maxNewVocabulary: 10, maxGrammarPoints: 2 },
+  learningDesign: {
+    courseMode: "generic-course",
+    learnerLevel: "入门",
+    competencyGoal: "完成本课程既定的学习目标",
+    competencyVerbs: ["完成", "运用"],
+    progression: [
+      { stage: "基础", purpose: "建立核心概念", expectedEvidence: ["能复述核心概念"] },
+      { stage: "实践", purpose: "形成操作技能", expectedEvidence: ["能独立完成核心练习"] },
+      { stage: "综合", purpose: "检验综合运用", expectedEvidence: ["能完成综合任务"] }
+    ],
+    learningUnit: { label: "版本", rationale: "一个版本一个可独立完成的学习单元", expectedScope: "2-4 个章节主题" },
+    assessment: {
+      purpose: "检验各版本学习目标达成",
+      formats: [],
+      relationshipPattern: "activity-end",
+      feedbackMode: "rule"
+    },
+    contentPolicy: {
+      requiredSections: ["概念讲解", "示例", "小结"],
+      optionalSections: [],
+      excludedSections: [],
+      loadRules: [] // 通用 Contract 不内置词汇/语法负载（学科负载由 AI 按需推导，2026-09-14 spec）
+    },
+    grounding: { userSources: [], authorityBoundary: "以学习者输入为准", freshnessRequirement: "无" }
+  },
   interactionRules: ["先讲清概念，再给示例", "每个示例附逐步解析", "每段只引入少量新内容，控制单次负载"],
   requiredContentSections: ["概念讲解", "示例", "小结"]
 };
