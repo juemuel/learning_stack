@@ -7,7 +7,7 @@ import { CourseLock } from "../../src/modules/authoring/course-lock.js";
 import { EventLog } from "../../src/modules/authoring/event-log.js";
 import type { OutlineDraft } from "../../src/shared/syllabus-contracts.js";
 import { FakeOutlineGenerator } from "../../src/modules/syllabus/outline-generator.js";
-import type { OutlineGenerator } from "../../src/modules/syllabus/outline-generator.js";
+import type { OutlineGenerateInput, OutlineGenerator } from "../../src/modules/syllabus/outline-generator.js";
 import { SyllabusService } from "../../src/modules/syllabus/syllabus-service.js";
 import { SyllabusStore } from "../../src/modules/syllabus/syllabus-store.js";
 
@@ -31,6 +31,14 @@ async function makeService(options: { generator?: OutlineGenerator | null } = {}
 }
 
 /** 网关失败形态的生成器 stub（AI_UNAVAILABLE 映射用）。 */
+class CapturingGenerator implements OutlineGenerator {
+  readonly calls: OutlineGenerateInput[] = [];
+  async generate(input: OutlineGenerateInput) {
+    this.calls.push(input);
+    return new FakeOutlineGenerator().generate({ userBrief: input.userBrief, base: input.base, feedback: input.feedback });
+  }
+}
+
 class FailingGenerator implements OutlineGenerator {
   async generate(): Promise<OutlineDraft> {
     throw new AIGatewayError("REQUEST_FAILED", "连接超时");
@@ -75,6 +83,21 @@ describe("SyllabusService.generateOutline", () => {
       currentSyllabusRevisionId: null,
       draftRevision: 0
     });
+  });
+
+  it("references 透传给生成器；同 key 异参考资料 → 409；同 key 同参考资料重放幂等", async () => {
+    const generator = new CapturingGenerator();
+    const { service } = await makeService({ generator });
+    const refs = [{ label: "outline", content: "official topics" }];
+    const first = await service.generateOutline({ userBrief: "备考", references: refs }, "gen-ref-1");
+    expect(generator.calls[0]!.references).toEqual(refs);
+
+    const replay = await service.generateOutline({ userBrief: "备考", references: refs }, "gen-ref-1");
+    expect(replay.courseId).toBe(first.courseId);
+
+    await expect(
+      service.generateOutline({ userBrief: "备考", references: [{ label: "outline", content: "DIFFERENT" }] }, "gen-ref-1")
+    ).rejects.toMatchObject({ status: 409, code: "IDEMPOTENCY_KEY_REUSED" });
   });
 
   it("同 key 不同 brief → IDEMPOTENCY_KEY_REUSED；新 key 建新课程", async () => {

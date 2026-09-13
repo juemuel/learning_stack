@@ -4,6 +4,7 @@ import { FakeOutlineGenerator } from "../../src/modules/syllabus/outline-generat
 import { createOutlineGeneratorFromEnv } from "../../src/modules/syllabus/outline-provider.js";
 import { outlineDraftSchema } from "../../src/modules/syllabus/syllabus-schema.js";
 import { AIGatewayError, type AIGateway } from "../../src/modules/ai/ai-gateway.js";
+import type { LearningDesignContract } from "../../src/shared/syllabus-contracts.js";
 
 const VALID_DRAFT = {
   title: "日语五十音入门",
@@ -36,9 +37,41 @@ const VALID_DRAFT = {
   ]
 };
 
-function stubGateway(content: string): AIGateway & { complete: ReturnType<typeof vi.fn> } {
-  return { complete: vi.fn(async () => content) };
+const CONTRACT: LearningDesignContract = {
+  courseMode: "exam-prep",
+  learnerLevel: "中级",
+  competencyGoal: "能分析案例并解释判断依据",
+  competencyVerbs: ["分析", "解释"],
+  progression: [{ stage: "基础", purpose: "建立概念框架", expectedEvidence: ["能复述核心概念"] }],
+  learningUnit: { label: "版本", rationale: "按主题聚合", expectedScope: "2-4 个主题" },
+  assessment: { purpose: "验证能力达成", formats: ["single-choice"], relationshipPattern: "activity-end", feedbackMode: "rule" },
+  contentPolicy: { requiredSections: ["案例题组"], optionalSections: [], excludedSections: ["代码块"], loadRules: [] },
+  grounding: { userSources: [], authorityBoundary: "以学习者提供的资料为准", freshnessRequirement: "无" }
+};
+
+/** 两阶段队列网关：按调用次序返回预置响应并记录请求。 */
+function queueGateway(responses: string[]): AIGateway & { calls: Array<{ system: string; user: string }> } {
+  const calls: Array<{ system: string; user: string }> = [];
+  return {
+    calls,
+    complete: vi.fn(async (request: { system: string; user: string }) => {
+      calls.push(request);
+      const next = responses[calls.length - 1] ?? "{}";
+      return next;
+    })
+  } as unknown as AIGateway & { calls: typeof calls };
 }
+
+/** 第二阶段大纲响应夹具：teachingNorms 为规范形态（内嵌契约）。 */
+const OUTLINE_STAGE_TWO = {
+  ...VALID_DRAFT,
+  teachingNorms: {
+    languageStyle: "简体中文讲解",
+    learningDesign: CONTRACT,
+    interactionRules: ["先讲概念再练习"],
+    requiredContentSections: ["案例题组"]
+  }
+};
 
 describe("FakeOutlineGenerator（仅测试/显式开发模式）", () => {
   const generator = new FakeOutlineGenerator();
@@ -71,50 +104,79 @@ describe("FakeOutlineGenerator（仅测试/显式开发模式）", () => {
   });
 });
 
-describe("AiOutlineGenerator（真实 provider 适配）", () => {
-  it("首次生成：prompt 含 brief；合法 JSON（含代码围栏）解析为 OutlineDraft", async () => {
-    const gateway = stubGateway("```json\n" + JSON.stringify(VALID_DRAFT) + "\n```");
+describe("AiOutlineGenerator（真实 provider 适配，两阶段）", () => {
+  it("两阶段：同一网关先 Contract 后 Outline；契约与分隔参考资料进入第二段 prompt", async () => {
+    const gateway = queueGateway([JSON.stringify(CONTRACT), JSON.stringify(OUTLINE_STAGE_TWO)]);
+    const generator = new AiOutlineGenerator(gateway);
+    const draft = await generator.generate({
+      userBrief: "系统复习一个认证考试",
+      references: [{ label: "outline", content: "official topics" }],
+      base: null
+    });
+
+    expect(draft.teachingNorms.learningDesign.courseMode).toBe("exam-prep");
+    expect(outlineDraftSchema.safeParse(draft).success).toBe(true);
+    expect(gateway.calls).toHaveLength(2);
+    expect(gateway.calls[0]!.user).toContain("系统复习一个认证考试");
+    expect(gateway.calls[0]!.user).toContain("<<<USER_REFERENCE label=outline>>>");
+    expect(gateway.calls[1]!.user).toContain('"courseMode": "exam-prep"');
+    expect(gateway.calls[1]!.user).toContain("<<<USER_REFERENCE label=outline>>>");
+    expect(gateway.calls[1]!.system).toContain("大纲");
+    expect(gateway.calls[1]!.system).toContain("顶层必须包含 title");
+  });
+
+  it("Contract 阶段失败 → 直接失败，零大纲阶段调用（不回落 Fake）", async () => {
+    const gateway = queueGateway(["这不是 JSON", JSON.stringify(OUTLINE_STAGE_TWO)]);
+    await expect(new AiOutlineGenerator(gateway).generate({ userBrief: "学习一个主题", base: null })).rejects.toMatchObject({
+      reason: "INVALID_RESPONSE"
+    });
+    expect(gateway.calls).toHaveLength(1);
+  });
+
+  it("首次生成：合法 JSON（含代码围栏）解析为 OutlineDraft", async () => {
+    const gateway = queueGateway([JSON.stringify(CONTRACT), "```json\n" + JSON.stringify(OUTLINE_STAGE_TWO) + "\n```"]);
     const generator = new AiOutlineGenerator(gateway);
     const draft = await generator.generate({ userBrief: "我想学日语五十音", base: null });
     expect(outlineDraftSchema.safeParse(draft).success).toBe(true);
     expect(draft.title).toBe("日语五十音入门");
-    const call = gateway.complete.mock.calls[0][0] as { system: string; user: string };
-    expect(call.system).toContain("大纲");
-    expect(call.system).toContain("顶层必须包含 title");
-    expect(call.user).toContain("我想学日语五十音");
   });
 
-  it("微调：prompt 携带完整现行大纲 JSON 与反馈（整份再生上下文）", async () => {
-    const gateway = stubGateway(JSON.stringify(VALID_DRAFT));
+  it("微调：现行大纲 JSON 与反馈进入两段 prompt（Contract 阶段携带现行契约）", async () => {
+    const base = OUTLINE_STAGE_TWO;
+    const gateway = queueGateway([JSON.stringify(CONTRACT), JSON.stringify(OUTLINE_STAGE_TWO)]);
     const generator = new AiOutlineGenerator(gateway);
-    await generator.generate({ userBrief: "我想学日语五十音", base: VALID_DRAFT, feedback: "请增加口语练习" });
-    const call = gateway.complete.mock.calls[0][0] as { user: string };
-    expect(call.user).toContain("日语五十音入门"); // 完整大纲进入上下文
-    expect(call.user).toContain("请增加口语练习");
-    expect(call.user).toContain("保留"); // 稳定 id 约定进入提示词
+    await generator.generate({ userBrief: "我想学日语五十音", references: [], base, feedback: "请增加口语练习" });
+    expect(gateway.calls[0]!.user).toContain('"courseMode": "exam-prep"'); // 现行契约进入第一阶段
+    expect(gateway.calls[0]!.user).toContain("请增加口语练习");
+    expect(gateway.calls[1]!.user).toContain("日语五十音入门"); // 完整大纲进入上下文
+    expect(gateway.calls[1]!.user).toContain("请增加口语练习");
+    expect(gateway.calls[1]!.user).toContain("保留"); // 稳定 id 约定进入提示词
   });
 
-  it("非法 JSON / Schema 不符 → AIGatewayError(INVALID_RESPONSE)", async () => {
-    const badJson = new AiOutlineGenerator(stubGateway("这不是 JSON"));
+  it("非法 JSON / Schema 不符（大纲阶段）→ AIGatewayError(INVALID_RESPONSE)", async () => {
+    const badJson = new AiOutlineGenerator(queueGateway([JSON.stringify(CONTRACT), "这不是 JSON"]));
     await expect(badJson.generate({ userBrief: "x".repeat(10), base: null })).rejects.toMatchObject({ reason: "INVALID_RESPONSE" });
 
-    const dupIds = { ...VALID_DRAFT, versionBlueprints: [VALID_DRAFT.versionBlueprints[0], { ...VALID_DRAFT.versionBlueprints[1], id: "v1" }] };
-    const badSchema = new AiOutlineGenerator(stubGateway(JSON.stringify(dupIds)));
+    const dupIds = { ...OUTLINE_STAGE_TWO, versionBlueprints: [OUTLINE_STAGE_TWO.versionBlueprints[0], { ...OUTLINE_STAGE_TWO.versionBlueprints[1], id: "v1" }] };
+    const badSchema = new AiOutlineGenerator(queueGateway([JSON.stringify(CONTRACT), JSON.stringify(dupIds)]));
     await expect(badSchema.generate({ userBrief: "x".repeat(10), base: null })).rejects.toMatchObject({ reason: "INVALID_RESPONSE" });
 
-    const missingTitle = new AiOutlineGenerator(stubGateway(JSON.stringify({ description: "only description" })));
+    const missingTitle = new AiOutlineGenerator(queueGateway([JSON.stringify(CONTRACT), JSON.stringify({ description: "only description" })]));
     await expect(missingTitle.generate({ userBrief: "x".repeat(10), base: null })).rejects.toThrow(/返回字段：description/);
   });
 
   it("兼容 Dots 在 JSON 前后附带说明文字", async () => {
-    const wrapped = new AiOutlineGenerator(stubGateway(`这是生成结果：\n${JSON.stringify(VALID_DRAFT)}\n以上。`));
-    const draft = await wrapped.generate({ userBrief: "我想学日语五十音", base: null });
+    const gateway = queueGateway([JSON.stringify(CONTRACT), `这是生成结果：
+${JSON.stringify(OUTLINE_STAGE_TWO)}
+以上。`]);
+    const draft = await new AiOutlineGenerator(gateway).generate({ userBrief: "我想学日语五十音", base: null });
     expect(draft.title).toBe("日语五十音入门");
   });
 
   it("兼容大写 JSON 围栏与 BOM", async () => {
-    const fenced = new AiOutlineGenerator(stubGateway(String.fromCharCode(0xfeff) + `\`\`\`JSON\n${JSON.stringify(VALID_DRAFT)}\n\`\`\`\n`));
-    const draft = await fenced.generate({ userBrief: "我想学日语五十音", base: null });
+    const fenced = "```JSON\n" + JSON.stringify(OUTLINE_STAGE_TWO) + "\n```";
+    const gateway = queueGateway([JSON.stringify(CONTRACT), String.fromCharCode(0xfeff) + fenced]);
+    const draft = await new AiOutlineGenerator(gateway).generate({ userBrief: "我想学日语五十音", base: null });
     expect(draft.title).toBe("日语五十音入门");
   });
 

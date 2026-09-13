@@ -1,4 +1,4 @@
-import type { OutlineDraft, TeachingNorms } from "../../shared/syllabus-contracts.js";
+import type { OutlineDraft, TeachingNorms, UserReference } from "../../shared/syllabus-contracts.js";
 
 /**
  * 大纲生成 seam（架构决定 #7）。首次生成 base=null；NL 微调携带完整现行大纲
@@ -12,6 +12,8 @@ export interface OutlineGenerateInput {
   base: OutlineDraft | null;
   /** NL 微调反馈（可选）。 */
   feedback?: string;
+  /** 有界用户参考资料（spec 2026-09-14 §6.1：只来自请求输入，经 grounding 边界进入两段 prompt）。 */
+  references?: UserReference[];
 }
 
 export interface OutlineGenerator {

@@ -45,7 +45,10 @@ export async function registerSyllabusRoutes(app: FastifyInstance, service: Syll
     return guard(reply, async () => {
       const parsed = generateOutlineBodySchema.safeParse(request.body);
       if (!parsed.success) throw new AuthoringError(400, "INVALID_DRAFT", "请求体需含 userBrief（1–4000 字）");
-      const result = await service.generateOutline({ userBrief: parsed.data.userBrief }, idempotencyKey(request.headers));
+      const result = await service.generateOutline(
+        { userBrief: parsed.data.userBrief, references: parsed.data.references },
+        idempotencyKey(request.headers)
+      );
       return reply.code(201).send(result);
     });
   });

@@ -11,6 +11,14 @@ export const SYLLABUS_REVISION_ID_RE = /^syl-[a-z0-9]{1,40}$/;
 export const courseIdSchema = z.string().min(1).max(64).regex(COURSE_ID_RE);
 export const syllabusRevisionIdSchema = z.string().regex(SYLLABUS_REVISION_ID_RE);
 
+// ---- 用户参考资料（B-1 第二层 / spec 2026-09-14：只来自请求输入，有界）----
+
+export const userReferenceSchema = z.object({
+  label: z.string().trim().min(1).max(120),
+  content: z.string().min(1).max(4_000)
+});
+export const userReferencesSchema = z.array(userReferenceSchema).max(4);
+
 export const boundariesSchema = z.object({
   professional: z.array(z.string().min(1).max(200)),
   safety: z.array(z.string().min(1).max(200)),
@@ -57,6 +65,8 @@ export const fineTuneRequestStampSchema = z.object({
 export const syllabusDraftSchema = outlineDraftSchema.extend({
   courseId: courseIdSchema,
   userBrief: z.string().min(1).max(4000),
+  // 生成时使用的参考资料（幂等重放比较 + 微调上下文；有界）
+  references: userReferencesSchema.optional(),
   draftRevision: z.number().int().min(0),
   updatedAt: z.string().datetime(),
   lastRequest: fineTuneRequestStampSchema.optional()
@@ -97,7 +107,9 @@ export const syllabusCurrentPointerSchema = z.object({
 });
 
 export const generateOutlineBodySchema = z.object({
-  userBrief: z.string().trim().min(1).max(4000)
+  userBrief: z.string().trim().min(1).max(4000),
+  // 有界用户参考资料（B-1 第二层 / spec 2026-09-14）：超限 → 400，在进入服务前拒绝
+  references: userReferencesSchema.optional()
 });
 
 export const fineTuneBodySchema = z.object({
@@ -121,11 +133,3 @@ export function parseSyllabusRevisionContent(raw: unknown): SyllabusRevisionCont
   const parsed = syllabusRevisionContentSchema.safeParse(raw);
   return parsed.success ? parsed.data : null;
 }
-
-// ---- 用户参考资料（B-1 第二层 / spec 2026-09-14：只来自请求输入，有界）----
-
-export const userReferenceSchema = z.object({
-  label: z.string().trim().min(1).max(120),
-  content: z.string().min(1).max(4_000)
-});
-export const userReferencesSchema = z.array(userReferenceSchema).max(4);

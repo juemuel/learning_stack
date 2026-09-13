@@ -29,6 +29,28 @@ async function generate(app: Awaited<ReturnType<typeof makeApp>>["app"], key: st
 }
 
 describe("syllabus routes", () => {
+  it("generate 携带超过 4 条 references → 400（HTTP 边界有界）", async () => {
+    const { app } = await makeApp();
+    const response = await app.inject({
+      method: "POST",
+      url: "/api/authoring/syllabus/generate",
+      headers: { "idempotency-key": "ref-limit" },
+      payload: { userBrief: "学习主题", references: Array.from({ length: 5 }, (_, index) => ({ label: `r-${index}`, content: "x" })) }
+    });
+    expect(response.statusCode).toBe(400);
+  });
+
+  it("generate 携带合法 references → 201（参考资料随请求进入生成链路）", async () => {
+    const { app } = await makeApp();
+    const response = await app.inject({
+      method: "POST",
+      url: "/api/authoring/syllabus/generate",
+      headers: { "idempotency-key": "ref-ok" },
+      payload: { userBrief: "学习主题", references: [{ label: "outline", content: "official topics" }] }
+    });
+    expect(response.statusCode).toBe(201);
+  });
+
   it("generate 201 + 同 key 幂等重放 + 库行 1 条；缺 key 400", async () => {
     const { app } = await makeApp();
     const res = await generate(app, "g1");

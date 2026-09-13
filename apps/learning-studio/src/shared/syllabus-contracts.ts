@@ -104,6 +104,8 @@ export interface SyllabusDraft extends OutlineDraft {
   updatedAt: string;
   /** 上一次成功写入的微调请求（键 + 体哈希）；用于「写入成功但响应丢失」的同键同体重放。 */
   lastRequest?: FineTuneRequestStamp;
+  /** 生成时使用的用户参考资料（有界；幂等重放比较 + 微调 grounding 上下文）。 */
+  references?: UserReference[];
 }
 
 /** 激活后的 SyllabusRevision 持久化内容（rev-N content.json）。title 属 course，不入 revision。 */

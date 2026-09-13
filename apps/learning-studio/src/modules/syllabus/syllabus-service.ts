@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { mkdir, rename, rm } from "node:fs/promises";
 import { join } from "node:path";
-import type {
+import type { UserReference,
   ActivatedSyllabusDTO,
   ActivationIdentity,
   ActivateSyllabusResult,
@@ -137,17 +137,18 @@ export class SyllabusService {
    * 生成大纲（架构决定 #8）：无 courseId，courseId 由 Idempotency-Key 确定性派生，
    * 重放同 key = 既有 course + draft 直接返回（不发事件、不调生成器）。全程课程级锁内。
    */
-  async generateOutline(input: { userBrief: string }, idempotencyKey: string): Promise<GenerateOutlineResult> {
+  async generateOutline(input: { userBrief: string; references?: UserReference[] }, idempotencyKey: string): Promise<GenerateOutlineResult> {
     const brief = input.userBrief.trim();
     if (brief === "") throw new AuthoringError(400, "INVALID_DRAFT", "userBrief 不能为空");
+    const references = input.references ?? [];
     const courseId = courseIdFromKey(idempotencyKey);
     return this.deps.lock.withLock(courseId, async () => {
       const existing = await this.deps.store.readCourse(courseId);
       if (existing !== null) {
         const draft = await this.deps.store.readDraft(courseId);
         if (draft !== null) {
-          if (draft.userBrief !== brief) {
-            throw new AuthoringError(409, "IDEMPOTENCY_KEY_REUSED", "该 key 已生成过不同 brief 的大纲");
+          if (draft.userBrief !== brief || JSON.stringify(draft.references ?? []) !== JSON.stringify(references)) {
+            throw new AuthoringError(409, "IDEMPOTENCY_KEY_REUSED", "该 key 已生成过不同目标或参考资料的大纲");
           }
           return { courseId, draft: toDraftDTO(draft) };
         }
@@ -157,7 +158,7 @@ export class SyllabusService {
         }
       }
 
-      const outline = await this.runGenerator({ userBrief: brief, base: null });
+      const outline = await this.runGenerator({ userBrief: brief, base: null, references });
       const now = new Date().toISOString();
       if (existing === null) {
         const created = await this.deps.store.createCourse({
@@ -189,6 +190,7 @@ export class SyllabusService {
         teachingNorms: outline.teachingNorms,
         versionBlueprints: outline.versionBlueprints,
         userBrief: brief,
+        references,
         draftRevision: 0,
         updatedAt: now
       };
@@ -250,7 +252,8 @@ export class SyllabusService {
           teachingNorms: draft.teachingNorms,
           versionBlueprints: draft.versionBlueprints
         },
-        feedback: input.feedback
+        feedback: input.feedback,
+        references: draft.references ?? []
       });
       const next: SyllabusDraft = {
         courseId,
