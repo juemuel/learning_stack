@@ -1,7 +1,7 @@
 # Review Track（S-D）设计规范：复习分轨
 
-日期：2026-09-15
-状态：**待设计审批**（MVP 收口后进入；实施前需按惯例走设计包审批）
+日期：2026-09-15（修订 2，2026-09-15：纳入收口评审意见——标记先行 + 启动恢复、锁纪律、结果映射、三项裁定）
+状态：**修订 2 待设计审批**（批准后按 plans/2026-09-15-review-track-plan.md 开工）
 前置规范：[2026-09-03-learning-studio-ai-first-version-runtime-design.md](./2026-09-03-learning-studio-ai-first-version-runtime-design.md)（本规范细化其 §8.4/§8.5，不改变其任何裁定）
 实施计划：[2026-09-15-review-track-plan.md](../plans/2026-09-15-review-track-plan.md)
 
@@ -23,6 +23,7 @@ S-D 交付：**复习任务生成 → 复习 API → 错题/闭卷回忆 UI → 
 - 复习 API：队列查询、开始复习会话、复习作答（服务端判题）、掌握态更新。
 - 错题本与闭卷回忆 UI；`mastered` / `needs-review` 聚合展示。
 - 简单确定性调度（间隔阶梯），无自适应算法。
+- 复习项创建的 **rebuild 标记 + 启动恢复补齐**（§4.1）：一次写盘失败不得永久丢失复习任务。
 
 **范围外**：
 
@@ -86,30 +87,72 @@ interface ReviewSessionRecord {
 ### 3.3 存储（对齐规范 §14 文件布局风格）
 
 ```text
-.learning-studio/review/<courseId>/
-├── items/<itemId>.json      # 每复习项一个文件，原子写（同 LearningStore 模式）
-└── sessions/<reviewSessionId>.json
+.learning-studio/review/
+├── <courseId>/
+│   ├── items/<itemId>.json        # 每复习项一个文件，原子写（同 LearningStore 模式）
+│   └── sessions/<reviewSessionId>.json
+└── rebuild/<courseId>/
+    └── <snapshotId>.json          # 补齐标记（§4.1；意图先行，恢复成功后删除）
 ```
 
 课程级队列 = 扫描 `items/` 全量（MVP 规模下无索引文件；若未来量大再引入聚合索引）。
 
-## 4. 复习任务生成（Version 完成钩子）
+标记内容：`{ courseId, snapshotId, syllabusRevisionId, blueprintId, requestedAt }`。
+其存在本身就是「该快照的复习项集合可能不完整」的证据——恢复器据此补齐。
 
-`LearningService` 完成 Version（现有 complete-version 路径，锁内）后，同一锁内追加：
+## 4. 复习任务生成（Version 完成钩子：标记先行，锁内创建）
 
-1. 读取该会话全部 attempts：`result === "incorrect"` 的题目 → `origin: "wrong-answer"`；
-2. 快照内其余 `reviewable === true` 且尚未有 ReviewItem 的题目 → `origin: "reviewable"`；
-3. 同一 `questionId` 已存在 ReviewItem → 跳过（不重复创建；错题优先于 reviewable 合并）；
-4. `nextReviewAt = 完成时刻`，`status: "pending"`，`passStreak: 0`；
-5. 复习项创建失败**不回滚主线完成**（主线是主事务；复习是派生数据，可由重建工具补齐），
-   但失败要在响应中可观测（服务端日志 + 队列为空时用户可发现）。
+**锁语义（硬约束）**：`CourseLock` 是非重入 mutex（promise-tail 实现，嵌套 `withLock(courseId)`
+必然死锁）。`LearningService.completeVersion` 已在课程锁内执行；钩子 `createReviewItemsFromSession`
+必须是**锁内普通方法，内部不得再调用 `withLock`**。独立的复习端点（队列/会话/作答）在
+completeVersion 之外运行，由 `ReviewService` 各自自带 `withLock`——两类入口不得混用同一约束。
 
-幂等：以 `(courseId, sourceSnapshotId, questionId)` 为自然键去重；complete-version 重放
-（幂等键）不产生重复项。
+执行顺序（意图先行，对齐 events.jsonl 的 started→terminal 模式）：
 
-## 5. 调度（确定性间隔阶梯）
+1. **先落盘 rebuild 标记**（`review/rebuild/<courseId>/<snapshotId>.json`，原子写）——
+   从这一刻起「该快照复习项可能不完整」成为持久事实，无论后续成败都可恢复；
+2. 读取该会话全部 attempts，按 §4.0 映射推导应创建的 ReviewItem 集合：
+   - `result === "incorrect"` 的题目 → `origin: "wrong-answer"`；
+   - 快照内其余 `reviewable === true` 且尚无 ReviewItem 的题目 → `origin: "reviewable"`；
+3. 按 `(courseId, sourceSnapshotId, questionId)` 自然键去重写入（同题已有 ReviewItem → 跳过；
+   complete-version 幂等重放零新增）；
+4. 新建项统一 `status: "pending"`、`passStreak: 0`、`nextReviewAt = 完成时刻`；
+5. **全部项持久化成功后删除标记**；任一项失败则保留标记 + 服务端日志。主线完成
+   **不回滚**（主线是主事务；缺失项由 §4.1 启动恢复补齐）。
 
-`nextReviewAt = 本次判题时刻 + 阶梯[passStreak]`：
+### 4.0 主线 attempt → ReviewItem 的结果映射
+
+`LearningAttemptRecord.result` 是四值枚举，创建期映射如下：
+
+| 主线 result | origin | 新建项 lastResult / passStreak | 说明 |
+|---|---|---|---|
+| `incorrect` | `wrong-answer` | `"gap-found"` / 0 | 唯一进入错题本的来源 |
+| `correct` | `reviewable`（仅 reviewable 题） | `null` / 0 | 主线判对不预支复习通过 |
+| `self-checked` / `recalled` | `reviewable`（仅 reviewable 题） | `null` / 0 | 主线记录未保留自评细分值，MVP 不做二次解读 |
+
+复习提交期（ReviewSession 作答）由 `judgeAnswer` 的四值映射为 pass/gap-found：
+`correct → pass`；`incorrect → gap-found`；`self-checked → 按提交的自评值`；
+`recalled → pass`（自报回忆成功，MVP 无失败通道）。
+
+### 4.1 启动恢复（rebuild 补齐）
+
+`app.ts` 装配序列在 generation 恢复之后追加 review 恢复。对每个 rebuild 标记：
+
+1. 定位该 `(courseId, snapshotId)` 的**已结束** LearningSession（sessions 目录扫描），
+   读其 attempts 与快照 `content.json + questions.json`，按 §4 步骤 2 的同一映射重算
+   期望项集合；
+2. 幂等补齐缺失项（自然键去重——补齐与实时创建共用同一批处理函数）；
+3. 集合完整后删除标记；找不到对应会话或快照不可读 → **保留标记**（fail-closed，
+   与 generation recovery-required 同款：不自动销毁证据，日志告警交人工裁决）；
+4. 标记对应的项已全部存在（重复恢复）→ 直接删标记，零写入。
+
+恢复器与实时创建**共用同一去重键与同一写入口**，二者并发（恢复中用户又完成版本）
+由课程级锁串行化（恢复器按 courseId 逐个 `withLock`）。
+
+## 5. 调度（确定性间隔阶梯；2026-09-15 已裁定）
+
+`nextReviewAt = 本次判题时刻 + 阶梯[passStreak]`（阶梯取值已裁定：1/3/7/14 天，
+mastered 阈值已裁定：连续 3 次判对）：
 
 | passStreak（本次通过后） | 间隔 |
 |---|---|
@@ -133,7 +176,7 @@ interface ReviewSessionRecord {
 | `POST /api/review/sessions` | 创建会话（Idempotency-Key 必带；body: `{ courseId, mode }`）；202 语义同学习会话 |
 | `GET /api/review/sessions/:reviewSessionId` | 会话视图（items + 脱敏题目；**不含正确答案**） |
 | `POST /api/review/sessions/:id/items/:itemId/attempts` | 提交答案；服务端复用 `judgeAnswer` 判定并推进 ReviewItem 状态与 `nextReviewAt` |
-| `GET /api/courses/:courseId/mastery` | 按 VersionBlueprint 聚合的题目掌握分布（供课程页展示） |
+| `GET /api/courses/:courseId/mastery` | 按 VersionBlueprint 聚合的题目掌握分布（供课程页展示）。**已裁定保留独立端点**，不并入 overview，避免 overview 契约膨胀 |
 
 判题复用学习侧 `judgeAnswer`（single/multiple/short-answer 客观判定；self-check 按
 `pass/gap-found` 自评提交，服务端采信但记录自评值）。
@@ -150,6 +193,10 @@ interface ReviewSessionRecord {
 ## 8. 一致性与安全约束
 
 - 复习视图题目一律走 `sanitizeQuestion`（正确答案/accepted 不出服务端）。
+- **锁纪律**：`createReviewItemsFromSession` 只能被已持锁的 completeVersion 调用，
+  内部禁止 `withLock`；独立复习端点各自 `withLock`（§4 硬约束，防非重入锁死锁）。
+- **标记先行**：rebuild 标记写入成功之前，不得创建任何复习项；标记删除只能发生在
+  全部项持久化成功之后（§4/§4.1）。
 - 复习 attempt 校验归属：item 属于该 reviewSession 且 questionId/sourceSnapshotId 一致。
 - 复习不写主线进度；主线 LearningSession 的 attempts 与复习 attempts 分域存储
   （复习 attempt 存 ReviewSession 内，不追加到 LearningSession）。
@@ -164,11 +211,18 @@ interface ReviewSessionRecord {
 4. 掌握状态机：连续 3 次判对 → mastered；任一次判错 → needs-review 且 passStreak 清零；
    `nextReviewAt` 按阶梯推进（时钟注入断言）。
 5. 主线解耦：存在未完成复习项时，主线下一 Version 照常可生成/学习；复习不阻塞、不被阻塞。
-6. 全套测试 + typecheck + build 通过；真实 provider 主链验收不受影响（默认跳过）。
+6. **恢复**：注入「部分项写入失败」故障 → 主线完成仍成功、标记留存；重启（启动恢复）后
+   缺失项幂等补齐、标记删除、无重复项；无会话/快照的孤儿标记保留且告警。
+7. **锁**：createReviewItemsFromSession 源码不出现 `withLock`（静态断言）；
+   completeVersion → 钩子全链回归无死锁（现有套件含该路径）。
+8. 全套测试 + typecheck + build 通过；真实 provider 主链验收不受影响（默认跳过）。
 
-## 10. 待评审事项
+## 10. 裁定记录（2026-09-15）
 
-1. `mastered` 阈值 3 次与阶梯 1/3/7/14 天的取值（来自 legacy reviewModel Day1/3/7 的保守外推，可调）。
-2. 复习项创建失败不回滚主线（§4.5）——是否需要启动对账补齐（类似 generation recovery），
-   还是接受「队列缺失可由用户重新完成 Version 之外的补齐工具」；MVP 建议仅日志。
-3. mastery API 是否并入课程页现有 overview（少一次往返）而非独立端点。
+1. **mastered 阈值 = 连续 3 次判对；间隔阶梯 = 1/3/7/14 天封顶**（自 legacy reviewModel
+   Day1/3/7 保守外推）。后续调参只改 `scheduler.ts` 常量，不改结构。
+2. **复习项创建失败**：主线完成不回滚；rebuild 标记先行落盘，启动恢复按自然键幂等补齐
+   （§4.1）——不允许「仅日志、无恢复」的原方案。
+3. **mastery 保留独立端点** `GET /api/courses/:courseId/mastery`，不并入 overview。
+
+无其余待评审事项；修订后版本为批准基线。
