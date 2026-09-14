@@ -18,10 +18,10 @@
 - 覆盖检查 / 自动修订 —— SB-3 质量门 + 有限重试。
 - 教学负载错配 —— teachingNorms 随大纲草稿呈现，用户可改；后续可做"考试类课程负载默认值"的提示词小改进（属 prompt 级，随相关切片顺带）。
 
-### 第二层：独立小切片（待规划，不进 S-B）
+### 第二层（2026-09-14 更新：由 Generic Learning Design Contract 实现并收编）
 
-- **用户补充资料注入**：大纲生成时允许用户粘贴参考文本/URL（如官方 Topic Outline 摘要），服务端注入生成上下文。零新外部依赖、无联网、无网页 prompt-injection 攻击面；资料是输入不是审核对象，符合 spec §6#2。
-- **课程画像级 teachingNorms 默认模板**：考试类 / 语言类 / 技能类各一套默认负载与 requiredContentSections 建议骨架，生成时作为先验注入。
+- **用户补充资料注入**：已随 [2026-09-14-generic-learning-design-contract-design.md](specs/2026-09-14-generic-learning-design-contract-design.md) 实施——大纲生成请求接受有界参考资料（至多 4 条、每条 4,000 字符、prompt 资料总量 12,000 字符、显式分隔标记），经 grounding 边界注入两段 prompt；不引入联网与新外部依赖。
+- **课程画像级 teachingNorms 默认模板**：**撤销**（由该规范取代）——课程模式/负载/评估形态改由 AI 推导的 LearningDesignContract 承载，服务不内置任何学科默认模板；旧 perInteractionLoad 仅在读取边界等价归一化为 loadRules。
 
 ### 第三层：联网检索层（驳回至本条目；实施前必须重新走 spec 修订 + 设计包 + 审批）
 

@@ -79,6 +79,18 @@ sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; fo
 | `LEARNING_STUDIO_AI_TIMEOUT_MS` | 可选；默认 30000 |
 | `LEARNING_STUDIO_OUTLINE_GENERATOR=fake` / `LEARNING_STUDIO_VERSION_GENERATOR=fake` | 显式开发离线模式（确定性 Fake）；测试经 `buildServer` 注入同等效果 |
 
+### 大纲/版本生成的 AI 请求计量（Generic Learning Design Contract，2026-09-14）
+
+- **初次大纲生成按两次 AI provider 请求计量**：先推导 LearningDesignContract（学习设计契约），
+  再生成含该契约的完整大纲；两阶段共享同一 provider 与 RPM/并发预算。大纲微调同样先
+  重新推导契约再整份再生。
+- **Contract 阶段失败时不调用大纲阶段**：整体按受控失败处理（503/502 语义不变），绝不回落模板。
+- **用户参考资料（可选，只来自请求输入）**：至多 4 条、每条内容 4,000 字符、进入 prompt 的
+  资料总量 12,000 字符，以显式分隔标记包裹；参考资料参与幂等请求指纹。
+- **语义审查（LearningDesignReviewer）当前未配置**：内容生成只经过确定性质量门
+  （Schema/引用闭合 + 契约自洽 + 声明负载上限），服务以 `reviewMode` 显式暴露
+  "deterministic-only"，不假装完成语义审查。
+
 SSRF 守卫：AI endpoint 仅允许公网 http/https；固定已验证 IP 直连、拒绝重定向与数字字面量 host。
 
 服务端启动时会读取 `apps/learning-studio/.env`（显式进程环境变量优先）。Dots OpenAI 兼容配置示例：

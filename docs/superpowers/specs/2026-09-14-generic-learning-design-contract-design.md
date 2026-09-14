@@ -1,7 +1,14 @@
 # Generic Learning Design Contract 设计规范
 
 日期：2026-09-14  
-状态：待用户评审  
+状态：设计审批通过（2026-09-14）
+
+> 审批裁定摘要：① 两阶段生成的额外一次 AI 请求延迟**接受**（初次生成按两次请求计量、共享限流预算）；
+> ② LearningDesignContract **仅作为生成诊断信息随大纲保存**（随 teachingNorms.learningDesign 留存），
+> 第一版不新增展示 UI；③ LearningDesignReviewer 第一版**仅实现接口 seam**，服务缺省 null 并以
+> reviewMode="deterministic-only" 显式可观测。实施条件（Global Constraints 摘要）：服务零学科分支与
+> 学科词表；参考资料只来自请求输入且有界分隔；确定性质量门优先、语义审查仅 seam；历史文件读取归一化
+> 且绝不改写。实施计划与验证：见 plans/2026-09-14-generic-learning-design-contract-plan.md（Task 1–7 全部完成）。  
 范围：Learning Studio 的自然语言课程大纲生成与 Version 内容生成
 
 ## 1. 背景与问题
