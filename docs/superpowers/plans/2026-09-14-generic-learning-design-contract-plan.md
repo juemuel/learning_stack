@@ -1,5 +1,7 @@
 # Generic Learning Design Contract Implementation Plan
 
+> **执行状态（2026-09-15 MVP 收口）：已完成。** Task 1–7 全部落地（提交 acde679b → b69d0286），62 个测试文件 / 409 个测试通过，typecheck/build 通过；真实 provider 主链验收见 `apps/learning-studio/tests/manual/real-provider-mainchain.test.ts`。B-1 状态已在 backlog 关闭，勿重复排期。
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** 将 Learning Studio 的课程生成链路改为“AI 推导通用 LearningDesignContract → 课程大纲与 Version 共同消费 → 确定性质量门验证”，消除语言/编程模板对所有学科的污染，并兼容已有旧教学规范。

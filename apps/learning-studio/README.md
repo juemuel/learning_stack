@@ -1,8 +1,30 @@
-# Learning Studio — Slice 1（基础与只读导入）
+# Learning Studio — MVP 基线（2026-09-15 收口）
 
-本地学习与制作工作区。Slice 1 只提供**只读的旧课程导入**：扫描 `data/` 下的课程目录，
-规范化旧状态并展示，legacy HTML（学习页/总结页/进度页）只能在无权限的沙箱 iframe 中打开。
-本 slice **不会写入或修改 `data/` 下的任何文件**，也**不会保存学习进度**。
+本地学习与制作工作区。当前为**可验收的 MVP 基线**：AI-first 主链（S-A 大纲闭环 +
+S-B Version 生成底座 + 学习播放核心）已固化；legacy 课程经只读导入展示，`data/`
+**只读归档，本产品永不写入**。下一切片为 S-D 复习分轨（见
+[backlog](../../docs/superpowers/backlog.md) 与
+[MVP 规范 §16](../../docs/superpowers/specs/2026-09-03-learning-studio-ai-first-version-runtime-design.md)）。
+
+## MVP 基线与边界（2026-09-15 固化）
+
+**只支持**以下主链（每一步都有验收测试覆盖）：
+
+```text
+用户描述/参考资料 → LearningDesignContract（两阶段 AI）→ 大纲审阅/激活
+  → Version 按需生成（不可变快照 + 质量门）→ 主线学习（会话/断点/完成解锁下一版本）
+```
+
+**明确不包含**（不要在本基线上排期或验收）：
+
+- 完整复习分轨（ReviewSession/调度/错题本）——S-D 范围；页面中的
+  「复习入口将在后续切片提供」提示与该边界一致。
+- 联网检索层——已驳回至 backlog 第三层，实施前必须重新走 spec 修订 + 设计包 + 审批。
+- SQLite 持久化——当前为文件存储（jsonl + 原子目录 + manifest），裁定延后。
+- 人工内容编辑器/课程地图编辑主线——旧 Slice 4 Task 19–23 **保持冻结**，
+  向导与地图编辑器路由仅作内部诊断保留，不在主导航。
+- 旧发布主线（人工挂载 legacy HTML → 课程级发布）——同上冻结。
+
 
 ## 本地运行
 
@@ -25,10 +47,28 @@ pnpm start     # 单进程同时提供 web 与 API
 ## 常用命令
 
 ```powershell
-pnpm test       # Vitest 全部测试
+pnpm test       # Vitest 全部测试（真实 provider 验收默认跳过）
 pnpm typecheck  # web + server 双 tsc 检查
 pnpm build      # vite build + tsc 编译 server
 ```
+
+真实 AI provider 主链验收（发布候选检查；产生真实外呼，需 `.env` 已配置）：
+
+```powershell
+$env:LEARNING_STUDIO_REAL_AI="1"; pnpm vitest run tests/manual/real-provider-mainchain.test.ts
+```
+
+覆盖五项收口验证点：Contract 失败 fail-closed 且零大纲调用；参考资料贯穿激活与
+Version 生成；跨课程无 JLPT/CFA/Python 模板污染；生成失败不落快照、retry 可恢复；
+生成→学习→断点恢复→完成解锁链路。
+
+**验收记录（2026-09-15，dots.ai 真实 provider，4/4 通过）**：runtime 使用可断点续跑的
+`.real-acceptance-runtime/`（gitignored；删除即从头全量重跑）。本轮验收发现并已修复两个
+真实链路缺陷：① OneShot 提示词未枚举 ContentBlock 判别联合与 QuestionBinding 必填字段，
+真实模型自造形状被质量门拒绝（SCHEMA_FAILED）——Fake 生成器恰好合规，Fake 测试无法暴露；
+现已把确切 JSON 契约写入提示词并以 `oneshot-prompt-contract.test.ts` 锁定。② 慢 provider
+（整版生成 >2 分钟）会撞默认超时，验收 harness 强制 600s；生产环境请按需设置
+`LEARNING_STUDIO_AI_TIMEOUT_MS`。生成侧失败根因（质量门 issues / 网关消息）现落服务端日志。
 
 ## 只读导入行为
 
@@ -64,8 +104,10 @@ sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; fo
 
 ## 工作区
 
-- **学习**（`/learn/courses`）：课程卡片、课程详情、版本与 legacy 学习入口、沙箱查看器。
-- **制作**（`/author/courses`）：只读导入报告（摘要 → 按课程分组 → 按代码聚合 → 技术详情折叠）。
+- **学习**（`/learn/courses`）：课程卡片、课程详情、AI 课程 Version 学习页（会话/断点/完成解锁）、legacy 沙箱查看器。
+- **制作**（`/author/courses`）：课程库（AI 课程 + 只读导入报告）。
+- **用 AI 创建大纲**（`/author/syllabus/new`）：普通用户唯一的新建课程入口（NL 描述 + 参考资料）。
+- 内部诊断（无主导航入口，路由保留）：三步向导 `/author/courses/new`、课程地图编辑器 `/author/courses/:id/map`、修订页 `/author/revisions`——属冻结的旧制作主线，不投入。
 
 ## AI 运行时（S-A/S-B）
 
@@ -122,5 +164,6 @@ succeeded / failed(retryable) / recovery-required+隔离）。损坏状态 fail-
 
 ## 说明
 
-- 课程进度、连续天数、统计等目前**一律不展示**——Slice 1 不保存学习进度。
+- AI 课程保存学习进度（LearningSession 断点 + 主线完成状态）；legacy 课程不保存进度，只读展示。
+- 复习分轨（错题/闭卷回忆/调度）由 S-D 提供；当前页面已按「后续切片提供」提示收边。
 - UI 为占位视觉方向，正式视觉由独立的设计审批流程决定。

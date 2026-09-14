@@ -257,6 +257,11 @@ export class GenerationService {
       await this.deps.events.appendTerminal(started, "completed", { snapshotId: manifest.metadata.snapshotId });
       await this.deps.jobs.markSucceeded(jobId, { attemptNo: attempt.attemptNo, snapshotId: manifest.metadata.snapshotId });
     } catch (error) {
+      // 失败根因落服务端日志（jobs 只存 errorCode；质量门 issues / 网关消息在此不丢失）。
+      console.error(
+        "[generation] attempt error:",
+        error instanceof Error ? `${(error as { code?: string }).code ?? ""} ${error.message}`.trim() : String(error)
+      );
       const current = await this.deps.jobs.get(jobId).catch(() => null);
       if (current !== null && current.status === "running") {
         const fallback = this.mapExecutionError(error);
@@ -270,6 +275,9 @@ export class GenerationService {
     if (error instanceof AIGatewayError) {
       return error.reason === "INVALID_RESPONSE" ? "SCHEMA_FAILED" : "AI_UNAVAILABLE";
     }
+    // 未知异常一律归入 AI_UNAVAILABLE 会吞掉真实根因（如真实内容触发的 TypeError）；
+    // 落一条服务端日志保持可诊断，不改变对外 errorCode 语义。
+    console.error("[generation] attempt failed with unmapped error:", error);
     return "AI_UNAVAILABLE";
   }
 

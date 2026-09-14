@@ -6,6 +6,8 @@
 
 ## B-1 大纲生成的领域 Grounding（2026-09-05 裁决）
 
+> **状态（2026-09-15 MVP 收口）：已完成并关闭。** 第二层已由 [Generic Learning Design Contract](specs/2026-09-14-generic-learning-design-contract-design.md) 实现收编（提交 85e6dc41…b69d0286：契约生成/大纲驱动/Version 消费/确定性质量门/旧数据归一化/文档对齐）；第一层本就由既有机制覆盖；第三层（联网检索）维持驳回。本条目不再排期，后续引用请指向上述规范。
+
 **背景**：外部评审指出 CFA Level II 大纲生成偏 Level I、教学负载模板错配（maxNewVocabulary=2），提议引入"领域知识包 + 联网检索 + 来源质量分档 + Coverage Gate"。经裁决拆为三层，只有第一层被现有机制覆盖，其余待独立规划。
 
 **与既有机制的关系（裁决依据）**：

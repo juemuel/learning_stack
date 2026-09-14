@@ -865,11 +865,11 @@ GET  /api/learning/history
 
 > 前置门：本规范已获批（批准基线 52fefc19，2026-09-03 设计审批通过）；据此另写分阶段实施计划（S-A 先行 writing-plans）；旧计划 Task 19–23 维持暂停，不恢复旧制作/发布主线。
 
-建议切片（每切片保持应用可启动、独立验收、独立提交）：
+建议切片（每切片保持应用可启动、独立验收、独立提交）。**状态（2026-09-15 MVP 收口）**：S-A、S-B 已完成并随 B-1（Generic Learning Design Contract）固化为可验收 MVP 基线；S-C 核心能力已并入 S-B 交付（SB-9~SB-14：LearningService 会话/判题/完成解锁、学习路由、版本状态与学习客户端、Version 学习页、S-B 七场景端到端验收、运行时运维文档）——S-C 不再单独立项，避免重复排期，其未吸收的余项（更多布局预设等）并入 S-F；下一切片为 S-D。
 
 - **S-A 大纲闭环**：NL 大纲生成 → 草案审阅 → NL 微调 → 激活 SyllabusRevision（乐观令牌 + 快照锁定语义，**激活在课程级锁内原子完成** + activate 崩溃闭环 §5.6/§5.7）→ 课程大纲页（VersionBlueprint 路线）。**NL 大纲页是普通用户唯一的新建课程入口**；向导/地图编辑器退出主导航，仅保留内部诊断访问（§12#7-8）。
 - **S-B Version 生成底座**：`VersionGenerationStrategy` 接口 + `OneShotVersionGenerator` + fake AIGateway；异步 Job（**先持久化再 202**；**Job 级稳定身份（jobId/businessIdentity）+ Attempt 级新身份（attemptNo/eventId，retry 时 attemptNo+1、新 eventId、retry 用自有幂等键）**；状态查询；`failed(retryable) → queued → running`；重启 queued 自动继续 / running 对账；manifest 绑定**最终成功 attempt 的 eventId**）；快照持久化（复用 rev-N/临时目录/完整性，快照 = manifest + content.json + questions.json，manifest 含成功 attempt 的 attemptNo/eventId 与完整性证据）；**生成提交与 activate 共用课程级锁并在 rename 前锁内重核**（不一致 → Job `failed(SYLLABUS_CHANGED)`，`retryable: false`）；机器校验 + GeneratedContentQualityGate + 自动修复/有限重试；业务身份（courseId + syllabusRevisionId + blueprintId）与 snapshotId 寻址。
-- **S-C 结构化 Version 学习播放**：快照读取 DTO + Activity/ContentBlock/QuestionBinding 渲染（第一布局预设）+ 答题协议（learningSessionId 归属校验）+ LearningSession 断点 + Version 主线完成（服务端推导）解锁下一版本。吸收旧「Slice 2/学习闭环」并在 Version 范围实现。
+- **S-C 结构化 Version 学习播放**（状态：**核心能力已并入 S-B**，见上）：快照读取 DTO + Activity/ContentBlock/QuestionBinding 渲染（第一布局预设）+ 答题协议（learningSessionId 归属校验）+ LearningSession 断点 + Version 主线完成（服务端推导）解锁下一版本。吸收旧「Slice 2/学习闭环」并在 Version 范围实现。
 - **S-D 复习分轨 UI**：ReviewSession/ReviewItem（题目为主、知识点标签、Version 聚合展示）、复习入口、错题/闭卷回忆、mastered/needs-review、调度；确认与主线完全解耦。
 - **S-E legacy adapter**：旧课程只读进入 + 导入报告语义映射（§11）+ 大纲 grounding（过滤个人内容后输出）；升级路径 = 基于旧课创建新的 AI 课程（§3.3），`data/` 只读。
 - **S-F 学科布局与验收**：exam-prep / narrative / code-lab 样本与领域 ContentBlock；响应式/无障碍全断点；完整闭环验收（syllabus → generate → 质量门 → learn → review）。

@@ -2,7 +2,12 @@ import { AIGatewayError, type AIGateway } from "../ai/ai-gateway.js";
 import { extractJson } from "../ai/extract-json.js";
 import type { GeneratedVersionPayload, VersionGenerationStrategy, VersionGenerationContext } from "./version-generator.js";
 
-const SYSTEM_PROMPT = `你是 learning_stack 的版本内容生成器。为给定的一个版本（VersionBlueprint）一次性生成完整学习内容：一组 Activity（每个 Activity 是一个小教学步骤），配合题目与下一版本摘要。
+/**
+ * 导出供提示词契约测试锁定：真实 provider 的输出必须精确落进 contentSchema 的
+ * 判别联合——提示词若不枚举全部合法 type 与必填字段，模型必然自造形状并被质量门
+ * 拒绝（2026-09-15 真实主链验收发现，SCHEMA_FAILED）。
+ */
+export const SYSTEM_PROMPT = `你是 learning_stack 的版本内容生成器。为给定的一个版本（VersionBlueprint）一次性生成完整学习内容：一组 Activity（每个 Activity 是一个小教学步骤），配合题目与下一版本摘要。
 
 一份 LearningDesignContract（学习设计契约）已经先行推导完成——它是本版内容形态的唯一权威：
 - Activity 粒度、教学动作与证据形态服从契约 learningUnit 与 progression（本版对应其相应阶段）；
@@ -16,9 +21,40 @@ const SYSTEM_PROMPT = `你是 learning_stack 的版本内容生成器。为给�
 只输出一个 JSON 对象（不要 markdown 代码围栏、不要解释文字）：
 { "activities": [...], "questions": [...], "summaryForNextVersion": string }
 
+所有 id（blockId/bindingId/questionId/choice.id）格式：字母或数字开头，只含 [A-Za-z0-9._:-]。
+
 Activity = { "id": string, "title": string, "kind": string, "purpose": string,
-  "contentBlocks": [...], "questionBindings": [...],
+  "contentBlocks": ContentBlock[], "questionBindings": QuestionBinding[],
   "completionRule": { "type": "required-questions-correct" } | { "type": "content-read" } | { "type": "review-checkpoint" } }
+
+ContentBlock 的 "type" 只允许以下 16 个值之一，且各类型的字段必须严格一致（不要发明新类型、不要增删字段）：
+- "heading": { "type", "blockId", "level": 1-3 的整数, "text": string }
+- "prose": { "type", "blockId", "paragraphs": string[] }
+- "list": { "type", "blockId", "ordered": boolean, "items": string[] }
+- "table": { "type", "blockId", "headers": string[], "rows": string[][] }
+- "callout": { "type", "blockId", "tone": "info"|"warning"|"tip", "text": string }
+- "quote": { "type", "blockId", "text": string, "source"?: string }
+- "code": { "type", "blockId", "language": string, "code": string }
+- "formula": { "type", "blockId", "latex": string }
+- "image": { "type", "blockId", "assetRef": string, "alt": string }
+- "summary": { "type", "blockId", "points": string[] }
+- "divider": { "type", "blockId" }
+- "vocabulary-grid": { "type", "blockId", "entries": [{ "term": string, "reading"?: string, "meaning": string }] }
+- "kana-grid": { "type", "blockId", "cells": [{ "kana": string, "romaji": string }] }
+- "grammar-pattern": { "type", "blockId", "pattern": string, "explanation": string, "examples": string[] }
+- "dialogue-table": { "type", "blockId", "lines": [{ "speaker": string, "text": string }] }
+- "reading-passage": { "type", "blockId", "title"?: string, "paragraphs": string[] }
+
+QuestionBinding 必须恰好包含这四个字段（缺一不可）：
+{ "bindingId": string, "questionId": string, "placement": "activity-end" | { "anchorBlockId": string }, "required": boolean, "order": 0 起的整数 }
+
+Question 的公共字段（所有题型必填）：{ "id", "prompt", "feedback": { "correct": string, "incorrect": string }, "knowledgePointIds": string[], "reviewable": boolean }，
+按 "type" 分五种（字段同样严格一致）：
+- "single-choice": 公共字段 + { "choices": [{ "id", "text" }, ...至少 2 项], "correctChoiceId": string（必须是 choices 中某个 id） }
+- "multiple-choice": 公共字段 + { "choices": [...], "correctChoiceIds": string[]（都须在 choices 中） }
+- "short-answer": 公共字段 + { "accepted": { "normalize": "trim"|"trim-lower"|"none", "values": string[] }, "aiEnhanceFeedback": boolean }
+- "self-check": 公共字段 + { "rubric": string[] }
+- "recall-prompt": 公共字段 + { "hints": string[] }
 
 结构规则：
 - Activity 按 blueprint.scope 中的章节/主题拆分（id "{bpId}-act-{序号}"），
