@@ -103,6 +103,12 @@ export function runQualityGate(input: QualityGateInput): QualityGateResult {
       issues.push(`teachingNorms.requiredContentSections 未覆盖：${section}`);
     }
   }
+  // Contract 必备板块的内容覆盖（spec §8.2#1：required section 必须有可识别证据）
+  for (const section of input.learningDesign.contentPolicy.requiredSections) {
+    if (!haystack.includes(section.toLowerCase())) {
+      issues.push(`contentPolicy.requiredSections 未覆盖：${section}`);
+    }
+  }
   // ---- 检查 4（续）：已声明指标的负载校验（未声明指标不设默认限制，spec 2026-09-14 §8.2#3）----
   const metricCounts: Record<string, number> = {
     "vocabulary-entry-count": 0,

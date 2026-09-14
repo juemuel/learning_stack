@@ -43,7 +43,7 @@ const DEFAULT_NORMS: TeachingNorms = {
     learningUnit: { label: "版本", rationale: "一个版本一个可独立完成的学习单元", expectedScope: "2-4 个章节主题" },
     assessment: {
       purpose: "检验各版本学习目标达成",
-      formats: ["single-choice"],
+      formats: ["single-choice", "short-answer", "self-check", "recall-prompt"],
       relationshipPattern: "activity-end",
       feedbackMode: "rule"
     },

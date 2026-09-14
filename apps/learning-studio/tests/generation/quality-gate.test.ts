@@ -148,6 +148,18 @@ describe("quality-gate（SB-3：B.4 七项 MVP）", () => {
     if (!result.ok) expect(result.issues).toContain("domain rule violated: 对话表必须成对");
   });
 
+  it("检查 4b：Contract requiredSections 内容未覆盖 → issue（Contract 板块不得遗漏）", () => {
+    const result = gate({
+      learningDesign: {
+        ...norms.learningDesign,
+        contentPolicy: { ...norms.learningDesign.contentPolicy, requiredSections: ["案例题组"] }
+      },
+      teachingNorms: { ...norms, requiredContentSections: ["案例题组"] }
+    });
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.issues.join(";")).toContain("contentPolicy.requiredSections 未覆盖：案例题组");
+  });
+
   it("检查 0（Contract 门）：契约自身不自洽 → QUALITY_GATE_FAILED 且先于内容检查", () => {
     const conflicted = {
       ...norms.learningDesign,

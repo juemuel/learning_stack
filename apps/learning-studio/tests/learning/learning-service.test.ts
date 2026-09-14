@@ -177,10 +177,9 @@ describe("LearningService.submitAttempt / completeActivity / completeVersion（s
     const afterWrong = await h.service.getLearningView(session.sessionId);
     expect(activityState(afterWrong.session, practice.id)).toBe("in-progress");
 
-    await h.service.submitAttempt(session.sessionId, requiredBindings[0].bindingId, "c-a");
-    const second = await h.service.submitAttempt(session.sessionId, requiredBindings[1].bindingId, "c-a");
+    const second = await h.service.submitAttempt(session.sessionId, requiredBindings[0].bindingId, "c-a");
     expect(second.result).toBe("correct");
-    expect(second.activityCompleted).toBe(true);
+    expect(second.activityCompleted).toBe(true); // 契约声明的单个规则形态 → required 全对即达成
 
     const afterRight = await h.service.getLearningView(session.sessionId);
     expect(activityState(afterRight.session, practice.id)).toBe("completed");

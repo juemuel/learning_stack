@@ -59,31 +59,51 @@ describe("FakeVersionGenerator（确定性，仅测试/显式开发模式）", (
     expect(result.ok).toBe(true);
   });
 
-  it("结构覆盖三种 completionRule；required binding 只落 rule 题；activity-end 位置", async () => {
+  it("结构由契约驱动：规则形态决定必做题型与 completionRule；self-check 声明追加检查点", async () => {
+    // NORMS（legacy 归一化）：formats=["single-choice"]、progression 空 → 单活动 + required 单选
     const payload = await generator.generate(makeContext());
     const content = payload.content as {
       activities: Array<{
         id: string;
+        title: string;
         completionRule: { type: string };
         questionBindings: Array<{ bindingId: string; questionId: string; required: boolean; placement: unknown }>;
       }>;
     };
     const questions = payload.questions as { questions: Array<{ id: string; type: string }> };
-    const ruleTypes = content.activities.map((activity) => activity.completionRule.type);
-    expect(ruleTypes).toEqual(["content-read", "required-questions-correct", "review-checkpoint"]);
-
+    expect(content.activities.map((activity) => activity.completionRule.type)).toEqual(["required-questions-correct"]);
     const questionTypeById = new Map(questions.questions.map((question) => [question.id, question.type]));
-    for (const activity of content.activities) {
-      for (const binding of activity.questionBindings) {
-        expect(binding.placement).toBe("activity-end");
-        if (binding.required) {
-          expect(activity.completionRule.type).toBe("required-questions-correct");
-          expect(["single-choice", "multiple-choice", "short-answer"]).toContain(questionTypeById.get(binding.questionId));
-        }
+    const bindings = content.activities.flatMap((activity) => activity.questionBindings);
+    expect(bindings).toHaveLength(1);
+    expect(bindings[0]!.required).toBe(true);
+    expect(bindings[0]!.placement).toBe("activity-end");
+    expect(questionTypeById.get(bindings[0]!.questionId)).toBe("single-choice");
+
+    // 契约声明 multiple-choice + self-check + 两阶段 progression → 必做变多选、追加检查点
+    const multiNorms: TeachingNorms = {
+      ...NORMS,
+      learningDesign: {
+        ...NORMS.learningDesign,
+        assessment: { purpose: "p", formats: ["multiple-choice", "self-check"], relationshipPattern: "activity-end", feedbackMode: "rule" },
+        progression: [
+          { stage: "筑基", purpose: "建立框架", expectedEvidence: ["能复述框架"] },
+          { stage: "实 战", purpose: "应用方法", expectedEvidence: ["能独立解题"] }
+        ]
       }
-    }
-    const requiredCount = content.activities.flatMap((activity) => activity.questionBindings).filter((binding) => binding.required).length;
-    expect(requiredCount).toBeGreaterThanOrEqual(2); // required-questions-correct 活动确有必做题
+    };
+    const multi = await generator.generate(makeContext({ teachingNorms: multiNorms, learningDesign: multiNorms.learningDesign }));
+    const multiContent = multi.content as typeof content;
+    expect(multiContent.activities.map((activity) => activity.title)).toEqual(["筑基", "实 战", "版本小结检查点"]); // learningUnit.label 进入检查点标题
+    expect(multiContent.activities.map((activity) => activity.completionRule.type)).toEqual([
+      "content-read",
+      "required-questions-correct",
+      "review-checkpoint"
+    ]);
+    const multiQuestions = (multi.questions as { questions: Array<{ id: string; type: string }> }).questions;
+    const multiTypeById = new Map(multiQuestions.map((question) => [question.id, question.type]));
+    const requiredBindings = multiContent.activities.flatMap((activity) => activity.questionBindings).filter((binding) => binding.required);
+    expect(requiredBindings).toHaveLength(1);
+    expect(multiTypeById.get(requiredBindings[0]!.questionId)).toBe("multiple-choice");
   });
 
   it("内容锚定 blueprint（title/learningGoal/scope 出现在快照文本中）并覆盖 requiredContentSections", async () => {

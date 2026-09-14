@@ -114,11 +114,13 @@ describe("learning routes（SB-10）", () => {
     });
     expect(right.json().result).toBe("correct");
 
+    // 契约声明的单个规则形态 → required 全对即达成（重放同键正确答案再次确认）
     const second = await app.inject({
       method: "POST",
-      url: `/api/learning/sessions/${sessionId}/question-bindings/${required[1].bindingId}/attempts`,
+      url: `/api/learning/sessions/${sessionId}/question-bindings/${required[0].bindingId}/attempts`,
       payload: { answer: "c-a" }
     });
+    expect(second.json().result).toBe("correct");
     expect(second.json().activityCompleted).toBe(true);
 
     // content-read 直接完成；题目型此时已达标可显式完成
