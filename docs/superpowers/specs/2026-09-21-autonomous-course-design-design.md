@@ -1,7 +1,7 @@
 # Autonomous Course Design 设计规范
 
 日期：2026-09-21  
-状态：设计草案，待用户审阅  
+状态：设计已批准（2026-09-21），附 4 条 Plan 阶段裁定
 范围：Learning Studio 的课程初始化、教学设计契约生成与大纲生成入口
 
 ## 1. 背景
@@ -341,3 +341,26 @@ Version 继续使用现有 S-B 生成链，但上下文必须绑定当前 Approv
 - Contract 作为生成权威；大纲和 Version 不得各自重新设计教学规则。
 - 旧 Prompt 仅贡献课程教学规则样例，不贡献旧聊天代理、文件操作和指令协议。
 - 第一版使用确定性质量门，不接入真实语义 Reviewer。
+
+## 13. Plan 阶段必须回应的裁定
+
+### 13.1 Contract 中间状态的持久化归属
+
+`contract-draft` 和 `contract-reviewed` 是独立于 `SyllabusDraft` 的课程级状态。Plan 必须新增课程级 Contract 存储实体或等价的原子存储边界，使“已确认 Contract、尚无大纲”可以在重启后恢复；不得采用先生成大纲、再回填 Contract 确认的绕过方案。正式 Version 只能引用已确认的 Contract revision。
+
+### 13.2 学科模板污染的确定性判定
+
+Plan 不得引入 CFA/JLPT/Python 学科词表或服务分支。确定性质量门采用两层策略：
+
+1. Contract 内部自洽检查：`courseMode`、`requiredSections`、`excludedSections`、`loadRules`、assessment 和 expected evidence 之间必须一致；
+2. 跨学科夹具验收：generic、language、programming、exam-prep Contract 分别验证不会继承其他 Contract 未声明的内容块和负载规则。
+
+夹具是防回归证据，不把具体学科词表变成生产逻辑。
+
+### 13.3 Contract revision 与 Version 快照绑定
+
+Plan 必须为 VersionSnapshot manifest 增加 `contractRevisionId`（或等价的不可变 Contract identity），并在生成提交、读取和完整性校验中保持一致。S-B 生成上下文、Version 快照和当前 ApprovedContract 不匹配时必须失败，不得仅依赖内存对象证明一致性。
+
+### 13.4 CourseIntent 与 Contract mode 的差异
+
+`CourseIntent.inferredDomainMode` 只是 AI 的中间解释标签，`LearningDesignContract.courseMode` 是最终 Contract 标签。两者不要求字面相等；不一致时记录 `unresolved` 诊断，不硬失败、不触发服务分支。只有 Contract 自身的结构和规则不一致才进入质量门失败。
