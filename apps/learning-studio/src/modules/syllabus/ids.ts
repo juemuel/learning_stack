@@ -14,3 +14,8 @@ export function newCourseId(): string {
 export function newSyllabusRevisionId(): string {
   return `syl-${randomUUID().replaceAll("-", "").slice(0, 16)}`;
 }
+
+/** 不透明 contractRevisionId：`ctr-` + 16 位 hex（spec 2026-09-21 §13.3，同样路径安全）。 */
+export function newContractRevisionId(): string {
+  return `ctr-${randomUUID().replaceAll("-", "").slice(0, 16)}`;
+}

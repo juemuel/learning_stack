@@ -33,6 +33,17 @@ const SYSTEM_PROMPT = `你是 learning_stack 的学习设计分析师。根据�
       { "metric": string, "target": string, "maximum": number | null, "unit": string }
     ]
   },
+  "interactionPolicy": {             // 互动节奏规则（按学科推导，不预设学科词表）
+    "pacing": string,                // 节奏（如 stepwise/free）
+    "attemptBeforeFeedback": boolean, // 是否要求先独立作答再给反馈
+    "progressionRule": string        // 进入下一学习单位的推进规则
+  },
+  "masteryPolicy": {                 // 掌握与复习规则（完成证据 ≠ 掌握证据）
+    "completionEvidence": string[],  // 判定学习单位完成的证据
+    "masteryEvidence": string[],     // 判定真正掌握的证据
+    "reviewTrigger": string,         // 触发复习的条件
+    "promotionRule": string          // 完成与掌握的关系（如完成不等于掌握）
+  },
   "grounding": {
     "userSources": string[],         // 本次依据的资料来源标签
     "authorityBoundary": string,     // 内容权威边界（如「以官方考纲为准」）

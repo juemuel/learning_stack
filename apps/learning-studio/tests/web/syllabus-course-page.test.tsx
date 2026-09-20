@@ -33,6 +33,13 @@ const NORMS: TeachingNorms = {
         { metric: "grammar-pattern-count", target: "grammar-pattern", maximum: 2, unit: "blocks" }
       ]
     },
+    interactionPolicy: { pacing: "stepwise", attemptBeforeFeedback: false, progressionRule: "complete-current-activity-before-next" },
+    masteryPolicy: {
+      completionEvidence: ["activity-completion"],
+      masteryEvidence: ["explicit-review"],
+      reviewTrigger: "incorrect-or-low-confidence",
+      promotionRule: "completion-does-not-imply-mastery"
+    },
     grounding: { userSources: [], authorityBoundary: "无（历史课程，不追溯）", freshnessRequirement: "无" }
   },
   interactionRules: ["每课一次对话练习", "及时纠错"],

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { teachingNormsSchema } from "./teaching-norms.js";
+import { learningDesignContractSchema, teachingNormsSchema } from "./teaching-norms.js";
 import type { SyllabusDraft, SyllabusRevisionContent } from "../../shared/syllabus-contracts.js";
 
 export { teachingNormsSchema };
@@ -121,6 +121,81 @@ export const fineTuneBodySchema = z.object({
 export const activateBodySchema = z.object({
   expectedCurrentSyllabusRevisionId: syllabusRevisionIdSchema.nullable(),
   expectedDraftRevision: z.number().int().min(0)
+});
+
+// ---- 自主课程设计（spec 2026-09-21 §6/§13）：CourseSeed / 推断元数据 / Contract 持久化记录 ----
+
+export const CONTRACT_REVISION_ID_RE = /^ctr-[a-z0-9]{1,40}$/;
+export const contractRevisionIdSchema = z.string().regex(CONTRACT_REVISION_ID_RE);
+
+export const courseSeedSchema = z.object({
+  seed: z.string().trim().min(1).max(4_000),
+  references: userReferencesSchema.optional(),
+  source: z.literal("user")
+});
+
+export const assumptionSchema = z.object({
+  key: z.string().min(1).max(120),
+  value: z.string().min(1).max(1_000),
+  source: z.enum(["ai-inferred", "project-default", "user-reference", "legacy-data"]),
+  confidence: z.enum(["high", "medium", "low"]),
+  userCorrectionImpact: z.enum(["local", "contract-wide", "syllabus-wide"])
+});
+
+export const contractEvidenceSchema = z.object({
+  rulePath: z.string().min(1).max(300),
+  source: z.enum(["seed", "reference", "legacy-data", "ai-inferred"]),
+  note: z.string().min(1).max(1_000)
+});
+
+export const unresolvedItemSchema = z.object({
+  key: z.string().min(1).max(120),
+  reason: z.string().min(1).max(1_000),
+  severity: z.enum(["informational", "needs-confirmation", "blocking"])
+});
+
+/** 推断元数据三元组（assumptions/evidence/unresolved）共用数组上限。 */
+const assumptionsSchema = z.array(assumptionSchema).max(50);
+const evidenceSchema = z.array(contractEvidenceSchema).max(100);
+const unresolvedSchema = z.array(unresolvedItemSchema).max(50);
+
+/**
+ * Contract 草稿/批准包的 contract 一律走生成边界 schema（策略对象必填）——
+ * 本存储只承载新代码写入的数据；旧 teachingNorms 的兼容默认注入在
+ * teaching-norms.ts 的读取边界完成，二者不混用。
+ */
+export const contractDraftRecordSchema = z.object({
+  courseId: courseIdSchema,
+  seed: courseSeedSchema,
+  draftRevision: z.number().int().min(0),
+  contract: learningDesignContractSchema,
+  assumptions: assumptionsSchema,
+  evidence: evidenceSchema,
+  unresolved: unresolvedSchema,
+  updatedAt: z.string().datetime()
+});
+
+export const contractRevisionContentSchema = z.object({
+  seed: courseSeedSchema,
+  draftRevision: z.number().int().min(0),
+  contract: learningDesignContractSchema,
+  assumptions: assumptionsSchema,
+  evidence: evidenceSchema,
+  unresolved: unresolvedSchema
+});
+
+export const contractRevisionManifestSchema = z.object({
+  schemaVersion: z.literal(1),
+  contractRevisionId: contractRevisionIdSchema,
+  courseId: courseIdSchema,
+  revisionNumber: z.number().int().min(1),
+  approvedAt: z.string().datetime(),
+  contentSha256: z.string().regex(/^[0-9a-f]{64}$/)
+});
+
+export const contractCurrentPointerSchema = z.object({
+  contractRevisionId: contractRevisionIdSchema,
+  revisionNumber: z.number().int().min(1)
 });
 
 // ---- 读边界兼容解析（Task 1：legacy teachingNorms 读取即归一化，不改写历史文件）----

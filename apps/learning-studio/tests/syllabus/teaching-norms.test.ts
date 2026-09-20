@@ -31,6 +31,13 @@ export function makeCanonicalTeachingNorms(
         excludedSections: ["代码块"],
         loadRules: []
       },
+      interactionPolicy: { pacing: "stepwise", attemptBeforeFeedback: true, progressionRule: "先作答再反馈" },
+      masteryPolicy: {
+        completionEvidence: ["activity-completion"],
+        masteryEvidence: ["closed-book-recall"],
+        reviewTrigger: "incorrect-or-low-confidence",
+        promotionRule: "completion-does-not-imply-mastery"
+      },
       grounding: { userSources: [], authorityBoundary: "用户提供资料为准", freshnessRequirement: "无" },
       ...learningDesignOverrides
     },
@@ -68,6 +75,31 @@ describe("normalizeTeachingNorms（Task 1：旧教学规范 → 通用 Contract 
     });
 
     expect(normalizeTeachingNorms(canonical)).toEqual(canonical);
+  });
+
+  it("规范 teachingNorms 缺失 interactionPolicy/masteryPolicy 时读取边界注入固定默认（spec 2026-09-21 §13）", () => {
+    const withPolicies = makeCanonicalTeachingNorms();
+    const stripped = JSON.parse(JSON.stringify(withPolicies)) as TeachingNorms & {
+      learningDesign: LearningDesignContract & { interactionPolicy?: unknown; masteryPolicy?: unknown };
+    };
+    delete stripped.learningDesign.interactionPolicy;
+    delete stripped.learningDesign.masteryPolicy;
+
+    const normalized = normalizeTeachingNorms(stripped);
+    expect(normalized.learningDesign.interactionPolicy).toEqual({
+      pacing: "stepwise",
+      attemptBeforeFeedback: false,
+      progressionRule: "complete-current-activity-before-next"
+    });
+    expect(normalized.learningDesign.masteryPolicy).toEqual({
+      completionEvidence: ["activity-completion"],
+      masteryEvidence: ["explicit-review"],
+      reviewTrigger: "incorrect-or-low-confidence",
+      promotionRule: "completion-does-not-imply-mastery"
+    });
+    // 已有字段不受影响；不改写传入对象
+    expect(normalized.learningDesign.courseMode).toBe("exam-prep");
+    expect((stripped.learningDesign as { interactionPolicy?: unknown }).interactionPolicy).toBeUndefined();
   });
 
   it("同时缺失 learningDesign 与 perInteractionLoad → 抛描述性错误（store fail-closed）", () => {

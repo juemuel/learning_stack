@@ -29,10 +29,27 @@ export interface LearningLoadRule {
   unit: string;
 }
 
+/** 互动节奏策略（spec 2026-09-21 §13）：通用必填；legacy 读取边界合成固定默认值。 */
+export interface InteractionPolicy {
+  pacing: string;
+  attemptBeforeFeedback: boolean;
+  progressionRule: string;
+}
+
+/** 掌握与复习策略（spec 2026-09-21 §13）：完成证据 ≠ 掌握证据，规则由 Contract 显式声明。 */
+export interface MasteryPolicy {
+  completionEvidence: string[];
+  masteryEvidence: string[];
+  reviewTrigger: string;
+  promotionRule: string;
+}
+
 /**
  * 通用学习设计契约（spec 2026-09-14 §5.1）：AI 推导的「如何教」中间契约，
  * 大纲与 Version 生成共同消费。字段全部是开放字符串/数组——courseMode 只是
  * 模型对教学模式的解释标签，绝不允许成为服务端分支条件（§4.3）。
+ * 2026-09-21 起 interactionPolicy/masteryPolicy 必填：新课程必须由生成器显式
+ * 返回；旧数据在读取边界注入兼容默认（course-intent.withLegacyPolicyDefaults）。
  */
 export interface LearningDesignContract {
   courseMode: string;
@@ -61,11 +78,90 @@ export interface LearningDesignContract {
     excludedSections: string[];
     loadRules: LearningLoadRule[];
   };
+  interactionPolicy: InteractionPolicy;
+  masteryPolicy: MasteryPolicy;
   grounding: {
     userSources: string[];
     authorityBoundary: string;
     freshnessRequirement: string;
   };
+}
+
+// ---- 自主课程设计（spec 2026-09-21 §6）：CourseSeed / 推断元数据 / Contract 持久化记录 ----
+
+/** 用户原始意图：只有一个自然语言字段是必填，参考资料有界可选。 */
+export interface CourseSeed {
+  seed: string;
+  references?: UserReference[];
+  source: "user";
+}
+
+/** AI 推断的假设：value 可能被用户修正，必须可追溯来源与置信度。 */
+export interface Assumption {
+  key: string;
+  value: string;
+  source: "ai-inferred" | "project-default" | "user-reference" | "legacy-data";
+  confidence: "high" | "medium" | "low";
+  userCorrectionImpact: "local" | "contract-wide" | "syllabus-wide";
+}
+
+/** Contract 规则的来源证据：rulePath 指向 Contract 内字段路径。 */
+export interface ContractEvidence {
+  rulePath: string;
+  source: "seed" | "reference" | "legacy-data" | "ai-inferred";
+  note: string;
+}
+
+/** 未解决项：severity=blocking 时不得 approve（Task 2 Gate 裁定）。 */
+export interface UnresolvedItem {
+  key: string;
+  reason: string;
+  severity: "informational" | "needs-confirmation" | "blocking";
+}
+
+/** Contract 草稿（course 作用域，独立于 SyllabusDraft 持久化；spec §13.1）。 */
+export interface ContractDraftRecord {
+  courseId: string;
+  seed: CourseSeed;
+  draftRevision: number;
+  contract: LearningDesignContract;
+  assumptions: Assumption[];
+  evidence: ContractEvidence[];
+  unresolved: UnresolvedItem[];
+  updatedAt: string;
+}
+
+/** 不可变 Contract revision 包的 content.json 载荷（rev-N 包内）。 */
+export interface ContractRevisionContent {
+  seed: CourseSeed;
+  /** 批准时的草稿修订号（溯源）。 */
+  draftRevision: number;
+  contract: LearningDesignContract;
+  assumptions: Assumption[];
+  evidence: ContractEvidence[];
+  unresolved: UnresolvedItem[];
+}
+
+/** 不可变 Contract revision 包的 manifest.json（身份 + 内容哈希）。 */
+export interface ContractRevisionManifest {
+  schemaVersion: 1;
+  contractRevisionId: string; // "ctr-" + 16 hex，不透明/不可变/路径安全
+  courseId: string;
+  revisionNumber: number;
+  approvedAt: string;
+  contentSha256: string; // content.json 实际字节的 sha256
+}
+
+/** current.json 指针：绝不指向不存在的包（写入顺序：先包后指针）。 */
+export interface ContractCurrentPointer {
+  contractRevisionId: string;
+  revisionNumber: number;
+}
+
+/** 已批准 Contract 的读取形态。 */
+export interface ApprovedContract {
+  manifest: ContractRevisionManifest;
+  content: ContractRevisionContent;
 }
 
 /** 用户参考资料（B-1 第二层 / spec 2026-09-14）：只来自请求输入，不引入联网检索。 */

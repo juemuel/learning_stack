@@ -53,6 +53,13 @@ const DEFAULT_NORMS: TeachingNorms = {
       excludedSections: [],
       loadRules: [] // 通用 Contract 不内置词汇/语法负载（学科负载由 AI 按需推导，2026-09-14 spec）
     },
+    interactionPolicy: { pacing: "stepwise", attemptBeforeFeedback: true, progressionRule: "完成当前活动后进入下一活动" },
+    masteryPolicy: {
+      completionEvidence: ["activity-completion"],
+      masteryEvidence: ["closed-book-recall", "new-case-application"],
+      reviewTrigger: "incorrect-or-low-confidence",
+      promotionRule: "completion-does-not-imply-mastery"
+    },
     grounding: { userSources: [], authorityBoundary: "以学习者输入为准", freshnessRequirement: "无" }
   },
   interactionRules: ["先讲清概念，再给示例", "每个示例附逐步解析", "每段只引入少量新内容，控制单次负载"],

@@ -1,11 +1,13 @@
 import { z } from "zod";
 import type { LearningDesignContract, TeachingNorms } from "../../shared/syllabus-contracts.js";
+import { DEFAULT_INTERACTION_POLICY, DEFAULT_MASTERY_POLICY, withLegacyPolicyDefaults } from "./course-intent.js";
 
 /**
- * 教学规范的兼容边界（spec 2026-09-14 §5.2/§9）：
- * - 规范形态 = `learningDesign`（通用契约，必填）；
- * - 旧形态 = `perInteractionLoad`（语言学习字段）——**读取时归一化**为通用 Contract，
- *   绝不改写磁盘历史文件；
+ * 教学规范的兼容边界（spec 2026-09-14 §5.2/§9 + 2026-09-21 §13）：
+ * - 规范形态 = `learningDesign`（通用契约，必填）；2026-09-21 起 contract 生成
+ *   schema 要求 interactionPolicy/masteryPolicy 必填，**读取**边界对缺失的旧
+ *   数据注入固定通用默认值（不改写磁盘）；
+ * - 旧形态 = `perInteractionLoad`（语言学习字段）——**读取时归一化**为通用 Contract；
  * - 两者皆无 → schema 拒绝（store fail-closed）。
  */
 
@@ -20,7 +22,21 @@ export const learningLoadRuleSchema = z.object({
 
 const stringArray = (max: number) => z.array(z.string().min(1).max(300)).max(max);
 
-export const learningDesignContractSchema = z.object({
+export const interactionPolicySchema = z.object({
+  pacing: z.string().min(1).max(120),
+  attemptBeforeFeedback: z.boolean(),
+  progressionRule: z.string().min(1).max(300)
+});
+
+export const masteryPolicySchema = z.object({
+  completionEvidence: stringArray(20),
+  masteryEvidence: stringArray(20),
+  reviewTrigger: z.string().min(1).max(300),
+  promotionRule: z.string().min(1).max(300)
+});
+
+/** 契约核心字段（不含策略对象）：生成 schema（必填）与读取 schema（可选+注入默认）共用。 */
+const contractCoreSchema = z.object({
   courseMode: z.string().min(1).max(120),
   learnerLevel: z.string().min(1).max(200),
   competencyGoal: z.string().min(1).max(1000),
@@ -58,9 +74,23 @@ export const learningDesignContractSchema = z.object({
   })
 });
 
+/** 生成边界：策略对象必填——新课程必须由生成器显式返回（spec 2026-09-21 全局约束）。 */
+export const learningDesignContractSchema = contractCoreSchema.extend({
+  interactionPolicy: interactionPolicySchema,
+  masteryPolicy: masteryPolicySchema
+});
+
+/** 读取边界：旧数据缺失策略时注入固定通用默认（spec §13；不改写磁盘）。 */
+const legacyContractReadSchema = contractCoreSchema
+  .extend({
+    interactionPolicy: interactionPolicySchema.optional(),
+    masteryPolicy: masteryPolicySchema.optional()
+  })
+  .transform((contract) => withLegacyPolicyDefaults(contract));
+
 export const canonicalTeachingNormsSchema = z.object({
   languageStyle: z.string().min(1).max(200),
-  learningDesign: learningDesignContractSchema,
+  learningDesign: legacyContractReadSchema,
   interactionRules: stringArray(50),
   requiredContentSections: stringArray(50)
 });
@@ -93,7 +123,7 @@ function legacyLoadRules(perInteractionLoad: { maxNewVocabulary: number; maxGram
   ];
 }
 
-/** 旧规范 → 确定性 legacy Contract（占位字段组齐备且确定性，spec §9）。 */
+/** 旧规范 → 确定性 legacy Contract（占位字段组齐备且确定性，spec §9；策略对象用兼容默认）。 */
 function contractFromLegacy(legacy: {
   languageStyle: string;
   perInteractionLoad: { maxNewVocabulary: number; maxGrammarPoints: number };
@@ -118,6 +148,13 @@ function contractFromLegacy(legacy: {
       optionalSections: [],
       excludedSections: [],
       loadRules: legacyLoadRules(legacy.perInteractionLoad)
+    },
+    interactionPolicy: { ...DEFAULT_INTERACTION_POLICY },
+    masteryPolicy: {
+      completionEvidence: [...DEFAULT_MASTERY_POLICY.completionEvidence],
+      masteryEvidence: [...DEFAULT_MASTERY_POLICY.masteryEvidence],
+      reviewTrigger: DEFAULT_MASTERY_POLICY.reviewTrigger,
+      promotionRule: DEFAULT_MASTERY_POLICY.promotionRule
     },
     grounding: { userSources: [], authorityBoundary: "无（历史课程，不追溯）", freshnessRequirement: "无" }
   };

@@ -19,6 +19,13 @@ function makeContract(overrides: Partial<LearningDesignContract> = {}): Learning
     learningUnit: { label: "版本", rationale: "按主题聚合", expectedScope: "2-4 个主题" },
     assessment: { purpose: "验证能力达成", formats: ["single-choice"], relationshipPattern: "activity-end", feedbackMode: "rule" },
     contentPolicy: { requiredSections: ["案例题组"], optionalSections: [], excludedSections: ["代码块"], loadRules: [] },
+      interactionPolicy: { pacing: "stepwise", attemptBeforeFeedback: true, progressionRule: "先完成当前活动再进入下一活动" },
+      masteryPolicy: {
+        completionEvidence: ["activity-completion"],
+        masteryEvidence: ["closed-book-recall"],
+        reviewTrigger: "incorrect-or-low-confidence",
+        promotionRule: "completion-does-not-imply-mastery"
+      },
     grounding: { userSources: [], authorityBoundary: "用户提供资料为准", freshnessRequirement: "无" },
     ...overrides
   };
