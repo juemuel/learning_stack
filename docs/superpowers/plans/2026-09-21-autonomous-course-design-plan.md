@@ -20,6 +20,7 @@
 - Contract Draft 与 ApprovedContract 必须独立于 SyllabusDraft 持久化，支持重启恢复。
 - VersionSnapshot manifest 必须记录 `contractRevisionId`，并在写入和读取时校验绑定关系。
 - `CourseIntent.inferredDomainMode` 与 Contract `courseMode` 不要求字面相等；差异记录为 unresolved，不触发服务分支。
+- `LearningDesignContract` 必须包含 `interactionPolicy` 和 `masteryPolicy`；旧数据在读取边界合成固定通用默认值，新课程不得依赖该兼容默认。
 - 不修改 legacy `data/` 文件、LearningSession 协议、快照目录主路径或 ReviewSession 实现。
 - AI provider 不可用时保持 `AI_UNAVAILABLE`，不得回退正式 Fake 内容。
 - 每个代码任务先写失败测试，再实现最小改动；每个任务独立提交并更新 Progress。
@@ -73,6 +74,7 @@
 **Interfaces:**
 - `CourseSeed = { seed: string; references?: UserReference[]; source: "user" }`。
 - `ContractDraftRecord = { courseId, seed, draftRevision, contract, assumptions, evidence, unresolved, updatedAt }`。
+- `LearningDesignContract` 增加：`interactionPolicy: { pacing: string; attemptBeforeFeedback: boolean; progressionRule: string }` 和 `masteryPolicy: { completionEvidence: string[]; masteryEvidence: string[]; reviewTrigger: string; promotionRule: string }`。
 - `ContractRevision = { contractRevisionId, courseId, revisionNumber, contract, seed, assumptions, evidence, unresolved, approvedAt }`。
 - `ContractStore.readDraft/writeDraft/deleteDraft/readCurrentRevision/readRevision/writeRevisionPackage`。
 
@@ -108,7 +110,7 @@ Expected: FAIL because `ContractStore` and the new Contract draft types do not e
 
 - [ ] **Step 4: 添加 Zod schema 和 revision identity 校验。**
 
-`contractRevisionId` 使用路径安全的不透明格式；读写时校验 courseId、revisionNumber、content hash 和 current pointer 一致性。`inferredDomainMode` 与 `courseMode` 差异只能进入 `unresolved`。
+`contractRevisionId` 使用路径安全的不透明格式；读写时校验 courseId、revisionNumber、content hash 和 current pointer 一致性。Schema 将 `interactionPolicy` 与 `masteryPolicy` 设为新 Contract 必填；legacy parser 在缺失时注入：`attemptBeforeFeedback=false`、`pacing="stepwise"`、`progressionRule="complete-current-activity-before-next"`、`completionEvidence=["activity-completion"]`、`masteryEvidence=["explicit-review"]`、`reviewTrigger="incorrect-or-low-confidence"`、`promotionRule="completion-does-not-imply-mastery"`。`inferredDomainMode` 与 `courseMode` 差异只能进入 `unresolved`。
 
 - [ ] **Step 5: 创建 Progress 初始记录并运行聚焦测试。**
 
@@ -155,7 +157,9 @@ Prompt 只包含通用输出约束、CourseSeed、可选参考资料和学习设
 
 - [ ] **Step 4: 实现 Contract Gate。**
 
-检查能力目标、能力动词、progression evidence、learningUnit、assessment、masteryPolicy、required/excluded 冲突、来源置信度和运行指令污染。生产逻辑不检查学科名称；跨学科污染由 Task 6 夹具验证。
+检查能力目标、能力动词、progression evidence、learningUnit、assessment、interactionPolicy、masteryPolicy、required/excluded 冲突、来源置信度和运行指令污染。生产逻辑不检查学科名称；跨学科污染由 Task 6 夹具验证。
+
+Contract Gate 与现有 `runLearningDesignQualityGate` 分工明确：本 Task 的 Gate 只校验 Contract Draft 自身的字段完整性、策略一致性、来源诊断和运行指令污染；现有 Gate 保留在 Version/大纲上下文中，负责 Contract 与 VersionBlueprint、内容、Activity evidence 和 declared loadRules 的一致性，不重复做 Draft 必填检查。
 
 - [ ] **Step 5: 运行测试、typecheck 并提交。**
 
@@ -185,7 +189,7 @@ git commit -m "feat: infer course design contracts from minimal seeds"
 
 - [ ] **Step 1: 写失败 API 测试。**
 
-断言：POST seed 只保存 Contract draft；重启后 GET Contract 可读；未 approve 时 generate outline 返回 `CONTRACT_NOT_APPROVED`；approve 后无大纲状态仍可恢复；同 key 重放不重复生成；同 key 异 body 返回既有幂等错误。
+断言：新的 Contract 路由只保存 Contract draft；重启后 GET Contract 可读；未 approve 时正式 generate outline 返回 `CONTRACT_NOT_APPROVED`；approve 后无大纲状态仍可恢复；同 key 重放不重复生成；同 key 异 body 返回既有幂等错误。另加旧兼容 shim 的测试：POST `/api/authoring/syllabus/generate` 接受 `userBrief`，返回原有 draft 形状并同时落 Contract Draft/provisional SyllabusDraft，但不写 ApprovedContract、不激活、不生成 VersionSnapshot。
 
 - [ ] **Step 2: 运行测试确认失败。**
 
@@ -199,7 +203,7 @@ Expected: FAIL because current `generateOutline` bundles Contract and SyllabusDr
 
 - [ ] **Step 4: 拆分路由并保留兼容输入。**
 
-保留旧 `userBrief` 字段作为 seed 的兼容别名；新路由使用 `/contract` 语义。旧客户端不再被要求增加教学字段，但必须通过新的 Contract review gate 才能激活大纲。
+保留旧 `userBrief` 字段作为 seed 的兼容别名；新路由使用 `/contract` 语义。旧 shim 允许 provisional SyllabusDraft 以保持 S-A 旧验收，但正式激活和 Version 生成仍必须通过 Contract approve；新客户端必须走显式 Contract review gate。
 
 - [ ] **Step 5: 运行 syllabus 测试和提交。**
 

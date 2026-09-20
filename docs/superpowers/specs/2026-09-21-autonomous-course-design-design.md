@@ -167,6 +167,32 @@ interface UnresolvedItem {
 
 `LearningDesignContract` 本体继续描述能力、学习单位、递进、教学、评估、内容、掌握和 grounding 规则；新增元数据只用于追踪推断，不把模型猜测伪装成用户输入或官方事实。
 
+Contract 本体明确包含两个可选学科化但通用的策略对象，第一版也要求 AI 输出并通过质量门：
+
+```ts
+interface LearningDesignContract {
+  // existing B-1 fields...
+  interactionPolicy: {
+    pacing: string;
+    attemptBeforeFeedback: boolean;
+    progressionRule: string;
+  };
+  masteryPolicy: {
+    completionEvidence: string[];
+    masteryEvidence: string[];
+    reviewTrigger: string;
+    promotionRule: string;
+  };
+}
+```
+
+旧 `TeachingNorms` 或 legacy revision 缺少这两个字段时，读取边界合成通用默认值：
+
+- `interactionPolicy.attemptBeforeFeedback = false`，`pacing = "stepwise"`，`progressionRule = "complete-current-activity-before-next"`；
+- `masteryPolicy.completionEvidence = ["activity-completion"]`，`masteryEvidence = ["explicit-review"]`，`reviewTrigger = "incorrect-or-low-confidence"`，`promotionRule = "completion-does-not-imply-mastery"`。
+
+这些默认值只用于兼容旧数据，不会被当作新课程的学科教学设计来源；新课程必须由 Contract Generator 显式返回策略对象。
+
 ### 6.4 Contract 生命周期
 
 ```text
@@ -320,7 +346,7 @@ Version 继续使用现有 S-B 生成链，但上下文必须绑定当前 Approv
 5. 更新 Progress；
 6. 提交并停在检查点。
 
-用户在 Contract Gate、摘要确认、Syllabus 绑定和最终回归处拥有审阅暂停点。
+用户在 Contract 持久化、Contract/大纲 API、Version identity 绑定和最终回归处拥有审阅暂停点；摘要确认发生在 Contract API 阶段内部，不另设独立实现批次。
 
 ## 11. 验收标准
 
@@ -341,6 +367,10 @@ Version 继续使用现有 S-B 生成链，但上下文必须绑定当前 Approv
 - Contract 作为生成权威；大纲和 Version 不得各自重新设计教学规则。
 - 旧 Prompt 仅贡献课程教学规则样例，不贡献旧聊天代理、文件操作和指令协议。
 - 第一版使用确定性质量门，不接入真实语义 Reviewer。
+
+### 13.5 旧 `userBrief` 端点兼容裁定
+
+现有 `POST /api/authoring/syllabus/generate` 保留为兼容 shim。它接受旧 `userBrief`，生成并持久化 Contract Draft，同时可以生成 provisional `SyllabusDraft` 以保持旧 S-A 验收和旧客户端可读；它不得创建 ApprovedContract、激活 SyllabusRevision 或 VersionSnapshot。新 UI 不依赖该 shim，而是使用显式 Contract 生成 → 审阅/修改 → approve → syllabus generate 路径。这样旧端点保持可用，但任何正式 Version 仍然必须经过 Contract approve。
 
 ## 13. Plan 阶段必须回应的裁定
 
