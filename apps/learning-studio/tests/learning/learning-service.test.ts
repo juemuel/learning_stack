@@ -11,6 +11,7 @@ import { FakeVersionGenerator } from "../../src/modules/generation/version-gener
 import { LearningService } from "../../src/modules/learning/learning-service.js";
 import { LearningStore } from "../../src/modules/learning/learning-store.js";
 import { FakeOutlineGenerator } from "../../src/modules/syllabus/outline-generator.js";
+import { ContractStore } from "../../src/modules/syllabus/contract-store.js";
 import { SyllabusService } from "../../src/modules/syllabus/syllabus-service.js";
 import { SyllabusStore } from "../../src/modules/syllabus/syllabus-store.js";
 import type { LearningSessionRecord } from "../../src/shared/learning-contracts.js";
@@ -40,6 +41,8 @@ async function makeHarness(): Promise<Harness> {
   const lock = new CourseLock();
   const syllabusService = new SyllabusService({
     store: syllabusStore,
+    contractStore: new ContractStore(syllabusStore.syllabusRoot),
+    contractGenerator: null,
     generator: new FakeOutlineGenerator(),
     events,
     lock,

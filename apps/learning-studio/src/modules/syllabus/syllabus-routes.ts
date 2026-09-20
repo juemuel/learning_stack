@@ -2,8 +2,12 @@ import type { FastifyInstance } from "fastify";
 import { AuthoringError } from "../authoring/errors.js";
 import {
   activateBodySchema,
+  approveContractBodySchema,
   fineTuneBodySchema,
-  generateOutlineBodySchema
+  generateContractBodySchema,
+  generateOutlineBodySchema,
+  outlineFromContractBodySchema,
+  reviseContractBodySchema
 } from "./syllabus-schema.js";
 import type { SyllabusService } from "./syllabus-service.js";
 
@@ -41,6 +45,58 @@ function courseParam(request: { params: unknown }): string {
 }
 
 export async function registerSyllabusRoutes(app: FastifyInstance, service: SyllabusService): Promise<void> {
+  // ---- 自主课程设计（spec 2026-09-21 §7.3）：seed → draft → revise → approve → outline ----
+
+  app.post("/api/authoring/contract/generate", async (request, reply) => {
+    return guard(reply, async () => {
+      const parsed = generateContractBodySchema.safeParse(request.body);
+      if (!parsed.success) throw new AuthoringError(400, "INVALID_SEED", "请求体需含 seed（1–4000 字）");
+      const result = await service.generateContract(
+        { seed: parsed.data.seed, references: parsed.data.references },
+        idempotencyKey(request.headers)
+      );
+      return reply.code(201).send(result);
+    });
+  });
+
+  app.get("/api/authoring/courses/:courseId/contract", async (request, reply) => {
+    return guard(reply, async () => service.getContract(courseParam(request)));
+  });
+
+  app.put("/api/authoring/courses/:courseId/contract", async (request, reply) => {
+    return guard(reply, async () => {
+      const parsed = reviseContractBodySchema.safeParse(request.body);
+      if (!parsed.success) throw new AuthoringError(400, "INVALID_SEED", "请求体需含 feedback 与 expectedDraftRevision");
+      const result = await service.reviseContract(courseParam(request), parsed.data, idempotencyKey(request.headers));
+      return reply.send(result);
+    });
+  });
+
+  app.post("/api/authoring/courses/:courseId/contract/approve", async (request, reply) => {
+    return guard(reply, async () => {
+      const parsed = approveContractBodySchema.safeParse(request.body);
+      if (!parsed.success) throw new AuthoringError(400, "INVALID_SEED", "请求体需含 expectedDraftRevision");
+      const result = await service.approveContract(courseParam(request), parsed.data, idempotencyKey(request.headers));
+      return reply.send(result);
+    });
+  });
+
+  /** 正式大纲生成：只消费已批准 Contract（spec §7.4）；未 approve → 409 CONTRACT_NOT_APPROVED。 */
+  app.post("/api/authoring/courses/:courseId/syllabus/generate", async (request, reply) => {
+    return guard(reply, async () => {
+      const parsed = outlineFromContractBodySchema.safeParse(request.body);
+      if (!parsed.success) throw new AuthoringError(400, "INVALID_DRAFT", "请求体需含 contractRevisionId");
+      const result = await service.generateOutlineFromContract(
+        courseParam(request),
+        parsed.data.contractRevisionId,
+        idempotencyKey(request.headers)
+      );
+      return reply.code(201).send(result);
+    });
+  });
+
+  // ---- 旧兼容 shim（spec §13.5）：userBrief 别名；provisional 大纲 + 未批准 Contract Draft ----
+
   app.post("/api/authoring/syllabus/generate", async (request, reply) => {
     return guard(reply, async () => {
       const parsed = generateOutlineBodySchema.safeParse(request.body);

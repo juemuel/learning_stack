@@ -12,6 +12,9 @@ import { CourseLock } from "../modules/authoring/course-lock.js";
 import { DraftStore } from "../modules/authoring/draft-store.js";
 import { EventLog } from "../modules/authoring/event-log.js";
 import { PublishedStore } from "../modules/authoring/published-store.js";
+import { ContractStore } from "../modules/syllabus/contract-store.js";
+import { createContractGeneratorFromEnv } from "../modules/syllabus/outline-provider.js";
+import type { ContractGenerator } from "../modules/syllabus/contract-generator.js";
 import { createOutlineGeneratorFromEnv } from "../modules/syllabus/outline-provider.js";
 import type { OutlineGenerator } from "../modules/syllabus/outline-generator.js";
 import { registerSyllabusRoutes } from "../modules/syllabus/syllabus-routes.js";
@@ -36,6 +39,8 @@ export interface BuildServerOptions {
   webRoot?: string;
   /** 显式注入大纲生成器（测试/开发）；缺省按环境装配（LEARNING_STUDIO_AI_* / LEARNING_STUDIO_OUTLINE_GENERATOR=fake），未配置 → null（AI_UNAVAILABLE）。 */
   outlineGenerator?: OutlineGenerator | null;
+  /** 显式注入 Contract 生成器（测试/开发）；缺省按环境装配，未配置 → null（AI_UNAVAILABLE）。 */
+  contractGenerator?: ContractGenerator | null;
   /** 显式注入 Version 生成器（测试/开发）；缺省按环境装配（LEARNING_STUDIO_AI_* / LEARNING_STUDIO_VERSION_GENERATOR=fake），未配置 → null（AI_UNAVAILABLE）。 */
   versionGenerator?: VersionGenerationStrategy | null;
 }
@@ -63,10 +68,23 @@ export async function buildServer(options: BuildServerOptions): Promise<FastifyI
       runtimeRoot: options.runtimeRoot
     });
     const syllabusStore = new SyllabusStore(join(options.runtimeRoot, "syllabus"), join(options.runtimeRoot, "versions"));
+    // Contract 独立存储与大纲共享同一 syllabus 根（course 目录下 contract/ 子目录）
+    const contractStore = new ContractStore(join(options.runtimeRoot, "syllabus"));
+    // 部分显式注入原则：显式注入 outlineGenerator（测试/开发）而未注入 contractGenerator 时，
+    // 后者取 null 而非环境装配——避免环境里的真实 provider 经 §13.5 shim 劫持旧大纲链路
+    // （隐藏网络调用/超时）。生产（全环境装配）与两者都显式注入的场景不受影响。
+    const contractGenerator =
+      options.contractGenerator !== undefined
+        ? options.contractGenerator
+        : options.outlineGenerator === undefined
+          ? createContractGeneratorFromEnv(process.env)
+          : null;
     const syllabus = new SyllabusService({
       store: syllabusStore,
+      contractStore,
       // 正常运行 = 环境装配的真实 provider；未配置 = null（503 AI_UNAVAILABLE，不回落模板）。
       // Fake 只能经本参数显式注入（测试/开发）——v2 BLOCKER 1 修订。
+      contractGenerator,
       generator: options.outlineGenerator !== undefined ? options.outlineGenerator : createOutlineGeneratorFromEnv(process.env),
       events,
       lock,

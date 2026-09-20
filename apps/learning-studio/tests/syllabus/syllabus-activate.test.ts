@@ -7,6 +7,7 @@ import type { ActivateSyllabusResult } from "../../src/shared/syllabus-contracts
 import { CourseLock } from "../../src/modules/authoring/course-lock.js";
 import { EventLog } from "../../src/modules/authoring/event-log.js";
 import { FakeOutlineGenerator } from "../../src/modules/syllabus/outline-generator.js";
+import { ContractStore } from "../../src/modules/syllabus/contract-store.js";
 import { SyllabusService } from "../../src/modules/syllabus/syllabus-service.js";
 import { SyllabusStore } from "../../src/modules/syllabus/syllabus-store.js";
 
@@ -22,6 +23,8 @@ async function makeService() {
   const events = new EventLog(join(root, "authoring", "events.jsonl"));
   const service = new SyllabusService({
     store,
+    contractStore: new ContractStore(store.syllabusRoot),
+    contractGenerator: null,
     generator: new FakeOutlineGenerator(),
     events,
     lock: new CourseLock(),

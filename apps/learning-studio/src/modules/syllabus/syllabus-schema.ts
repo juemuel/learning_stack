@@ -11,6 +11,15 @@ export const SYLLABUS_REVISION_ID_RE = /^syl-[a-z0-9]{1,40}$/;
 export const courseIdSchema = z.string().min(1).max(64).regex(COURSE_ID_RE);
 export const syllabusRevisionIdSchema = z.string().regex(SYLLABUS_REVISION_ID_RE);
 
+export const CONTRACT_REVISION_ID_RE = /^ctr-[a-z0-9]{1,40}$/;
+export const contractRevisionIdSchema = z.string().regex(CONTRACT_REVISION_ID_RE);
+/** 微调幂等凭据（架构决定 #8）：同键同体重放判定，仅存 draft.json，不进 DTO。 */
+export const fineTuneRequestStampSchema = z.object({
+  key: z.string().min(1).max(255),
+  requestHash: z.string().min(1).max(128)
+});
+
+
 // ---- 用户参考资料（B-1 第二层 / spec 2026-09-14：只来自请求输入，有界）----
 
 export const userReferenceSchema = z.object({
@@ -56,12 +65,6 @@ export const outlineDraftSchema = z.object({
   versionBlueprints: versionBlueprintListSchema
 });
 
-/** 微调幂等凭据（架构决定 #8）：同键同体重放判定，仅存 draft.json，不进 DTO。 */
-export const fineTuneRequestStampSchema = z.object({
-  key: z.string().min(1).max(255),
-  requestHash: z.string().min(1).max(128)
-});
-
 export const syllabusDraftSchema = outlineDraftSchema.extend({
   courseId: courseIdSchema,
   userBrief: z.string().min(1).max(4000),
@@ -69,7 +72,8 @@ export const syllabusDraftSchema = outlineDraftSchema.extend({
   references: userReferencesSchema.optional(),
   draftRevision: z.number().int().min(0),
   updatedAt: z.string().datetime(),
-  lastRequest: fineTuneRequestStampSchema.optional()
+  lastRequest: fineTuneRequestStampSchema.optional(),
+  contractRevisionId: contractRevisionIdSchema.optional()
 });
 
 export const syllabusRevisionContentSchema = z.object({
@@ -125,8 +129,6 @@ export const activateBodySchema = z.object({
 
 // ---- 自主课程设计（spec 2026-09-21 §6/§13）：CourseSeed / 推断元数据 / Contract 持久化记录 ----
 
-export const CONTRACT_REVISION_ID_RE = /^ctr-[a-z0-9]{1,40}$/;
-export const contractRevisionIdSchema = z.string().regex(CONTRACT_REVISION_ID_RE);
 
 export const courseSeedSchema = z.object({
   seed: z.string().trim().min(1).max(4_000),
@@ -172,7 +174,8 @@ export const contractDraftRecordSchema = z.object({
   assumptions: assumptionsSchema,
   evidence: evidenceSchema,
   unresolved: unresolvedSchema,
-  updatedAt: z.string().datetime()
+  updatedAt: z.string().datetime(),
+  lastRequest: fineTuneRequestStampSchema.optional()
 });
 
 export const contractRevisionContentSchema = z.object({
@@ -194,6 +197,34 @@ export const contractRevisionManifestSchema = z.object({
 });
 
 export const contractCurrentPointerSchema = z.object({
+  contractRevisionId: contractRevisionIdSchema,
+  revisionNumber: z.number().int().min(1)
+});
+
+// ---- Contract 流程请求体与批准凭据（Task 3 / spec §7.3、§13.5）----
+
+export const generateContractBodySchema = z.object({
+  seed: z.string().trim().min(1).max(4_000),
+  references: userReferencesSchema.optional()
+});
+
+export const reviseContractBodySchema = z.object({
+  feedback: z.string().trim().min(1).max(4_000),
+  expectedDraftRevision: z.number().int().min(0)
+});
+
+export const approveContractBodySchema = z.object({
+  expectedDraftRevision: z.number().int().min(0)
+});
+
+export const outlineFromContractBodySchema = z.object({
+  contractRevisionId: contractRevisionIdSchema
+});
+
+/** approve.json：最近一次批准的幂等凭据与目标身份（重放与崩溃恢复判定）。 */
+export const contractApproveStampSchema = z.object({
+  key: z.string().min(1).max(255),
+  requestHash: z.string().min(1).max(128),
   contractRevisionId: contractRevisionIdSchema,
   revisionNumber: z.number().int().min(1)
 });

@@ -6,6 +6,11 @@ import type { UserReference,
   ActivationIdentity,
   ActivateSyllabusResult,
   AiCourseSummaryRow,
+  ApprovedContractDTO,
+  ContractDraftDTO,
+  ContractDraftRecord,
+  ContractRevisionContent,
+  CourseSeed,
   GenerateOutlineResult,
   OutlineDraft,
   SyllabusCourseOverviewDTO,
@@ -22,7 +27,11 @@ import { AIGatewayError } from "../ai/ai-gateway.js";
 import type { CourseLock } from "../authoring/course-lock.js";
 import { AuthoringError } from "../authoring/errors.js";
 import type { EventLog } from "../authoring/event-log.js";
-import { courseIdFromKey, newSyllabusRevisionId } from "./ids.js";
+import type { ContractStore } from "./contract-store.js";
+import { runContractQualityGate } from "./contract-quality-gate.js";
+import type { ContractGenerateInput, ContractGenerator } from "./contract-generator.js";
+import { courseIdFromKey, newContractRevisionId, newSyllabusRevisionId } from "./ids.js";
+import { titleFromBrief } from "./outline-generator.js";
 import type { OutlineGenerateInput, OutlineGenerator } from "./outline-generator.js";
 import type { SyllabusStore } from "./syllabus-store.js";
 
@@ -34,6 +43,9 @@ function hashRequest(value: unknown): string {
 /** S-A 依赖：EventLog/CourseLock 由 app.ts 注入，与 AuthoringService 共享同一实例（架构决定 #5）。generator=null = 未配置 provider。 */
 export interface SyllabusServiceDeps {
   store: SyllabusStore;
+  /** 课程 Contract 独立存储（spec 2026-09-21 §13.1：与 SyllabusStore 同一 syllabus 根）。 */
+  contractStore: ContractStore;
+  contractGenerator: ContractGenerator | null;
   generator: OutlineGenerator | null;
   events: EventLog;
   lock: CourseLock;
@@ -48,7 +60,33 @@ function toDraftDTO(draft: SyllabusDraft): SyllabusDraftDTO {
     teachingNorms: draft.teachingNorms,
     versionBlueprints: draft.versionBlueprints,
     draftRevision: draft.draftRevision,
-    userBrief: draft.userBrief
+    userBrief: draft.userBrief,
+    ...(draft.contractRevisionId === undefined ? {} : { contractRevisionId: draft.contractRevisionId })
+  };
+}
+
+function toContractDraftDTO(draft: ContractDraftRecord): ContractDraftDTO {
+  const { courseId, seed, draftRevision, contract, assumptions, evidence, unresolved, updatedAt } = draft;
+  return { status: "draft", courseId, seed, draftRevision, contract, assumptions, evidence, unresolved, updatedAt };
+}
+
+function toApprovedContractDTO(
+  courseId: string,
+  revision: NonNullable<Awaited<ReturnType<ContractStore["readCurrentRevision"]>>>
+): ApprovedContractDTO {
+  const { manifest, content } = revision;
+  return {
+    status: "approved",
+    courseId,
+    contractRevisionId: manifest.contractRevisionId,
+    revisionNumber: manifest.revisionNumber,
+    approvedAt: manifest.approvedAt,
+    seed: content.seed,
+    draftRevision: content.draftRevision,
+    contract: content.contract,
+    assumptions: content.assumptions,
+    evidence: content.evidence,
+    unresolved: content.unresolved
   };
 }
 
@@ -92,6 +130,255 @@ export class SyllabusService {
       if (error instanceof AIGatewayError) throw new AuthoringError(503, "AI_UNAVAILABLE", error.message);
       throw error;
     }
+  }
+
+  /** 未配置 contract provider → 503 AI_UNAVAILABLE（与大纲生成同一纪律）。 */
+  private requireContractGenerator(): ContractGenerator {
+    if (this.deps.contractGenerator === null) {
+      throw new AuthoringError(
+        503,
+        "AI_UNAVAILABLE",
+        "未配置 AI provider（需 LEARNING_STUDIO_AI_BASE_URL 与 LEARNING_STUDIO_AI_MODEL；开发离线模式可设 LEARNING_STUDIO_CONTRACT_GENERATOR=fake）"
+      );
+    }
+    return this.deps.contractGenerator;
+  }
+
+  /** Contract 推导统一入口：provider 失败 → 503；确定性质量门失败 → 503 CONTRACT_GATE_FAILED（不落盘）。 */
+  private async runContractGenerator(input: ContractGenerateInput): Promise<ContractDraftRecord> {
+    const generator = this.requireContractGenerator();
+    let draft: ContractDraftRecord;
+    try {
+      draft = await generator.generate(input);
+    } catch (error) {
+      if (error instanceof AIGatewayError) throw new AuthoringError(503, "AI_UNAVAILABLE", error.message);
+      throw error;
+    }
+    const gate = runContractQualityGate({ draft: { ...draft, courseId: input.courseId } });
+    if (!gate.ok) {
+      throw new AuthoringError(503, "CONTRACT_GATE_FAILED", `课程设计未通过确定性质量门：${gate.issues.join("；")}`);
+    }
+    // 存储身份与 seed 形状以服务层为准（生成器不负责 courseId/draftRevision 的可信赋值；
+    // seed 统一补齐 references 数组，保证重放比较的字节稳定性）
+    return {
+      ...draft,
+      courseId: input.courseId,
+      draftRevision: input.draftRevision,
+      seed: { seed: draft.seed.seed, references: draft.seed.references ?? [], source: "user" }
+    };
+  }
+
+  /** 课程壳（Contract 阶段）：无大纲也可先立 course.json；title 由 seed 派生，激活时由大纲覆盖。 */
+  private async ensureCourseShell(courseId: string, title: string): Promise<void> {
+    const existing = await this.deps.store.readCourse(courseId);
+    const now = new Date().toISOString();
+    if (existing === null) {
+      const created = await this.deps.store.createCourse({ courseId, title, kind: "new", currentSyllabusRevisionId: null, createdAt: now });
+      if (!created) {
+        await this.deps.store.saveCourse({ courseId, title, kind: "new", currentSyllabusRevisionId: null, createdAt: now });
+      }
+    } else {
+      await this.deps.store.saveCourse({ ...existing, title });
+    }
+  }
+
+  /**
+   * 自主课程设计入口（spec 2026-09-21 §7）：一句 seed → Contract Draft。
+   * courseId 由 Idempotency-Key 确定性派生；只落 Contract Draft，不创建大纲草稿
+   * （「已生成设计、尚无大纲」是合法持久状态）。同 key 同 seed 重放幂等。
+   */
+  async generateContract(input: { seed: string; references?: UserReference[] }, idempotencyKey: string): Promise<{ courseId: string; contractDraft: ContractDraftDTO }> {
+    const seedText = input.seed.trim();
+    if (seedText === "") throw new AuthoringError(400, "INVALID_SEED", "seed 不能为空");
+    const references = input.references ?? [];
+    const seed: CourseSeed = { seed: seedText, references, source: "user" };
+    const courseId = courseIdFromKey(idempotencyKey);
+    return this.deps.lock.withLock(courseId, async () => {
+      const existingDraft = await this.deps.contractStore.readDraft(courseId);
+      if (existingDraft !== null) {
+        if (JSON.stringify(existingDraft.seed) !== JSON.stringify(seed)) {
+          throw new AuthoringError(409, "IDEMPOTENCY_KEY_REUSED", "该 key 已生成过不同 seed 的课程设计");
+        }
+        return { courseId, contractDraft: toContractDraftDTO(existingDraft) };
+      }
+      const course = await this.deps.store.readCourse(courseId);
+      if (course !== null && (await this.deps.contractStore.readCurrentRevision(courseId)) !== null) {
+        throw new AuthoringError(409, "IDEMPOTENCY_KEY_REUSED", "该 key 已批准过课程设计");
+      }
+
+      const draft = await this.runContractGenerator({ courseId, draftRevision: 0, seed });
+      await this.ensureCourseShell(courseId, titleFromBrief(seedText));
+      await this.deps.contractStore.writeDraft(courseId, draft);
+      return { courseId, contractDraft: toContractDraftDTO(draft) };
+    });
+  }
+
+  /** Contract 读取：优先已批准 revision，其次草稿；两者皆无 → 404 CONTRACT_NOT_FOUND。 */
+  async getContract(courseId: string): Promise<ContractDraftDTO | ApprovedContractDTO> {
+    await this.requireCourse(courseId);
+    const approved = await this.deps.contractStore.readCurrentRevision(courseId);
+    if (approved !== null) return toApprovedContractDTO(courseId, approved);
+    const draft = await this.deps.contractStore.readDraft(courseId);
+    if (draft !== null) return toContractDraftDTO(draft);
+    throw new AuthoringError(404, "CONTRACT_NOT_FOUND", "该课程没有课程设计草稿或已批准修订");
+  }
+
+  /**
+   * 自然语言修改 Contract Draft（spec §7.3）：整份重新推导为 draftRevision+1。
+   * 无草稿但有已批准修订 → fork 派生新草稿（不原地改已批准内容）。幂等凭据
+   * 存 draft.lastRequest（同键同体重放 / 同键异体 409）。
+   */
+  async reviseContract(
+    courseId: string,
+    input: { feedback: string; expectedDraftRevision: number },
+    idempotencyKey: string
+  ): Promise<ContractDraftDTO> {
+    const requestHash = hashRequest({ courseId, body: input });
+    return this.deps.lock.withLock(courseId, async () => {
+      await this.requireCourse(courseId);
+      let draft = await this.deps.contractStore.readDraft(courseId);
+      if (draft === null) {
+        const approved = await this.deps.contractStore.readCurrentRevision(courseId);
+        if (approved === null) throw new AuthoringError(404, "CONTRACT_DRAFT_NOT_FOUND", "没有可修改的课程设计草稿");
+        draft = {
+          courseId,
+          seed: approved.content.seed,
+          draftRevision: 0,
+          contract: approved.content.contract,
+          assumptions: approved.content.assumptions,
+          evidence: approved.content.evidence,
+          unresolved: approved.content.unresolved,
+          updatedAt: new Date().toISOString()
+        };
+      }
+      if (draft.lastRequest !== undefined && draft.lastRequest.key === idempotencyKey) {
+        if (draft.lastRequest.requestHash !== requestHash) {
+          throw new AuthoringError(409, "IDEMPOTENCY_KEY_REUSED", "该 key 已用于不同的修改请求");
+        }
+        return toContractDraftDTO(draft);
+      }
+      if (draft.draftRevision !== input.expectedDraftRevision) {
+        throw new AuthoringError(409, "CONTRACT_DRAFT_STALE");
+      }
+      const revised = await this.runContractGenerator({
+        courseId,
+        draftRevision: draft.draftRevision + 1,
+        seed: draft.seed,
+        current: draft,
+        feedback: input.feedback
+      });
+      const next: ContractDraftRecord = {
+        ...revised,
+        courseId,
+        seed: draft.seed,
+        draftRevision: draft.draftRevision + 1,
+        lastRequest: { key: idempotencyKey, requestHash }
+      };
+      await this.deps.contractStore.writeDraft(courseId, next);
+      return toContractDraftDTO(next);
+    });
+  }
+
+  /**
+   * 确认课程设计（spec §7.3）：确定性 gate 复检 → 凭据（approve.json）先行 →
+   * 不可变 rev-N 包 → current 指针 → 删草稿。崩溃恢复：凭据先行使同 key 重放
+   * 收敛到同一（contractRevisionId, revisionNumber）；包缺则由仍在的草稿确定性重建。
+   */
+  async approveContract(courseId: string, input: { expectedDraftRevision: number }, idempotencyKey: string): Promise<ApprovedContractDTO> {
+    const requestHash = hashRequest({ courseId, body: input });
+    return this.deps.lock.withLock(courseId, async () => {
+      await this.requireCourse(courseId);
+      const stamp = await this.deps.contractStore.readApproveStamp(courseId);
+      const stampIsOurs = stamp !== null && stamp.key === idempotencyKey;
+      if (stampIsOurs && stamp!.requestHash !== requestHash) {
+        throw new AuthoringError(409, "IDEMPOTENCY_KEY_REUSED", "该 key 已用于不同的批准请求");
+      }
+      if (stampIsOurs) {
+        // 重放/崩溃恢复：包与指针已可见 → 幂等返回同一 revision（草稿已删是正常终态）
+        const revision = await this.deps.contractStore.readRevision(courseId, `rev-${stamp!.revisionNumber}`);
+        if (revision !== null && revision.manifest.contractRevisionId === stamp!.contractRevisionId) {
+          const current = await this.deps.contractStore.readCurrentRevision(courseId);
+          if (current === null || current.manifest.contractRevisionId !== stamp!.contractRevisionId) {
+            await this.deps.contractStore.writeCurrentPointer(courseId, revision.manifest);
+          }
+          await this.deps.contractStore.deleteDraft(courseId); // 幂等（rm force）
+          return toApprovedContractDTO(courseId, revision);
+        }
+        // 包缺失（stamp 后、包前崩溃）→ 落到下方用仍在的草稿按同一 (id, number) 重建
+      }
+
+      const draft = await this.deps.contractStore.readDraft(courseId);
+      if (draft === null) throw new AuthoringError(404, "CONTRACT_DRAFT_NOT_FOUND", "没有可批准的课程设计草稿");
+      if (draft.draftRevision !== input.expectedDraftRevision) {
+        throw new AuthoringError(409, "CONTRACT_DRAFT_STALE");
+      }
+      const gate = runContractQualityGate({ draft });
+      if (!gate.ok) {
+        throw new AuthoringError(503, "CONTRACT_GATE_FAILED", `课程设计未通过确定性质量门：${gate.issues.join("；")}`);
+      }
+
+      const revisionNumber = stampIsOurs ? stamp!.revisionNumber : await this.deps.contractStore.nextRevisionNumber(courseId);
+      const contractRevisionId = stampIsOurs ? stamp!.contractRevisionId : newContractRevisionId();
+      const content: ContractRevisionContent = {
+        seed: draft.seed,
+        draftRevision: draft.draftRevision,
+        contract: draft.contract,
+        assumptions: draft.assumptions,
+        evidence: draft.evidence,
+        unresolved: draft.unresolved
+      };
+
+      await this.deps.contractStore.writeApproveStamp(courseId, { key: idempotencyKey, requestHash, contractRevisionId, revisionNumber });
+      const manifest = await this.deps.contractStore.writeRevisionPackage(courseId, `rev-${revisionNumber}`, content, contractRevisionId);
+      await this.deps.contractStore.writeCurrentPointer(courseId, manifest);
+      await this.deps.contractStore.deleteDraft(courseId);
+      return toApprovedContractDTO(courseId, { manifest, content });
+    });
+  }
+
+  /**
+   * 正式大纲生成（spec §7.4）：只消费已批准 Contract——revision 缺失或不是
+   * current → 409 CONTRACT_NOT_APPROVED。草稿绑定 contractRevisionId（Task 4
+   * 扩展到激活包）。同 key 同 revision 重放幂等。
+   */
+  async generateOutlineFromContract(courseId: string, contractRevisionId: string, idempotencyKey: string): Promise<GenerateOutlineResult> {
+    const requestHash = hashRequest({ courseId, contractRevisionId });
+    return this.deps.lock.withLock(courseId, async () => {
+      await this.requireCourse(courseId);
+      const approved = await this.deps.contractStore.readCurrentRevision(courseId);
+      if (approved === null || approved.manifest.contractRevisionId !== contractRevisionId) {
+        throw new AuthoringError(409, "CONTRACT_NOT_APPROVED", "必须先确认课程设计（approve）且 revision 仍为当前生效版本");
+      }
+
+      const existing = await this.deps.store.readDraft(courseId);
+      if (existing !== null && existing.contractRevisionId === contractRevisionId) {
+        if (existing.lastRequest?.key === idempotencyKey) {
+          return { courseId, draft: toDraftDTO(existing) };
+        }
+        if (existing.lastRequest !== undefined && existing.lastRequest.key === idempotencyKey && existing.lastRequest.requestHash !== requestHash) {
+          throw new AuthoringError(409, "IDEMPOTENCY_KEY_REUSED");
+        }
+      }
+
+      const seedText = approved.content.seed.seed;
+      const references = approved.content.seed.references ?? [];
+      const outline = await this.runGenerator({ userBrief: seedText, base: null, references });
+      const draft: SyllabusDraft = {
+        courseId,
+        title: outline.title,
+        description: outline.description,
+        teachingNorms: outline.teachingNorms,
+        versionBlueprints: outline.versionBlueprints,
+        userBrief: seedText,
+        references,
+        draftRevision: 0,
+        updatedAt: new Date().toISOString(),
+        contractRevisionId,
+        lastRequest: { key: idempotencyKey, requestHash }
+      };
+      await this.deps.store.writeDraft(courseId, draft);
+      return { courseId, draft: toDraftDTO(draft) };
+    });
   }
 
   /** 读当前激活修订包；指针为空 / 包缺失或不可读 → null。 */
@@ -195,6 +482,21 @@ export class SyllabusService {
         updatedAt: now
       };
       await this.deps.store.writeDraft(courseId, draft);
+      // §13.5 兼容 shim：旧 userBrief 端点在 provider 可用时同步派生并持久化
+      // **未批准**的 Contract Draft（正式 Version 生成仍必须显式 approve）。
+      // 派生/gate 失败不破坏旧链路（shim 的存在意义是旧验收与旧客户端可读）。
+      if (this.deps.contractGenerator !== null && (await this.deps.contractStore.readDraft(courseId)) === null) {
+        try {
+          const contractDraft = await this.runContractGenerator({
+            courseId,
+            draftRevision: 0,
+            seed: { seed: brief, references, source: "user" }
+          });
+          await this.deps.contractStore.writeDraft(courseId, contractDraft);
+        } catch {
+          // best-effort：不因 contract 派生失败使旧大纲生成失败
+        }
+      }
       return { courseId, draft: toDraftDTO(draft) };
     });
   }

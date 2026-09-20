@@ -129,6 +129,8 @@ export interface ContractDraftRecord {
   evidence: ContractEvidence[];
   unresolved: UnresolvedItem[];
   updatedAt: string;
+  /** 上一次成功写入的 revise 请求凭据（同键同体重放判定；服务端内部字段，不进 DTO）。 */
+  lastRequest?: FineTuneRequestStamp;
 }
 
 /** 不可变 Contract revision 包的 content.json 载荷（rev-N 包内）。 */
@@ -162,6 +164,34 @@ export interface ContractCurrentPointer {
 export interface ApprovedContract {
   manifest: ContractRevisionManifest;
   content: ContractRevisionContent;
+}
+
+// ---- Contract HTTP DTO（spec 2026-09-21 §7.3）----
+
+export interface ContractDraftDTO {
+  status: "draft";
+  courseId: string;
+  seed: CourseSeed;
+  draftRevision: number;
+  contract: LearningDesignContract;
+  assumptions: Assumption[];
+  evidence: ContractEvidence[];
+  unresolved: UnresolvedItem[];
+  updatedAt: string;
+}
+
+export interface ApprovedContractDTO {
+  status: "approved";
+  courseId: string;
+  contractRevisionId: string;
+  revisionNumber: number;
+  approvedAt: string;
+  seed: CourseSeed;
+  draftRevision: number;
+  contract: LearningDesignContract;
+  assumptions: Assumption[];
+  evidence: ContractEvidence[];
+  unresolved: UnresolvedItem[];
 }
 
 /** 用户参考资料（B-1 第二层 / spec 2026-09-14）：只来自请求输入，不引入联网检索。 */
@@ -198,6 +228,8 @@ export interface SyllabusDraft extends OutlineDraft {
   userBrief: string;
   draftRevision: number;
   updatedAt: string;
+  /** 生成该大纲时绑定的已批准 Contract（Task 3 写入 draft；Task 4 扩展到 revision 包）。 */
+  contractRevisionId?: string;
   /** 上一次成功写入的微调请求（键 + 体哈希）；用于「写入成功但响应丢失」的同键同体重放。 */
   lastRequest?: FineTuneRequestStamp;
   /** 生成时使用的用户参考资料（有界；幂等重放比较 + 微调 grounding 上下文）。 */
@@ -256,6 +288,7 @@ export interface SyllabusCourseRecord {
 export interface SyllabusDraftDTO extends OutlineDraft {
   draftRevision: number;
   userBrief?: string;
+  contractRevisionId?: string;
 }
 
 export interface ActivatedSyllabusDTO {

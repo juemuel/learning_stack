@@ -84,7 +84,14 @@ export type AuthoringErrorCode =
   | "BINDING_NOT_FOUND"
   | "ACTIVITY_NOT_FOUND"
   | "VERSION_INCOMPLETE"
-  | "VERSION_LOCKED";
+  | "VERSION_LOCKED"
+  // 自主课程设计（spec 2026-09-21 §8：错误与不确定性）
+  | "INVALID_SEED"
+  | "CONTRACT_GATE_FAILED"
+  | "CONTRACT_NOT_FOUND"
+  | "CONTRACT_DRAFT_NOT_FOUND"
+  | "CONTRACT_DRAFT_STALE"
+  | "CONTRACT_NOT_APPROVED";
 
 /** Legacy entries reuse the full Slice 1 CourseSummary shape, tagged with source. */
 export type LegacyLearningCourseSummary = CourseSummary & { source: "legacy" };

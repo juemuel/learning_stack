@@ -9,6 +9,7 @@ import type {
 } from "../../shared/syllabus-contracts.js";
 import { atomicWriteJson, readJson, sha256Hex } from "../authoring/fs-utils.js";
 import {
+  contractApproveStampSchema,
   contractCurrentPointerSchema,
   contractDraftRecordSchema,
   contractRevisionContentSchema,
@@ -76,6 +77,25 @@ export class ContractStore {
 
   async deleteDraft(courseId: string): Promise<void> {
     await rm(join(this.contractDir(courseId), "draft.json"), { force: true }); // 幂等
+  }
+
+  // ---- approve 凭据（同 key 重放与崩溃恢复判定；原子单文件，随批准覆盖）----
+
+  async writeApproveStamp(
+    courseId: string,
+    stamp: { key: string; requestHash: string; contractRevisionId: string; revisionNumber: number }
+  ): Promise<void> {
+    const parsed = contractApproveStampSchema.safeParse(stamp);
+    if (!parsed.success) throw new Error(`contract approve stamp invalid: ${parsed.error.issues[0]?.message ?? ""}`);
+    await mkdir(this.contractDir(courseId), { recursive: true });
+    await atomicWriteJson(join(this.contractDir(courseId), "approve.json"), stamp);
+  }
+
+  async readApproveStamp(courseId: string): Promise<{ key: string; requestHash: string; contractRevisionId: string; revisionNumber: number } | null> {
+    const raw = await readJson<unknown>(join(this.contractDir(courseId), "approve.json"));
+    if (raw === null) return null;
+    const parsed = contractApproveStampSchema.safeParse(raw);
+    return parsed.success ? parsed.data : null;
   }
 
   // ---- 不可变 revision 包 ----

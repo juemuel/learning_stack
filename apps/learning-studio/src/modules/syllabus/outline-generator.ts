@@ -22,7 +22,8 @@ export interface OutlineGenerator {
 
 const MAX_TITLE_LENGTH = 40;
 
-function titleFromBrief(userBrief: string): string {
+/** seed/brief → 课程壳标题（单行、≤40 字）；Contract 阶段与大纲阶段共用同一规则。 */
+export function titleFromBrief(userBrief: string): string {
   const singleLine = userBrief.replace(/\s+/g, " ").trim();
   if (singleLine.length <= MAX_TITLE_LENGTH) return singleLine;
   return `${singleLine.slice(0, MAX_TITLE_LENGTH - 1)}…`;

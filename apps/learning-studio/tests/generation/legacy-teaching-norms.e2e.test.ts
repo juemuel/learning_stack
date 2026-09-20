@@ -9,6 +9,7 @@ import { GenerationJobStore } from "../../src/modules/generation/job-store.js";
 import type { VersionGenerationStrategy, VersionGenerationContext } from "../../src/modules/generation/version-generator.js";
 import { GenerationService } from "../../src/modules/generation/generation-service.js";
 import { VersionStore } from "../../src/modules/generation/version-store.js";
+import { ContractStore } from "../../src/modules/syllabus/contract-store.js";
 import { SyllabusService } from "../../src/modules/syllabus/syllabus-service.js";
 import { SyllabusStore } from "../../src/modules/syllabus/syllabus-store.js";
 
@@ -119,7 +120,9 @@ describe("legacy rev-N → Version 生成上下文（Task 6 端到端兼容）",
     const lock = new CourseLock();
     const syllabusService = new SyllabusService({
       store: syllabusStore,
-      generator: null,
+    contractStore: new ContractStore(syllabusStore.syllabusRoot),
+    contractGenerator: null,
+    generator: null,
       events,
       lock,
       quarantineRoot: join(root, "quarantine")

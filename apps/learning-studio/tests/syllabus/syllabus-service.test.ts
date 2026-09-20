@@ -8,26 +8,71 @@ import { EventLog } from "../../src/modules/authoring/event-log.js";
 import type { OutlineDraft } from "../../src/shared/syllabus-contracts.js";
 import { FakeOutlineGenerator } from "../../src/modules/syllabus/outline-generator.js";
 import type { OutlineGenerateInput, OutlineGenerator } from "../../src/modules/syllabus/outline-generator.js";
+import { ContractStore } from "../../src/modules/syllabus/contract-store.js";
+import { FakeContractGenerator } from "../../src/modules/syllabus/contract-generator.js";
+import type { ContractGenerator } from "../../src/modules/syllabus/contract-generator.js";
 import { SyllabusService } from "../../src/modules/syllabus/syllabus-service.js";
 import { SyllabusStore } from "../../src/modules/syllabus/syllabus-store.js";
+import type { ContractDraftRecord } from "../../src/shared/syllabus-contracts.js";
 
 const tempRoots: string[] = [];
 afterAll(async () => {
   await Promise.all(tempRoots.map((root) => rm(root, { recursive: true, force: true })));
 });
 
-async function makeService(options: { generator?: OutlineGenerator | null } = {}): Promise<{ service: SyllabusService; store: SyllabusStore }> {
+async function makeService(
+  options: { generator?: OutlineGenerator | null; contractGenerator?: ContractGenerator | null } = {}
+): Promise<{ service: SyllabusService; store: SyllabusStore; root: string; contractStore: ContractStore }> {
   const root = await mkdtemp(join(tmpdir(), "syllabus-svc-"));
   tempRoots.push(root);
   const store = new SyllabusStore(join(root, "syllabus"), join(root, "versions"));
+  const contractStore = new ContractStore(join(root, "syllabus"));
   const service = new SyllabusService({
     store,
     generator: options.generator === undefined ? new FakeOutlineGenerator() : options.generator,
+    contractStore,
+    contractGenerator: options.contractGenerator === undefined ? null : options.contractGenerator,
     events: new EventLog(join(root, "authoring", "events.jsonl")),
     lock: new CourseLock(),
     quarantineRoot: join(root, "quarantine")
   });
-  return { service, store };
+  return { service, store, root, contractStore };
+}
+
+/** 录制调用的 Contract 生成器 stub：由 seed 文本确定性构造合法 ContractDraftRecord。 */
+class RecordingContractGenerator implements ContractGenerator {
+  readonly calls: Array<{ seedText: string; feedback?: string }> = [];
+  async generate(input: { seed: { seed: string }; feedback?: string }): Promise<ContractDraftRecord> {
+    this.calls.push({ seedText: input.seed.seed, feedback: input.feedback });
+    const subject = input.seed.seed.replace(/^创建一门/, "").replace(/课程。?$/, "").trim() || "通用课程";
+    return {
+      courseId: "pending",
+      seed: { seed: input.seed.seed, source: "user" },
+      draftRevision: 0,
+      contract: {
+        courseMode: "generic-course",
+        learnerLevel: "入门",
+        competencyGoal: `能运用「${subject}」的核心概念完成任务`,
+        competencyVerbs: ["运用", "解释"],
+        progression: [{ stage: "基础", purpose: "建立概念", expectedEvidence: ["能复述核心概念"] }],
+        learningUnit: { label: "版本", rationale: "按主题聚合", expectedScope: "2-4 个主题" },
+        assessment: { purpose: "检验达成", formats: ["single-choice"], relationshipPattern: "activity-end", feedbackMode: "rule" },
+        contentPolicy: { requiredSections: ["概念讲解"], optionalSections: [], excludedSections: [], loadRules: [] },
+        interactionPolicy: { pacing: "stepwise", attemptBeforeFeedback: true, progressionRule: "先完成当前活动" },
+        masteryPolicy: {
+          completionEvidence: ["activity-completion"],
+          masteryEvidence: ["explicit-review"],
+          reviewTrigger: "incorrect-or-low-confidence",
+          promotionRule: "completion-does-not-imply-mastery"
+        },
+        grounding: { userSources: [], authorityBoundary: "以学习者输入为准", freshnessRequirement: "无" }
+      },
+      assumptions: [{ key: "learner-level", value: "入门", source: "ai-inferred", confidence: "high", userCorrectionImpact: "contract-wide" }],
+      evidence: [{ rulePath: "competencyGoal", source: "seed", note: "由 seed 推导" }],
+      unresolved: [],
+      updatedAt: new Date().toISOString()
+    };
+  }
 }
 
 /** 网关失败形态的生成器 stub（AI_UNAVAILABLE 映射用）。 */
@@ -278,5 +323,151 @@ describe("SyllabusService.listAiCourses", () => {
     const byId = new Map(rows.map((row) => [row.courseId, row]));
     expect(byId.get(a.courseId)).toMatchObject({ state: "draft", draftRevision: 0, currentSyllabusRevisionId: null });
     expect(byId.get(b.courseId)).toMatchObject({ state: "activated", currentSyllabusRevisionId: "syl-9876543210abcdef", draftRevision: null });
+  });
+});
+
+describe("SyllabusService 自主课程设计（Task 3：Contract 分阶段状态与 API）", () => {
+  it("generateContract：一句 seed 只落 Contract Draft（无 SyllabusDraft）；同 key 重放幂等、异 seed 409", async () => {
+    const contractGenerator = new RecordingContractGenerator();
+    const { service, store, contractStore } = await makeService({ contractGenerator });
+    const seed = "创建一门 CFA Level II 渐进式学习课程";
+
+    const first = await service.generateContract({ seed }, "seed-key-1");
+    expect(first.courseId).toMatch(/^c[0-9a-f]{16}$/);
+    expect(first.contractDraft.draftRevision).toBe(0);
+    expect(first.contractDraft.contract.masteryPolicy.promotionRule).toBe("completion-does-not-imply-mastery");
+    expect(contractGenerator.calls.length).toBe(1);
+
+    // 只有 Contract Draft：无大纲草稿、无激活
+    expect(await store.readDraft(first.courseId)).toBeNull();
+    expect(await store.readCurrentPointer(first.courseId)).toMatchObject({ syllabusRevisionId: null });
+
+    // 同 key 同 seed 重放 → 不重复生成
+    const replay = await service.generateContract({ seed }, "seed-key-1");
+    expect(replay.courseId).toBe(first.courseId);
+    expect(replay.contractDraft).toEqual(first.contractDraft);
+    expect(contractGenerator.calls.length).toBe(1);
+
+    // 同 key 异 seed → 409
+    await expect(service.generateContract({ seed: "另一门课" }, "seed-key-1")).rejects.toMatchObject({
+      status: 409,
+      code: "IDEMPOTENCY_KEY_REUSED"
+    });
+
+    // 重启后（新 service 同 root）Contract Draft 可读
+    const reopened = new ContractStore(join(contractStore.syllabusRoot));
+    expect(await reopened.readDraft(first.courseId)).not.toBeNull();
+  });
+
+  it("未配置 contractGenerator → generateContract 503 AI_UNAVAILABLE（不回落）", async () => {
+    const { service } = await makeService({ contractGenerator: null });
+    await expect(service.generateContract({ seed: "学点东西" }, "k")).rejects.toMatchObject({
+      status: 503,
+      code: "AI_UNAVAILABLE"
+    });
+  });
+
+  it("reviseContract：自然语言修改 → draftRevision+1；过期 expectedDraftRevision → 409 CONTRACT_DRAFT_STALE", async () => {
+    const contractGenerator = new RecordingContractGenerator();
+    const { service } = await makeService({ contractGenerator });
+    const { courseId } = await service.generateContract({ seed: "创建一门课程" }, "k1");
+
+    const revised = await service.reviseContract(courseId, { feedback: "把固定收益提前", expectedDraftRevision: 0 }, "rev-key-1");
+    expect(revised.draftRevision).toBe(1);
+    expect(contractGenerator.calls.at(-1)!.feedback).toBe("把固定收益提前");
+
+    // 同 key 同 body 重放幂等
+    const replay = await service.reviseContract(courseId, { feedback: "把固定收益提前", expectedDraftRevision: 0 }, "rev-key-1");
+    expect(replay.draftRevision).toBe(1);
+    // 同 key 异 body → 409
+    await expect(
+      service.reviseContract(courseId, { feedback: "增加伦理案例", expectedDraftRevision: 0 }, "rev-key-1")
+    ).rejects.toMatchObject({ status: 409, code: "IDEMPOTENCY_KEY_REUSED" });
+    // 过期乐观锁
+    await expect(
+      service.reviseContract(courseId, { feedback: "再改", expectedDraftRevision: 0 }, "rev-key-2")
+    ).rejects.toMatchObject({ status: 409, code: "CONTRACT_DRAFT_STALE" });
+  });
+
+  it("approveContract：不可变 revision + current 指针 + 删 draft；同 key 重放返回同一 revision；重启后无大纲状态可恢复", async () => {
+    const { service, store, contractStore, root } = await makeService({ contractGenerator: new RecordingContractGenerator() });
+    const { courseId } = await service.generateContract({ seed: "创建一门课程" }, "k1");
+
+    const approved = await service.approveContract(courseId, { expectedDraftRevision: 0 }, "approve-key-1");
+    expect(approved.contractRevisionId).toMatch(/^ctr-[0-9a-z]+$/);
+    expect(approved.revisionNumber).toBe(1);
+
+    // draft 已删；仍无大纲（已确认 Contract、尚无大纲是合法持久状态）
+    expect(await contractStore.readDraft(courseId)).toBeNull();
+    expect(await store.readDraft(courseId)).toBeNull();
+    expect(await store.readCurrentPointer(courseId)).toMatchObject({ syllabusRevisionId: null });
+
+    // 同 key 同 body 重放 → 同一 revision
+    const replay = await service.approveContract(courseId, { expectedDraftRevision: 0 }, "approve-key-1");
+    expect(replay.contractRevisionId).toBe(approved.contractRevisionId);
+    // 同 key 异 body → 409
+    await expect(service.approveContract(courseId, { expectedDraftRevision: 5 }, "approve-key-1")).rejects.toMatchObject({
+      status: 409,
+      code: "IDEMPOTENCY_KEY_REUSED"
+    });
+
+    // 重启（新实例同 root）：approved Contract 仍可读
+    const restarted = new SyllabusService({
+      store,
+      generator: new FakeOutlineGenerator(),
+      contractStore,
+      contractGenerator: new RecordingContractGenerator(),
+      events: new EventLog(join(root, "authoring", "events.jsonl")),
+      lock: new CourseLock(),
+      quarantineRoot: join(root, "quarantine")
+    });
+    const fetched = await restarted.getContract(courseId);
+    expect(fetched).toMatchObject({ contractRevisionId: approved.contractRevisionId, status: "approved" });
+  });
+
+  it("generateOutlineFromContract：未 approve → 409 CONTRACT_NOT_APPROVED；approve 后生成大纲并绑定 contractRevisionId", async () => {
+    const { service, store } = await makeService({ contractGenerator: new RecordingContractGenerator() });
+    const { courseId } = await service.generateContract({ seed: "创建一门课程" }, "k1");
+
+    await expect(
+      service.generateOutlineFromContract(courseId, "ctr-doesnotmatter", "outline-key-1")
+    ).rejects.toMatchObject({ status: 409, code: "CONTRACT_NOT_APPROVED" });
+
+    const approved = await service.approveContract(courseId, { expectedDraftRevision: 0 }, "approve-key-1");
+    const result = await service.generateOutlineFromContract(courseId, approved.contractRevisionId, "outline-key-1");
+    expect(result.draft.draftRevision).toBe(0);
+    expect(result.draft).toMatchObject({ contractRevisionId: approved.contractRevisionId });
+
+    const persisted = await store.readDraft(courseId);
+    expect(persisted?.contractRevisionId).toBe(approved.contractRevisionId);
+
+    // 同 key 同 body 重放幂等
+    const replay = await service.generateOutlineFromContract(courseId, approved.contractRevisionId, "outline-key-1");
+    expect(replay.draft).toEqual(result.draft);
+  });
+
+  it("旧兼容 shim：userBrief → provisional SyllabusDraft + Contract Draft；但不写 ApprovedContract、不激活、不生成快照", async () => {
+    const contractGenerator = new RecordingContractGenerator();
+    const { service, store, contractStore } = await makeService({ contractGenerator });
+    const brief = "我想学日语五十音和自我介绍";
+
+    const result = await service.generateOutline({ userBrief: brief }, "shim-key-1");
+    expect(result.draft.draftRevision).toBe(0); // 旧响应形状保持
+    expect(result.draft.versionBlueprints.map((b) => b.id)).toEqual(["v1", "v2", "v3"]);
+
+    // shim 同时落了 Contract Draft（可读、未批准）
+    const contractDraft = await contractStore.readDraft(result.courseId);
+    expect(contractDraft).not.toBeNull();
+    expect(contractDraft!.seed.seed).toBe(brief);
+    expect(await contractStore.readCurrentRevision(result.courseId)).toBeNull(); // 无 ApprovedContract
+    expect((await store.readCurrentPointer(result.courseId)).syllabusRevisionId).toBeNull(); // 未激活
+    expect(await store.hasAnySnapshot(result.courseId)).toBe(false); // 无 VersionSnapshot
+  });
+
+  it("contractGenerator=null 时 shim 保持旧行为：只生成大纲草稿（旧 S-A 验收不变）", async () => {
+    const { service, contractStore } = await makeService({ contractGenerator: null });
+    const result = await service.generateOutline({ userBrief: "我想学日语" }, "shim-key-2");
+    expect(result.draft.title).toContain("日语");
+    expect(await contractStore.readDraft(result.courseId)).toBeNull();
   });
 });

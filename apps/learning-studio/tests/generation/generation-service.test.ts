@@ -13,6 +13,7 @@ import { GenerationService } from "../../src/modules/generation/generation-servi
 import type { LearningDesignReviewer } from "../../src/modules/syllabus/learning-design-quality-gate.js";
 import { VersionStore } from "../../src/modules/generation/version-store.js";
 import { FakeOutlineGenerator } from "../../src/modules/syllabus/outline-generator.js";
+import { ContractStore } from "../../src/modules/syllabus/contract-store.js";
 import { SyllabusService } from "../../src/modules/syllabus/syllabus-service.js";
 import { SyllabusStore } from "../../src/modules/syllabus/syllabus-store.js";
 
@@ -88,6 +89,8 @@ async function makeHarness(options: { generator?: VersionGenerationStrategy | nu
   const lock = new CourseLock();
   const syllabusService = new SyllabusService({
     store: syllabusStore,
+    contractStore: new ContractStore(syllabusStore.syllabusRoot),
+    contractGenerator: null,
     generator: new FakeOutlineGenerator(),
     events,
     lock,

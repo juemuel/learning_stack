@@ -4,6 +4,8 @@ import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { buildServer } from "../../src/server/app.js";
 import { createFakeCatalog } from "../authoring/fake-catalog.js";
+import { FakeContractGenerator } from "../../src/modules/syllabus/contract-generator.js";
+import type { ContractGenerator } from "../../src/modules/syllabus/contract-generator.js";
 import { FakeOutlineGenerator } from "../../src/modules/syllabus/outline-generator.js";
 import type { OutlineGenerator } from "../../src/modules/syllabus/outline-generator.js";
 
@@ -12,16 +14,17 @@ afterAll(async () => {
   await Promise.all(tempRoots.map((root) => rm(root, { recursive: true, force: true })));
 });
 
-async function makeApp(options: { outline?: OutlineGenerator | null } = {}) {
+async function makeApp(options: { outline?: OutlineGenerator | null; contract?: ContractGenerator | null } = {}) {
   const runtimeRoot = await mkdtemp(join(tmpdir(), "syllabus-routes-"));
   tempRoots.push(runtimeRoot);
   const app = await buildServer({
     catalog: createFakeCatalog(),
     runtimeRoot,
     // 测试默认显式注入 Fake（离线、确定性）；显式 null 用于 AI_UNAVAILABLE 用例
-    outlineGenerator: options.outline === undefined ? new FakeOutlineGenerator() : options.outline
+    outlineGenerator: options.outline === undefined ? new FakeOutlineGenerator() : options.outline,
+    contractGenerator: options.contract === undefined ? new FakeContractGenerator() : options.contract
   });
-  return { app };
+  return { app, runtimeRoot };
 }
 
 async function generate(app: Awaited<ReturnType<typeof makeApp>>["app"], key: string, userBrief = "我想学日语五十音和自我介绍") {
@@ -173,5 +176,135 @@ describe("syllabus routes", () => {
     expect(act2.json().overview.current.revisionNumber).toBe(2);
     expect(act2.json().overview.current.baseSyllabusRevisionId).toBe(syl1);
     await app.close();
+  });
+});
+
+describe("contract routes（Task 3：seed → draft → revise → approve → outline）", () => {
+  it("POST /api/authoring/contract/generate 只保存 Contract Draft；缺 key 400；缺 seed 400", async () => {
+    const { app } = await makeApp();
+    const noKey = await app.inject({ method: "POST", url: "/api/authoring/contract/generate", payload: { seed: "创建一门课程" } });
+    expect(noKey.statusCode).toBe(400);
+
+    const noSeed = await app.inject({
+      method: "POST",
+      url: "/api/authoring/contract/generate",
+      headers: { "idempotency-key": "c-no-seed" },
+      payload: {}
+    });
+    expect(noSeed.statusCode).toBe(400);
+
+    const ok = await app.inject({
+      method: "POST",
+      url: "/api/authoring/contract/generate",
+      headers: { "idempotency-key": "c-ok" },
+      payload: { seed: "创建一门 CFA Level II 课程" }
+    });
+    expect(ok.statusCode).toBe(201);
+    const body = ok.json();
+    expect(body.courseId).toMatch(/^c[0-9a-f]{16}$/);
+    expect(body.contractDraft.contract.interactionPolicy.pacing).toBe("stepwise");
+
+    // 只落 Contract Draft：overview 中无大纲 draft
+    const overview = await app.inject({ method: "GET", url: `/api/authoring/courses/${body.courseId}/syllabus` });
+    expect(overview.json().draft).toBeNull();
+  });
+
+  it("GET contract：draft 可读（重启语义由存储保证）；approve 后返回 approved 形状", async () => {
+    const { app } = await makeApp();
+    const generated = await app.inject({
+      method: "POST",
+      url: "/api/authoring/contract/generate",
+      headers: { "idempotency-key": "c-get" },
+      payload: { seed: "创建一门课程" }
+    });
+    const { courseId } = generated.json();
+
+    const draftView = await app.inject({ method: "GET", url: `/api/authoring/courses/${courseId}/contract` });
+    expect(draftView.statusCode).toBe(200);
+    expect(draftView.json()).toMatchObject({ courseId, status: "draft", draftRevision: 0 });
+
+    const approved = await app.inject({
+      method: "POST",
+      url: `/api/authoring/courses/${courseId}/contract/approve`,
+      headers: { "idempotency-key": "c-approve" },
+      payload: { expectedDraftRevision: 0 }
+    });
+    expect(approved.statusCode).toBe(200);
+    expect(approved.json()).toMatchObject({ courseId, status: "approved" });
+    expect(approved.json().contractRevisionId).toMatch(/^ctr-[0-9a-z]+$/);
+
+    const afterApprove = await app.inject({ method: "GET", url: `/api/authoring/courses/${courseId}/contract` });
+    expect(afterApprove.json()).toMatchObject({ status: "approved" });
+  });
+
+  it("PUT contract 自然语言修改 → draftRevision 1；未 approve 时正式大纲生成 409 CONTRACT_NOT_APPROVED", async () => {
+    const { app } = await makeApp();
+    const generated = await app.inject({
+      method: "POST",
+      url: "/api/authoring/contract/generate",
+      headers: { "idempotency-key": "c-rev" },
+      payload: { seed: "创建一门课程" }
+    });
+    const { courseId } = generated.json();
+
+    const revised = await app.inject({
+      method: "PUT",
+      url: `/api/authoring/courses/${courseId}/contract`,
+      headers: { "idempotency-key": "c-revise" },
+      payload: { feedback: "把固定收益提前", expectedDraftRevision: 0 }
+    });
+    expect(revised.statusCode).toBe(200);
+    expect(revised.json()).toMatchObject({ draftRevision: 1 });
+
+    const notApproved = await app.inject({
+      method: "POST",
+      url: `/api/authoring/courses/${courseId}/syllabus/generate`,
+      headers: { "idempotency-key": "c-outline-early" },
+      payload: { contractRevisionId: "ctr-0123456789abcdef" }
+    });
+    expect(notApproved.statusCode).toBe(409);
+    expect(notApproved.json()).toMatchObject({ code: "CONTRACT_NOT_APPROVED" });
+  });
+
+  it("approve 后 POST syllabus/generate（contractRevisionId）→ 201 大纲草稿且绑定 revision", async () => {
+    const { app } = await makeApp();
+    const generated = await app.inject({
+      method: "POST",
+      url: "/api/authoring/contract/generate",
+      headers: { "idempotency-key": "c-flow" },
+      payload: { seed: "创建一门课程" }
+    });
+    const { courseId } = generated.json();
+    const approved = await app.inject({
+      method: "POST",
+      url: `/api/authoring/courses/${courseId}/contract/approve`,
+      headers: { "idempotency-key": "c-approve2" },
+      payload: { expectedDraftRevision: 0 }
+    });
+    const { contractRevisionId } = approved.json();
+
+    const outline = await app.inject({
+      method: "POST",
+      url: `/api/authoring/courses/${courseId}/syllabus/generate`,
+      headers: { "idempotency-key": "c-outline" },
+      payload: { contractRevisionId }
+    });
+    expect(outline.statusCode).toBe(201);
+    expect(outline.json().draft).toMatchObject({ contractRevisionId });
+  });
+
+  it("contractGenerator=null → contract/generate 503 AI_UNAVAILABLE；旧 shim 不受影响", async () => {
+    const { app } = await makeApp({ contract: null });
+    const unavailable = await app.inject({
+      method: "POST",
+      url: "/api/authoring/contract/generate",
+      headers: { "idempotency-key": "c-unavail" },
+      payload: { seed: "创建一门课程" }
+    });
+    expect(unavailable.statusCode).toBe(503);
+    expect(unavailable.json()).toMatchObject({ code: "AI_UNAVAILABLE" });
+
+    const legacy = await generate(app, "shim-still-works");
+    expect(legacy.statusCode).toBe(201);
   });
 });
