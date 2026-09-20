@@ -7,7 +7,7 @@
 | Task | 内容 | 状态 | Commit | 验证 | 风险/备注 |
 |---|---|---|---|---|---|
 | 1 | CourseSeed、Contract identity、独立 ContractStore | done | feat: persist autonomous course design contracts | `pnpm test`（425 passed）+ `pnpm typecheck` + `pnpm build` | Contract Draft/rev-N 包/current 指针独立持久化；读取边界注入 policy 兼容默认；生成 schema 必填 |
-| 2 | AI Contract 推导与确定性 Contract Gate | not-started | — | — | 不引入学科词表 |
+| 2 | AI Contract 推导与确定性 Contract Gate | done | feat: infer course design contracts from minimal seeds | `pnpm test`（443 passed）+ `pnpm typecheck` | 信封 = intent+contract+元数据单次输出；低置信度假设必须同 key 暴露为 needs-confirmation；完成证据≠掌握证据；运行指令黑名单为通用字面特征 |
 | 3 | Contract Draft/Approve 与 SyllabusService API | not-started | — | — | 已确认 Contract 可无大纲恢复 |
 | 4 | SyllabusDraft/Revision 绑定 ApprovedContract | not-started | — | — | 历史 revision 只读兼容 |
 | 5 | VersionSnapshot contractRevisionId 溯源 | not-started | — | — | 生成、读取、恢复均校验 identity |
@@ -19,3 +19,4 @@
 - 2026-09-21：设计规范获批准，附 4 条 Plan 裁定。
 - 2026-09-21：完成 Plan，明确 Contract 独立存储、快照绑定和跨学科夹具策略。
 - 2026-09-21 Task 1 done（feat: persist autonomous course design contracts）：新增 `contract-store.ts`（draft 原子单文件 + rev-N 不可变包 + current 指针，fail-closed 读取）、`course-intent.ts`（CourseSeed/CourseIntent/Assumption/Evidence/Unresolved 类型、policy 兼容默认值、mode 差异→unresolved）；`LearningDesignContract` 增加 `interactionPolicy`/`masteryPolicy`（生成 schema 必填、teaching-norms 读取边界注入默认）；AI Contract prompt 同步要求两个策略对象（保持 B-1 链路在新 schema 下可用）。既有夹具 5 处补齐策略字段；teaching-norms 测试新增默认注入用例。
+- 2026-09-21 Task 2 done（feat: infer course design contracts from minimal seeds）：新增 `contract-generator.ts`（seam + FakeContractGenerator）、`ai-contract-generator.ts`（单次信封推导：intent/contract/assumptions/evidence/unresolved；mode 差异折叠为 informational unresolved）、`contract-quality-gate.ts`（10 项确定性检查：能力动词、progression 证据、策略完整性、完成≠掌握、required/excluded 冲突、低置信度暴露、blocking 阻断、evidence 锚点防幻觉、运行指令污染、与 Learning Design Gate 分工）；`outline-provider.ts` 增加 `createContractGeneratorFromEnv`（fake 显式开关 / 未配置 → null → AI_UNAVAILABLE）。Contract 阶段失败 → outline 阶段 0 次调用已由测试固定。

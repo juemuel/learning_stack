@@ -198,6 +198,25 @@ export const contractCurrentPointerSchema = z.object({
   revisionNumber: z.number().int().min(1)
 });
 
+// ---- Contract 生成器输出信封（Task 2 / spec 2026-09-21 §7.1）----
+
+/** AI 推导的中间理解（intent.unresolved 由适配器从顶层 unresolved 折叠，AI 不重复输出）。 */
+export const courseIntentCoreSchema = z.object({
+  subject: z.string().min(1).max(200),
+  inferredGoals: z.array(z.string().min(1).max(300)).max(20),
+  inferredLearnerBoundary: z.array(z.string().min(1).max(300)).max(20),
+  inferredDomainMode: z.string().min(1).max(120)
+});
+
+/** 一次推导的完整输出：intent + contract + 推断元数据三元组。 */
+export const contractGeneratorEnvelopeSchema = z.object({
+  intent: courseIntentCoreSchema,
+  contract: learningDesignContractSchema,
+  assumptions: assumptionsSchema,
+  evidence: evidenceSchema,
+  unresolved: unresolvedSchema
+});
+
 // ---- 读边界兼容解析（Task 1：legacy teachingNorms 读取即归一化，不改写历史文件）----
 
 export function parseSyllabusDraft(raw: unknown): SyllabusDraft | null {
