@@ -9,7 +9,7 @@ import { VersionLearningPage } from "../../src/web/pages/VersionLearningPage.js"
 /** 内存学习后端：按服务端语义的最小仿真（会话/判定/完成/生成 Job）。 */
 function makeBackend(options: { withSnapshot?: boolean; failGeneration?: boolean } = {}) {
   let withSnapshot = options.withSnapshot ?? true;
-  const failGeneration = options.failGeneration ?? false;
+  let failGeneration = options.failGeneration ?? false;
   const activities = [
     {
       id: "v1-act-1",
@@ -99,6 +99,10 @@ function makeBackend(options: { withSnapshot?: boolean; failGeneration?: boolean
         return json({ jobId: "job-g-1", status: "failed", errorCode: "AI_UNAVAILABLE" });
       }
       return json({ jobId: "job-g-x", status: "succeeded", snapshotId });
+    }
+    if (/\/generation-jobs\/job-g-\d+\/retry$/.test(url) && method === "POST") {
+      failGeneration = false; // 重试后生成成功（测试语义：attempt 2 成功）
+      return json({ jobId: "job-g-1", status: "queued" });
     }
 
     // 会话

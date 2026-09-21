@@ -7,7 +7,7 @@ import type { ContentBlock } from "../../shared/version-contracts.js";
 type Phase =
   | { kind: "booting" }
   | { kind: "generating"; jobId: string }
-  | { kind: "error"; message: string; stage: "generate" | "session" }
+  | { kind: "error"; message: string; stage: "generate" | "session"; jobId?: string }
   | { kind: "learning" }
   | { kind: "done"; nextBlueprintId: string | null };
 
@@ -153,6 +153,20 @@ function ContentBlockView({ block }: { block: ContentBlock }) {
  * Activity 流（服务端判定答题、断点恢复）→ 全部达标 → 完成版本 → 解锁下一版本。
  * 判定载荷（正确答案/反馈原文库）只经服务端；页面仅持脱敏视图。
  */
+/** Job 失败的可读原因（按真实 errorCode 映射；不再一律归为 AI 不可用）。 */
+function generationFailureMessage(job: { errorCode?: string }): string {
+  switch (job.errorCode) {
+    case "CONTRACT_NOT_APPROVED":
+      return "该课程大纲未绑定已确认的课程设计（Contract）。请回课程设计页确认后再生成版本；旧流程创建的课程需重新走一遍「用 AI 创建课程」";
+    case "SYLLABUS_CHANGED":
+      return "课程大纲已更新，请刷新页面后重试";
+    case "QUALITY_GATE_FAILED":
+      return "AI 生成的内容未通过质量检查，请重试";
+    default:
+      return "AI 服务暂时不可用，请重试";
+  }
+}
+
 export function VersionLearningPage({ client: clientProp }: { client?: LearningClient }) {
   const { courseId = "", blueprintId = "" } = useParams();
   const [client] = useState<LearningClient>(() => clientProp ?? createLearningClient());
@@ -179,7 +193,7 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
           if (job.status === "succeeded") {
             onSucceeded();
           } else if (job.status === "failed") {
-            onError("生成失败：AI 服务暂时不可用，请重试");
+            onError(generationFailureMessage(job));
           } else if (job.status === "recovery-required") {
             onError("生成结果无法安全恢复，已保留证据等待管理员处理");
           } else {
@@ -229,7 +243,7 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
                   }
                 },
                 (message) => {
-                  if (!stale) setPhase({ kind: "error", message, stage: "generate" });
+                  if (!stale) setPhase({ kind: "error", message, stage: "generate", jobId: start.jobId });
                 }
               );
               return;
@@ -263,6 +277,21 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
     setPhase({ kind: "error", message: "正在重试…", stage: "generate" });
     const freshKey = crypto.randomUUID();
     try {
+      // 已有 Job（含失败）→ 专用 retry 端点；否则会 409 GENERATION_IN_PROGRESS
+      if (phase.kind === "error" && phase.stage === "generate" && typeof phase.jobId === "string") {
+        const job = await client.retryGeneration(courseId, phase.jobId, freshKey);
+        setPhase({ kind: "generating", jobId: job.jobId });
+        pollJob(
+          job.jobId,
+          async () => {
+            const view = await createSession();
+            setView(view);
+            setPhase({ kind: "learning" });
+          },
+          (message) => setPhase({ kind: "error", message, stage: "generate", jobId: job.jobId })
+        );
+        return;
+      }
       const start = await client.startGeneration(courseId, blueprintId, freshKey);
       if (start.status === "succeeded") {
         const view = await createSession();
