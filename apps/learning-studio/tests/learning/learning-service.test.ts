@@ -40,9 +40,10 @@ async function makeHarness(): Promise<Harness> {
   const events = new EventLog(join(root, "authoring", "events.jsonl"));
   const jobs = new GenerationJobStore(join(root, "authoring", "jobs.jsonl"));
   const lock = new CourseLock();
+  const contractStore = new ContractStore(syllabusStore.syllabusRoot);
   const syllabusService = new SyllabusService({
     store: syllabusStore,
-    contractStore: new ContractStore(syllabusStore.syllabusRoot),
+    contractStore,
     contractGenerator: new FakeContractGenerator(),
     generator: new FakeOutlineGenerator(),
     events,
@@ -51,6 +52,7 @@ async function makeHarness(): Promise<Harness> {
   });
   const generation = new GenerationService({
     syllabus: syllabusStore,
+    contractStore,
     versions: versionStore,
     jobs,
     events,

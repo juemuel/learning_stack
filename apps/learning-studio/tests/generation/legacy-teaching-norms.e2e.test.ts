@@ -118,9 +118,10 @@ describe("legacy rev-N → Version 生成上下文（Task 6 端到端兼容）",
     const syllabusStore = new SyllabusStore(join(root, "syllabus"), join(root, "versions"));
     const events = new EventLog(join(root, "authoring", "events.jsonl"));
     const lock = new CourseLock();
+    const contractStore = new ContractStore(syllabusStore.syllabusRoot);
     const syllabusService = new SyllabusService({
       store: syllabusStore,
-    contractStore: new ContractStore(syllabusStore.syllabusRoot),
+    contractStore,
     contractGenerator: null,
     generator: null,
       events,
@@ -153,6 +154,7 @@ describe("legacy rev-N → Version 生成上下文（Task 6 端到端兼容）",
     const jobs = new GenerationJobStore(join(root, "authoring", "jobs.jsonl"));
     const service = new GenerationService({
       syllabus: syllabusStore,
+      contractStore,
       versions: new VersionStore(join(root, "versions"), join(root, "quarantine")),
       jobs,
       events,

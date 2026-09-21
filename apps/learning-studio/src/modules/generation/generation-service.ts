@@ -11,6 +11,7 @@ import { newJobId, type GenerationJobRecord, type GenerationJobStore } from "./j
 import { runQualityGate, QUALITY_GATE_VERSION } from "./quality-gate.js";
 import type { LearningDesignReviewer } from "../syllabus/learning-design-quality-gate.js";
 import type { VersionGenerationStrategy, VersionGenerationContext } from "./version-generator.js";
+import type { ContractStore } from "../syllabus/contract-store.js";
 import type { SyllabusStore } from "../syllabus/syllabus-store.js";
 import type { VersionStore } from "./version-store.js";
 
@@ -25,6 +26,8 @@ function lastAttempt(job: GenerationJobRecord) {
 
 export interface GenerationServiceDeps {
   syllabus: SyllabusStore;
+  /** 课程 Contract 存储（Task 5 复核补丁：新 Version 只能绑定当前已批准 revision）。 */
+  contractStore: ContractStore;
   versions: VersionStore;
   jobs: GenerationJobStore;
   events: EventLog;
@@ -199,12 +202,22 @@ export class GenerationService {
       if (blueprint === undefined) throw new AuthoringError(404, "VERSION_NOT_FOUND", `当前大纲中不存在版本 ${claimed.blueprintId}`);
 
       // Task 5（spec §11.5/§13.5）：正式快照必须绑定已批准 Contract——
-      // 当前修订无 contractRevisionId（shim/历史课程未走 approve）→ 拒绝，不伪造绑定
+      // ① 当前修订无 contractRevisionId（shim/历史课程未走 approve）→ 拒绝，不伪造绑定；
+      // ② 大纲绑定的 revision 已不是 ContractStore current（用户已批准更新版本）→ 拒绝，
+      //    新 Version 只能绑定当前 ApprovedContract（旧快照保留旧绑定的不可变历史）。
       if (revision.contractRevisionId === undefined) {
         throw new AuthoringError(
           409,
           "CONTRACT_NOT_APPROVED",
           "当前大纲修订未绑定已批准的课程设计（Contract）；请先完成 Contract 生成与确认，再从新大纲生成版本"
+        );
+      }
+      const currentContract = await this.deps.contractStore.readCurrentRevision(claimed.courseId);
+      if (currentContract === null || currentContract.manifest.contractRevisionId !== revision.contractRevisionId) {
+        throw new AuthoringError(
+          409,
+          "CONTRACT_NOT_APPROVED",
+          "大纲绑定的课程设计已不是当前生效版本；请从新 Contract 重新生成大纲后再生成版本"
         );
       }
       const contractRevisionId = revision.contractRevisionId;

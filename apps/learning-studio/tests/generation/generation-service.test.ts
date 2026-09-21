@@ -102,6 +102,7 @@ async function makeHarness(options: { generator?: VersionGenerationStrategy | nu
   });
   const service = new GenerationService({
     syllabus: syllabusStore,
+    contractStore,
     versions: versionStore,
     jobs,
     events,
@@ -514,6 +515,24 @@ describe("GenerationService（Task 5：Contract revision 溯源与一致性）",
     const reopened = new VersionStore(h.versionStore.versionsRoot, join(h.root, "quarantine"));
     const again = await reopened.readSnapshot(h.courseId, h.syllabusRevisionId, "v1", jobRecord.snapshotId!);
     expect(again?.manifest.metadata.contractRevisionId).toBe(h.contractRevisionId);
+  });
+
+  it("旧大纲 + 新已批准 Contract → 拒绝（新 Version 只能绑定当前 ApprovedContract），生成器零调用", async () => {
+    const deferred = deferredGenerator();
+    const h = await makeHarness({ generator: deferred });
+
+    // 批准新 Contract revision：revise fork 自当前 approved → approve 为 rev-2
+    const revised = await h.syllabusService.reviseContract(h.courseId, { feedback: "掌握标准更严格", expectedDraftRevision: 0 }, "trace-revise-1");
+    const approved2 = await h.syllabusService.approveContract(h.courseId, { expectedDraftRevision: revised.draftRevision }, "trace-approve-2");
+    expect(approved2.contractRevisionId).not.toBe(h.contractRevisionId);
+
+    // 旧大纲（绑定 ctr-A）仍激活，但 current 已是 ctr-B → 生成被拒
+    const result = await h.service.trigger(h.courseId, "v1", "trace-gen-3");
+    if (result.outcome !== "job") throw new Error("expected job");
+    await waitFor(async () => (await jobStatus(h, result.job.jobId)) === "failed");
+    const job = await h.jobs.get(result.job.jobId);
+    expect(job?.attempts.at(-1)?.errorCode).toBe("CONTRACT_NOT_APPROVED");
+    expect(deferred.calls).toHaveLength(0); // 生成器零调用
   });
 
   it("SyllabusRevision 无 Contract 绑定（shim/历史课程）→ 拒绝生成正式快照（CONTRACT_NOT_APPROVED）", async () => {

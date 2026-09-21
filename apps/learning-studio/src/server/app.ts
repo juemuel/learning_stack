@@ -92,6 +92,7 @@ export async function buildServer(options: BuildServerOptions): Promise<FastifyI
     });
     const generation = new GenerationService({
       syllabus: syllabusStore,
+      contractStore,
       versions: new VersionStore(join(options.runtimeRoot, "versions"), join(options.runtimeRoot, "quarantine")),
       jobs: new GenerationJobStore(join(options.runtimeRoot, "authoring", "jobs.jsonl")),
       events,
