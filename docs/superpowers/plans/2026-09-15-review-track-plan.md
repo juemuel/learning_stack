@@ -74,9 +74,9 @@ src/web/app/App.tsx                        # /review 路由
 
 ## Task 3: 调度器与掌握状态机
 
-- [ ] 写失败测试 `tests/review/scheduler.test.ts`：判对阶梯推进（1/3/7/14 封顶）；passStreak≥3 → mastered；判错 → needs-review + 清零；时钟注入断言 `nextReviewAt`。
-- [ ] 实现 `scheduler.ts`（纯函数：`(item, result, now) => item'`；结果映射按 spec §4.0 复习提交期表：correct→pass、incorrect→gap-found、self-checked→自评值、recalled→pass）。
-- [ ] 提交。
+- [x] 写失败测试 `tests/review/scheduler.test.ts`：判对阶梯推进（1/3/7/14 封顶）；passStreak≥3 → mastered；判错 → needs-review + 清零；时钟注入断言 `nextReviewAt`。
+- [x] 实现 `scheduler.ts`（纯函数：`(item, result, now) => item'`；结果映射按 spec §4.0 复习提交期表：correct→pass、incorrect→gap-found、self-checked→自评值、recalled→pass）。
+- [x] 提交。
 
 ## Task 4: 创建钩子 + 启动恢复（锁内、标记先行、幂等补齐）
 
