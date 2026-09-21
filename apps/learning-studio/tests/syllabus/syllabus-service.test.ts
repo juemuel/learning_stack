@@ -471,3 +471,55 @@ describe("SyllabusService 自主课程设计（Task 3：Contract 分阶段状态
     expect(await contractStore.readDraft(result.courseId)).toBeNull();
   });
 });
+
+describe("Contract 生成有界自纠重试（真实 provider 验收回填）", () => {
+  function makeFlakyContractGenerator(failures: number): ContractGenerator & { calls: number } {
+    let produced = 0;
+    let calls = 0;
+    return {
+      get calls() {
+        return calls;
+      },
+      async generate(input) {
+        calls += 1;
+        const good = await new RecordingContractGenerator().generate(input);
+        produced += 1;
+        if (produced <= failures) {
+          // 坏草稿：required 与 excluded 冲突（gate 必拒）
+          return {
+            ...good,
+            contract: {
+              ...good.contract,
+              contentPolicy: {
+                requiredSections: ["案例题组"],
+                optionalSections: [],
+                excludedSections: ["案例题组"],
+                loadRules: []
+              }
+            }
+          } as never;
+        }
+        return good;
+      }
+    };
+  }
+
+  it("首次输出被 gate 拒绝 → 失败原因回传并自纠，第二次通过（不对外失败）", async () => {
+    const flaky = makeFlakyContractGenerator(1);
+    const { service } = await makeService({ contractGenerator: flaky });
+    const result = await service.generateContract({ seed: "创建一门课程" }, "retry-key-1");
+    expect(result.contractDraft.contract.contentPolicy.requiredSections).not.toContain("案例题组");
+    void flaky;
+  });
+
+  it("持续不合格 → 两次尝试后受控失败（CONTRACT_GATE_FAILED），不落盘", async () => {
+    const alwaysBad = makeFlakyContractGenerator(99);
+    const { service, contractStore } = await makeService({ contractGenerator: alwaysBad });
+    await expect(service.generateContract({ seed: "创建一门课程" }, "retry-key-2")).rejects.toMatchObject({
+      status: 503,
+      code: "CONTRACT_GATE_FAILED"
+    });
+    expect(alwaysBad.calls).toBe(2);
+    expect(await contractStore.readDraft((await import("../../src/modules/syllabus/ids.js")).courseIdFromKey("retry-key-2"))).toBeNull();
+  });
+});

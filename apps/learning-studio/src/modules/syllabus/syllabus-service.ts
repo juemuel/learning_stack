@@ -145,28 +145,49 @@ export class SyllabusService {
     return this.deps.contractGenerator;
   }
 
-  /** Contract 推导统一入口：provider 失败 → 503；确定性质量门失败 → 503 CONTRACT_GATE_FAILED（不落盘）。 */
+  /**
+   * Contract 推导统一入口：provider 失败 → 503；确定性质量门失败 → 503 CONTRACT_GATE_FAILED（不落盘）。
+   * 有界自纠重试（真实 provider 验收发现：推理模型首过合规是概率性的）：schema/gate 失败时
+   * 最多再试 1 次，并把失败原因作为 feedback 回传给生成器自纠；两次皆败才对外受控失败。
+   * 失败路径不落盘，重试不破坏幂等（成功前无持久副作用）。
+   */
   private async runContractGenerator(input: ContractGenerateInput): Promise<ContractDraftRecord> {
     const generator = this.requireContractGenerator();
-    let draft: ContractDraftRecord;
-    try {
-      draft = await generator.generate(input);
-    } catch (error) {
-      if (error instanceof AIGatewayError) throw new AuthoringError(503, "AI_UNAVAILABLE", error.message);
-      throw error;
+    const MAX_ATTEMPTS = 2;
+    let lastFailure: { code: "AI_UNAVAILABLE" | "CONTRACT_GATE_FAILED"; message: string } | undefined;
+    for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
+      const retryInput: ContractGenerateInput =
+        attempt === 1
+          ? input
+          : {
+              ...input,
+              feedback: `上一次输出被确定性校验拒绝，请修正后重新输出完整 JSON：${lastFailure!.message}`
+            };
+      let draft: ContractDraftRecord;
+      try {
+        draft = await generator.generate(retryInput);
+      } catch (error) {
+        if (error instanceof AIGatewayError) {
+          lastFailure = { code: error.reason === "INVALID_RESPONSE" ? "CONTRACT_GATE_FAILED" : "AI_UNAVAILABLE", message: error.message };
+          if (attempt < MAX_ATTEMPTS && error.reason === "INVALID_RESPONSE") continue;
+          throw new AuthoringError(503, "AI_UNAVAILABLE", error.message);
+        }
+        throw error;
+      }
+      const gate = runContractQualityGate({ draft: { ...draft, courseId: input.courseId } });
+      if (gate.ok) {
+        // 存储身份与 seed 形状以服务层为准（生成器不负责 courseId/draftRevision 的可信赋值；
+        // seed 统一补齐 references 数组，保证重放比较的字节稳定性）
+        return {
+          ...draft,
+          courseId: input.courseId,
+          draftRevision: input.draftRevision,
+          seed: { seed: draft.seed.seed, references: draft.seed.references ?? [], source: "user" }
+        };
+      }
+      lastFailure = { code: "CONTRACT_GATE_FAILED", message: gate.issues.join("；") };
     }
-    const gate = runContractQualityGate({ draft: { ...draft, courseId: input.courseId } });
-    if (!gate.ok) {
-      throw new AuthoringError(503, "CONTRACT_GATE_FAILED", `课程设计未通过确定性质量门：${gate.issues.join("；")}`);
-    }
-    // 存储身份与 seed 形状以服务层为准（生成器不负责 courseId/draftRevision 的可信赋值；
-    // seed 统一补齐 references 数组，保证重放比较的字节稳定性）
-    return {
-      ...draft,
-      courseId: input.courseId,
-      draftRevision: input.draftRevision,
-      seed: { seed: draft.seed.seed, references: draft.seed.references ?? [], source: "user" }
-    };
+    throw new AuthoringError(503, lastFailure?.code ?? "AI_UNAVAILABLE", `课程设计未通过确定性质量门：${lastFailure?.message ?? "未知原因"}`);
   }
 
   /** 课程壳（Contract 阶段）：无大纲也可先立 course.json；title 由 seed 派生，激活时由大纲覆盖。 */

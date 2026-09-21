@@ -13,6 +13,9 @@ function friendlyError(error: unknown): string {
     // 用户侧文案不带配置细节；配置详情留在服务端日志/内部诊断
     return "AI 服务暂时不可用，请稍后重试";
   }
+  if (error instanceof ApiError && error.code === "CONTRACT_GATE_FAILED") {
+    return "AI 生成的课程设计未通过质量检查，请重试或把意图描述得更具体";
+  }
   return error instanceof Error ? error.message : "生成失败";
 }
 
