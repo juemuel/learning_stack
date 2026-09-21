@@ -1,24 +1,22 @@
-# Learning Studio — MVP 基线（2026-09-15 收口）
+# Learning Studio — MVP 基线（2026-09-21 复习分轨接入）
 
 本地学习与制作工作区。当前为**可验收的 MVP 基线**：AI-first 主链（S-A 大纲闭环 +
-S-B Version 生成底座 + 学习播放核心）已固化；legacy 课程经只读导入展示，`data/`
-**只读归档，本产品永不写入**。下一切片为 S-D 复习分轨（见
-[backlog](../../docs/superpowers/backlog.md) 与
-[MVP 规范 §16](../../docs/superpowers/specs/2026-09-03-learning-studio-ai-first-version-runtime-design.md)）。
+S-B Version 生成底座 + 学习播放核心）与 S-D 复习分轨（错题/闭卷回忆/间隔调度）已固化；
+legacy 课程经只读导入展示，`data/` **只读归档，本产品永不写入**。
 
-## MVP 基线与边界（2026-09-15 固化）
+## MVP 基线与边界（2026-09-21 更新）
 
 **只支持**以下主链（每一步都有验收测试覆盖）：
 
 ```text
 用户描述/参考资料 → LearningDesignContract（两阶段 AI）→ 大纲审阅/激活
   → Version 按需生成（不可变快照 + 质量门）→ 主线学习（会话/断点/完成解锁下一版本）
+  → 复习分轨（Version 完成 → 错题/复习项 → 闭卷回忆 → mastered/needs-review → 间隔调度）
 ```
 
 **明确不包含**（不要在本基线上排期或验收）：
 
-- 完整复习分轨（ReviewSession/调度/错题本）——S-D 范围；页面中的
-  「复习入口将在后续切片提供」提示与该边界一致。
+- AI 生成新复习题（复习只复用来源快照原题）；知识点级调度（知识点仅作标签）。
 - 联网检索层——已驳回至 backlog 第三层，实施前必须重新走 spec 修订 + 设计包 + 审批。
 - SQLite 持久化——当前为文件存储（jsonl + 原子目录 + manifest），裁定延后。
 - 人工内容编辑器/课程地图编辑主线——旧 Slice 4 Task 19–23 **保持冻结**，
@@ -173,17 +171,24 @@ LEARNING_STUDIO_AI_AUTH_HEADER=api-key
 ├── syllabus/<courseId>/          # course.json / draft.json / current.json / rev-N（原子包）
 ├── versions/<courseId>/<syl>/<bp>/snap-<id>/.   # 不可变 Version 快照（manifest/content/questions）
 ├── learning/sessions|progress/   # LearningSession 与主线进度
+├── review/<courseId>/            # items/（ReviewItem 每项一文件）+ sessions/（ReviewSession）
+├── review/rebuild/<courseId>/    # 补齐标记（意图先行：写项前落盘，全部项持久化成功才删除）
 └── quarantine/                   # 损坏/身份不符的包隔离区（保留证据，交运维裁决）
 ```
 
 ### 启动恢复
 
-每次启动依次执行 authoring → syllabus → generation 三个恢复器：临时目录清理、事件对账
-（激活闭环补 completed；生成 Job queued 续跑、running 按快照/manifest/事件对账为
-succeeded / failed(retryable) / recovery-required+隔离）。损坏状态 fail-closed，不自动改写。
+每次启动依次执行 authoring → syllabus → generation → **review** 四个恢复器：临时目录清理、
+事件对账（激活闭环补 completed；生成 Job queued 续跑、running 按快照/manifest/事件对账为
+succeeded / failed(retryable) / recovery-required+隔离）；review 恢复对每个 rebuild 标记定位
+已结束 LearningSession 幂等补齐缺失项后删标记——无会话/快照不可读 → 标记保留告警
+（fail-closed）。恢复器本体不带锁，由装配层按 courseId 逐个进入课程锁串行化。
 
 ## 说明
 
 - AI 课程保存学习进度（LearningSession 断点 + 主线完成状态）；legacy 课程不保存进度，只读展示。
-- 复习分轨（错题/闭卷回忆/调度）由 S-D 提供；当前页面已按「后续切片提供」提示收边。
+- **复习分轨（S-D，2026-09-21）**：Version 完成时按学习表现单向派生复习项（错题 + reviewable 题，
+  标记先行 + 启动恢复补齐）；复习 API 走服务端判题（复用学习侧 judgeAnswer），间隔阶梯 1/3/7/14 天
+  封顶、连续 3 次判对 mastered（`scheduler.ts` 常量）；复习 attempt 只写 ReviewSession 不写主线；
+  复习与主线完全解耦（互不阻塞）。
 - UI 为占位视觉方向，正式视觉由独立的设计审批流程决定。

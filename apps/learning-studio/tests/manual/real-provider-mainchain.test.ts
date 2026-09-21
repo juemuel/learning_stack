@@ -431,4 +431,35 @@ describe.skipIf(!RUN_REAL)("真实 provider 主链验收（MVP 收口 2026-09-15
       await app.close();
     }
   );
+
+  it(
+    "复习分轨（可选场景）：完成版本 → 复习项派生 → 到期队列脱敏 → 错题本会话可用",
+    { timeout: 300_000 },
+    async () => {
+      expect(ctx.courseCoffee, "依赖用例 3（v1 已完成 → 复习项已派生）").toBeTruthy();
+      const app = await makeRealApp();
+
+      // Version 完成钩子已派生复习项（断点续跑安全：同自然键幂等，重复完成不新增）
+      const summary = await app.inject({ method: "GET", url: `/api/review/courses/${ctx.courseCoffee}/summary` });
+      expect(summary.statusCode, `review summary: ${String(summary.body).slice(0, 300)}`).toBe(200);
+      const summaryBody = summary.json() as { pending: number; due: number; wrongAnswerOpen: number };
+      expect(summaryBody.pending, "完成的版本应派生 ≥1 个复习项（reviewable 题）").toBeGreaterThan(0);
+
+      // 到期队列（新建项初始即可复习）：脱敏无答案泄漏
+      const queue = await app.inject({ method: "GET", url: `/api/review/courses/${ctx.courseCoffee}/queue` });
+      expect(queue.statusCode).toBe(200);
+      expect(JSON.stringify(queue.json()), "复习队列不得泄露判定载荷").not.toContain("correctChoiceId");
+      expect((queue.json().entries as unknown[]).length).toBeGreaterThan(0);
+
+      // 会话可创建（到期复习）；错题本在有错题时可用，无错题时 404 REVIEW_QUEUE_EMPTY 同为合法终态
+      const drill = await app.inject({
+        method: "POST",
+        url: "/api/review/sessions",
+        headers: { "idempotency-key": `real-review-drill-${RUN_STAMP}`, "Content-Type": "application/json" },
+        payload: { courseId: ctx.courseCoffee, mode: "wrong-answer" }
+      });
+      expect([201, 404]).toContain(drill.statusCode);
+      await app.close();
+    }
+  );
 });

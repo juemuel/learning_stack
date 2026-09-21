@@ -110,10 +110,10 @@ src/web/app/App.tsx                        # /review 路由
 
 ## Task 7: 验收与文档
 
-- [ ] 端到端验收测试 `tests/acceptance/slice-sd.test.ts`：Fake 生成器全链（完成含错题的 v1 → 复习项生成 → 到期队列 → 复习会话判对×3 → mastered → 错题重练判错 → needs-review）+ 主线解耦断言 + **恢复场景**（制造部分失败标记 → 重建 server → 启动恢复补齐）。
-- [ ] README：运行时布局补 `review/`（含 `rebuild/` 标记目录与启动恢复顺序）；MVP 边界章节把「完整复习分轨」从排除项移入已支持；移除两处「后续切片提供」提示的说明。
-- [ ] 真实 provider 验收脚本补一个可选场景（复习链路，仍默认跳过）。
-- [ ] 全套测试 + typecheck + build + 真实验收（如环境可用）→ 提交。
+- [x] 端到端验收测试 `tests/acceptance/slice-sd.test.ts`：Fake 生成器全链（完成含错题的 v1 → 复习项生成 → 到期队列 → 复习会话判对×3 → mastered → 错题重练判错 → needs-review）+ 主线解耦断言 + **恢复场景**（制造部分失败标记 → 重建 server → 启动恢复补齐）。
+- [x] README：运行时布局补 `review/`（含 `rebuild/` 标记目录与启动恢复顺序）；MVP 边界章节把「完整复习分轨」从排除项移入已支持；移除两处「后续切片提供」提示的说明。
+- [x] 真实 provider 验收脚本补一个可选场景（复习链路，仍默认跳过）。
+- [x] 全套测试 + typecheck + build + 真实验收（如环境可用）→ 提交。（真实外呼验收保留用户显式开启：`LEARNING_STUDIO_REAL_AI=1`，与仓库惯例一致）
 
 ## Verification Gates
 
