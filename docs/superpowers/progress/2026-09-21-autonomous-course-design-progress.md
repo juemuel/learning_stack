@@ -2,7 +2,7 @@
 
 计划：[2026-09-21-autonomous-course-design-plan.md](../plans/2026-09-21-autonomous-course-design-plan.md)  
 设计：[2026-09-21-autonomous-course-design-design.md](../specs/2026-09-21-autonomous-course-design-design.md)  
-状态：`not-started`（Plan 已完成，等待执行方式确认）
+状态：`done`（Task 1–7 全部完成，2026-09-21 收口）
 
 | Task | 内容 | 状态 | Commit | 验证 | 风险/备注 |
 |---|---|---|---|---|---|
@@ -12,7 +12,7 @@
 | 4 | SyllabusDraft/Revision 绑定 ApprovedContract | done | feat: bind syllabi to approved design contracts | `pnpm test`（463 passed）+ `pnpm typecheck` + `pnpm build` | contractRevisionId 可选贯穿 draft/content/manifest；存在时强一致（读取 fail-closed）；shim/历史包无字段 |
 | 5 | VersionSnapshot contractRevisionId 溯源 | done | feat: trace version snapshots to contract revisions | `pnpm test`（468 passed）+ `pnpm typecheck` + `pnpm build` | 无绑定修订拒绝生成（CONTRACT_NOT_APPROVED）；WriteSnapshotInput 必填；旧快照无字段可读 |
 | 6 | 无前置问卷 Web 流程与跨学科验收 | done | feat: add contract-first course creation flow | `pnpm test`（480 passed）+ `pnpm typecheck` + `pnpm build` | 创建页单一 seed 输入；摘要页无原始 JSON；四学科夹具防模板污染 |
-| 7 | 全量回归、文档和最终收口 | not-started | — | — | `pnpm test/typecheck/build` |
+| 7 | 全量回归、文档和最终收口 | done | docs: close autonomous course design rollout | `pnpm test`（480 passed / 4 skipped）+ `pnpm typecheck` + `pnpm build`；五项运行时不变量在真实运行时树走查通过；data/ 零改动 | 最终回归绿 |
 
 ## 执行记录
 
@@ -25,3 +25,4 @@
 - 2026-09-21 Task 5 done（feat: trace version snapshots to contract revisions）：VersionSnapshotMetadata 增加可选 contractRevisionId（读取兼容旧快照）；WriteSnapshotInput.contractRevisionId 必填（非法/缺失 → 写入拒绝）；写入 manifest + 读回校验含该字段；VersionGenerationContext 携带 contractRevisionId。GenerationService 执法：当前修订无绑定 → Job failed(CONTRACT_NOT_APPROVED)，生成器零调用（spec §11.5「未确认 Contract 不产生正式快照」落地；旧/历史修订可读但不得作为新 Version 绑定）。测试迁移：generation-service/generation-routes/learning-routes/learning-service/slice-sb 的种子统一改为完整契约链（seed → approve → formal outline → activate → generate）；legacy e2e 第④段改为断言拒绝；场景 4/5 的本地 buildServer 补注入 FakeContractGenerator（部分显式注入规则）。执行中两处测试自身 bug 修正：readSnapshot 需第 4 参 snapshotId、job 错误码取 attempts.at(-1)。
 - 2026-09-21 Task 5 复核补丁（feat: trace version snapshots to contract revisions 增量提交）：复核指出计划 Review Focus #2 缺口——只查绑定存在性、未比对 current。补齐：ContractStore 注入 GenerationService（与 syllabus/generation 共享同一实例）；生成前读取 current ApprovedContract，大纲绑定 revision ≠ current → 409 CONTRACT_NOT_APPROVED（新 Version 只能绑定当前已批准 revision；旧快照保留旧绑定的不可变历史）。新增测试：旧大纲 + 新已批准 Contract → 拒绝且生成器零调用。
 - 2026-09-21 Task 6 done（feat: add contract-first course creation flow）：创建页改为单一 seed 输入（无前置问卷，按钮「创建课程设计」）→ 导航 /author/contract/:id；新增 CourseContractPage（可读摘要：能力目标/主线/边界/版本组织/掌握判定/待核验/假设；不暴露原始 JSON；接受 → approve → 正式大纲 → 大纲页；一句话修改 → revise；错误态区分 AI_UNAVAILABLE/CONTRACT_DRAFT_STALE/CONTRACT_GATE_FAILED，error 态可重试）；syllabus-client 增 5 个 Contract 方法；README 新增「自主课程设计」章节。验收测试 autonomous-course-design.test.ts：一句 seed 全链到快照绑定 + approve 前双重拒绝 + 四学科夹具（Gate 全过、负载指标互不渗透、generic 零声明负空间、大纲原样内嵌）。
+- 2026-09-21 Task 7 done（docs: close autonomous course design rollout）：最终回归 `pnpm test` 480 passed / 4 skipped（跳过 = 手动 real-provider 用例）、`pnpm typecheck`、`pnpm build` 全绿；五项运行时不变量（contract/draft.json 独立恢复、current 只指完整 approved revision、syllabus rev-N 与 version manifest 绑定同一 contractRevisionId、未批准不产生正式快照——无大纲 404 / 未绑定激活 Job failed CONTRACT_NOT_APPROVED）经临时端到端走查全部通过；`data/` 历史课程零改动。各任务提交：a0e2b49e / 5e6716f6 / 8604e83e / 33f5e751 / eeeecf00 + 05699817（复核补丁）/ d1ba5958。剩余风险：真实 provider 下 Contract 推导质量依赖 Task 6 夹具外的实测（manual 用例待真实环境跑）；语义 Reviewer 仍为确定性门（设计非目标）。

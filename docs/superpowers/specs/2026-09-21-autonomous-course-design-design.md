@@ -1,7 +1,7 @@
 # Autonomous Course Design 设计规范
 
 日期：2026-09-21  
-状态：设计已批准（2026-09-21），附 4 条 Plan 阶段裁定
+状态：实现完成（2026-09-21，Task 1–7；进度与提交见 [progress](../progress/2026-09-21-autonomous-course-design-progress.md)）
 范围：Learning Studio 的课程初始化、教学设计契约生成与大纲生成入口
 
 ## 1. 背景
