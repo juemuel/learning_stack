@@ -10,6 +10,15 @@
 
 **Spec:** docs/superpowers/specs/2026-09-15-review-track-design.md
 
+## 计划校对（2026-09-21，开工前）
+
+计划定稿于 2026-09-15，早于契约化改造（d1ba5958…3f19d608）。按当前代码树校对两处，均为执行层微调，不改变任何设计裁定：
+
+1. **测试种子必须走完整契约链**（影响 Task 4/5/6/7 的种子代码）：Version 生成现在要求当前大纲修订绑定**仍为当前生效**的已批准 Contract revision（否则 409 `CONTRACT_NOT_APPROVED`，spec 2026-09-21 §13.3）。凡需要「可完成 Version」的测试种子，一律复用现行模式 `contract/generate → approve → syllabus/generate → activate → 版本生成`（服务层等价链见 tests/learning/learning-service.test.ts 的 `makeHarness`；HTTP 链见 slice-sb 的 `seedActivatedCourse`）。
+2. **复习 schema 不感知 contractRevisionId**（影响 Task 2）：快照 manifest 现携带 `metadata.contractRevisionId`（WriteSnapshotInput 必填、读取可选以兼容旧快照）。ReviewItem 与 rebuild 标记的 schema 明确排除该字段——复习锚定自然键 (courseId, sourceSnapshotId, questionId)，恢复时经 `VersionStore.readSnapshot` 取 content/questions，不校验契约溯源。
+
+执行方式：本会话环境无 superpowers 技能包，按 executing-plans 同语义逐任务执行（红-绿-提交，每任务独立提交并保持全套测试 + typecheck 通过，复核点按 Verification Gates 全量检查）。
+
 ## Global Constraints
 
 1. 复习与主线双向解耦：复习项存在与否不影响主线生成/学习/解锁；主线代码只通过完成钩子单向派生。
