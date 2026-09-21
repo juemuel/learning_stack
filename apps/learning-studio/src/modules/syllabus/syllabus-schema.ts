@@ -81,7 +81,8 @@ export const syllabusRevisionContentSchema = z.object({
   userBrief: z.string().min(1).max(4000),
   teachingNorms: teachingNormsSchema,
   versionBlueprints: versionBlueprintListSchema,
-  references: userReferencesSchema.optional()
+  references: userReferencesSchema.optional(),
+  contractRevisionId: contractRevisionIdSchema.optional()
 });
 
 export const activationIdentitySchema = z.object({
@@ -102,7 +103,8 @@ export const syllabusManifestSchema = z.object({
   activation: activationIdentitySchema,
   baseSyllabusRevisionId: syllabusRevisionIdSchema.nullable(),
   activatedAt: z.string().datetime(),
-  contentSha256: z.string().regex(/^[0-9a-f]{64}$/)
+  contentSha256: z.string().regex(/^[0-9a-f]{64}$/),
+  contractRevisionId: contractRevisionIdSchema.optional()
 });
 
 export const syllabusCurrentPointerSchema = z.object({

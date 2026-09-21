@@ -181,7 +181,9 @@ export class SyllabusStore {
       activation,
       baseSyllabusRevisionId,
       activatedAt: new Date().toISOString(),
-      contentSha256: sha256Hex(contentBytes)
+      contentSha256: sha256Hex(contentBytes),
+      // Task 4：与 content.contractRevisionId 同源写入（无绑定 = 不写字段，不伪造历史）
+      ...(content.contractRevisionId === undefined ? {} : { contractRevisionId: content.contractRevisionId })
     };
     await writeFile(join(tempDir, "content.json"), contentBytes);
     await writeFile(join(tempDir, "manifest.json"), Buffer.from(JSON.stringify(manifest, null, 2), "utf8"));
@@ -243,6 +245,8 @@ export class SyllabusStore {
     // 兼容归一化（2026-09-14）：rev-N 内容读取即转规范形态，不写回历史包
     const content = parseSyllabusRevisionContent(await readJson<SyllabusRevisionContent>(join(dir, "content.json")));
     if (content === null) return null;
+    // Task 4：绑定一致性——manifest 与 content 的 contractRevisionId 同源（都缺省 = 历史包，合法）
+    if ((manifest.data.contractRevisionId ?? undefined) !== (content.contractRevisionId ?? undefined)) return null;
     return { manifest: manifest.data, content };
   }
 

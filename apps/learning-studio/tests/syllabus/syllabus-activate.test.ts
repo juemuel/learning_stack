@@ -216,3 +216,136 @@ describe("SyllabusService.activate 并发（课程级锁，v2 修订）", () => 
     expect(await store.listRevisions(gen.courseId)).toEqual(["rev-1"]);
   });
 });
+
+describe("Contract 绑定贯穿 draft → 激活包（Task 4：大纲绑定 ApprovedContract）", () => {
+  const CONTRACT_REVISION_ID = "ctr-0123456789abcdef";
+
+  async function makeBoundDraft(service: SyllabusService, store: SyllabusStore, courseId: string, contractRevisionId: string) {
+    void service;
+    const outline = await new FakeOutlineGenerator().generate({ userBrief: "我想学日语", base: null });
+    await store.createCourse({ courseId, title: outline.title, kind: "new", currentSyllabusRevisionId: null, createdAt: new Date().toISOString() });
+    await store.writeDraft(courseId, {
+      courseId,
+      title: outline.title,
+      description: outline.description,
+      teachingNorms: outline.teachingNorms,
+      versionBlueprints: outline.versionBlueprints,
+      userBrief: "我想学日语",
+      draftRevision: 0,
+      updatedAt: new Date().toISOString(),
+      contractRevisionId
+    });
+    return courseId;
+  }
+
+  it("草稿携带 contractRevisionId 时：激活包 content 与 manifest 记录同一 id；读取保持一致", async () => {
+    const { service, store } = await makeService();
+    const courseId = await makeBoundDraft(service, store, "ccontractbind01", CONTRACT_REVISION_ID);
+
+    await service.activate(courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 }, "bind-key-1");
+    const revision = await store.readRevision(courseId, "rev-1");
+    expect(revision).not.toBeNull();
+    expect(revision!.content.contractRevisionId).toBe(CONTRACT_REVISION_ID);
+    expect(revision!.manifest.contractRevisionId).toBe(CONTRACT_REVISION_ID);
+  });
+
+  it("旧 revision 无该字段时可读（展示兼容）；manifest 与 content 均缺省", async () => {
+    const { store } = await makeService();
+    // 直接写一个无 contractRevisionId 的旧式激活包（历史数据形态）
+    await store.writeRevisionPackage(
+      "clegacyrev01",
+      "rev-1",
+      {
+        description: "d",
+        userBrief: "b",
+        teachingNorms: {
+          languageStyle: "简体中文",
+          perInteractionLoad: { maxNewVocabulary: 5, maxGrammarPoints: 1 },
+          interactionRules: [],
+          requiredContentSections: ["讲解"]
+        },
+        versionBlueprints: [
+          { id: "v1", title: "t", introduction: "i", learningGoal: "g", scope: "s", estimatedStudyTime: "1 小时", boundaries: { professional: [], safety: [], copyright: [] } }
+        ]
+      } as never,
+      { eventId: "evt-legacy", key: "legacy-key", requestHash: "h".repeat(64), targetSyllabusRevisionId: "syl-legacy0000000001" },
+      null,
+      "旧课程"
+    );
+    const revision = await store.readRevision("clegacyrev01", "rev-1");
+    expect(revision).not.toBeNull();
+    expect(revision!.manifest.contractRevisionId).toBeUndefined();
+    expect(revision!.content.contractRevisionId).toBeUndefined();
+  });
+
+  it("manifest 与 content 的 contractRevisionId 不一致 → 包读取 fail-closed", async () => {
+    const { service, store, events } = await makeService();
+    const courseId = await makeBoundDraft(service, store, "ctamper01", CONTRACT_REVISION_ID);
+    await service.activate(courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 }, "bind-key-2");
+
+    // 篡改 manifest 中的 contractRevisionId → 与 content 不一致 → 读包失败
+    const manifestPath = join(store.syllabusRoot, courseId, "rev-1", "manifest.json");
+    const { readFile, writeFile } = await import("node:fs/promises");
+    const manifest = JSON.parse(await readFile(manifestPath, "utf8")) as { contractRevisionId: string };
+    manifest.contractRevisionId = "ctr-fbbbbbbbbbbbbbbb";
+    await writeFile(manifestPath, JSON.stringify(manifest, null, 2), "utf8");
+    expect(await store.readRevision(courseId, "rev-1")).toBeNull();
+    void events;
+  });
+
+  it("fineTune：草稿绑定 revision 仍为 current → 生成器收到该 approvedContract（不得替换教学规则）；绑定过期 → 409 CONTRACT_NOT_APPROVED", async () => {
+    const root = await mkdtemp(join(tmpdir(), "syllabus-bind-"));
+    tempRoots.push(root);
+    const store = new SyllabusStore(join(root, "syllabus"), join(root, "versions"));
+    const contractStore = new ContractStore(store.syllabusRoot);
+    const capturing = new (await import("../../src/modules/syllabus/contract-generator.js")).FakeContractGenerator();
+
+    const seenInputs: Array<{ approvedContract?: unknown }> = [];
+    const outlineGenerator = {
+      generate: async (input: { approvedContract?: unknown }) => {
+        seenInputs.push(input);
+        return new FakeOutlineGenerator().generate({ userBrief: "我想学日语", base: null, approvedContract: input.approvedContract as never });
+      }
+    };
+    const { SyllabusService: Svc } = await import("../../src/modules/syllabus/syllabus-service.js");
+    const service = new Svc({
+      store,
+      contractStore,
+      contractGenerator: capturing,
+      generator: outlineGenerator as never,
+      events: new EventLog(join(root, "authoring", "events.jsonl")),
+      lock: new CourseLock(),
+      quarantineRoot: join(root, "quarantine")
+    });
+
+    // 直接构造已批准 contract revision + 绑定草稿
+    const courseId = "cfinebind01";
+    const draft = await capturing.generate({ courseId, draftRevision: 0, seed: { seed: "我想学日语", source: "user" } });
+    await store.createCourse({ courseId, title: "日语", kind: "new", currentSyllabusRevisionId: null, createdAt: new Date().toISOString() });
+    const manifest = await contractStore.writeRevisionPackage(
+      courseId,
+      "rev-1",
+      { seed: draft.seed, draftRevision: 0, contract: draft.contract, assumptions: [], evidence: [], unresolved: [] },
+      CONTRACT_REVISION_ID
+    );
+    await contractStore.writeCurrentPointer(courseId, manifest);
+    await makeBoundDraft(service, store, courseId, CONTRACT_REVISION_ID);
+
+    const overview = await service.fineTune(courseId, { feedback: "多一点练习", expectedDraftRevision: 0 }, "fine-key-1");
+    expect(overview.draft?.draftRevision).toBe(1);
+    expect(seenInputs.at(-1)!.approvedContract).toEqual(draft.contract);
+
+    // 绑定过期：批准新 revision（rev-2）后微调旧绑定草稿 → 409
+    const draft2 = await capturing.generate({ courseId, draftRevision: 1, seed: { seed: "我想学日语", source: "user" } });
+    const manifest2 = await contractStore.writeRevisionPackage(
+      courseId,
+      "rev-2",
+      { seed: draft2.seed, draftRevision: 1, contract: draft2.contract, assumptions: [], evidence: [], unresolved: [] },
+      "ctr-9999999999999999"
+    );
+    await contractStore.writeCurrentPointer(courseId, manifest2);
+    await expect(
+      service.fineTune(courseId, { feedback: "再改", expectedDraftRevision: 1 }, "fine-key-2")
+    ).rejects.toMatchObject({ status: 409, code: "CONTRACT_NOT_APPROVED" });
+  });
+});

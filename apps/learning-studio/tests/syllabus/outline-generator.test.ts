@@ -209,3 +209,48 @@ describe("createOutlineGeneratorFromEnv（装配，绝不静默回落）", () =>
     expect(generator).toBeInstanceOf(AiOutlineGenerator);
   });
 });
+
+describe("ApprovedContract 绑定生成（Task 4：大纲消费已批准 Contract，不重新发明教学规则）", () => {
+  it("approvedContract 存在时单次调用：不再发起第一阶段推导，prompt 携带完整已批准契约", async () => {
+    const gateway = queueGateway([JSON.stringify(OUTLINE_STAGE_TWO)]);
+    const generator = new AiOutlineGenerator(gateway);
+    const draft = await generator.generate({
+      userBrief: "系统复习一个认证考试",
+      base: null,
+      approvedContract: CONTRACT
+    });
+
+    expect(gateway.calls).toHaveLength(1); // 只有大纲阶段
+    expect(gateway.calls[0]!.user).toContain("已批准");
+    expect(gateway.calls[0]!.user).toContain('"courseMode": "exam-prep"');
+    expect(draft.teachingNorms.learningDesign).toEqual(CONTRACT);
+    expect(outlineDraftSchema.safeParse(draft).success).toBe(true);
+  });
+
+  it("approvedContract 下大纲未原样内嵌契约 → INVALID_RESPONSE（不静默替换教学规则）", async () => {
+    const drifted = JSON.parse(JSON.stringify(OUTLINE_STAGE_TWO)) as { teachingNorms: { learningDesign: LearningDesignContract } };
+    drifted.teachingNorms.learningDesign.courseMode = "language"; // 模型漂移：擅自改教学模式
+    const gateway = queueGateway([JSON.stringify(drifted)]);
+    const generator = new AiOutlineGenerator(gateway);
+    await expect(
+      generator.generate({ userBrief: "系统复习一个认证考试", base: null, approvedContract: CONTRACT })
+    ).rejects.toMatchObject({ reason: "INVALID_RESPONSE" });
+  });
+
+  it("approvedContract 缺席时保持旧两阶段行为（shim 路径不变）", async () => {
+    const gateway = queueGateway([JSON.stringify(CONTRACT), JSON.stringify(OUTLINE_STAGE_TWO)]);
+    const generator = new AiOutlineGenerator(gateway);
+    const draft = await generator.generate({ userBrief: "系统复习一个认证考试", base: null });
+    expect(gateway.calls).toHaveLength(2);
+    expect(draft.teachingNorms.learningDesign).toEqual(CONTRACT);
+  });
+
+  it("FakeOutlineGenerator 尊重 approvedContract：teachingNorms.learningDesign 原样内嵌", async () => {
+    const generator = new FakeOutlineGenerator();
+    const draft = await generator.generate({ userBrief: "任意主题", base: null, approvedContract: CONTRACT });
+    expect(draft.teachingNorms.learningDesign).toEqual(CONTRACT);
+    // 缺席时回落通用默认（旧行为不变）
+    const legacy = await generator.generate({ userBrief: "任意主题", base: null });
+    expect(legacy.teachingNorms.learningDesign.courseMode).toBe("generic-course");
+  });
+});

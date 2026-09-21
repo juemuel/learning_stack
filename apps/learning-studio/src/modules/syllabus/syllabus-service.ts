@@ -7,6 +7,7 @@ import type { UserReference,
   ActivateSyllabusResult,
   AiCourseSummaryRow,
   ApprovedContractDTO,
+  LearningDesignContract,
   ContractDraftDTO,
   ContractDraftRecord,
   ContractRevisionContent,
@@ -362,7 +363,13 @@ export class SyllabusService {
 
       const seedText = approved.content.seed.seed;
       const references = approved.content.seed.references ?? [];
-      const outline = await this.runGenerator({ userBrief: seedText, base: null, references });
+      // Task 4（spec §7.4）：大纲消费已批准 Contract 本体，不得重新推导教学规则
+      const outline = await this.runGenerator({
+        userBrief: seedText,
+        base: null,
+        references,
+        approvedContract: approved.content.contract
+      });
       const draft: SyllabusDraft = {
         courseId,
         title: outline.title,
@@ -547,6 +554,16 @@ export class SyllabusService {
       if (draft.draftRevision !== input.expectedDraftRevision) {
         throw new AuthoringError(409, "DRAFT_STALE");
       }
+      // Task 4：草稿绑定 Contract 时，微调必须仍以该（且为 current 的）已批准 Contract 为教学权威；
+      // 绑定过期（已批准更新 revision）→ 拒绝，需从新 Contract 重新生成大纲。
+      let approvedContract: LearningDesignContract | undefined;
+      if (draft.contractRevisionId !== undefined) {
+        const current = await this.deps.contractStore.readCurrentRevision(courseId);
+        if (current === null || current.manifest.contractRevisionId !== draft.contractRevisionId) {
+          throw new AuthoringError(409, "CONTRACT_NOT_APPROVED", "大纲绑定的课程设计已不是当前生效版本；请从新 Contract 重新生成大纲");
+        }
+        approvedContract = current.content.contract;
+      }
       const tuned = await this.runGenerator({
         userBrief: draft.userBrief,
         base: {
@@ -556,7 +573,8 @@ export class SyllabusService {
           versionBlueprints: draft.versionBlueprints
         },
         feedback: input.feedback,
-        references: draft.references ?? []
+        references: draft.references ?? [],
+        ...(approvedContract === undefined ? {} : { approvedContract })
       });
       const next: SyllabusDraft = {
         courseId,
@@ -567,7 +585,8 @@ export class SyllabusService {
         userBrief: draft.userBrief,
         draftRevision: draft.draftRevision + 1,
         updatedAt: new Date().toISOString(),
-        lastRequest: { key: idempotencyKey, requestHash }
+        lastRequest: { key: idempotencyKey, requestHash },
+        ...(draft.contractRevisionId === undefined ? {} : { contractRevisionId: draft.contractRevisionId })
       };
       await this.deps.store.writeDraft(courseId, next);
       return this.buildOverview(courseId);
@@ -709,7 +728,9 @@ export class SyllabusService {
         userBrief: draft.userBrief,
         teachingNorms: draft.teachingNorms,
         versionBlueprints: draft.versionBlueprints,
-        references: draft.references
+        references: draft.references,
+        // Task 4：绑定随激活进入不可变包（shim/历史草稿无绑定 = 不写字段）
+        ...(draft.contractRevisionId === undefined ? {} : { contractRevisionId: draft.contractRevisionId })
       };
 
       const startedEvent = await this.deps.events.appendStarted({

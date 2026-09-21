@@ -244,6 +244,8 @@ export interface SyllabusRevisionContent {
   versionBlueprints: VersionBlueprint[];
   /** 生成该修订时使用的用户参考资料（grounding 连续性：激活后 fork 微调仍可回传；legacy 数据无此字段）。 */
   references?: UserReference[];
+  /** 生成该修订时绑定的已批准 Contract（Task 4；shim/历史修订无此字段 = 无绑定）。 */
+  contractRevisionId?: string;
 }
 
 /** 激活身份：rev-N manifest 与 current.json 都记录这组（spec §5.7）。 */
@@ -273,6 +275,8 @@ export interface SyllabusManifest {
   baseSyllabusRevisionId: string | null;
   activatedAt: string;
   contentSha256: string; // content.json 实际字节的 sha256
+  /** 与 content.contractRevisionId 同源（存在时必须一致；历史包无此字段）。 */
+  contractRevisionId?: string;
 }
 
 /** Course 容器记录（kind:"new"），courseId 目录下 course.json。 */

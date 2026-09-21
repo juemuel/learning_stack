@@ -1,4 +1,4 @@
-import type { OutlineDraft, TeachingNorms, UserReference } from "../../shared/syllabus-contracts.js";
+import type { LearningDesignContract, OutlineDraft, TeachingNorms, UserReference } from "../../shared/syllabus-contracts.js";
 
 /**
  * 大纲生成 seam（架构决定 #7）。首次生成 base=null；NL 微调携带完整现行大纲
@@ -14,6 +14,11 @@ export interface OutlineGenerateInput {
   feedback?: string;
   /** 有界用户参考资料（spec 2026-09-14 §6.1：只来自请求输入，经 grounding 边界进入两段 prompt）。 */
   references?: UserReference[];
+  /**
+   * 已批准 Contract（spec 2026-09-21 §7.4，正式路径必传）：大纲必须原样内嵌该
+   * 契约，不得重新推导或替换教学规则。缺席 = shim/legacy 两阶段路径（行为不变）。
+   */
+  approvedContract?: LearningDesignContract;
 }
 
 export interface OutlineGenerator {
@@ -70,12 +75,18 @@ const DEFAULT_NORMS: TeachingNorms = {
 /**
  * 确定性离线生成器：固定 3 条路线（v1/v2/v3），仅 course 级 title/description 与
  * v1 导言嵌入 userBrief；微调 = 反馈并入 description（保留稳定 id）。
+ * approvedContract 存在时原样内嵌为 teachingNorms.learningDesign（Task 4 绑定纪律）。
  * **仅测试与显式开发模式可用**（LEARNING_STUDIO_OUTLINE_GENERATOR=fake 或 buildServer outlineGenerator
  * 注入）；运行装配绝不回落到它（未配置 provider → null → 503 AI_UNAVAILABLE）。
  */
 export class FakeOutlineGenerator implements OutlineGenerator {
   async generate(input: OutlineGenerateInput): Promise<OutlineDraft> {
-    if (input.base === null) return buildFirstOutline(input.userBrief);
+    if (input.base === null) {
+      const outline = buildFirstOutline(input.userBrief);
+      return input.approvedContract === undefined
+        ? outline
+        : { ...outline, teachingNorms: { ...outline.teachingNorms, learningDesign: input.approvedContract } };
+    }
     return applyFeedback(input.base, input.feedback?.trim() ?? "");
   }
 }
