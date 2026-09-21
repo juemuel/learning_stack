@@ -147,12 +147,14 @@ describe("legacy rev-N → Version 生成上下文（Task 6 端到端兼容）",
     expect(rawOnDisk.teachingNorms.learningDesign).toBeUndefined();
     expect(rawOnDisk.teachingNorms.perInteractionLoad).toEqual({ maxNewVocabulary: 2, maxGrammarPoints: 1 });
 
-    // ④ GenerationService：同一修订 → context.learningDesign 等价负载规则
+    // ④ GenerationService（Task 5 裁定）：无 Contract 绑定的旧修订不得作为新 Version 生成的
+    // current binding → 拒绝（CONTRACT_NOT_APPROVED），不伪造绑定（spec §11.5/§13.5）
     const strategy = new CapturingStrategy();
+    const jobs = new GenerationJobStore(join(root, "authoring", "jobs.jsonl"));
     const service = new GenerationService({
       syllabus: syllabusStore,
       versions: new VersionStore(join(root, "versions"), join(root, "quarantine")),
-      jobs: new GenerationJobStore(join(root, "authoring", "jobs.jsonl")),
+      jobs,
       events,
       lock,
       generator: strategy,
@@ -160,14 +162,13 @@ describe("legacy rev-N → Version 生成上下文（Task 6 端到端兼容）",
     });
     const result = await service.trigger(courseId, "v1", "gen-legacy-e2e");
     if (result.outcome !== "job") throw new Error("expected job");
-    // 本测试只断言上下文：占位策略返回的最小载荷可能未过质量门（Job 失败与断言无关）
-    await waitFor(() => strategy.calls.length === 1);
-    expect(strategy.calls).toHaveLength(1);
-    expect(strategy.calls[0]!.learningDesign.courseMode).toBe("legacy-course");
-    expect(strategy.calls[0]!.learningDesign.contentPolicy.loadRules).toEqual([
-      { metric: "vocabulary-entry-count", target: "vocabulary-grid.entries", maximum: 2, unit: "entries" },
-      { metric: "grammar-pattern-count", target: "grammar-pattern", maximum: 1, unit: "blocks" }
-    ]);
+    await waitFor(async () => {
+      const job = await jobs.get(result.job.jobId);
+      return job?.status === "failed";
+    });
+    const job = await jobs.get(result.job.jobId);
+    expect(job?.attempts.at(-1)?.errorCode).toBe("CONTRACT_NOT_APPROVED");
+    expect(strategy.calls).toHaveLength(0); // 生成器从未被调用（读取/归一化仍由 ①② 保证）
     void syllabusRevisionId;
   });
 });

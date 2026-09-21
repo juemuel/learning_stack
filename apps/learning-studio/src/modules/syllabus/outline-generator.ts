@@ -83,9 +83,17 @@ export class FakeOutlineGenerator implements OutlineGenerator {
   async generate(input: OutlineGenerateInput): Promise<OutlineDraft> {
     if (input.base === null) {
       const outline = buildFirstOutline(input.userBrief);
-      return input.approvedContract === undefined
-        ? outline
-        : { ...outline, teachingNorms: { ...outline.teachingNorms, learningDesign: input.approvedContract } };
+      if (input.approvedContract === undefined) return outline;
+      // 绑定路径：契约内嵌为教学权威，requiredContentSections 由契约推导（与真实生成器同规则）
+      const contract = input.approvedContract;
+      return {
+        ...outline,
+        teachingNorms: {
+          ...outline.teachingNorms,
+          learningDesign: contract,
+          requiredContentSections: [...contract.contentPolicy.requiredSections]
+        }
+      };
     }
     return applyFeedback(input.base, input.feedback?.trim() ?? "");
   }

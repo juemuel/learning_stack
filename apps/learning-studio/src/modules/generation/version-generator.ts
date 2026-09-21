@@ -27,6 +27,8 @@ export interface VersionGenerationContext {
   teachingNorms: TeachingNorms;
   /** 学习设计契约（spec 2026-09-14 §6.3，来自归一化后的 teachingNorms.learningDesign）：活动粒度/评估/负载的唯一权威。 */
   learningDesign: LearningDesignContract;
+  /** 生成上下文绑定的已批准 Contract revision（Task 5；与 learningDesign 同一 current SyllabusRevision）。 */
+  contractRevisionId?: string;
   /** 之前版本的内容摘要（spec §9.7 summaryForNextVersion 按序），供跨版本上下文。 */
   previousSummaries: string[];
 }

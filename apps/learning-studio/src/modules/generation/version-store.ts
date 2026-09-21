@@ -13,6 +13,7 @@ import {
   type VersionSnapshotManifest,
   type VersionSnapshotValidation
 } from "../../shared/version-contracts.js";
+import { CONTRACT_REVISION_ID_RE } from "../../shared/version-contracts.js";
 import { atomicWriteJson, readJson, sha256Hex } from "../authoring/fs-utils.js";
 import { newSnapshotId } from "./ids.js";
 
@@ -32,6 +33,8 @@ export interface WriteSnapshotInput {
   summaryForNextVersion: string;
   /** 临时目录后缀（用 attempt eventId；同事件重试先清残留）。 */
   tempKey: string;
+  /** 生成该快照的已批准 Contract（Task 5 必填：未确认 Contract 不产生正式快照，spec §11.5）。 */
+  contractRevisionId: string;
 }
 
 /**
@@ -142,6 +145,9 @@ export class VersionStore {
    */
   async writeSnapshotPackage(input: WriteSnapshotInput): Promise<VersionSnapshotManifest> {
     const { courseId, syllabusRevisionId, blueprintId } = input;
+    if (!CONTRACT_REVISION_ID_RE.test(input.contractRevisionId)) {
+      throw new Error(`snapshot write requires valid contractRevisionId: ${input.contractRevisionId}`);
+    }
     const targetDir = this.blueprintDir(courseId, syllabusRevisionId, blueprintId);
     await mkdir(targetDir, { recursive: true });
     const existing = await this.listSnapshots(courseId, syllabusRevisionId, blueprintId);
@@ -165,7 +171,8 @@ export class VersionStore {
         generatorStrategy: input.generatorStrategy,
         generatedAt: new Date().toISOString(),
         validation: input.validation,
-        summaryForNextVersion: input.summaryForNextVersion
+        summaryForNextVersion: input.summaryForNextVersion,
+        contractRevisionId: input.contractRevisionId
       },
       attempt: input.attempt,
       contentSha256: sha256Hex(contentBytes),
@@ -199,6 +206,7 @@ export class VersionStore {
       rereadManifest.data.metadata.courseId !== courseId ||
       rereadManifest.data.metadata.syllabusRevisionId !== syllabusRevisionId ||
       rereadManifest.data.metadata.versionBlueprintId !== blueprintId ||
+      rereadManifest.data.metadata.contractRevisionId !== input.contractRevisionId ||
       consistency.length > 0
     ) {
       throw new Error(`snapshot package verification failed: ${courseId}/${syllabusRevisionId}/${blueprintId}`);

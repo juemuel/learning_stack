@@ -10,6 +10,7 @@ import { GenerationJobStore } from "../../src/modules/generation/job-store.js";
 import { VersionStore } from "../../src/modules/generation/version-store.js";
 import { FakeVersionGenerator } from "../../src/modules/generation/version-generator.js";
 import type { VersionGenerationStrategy, VersionGenerationContext, GeneratedVersionPayload } from "../../src/modules/generation/version-generator.js";
+import { FakeContractGenerator } from "../../src/modules/syllabus/contract-generator.js";
 import { FakeOutlineGenerator } from "../../src/modules/syllabus/outline-generator.js";
 import { normalizeTeachingNorms } from "../../src/modules/syllabus/teaching-norms.js";
 
@@ -57,6 +58,7 @@ async function makeApp(options: { versionGenerator?: VersionGenerationStrategy }
     catalog: new FileCourseCatalog(dataRoot),
     runtimeRoot,
     outlineGenerator: new FakeOutlineGenerator(),
+    contractGenerator: new FakeContractGenerator(),
     versionGenerator: options.versionGenerator ?? new FakeVersionGenerator()
   });
   return { app, dataRoot, runtimeRoot };
@@ -66,13 +68,27 @@ async function seedActivatedCourse(
   app: Awaited<ReturnType<typeof makeApp>>["app"],
   tag: string
 ): Promise<string> {
-  const gen = await app.inject({
+  // Task 5：种子走完整契约链——seed → Contract 生成 → 确认 → 正式大纲 → 激活
+  // （Version 生成必须绑定已批准 Contract，spec §11.5/§13.5）
+  const seeded = await app.inject({
     method: "POST",
-    url: "/api/authoring/syllabus/generate",
-    headers: { "idempotency-key": `sb-gk-${tag}` },
-    payload: { userBrief: "我想学日语五十音和自我介绍" }
+    url: "/api/authoring/contract/generate",
+    headers: { "idempotency-key": `sb-ck-${tag}` },
+    payload: { seed: "我想学日语五十音和自我介绍" }
   });
-  const courseId = gen.json().courseId as string;
+  const courseId = seeded.json().courseId as string;
+  const approved = await app.inject({
+    method: "POST",
+    url: `/api/authoring/courses/${courseId}/contract/approve`,
+    headers: { "idempotency-key": `sb-ca-${tag}` },
+    payload: { expectedDraftRevision: 0 }
+  });
+  await app.inject({
+    method: "POST",
+    url: `/api/authoring/courses/${courseId}/syllabus/generate`,
+    headers: { "idempotency-key": `sb-gk-${tag}` },
+    payload: { contractRevisionId: approved.json().contractRevisionId }
+  });
   const overview = await app.inject({ method: "GET", url: `/api/authoring/courses/${courseId}/syllabus` });
   await app.inject({
     method: "POST",
@@ -203,6 +219,7 @@ describe("S-B end-to-end acceptance（设计包 B.8 七场景）", () => {
       catalog: new FileCourseCatalog(join(h, "data")),
       runtimeRoot: join(h, "runtime"),
       outlineGenerator: new FakeOutlineGenerator(),
+      contractGenerator: new FakeContractGenerator(),
       versionGenerator: new ScriptedGenerator([{ throw: gatewayError("REQUEST_FAILED", "首轮失败") }])
     });
     void failing;
@@ -252,6 +269,7 @@ describe("S-B end-to-end acceptance（设计包 B.8 七场景）", () => {
       catalog: new FileCourseCatalog(join(hang, "data")),
       runtimeRoot: join(hang, "runtime"),
       outlineGenerator: new FakeOutlineGenerator(),
+      contractGenerator: new FakeContractGenerator(),
       versionGenerator: new ScriptedGenerator([{ hang: true }])
     });
     const courseId = await seedActivatedCourse(app, "s4");
@@ -307,6 +325,7 @@ describe("S-B end-to-end acceptance（设计包 B.8 七场景）", () => {
       catalog: new FileCourseCatalog(dataRoot),
       runtimeRoot,
       outlineGenerator: new FakeOutlineGenerator(),
+      contractGenerator: new FakeContractGenerator(),
       versionGenerator: new FakeVersionGenerator()
     });
     const courseId = await seedActivatedCourse(app, "s5");
@@ -370,7 +389,8 @@ describe("S-B end-to-end acceptance（设计包 B.8 七场景）", () => {
       generatorStrategy: "fake-v1",
       validation: { status: "valid", gateVersion: "sb-mvp-1", checkedAt: new Date().toISOString() },
       summaryForNextVersion: payload.summaryForNextVersion,
-      tempKey: started.id
+      tempKey: started.id,
+      contractRevisionId: "ctr-crashrecovery01"
     });
 
     // 冷启动
@@ -378,6 +398,7 @@ describe("S-B end-to-end acceptance（设计包 B.8 七场景）", () => {
       catalog: new FileCourseCatalog(dataRoot),
       runtimeRoot,
       outlineGenerator: new FakeOutlineGenerator(),
+      contractGenerator: new FakeContractGenerator(),
       versionGenerator: new FakeVersionGenerator()
     });
     const jobAfter = await restarted.inject({
@@ -437,6 +458,7 @@ describe("S-B end-to-end acceptance（设计包 B.8 七场景）", () => {
       catalog: new FileCourseCatalog(dataRoot),
       runtimeRoot,
       outlineGenerator: new FakeOutlineGenerator(),
+      contractGenerator: new FakeContractGenerator(),
       versionGenerator: new FakeVersionGenerator()
     });
     const courseId = await seedActivatedCourse(app, "s7");
@@ -461,6 +483,7 @@ describe("S-B end-to-end acceptance（设计包 B.8 七场景）", () => {
       catalog: new FileCourseCatalog(dataRoot),
       runtimeRoot,
       outlineGenerator: new FakeOutlineGenerator(),
+      contractGenerator: new FakeContractGenerator(),
       versionGenerator: new FakeVersionGenerator()
     });
     const viewAfter = await restarted.inject({ method: "GET", url: `/api/learning/sessions/${sessionId}` });

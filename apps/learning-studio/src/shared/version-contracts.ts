@@ -185,7 +185,13 @@ export const versionSnapshotValidationSchema = z.object({
 
 export type VersionSnapshotValidation = z.infer<typeof versionSnapshotValidationSchema>;
 
-/** spec §7.1 metadata 字段 1:1（schemaVersion 提升到 manifest 顶层，与 syllabus manifest 同构）。 */
+/**
+ * spec §7.1 metadata 字段 1:1（schemaVersion 提升到 manifest 顶层，与 syllabus manifest 同构）。
+ * contractRevisionId（Task 5 / spec 2026-09-21 §13.3）：生成该快照的已批准 Contract 溯源；
+ * 读取兼容旧快照（无字段 = 历史数据），新写入必填（WriteSnapshotInput 层强制）。
+ */
+export const CONTRACT_REVISION_ID_RE = /^ctr-[a-z0-9]{1,40}$/;
+
 export const versionSnapshotMetadataSchema = z.object({
   snapshotId: snapshotIdSchema,
   courseId: courseIdSchema,
@@ -194,7 +200,8 @@ export const versionSnapshotMetadataSchema = z.object({
   generatorStrategy: z.string().min(1).max(64),
   generatedAt: z.string().datetime(),
   validation: versionSnapshotValidationSchema,
-  summaryForNextVersion: z.string().min(1).max(4000)
+  summaryForNextVersion: z.string().min(1).max(4000),
+  contractRevisionId: z.string().regex(CONTRACT_REVISION_ID_RE).optional()
 });
 
 export type VersionSnapshotMetadata = z.infer<typeof versionSnapshotMetadataSchema>;

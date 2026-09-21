@@ -50,7 +50,8 @@ const INPUT_BASE = {
   attempt: IDENTITY,
   generatorStrategy: "fake-v1",
   validation: VALIDATION,
-  summaryForNextVersion: "已完成 v1。"
+  summaryForNextVersion: "已完成 v1。",
+  contractRevisionId: "ctr-0123456789abcdef"
 };
 
 describe("version-store（SB-2：.generating- 原子包 / 读取 / 损坏 fail-closed / 隔离 / 清理）", () => {
@@ -128,5 +129,60 @@ describe("version-store（SB-2：.generating- 原子包 / 读取 / 损坏 fail-c
     expect(removed).toBe(1);
     const left = await readdir(join(root, "versions", courseId, syl, bp));
     expect(left.every((name) => !name.startsWith(".generating-"))).toBe(true);
+  });
+});
+
+describe("version-store（Task 5：快照 Contract revision 溯源）", () => {
+  let root: string;
+  let store: VersionStore;
+  const courseId = "ctrace0123456789a";
+  const syl = "syl-trace000000001";
+  const bp = "v1";
+
+  beforeAll(async () => {
+    root = await mkdtemp(join(tmpdir(), "version-store-trace-"));
+    store = new VersionStore(join(root, "versions"), join(root, "quarantine"));
+  });
+  afterAll(async () => {
+    await rm(root, { recursive: true, force: true });
+  });
+
+  it("manifest.metadata 记录 contractRevisionId；readSnapshot 透传", async () => {
+    const manifest = await store.writeSnapshotPackage({ ...INPUT_BASE, courseId, syllabusRevisionId: syl, blueprintId: bp, tempKey: "evt-t1" });
+    expect(manifest.metadata.contractRevisionId).toBe("ctr-0123456789abcdef");
+    const snapshot = await store.readSnapshot(courseId, syl, bp, manifest.metadata.snapshotId);
+    expect(snapshot?.manifest.metadata.contractRevisionId).toBe("ctr-0123456789abcdef");
+  });
+
+  it("写入时缺失 contractRevisionId → 拒绝落盘（新快照必须绑定）", async () => {
+    const { contractRevisionId, ...missing } = { ...INPUT_BASE, courseId, syllabusRevisionId: syl, blueprintId: bp, tempKey: "evt-t2" };
+    void contractRevisionId;
+    await expect(
+      store.writeSnapshotPackage({ ...missing, courseId: "ctrace0123456789b", syllabusRevisionId: "syl-trace000000002", tempKey: "evt-t2" } as never)
+    ).rejects.toThrow(/contractRevisionId/);
+  });
+
+  it("旧快照 manifest 无该字段 → 仍可读取（fail-closed 兼容，不伪造绑定）", async () => {
+    const legacyCourseId = "ctrace0123456789c";
+    const legacySyl = "syl-trace000000003";
+    const dir = join(root, "versions", legacyCourseId, legacySyl, bp, "snap-aaaabbbbccccdddd");
+    await mkdir(dir, { recursive: true });
+    const legacyManifest = {
+      metadata: {
+        snapshotId: "snap-aaaabbbbccccdddd",
+        courseId: legacyCourseId,
+        syllabusRevisionId: legacySyl,
+        versionBlueprintId: bp,
+        generatorStrategy: "fake-v1",
+        generatedAt: "2026-09-01T00:00:00.000Z",
+        validation: VALIDATION,
+        summaryForNextVersion: "旧快照。"
+      }
+    };
+    await writeFile(join(dir, "manifest.json"), JSON.stringify(legacyManifest), "utf8");
+    await writeFile(join(dir, "content.json"), JSON.stringify(INPUT_BASE.content), "utf8");
+    await writeFile(join(dir, "questions.json"), JSON.stringify(INPUT_BASE.questions), "utf8");
+    const snapshot = await store.readSnapshot(legacyCourseId, legacySyl, bp);
+    expect(snapshot?.manifest.metadata.contractRevisionId).toBeUndefined();
   });
 });

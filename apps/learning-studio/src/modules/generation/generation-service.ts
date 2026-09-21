@@ -198,11 +198,23 @@ export class GenerationService {
       const blueprint = revision.versionBlueprints.find((entry) => entry.id === claimed.blueprintId);
       if (blueprint === undefined) throw new AuthoringError(404, "VERSION_NOT_FOUND", `当前大纲中不存在版本 ${claimed.blueprintId}`);
 
+      // Task 5（spec §11.5/§13.5）：正式快照必须绑定已批准 Contract——
+      // 当前修订无 contractRevisionId（shim/历史课程未走 approve）→ 拒绝，不伪造绑定
+      if (revision.contractRevisionId === undefined) {
+        throw new AuthoringError(
+          409,
+          "CONTRACT_NOT_APPROVED",
+          "当前大纲修订未绑定已批准的课程设计（Contract）；请先完成 Contract 生成与确认，再从新大纲生成版本"
+        );
+      }
+      const contractRevisionId = revision.contractRevisionId;
+
       if (this.deps.generator === null) throw new AuthoringError(503, "AI_UNAVAILABLE", "未配置 AI provider");
       const context: VersionGenerationContext = {
         blueprint,
         teachingNorms: revision.teachingNorms,
         learningDesign: revision.teachingNorms.learningDesign,
+        contractRevisionId,
         previousSummaries: await this.collectPreviousSummaries(claimed.courseId, claimed.syllabusRevisionId, revision.versionBlueprints, claimed.blueprintId)
       };
       const payload = await this.deps.generator.generate(context);
@@ -245,7 +257,8 @@ export class GenerationService {
           generatorStrategy: this.deps.strategyName,
           validation: { status: "valid", gateVersion: gate.gateVersion, checkedAt: gate.checkedAt },
           summaryForNextVersion: payload.summaryForNextVersion,
-          tempKey: started!.id
+          tempKey: started!.id,
+          contractRevisionId
         });
       });
       if (manifest === null) {

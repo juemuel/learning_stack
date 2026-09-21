@@ -12,6 +12,7 @@ import type { GeneratedVersionPayload, VersionGenerationStrategy, VersionGenerat
 import { GenerationService } from "../../src/modules/generation/generation-service.js";
 import type { LearningDesignReviewer } from "../../src/modules/syllabus/learning-design-quality-gate.js";
 import { VersionStore } from "../../src/modules/generation/version-store.js";
+import { FakeContractGenerator } from "../../src/modules/syllabus/contract-generator.js";
 import { FakeOutlineGenerator } from "../../src/modules/syllabus/outline-generator.js";
 import { ContractStore } from "../../src/modules/syllabus/contract-store.js";
 import { SyllabusService } from "../../src/modules/syllabus/syllabus-service.js";
@@ -71,11 +72,13 @@ interface Harness {
   service: GenerationService;
   syllabusService: SyllabusService;
   syllabusStore: SyllabusStore;
+  contractStore: ContractStore;
   versionStore: VersionStore;
   jobs: GenerationJobStore;
   events: EventLog;
   courseId: string;
   syllabusRevisionId: string;
+  contractRevisionId: string;
   root: string;
 }
 
@@ -87,10 +90,11 @@ async function makeHarness(options: { generator?: VersionGenerationStrategy | nu
   const events = new EventLog(join(root, "authoring", "events.jsonl"));
   const jobs = new GenerationJobStore(join(root, "authoring", "jobs.jsonl"));
   const lock = new CourseLock();
+  const contractStore = new ContractStore(syllabusStore.syllabusRoot);
   const syllabusService = new SyllabusService({
     store: syllabusStore,
-    contractStore: new ContractStore(syllabusStore.syllabusRoot),
-    contractGenerator: null,
+    contractStore,
+    contractGenerator: new FakeContractGenerator(),
     generator: new FakeOutlineGenerator(),
     events,
     lock,
@@ -106,17 +110,22 @@ async function makeHarness(options: { generator?: VersionGenerationStrategy | nu
     strategyName: options.generator === undefined ? "fake-v1" : "stub-v1",
     reviewer: options.reviewer
   });
-  const generated = await syllabusService.generateOutline({ userBrief: "我想学日语五十音和自我介绍" }, "seed-gk");
-  const activated = await syllabusService.activate(generated.courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 }, "seed-ak");
+  // Task 5：种子走完整契约流——Version 生成必须绑定已批准 Contract（spec §11.5）
+  const seeded = await syllabusService.generateContract({ seed: "我想学日语五十音和自我介绍" }, "seed-gk");
+  const approved = await syllabusService.approveContract(seeded.courseId, { expectedDraftRevision: 0 }, "seed-ck");
+  const outlined = await syllabusService.generateOutlineFromContract(seeded.courseId, approved.contractRevisionId, "seed-ok");
+  const activated = await syllabusService.activate(seeded.courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 }, "seed-ak");
   return {
     service,
     syllabusService,
     syllabusStore,
+    contractStore,
     versionStore,
     jobs,
     events,
     courseId: activated.courseId,
     syllabusRevisionId: activated.overview.expectedCurrentSyllabusRevisionId!,
+    contractRevisionId: approved.contractRevisionId,
     root
   };
 }
@@ -180,7 +189,9 @@ describe("GenerationService.trigger（spec §6.1/§9.5）", () => {
       },
       versionBlueprints: [
         { id: "v1", title: "t", introduction: "i", learningGoal: "g", scope: "s", estimatedStudyTime: "t", boundaries: { professional: [], safety: [], copyright: [] } }
-      ]
+      ],
+      // 已迁移历史课程：旧形态 teachingNorms + 已批准 Contract 绑定共存（Task 5 起生成必须绑定）
+      contractRevisionId: h.contractRevisionId
     };
     const { writeFile: writeFixture } = await import("node:fs/promises");
     await writeFixture(join(revDir, "content.json"), JSON.stringify(legacy, null, 2));
@@ -380,7 +391,8 @@ describe("GenerationService 启动恢复（spec §9.5/设计包 B.6）", () => {
       generatorStrategy: "fake-v1",
       validation: { status: "valid", gateVersion: QUALITY_GATE_VERSION, checkedAt: new Date().toISOString() },
       summaryForNextVersion: payload.summaryForNextVersion,
-      tempKey: `craft-${job.jobId}`
+      tempKey: `craft-${job.jobId}`,
+      contractRevisionId: revision!.content.contractRevisionId!
     });
     return { jobId: crafted.jobId, snapshotId: manifest.metadata.snapshotId, syllabusRevisionId: crafted.syllabusRevisionId };
   }
@@ -486,5 +498,37 @@ describe("GenerationService 辅助语义", () => {
     const record = await h.service.status(first.job.jobId);
     expect(record.jobId).toBe(first.job.jobId);
     await waitFor(async () => (await jobStatus(h, first.job.jobId)) === "succeeded");
+  });
+});
+
+describe("GenerationService（Task 5：Contract revision 溯源与一致性）", () => {
+  it("成功生成的快照 manifest 绑定当前 SyllabusRevision 的 contractRevisionId；重启后读取一致", async () => {
+    const h = await makeHarness();
+    const result = await h.service.trigger(h.courseId, "v1", "trace-gen-1");
+    if (result.outcome !== "job") throw new Error("expected job");
+    await waitFor(async () => (await jobStatus(h, result.job.jobId)) === "succeeded");
+    const jobRecord = (await h.jobs.get(result.job.jobId))!;
+    const snapshot = await h.versionStore.readSnapshot(h.courseId, h.syllabusRevisionId, "v1", jobRecord.snapshotId!);
+    expect(snapshot?.manifest.metadata.contractRevisionId).toBe(h.contractRevisionId);
+    // 重启语义：新实例读同一包
+    const reopened = new VersionStore(h.versionStore.versionsRoot, join(h.root, "quarantine"));
+    const again = await reopened.readSnapshot(h.courseId, h.syllabusRevisionId, "v1", jobRecord.snapshotId!);
+    expect(again?.manifest.metadata.contractRevisionId).toBe(h.contractRevisionId);
+  });
+
+  it("SyllabusRevision 无 Contract 绑定（shim/历史课程）→ 拒绝生成正式快照（CONTRACT_NOT_APPROVED）", async () => {
+    const h = await makeHarness();
+    // shim 路径种子：大纲草稿无 contractRevisionId（contractGenerator 虽在场但未 approve）
+    const shimCourse = await h.syllabusService.generateOutline({ userBrief: "旧式课程" }, "trace-shim-gk");
+    await h.syllabusService.activate(shimCourse.courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 }, "trace-shim-ak");
+
+    const result = await h.service.trigger(shimCourse.courseId, "v1", "trace-gen-2");
+    if (result.outcome !== "job") throw new Error("expected job");
+    await waitFor(async () => (await jobStatus(h, result.job.jobId)) === "failed");
+    const job = await h.jobs.get(result.job.jobId);
+    expect(job?.attempts.at(-1)?.errorCode).toBe("CONTRACT_NOT_APPROVED");
+    // 未产生任何快照
+    const blueprints = await h.versionStore.listSnapshots(shimCourse.courseId, "syl-any000000000001", "v1");
+    expect(blueprints).toEqual([]);
   });
 });

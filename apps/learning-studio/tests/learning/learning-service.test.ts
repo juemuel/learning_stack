@@ -12,6 +12,7 @@ import { LearningService } from "../../src/modules/learning/learning-service.js"
 import { LearningStore } from "../../src/modules/learning/learning-store.js";
 import { FakeOutlineGenerator } from "../../src/modules/syllabus/outline-generator.js";
 import { ContractStore } from "../../src/modules/syllabus/contract-store.js";
+import { FakeContractGenerator } from "../../src/modules/syllabus/contract-generator.js";
 import { SyllabusService } from "../../src/modules/syllabus/syllabus-service.js";
 import { SyllabusStore } from "../../src/modules/syllabus/syllabus-store.js";
 import type { LearningSessionRecord } from "../../src/shared/learning-contracts.js";
@@ -42,7 +43,7 @@ async function makeHarness(): Promise<Harness> {
   const syllabusService = new SyllabusService({
     store: syllabusStore,
     contractStore: new ContractStore(syllabusStore.syllabusRoot),
-    contractGenerator: null,
+    contractGenerator: new FakeContractGenerator(),
     generator: new FakeOutlineGenerator(),
     events,
     lock,
@@ -64,8 +65,12 @@ async function makeHarness(): Promise<Harness> {
     lock
   });
 
-  const generated = await syllabusService.generateOutline({ userBrief: "我想学日语五十音和自我介绍" }, "seed-gk");
-  await syllabusService.activate(generated.courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 }, "seed-ak");
+  // Task 5：种子走契约链（Version 生成必须绑定已批准 Contract）
+  const seeded = await syllabusService.generateContract({ seed: "我想学日语五十音和自我介绍" }, "seed-ck");
+  const approved = await syllabusService.approveContract(seeded.courseId, { expectedDraftRevision: 0 }, "seed-ca");
+  await syllabusService.generateOutlineFromContract(seeded.courseId, approved.contractRevisionId, "seed-gk");
+  await syllabusService.activate(seeded.courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 }, "seed-ak");
+  const generated = { courseId: seeded.courseId };
   const v1 = await generation.trigger(generated.courseId, "v1", "seed-gen-v1");
   if (v1.outcome !== "job") throw new Error("expected job");
   await waitFor(async () => (await generation.status(v1.job.jobId)).status === "succeeded");

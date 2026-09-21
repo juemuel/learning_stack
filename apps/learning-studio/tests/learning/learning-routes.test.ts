@@ -2,6 +2,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
+import { FakeContractGenerator } from "../../src/modules/syllabus/contract-generator.js";
 import { buildServer } from "../../src/server/app.js";
 import { createFakeCatalog } from "../authoring/fake-catalog.js";
 import { FakeOutlineGenerator } from "../../src/modules/syllabus/outline-generator.js";
@@ -27,15 +28,28 @@ async function makeApp(): Promise<App> {
     catalog: createFakeCatalog(),
     runtimeRoot,
     outlineGenerator: new FakeOutlineGenerator(),
+    contractGenerator: new FakeContractGenerator(),
     versionGenerator: new FakeVersionGenerator()
   });
-  const gen = await app.inject({
+  const seeded = await app.inject({
     method: "POST",
-    url: "/api/authoring/syllabus/generate",
-    headers: { "idempotency-key": "seed-gk" },
-    payload: { userBrief: "我想学日语五十音和自我介绍" }
+    url: "/api/authoring/contract/generate",
+    headers: { "idempotency-key": "seed-ck" },
+    payload: { seed: "我想学日语五十音和自我介绍" }
   });
-  const courseId = gen.json().courseId as string;
+  const courseId = seeded.json().courseId as string;
+  const approved = await app.inject({
+    method: "POST",
+    url: `/api/authoring/courses/${courseId}/contract/approve`,
+    headers: { "idempotency-key": "seed-ca" },
+    payload: { expectedDraftRevision: 0 }
+  });
+  await app.inject({
+    method: "POST",
+    url: `/api/authoring/courses/${courseId}/syllabus/generate`,
+    headers: { "idempotency-key": "seed-gk" },
+    payload: { contractRevisionId: approved.json().contractRevisionId }
+  });
   const overview = await app.inject({ method: "GET", url: `/api/authoring/courses/${courseId}/syllabus` });
   await app.inject({
     method: "POST",
