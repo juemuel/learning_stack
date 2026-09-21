@@ -68,9 +68,9 @@ src/web/app/App.tsx                        # /review 路由
 
 ## Task 2: ReviewItem/ReviewSession 数据模型、存储与 rebuild 标记
 
-- [ ] 写失败测试 `tests/review/review-store.test.ts`：item 原子写/读/更新；session 写读；自然键 `(courseId, sourceSnapshotId, questionId)` 查重；标记写/读/删；目录布局断言。
-- [ ] 实现 `review-schema.ts` + `review-store.ts`（模式对齐 LearningStore：mkdir + atomicWriteJson）。
-- [ ] 提交。
+- [x] 写失败测试 `tests/review/review-store.test.ts`：item 原子写/读/更新；session 写读；自然键 `(courseId, sourceSnapshotId, questionId)` 查重；标记写/读/删；目录布局断言。
+- [x] 实现 `review-schema.ts` + `review-store.ts`（模式对齐 LearningStore：mkdir + atomicWriteJson）。
+- [x] 提交。
 
 ## Task 3: 调度器与掌握状态机
 
