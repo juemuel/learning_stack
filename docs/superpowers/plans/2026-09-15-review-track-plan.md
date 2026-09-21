@@ -80,16 +80,16 @@ src/web/app/App.tsx                        # /review 路由
 
 ## Task 4: 创建钩子 + 启动恢复（锁内、标记先行、幂等补齐）
 
-- [ ] 写失败测试 `tests/review/item-creation.test.ts`：
+- [x] 写失败测试 `tests/review/item-creation.test.ts`：
   - 错题 + reviewable 题按 spec §4.0 映射创建（incorrect→wrong-answer/gap-found；correct/self-checked/recalled→reviewable/null）；
   - **标记先于任何 item 写入**（stub store 首写抛错 → 无 item 文件、有标记文件）；
   - 同题去重；complete-version 幂等重放零新增；
   - 部分项失败 → 主线完成仍成功 + 标记留存；
   - `startupReviewRecovery`：缺失项幂等补齐 → 标记删除 → 无重复；无会话/快照的孤儿标记保留 + 告警；重复恢复零写入。
-- [ ] **锁纪律断言**：静态检查 `item-creation.ts` 与 `rebuild.ts` 中不出现 `withLock` 调用（`expect(source).not.toContain("withLock")` 类文本断言）；恢复器自身按 courseId 逐个 withLock 在 `rebuild.ts` 外层（app.ts 装配或入口包装）实现并注释说明。
-- [ ] 实现 `item-creation.ts`（实时创建与恢复补齐共用同一核心函数）+ `rebuild.ts`；`learning-service.ts` 注入钩子（completeVersion 锁内、进度落盘后）；`app.ts` 在 generation 恢复后追加 `startupReviewRecovery()`。
-- [ ] 全套回归（SB 验收必须仍绿——钩子默认装配后 Fake 链路行为不变，仅新增 review/ 目录）。
-- [ ] 提交。
+- [x] **锁纪律断言**：静态检查 `item-creation.ts` 与 `rebuild.ts` 中不出现 `withLock` 调用（`expect(source).not.toContain("withLock")` 类文本断言）；恢复器自身按 courseId 逐个 withLock 在 `rebuild.ts` 外层（app.ts 装配或入口包装）实现并注释说明。
+- [x] 实现 `item-creation.ts`（实时创建与恢复补齐共用同一核心函数）+ `rebuild.ts`；`learning-service.ts` 注入钩子（completeVersion 锁内、进度落盘后）；`app.ts` 在 generation 恢复后追加 `startupReviewRecovery()`。
+- [x] 全套回归（SB 验收必须仍绿——钩子默认装配后 Fake 链路行为不变，仅新增 review/ 目录）。
+- [x] 提交。
 
 ## Task 5: 复习 API（队列 + 会话 + 作答 + 聚合）
 

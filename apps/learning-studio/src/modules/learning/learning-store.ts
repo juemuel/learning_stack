@@ -49,6 +49,25 @@ export class LearningStore {
     return null;
   }
 
+  /** 同 (courseId, snapshotId) 的已结束会话（复习 rebuild 补齐的数据源，spec §4.1），取 endedAt 最新。 */
+  async findEndedSessionBySnapshot(courseId: string, snapshotId: string): Promise<LearningSessionRecord | null> {
+    let best: LearningSessionRecord | null = null;
+    let entries;
+    try {
+      entries = await readdir(this.sessionsRoot, { withFileTypes: true });
+    } catch {
+      return null;
+    }
+    for (const entry of entries) {
+      if (!entry.isFile() || !SESSION_FILE_RE.test(entry.name)) continue;
+      const record = await readJson<LearningSessionRecord>(join(this.sessionsRoot, entry.name));
+      if (record === null) continue;
+      if (record.courseId !== courseId || record.snapshotId !== snapshotId || record.endedAt === null) continue;
+      if (best === null || best.endedAt === null || record.endedAt > best.endedAt) best = record;
+    }
+    return best;
+  }
+
   async readProgress(courseId: string): Promise<CourseProgressRecord | null> {
     if (!/^[a-z0-9][a-z0-9-]*$/.test(courseId)) return null;
     return readJson<CourseProgressRecord>(join(this.progressRoot, `${courseId}.json`));

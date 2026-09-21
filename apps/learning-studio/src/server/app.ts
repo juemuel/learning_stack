@@ -29,6 +29,9 @@ import type { VersionGenerationStrategy } from "../modules/generation/version-ge
 import { LearningService } from "../modules/learning/learning-service.js";
 import { registerLearningRoutes } from "../modules/learning/learning-routes.js";
 import { LearningStore } from "../modules/learning/learning-store.js";
+import { createReviewItemsFromSession } from "../modules/review/item-creation.js";
+import { recoverReviewMarkers } from "../modules/review/rebuild.js";
+import { ReviewStore } from "../modules/review/review-store.js";
 import type { CourseCatalog } from "../shared/api-contracts.js";
 
 export interface BuildServerOptions {
@@ -104,12 +107,25 @@ export async function buildServer(options: BuildServerOptions): Promise<FastifyI
     await authoring.startupRecovery();
     await syllabus.startupRecovery();
     await generation.startupGenerationRecovery();
+    // S-D 复习轨：共享存储实例 + 钩子注入（completeVersion 锁内单向派生，与主线解耦）
+    const versionStore = new VersionStore(join(options.runtimeRoot, "versions"), join(options.runtimeRoot, "quarantine"));
+    const learningStore = new LearningStore(join(options.runtimeRoot, "learning", "sessions"), join(options.runtimeRoot, "learning", "progress"));
+    const reviewStore = new ReviewStore(join(options.runtimeRoot, "review"));
+    const reviewNow = (): Date => new Date();
     const learning = new LearningService({
       syllabus: syllabusStore,
-      versions: new VersionStore(join(options.runtimeRoot, "versions"), join(options.runtimeRoot, "quarantine")),
-      learning: new LearningStore(join(options.runtimeRoot, "learning", "sessions"), join(options.runtimeRoot, "learning", "progress")),
-      lock
+      versions: versionStore,
+      learning: learningStore,
+      lock,
+      onVersionCompleted: (courseId, session) =>
+        createReviewItemsFromSession({ review: reviewStore, versions: versionStore, now: reviewNow }, courseId, session)
     });
+    // 启动恢复（spec §4.1）：generation 恢复之后追加。恢复器本体不带锁；此处按 courseId
+    // 逐个进入课程锁，使恢复与实时创建/复习端点在同一把锁上串行化（锁纪律见 item-creation.ts）。
+    await recoverReviewMarkers(
+      { review: reviewStore, versions: versionStore, learning: learningStore, now: reviewNow, warn: (message) => app.log.warn(message) },
+      (courseId, action) => lock.withLock(courseId, action)
+    );
     await registerAuthoringRoutes(app, authoring);
     await registerSyllabusRoutes(app, syllabus);
     await registerGenerationRoutes(app, generation);

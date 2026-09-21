@@ -23,6 +23,12 @@ export interface LearningServiceDeps {
   versions: VersionStore;
   learning: LearningStore;
   lock: CourseLock;
+  /**
+   * S-D：Version 完成钩子（复习项创建）。在 completeVersion 课程锁内、进度与会话落盘后
+   * 调用；失败只记日志不回滚主线（spec §4：rebuild 标记留存，启动恢复补齐）。
+   * 实现方内部不得再进入任何锁（CourseLock 非重入）。
+   */
+  onVersionCompleted?: (courseId: string, session: LearningSessionRecord) => Promise<void>;
 }
 
 export interface StartSessionResult {
@@ -225,6 +231,15 @@ export class LearningService {
 
       session.endedAt = now;
       await this.deps.learning.saveSession(session);
+
+      // 复习分轨钩子（spec §4）：锁内、进度与会话落盘后；失败不回滚主线完成。
+      if (this.deps.onVersionCompleted !== undefined) {
+        try {
+          await this.deps.onVersionCompleted(session.courseId, session);
+        } catch (error) {
+          console.warn("[review] complete-version hook failed (marker retained for startup recovery)", error);
+        }
+      }
 
       const { blueprints } = await this.requireCurrentRevision(session.courseId);
       const index = blueprints.findIndex((entry) => entry.id === session.blueprintId);
