@@ -341,7 +341,7 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
       <section className="version-learning">
         <h1>版本完成 🎉</h1>
         <p className="page-meta">
-          {blueprintId} 已全部达成。主线立即解锁下一版本；复习任务将在后续切片提供。
+          {blueprintId} 已全部达成。主线立即解锁下一版本；错题与到期复习已就绪。
         </p>
         <p>
           {phase.nextBlueprintId !== null && (
@@ -349,6 +349,9 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
               开始下一版本 {phase.nextBlueprintId}
             </Link>
           )}
+          <Link className="button secondary" to={`/review/courses/${courseId}`}>
+            去复习
+          </Link>
           <Link className="button secondary" to={`/author/syllabus/${courseId}`}>
             返回课程大纲
           </Link>

@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { ApiError } from "../api/authoring-client.js";
 import { createSyllabusClient } from "../api/syllabus-client.js";
 import { createLearningClient, type VersionStatus } from "../api/learning-client.js";
+import { createReviewClient, type ReviewMasteryVersion, type ReviewSummary } from "../api/review-client.js";
 import type { SyllabusCourseOverviewDTO, TeachingNorms, VersionBlueprint } from "../../shared/syllabus-contracts.js";
 
 function formatTime(iso: string): string {
@@ -35,8 +36,20 @@ function actionMessage(error: unknown): { message: string; reload: boolean } {
   return { message: error instanceof Error ? error.message : "操作失败", reload: false };
 }
 
-/** 单版本入口（S-B 解锁）：无快照 → 开始；已生成未完成 → 继续；已完成 → 禁用。 */
-function StartControl({ courseId, blueprintId, status }: { courseId: string; blueprintId: string; status: VersionStatus | undefined }) {
+/** 单版本入口（S-B 解锁 + S-D 复习）：无快照 → 开始；已生成未完成 → 继续；已完成 → 复习入口（有到期/错题时可点，附掌握摘要）。 */
+function StartControl({
+  courseId,
+  blueprintId,
+  status,
+  mastery,
+  reviewOpen
+}: {
+  courseId: string;
+  blueprintId: string;
+  status: VersionStatus | undefined;
+  mastery: ReviewMasteryVersion | undefined;
+  reviewOpen: boolean;
+}) {
   if (status === undefined) {
     return (
       <button type="button" className="button" disabled>
@@ -46,9 +59,23 @@ function StartControl({ courseId, blueprintId, status }: { courseId: string; blu
   }
   if (status.completed) {
     return (
-      <button type="button" className="button" disabled title="该版本已完成主线；复习入口将在后续切片提供">
-        已完成
-      </button>
+      <span>
+        {reviewOpen ? (
+          <Link className="button" to={`/review/courses/${courseId}`}>
+            已完成 · 去复习
+          </Link>
+        ) : (
+          <button type="button" className="button" disabled title="该版本已完成主线；暂无到期复习项或错题">
+            已完成
+          </button>
+        )}
+        {mastery !== undefined && (
+          <span className="muted">
+            {" "}
+            掌握 {mastery.mastered}/{mastery.total} · 待复习 {mastery.needsReview}
+          </span>
+        )}
+      </span>
     );
   }
   return (
@@ -66,12 +93,16 @@ function BlueprintList({
   blueprints,
   showStart,
   courseId,
-  statuses
+  statuses,
+  mastery,
+  reviewOpen
 }: {
   blueprints: VersionBlueprint[];
   showStart: boolean;
   courseId: string;
   statuses: VersionStatus[] | null;
+  mastery: Map<string, ReviewMasteryVersion> | null;
+  reviewOpen: boolean;
 }) {
   if (blueprints.length === 0) return <p className="muted">学习路线尚未生成。</p>;
   return (
@@ -102,6 +133,8 @@ function BlueprintList({
                 courseId={courseId}
                 blueprintId={bp.id}
                 status={statuses?.find((entry) => entry.blueprintId === bp.id)}
+                mastery={mastery?.get(bp.id) ?? undefined}
+                reviewOpen={reviewOpen}
               />
             </p>
           )}
@@ -151,7 +184,10 @@ export function SyllabusCoursePage() {
   const { courseId = "" } = useParams();
   const [client] = useState(() => createSyllabusClient());
   const [learningClient] = useState(() => createLearningClient());
+  const [reviewClient] = useState(() => createReviewClient());
   const [versionStatuses, setVersionStatuses] = useState<VersionStatus[] | null>(null);
+  const [mastery, setMastery] = useState<Map<string, ReviewMasteryVersion> | null>(null);
+  const [reviewSummary, setReviewSummary] = useState<ReviewSummary | null>(null);
   const [overview, setOverview] = useState<SyllabusCourseOverviewDTO | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -179,7 +215,8 @@ export function SyllabusCoursePage() {
     };
   }, [courseId, reloadKey]);
 
-  // 已激活大纲：拉取逐版本状态（开始/继续/已完成解锁，spec §6.1 触发点唯一）
+  // 已激活大纲：拉取逐版本状态（开始/继续/已完成解锁，spec §6.1 触发点唯一）；
+  // 存在已完成版本时并行拉取复习摘要与掌握分布（S-D：已完成行替换禁用提示为复习入口）
   useEffect(() => {
     if (overview === null || overview.current === null) return;
     let stale = false;
@@ -191,10 +228,26 @@ export function SyllabusCoursePage() {
       .catch(() => {
         if (!stale) setVersionStatuses([]);
       });
+    reviewClient
+      .mastery(courseId)
+      .then((data) => {
+        if (!stale) setMastery(new Map(data.versions.map((version) => [version.blueprintId, version])));
+      })
+      .catch(() => {
+        if (!stale) setMastery(new Map());
+      });
+    reviewClient
+      .summary(courseId)
+      .then((data) => {
+        if (!stale) setReviewSummary(data);
+      })
+      .catch(() => {
+        if (!stale) setReviewSummary(null);
+      });
     return () => {
       stale = true;
     };
-  }, [overview, courseId, learningClient, reloadKey]);
+  }, [overview, courseId, learningClient, reviewClient, reloadKey]);
 
   const reload = () => setReloadKey((value) => value + 1);
 
@@ -306,7 +359,7 @@ export function SyllabusCoursePage() {
           <NormsList norms={draft.teachingNorms} />
 
           <h3>学习路线（大纲确认后进入版本生成）</h3>
-          <BlueprintList blueprints={draft.versionBlueprints} showStart={false} courseId={courseId} statuses={null} />
+          <BlueprintList blueprints={draft.versionBlueprints} showStart={false} courseId={courseId} statuses={null} mastery={null} reviewOpen={false} />
 
           <form
             onSubmit={(event) => {
@@ -345,7 +398,14 @@ export function SyllabusCoursePage() {
           <NormsList norms={current.content.teachingNorms} />
 
           <h3>学习路线</h3>
-          <BlueprintList blueprints={current.content.versionBlueprints} showStart courseId={courseId} statuses={versionStatuses} />
+          <BlueprintList
+            blueprints={current.content.versionBlueprints}
+            showStart
+            courseId={courseId}
+            statuses={versionStatuses}
+            mastery={mastery}
+            reviewOpen={reviewSummary !== null && (reviewSummary.due > 0 || reviewSummary.wrongAnswerOpen > 0)}
+          />
 
           {!locked && (
             <div>

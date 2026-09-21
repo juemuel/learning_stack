@@ -492,6 +492,42 @@ describe("课程大纲页（S-11 回归 U1–U9 + S-12 激活/路线页 V1–V8�
     expect(screen.queryByRole("button", { name: /保存微调/ })).not.toBeInTheDocument();
   });
 
+  it("S-D 复习接入：已完成版本行显示掌握摘要，有到期/错题时替换禁用提示为复习入口", async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url === OVERVIEW_URL) return json(ACTIVATED);
+      if (url === "/api/courses/cabc/versions") {
+        return json({
+          courseId: "cabc",
+          syllabusRevisionId: "syl-abc123",
+          versions: [
+            { blueprintId: "v1", title: "入门篇", hasSnapshot: true, completed: true },
+            { blueprintId: "v2", title: "旅行会话篇", hasSnapshot: false, completed: false }
+          ]
+        });
+      }
+      if (url === "/api/review/courses/cabc/summary") {
+        return json({ courseId: "cabc", pending: 2, due: 3, mastered: 1, needsReview: 1, wrongAnswerOpen: 1 });
+      }
+      if (url === "/api/courses/cabc/mastery") {
+        return json({
+          courseId: "cabc",
+          versions: [{ blueprintId: "v1", total: 6, mastered: 1, pending: 4, needsReview: 1 }]
+        });
+      }
+      return json({ code: "NOT_FOUND" }, 404);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    renderPage();
+
+    // v1 已完成 + 有到期项 → 「已完成 · 去复习」链接（替换原禁用按钮）+ 掌握摘要
+    const reviewEntry = await screen.findByRole("link", { name: /已完成 · 去复习/ });
+    expect(reviewEntry).toHaveAttribute("href", "/review/courses/cabc");
+    expect(screen.getByText(/掌握 1\/6 · 待复习 1/)).toBeInTheDocument();
+    // 未完成版本不受影响
+    expect(screen.getByRole("link", { name: "开始 v2" })).toBeInTheDocument();
+  });
+
   it("U8 整页加载失败：错误面板（role=alert）+ 重试，不白屏不吞错", async () => {
     let fail = true;
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {

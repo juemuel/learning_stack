@@ -104,9 +104,9 @@ src/web/app/App.tsx                        # /review 路由
 
 ## Task 6: 错题/闭卷回忆 UI + 课程页接入
 
-- [ ] 写失败测试 `tests/web/ReviewCoursePage.test.tsx` / `ReviewSessionPage.test.tsx`：入口按钮状态（有到期/错题可点）；闭卷逐题作答与即时反馈；结束汇总；SyllabusCoursePage 掌握摘要替换 disabled 提示；VersionLearningPage 完成文案指向复习。
-- [ ] 实现两个页面 + 路由 + 文案更新。
-- [ ] 提交。
+- [x] 写失败测试 `tests/web/ReviewCoursePage.test.tsx` / `ReviewSessionPage.test.tsx`：入口按钮状态（有到期/错题可点）；闭卷逐题作答与即时反馈；结束汇总；SyllabusCoursePage 掌握摘要替换 disabled 提示；VersionLearningPage 完成文案指向复习。
+- [x] 实现两个页面 + 路由 + 文案更新。
+- [x] 提交。
 
 ## Task 7: 验收与文档
 
