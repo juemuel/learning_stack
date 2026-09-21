@@ -62,9 +62,9 @@ src/web/app/App.tsx                        # /review 路由
 
 ## Task 1: 抽出共享判定模块（行为不变）
 
-- [ ] 写回归前置：现有 learning 测试套件在抽取前后必须全绿（先跑一遍留基线）。
-- [ ] 将 `judgeAnswer`、`sanitizeQuestion`（及 SanitizedQuestion 类型）从 `learning-service.ts` 移入 `src/shared/question-judging.ts`；learning-service 改为导入，导出面保持兼容。
-- [ ] typecheck + 全套测试通过后提交。零行为变化是本任务唯一验收。
+- [x] 写回归前置：现有 learning 测试套件在抽取前后必须全绿（先跑一遍留基线）。
+- [x] 将 `judgeAnswer`、`sanitizeQuestion`（及 SanitizedQuestion 类型）从 `learning-service.ts` 移入 `src/shared/question-judging.ts`；learning-service 改为导入，导出面保持兼容。
+- [x] typecheck + 全套测试通过后提交。零行为变化是本任务唯一验收。
 
 ## Task 2: ReviewItem/ReviewSession 数据模型、存储与 rebuild 标记
 
