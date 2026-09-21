@@ -31,6 +31,8 @@ import { registerLearningRoutes } from "../modules/learning/learning-routes.js";
 import { LearningStore } from "../modules/learning/learning-store.js";
 import { createReviewItemsFromSession } from "../modules/review/item-creation.js";
 import { recoverReviewMarkers } from "../modules/review/rebuild.js";
+import { ReviewService } from "../modules/review/review-service.js";
+import { registerReviewRoutes } from "../modules/review/review-routes.js";
 import { ReviewStore } from "../modules/review/review-store.js";
 import type { CourseCatalog } from "../shared/api-contracts.js";
 
@@ -130,6 +132,8 @@ export async function buildServer(options: BuildServerOptions): Promise<FastifyI
     await registerSyllabusRoutes(app, syllabus);
     await registerGenerationRoutes(app, generation);
     await registerLearningRoutes(app, learning);
+    const review = new ReviewService({ review: reviewStore, versions: versionStore, lock, now: reviewNow });
+    await registerReviewRoutes(app, review);
     await registerPublishedLearningRoutes(app, { published });
   }
 

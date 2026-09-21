@@ -91,7 +91,12 @@ export type AuthoringErrorCode =
   | "CONTRACT_NOT_FOUND"
   | "CONTRACT_DRAFT_NOT_FOUND"
   | "CONTRACT_DRAFT_STALE"
-  | "CONTRACT_NOT_APPROVED";
+  | "CONTRACT_NOT_APPROVED"
+  // S-D 复习分轨（spec 2026-09-15 §6）
+  | "REVIEW_QUEUE_EMPTY"
+  | "REVIEW_SESSION_NOT_FOUND"
+  | "REVIEW_ITEM_NOT_FOUND"
+  | "INVALID_REVIEW_MODE";
 
 /** Legacy entries reuse the full Slice 1 CourseSummary shape, tagged with source. */
 export type LegacyLearningCourseSummary = CourseSummary & { source: "legacy" };

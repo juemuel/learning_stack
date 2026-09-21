@@ -93,14 +93,14 @@ src/web/app/App.tsx                        # /review 路由
 
 ## Task 5: 复习 API（队列 + 会话 + 作答 + 聚合）
 
-- [ ] 写失败测试 `tests/review/review-routes.test.ts`：
+- [x] 写失败测试 `tests/review/review-routes.test.ts`：
   - summary/queue 只含到期项，脱敏无正确答案；
   - POST sessions（Idempotency-Key 同键重放原会话；mode=wrong-answer 不受到期约束；空队列 404 REVIEW_QUEUE_EMPTY；≤20 上界）；
   - attempts 服务端判题（复用共享 judgeAnswer）、推进 scheduler、ReviewItem 落盘、全答完自动闭合；
   - 归属校验（跨会话 item 提交 404）；
   - mastery 独立端点按 Version 聚合（已裁定：不并入 overview）。
-- [ ] 实现 `review-service.ts` + `review-routes.ts`（端点方法各自 `withLock`）；`app.ts` 注册。
-- [ ] 提交。
+- [x] 实现 `review-service.ts` + `review-routes.ts`（端点方法各自 `withLock`）；`app.ts` 注册。
+- [x] 提交。
 
 ## Task 6: 错题/闭卷回忆 UI + 课程页接入
 

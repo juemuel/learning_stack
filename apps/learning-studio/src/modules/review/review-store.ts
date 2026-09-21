@@ -66,6 +66,23 @@ export class ReviewStore {
     return this.listDir<ReviewSessionRecord>(join(this.reviewRoot, courseId, "sessions"), SESSION_FILE_RE);
   }
 
+  /** 按 reviewSessionId 反查会话（GET 路由不带 courseId；扫描课程目录，排除 rebuild 标记目录）。 */
+  async findSessionById(reviewSessionId: string): Promise<ReviewSessionRecord | null> {
+    if (!REVIEW_SESSION_ID_RE.test(reviewSessionId)) return null;
+    let courseDirs;
+    try {
+      courseDirs = await readdir(this.reviewRoot, { withFileTypes: true });
+    } catch {
+      return null;
+    }
+    for (const entry of courseDirs) {
+      if (!entry.isDirectory() || entry.name === "rebuild" || !COURSE_ID_RE.test(entry.name)) continue;
+      const record = await this.readSession(entry.name, reviewSessionId);
+      if (record !== null) return record;
+    }
+    return null;
+  }
+
   // ---- rebuild 标记 ----
 
   async writeMarker(marker: RebuildMarker): Promise<void> {

@@ -13,7 +13,7 @@ import {
   type VersionSnapshotManifest,
   type VersionSnapshotValidation
 } from "../../shared/version-contracts.js";
-import { CONTRACT_REVISION_ID_RE } from "../../shared/version-contracts.js";
+import { CONTRACT_REVISION_ID_RE, SYLLABUS_REVISION_ID_RE } from "../../shared/version-contracts.js";
 import { atomicWriteJson, readJson, sha256Hex } from "../authoring/fs-utils.js";
 import { newSnapshotId } from "./ids.js";
 
@@ -96,6 +96,40 @@ export class VersionStore {
     } catch {
       return [];
     }
+  }
+
+  /**
+   * 按 snapshotId 反查其 (syllabusRevisionId, blueprintId)（S-D 复习轨读取来源题目用；
+   * ReviewItem 不携带大纲修订号，只能扫描课程目录定位——修订×蓝图数量在 MVP 规模下很小）。
+   */
+  async locateSnapshot(courseId: string, snapshotId: string): Promise<{ syllabusRevisionId: string; blueprintId: string } | null> {
+    if (!SNAPSHOT_ID_RE.test(snapshotId)) return null;
+    const courseRoot = join(this.versionsRoot, courseId);
+    let revisionDirs;
+    try {
+      revisionDirs = await readdir(courseRoot, { withFileTypes: true });
+    } catch {
+      return null;
+    }
+    for (const revision of revisionDirs) {
+      if (!revision.isDirectory() || !SYLLABUS_REVISION_ID_RE.test(revision.name)) continue;
+      let blueprintDirs;
+      try {
+        blueprintDirs = await readdir(join(courseRoot, revision.name), { withFileTypes: true });
+      } catch {
+        continue;
+      }
+      for (const blueprint of blueprintDirs) {
+        if (!blueprint.isDirectory()) continue;
+        try {
+          await readFile(join(courseRoot, revision.name, blueprint.name, snapshotId, "manifest.json"), "utf8");
+          return { syllabusRevisionId: revision.name, blueprintId: blueprint.name };
+        } catch {
+          continue;
+        }
+      }
+    }
+    return null;
   }
 
   /** 读并校验单个快照包（三文件全可读且 schema 通过才返回；任何缺失/损坏 → null，fail-closed）。 */
