@@ -36,8 +36,9 @@ export function NlSyllabusCreatePage({ client: clientProp }: { client?: Syllabus
     if (!reuse) setAttempt({ key, brief: trimmed });
     setView({ phase: "generating" });
     try {
-      const result = await client.generate(trimmed, key);
-      navigate(`/author/syllabus/${result.courseId}`);
+      // Task 6（spec 2026-09-21 §5）：一句 seed → Contract 审阅页（无前置问卷）
+      const result = await client.generateContract(trimmed, key);
+      navigate(`/author/contract/${result.courseId}`);
     } catch (error) {
       if (error instanceof ApiError && error.code === "IDEMPOTENCY_KEY_REUSED") {
         setAttempt(null); // 服务器已记录该 key → 下次必须换新
@@ -50,8 +51,8 @@ export function NlSyllabusCreatePage({ client: clientProp }: { client?: Syllabus
 
   return (
     <section className="nl-syllabus-create">
-      <h1>用 AI 创建大纲</h1>
-      <p className="page-meta">描述你想学的主题，AI 生成课程大纲与学习路线，随后进入审阅与激活。</p>
+      <h1>用 AI 创建课程</h1>
+      <p className="page-meta">写下你想学的主题或一句意图，AI 先推导课程设计（主线、边界、掌握规则），你确认后再生成大纲。</p>
 
       {view.phase === "error" && (
         <div className="error-panel" role="alert">
@@ -74,14 +75,14 @@ export function NlSyllabusCreatePage({ client: clientProp }: { client?: Syllabus
             value={brief}
             onChange={(event) => setBrief(event.target.value)}
             rows={5}
-            placeholder="例如：我想从零开始学日语五十音，并学会做自我介绍。"
+            placeholder="例如：创建一门 CFA Level II 渐进式学习课程。"
             aria-describedby="brief-hint"
           />
         </label>
-        <p id="brief-hint" className="muted">描述越具体，生成的大纲越贴合你的目标。</p>
+        <p id="brief-hint" className="muted">课程重点、学习顺序、练习与复习规则都由 AI 推导，你只需要在结果页确认或用一句话修改。</p>
         <p>
           <button type="submit" className="button" disabled={busy || brief.trim() === ""}>
-            {busy ? "生成中…" : "生成大纲"}
+            {busy ? "创建中…" : "创建课程设计"}
           </button>
         </p>
       </form>

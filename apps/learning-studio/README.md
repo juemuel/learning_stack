@@ -109,6 +109,26 @@ sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; fo
 - **用 AI 创建大纲**（`/author/syllabus/new`）：普通用户唯一的新建课程入口（NL 描述 + 参考资料）。
 - 内部诊断（无主导航入口，路由保留）：三步向导 `/author/courses/new`、课程地图编辑器 `/author/courses/:id/map`、修订页 `/author/revisions`——属冻结的旧制作主线，不投入。
 
+## 自主课程设计（Autonomous Course Design，2026-09-21）
+
+课程创建是 AI 主导的初始化流程（`docs/superpowers/specs/2026-09-21-autonomous-course-design-design.md`）：
+
+- **最小输入**：一句自然语言课程意图（`seed`）。课程重点、学习顺序、题型与复习规则全部由
+  AI 推导并标注来源与置信度；没有前置问卷。
+- **Contract 审阅暂停点**：AI 先生成课程设计草稿（`LearningDesignContract`，含互动节奏
+  `interactionPolicy` 与掌握/复习规则 `masteryPolicy`），用户在摘要页「接受课程设计」或用
+  一句话修改（重新推导为新草稿修订）；确认后生成正式大纲。
+- **未确认 Contract 不产生正式 Version 快照**：Version 生成要求当前大纲修订绑定**仍为当前
+  生效**的已批准 Contract revision（`contractRevisionId` 贯穿大纲激活包与快照 manifest）。
+  用户批准新 Contract 后，旧大纲上的版本生成会被拒绝（`CONTRACT_NOT_APPROVED`），需从新
+  Contract 重新生成大纲。
+- **旧 `userBrief` 兼容**：`POST /api/authoring/syllabus/generate` 保留为兼容 shim——生成
+  provisional 大纲草稿（provider 可用时附带未批准的 Contract 草稿），不批准、不激活、不产
+  生快照；新 UI 走显式 Contract 流程（`/api/authoring/contract/generate` → `approve` →
+  `courses/:id/syllabus/generate`）。
+- **真实 provider 失败语义**：Contract/大纲/版本生成在 provider 未配置时返回
+  `503 AI_UNAVAILABLE`，AI 输出未通过确定性质量门时受控失败，绝不静默回落模板内容。
+
 ## AI 运行时（S-A/S-B）
 
 ### 环境变量（AI provider）
@@ -119,7 +139,7 @@ sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; fo
 | `LEARNING_STUDIO_AI_API_KEY` | 可选；默认以 `Authorization: Bearer` 发送 |
 | `LEARNING_STUDIO_AI_AUTH_HEADER=api-key` | Dots 等 provider 使用 `api-key: <key>` 时设置；省略则使用 Bearer |
 | `LEARNING_STUDIO_AI_TIMEOUT_MS` | 可选；默认 30000 |
-| `LEARNING_STUDIO_OUTLINE_GENERATOR=fake` / `LEARNING_STUDIO_VERSION_GENERATOR=fake` | 显式开发离线模式（确定性 Fake）；测试经 `buildServer` 注入同等效果 |
+| `LEARNING_STUDIO_OUTLINE_GENERATOR=fake` / `LEARNING_STUDIO_VERSION_GENERATOR=fake` / `LEARNING_STUDIO_CONTRACT_GENERATOR=fake` | 显式开发离线模式（确定性 Fake）；测试经 `buildServer` 注入同等效果 |
 
 ### 大纲/版本生成的 AI 请求计量（Generic Learning Design Contract，2026-09-14）
 

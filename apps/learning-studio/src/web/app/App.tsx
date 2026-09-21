@@ -6,6 +6,7 @@ import { CourseDetailPage } from "../pages/CourseDetailPage.js";
 import { CourseMapEditorPage } from "../pages/CourseMapEditorPage.js";
 import { CreateCourseWizardPage } from "../pages/CreateCourseWizardPage.js";
 import { LegacyLessonPage } from "../pages/LegacyLessonPage.js";
+import { CourseContractPage } from "../pages/CourseContractPage.js";
 import { NlSyllabusCreatePage } from "../pages/NlSyllabusCreatePage.js";
 import { SyllabusCoursePage } from "../pages/SyllabusCoursePage.js";
 import { VersionLearningPage } from "../pages/VersionLearningPage.js";
@@ -36,7 +37,7 @@ export function App() {
             <NavLink to="/learn/courses">课程</NavLink>
             <p className="side-nav-group">制作</p>
             <NavLink to="/author/courses">课程库</NavLink>
-            <NavLink to="/author/syllabus/new">用 AI 创建大纲</NavLink>
+            <NavLink to="/author/syllabus/new">用 AI 创建课程</NavLink>
           </nav>
           <main className="content" id="main-content">
             <Routes>
@@ -48,6 +49,7 @@ export function App() {
               <Route path="/author/courses" element={<AuthoringCoursesPage />} />
               <Route path="/author/courses/new" element={<CreateCourseWizardPage />} />
               <Route path="/author/syllabus/new" element={<NlSyllabusCreatePage />} />
+              <Route path="/author/contract/:courseId" element={<CourseContractPage />} />
               <Route path="/author/syllabus/:courseId" element={<SyllabusCoursePage />} />
               <Route path="/author/courses/:courseId/map" element={<CourseMapEditorPage />} />
               <Route path="/author/revisions" element={<AuthorRevisionsPage />} />

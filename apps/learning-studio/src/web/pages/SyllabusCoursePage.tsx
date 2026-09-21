@@ -385,7 +385,7 @@ export function SyllabusCoursePage() {
           <p className="muted">没有可审阅或已激活的大纲。</p>
           <p>
             <Link className="button" to="/author/syllabus/new">
-              用 AI 创建大纲
+              用 AI 创建课程
             </Link>
           </p>
         </div>

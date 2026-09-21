@@ -1,6 +1,8 @@
 import type {
   ActivateSyllabusResult,
   AiCourseSummaryRow,
+  ApprovedContractDTO,
+  ContractDraftDTO,
   GenerateOutlineResult,
   SyllabusCourseOverviewDTO
 } from "../../shared/syllabus-contracts.js";
@@ -26,6 +28,13 @@ function idempotencyHeaders(key: string): Record<string, string> {
 
 export interface SyllabusClient {
   generate(userBrief: string, idempotencyKey: string): Promise<GenerateOutlineResult>;
+  /** 自主课程设计（spec 2026-09-21 §7）：一句 seed → Contract Draft（唯一必填输入）。 */
+  generateContract(seed: string, idempotencyKey: string): Promise<{ courseId: string; contractDraft: ContractDraftDTO }>;
+  getContract(courseId: string): Promise<ContractDraftDTO | ApprovedContractDTO>;
+  reviseContract(courseId: string, feedback: string, expectedDraftRevision: number, idempotencyKey: string): Promise<ContractDraftDTO>;
+  approveContract(courseId: string, expectedDraftRevision: number, idempotencyKey: string): Promise<ApprovedContractDTO>;
+  /** 正式大纲生成：只消费已批准 Contract。 */
+  generateOutlineFromContract(courseId: string, contractRevisionId: string, idempotencyKey: string): Promise<GenerateOutlineResult>;
   getOverview(courseId: string): Promise<SyllabusCourseOverviewDTO>;
   /** 微调也走 Idempotency-Key（spec §14.3）：key 由页面绑定「意图签名」（同反馈重试复用、变更换新）。 */
   fineTune(courseId: string, feedback: string, expectedDraftRevision: number, idempotencyKey: string): Promise<SyllabusCourseOverviewDTO>;
@@ -38,6 +47,15 @@ export function createSyllabusClient(): SyllabusClient {
   return {
     generate: (userBrief, key) =>
       request(`/api/authoring/syllabus/generate`, { method: "POST", headers: idempotencyHeaders(key), body: JSON.stringify({ userBrief }) }),
+    generateContract: (seed, key) =>
+      request(`/api/authoring/contract/generate`, { method: "POST", headers: idempotencyHeaders(key), body: JSON.stringify({ seed }) }),
+    getContract: (courseId) => request(`/api/authoring/courses/${esc(courseId)}/contract`),
+    reviseContract: (courseId, feedback, expectedDraftRevision, key) =>
+      request(`/api/authoring/courses/${esc(courseId)}/contract`, { method: "PUT", headers: idempotencyHeaders(key), body: JSON.stringify({ feedback, expectedDraftRevision }) }),
+    approveContract: (courseId, expectedDraftRevision, key) =>
+      request(`/api/authoring/courses/${esc(courseId)}/contract/approve`, { method: "POST", headers: idempotencyHeaders(key), body: JSON.stringify({ expectedDraftRevision }) }),
+    generateOutlineFromContract: (courseId, contractRevisionId, key) =>
+      request(`/api/authoring/courses/${esc(courseId)}/syllabus/generate`, { method: "POST", headers: idempotencyHeaders(key), body: JSON.stringify({ contractRevisionId }) }),
     getOverview: (courseId) => request(`/api/authoring/courses/${esc(courseId)}/syllabus`),
     fineTune: (courseId, feedback, expectedDraftRevision, key) =>
       request(`/api/authoring/courses/${esc(courseId)}/syllabus`, { method: "PUT", headers: idempotencyHeaders(key), body: JSON.stringify({ feedback, expectedDraftRevision }) }),

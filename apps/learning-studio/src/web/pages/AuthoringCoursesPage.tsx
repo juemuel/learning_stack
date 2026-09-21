@@ -80,9 +80,9 @@ export function AuthoringCoursesPage({ client: clientProp, syllabusClient: sylla
   return (
     <section>
       <h1>课程库</h1>
-      <p className="page-meta">用自然语言让 AI 生成课程大纲；旧课程只读保留。普通用户新建入口：用 AI 创建大纲。</p>
+      <p className="page-meta">用一句自然语言让 AI 创建课程（先推导课程设计，确认后生成大纲）；旧课程只读保留。</p>
       <p>
-        <Link className="button" to="/author/syllabus/new">用 AI 创建大纲</Link>
+        <Link className="button" to="/author/syllabus/new">用 AI 创建课程</Link>
       </p>
 
       <h2>AI 课程</h2>

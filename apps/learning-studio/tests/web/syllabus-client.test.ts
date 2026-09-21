@@ -70,3 +70,43 @@ describe("syllabus client", () => {
     vi.unstubAllGlobals();
   });
 });
+
+describe("syllabus client：Contract 流程方法（Task 6）", () => {
+  it("generateContract POST /api/authoring/contract/generate，body 只含 seed", async () => {
+    const fetchMock = vi.fn(async () => jsonResponse({ courseId: "c1", contractDraft: { status: "draft" } }, 201));
+    vi.stubGlobal("fetch", fetchMock);
+    const client = createSyllabusClient();
+    await client.generateContract("创建一门课程", "k-1");
+    const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe("/api/authoring/contract/generate");
+    expect(init.method).toBe("POST");
+    expect((init.headers as Record<string, string>)["Idempotency-Key"]).toBe("k-1");
+    expect(JSON.parse(init.body as string)).toEqual({ seed: "创建一门课程" });
+    vi.unstubAllGlobals();
+  });
+
+  it("reviseContract PUT / contract/approve POST / 大纲正式生成 POST 携带 contractRevisionId", async () => {
+    const fetchMock = vi.fn(async () => jsonResponse({ status: "draft" }));
+    vi.stubGlobal("fetch", fetchMock);
+    const client = createSyllabusClient();
+    await client.getContract("cABC");
+    await client.reviseContract("cABC", "把固定收益提前", 0, "k-2");
+    await client.approveContract("cABC", 0, "k-3");
+    await client.generateOutlineFromContract("cABC", "ctr-0123456789abcdef", "k-4");
+
+    const [ getUrl ] = fetchMock.mock.calls[0] as unknown as [string];
+    expect(getUrl).toBe("/api/authoring/courses/cABC/contract");
+    const [ putUrl, putInit ] = fetchMock.mock.calls[1] as unknown as [string, RequestInit];
+    expect(putUrl).toBe("/api/authoring/courses/cABC/contract");
+    expect(putInit.method).toBe("PUT");
+    expect(JSON.parse(putInit.body as string)).toEqual({ feedback: "把固定收益提前", expectedDraftRevision: 0 });
+    const [ approveUrl, approveInit ] = fetchMock.mock.calls[2] as unknown as [string, RequestInit];
+    expect(approveUrl).toBe("/api/authoring/courses/cABC/contract/approve");
+    expect(approveInit.method).toBe("POST");
+    const [ outlineUrl, outlineInit ] = fetchMock.mock.calls[3] as unknown as [string, RequestInit];
+    expect(outlineUrl).toBe("/api/authoring/courses/cABC/syllabus/generate");
+    expect(outlineInit.method).toBe("POST");
+    expect(JSON.parse(outlineInit.body as string)).toEqual({ contractRevisionId: "ctr-0123456789abcdef" });
+    vi.unstubAllGlobals();
+  });
+});

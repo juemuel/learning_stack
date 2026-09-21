@@ -199,13 +199,13 @@ describe("Learning Studio workspace shell", () => {
     const navLinks = Array.from(sideNav.querySelectorAll("a"));
     const navHrefs = navLinks.map((link) => link.getAttribute("href"));
     expect(navHrefs).toEqual(["/learn/courses", "/author/courses", "/author/syllabus/new"]);
-    expect(navLinks.map((link) => link.textContent)).toEqual(["课程", "课程库", "用 AI 创建大纲"]);
+    expect(navLinks.map((link) => link.textContent)).toEqual(["课程", "课程库", "用 AI 创建课程"]);
     expect(sideNav.textContent).not.toContain("发布记录");
     expect(sideNav.textContent).not.toContain("内部诊断");
     expect(sideNav.textContent).not.toContain("AI 任务");
 
     // S-13 / W2：主 CTA 指向 NL 页；空态文案出现
-    const aiLinks = screen.getAllByRole("link", { name: "用 AI 创建大纲" });
+    const aiLinks = screen.getAllByRole("link", { name: "用 AI 创建课程" });
     expect(aiLinks.length).toBeGreaterThanOrEqual(2); // 侧栏 + 库页主 CTA
     for (const link of aiLinks) {
       expect(link).toHaveAttribute("href", "/author/syllabus/new");
