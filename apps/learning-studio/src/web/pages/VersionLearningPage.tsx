@@ -326,6 +326,9 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
   if (phase.kind === "booting") {
     return (
       <section className="version-learning">
+      <Link to={`/learn/courses/${courseId}`} className="back-link">
+        ← 返回课程总览
+      </Link>
         <p className="muted" role="status">正在加载…</p>
       </section>
     );
@@ -334,6 +337,9 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
   if (phase.kind === "generating") {
     return (
       <section className="version-learning">
+      <Link to={`/learn/courses/${courseId}`} className="back-link">
+        ← 返回课程总览
+      </Link>
         <h1>正在生成 {blueprintId}…</h1>
         <p className="muted" role="status">
           AI 正在为这一版本生成全部学习内容，通常需要几十秒。生成完成后将自动进入学习。
@@ -345,6 +351,9 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
   if (phase.kind === "error") {
     return (
       <section className="version-learning">
+      <Link to={`/learn/courses/${courseId}`} className="back-link">
+        ← 返回课程总览
+      </Link>
         <h1>开始学习</h1>
         <div className="error-panel" role="alert">
           <span>
@@ -368,6 +377,9 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
   if (phase.kind === "done") {
     return (
       <section className="version-learning">
+      <Link to={`/learn/courses/${courseId}`} className="back-link">
+        ← 返回课程总览
+      </Link>
         <h1>版本完成 🎉</h1>
         <p className="page-meta">
           {blueprintId} 已全部达成。主线立即解锁下一版本；错题与到期复习已就绪。
@@ -404,6 +416,9 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
 
   return (
     <section className="version-learning">
+      <Link to={`/learn/courses/${courseId}`} className="back-link">
+        ← 返回课程总览
+      </Link>
       <h1>{blueprintId} · 学习中</h1>
       <p className="page-meta">
         进度：{completedCount}/{learningView.activities.length} 个活动已完成
