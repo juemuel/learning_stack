@@ -86,16 +86,16 @@ export function CourseCatalogPage({
           <h2>AI 课程</h2>
           <ul className="course-list">
             {aiCourses.map((row) => {
-              const href =
-                row.state === "draft"
-                  ? `/author/syllabus/${row.courseId}`
-                  : learnEntryHref(row.courseId, entryStatuses[row.courseId]);
+              // 总览优先：课程卡进入版本总览页（/learn/courses/:id），
+              // 由用户从清单选择版本；草稿仍直达大纲审阅页。
+              const href = row.state === "draft" ? `/author/syllabus/${row.courseId}` : `/learn/courses/${row.courseId}`;
+              const entry = learnEntryHref(row.courseId, entryStatuses[row.courseId]);
               const meta =
                 row.state === "draft"
                   ? "大纲草稿中 · 前往审阅"
-                  : href !== null
-                    ? "开始 / 继续学习"
-                    : "主线已全部完成";
+                  : entry !== null
+                    ? `下一步：${entry.split("/").pop()} · 查看版本总览`
+                    : "主线已全部完成 · 查看版本总览";
               const card = (
                 <>
                   <span className="course-title">{row.title}</span>
@@ -104,15 +104,9 @@ export function CourseCatalogPage({
               );
               return (
                 <li key={row.courseId}>
-                  {href !== null ? (
-                    <Link to={href} className="course-card-link">
-                      {card}
-                    </Link>
-                  ) : (
-                    <div className="course-card-link course-card-static" aria-disabled="true">
-                      {card}
-                    </div>
-                  )}
+                  <Link to={href} className="course-card-link">
+                    {card}
+                  </Link>
                 </li>
               );
             })}

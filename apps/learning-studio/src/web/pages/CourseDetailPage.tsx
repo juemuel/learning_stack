@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { createCatalogClient, type CatalogClient } from "../api/catalog-client.js";
+import { createLearningClient, type LearningClient, type VersionStatus } from "../api/learning-client.js";
 import { statusLabel } from "../status.js";
 import { Collapse } from "../ui/Collapse.js";
 import type { CourseSummary, ImportWarning } from "../../shared/api-contracts.js";
@@ -8,10 +9,20 @@ import type { CourseSummary, ImportWarning } from "../../shared/api-contracts.js
 type DetailState =
   | { phase: "loading" }
   | { phase: "error"; message: string }
-  | { phase: "ready"; course: CourseSummary; warnings: ImportWarning[] };
+  | { phase: "ready"; course: CourseSummary; warnings: ImportWarning[] }
+  /** AI 课程（kind:"new"）：不在 data/ 目录里，走学习客户端的版本状态与大纲标题。 */
+  | { phase: "ai-ready"; title: string; versions: VersionStatus[] };
+
+/** AI 版本状态 → 徽章文案（legacy statusLabel 体系之外的三态）。 */
+function aiVersionBadge(version: VersionStatus): { label: string; status: string } {
+  if (version.completed) return { label: "已完成", status: "mastered" };
+  if (version.hasSnapshot) return { label: "已生成 · 可学习", status: "in-progress" };
+  return { label: "未生成", status: "not-started" };
+}
 
 export function CourseDetailPage({ client: clientProp }: { client?: CatalogClient }) {
   const [client] = useState<CatalogClient>(() => clientProp ?? createCatalogClient());
+  const [learning] = useState<LearningClient>(() => createLearningClient());
   const { courseId } = useParams<{ courseId: string }>();
   const [state, setState] = useState<DetailState>({ phase: "loading" });
 
@@ -24,16 +35,25 @@ export function CourseDetailPage({ client: clientProp }: { client?: CatalogClien
         .then((result) => {
           if (!cancelled) setState({ phase: "ready", ...result });
         })
-        .catch((error: unknown) => {
-          if (!cancelled) {
-            setState({ phase: "error", message: error instanceof Error ? error.message : "未知错误" });
+        .catch(async () => {
+          // 不在只读目录 → 尝试 AI 课程（大纲标题 + 逐版本状态）
+          try {
+            const [statuses, outline] = await Promise.all([
+              learning.versionStatuses(courseId),
+              learning.getOutlineView(courseId)
+            ]);
+            if (!cancelled) {
+              setState({ phase: "ai-ready", title: outline.title || courseId, versions: statuses.versions });
+            }
+          } catch {
+            if (!cancelled) setState({ phase: "error", message: "课程不存在或不可读" });
           }
         });
     }
     return () => {
       cancelled = true;
     };
-  }, [client, courseId]);
+  }, [client, learning, courseId]);
 
   return (
     <section>
@@ -47,6 +67,39 @@ export function CourseDetailPage({ client: clientProp }: { client?: CatalogClien
         <div className="error-panel" role="alert">
           <span>无法加载课程详情：{state.message}</span>
         </div>
+      )}
+
+      {state.phase === "ai-ready" && (
+        <>
+          <h1>{state.title}</h1>
+          <p className="detail-status-line">
+            <span className="detail-meta-inline">
+              共 {state.versions.length} 个版本 · 已完成 {state.versions.filter((v) => v.completed).length} 个 · 已生成{" "}
+              {state.versions.filter((v) => v.hasSnapshot).length} 个
+            </span>
+          </p>
+
+          <section aria-labelledby="learnable-heading">
+            <h2 id="learnable-heading">版本路线</h2>
+            <p className="muted">点击版本进入学习页；未生成的版本会在进入时自动生成内容。</p>
+            <ol className="version-list">
+              {state.versions.map((version) => {
+                const badge = aiVersionBadge(version);
+                return (
+                  <li key={version.blueprintId} className="version-row">
+                    <span className="version-id">{version.blueprintId}</span>
+                    <Link to={`/learn/courses/${courseId}/versions/${version.blueprintId}`} className="version-title">
+                      {version.title}
+                    </Link>
+                    <span className="status-badge" data-status={badge.status}>
+                      {badge.label}
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        </>
       )}
 
       {state.phase === "ready" && (

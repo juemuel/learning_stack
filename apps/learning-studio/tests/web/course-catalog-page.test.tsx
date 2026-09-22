@@ -118,17 +118,17 @@ describe("learning catalog AI course links（S-B 修复：入口分流）", () =
     expect(screen.getByRole("heading", { level: 1, name: "CFA Level 2 课程大纲" })).toBeInTheDocument();
   });
 
-  it("activated 课程链接到第一个未完成版本的版本学习页", async () => {
+  it("activated 课程链接到课程总览页（版本清单入口），meta 提示下一步版本", async () => {
     await renderCatalog(fetchMockFor({ ai: [ACTIVATED_ROW] }));
 
     const link = await screen.findByRole("link", { name: /区块链导论/ });
-    expect(link).toHaveAttribute("href", `/learn/courses/${ACTIVATED_ROW.courseId}/versions/v2`);
+    expect(link).toHaveAttribute("href", `/learn/courses/${ACTIVATED_ROW.courseId}`);
     await waitFor(() => {
-      expect(screen.getByText("开始 / 继续学习")).toBeInTheDocument();
+      expect(screen.getByText("下一步：v2 · 查看版本总览")).toBeInTheDocument();
     });
   });
 
-  it("全部版本已完成 → 行不可点击，显示完成态", async () => {
+  it("全部版本已完成 → 仍可进入总览页，meta 显示完成态", async () => {
     const allCompleted = {
       courseId: ACTIVATED_ROW.courseId,
       syllabusRevisionId: "syl-live-1",
@@ -136,8 +136,11 @@ describe("learning catalog AI course links（S-B 修复：入口分流）", () =
     };
     await renderCatalog(fetchMockFor({ ai: [ACTIVATED_ROW], versionStatuses: allCompleted }));
 
-    expect(await screen.findByText("区块链导论")).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: /区块链导论/ })).not.toBeInTheDocument();
-    expect(screen.getByText("主线已全部完成")).toBeInTheDocument();
+    expect(await screen.findByText("主线已全部完成 · 查看版本总览")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /区块链导论/ })).toHaveAttribute(
+      "href",
+      `/learn/courses/${ACTIVATED_ROW.courseId}`
+    );
+    // 完成态体现在 meta 文案中（上方已断言「主线已全部完成 · 查看版本总览」）
   });
 });
