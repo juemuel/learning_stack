@@ -1,7 +1,7 @@
 # Review Track（S-D）设计规范：复习分轨
 
 日期：2026-09-15（修订 2，2026-09-15：纳入收口评审意见——标记先行 + 启动恢复、锁纪律、结果映射、三项裁定）
-状态：**修订 2 待设计审批**（批准后按 plans/2026-09-15-review-track-plan.md 开工）
+状态：**实现完成**（修订 2 已批准；2026-09-21 按 plans/2026-09-15-review-track-plan.md 全部落地，含执行前计划校对 452ae2f2 与任务提交 49375dce…d51ca11d；验收 tests/acceptance/slice-sd.test.ts 全绿，真实 provider 复习场景为可选 manual 用例）
 前置规范：[2026-09-03-learning-studio-ai-first-version-runtime-design.md](./2026-09-03-learning-studio-ai-first-version-runtime-design.md)（本规范细化其 §8.4/§8.5，不改变其任何裁定）
 实施计划：[2026-09-15-review-track-plan.md](../plans/2026-09-15-review-track-plan.md)
 

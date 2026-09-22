@@ -1,5 +1,7 @@
 # Review Track（S-D）Implementation Plan
 
+> **状态（2026-09-23 收口确认）：已完成。** Task 1–7 全部落地（执行前计划校对 452ae2f2；任务提交 49375dce…d51ca11d）；验收 `tests/acceptance/slice-sd.test.ts` 与全量回归通过，详见 spec 状态行。
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** 按 [2026-09-15-review-track-design.md](../specs/2026-09-15-review-track-design.md)（2026-09-15 修订版，批准基线）交付复习分轨：Version 完成生成复习任务（标记先行 + 启动恢复补齐）→ 复习 API → 错题/闭卷回忆 UI → mastered/needs-review → 确定性调度；与主线完全解耦。

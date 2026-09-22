@@ -2,13 +2,13 @@
 
 计划：[2026-09-22-activity-teaching-page-plan.md](../plans/2026-09-22-activity-teaching-page-plan.md)  
 设计：[2026-09-22-activity-teaching-page-design.md](../specs/2026-09-22-activity-teaching-page-design.md)  
-状态：`in-progress`（Task 0 done，基线全绿）
+状态：`in-progress`（Task 0–2 done，暂停点①已关闭；Task 3/4 待排期）
 
 | Task | 内容 | 状态 | Commit | 验证 | 风险/备注 |
 |---|---|---|---|---|---|
 | 0 | 计划落盘 + 基线回归 | done | docs: activity teaching page plan and progress scaffold | `pnpm test`（528 passed / 5 skipped） | 基线全绿 |
 | 1 | Activity 轨道与单 Activity 退化 | done | feat: activity rail and single-activity layout in version learning page | `pnpm test`（530 passed）+ `pnpm typecheck` | 执行裁定：移动端为 CSS 横滑条而非 Collapse（见记录） |
-| 2 | 锚点题就地渲染 | done | feat: render anchored question bindings inline after their blocks | `pnpm test`（532 passed）+ `pnpm typecheck` | 暂停点①：视觉验收待用户走查 |
+| 2 | 锚点题就地渲染 | done | feat: render anchored question bindings inline after their blocks | `pnpm test`（532 passed）+ `pnpm typecheck` | 暂停点①已关闭：2026-09-23 实测验收通过（布局错位、已完成活动堆叠两轮修复，见执行记录） |
 | 3 | AI 增强判定（aiEnhanceFeedback） | not-started | — | — | 暂停点②：降级/隐私/锁语义复核 |
 | 4 | judgedBy 标注 + 提示词引导 + 收尾 | not-started | — | — | 暂停点③：最终回归收口 |
 
@@ -22,3 +22,4 @@
 - 2026-09-23 暂停点① 验收修复：用户实测发现完成 01 进入 02 后布局错位——活动 div 是 grid 直接子元素，双活动时第二个活动被自动布局进左栏（rail 下方）。修复：活动区 + allCompleted 包进单一 .version-learning-content 列（min-width:0），grid 恢复为恰好两列两子元素。jsdom 测试无法捕捉纯布局回归（无渲染布局），记为已知盲区。
 - 2026-09-23 暂停点① 验收修复 2：用户指出推进到 04 时 01–03 已完成活动全文堆叠，当前活动被推深。裁定（验收中产品决策）：已完成活动默认折叠为标题行（h2 + 「展开回看/收起回看」按钮），展开仅显示内容块（题目不回放，现状口径）；轨道 ✓ 点击 = 展开该活动 + 滚动定位。React Hooks 顺序违规一次（useState 误置于早退分支后），已提升至组件顶部。
 - 2026-09-23 v2 生成链修复（fix: reuse failed jobs on trigger, windows-safe rename）：用户报 v2 生成循环失败。三因叠加并逐层修复——①学习页自动启动流在「同身份已有 failed Job」的 409 下拿不到 jobId，重试按钮退化为再触发→再 409 死循环 → trigger 改为一律返回既有 Job（202，含 failed；页面轮询见真实 errorCode、重试按钮携带 jobId 走专用 retry），新增回归测试；②attempt 2 过 schema 后倒质量门（requiredSections「概念讲解」未逐字覆盖）→ 版本生成器自检清单增加「必备板块以 heading 逐字出现」规则（attempt 3 实证 AI 生成+质量门已通过）；③attempt 3 落盘时 Windows EPERM（Defender/索引器短暂持锁致目录 rename 被拒）→ fs-utils 新增 renameWithRetry（EPERM/EACCES/EBUSY/ENOTEMPTY 5 次退避重试），contract/syllabus/version 三 store 的不可变包落盘统一接入。attempt 4 成功（snap-e575a9f908204076）。全量 533 passed。
+- 2026-09-23 收口确认（暂停点① 关闭）：用户实测验收通过——轨道/锚点题/已完成活动折叠三条路径走查无新问题。全量回归 `pnpm test`（533 passed / 5 skipped，跳过 = 手动 real-provider 用例）+ `pnpm typecheck` + `pnpm build` 全绿；工作区干净（HEAD f92ff341）。同窗口顺带收口 S-D 文档状态：spec「修订 2 待设计审批」→「实现完成」、plan 头部补完成标记。批次维持 in-progress：Task 3（AI 增强判定，暂停点②）与 Task 4（judgedBy 标注 + 提示词引导 + 收尾，暂停点③）待排期，开工前需按惯例复核暂停点②的降级/隐私/锁语义。
