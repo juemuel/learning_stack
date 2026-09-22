@@ -72,7 +72,10 @@ Question 的公共字段（所有题型必填）：{ "id", "prompt", "feedback":
    content-read / review-checkpoint。
 2. 判定题必须带可判定的正确答案（single-choice 正确项 id / multiple-choice 全部正确项 /
    short-answer accepted.values 至少一个），且反馈文案完整。
-3. 只输出一个 JSON 对象（无围栏、无解释文字），结构严格遵循上述字段定义。
+3. teachingNorms.requiredContentSections（= 契约 contentPolicy.requiredSections）的每个
+   板块名，都必须在本版 contentBlocks 中以可识别的 heading 块逐字出现——缺任何一个
+   都会被确定性质量门整体拒绝。
+4. 只输出一个 JSON 对象（无围栏、无解释文字），结构严格遵循上述字段定义。
 
 summaryForNextVersion：30-200 字，回顾本版达成的能力证据（对应契约 competencyGoal 与
 本版 expectedEvidence），供下一版本衔接；不要只复述标题。`;

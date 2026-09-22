@@ -7,7 +7,7 @@ import type {
   ContractRevisionContent,
   ContractRevisionManifest
 } from "../../shared/syllabus-contracts.js";
-import { atomicWriteJson, readJson, sha256Hex } from "../authoring/fs-utils.js";
+import { atomicWriteJson, readJson, sha256Hex, renameWithRetry} from "../authoring/fs-utils.js";
 import {
   contractApproveStampSchema,
   contractCurrentPointerSchema,
@@ -177,7 +177,7 @@ export class ContractStore {
       throw new Error(`contract revision package verification failed: ${revisionId}`);
     }
 
-    await rename(tempDir, join(this.contractDir(courseId), revisionId)); // 原子可见；已存在 → 不可变失败
+    await renameWithRetry(tempDir, join(this.contractDir(courseId), revisionId)); // 原子可见；已存在 → 不可变失败
     return manifest;
   }
 

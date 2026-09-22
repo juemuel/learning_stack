@@ -14,7 +14,7 @@ import {
   type VersionSnapshotValidation
 } from "../../shared/version-contracts.js";
 import { CONTRACT_REVISION_ID_RE, SYLLABUS_REVISION_ID_RE } from "../../shared/version-contracts.js";
-import { atomicWriteJson, readJson, sha256Hex } from "../authoring/fs-utils.js";
+import { atomicWriteJson, readJson, sha256Hex, renameWithRetry} from "../authoring/fs-utils.js";
 import { newSnapshotId } from "./ids.js";
 
 const TEMP_DIR_PREFIX = ".generating-";
@@ -246,7 +246,7 @@ export class VersionStore {
       throw new Error(`snapshot package verification failed: ${courseId}/${syllabusRevisionId}/${blueprintId}`);
     }
 
-    await rename(tempDir, join(targetDir, rereadManifest.data.metadata.snapshotId)); // 原子可见
+    await renameWithRetry(tempDir, join(targetDir, rereadManifest.data.metadata.snapshotId)); // 原子可见
     return rereadManifest.data;
   }
 

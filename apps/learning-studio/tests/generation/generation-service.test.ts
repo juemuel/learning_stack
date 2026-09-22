@@ -551,3 +551,26 @@ describe("GenerationService（Task 5：Contract revision 溯源与一致性）",
     expect(blueprints).toEqual([]);
   });
 });
+
+describe("trigger 对既有失败 Job 的语义（2026-09-23 学习页启动流修复）", () => {
+  it("同身份存在 failed Job → 返回该 Job（202 语义），不再 409——页面轮询见失败并可用 retry", async () => {
+    const failing = new (class extends FakeVersionGenerator {
+      async generate(): Promise<never> {
+        throw new (await import("../../src/modules/ai/ai-gateway.js")).AIGatewayError("INVALID_RESPONSE", "坏输出");
+      }
+    })();
+    const h = await makeHarness({ generator: failing });
+    const first = await h.service.trigger(h.courseId, "v1", "reuse-fail-1");
+    if (first.outcome !== "job") throw new Error("expected job");
+    await waitFor(async () => (await jobStatus(h, first.job.jobId)) === "failed");
+
+    // 新 key 触发同身份 → 返回既有 failed Job（而非 409）
+    const second = await h.service.trigger(h.courseId, "v1", "reuse-fail-2");
+    expect(second.outcome).toBe("job");
+    if (second.outcome === "job") expect(second.job.jobId).toBe(first.job.jobId);
+
+    // 专用 retry 仍可恢复原 Job（attempt+1）
+    const retried = await h.service.retry(first.job.jobId, "reuse-fail-3");
+    expect(retried.jobId).toBe(first.job.jobId);
+  });
+});

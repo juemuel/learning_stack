@@ -97,10 +97,11 @@ export class GenerationService {
       // ③ 同身份已有 Job：在途 → 复用（后到者返回在途 Job，spec §9.5#8）；终态 → 指向 retry
       const existing = await this.deps.jobs.findByBusinessIdentity(courseId, syllabusRevisionId, blueprintId);
       if (existing !== null) {
-        if (existing.status === "queued" || existing.status === "running") {
-          return { outcome: "job", job: existing } as TriggerResult;
-        }
-        throw new AuthoringError(409, "GENERATION_IN_PROGRESS", "该版本已有生成 Job；失败请走 retry，成功请读取快照");
+        // 同身份已有 Job：一律返回该 Job（202）——在途 → 页面轮询等待；
+        // 已失败/recovery-required → 页面进入轮询后展示真实 errorCode，重试按钮
+        // 携带 jobId 走专用 retry 端点。不再对失败 Job 抛 409（学习页自动启动流
+        // 在 409 下拿不到 jobId，会陷入「再触发 → 再 409」死循环，2026-09-23 实测）。
+        return { outcome: "job", job: existing } as TriggerResult;
       }
 
       if (this.deps.generator === null) {

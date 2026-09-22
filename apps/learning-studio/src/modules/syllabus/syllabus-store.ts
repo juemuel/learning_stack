@@ -10,7 +10,7 @@ import type {
   SyllabusManifest,
   SyllabusRevisionContent
 } from "../../shared/syllabus-contracts.js";
-import { atomicWriteJson, readJson, sha256Hex } from "../authoring/fs-utils.js";
+import { atomicWriteJson, readJson, sha256Hex, renameWithRetry} from "../authoring/fs-utils.js";
 import {
   parseSyllabusDraft,
   parseSyllabusRevisionContent,
@@ -202,7 +202,7 @@ export class SyllabusStore {
       throw new Error(`revision package verification failed: ${revisionId}`);
     }
 
-    await rename(tempDir, join(courseDir, revisionId)); // 原子可见；目标已存在时失败 → 不可变
+    await renameWithRetry(tempDir, join(courseDir, revisionId)); // 原子可见；目标已存在时失败 → 不可变
     return manifest;
   }
 
