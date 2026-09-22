@@ -153,6 +153,59 @@ function ContentBlockView({ block }: { block: ContentBlock }) {
  * Activity 流（服务端判定答题、断点恢复）→ 全部达标 → 完成版本 → 解锁下一版本。
  * 判定载荷（正确答案/反馈原文库）只经服务端；页面仅持脱敏视图。
  */
+/**
+ * 学习步骤轨道（design 2026-09-22 §4.1）：多 Activity 版本的全局路径导航。
+ * 三态：已完成 ✓（可点回看，滚动定位）/ 当前（高亮）/ 未解锁（仅标题，aria-disabled）。
+ */
+function ActivityRail({
+  activities,
+  progress,
+  currentActivityId
+}: {
+  activities: LearningViewDTO["activities"];
+  progress: LearningViewDTO["session"]["activityProgress"];
+  currentActivityId: string | null;
+}) {
+  return (
+    <nav className="version-learning-rail">
+      <ul aria-label="学习步骤">
+        {activities.map((activity) => {
+          const entry = progress.find((item) => item.activityId === activity.id);
+          const done = entry?.state === "completed";
+          const isCurrent = activity.id === currentActivityId;
+          if (done) {
+            return (
+              <li key={activity.id}>
+                <button
+                  type="button"
+                  className="rail-done"
+                  onClick={() => document.getElementById(activity.id)?.scrollIntoView({ behavior: "smooth" })}
+                >
+                  ✓ {activity.title}
+                </button>
+              </li>
+            );
+          }
+          if (isCurrent) {
+            return (
+              <li key={activity.id}>
+                <span className="rail-current">当前 · {activity.title}</span>
+              </li>
+            );
+          }
+          return (
+            <li key={activity.id}>
+              <span className="rail-locked" aria-disabled="true">
+                {activity.title}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
 /** Job 失败的可读原因（按真实 errorCode 映射；不再一律归为 AI 不可用）。 */
 function generationFailureMessage(job: { errorCode?: string }): string {
   switch (job.errorCode) {
@@ -435,15 +488,27 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
 
   const allCompleted = currentActivity === null;
 
+  const multiActivity = learningView.activities.length > 1;
+
   return (
     <section className="version-learning">
       <Link to={`/learn/courses/${courseId}`} className="back-link">
         ← 返回课程总览
       </Link>
       <h1>{blueprintId} · 学习中</h1>
-      <p className="page-meta">
-        进度：{completedCount}/{learningView.activities.length} 个活动已完成
-      </p>
+      {multiActivity && (
+        <p className="page-meta">
+          进度：{completedCount}/{learningView.activities.length} 个活动已完成
+        </p>
+      )}
+      <div className="version-learning-body">
+        {multiActivity && (
+          <ActivityRail
+            activities={learningView.activities}
+            progress={learningView.session.activityProgress}
+            currentActivityId={currentActivity?.id ?? null}
+          />
+        )}
 
       {learningView.activities.map((activity) => {
         const entry = learningView.session.activityProgress.find((item) => item.activityId === activity.id);
@@ -451,7 +516,7 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
         const isDone = entry?.state === "completed";
         if (!isCurrent && !isDone) return null;
         return (
-          <div key={activity.id} className="version-learning-activity">
+          <div key={activity.id} id={activity.id} className="version-learning-activity">
             <h2>
               {activity.title} <span className="muted">{activity.id}{isDone ? " · 已完成" : ""}</span>
             </h2>
@@ -525,6 +590,7 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
           </button>
         </div>
       )}
+      </div>
     </section>
   );
 }

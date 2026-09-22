@@ -7,35 +7,47 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { VersionLearningPage } from "../../src/web/pages/VersionLearningPage.js";
 
 /** 内存学习后端：按服务端语义的最小仿真（会话/判定/完成/生成 Job）。 */
-function makeBackend(options: { withSnapshot?: boolean; failGeneration?: boolean } = {}) {
+const defaultActivities = [
+  {
+    id: "v1-act-1",
+    title: "概念导入",
+    kind: "orientation",
+    purpose: "建立概念地基",
+    contentBlocks: [
+      { type: "heading", blockId: "b1", level: 1, text: "概念讲解" },
+      { type: "prose", blockId: "b2", paragraphs: ["五十音是日语的地基。"] }
+    ],
+    questionBindings: [],
+    completionRule: { type: "content-read" }
+  },
+  {
+    id: "v1-act-2",
+    title: "核心练习",
+    kind: "practice",
+    purpose: "检验掌握",
+    contentBlocks: [{ type: "prose", blockId: "b3", paragraphs: ["回答以下问题。"] }],
+    questionBindings: [
+      { bindingId: "v1-bind-1", questionId: "v1-q-1", placement: "activity-end", required: true, order: 0 },
+      { bindingId: "v1-bind-2", questionId: "v1-q-2", placement: "activity-end", required: true, order: 1 }
+    ],
+    completionRule: { type: "required-questions-correct" }
+  }
+];
+
+function makeBackend(
+  options: {
+    withSnapshot?: boolean;
+    failGeneration?: boolean;
+    /** 覆盖活动集（轨道/退化/锚点夹具）；缺省 = 既有两活动基线。 */
+    activitiesOverride?: typeof defaultActivities;
+    /** 会话创建时预设进度（activityId → state）。 */
+    initialProgress?: Record<string, string>;
+  } = {}
+) {
   let withSnapshot = options.withSnapshot ?? true;
   let failGeneration = options.failGeneration ?? false;
-  const activities = [
-    {
-      id: "v1-act-1",
-      title: "概念导入",
-      kind: "orientation",
-      purpose: "建立概念地基",
-      contentBlocks: [
-        { type: "heading", blockId: "b1", level: 1, text: "概念讲解" },
-        { type: "prose", blockId: "b2", paragraphs: ["五十音是日语的地基。"] }
-      ],
-      questionBindings: [],
-      completionRule: { type: "content-read" }
-    },
-    {
-      id: "v1-act-2",
-      title: "核心练习",
-      kind: "practice",
-      purpose: "检验掌握",
-      contentBlocks: [{ type: "prose", blockId: "b3", paragraphs: ["回答以下问题。"] }],
-      questionBindings: [
-        { bindingId: "v1-bind-1", questionId: "v1-q-1", placement: "activity-end", required: true, order: 0 },
-        { bindingId: "v1-bind-2", questionId: "v1-q-2", placement: "activity-end", required: true, order: 1 }
-      ],
-      completionRule: { type: "required-questions-correct" }
-    }
-  ];
+  const activities = (options.activitiesOverride ?? defaultActivities) as typeof defaultActivities;
+  const initialProgress = options.initialProgress ?? {};
   const questionsFull = [
     {
       id: "v1-q-1",
@@ -111,8 +123,8 @@ function makeBackend(options: { withSnapshot?: boolean; failGeneration?: boolean
       if (session !== null && session.endedAt === null) return json({ created: false, session });
       session = {
         sessionId: `sess-${Math.random().toString(16).slice(2, 18).padEnd(16, "0")}`,
-        lastActivityId: "v1-act-1",
-        activityProgress: activities.map((activity) => ({ activityId: activity.id, state: "not-started" })),
+        lastActivityId: activities.find((activity) => initialProgress[activity.id] !== "completed")?.id ?? activities[0]!.id,
+        activityProgress: activities.map((activity) => ({ activityId: activity.id, state: initialProgress[activity.id] ?? "not-started" })),
         attempts: [],
         startedAt: "2026-09-05T00:00:00.000Z",
         endedAt: null
@@ -284,5 +296,73 @@ describe("版本学习页（SB-12）", () => {
       { timeout: 3000 }
     );
     expect(screen.getByRole("heading", { name: /概念导入/ })).toBeInTheDocument();
+  });
+});
+
+describe("Activity 轨道与单 Activity 退化（Task 1）", () => {
+  afterEach(() => {
+    cleanup();
+    window.sessionStorage.clear();
+    vi.restoreAllMocks();
+  });
+
+  const fourActivities = [
+    ...defaultActivities.slice(0, 1),
+    {
+      id: "v1-act-2",
+      title: "词汇积累",
+      kind: "orientation",
+      purpose: "积累第一批词汇",
+      contentBlocks: [{ type: "prose", blockId: "b4", paragraphs: ["学习基础词汇。"] }],
+      questionBindings: [],
+      completionRule: { type: "content-read" }
+    },
+    { ...defaultActivities[1]!, id: "v1-act-3" },
+    {
+      id: "v1-act-4",
+      title: "拓展延伸",
+      kind: "practice",
+      purpose: "综合运用",
+      contentBlocks: [{ type: "prose", blockId: "b5", paragraphs: ["拓展内容。"] }],
+      questionBindings: [],
+      completionRule: { type: "content-read" }
+    }
+  ];
+
+  it("多活动版本渲染学习步骤轨道：已完成可回看、当前高亮、未解锁不可点", async () => {
+    const backend = makeBackend({
+      activitiesOverride: fourActivities as never,
+      initialProgress: { "v1-act-1": "completed", "v1-act-2": "completed" }
+    });
+    globalThis.fetch = vi.spyOn(globalThis, "fetch").mockImplementation(backend.handler) as unknown as typeof fetch;
+    renderPage();
+
+    const rail = await screen.findByRole("list", { name: /学习步骤/ });
+    expect(rail).toBeInTheDocument();
+    expect(screen.getByText(/进度：2\/4 个活动已完成/)).toBeInTheDocument();
+
+    // 已完成项 = 可点按钮（回看滚动）
+    expect(screen.getByRole("button", { name: /概念导入/ })).toBeEnabled();
+    expect(screen.getByRole("button", { name: /词汇积累/ })).toBeEnabled();
+
+    // 当前项高亮
+    expect(screen.getByText("当前 · 核心练习").className).toContain("rail-current");
+
+    // 未解锁项：非按钮、aria-disabled
+    expect(screen.queryByRole("button", { name: /拓展延伸/ })).not.toBeInTheDocument();
+    const locked = screen.getByText("拓展延伸");
+    expect(locked).toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("单活动版本：无轨道、无进度计数，内容直达且可完成", async () => {
+    const singleActivity = [defaultActivities[0]];
+    const backend = makeBackend({ activitiesOverride: singleActivity as never });
+    globalThis.fetch = vi.spyOn(globalThis, "fetch").mockImplementation(backend.handler) as unknown as typeof fetch;
+    renderPage();
+
+    expect(await screen.findByText("五十音是日语的地基。")).toBeInTheDocument();
+    expect(screen.queryByRole("list", { name: /学习步骤/ })).not.toBeInTheDocument();
+    expect(screen.queryByText(/个活动已完成/)).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "我已读完，继续" })).toBeInTheDocument();
   });
 });

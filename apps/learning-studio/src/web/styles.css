@@ -838,3 +838,83 @@ h2 {
   display: block;
   margin: 6px 0;
 }
+
+/* ---- 版本学习页：步骤轨道（2026-09-22 design §4.1）---- */
+.version-learning-body {
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.version-learning-rail {
+  position: sticky;
+  top: 16px;
+}
+
+.version-learning-rail ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.version-learning-rail li {
+  margin: 0;
+}
+
+.version-learning-rail button.rail-done {
+  all: unset;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border-radius: 6px;
+  color: var(--muted, #667);
+  font-size: 0.92rem;
+}
+
+.version-learning-rail button.rail-done:hover {
+  background: var(--hover-bg, #f0f1f5);
+  color: var(--text, inherit);
+}
+
+.version-learning-rail .rail-current {
+  display: block;
+  padding: 6px 8px;
+  border-left: 3px solid var(--accent, #345);
+  font-weight: 600;
+}
+
+.version-learning-rail .rail-locked {
+  display: block;
+  padding: 6px 8px;
+  color: var(--muted, #99a);
+}
+
+@media (max-width: 767.98px) {
+  .version-learning-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .version-learning-rail {
+    position: static;
+    overflow-x: auto;
+  }
+
+  .version-learning-rail ul {
+    flex-direction: row;
+    gap: 8px;
+    padding-bottom: 4px;
+  }
+
+  .version-learning-rail button.rail-done,
+  .version-learning-rail .rail-current,
+  .version-learning-rail .rail-locked {
+    white-space: nowrap;
+    padding: 4px 6px;
+  }
+}
