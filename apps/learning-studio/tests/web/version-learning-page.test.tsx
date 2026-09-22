@@ -259,8 +259,8 @@ describe("版本学习页（SB-12）", () => {
 
     await user.click(screen.getByRole("radio", { name: "清音与拗音" }));
     await user.click(submitButtons()[1]);
-    const markers = await screen.findAllByText(/本活动已完成/);
-    expect(markers.length).toBe(2);
+    const reviewToggles = await screen.findAllByRole("button", { name: "展开回看" });
+    expect(reviewToggles.length).toBe(2); // 两活动均完成并折叠为回看行
 
     await user.click(screen.getByRole("button", { name: "完成本版本" }));
     expect(await screen.findByText(/版本完成/)).toBeInTheDocument();
@@ -442,16 +442,22 @@ describe("锚点题就地渲染（Task 2）", () => {
     expect(screen.getByRole("textbox")).toBeInTheDocument(); // short-answer 输入框
   });
 
-  it("已完成活动不渲染题目（现状锁定，防回归）", async () => {
+  it("已完成活动默认折叠、不渲染题目；展开回看仅显示内容块（防回归）", async () => {
     const backend = makeBackend({ initialProgress: { "v1-act-1": "completed" } });
     globalThis.fetch = vi.spyOn(globalThis, "fetch").mockImplementation(backend.handler) as unknown as typeof fetch;
+    const user = userEvent.setup();
     renderPage();
 
     expect(await screen.findByText("核心练习")).toBeInTheDocument();
-    // act-1（概念导入）已完成：其区域无任何作答控件
-    expect(screen.getAllByRole("button", { name: "提交答案" }).length).toBeGreaterThan(0); // 当前活动的题存在
-    const doneSection = screen.getByText("概念导入").closest("div");
-    expect(doneSection?.querySelectorAll("input, button[type='submit']").length ?? 0).toBe(0);
+    // act-1（概念导入）已完成：默认折叠——内容块不可见
+    expect(screen.getByRole("heading", { name: /概念导入.*已完成/ })).toBeInTheDocument();
+    expect(screen.queryByText("五十音是日语的地基。")).not.toBeInTheDocument();
+
+    // 展开回看：内容块出现，但无任何作答控件（题目不回放）
+    await user.click(screen.getByRole("button", { name: "展开回看" }));
+    expect(screen.getByText("五十音是日语的地基。")).toBeInTheDocument();
+    const doneSection = screen.getByRole("heading", { name: /概念导入.*已完成/ }).closest("div");
+    expect(doneSection?.querySelectorAll("input").length ?? 0).toBe(0);
     expect(doneSection?.textContent).toContain("✓ 本活动已完成");
   });
 });

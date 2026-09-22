@@ -169,11 +169,13 @@ function anchorBlockIdOf(placement: unknown): string | null {
 function ActivityRail({
   activities,
   progress,
-  currentActivityId
+  currentActivityId,
+  onReview
 }: {
   activities: LearningViewDTO["activities"];
   progress: LearningViewDTO["session"]["activityProgress"];
   currentActivityId: string | null;
+  onReview?: (activityId: string) => void;
 }) {
   return (
     <nav className="version-learning-rail">
@@ -188,7 +190,10 @@ function ActivityRail({
                 <button
                   type="button"
                   className="rail-done"
-                  onClick={() => document.getElementById(activity.id)?.scrollIntoView({ behavior: "smooth" })}
+                  onClick={() => {
+                    onReview?.(activity.id);
+                    document.getElementById(activity.id)?.scrollIntoView({ behavior: "smooth" });
+                  }}
                 >
                   ✓ {activity.title}
                 </button>
@@ -236,6 +241,8 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
   const [client] = useState<LearningClient>(() => clientProp ?? createLearningClient());
   const [phase, setPhase] = useState<Phase>({ kind: "booting" });
   const [view, setView] = useState<LearningViewDTO | null>(null);
+  /** 已完成活动的回看展开集合（design 2026-09-23 验收裁定：默认折叠，轨道/标题可展开）。 */
+  const [expandedCompleted, setExpandedCompleted] = useState<ReadonlySet<string>>(new Set());
   const [answers, setAnswers] = useState<Record<string, unknown>>({});
   const pollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -516,6 +523,9 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
             activities={learningView.activities}
             progress={learningView.session.activityProgress}
             currentActivityId={currentActivity?.id ?? null}
+            onReview={(activityId) =>
+              setExpandedCompleted((prev) => new Set([...prev, activityId]))
+            }
           />
         )}
 
@@ -525,25 +535,52 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
         const isCurrent = currentActivity !== null && currentActivity.id === activity.id;
         const isDone = entry?.state === "completed";
         if (!isCurrent && !isDone) return null;
+        const reviewExpanded = expandedCompleted.has(activity.id);
+        if (isDone) {
+          // 已完成活动：默认折叠为标题行（2026-09-23 验收裁定）；
+          // 「展开回看」显示内容块（不渲染题目，现状口径）；轨道 ✓ 点击会展开并滚动定位。
+          return (
+            <div key={activity.id} id={activity.id} className="version-learning-activity activity-done">
+              <h2>
+                {activity.title} <span className="muted">{activity.id} · 已完成</span>
+                <button
+                  type="button"
+                  className="button secondary activity-review-toggle"
+                  aria-expanded={reviewExpanded}
+                  onClick={() =>
+                    setExpandedCompleted((prev) => {
+                      const next = new Set(prev);
+                      if (reviewExpanded) next.delete(activity.id);
+                      else next.add(activity.id);
+                      return next;
+                    })
+                  }
+                >
+                  {reviewExpanded ? "收起回看" : "展开回看"}
+                </button>
+              </h2>
+              {reviewExpanded && (
+                <>
+                  <p className="muted">{activity.purpose}</p>
+                  <div>
+                    {activity.contentBlocks.map((block) => (
+                      <ContentBlockView key={block.blockId} block={block} />
+                    ))}
+                  </div>
+                  <p className="muted" role="status">
+                    ✓ 本活动已完成
+                  </p>
+                </>
+              )}
+            </div>
+          );
+        }
         return (
           <div key={activity.id} id={activity.id} className="version-learning-activity">
             <h2>
-              {activity.title} <span className="muted">{activity.id}{isDone ? " · 已完成" : ""}</span>
+              {activity.title} <span className="muted">{activity.id}</span>
             </h2>
             <p className="muted">{activity.purpose}</p>
-            {isDone ? (
-              <div>
-                {activity.contentBlocks.map((block) => (
-                  <ContentBlockView key={block.blockId} block={block} />
-                ))}
-              </div>
-            ) : null}
-
-            {isDone && (
-              <p className="muted" role="status">
-                ✓ 本活动已完成
-              </p>
-            )}
 
             {isCurrent && (
               <div>

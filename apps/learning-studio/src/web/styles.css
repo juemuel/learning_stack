@@ -922,3 +922,16 @@ h2 {
     padding: 4px 6px;
   }
 }
+
+/* 已完成活动：折叠回看行 */
+.activity-done h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.activity-done .activity-review-toggle {
+  font-size: 0.85rem;
+  padding: 2px 10px;
+}
