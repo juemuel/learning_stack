@@ -519,6 +519,7 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
           />
         )}
 
+      <div className="version-learning-content">
       {learningView.activities.map((activity) => {
         const entry = learningView.session.activityProgress.find((item) => item.activityId === activity.id);
         const isCurrent = currentActivity !== null && currentActivity.id === activity.id;
@@ -597,6 +598,7 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
           </button>
         </div>
       )}
+      </div>
       </div>
     </section>
   );

@@ -847,6 +847,10 @@ h2 {
   align-items: start;
 }
 
+.version-learning-content {
+  min-width: 0;
+}
+
 .version-learning-rail {
   position: sticky;
   top: 16px;
