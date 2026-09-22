@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ApiError } from "../api/authoring-client.js";
 import { createLearningClient, type LearningClient, type LearningViewDTO } from "../api/learning-client.js";
@@ -153,6 +153,15 @@ function ContentBlockView({ block }: { block: ContentBlock }) {
  * Activity 流（服务端判定答题、断点恢复）→ 全部达标 → 完成版本 → 解锁下一版本。
  * 判定载荷（正确答案/反馈原文库）只经服务端；页面仅持脱敏视图。
  */
+/** placement 窄化：{ anchorBlockId } → 该块 id；"activity-end" / 未知形态 → null（按末尾兜底）。 */
+function anchorBlockIdOf(placement: unknown): string | null {
+  if (placement !== null && typeof placement === "object" && "anchorBlockId" in placement) {
+    const value = (placement as { anchorBlockId?: unknown }).anchorBlockId;
+    return typeof value === "string" ? value : null;
+  }
+  return null;
+}
+
 /**
  * 学习步骤轨道（design 2026-09-22 §4.1）：多 Activity 版本的全局路径导航。
  * 三态：已完成 ✓（可点回看，滚动定位）/ 当前（高亮）/ 未解锁（仅标题，aria-disabled）。
@@ -521,9 +530,9 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
               {activity.title} <span className="muted">{activity.id}{isDone ? " · 已完成" : ""}</span>
             </h2>
             <p className="muted">{activity.purpose}</p>
-            {isCurrent || isDone ? (
+            {isDone ? (
               <div>
-                {activity.contentBlocks.map((block, index) => (
+                {activity.contentBlocks.map((block) => (
                   <ContentBlockView key={block.blockId} block={block} />
                 ))}
               </div>
@@ -537,18 +546,16 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
 
             {isCurrent && (
               <div>
-                {activity.questionBindings.length > 0 && (
-                  <ActivityQuestions
-                    activity={activity}
-                    questions={learningView.questions}
-                    attempts={learningView.session.attempts}
-                    client={client}
-                    sessionId={learningView.session.sessionId}
-                    onRefresh={async () => {
-                      setView(await client.getLearningView(learningView.session.sessionId));
-                    }}
-                  />
-                )}
+                <ActivityQuestions
+                  activity={activity}
+                  questions={learningView.questions}
+                  attempts={learningView.session.attempts}
+                  client={client}
+                  sessionId={learningView.session.sessionId}
+                  onRefresh={async () => {
+                    setView(await client.getLearningView(learningView.session.sessionId));
+                  }}
+                />
                 {activity.completionRule.type === "content-read" && (
                   <button
                     type="button"
@@ -596,6 +603,11 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
 }
 
 /** 活动（activity-end）题目区：提交 → 服务端判定 → 即时反馈；required 全对自动完成。 */
+/**
+ * 当前活动渲染器（design 2026-09-22 §5）：内容块逐块渲染，锚点题（placement={anchorBlockId}）
+ * 就地插在其锚定块之后（同锚多题按 order），activity-end 题渲染在全部块之后。
+ * 作答/反馈/忙碌状态在整个活动内共享——锚点题与收尾题可交替作答。
+ */
 function ActivityQuestions({
   activity,
   questions,
@@ -631,18 +643,18 @@ function ActivityQuestions({
     }
   };
 
-  return (
-    <div>
-      {activity.questionBindings
-        .slice()
-        .sort((a, b) => a.order - b.order)
-        .map((binding) => {
-          const question = questions.find((entry) => entry.id === binding.questionId);
-          if (question === undefined) return null;
-          const satisfied = satisfiedBindings.has(binding.bindingId);
-          const feedback = outcome[binding.bindingId];
-          return (
-            <div key={binding.bindingId}>
+  const sortedBindings = activity.questionBindings.slice().sort((a, b) => a.order - b.order);
+
+  /** 单 binding 渲染单元（锚点题与收尾题共用；design §5「BindingQuestion」）。 */
+  const renderBindingQuestion = (
+    binding: (typeof sortedBindings)[number],
+    question: NonNullable<LearningViewDTO["questions"][number]>
+  ) => {
+    {
+      const satisfied = satisfiedBindings.has(binding.bindingId);
+      const feedback = outcome[binding.bindingId];
+      return (
+        <div key={binding.bindingId}>
               <p>
                 <strong>{question.prompt}</strong>
                 {binding.required ? "" : <span className="muted">（可选）</span>}
@@ -747,7 +759,28 @@ function ActivityQuestions({
               )}
               {satisfied && <p className="muted">✓ 已答对</p>}
             </div>
-          );
+      );
+    }
+  };
+
+  return (
+    <div>
+      {activity.contentBlocks.map((block) => (
+        <Fragment key={block.blockId}>
+          <ContentBlockView block={block} />
+          {sortedBindings
+            .filter((binding) => anchorBlockIdOf(binding.placement) === block.blockId)
+            .map((binding) => {
+              const question = questions.find((entry) => entry.id === binding.questionId);
+              return question === undefined ? null : renderBindingQuestion(binding, question);
+            })}
+        </Fragment>
+      ))}
+      {sortedBindings
+        .filter((binding) => anchorBlockIdOf(binding.placement) === null)
+        .map((binding) => {
+          const question = questions.find((entry) => entry.id === binding.questionId);
+          return question === undefined ? null : renderBindingQuestion(binding, question);
         })}
     </div>
   );

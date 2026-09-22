@@ -7,6 +7,35 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { VersionLearningPage } from "../../src/web/pages/VersionLearningPage.js";
 
 /** 内存学习后端：按服务端语义的最小仿真（会话/判定/完成/生成 Job）。 */
+const defaultQuestions = [
+  {
+    id: "v1-q-1",
+    type: "single-choice",
+    prompt: "核心学习目标是？",
+    feedback: { correct: "答对了！", incorrect: "再想想。" },
+    knowledgePointIds: [],
+    reviewable: true,
+    choices: [
+      { id: "c-a", text: "学会五十音" },
+      { id: "c-b", text: "学会语法" }
+    ],
+    correctChoiceId: "c-a"
+  },
+  {
+    id: "v1-q-2",
+    type: "single-choice",
+    prompt: "内容范围是？",
+    feedback: { correct: "正确。", incorrect: "范围不对。" },
+    knowledgePointIds: [],
+    reviewable: true,
+    choices: [
+      { id: "c-a", text: "清音与拗音" },
+      { id: "c-b", text: "汉字" }
+    ],
+    correctChoiceId: "c-a"
+  }
+];
+
 const defaultActivities = [
   {
     id: "v1-act-1",
@@ -42,40 +71,15 @@ function makeBackend(
     activitiesOverride?: typeof defaultActivities;
     /** 会话创建时预设进度（activityId → state）。 */
     initialProgress?: Record<string, string>;
+    /** 覆盖题库（锚点题夹具用）。 */
+    questionsOverride?: typeof defaultQuestions;
   } = {}
 ) {
   let withSnapshot = options.withSnapshot ?? true;
   let failGeneration = options.failGeneration ?? false;
   const activities = (options.activitiesOverride ?? defaultActivities) as typeof defaultActivities;
   const initialProgress = options.initialProgress ?? {};
-  const questionsFull = [
-    {
-      id: "v1-q-1",
-      type: "single-choice",
-      prompt: "核心学习目标是？",
-      feedback: { correct: "答对了！", incorrect: "再想想。" },
-      knowledgePointIds: [],
-      reviewable: true,
-      choices: [
-        { id: "c-a", text: "学会五十音" },
-        { id: "c-b", text: "学会语法" }
-      ],
-      correctChoiceId: "c-a"
-    },
-    {
-      id: "v1-q-2",
-      type: "single-choice",
-      prompt: "内容范围是？",
-      feedback: { correct: "正确。", incorrect: "范围不对。" },
-      knowledgePointIds: [],
-      reviewable: true,
-      choices: [
-        { id: "c-a", text: "清音与拗音" },
-        { id: "c-b", text: "汉字" }
-      ],
-      correctChoiceId: "c-a"
-    }
-  ];
+  const questionsFull = options.questionsOverride ?? defaultQuestions;
   let snapshotId = withSnapshot ? "snap-aaaaaaaaaaaaaaaa" : "";
   let session: {
     sessionId: string;
@@ -364,5 +368,90 @@ describe("Activity 轨道与单 Activity 退化（Task 1）", () => {
     expect(screen.queryByRole("list", { name: /学习步骤/ })).not.toBeInTheDocument();
     expect(screen.queryByText(/个活动已完成/)).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "我已读完，继续" })).toBeInTheDocument();
+  });
+});
+
+describe("锚点题就地渲染（Task 2）", () => {
+  afterEach(() => {
+    cleanup();
+    window.sessionStorage.clear();
+    vi.restoreAllMocks();
+  });
+
+  const anchoredQuestions = [
+    {
+      id: "v1-q-1",
+      type: "short-answer",
+      prompt: "立即回忆：锚定块 B 讲了什么？",
+      feedback: { correct: "对。", incorrect: "再想想锚定块 B。" },
+      knowledgePointIds: [],
+      reviewable: true,
+      accepted: { normalize: "trim", values: ["B 的内容"], aiEnhanceFeedback: false }
+    },
+    {
+      id: "v1-q-2",
+      type: "single-choice",
+      prompt: "收尾题：本活动的主线是？",
+      feedback: { correct: "正确。", incorrect: "不对。" },
+      knowledgePointIds: [],
+      reviewable: true,
+      choices: [
+        { id: "c-a", text: "锚点与收尾" },
+        { id: "c-b", text: "其他" }
+      ],
+      correctChoiceId: "c-a"
+    }
+  ];
+
+  const anchoredActivity = [
+    {
+      id: "v1-act-1",
+      title: "锚点演示",
+      kind: "orientation",
+      purpose: "验证锚点题位置",
+      contentBlocks: [
+        { type: "prose", blockId: "blk-a", paragraphs: ["锚定块 A 的内容。"] },
+        { type: "prose", blockId: "blk-b", paragraphs: ["锚定块 B 的内容。"] },
+        { type: "prose", blockId: "blk-c", paragraphs: ["锚定块 C 的内容。"] }
+      ],
+      questionBindings: [
+        { bindingId: "v1-bind-anchor", questionId: "v1-q-1", placement: { anchorBlockId: "blk-b" }, required: true, order: 0 },
+        { bindingId: "v1-bind-end", questionId: "v1-q-2", placement: "activity-end", required: true, order: 1 }
+      ],
+      completionRule: { type: "required-questions-correct" }
+    }
+  ];
+
+  it("锚点题渲染在锚定块之后、后续块之前；activity-end 题在全部块之后；两者均可作答", async () => {
+    const backend = makeBackend({ activitiesOverride: anchoredActivity as never, questionsOverride: anchoredQuestions as never });
+    globalThis.fetch = vi.spyOn(globalThis, "fetch").mockImplementation(backend.handler) as unknown as typeof fetch;
+    renderPage();
+
+    const blockA = await screen.findByText(/锚定块 A 的内容/);
+    const blockB = await screen.findByText(/锚定块 B 的内容/);
+    const blockC = await screen.findByText(/锚定块 C 的内容/);
+    const anchoredPrompt = await screen.findByText(/立即回忆：锚定块 B/);
+    const endPrompt = await screen.findByText(/收尾题/);
+
+    expect(blockB.compareDocumentPosition(anchoredPrompt) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(anchoredPrompt.compareDocumentPosition(blockC) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(blockC.compareDocumentPosition(endPrompt) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    void blockA;
+    // 两者均可作答（锚点题 + 收尾题各一个提交按钮）
+    expect(screen.getAllByRole("button", { name: "提交答案" })).toHaveLength(2);
+    expect(screen.getByRole("textbox")).toBeInTheDocument(); // short-answer 输入框
+  });
+
+  it("已完成活动不渲染题目（现状锁定，防回归）", async () => {
+    const backend = makeBackend({ initialProgress: { "v1-act-1": "completed" } });
+    globalThis.fetch = vi.spyOn(globalThis, "fetch").mockImplementation(backend.handler) as unknown as typeof fetch;
+    renderPage();
+
+    expect(await screen.findByText("核心练习")).toBeInTheDocument();
+    // act-1（概念导入）已完成：其区域无任何作答控件
+    expect(screen.getAllByRole("button", { name: "提交答案" }).length).toBeGreaterThan(0); // 当前活动的题存在
+    const doneSection = screen.getByText("概念导入").closest("div");
+    expect(doneSection?.querySelectorAll("input, button[type='submit']").length ?? 0).toBe(0);
+    expect(doneSection?.textContent).toContain("✓ 本活动已完成");
   });
 });
