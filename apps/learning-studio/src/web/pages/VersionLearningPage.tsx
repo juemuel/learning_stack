@@ -162,6 +162,8 @@ function generationFailureMessage(job: { errorCode?: string }): string {
       return "课程大纲已更新，请刷新页面后重试";
     case "QUALITY_GATE_FAILED":
       return "AI 生成的内容未通过质量检查，请重试";
+    case "SCHEMA_FAILED":
+      return "AI 生成的内容结构不符合要求，请重试";
     default:
       return "AI 服务暂时不可用，请重试";
   }
@@ -211,6 +213,25 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
     let stale = false;
     const boot = async (): Promise<void> => {
       try {
+        // 主线顺序解锁预检：存在更早未完成版本时，不触发昂贵的真实生成，
+        // 直接给出可读引导（服务端在建会话层同样强制此规则）。
+        try {
+          const statuses = await client.versionStatuses(courseId);
+          const index = statuses.versions.findIndex((v) => v.blueprintId === blueprintId);
+          const earlierIncomplete = statuses.versions.slice(0, Math.max(index, 0)).find((v) => !v.completed);
+          if (earlierIncomplete !== undefined) {
+            if (!stale) {
+              setPhase({
+                kind: "error",
+                message: `需先完成 ${earlierIncomplete.blueprintId}（${earlierIncomplete.title}）才能开始本版本；主线按顺序解锁。`,
+                stage: "generate"
+              });
+            }
+            return;
+          }
+        } catch {
+          // 状态查询失败不阻塞主流程（继续走原逻辑，服务端仍是权威校验）
+        }
         const view = await createSession();
         if (!stale) {
           setView(view);

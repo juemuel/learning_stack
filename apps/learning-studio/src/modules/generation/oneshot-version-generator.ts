@@ -66,6 +66,14 @@ Question 的公共字段（所有题型必填）：{ "id", "prompt", "feedback":
 - anchorBlockId 必须指向同一 Activity 内已存在的 blockId；questionId 必须出现在
   questions 数组中；各 id 不得重复。
 
+输出前自检（不满足会被确定性校验整体拒绝）：
+1. Activity 含任何 required=true 的 questionBindings 时，其 completionRule 必须是
+   {"type":"required-questions-correct"}；只有全部绑定为可选（或无绑定）时才能用
+   content-read / review-checkpoint。
+2. 判定题必须带可判定的正确答案（single-choice 正确项 id / multiple-choice 全部正确项 /
+   short-answer accepted.values 至少一个），且反馈文案完整。
+3. 只输出一个 JSON 对象（无围栏、无解释文字），结构严格遵循上述字段定义。
+
 summaryForNextVersion：30-200 字，回顾本版达成的能力证据（对应契约 competencyGoal 与
 本版 expectedEvidence），供下一版本衔接；不要只复述标题。`;
 

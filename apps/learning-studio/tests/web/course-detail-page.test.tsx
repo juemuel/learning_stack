@@ -54,12 +54,14 @@ describe("CourseDetailPage AI 课程分支（课程总览：版本清单入口�
 
     const v1 = screen.getByRole("link", { name: "估值建模基础" });
     expect(v1).toHaveAttribute("href", "/learn/courses/caifull123456789/versions/v1");
-    const v3 = screen.getByRole("link", { name: "闭卷复述巩固" });
-    expect(v3).toHaveAttribute("href", "/learn/courses/caifull123456789/versions/v3");
+    // v1 已完成 → v2 解锁可点击；v3 前有未完成的 v2 → 锁定
+    const v2 = screen.getByRole("link", { name: "案例分析应用" });
+    expect(v2).toHaveAttribute("href", "/learn/courses/caifull123456789/versions/v2");
+    expect(screen.queryByRole("link", { name: "闭卷复述巩固" })).not.toBeInTheDocument();
+    expect(screen.getByText("完成 v2 后解锁")).toBeInTheDocument();
 
     expect(screen.getByText("已完成")).toBeInTheDocument();
     expect(screen.getByText("已生成 · 可学习")).toBeInTheDocument();
-    expect(screen.getByText("未生成")).toBeInTheDocument();
   });
 
   it("catalog 与 AI 数据都不可得 → 受控错误", async () => {

@@ -83,16 +83,25 @@ export function CourseDetailPage({ client: clientProp }: { client?: CatalogClien
             <h2 id="learnable-heading">版本路线</h2>
             <p className="muted">点击版本进入学习页；未生成的版本会在进入时自动生成内容。</p>
             <ol className="version-list">
-              {state.versions.map((version) => {
+              {state.versions.map((version, index) => {
                 const badge = aiVersionBadge(version);
+                // 主线顺序解锁：存在更早未完成版本 → 锁定（不可点，提示先修前置）
+                const earlierIncomplete = state.versions.slice(0, index).find((v) => !v.completed);
+                const locked = earlierIncomplete !== undefined && !version.completed;
                 return (
                   <li key={version.blueprintId} className="version-row">
                     <span className="version-id">{version.blueprintId}</span>
-                    <Link to={`/learn/courses/${courseId}/versions/${version.blueprintId}`} className="version-title">
-                      {version.title}
-                    </Link>
+                    {locked ? (
+                      <span className="version-title course-card-static" aria-disabled="true">
+                        {version.title}
+                      </span>
+                    ) : (
+                      <Link to={`/learn/courses/${courseId}/versions/${version.blueprintId}`} className="version-title">
+                        {version.title}
+                      </Link>
+                    )}
                     <span className="status-badge" data-status={badge.status}>
-                      {badge.label}
+                      {locked ? `完成 ${earlierIncomplete!.blueprintId} 后解锁` : badge.label}
                     </span>
                   </li>
                 );
