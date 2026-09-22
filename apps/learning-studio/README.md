@@ -4,6 +4,9 @@
 S-B Version 生成底座 + 学习播放核心）与 S-D 复习分轨（错题/闭卷回忆/间隔调度）已固化；
 legacy 课程经只读导入展示，`data/` **只读归档，本产品永不写入**。
 
+内容层级与术语口径（Course → Version → Activity → ContentBlock、旧系统 Step/卡片映射、
+基数关系）见 [ARCHITECTURE.md](./ARCHITECTURE.md)。
+
 ## MVP 基线与边界（2026-09-21 更新）
 
 **只支持**以下主链（每一步都有验收测试覆盖）：
