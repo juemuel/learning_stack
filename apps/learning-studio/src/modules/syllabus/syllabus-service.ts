@@ -655,6 +655,7 @@ export class SyllabusService {
           state: "draft",
           currentSyllabusRevisionId: record.currentSyllabusRevisionId,
           draftRevision: draft.draftRevision,
+          contractRevisionId: draft.contractRevisionId ?? null,
           updatedAt: draft.updatedAt
         });
         continue;
@@ -670,11 +671,39 @@ export class SyllabusService {
           state: "activated",
           currentSyllabusRevisionId: record.currentSyllabusRevisionId,
           draftRevision: null,
+          contractRevisionId: null,
           updatedAt: null
         });
         continue;
       }
-      if (pointer.syllabusRevisionId === null || pointer.revisionNumber === null) continue; // 崩溃残留空壳不列
+      if (pointer.syllabusRevisionId === null || pointer.revisionNumber === null) {
+        const contractDraft = await this.deps.contractStore.readDraft(courseId);
+        if (contractDraft !== null) {
+          rows.push({
+            courseId,
+            title: record.title,
+            state: "contract-draft",
+            currentSyllabusRevisionId: record.currentSyllabusRevisionId,
+            draftRevision: contractDraft.draftRevision,
+            contractRevisionId: null,
+            updatedAt: contractDraft.updatedAt
+          });
+          continue;
+        }
+        const approvedContract = await this.deps.contractStore.readCurrentRevision(courseId);
+        if (approvedContract !== null) {
+          rows.push({
+            courseId,
+            title: record.title,
+            state: "contract-approved",
+            currentSyllabusRevisionId: record.currentSyllabusRevisionId,
+            draftRevision: null,
+            contractRevisionId: approvedContract.manifest.contractRevisionId,
+            updatedAt: approvedContract.manifest.approvedAt
+          });
+        }
+        continue;
+      }
       const parsed = await this.deps.store.readRevision(courseId, `rev-${pointer.revisionNumber}`);
       rows.push({
         courseId,
@@ -682,6 +711,7 @@ export class SyllabusService {
         state: "activated",
         currentSyllabusRevisionId: pointer.syllabusRevisionId,
         draftRevision: null,
+        contractRevisionId: parsed?.content.contractRevisionId ?? null,
         updatedAt: parsed === null ? null : parsed.manifest.activatedAt
       });
     }

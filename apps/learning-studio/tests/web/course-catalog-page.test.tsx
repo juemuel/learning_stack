@@ -16,6 +16,7 @@ const DRAFT_ROW: AiCourseSummaryRow = {
   state: "draft",
   currentSyllabusRevisionId: null,
   draftRevision: 0,
+  contractRevisionId: null,
   updatedAt: "2026-09-12T23:53:38.141Z"
 };
 
@@ -25,6 +26,7 @@ const ACTIVATED_ROW: AiCourseSummaryRow = {
   state: "activated",
   currentSyllabusRevisionId: "syl-live-1",
   draftRevision: null,
+  contractRevisionId: null,
   updatedAt: "2026-09-13T00:00:00.000Z"
 };
 

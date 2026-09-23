@@ -317,9 +317,10 @@ export interface SyllabusCourseOverviewDTO {
 export interface AiCourseSummaryRow {
   courseId: string;
   title: string;
-  state: "draft" | "activated";
+  state: "contract-draft" | "contract-approved" | "draft" | "activated";
   currentSyllabusRevisionId: string | null;
   draftRevision: number | null;
+  contractRevisionId: string | null;
   updatedAt: string | null;
 }
 

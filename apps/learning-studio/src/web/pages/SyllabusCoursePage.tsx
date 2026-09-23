@@ -302,6 +302,7 @@ export function SyllabusCoursePage() {
   if (overview === null && loadError === null) {
     return (
       <section className="syllabus-course">
+        <p><Link className="button secondary" to="/author/courses">返回课程库</Link></p>
         <p className="muted" role="status">加载中…</p>
       </section>
     );
@@ -309,6 +310,7 @@ export function SyllabusCoursePage() {
   if (loadError !== null) {
     return (
       <section className="syllabus-course">
+        <p><Link className="button secondary" to="/author/courses">返回课程库</Link></p>
         <div className="error-panel" role="alert">
           <span>{loadError}</span>
           <button type="button" className="button secondary" onClick={reload}>
@@ -326,6 +328,7 @@ export function SyllabusCoursePage() {
 
   return (
     <section className="syllabus-course">
+      <p><Link className="button secondary" to="/author/courses">返回课程库</Link></p>
       <h1>{overview.title}</h1>
       <p className="page-meta">
         课程 ID：{overview.courseId} · 状态：{status}

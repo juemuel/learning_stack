@@ -166,6 +166,7 @@ describe("NL 创建页（Task 6：无前置问卷）", () => {
     expect(screen.queryByLabelText(/学习者/)).toBeNull();
     expect(screen.queryByLabelText(/题型/)).toBeNull();
     expect(screen.queryByLabelText(/复习/)).toBeNull();
+    expect(screen.getByRole("link", { name: "返回课程库" })).toHaveAttribute("href", "/author/courses");
   });
 
   it("提交 seed 而非 userBrief（请求体字段名）", async () => {

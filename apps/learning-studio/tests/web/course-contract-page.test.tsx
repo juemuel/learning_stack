@@ -98,6 +98,7 @@ describe("CourseContractPage（Task 6：Contract 摘要确认页）", () => {
     expect(screen.getByText(/2026 年官方权重未核验/)).toBeInTheDocument();
     expect(screen.getAllByText(/已具备 Level I 基础/).length).toBeGreaterThan(0); // 假设值（同时出现在学习边界处，属预期）
     expect(screen.getByRole("button", { name: "接受课程设计" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "返回课程库" })).toHaveAttribute("href", "/author/courses");
     // 不暴露原始 JSON
     const body = document.body.textContent ?? "";
     expect(body).not.toContain('"courseMode"');

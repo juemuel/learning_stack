@@ -324,6 +324,29 @@ describe("SyllabusService.listAiCourses", () => {
     expect(byId.get(a.courseId)).toMatchObject({ state: "draft", draftRevision: 0, currentSyllabusRevisionId: null });
     expect(byId.get(b.courseId)).toMatchObject({ state: "activated", currentSyllabusRevisionId: "syl-9876543210abcdef", draftRevision: null });
   });
+
+  it("Contract-only 课程仍出现在列表，并区分草稿与已确认状态", async () => {
+    const contractGenerator = new RecordingContractGenerator();
+    const { service } = await makeService({ contractGenerator });
+    const draft = await service.generateContract({ seed: "创建一门尚无大纲的课程" }, "list-contract-draft");
+    const approvedSeed = await service.generateContract({ seed: "创建一门已确认但尚无大纲的课程" }, "list-contract-approved");
+    const approved = await service.approveContract(approvedSeed.courseId, { expectedDraftRevision: 0 }, "list-contract-approve");
+
+    const rows = await service.listAiCourses();
+    const byId = new Map(rows.map((row) => [row.courseId, row]));
+    expect(byId.get(draft.courseId)).toMatchObject({
+      state: "contract-draft",
+      currentSyllabusRevisionId: null,
+      draftRevision: 0,
+      contractRevisionId: null
+    });
+    expect(byId.get(approvedSeed.courseId)).toMatchObject({
+      state: "contract-approved",
+      currentSyllabusRevisionId: null,
+      draftRevision: null,
+      contractRevisionId: approved.contractRevisionId
+    });
+  });
 });
 
 describe("SyllabusService 自主课程设计（Task 3：Contract 分阶段状态与 API）", () => {

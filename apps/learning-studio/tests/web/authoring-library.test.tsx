@@ -13,8 +13,8 @@ const ROWS: AuthoringCourseSummary[] = [
 ];
 
 const AI_ROWS: AiCourseSummaryRow[] = [
-  { courseId: "c-ai1", title: "日语五十音入门", state: "draft", currentSyllabusRevisionId: null, draftRevision: 2, updatedAt: "2026-09-02T00:00:00.000Z" },
-  { courseId: "c-ai2", title: "区块链导论", state: "activated", currentSyllabusRevisionId: "syl-xyz", draftRevision: null, updatedAt: "2026-09-02T01:00:00.000Z" }
+  { courseId: "c-ai1", title: "日语五十音入门", state: "draft", currentSyllabusRevisionId: null, draftRevision: 2, contractRevisionId: null, updatedAt: "2026-09-02T00:00:00.000Z" },
+  { courseId: "c-ai2", title: "区块链导论", state: "activated", currentSyllabusRevisionId: "syl-xyz", draftRevision: null, contractRevisionId: null, updatedAt: "2026-09-02T01:00:00.000Z" }
 ];
 
 function json(body: unknown, status = 200): Response {
@@ -84,6 +84,24 @@ describe("authoring course library（S-13：AI 课程 + 其他课程只读，W3�
 
     expect(await screen.findByText(/还没有 AI 课程/)).toBeInTheDocument();
     expect(screen.getByText("示例课程")).toBeInTheDocument();
+  });
+
+  it("Contract-only 课程显示可恢复状态，并返回课程设计页", async () => {
+    await openAuthoring(fetchMockFor({
+      ai: [{
+        courseId: "c-contract-only",
+        title: "待继续课程",
+        state: "contract-draft",
+        currentSyllabusRevisionId: null,
+        draftRevision: 0,
+        contractRevisionId: null,
+        updatedAt: "2026-09-23T00:00:00.000Z"
+      }]
+    }));
+
+    expect(await screen.findByText("待继续课程")).toBeInTheDocument();
+    expect(screen.getByText(/课程设计草稿 · draftRevision 0/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "继续课程设计" })).toHaveAttribute("href", "/author/contract/c-contract-only");
   });
 
   it("W5 错误隔离：AI 区失败显示 alert + 重试，旧行照常", async () => {

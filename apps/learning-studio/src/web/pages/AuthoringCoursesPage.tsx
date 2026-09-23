@@ -23,6 +23,8 @@ function aiStatusText(row: AiCourseSummaryRow): string {
   if (row.state === "activated") {
     return `已激活 · ${row.updatedAt ? `激活于 ${formatTime(row.updatedAt)}` : "激活记录缺失"}`;
   }
+  if (row.state === "contract-approved") return "课程设计已确认 · 待生成大纲";
+  if (row.state === "contract-draft") return `课程设计草稿 · draftRevision ${row.draftRevision ?? 0}`;
   return `草稿 · draftRevision ${row.draftRevision ?? 0}`;
 }
 
@@ -104,7 +106,15 @@ export function AuthoringCoursesPage({ client: clientProp, syllabusClient: sylla
               <span className="course-meta">{row.courseId}</span>
               <span className="course-meta">{aiStatusText(row)}</span>
               <p className="library-row-actions">
-                <Link to={`/author/syllabus/${row.courseId}`}>打开大纲</Link>
+                <Link
+                  to={
+                    row.state === "contract-draft" || row.state === "contract-approved"
+                      ? `/author/contract/${row.courseId}`
+                      : `/author/syllabus/${row.courseId}`
+                  }
+                >
+                  {row.state === "contract-draft" || row.state === "contract-approved" ? "继续课程设计" : "打开大纲"}
+                </Link>
               </p>
             </li>
           ))}

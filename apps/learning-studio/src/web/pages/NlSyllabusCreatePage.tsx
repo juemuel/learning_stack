@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ApiError } from "../api/authoring-client.js";
 import { createSyllabusClient, type SyllabusClient } from "../api/syllabus-client.js";
 
@@ -54,6 +54,7 @@ export function NlSyllabusCreatePage({ client: clientProp }: { client?: Syllabus
 
   return (
     <section className="nl-syllabus-create">
+      <p><Link className="button secondary" to="/author/courses">返回课程库</Link></p>
       <h1>用 AI 创建课程</h1>
       <p className="page-meta">写下你想学的主题或一句意图，AI 先推导课程设计（主线、边界、掌握规则），你确认后再生成大纲。</p>
 

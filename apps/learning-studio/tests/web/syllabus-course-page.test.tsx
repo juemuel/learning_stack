@@ -549,5 +549,6 @@ describe("课程大纲页（S-11 回归 U1–U9 + S-12 激活/路线页 V1–V8�
     fail = false;
     await user.click(screen.getByRole("button", { name: "重试" }));
     expect(await screen.findByRole("heading", { name: "日语五十音入门" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "返回课程库" })).toHaveAttribute("href", "/author/courses");
   });
 });

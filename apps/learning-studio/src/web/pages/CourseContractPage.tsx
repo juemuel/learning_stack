@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { ApiError } from "../api/authoring-client.js";
 import { createSyllabusClient, type SyllabusClient } from "../api/syllabus-client.js";
 import type { ApprovedContractDTO, ContractDraftDTO } from "../../shared/syllabus-contracts.js";
@@ -101,6 +101,7 @@ export function CourseContractPage({ client: clientProp }: { client?: SyllabusCl
   if (state.phase === "loading") {
     return (
       <section className="course-contract">
+        <p><Link className="button secondary" to="/author/courses">返回课程库</Link></p>
         <h1>课程设计</h1>
         <p className="muted">正在读取课程设计…</p>
       </section>
@@ -115,6 +116,7 @@ export function CourseContractPage({ client: clientProp }: { client?: SyllabusCl
 
   return (
     <section className="course-contract">
+      <p><Link className="button secondary" to="/author/courses">返回课程库</Link></p>
       <h1>课程设计{approvedView ? "（已确认）" : ""}</h1>
       <p className="page-meta">
         {approvedView
