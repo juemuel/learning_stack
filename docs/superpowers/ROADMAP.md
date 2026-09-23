@@ -13,23 +13,28 @@
 
 ## 当前进行中
 
-**Activity 教学页切片**（[design](./specs/2026-09-22-activity-teaching-page-design.md) ·
-[plan](./plans/2026-09-22-activity-teaching-page-plan.md) ·
-[progress](./progress/2026-09-22-activity-teaching-page-progress.md)）：
-Task 0–2 已完成、暂停点①已关闭（2026-09-23 实测验收）；**Task 3（AI 增强判定，
-暂停点②）与 Task 4（judgedBy 标注 + 提示词引导 + 收尾，暂停点③）待执行**。
+**Eager Version Generation 切片**（[design](./specs/2026-09-24-eager-version-generation-design.md) ·
+[plan](./plans/2026-09-24-eager-version-generation-plan.md) ·
+[progress](./progress/2026-09-24-eager-version-generation-progress.md)）：
+激活即冻结大纲 + 预生成 v1、完成后预生成下一版、学习页不再懒触发/轮询、存量补偿。
+暂停点 = Task 2（冻结语义 + slice-sa 重写）/ Task 3（锁外调度）/ Task 4（学习页削减）/
+Task 5（全量门禁 + 真实 provider）。
 
-## 阶段 1：收口 Activity 教学页切片（下一步）
+**Activity 教学页切片**：代码侧 Task 0–4 已完成（提交链 9325ff08…c51f39c9，暂停点①②
+已关闭）；**真实 provider 收口验收仍待排期**（切片动了提示词，硬门槛——可与本切片
+Task 5 真实验收合并一次执行，降低 provider 走查成本）。
 
-1. **Task 3**：`answer-judge.ts`（触发条件 = mainline short-answer + rule 判错才外呼）；
-   `submitAttempt` 重构为锁外判定 / 锁内落盘（含锁内重读重验，design §6.2 评审修订）；
-   `languageStyle` 写入快照 manifest（design §13.6 评审倾向）。
-   → **暂停点②**：降级 / 隐私 / 锁语义三项复核后继续。
-2. **Task 4**：前端 `judgedBy` 判定来源标注 + SYSTEM_PROMPT 补 aiEnhanceFeedback 使用
-   引导 + 提示词契约测试更新 + 文档收尾。→ **暂停点③**：全量回归。
-3. **收口**：`pnpm test/typecheck/build` + **真实 provider 验收**（主链 6 场景含复习；
-   本切片动了提示词，按 2026-09-15 教训必须真实验证）→ 验收记录进 README、关闭
-   progress、Task D 延后已登记 [backlog B-2](./backlog.md)。
+## 阶段 1：Eager Version Generation（执行中）
+
+1. **Task 0–1**：设计 spec/文档契约测试 + `VersionPrefetchScheduler`（幂等 key、
+   双路径纪律：HTTP fail-fast 不变，预生成 persist-then-fail）。
+2. **Task 2**：激活即冻结（`fineTune`/再激活/`generateOutlineFromContract` 三入口
+   `SYLLABUS_LOCKED`；`locked` 改查 current；supersede S-A fork 条款）+ 锁外预生成 v1。
+   → **暂停点**。
+3. **Task 3**：`completeVersion` 后锁外 `afterVersionCompleted` 调度相邻下一版。→ **暂停点**。
+4. **Task 4**：学习页删除懒生成与轮询；总览页逐版本状态 + not-started 手动自救入口。→ **暂停点**。
+5. **Task 5**：启动补偿扫描 + 全链验收（slice-sa/sb/sd 时序重写回归）+ 全量门禁 +
+   **真实 provider 验收**（含 Activity 切片遗留验收，一次走完）。→ **收口**。
 
 ## 阶段 2：S-F「学科布局与学习体验」设计（阶段 1 收口后启动，走完整设计包流程）
 
@@ -57,5 +62,6 @@ narrative / code-lab 样本验收归入本阶段收尾。
 
 ## 更新记录
 
-- 2026-09-23：初版——阶段 1–3 + 待议池；legacy 对比调研归档为 S-F 证据输入；
-  任务 D 延后登记 backlog B-2。
+- 2026-09-23：初版——阶段 1–3 + 待议池；legacy 对比调研归档为 S-F 证据输入；任务 D 延后登记 backlog B-2。
+- 2026-09-24：Activity 切片代码侧收官（真实 provider 验收挂起）；当前批次切换为 Eager Version
+  Generation（激活即冻结 + 预生成），supersede S-A fork 条款，S-F 顺延至该切片收口后。
