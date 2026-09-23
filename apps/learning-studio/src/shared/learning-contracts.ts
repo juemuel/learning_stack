@@ -18,6 +18,9 @@ export interface LearningAttemptRecord {
   activityId: string;
   result: "correct" | "incorrect" | "self-checked" | "recalled";
   submittedAt: string;
+  /** 判定来源（design 2026-09-22 §6.3）：ai = rule 判错后经 AI 语义判定（可升级 correct）；
+   * 旧记录与 rule 判定无字段 = rule。读取兼容，不改写磁盘。 */
+  judgedBy?: "rule" | "ai";
 }
 
 /** LearningSession（spec §8.3）：创建时固定快照，断点恢复靠 lastActivityId。 */

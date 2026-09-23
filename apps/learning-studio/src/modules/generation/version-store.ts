@@ -35,6 +35,8 @@ export interface WriteSnapshotInput {
   tempKey: string;
   /** 生成该快照的已批准 Contract（Task 5 必填：未确认 Contract 不产生正式快照，spec §11.5）。 */
   contractRevisionId: string;
+  /** 快照生成时的课程语言风格（design 2026-09-22 §13.6）：AI 判定反馈语气来源；可选（旧快照无字段兼容）。 */
+  languageStyle?: string;
 }
 
 /**
@@ -206,7 +208,8 @@ export class VersionStore {
         generatedAt: new Date().toISOString(),
         validation: input.validation,
         summaryForNextVersion: input.summaryForNextVersion,
-        contractRevisionId: input.contractRevisionId
+        contractRevisionId: input.contractRevisionId,
+        ...(input.languageStyle === undefined ? {} : { languageStyle: input.languageStyle })
       },
       attempt: input.attempt,
       contentSha256: sha256Hex(contentBytes),
@@ -241,6 +244,7 @@ export class VersionStore {
       rereadManifest.data.metadata.syllabusRevisionId !== syllabusRevisionId ||
       rereadManifest.data.metadata.versionBlueprintId !== blueprintId ||
       rereadManifest.data.metadata.contractRevisionId !== input.contractRevisionId ||
+      rereadManifest.data.metadata.languageStyle !== input.languageStyle ||
       consistency.length > 0
     ) {
       throw new Error(`snapshot package verification failed: ${courseId}/${syllabusRevisionId}/${blueprintId}`);

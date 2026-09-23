@@ -101,7 +101,7 @@ export interface LearningClient {
   createSession(courseId: string, blueprintId: string, idempotencyKey: string): Promise<{ created: boolean; session: LearningSessionRecord }>;
   getLearningView(sessionId: string): Promise<LearningViewDTO>;
   completeActivity(sessionId: string, activityId: string): Promise<{ activityId: string; completed: true }>;
-  submitAttempt(sessionId: string, bindingId: string, answer: unknown): Promise<{ result: string; feedback: string; activityCompleted: boolean }>;
+  submitAttempt(sessionId: string, bindingId: string, answer: unknown): Promise<{ result: string; feedback: string; activityCompleted: boolean; judgedBy?: string }>;
   completeVersion(sessionId: string): Promise<{ completed: true; endedAt: string; nextBlueprintId: string | null }>;
   /** 大纲修订内容（学习页头部展示 blueprint 元信息用）。 */
   getOutlineView(courseId: string): Promise<{ current: { content: { versionBlueprints: BlueprintSummary[] } } | null; title: string }>;

@@ -1,13 +1,15 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { CourseLock } from "../../src/modules/authoring/course-lock.js";
 import { EventLog } from "../../src/modules/authoring/event-log.js";
 import { GenerationService } from "../../src/modules/generation/generation-service.js";
 import { GenerationJobStore } from "../../src/modules/generation/job-store.js";
 import { VersionStore } from "../../src/modules/generation/version-store.js";
 import { FakeVersionGenerator } from "../../src/modules/generation/version-generator.js";
+import type { VersionGenerationStrategy } from "../../src/modules/generation/version-generator.js";
+import type { AnswerJudge } from "../../src/modules/learning/answer-judge.js";
 import { LearningService } from "../../src/modules/learning/learning-service.js";
 import { LearningStore } from "../../src/modules/learning/learning-store.js";
 import { FakeOutlineGenerator } from "../../src/modules/syllabus/outline-generator.js";
@@ -32,7 +34,9 @@ interface Harness {
   root: string;
 }
 
-async function makeHarness(): Promise<Harness> {
+async function makeHarness(
+  options: { versionGenerator?: VersionGenerationStrategy; answerJudge?: AnswerJudge | null } = {}
+): Promise<Harness> {
   const root = await mkdtemp(join(tmpdir(), "learn-svc-"));
   tempRoots.push(root);
   const syllabusStore = new SyllabusStore(join(root, "syllabus"), join(root, "versions"));
@@ -57,14 +61,15 @@ async function makeHarness(): Promise<Harness> {
     jobs,
     events,
     lock,
-    generator: new FakeVersionGenerator(),
-    strategyName: "fake-v1"
+    generator: options.versionGenerator ?? new FakeVersionGenerator(),
+    strategyName: options.versionGenerator === undefined ? "fake-v1" : "stub-v1"
   });
   const service = new LearningService({
     syllabus: syllabusStore,
     versions: versionStore,
     learning: new LearningStore(join(root, "learning", "sessions"), join(root, "learning", "progress")),
-    lock
+    lock,
+    answerJudge: options.answerJudge === undefined ? null : options.answerJudge
   });
 
   // Task 5：种子走契约链（Version 生成必须绑定已批准 Contract）
@@ -315,3 +320,168 @@ function correctAnswer(view: { questions: Array<{ id: string; type: string; choi
   }
   return { selfAssessment: "ok" };
 }
+
+
+describe("AI 增强判定（Task 3：aiEnhanceFeedback；design §6）", () => {
+  /**
+   * 本地生成器：复用 Fake 输出，但把第一个 single-choice 必做题改写为 aiEnhance 的
+   * short-answer（Fake 契约链 formats 只含 single-choice，不会自发产出 short-answer）。
+   * 同题保留第二个 single-choice（choice 零外呼用例需要两种题型并存）。
+   */
+  function aiEnhancedGenerator(): VersionGenerationStrategy {
+    return {
+      async generate(context) {
+        const payload = await new FakeVersionGenerator().generate(context);
+        const firstChoiceIndex = payload.questions.questions.findIndex((q) => q.type === "single-choice");
+        if (firstChoiceIndex >= 0) {
+          const { id, knowledgePointIds, reviewable } = payload.questions.questions[firstChoiceIndex]!;
+          payload.questions.questions[firstChoiceIndex] = {
+            id,
+            type: "short-answer",
+            prompt: "用自己的话说明：为什么未来的钱要折算到今天？",
+            feedback: { correct: "复述一致。", incorrect: "请对照时间价值的标准表述后重试。" },
+            knowledgePointIds,
+            reviewable,
+            accepted: { normalize: "trim", values: ["时间价值使得未来现金流需要折现"] },
+            aiEnhanceFeedback: true
+          } as never;
+        }
+        return payload;
+      }
+    };
+  }
+
+  async function seed(h: Harness): Promise<{ sessionId: string; shortAnswerBindingId: string; shortAnswerQuestionId: string; choiceBindingId: string; choiceCorrectAnswer: string; choiceWrongAnswer: string }> {
+    // harness 已生成 v1 快照但未学习完成 → 先完成 v1（解锁 v2），再生成 v2
+    const s1 = await h.service.startOrResumeSession(h.courseId, "v1", "ai-session-pre");
+    const view1 = await h.service.getLearningView(s1.session.sessionId);
+    for (const activity of view1.activities) {
+      if (activity.completionRule.type === "required-questions-correct") {
+        for (const binding of activity.questionBindings.filter((entry) => entry.required)) {
+          const question = view1.questions.find((q) => q.id === binding.questionId);
+          if (question === undefined) continue;
+          // 本地生成器把第一个 single-choice 改写为 aiEnhance short-answer（常量口径）；
+          // 其余 single-choice 正确项固定 c-a。
+          const answer = question.type === "short-answer" ? "时间价值使得未来现金流需要折现" : "c-a";
+          await h.service.submitAttempt(s1.session.sessionId, binding.bindingId, answer);
+        }
+      } else {
+        // content-read / review-checkpoint 均走显式完成
+        await h.service.completeActivity(s1.session.sessionId, activity.id);
+      }
+    }
+    await h.service.completeVersion(s1.session.sessionId);
+
+    const v2 = await h.generation.trigger(h.courseId, "v2", "ai-gen-2");
+    if (v2.outcome !== "job") throw new Error("expected job");
+    await waitFor(async () => (await h.generation.status(v2.job.jobId)).status === "succeeded");
+    const { session } = await h.service.startOrResumeSession(h.courseId, "v2", "ai-session-2");
+    const view = await h.service.getLearningView(session.sessionId);
+    const shortQuestion = view.questions.find((q) => q.type === "short-answer");
+    const choiceQuestion = view.questions.find((q) => q.type === "single-choice") ?? view.questions.find((q) => q.type === "self-check");
+    if (shortQuestion === undefined || choiceQuestion === undefined) throw new Error("fake 生成器未产出期望题型");
+    const findBinding = (questionId: string) => {
+      for (const activity of view.activities) {
+        const binding = activity.questionBindings.find((entry) => entry.questionId === questionId);
+        if (binding !== undefined) return binding;
+      }
+      throw new Error(`binding not found for ${questionId}`);
+    };
+    return {
+      sessionId: session.sessionId,
+      shortAnswerBindingId: findBinding(shortQuestion.id).bindingId,
+      shortAnswerQuestionId: shortQuestion.id,
+      choiceBindingId: findBinding(choiceQuestion.id).bindingId,
+      choiceCorrectAnswer: "c-a",
+      choiceWrongAnswer: "c-b"
+    };
+  }
+
+  it("rule 判错 + AI 判对 → result correct / judgedBy ai / attempt 记录 judgedBy / required 推进生效", async () => {
+    const judge = { judge: vi.fn(async () => ({ verdict: "correct" as const, feedback: "对——你用日常语言抓住了时间价值的核心，标准表述是「折现」。" })) };
+    const h = await makeHarness({ versionGenerator: aiEnhancedGenerator(), answerJudge: judge });
+    const ctx = await seed(h);
+
+    const outcome = await h.service.submitAttempt(ctx.sessionId, ctx.shortAnswerBindingId, "现在的钱比以后的更值钱");
+    expect(outcome.result).toBe("correct");
+    expect(outcome.judgedBy).toBe("ai");
+    expect(outcome.feedback).toContain("折现");
+    expect(judge.judge).toHaveBeenCalledTimes(1);
+
+    const after = await h.service.getLearningView(ctx.sessionId);
+    const attempt = after.session.attempts.find((a) => a.bindingId === ctx.shortAnswerBindingId);
+    expect(attempt?.judgedBy).toBe("ai");
+    expect(attempt?.result).toBe("correct");
+  });
+
+  it("judge 抛错 → 降级为 rule 结果：提交成功、incorrect、judgedBy rule、反馈用题库 incorrect 文案", async () => {
+    const judge = { judge: vi.fn(async () => {
+      throw new Error("网络失败");
+    }) };
+    const h = await makeHarness({ versionGenerator: aiEnhancedGenerator(), answerJudge: judge });
+    const ctx = await seed(h);
+
+    const outcome = await h.service.submitAttempt(ctx.sessionId, ctx.shortAnswerBindingId, "随便写的答案");
+    expect(outcome.result).toBe("incorrect");
+    expect(outcome.judgedBy).toBe("rule");
+    expect(judge.judge).toHaveBeenCalledTimes(1);
+  });
+
+  it("零外呼三例：rule 判对、choice 题、空字符串答案", async () => {
+    const judge = { judge: vi.fn(async () => ({ verdict: "correct" as const, feedback: "不应被调用" })) };
+    const h = await makeHarness({ versionGenerator: aiEnhancedGenerator(), answerJudge: judge });
+    const ctx = await seed(h);
+
+    // rule 判对（精确命中 accepted）
+    const hit = await h.service.submitAttempt(ctx.sessionId, ctx.shortAnswerBindingId, "时间价值使得未来现金流需要折现");
+    expect(hit.result).toBe("correct");
+    expect(hit.judgedBy).toBe("rule");
+
+    // 非 short-answer 题型判错也不外呼（choice 兜底可能是 self-check → self-checked 同样非 correct）
+    const wrongChoice = await h.service.submitAttempt(ctx.sessionId, ctx.choiceBindingId, ctx.choiceWrongAnswer);
+    expect(wrongChoice.result).not.toBe("correct");
+
+    // 空字符串答案判错也不外呼
+    const blank = await h.service.submitAttempt(ctx.sessionId, ctx.shortAnswerBindingId, "");
+    expect(blank.result).toBe("incorrect");
+    expect(judge.judge).not.toHaveBeenCalled();
+  });
+
+  it("锁语义：AI 判定挂起期间并发提交另一 binding 可先行完成 → 两次 attempts 均落盘且判定基于锁内重读", async () => {
+    let releaseJudge: (() => void) | null = null;
+    const judgeGate = new Promise<void>((resolve) => {
+      releaseJudge = resolve;
+    });
+    const judge = { judge: vi.fn(async () => {
+      await judgeGate;
+      return { verdict: "incorrect" as const, feedback: "要点不全。" };
+    }) };
+    const h = await makeHarness({ versionGenerator: aiEnhancedGenerator(), answerJudge: judge });
+    const ctx = await seed(h);
+
+    // 提交 1（short-answer，AI 判定挂起——锁外等待）
+    const pending = h.service.submitAttempt(ctx.sessionId, ctx.shortAnswerBindingId, "口语化但字面不符的答案");
+    await waitFor(() => judge.judge.mock.calls.length === 1);
+
+    // 提交 2（非 AI 判定题型）在挂起期间完成——证明锁未被长持有
+    const quick = await h.service.submitAttempt(ctx.sessionId, ctx.choiceBindingId, ctx.choiceCorrectAnswer);
+    expect(quick.result).not.toBe("correct"); // self-check → self-checked（或 incorrect），均即时返回
+
+    releaseJudge!();
+    const done = await pending;
+    expect(done.judgedBy).toBe("ai");
+
+    const after = await h.service.getLearningView(ctx.sessionId);
+    const ids = after.session.attempts.map((a) => a.bindingId);
+    expect(ids).toContain(ctx.shortAnswerBindingId);
+    expect(ids).toContain(ctx.choiceBindingId);
+  });
+
+  it("未配置 answerJudge（null）→ 行为与现状一致：rule 判错直接落盘，无异常", async () => {
+    const h = await makeHarness({ versionGenerator: aiEnhancedGenerator(), answerJudge: null });
+    const ctx = await seed(h);
+    const outcome = await h.service.submitAttempt(ctx.sessionId, ctx.shortAnswerBindingId, "口语化答案");
+    expect(outcome.result).toBe("incorrect");
+    expect(outcome.judgedBy).toBe("rule");
+  });
+});

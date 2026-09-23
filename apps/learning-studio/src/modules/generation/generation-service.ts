@@ -272,7 +272,9 @@ export class GenerationService {
           validation: { status: "valid", gateVersion: gate.gateVersion, checkedAt: gate.checkedAt },
           summaryForNextVersion: payload.summaryForNextVersion,
           tempKey: started!.id,
-          contractRevisionId
+          contractRevisionId,
+          // §13.6：快照自包含语言风格（存量快照无字段 → 判定时回退简体中文）
+          languageStyle: revision.teachingNorms.languageStyle
         });
       });
       if (manifest === null) {

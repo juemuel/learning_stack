@@ -201,7 +201,10 @@ export const versionSnapshotMetadataSchema = z.object({
   generatedAt: z.string().datetime(),
   validation: versionSnapshotValidationSchema,
   summaryForNextVersion: z.string().min(1).max(4000),
-  contractRevisionId: z.string().regex(CONTRACT_REVISION_ID_RE).optional()
+  contractRevisionId: z.string().regex(CONTRACT_REVISION_ID_RE).optional(),
+  /** 快照生成时的课程语言风格（design 2026-09-22 §13.6）：AI 判定反馈的语气来源；
+   * 生成时捕获（自包含），存量快照无字段 → 运行时回退「简体中文」。 */
+  languageStyle: z.string().min(1).max(200).optional()
 });
 
 export type VersionSnapshotMetadata = z.infer<typeof versionSnapshotMetadataSchema>;

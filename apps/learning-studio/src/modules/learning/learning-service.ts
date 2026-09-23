@@ -5,11 +5,12 @@ import type {
   LearningAttemptRecord,
   LearningSessionRecord
 } from "../../shared/learning-contracts.js";
-import type { Question, QuestionSet, VersionSnapshotContent } from "../../shared/version-contracts.js";
+import type { Question, QuestionSet, VersionSnapshotContent, VersionSnapshotManifest } from "../../shared/version-contracts.js";
 import type { TeachingNorms, VersionBlueprint } from "../../shared/syllabus-contracts.js";
 import type { CourseLock } from "../authoring/course-lock.js";
 import { AuthoringError } from "../authoring/errors.js";
 import { judgeAnswer, sanitizeQuestion, type SanitizedQuestion } from "../../shared/question-judging.js";
+import type { AnswerJudge, AnswerJudgeVerdict } from "./answer-judge.js";
 import { newAttemptId, newSessionId } from "./ids.js";
 import type { LearningStore } from "./learning-store.js";
 import type { SyllabusStore } from "../syllabus/syllabus-store.js";
@@ -23,6 +24,8 @@ export interface LearningServiceDeps {
   versions: VersionStore;
   learning: LearningStore;
   lock: CourseLock;
+  /** 可选 AI 简答题语义判定（design 2026-09-22 §6）：null/缺省 = 一律 rule 判定（现状行为）。 */
+  answerJudge?: AnswerJudge | null;
   /**
    * S-D：Version 完成钩子（复习项创建）。在 completeVersion 课程锁内、进度与会话落盘后
    * 调用；失败只记日志不回滚主线（spec §4：rebuild 标记留存，启动恢复补齐）。
@@ -40,6 +43,8 @@ export interface AttemptOutcome {
   result: "correct" | "incorrect" | "self-checked" | "recalled";
   feedback: string;
   activityCompleted: boolean;
+  /** 判定来源（design §6.3）：仅 ai 时标注（rule = 缺省语义）。 */
+  judgedBy?: "rule" | "ai";
 }
 
 export interface CompleteActivityResult {
@@ -140,21 +145,64 @@ export class LearningService {
     return { session, activities: snapshot.content.activities, questions: snapshot.questions.questions.map(sanitizeQuestion) };
   }
 
-  /** 提交答案：服务端判定；required 全对 → 该 Activity 自动完成（spec §7.2）。 */
+  /**
+   * 提交答案（design 2026-09-22 §6.2 锁外判定、锁内落盘）：
+   * - 锁外：读快照定位 binding → rule 判定；主线 short-answer + aiEnhanceFeedback + rule 判错
+   *   且非空字符串答案时，外呼 AI 语义判定（秒级延迟不进课程锁；AI 只能把 incorrect 升级为
+   *   correct，rule 正确永不外呼）。AI 任何失败降级为 rule 结果（design §6.4），提交不报错。
+   * - 锁内（§6.2 硬要求）：重新加载会话（锁外副本在 AI 延迟期间可能过期）→ requireOpen →
+   *   重新 locateBinding（快照不可变，结果稳定）→ append attempt（含 judgedBy）→ 推进进度 → 落盘。
+   */
   async submitAttempt(sessionId: string, bindingId: string, answer: unknown): Promise<AttemptOutcome> {
-    return this.deps.lock.withLock(await this.courseIdOfSession(sessionId), async () => {
+    const courseId = await this.courseIdOfSession(sessionId);
+
+    // ---- 锁外判定段 ----
+    const pre = await this.loadSessionWithSnapshot(sessionId);
+    this.requireOpen(pre.session);
+    const preLocated = this.locateBinding(pre.snapshot.content.activities, pre.snapshot.questions.questions, bindingId);
+    let result = judgeAnswer(preLocated.question, answer);
+    let judgedBy: "rule" | "ai" = "rule";
+    let aiFeedback: string | null = null;
+
+    const question = preLocated.question;
+    const eligible =
+      question.type === "short-answer" &&
+      (question as { aiEnhanceFeedback?: boolean }).aiEnhanceFeedback === true &&
+      typeof answer === "string" &&
+      answer.trim() !== "" &&
+      result === "incorrect" &&
+      this.deps.answerJudge != null;
+    if (eligible) {
+      try {
+        const verdict: AnswerJudgeVerdict = await this.deps.answerJudge!.judge({
+          prompt: question.prompt,
+          acceptedValues: (question as { accepted: { values: string[] } }).accepted.values,
+          answer,
+          languageStyle: pre.snapshot.manifest.metadata.languageStyle
+        });
+        result = verdict.verdict; // 仅在本路径（rule 判错）上，AI 可把 incorrect 升级为 correct
+        judgedBy = "ai";
+        aiFeedback = verdict.feedback;
+      } catch (error) {
+        // 降级（design §6.4）：verdict 保持 rule 结果；原因只进服务端日志，不进用户文案
+        console.error("[learning] ai judge degraded:", error instanceof Error ? error.message : String(error));
+      }
+    }
+
+    // ---- 锁内落盘段（重读重验，不沿用锁外副本）----
+    return this.deps.lock.withLock(courseId, async () => {
       const { session, snapshot } = await this.loadSessionWithSnapshot(sessionId);
       this.requireOpen(session);
       const located = this.locateBinding(snapshot.content.activities, snapshot.questions.questions, bindingId);
 
-      const result = judgeAnswer(located.question, answer);
       const record: LearningAttemptRecord = {
         attemptId: newAttemptId(),
         bindingId,
         questionId: located.question.id,
         activityId: located.activity.id,
         result,
-        submittedAt: new Date().toISOString()
+        submittedAt: new Date().toISOString(),
+        ...(judgedBy === "ai" ? { judgedBy } : {})
       };
       session.attempts.push(record);
       session.lastActivityId = located.activity.id;
@@ -179,9 +227,14 @@ export class LearningService {
         located.question.type === "self-check" || located.question.type === "recall-prompt"
           ? ""
           : result === "correct"
-            ? located.question.feedback.correct
-            : located.question.feedback.incorrect;
-      return { result, feedback, activityCompleted };
+            ? judgedBy === "ai"
+              ? aiFeedback ?? located.question.feedback.correct
+              : located.question.feedback.correct
+            : judgedBy === "ai"
+              ? aiFeedback ?? located.question.feedback.incorrect
+              : located.question.feedback.incorrect;
+      // 响应始终标注判定来源（design 验收 3：降级也标 judgedBy:"rule"）；attempt 记录仅在 ai 时落字段
+      return { result, feedback, activityCompleted, judgedBy };
     });
   }
 
@@ -313,7 +366,7 @@ export class LearningService {
 
   private async loadSessionWithSnapshot(sessionId: string): Promise<{
     session: LearningSessionRecord;
-    snapshot: { content: VersionSnapshotContent; questions: QuestionSet };
+    snapshot: { manifest: VersionSnapshotManifest; content: VersionSnapshotContent; questions: QuestionSet };
   }> {
     const session = await this.deps.learning.readSession(sessionId);
     if (session === null) throw new AuthoringError(404, "SESSION_NOT_FOUND");

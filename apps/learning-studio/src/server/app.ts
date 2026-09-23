@@ -26,6 +26,7 @@ import { GenerationJobStore } from "../modules/generation/job-store.js";
 import { VersionStore } from "../modules/generation/version-store.js";
 import { createVersionGeneratorFromEnv } from "../modules/generation/version-generator-provider.js";
 import type { VersionGenerationStrategy } from "../modules/generation/version-generator.js";
+import { createAnswerJudgeFromEnv, type AnswerJudge } from "../modules/learning/answer-judge.js";
 import { LearningService } from "../modules/learning/learning-service.js";
 import { registerLearningRoutes } from "../modules/learning/learning-routes.js";
 import { LearningStore } from "../modules/learning/learning-store.js";
@@ -48,6 +49,8 @@ export interface BuildServerOptions {
   contractGenerator?: ContractGenerator | null;
   /** 显式注入 Version 生成器（测试/开发）；缺省按环境装配（LEARNING_STUDIO_AI_* / LEARNING_STUDIO_VERSION_GENERATOR=fake），未配置 → null（AI_UNAVAILABLE）。 */
   versionGenerator?: VersionGenerationStrategy | null;
+  /** 显式注入简答题 AI 判定（测试/开发）；缺省按环境装配；null/未配置 AI → 静默降级 rule 判定（design §6.4，非 503）。 */
+  answerJudge?: AnswerJudge | null;
 }
 
 export async function buildServer(options: BuildServerOptions): Promise<FastifyInstance> {
@@ -119,6 +122,8 @@ export async function buildServer(options: BuildServerOptions): Promise<FastifyI
       versions: versionStore,
       learning: learningStore,
       lock,
+      // 学习判定 AI：未配置 provider → null → rule 判定（与生成链 503 语义故意不同，design §6.4）
+      answerJudge: options.answerJudge !== undefined ? options.answerJudge : createAnswerJudgeFromEnv(process.env),
       onVersionCompleted: (courseId, session) =>
         createReviewItemsFromSession({ review: reviewStore, versions: versionStore, now: reviewNow }, courseId, session)
     });
