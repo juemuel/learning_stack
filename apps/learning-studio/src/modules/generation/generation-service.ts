@@ -42,8 +42,13 @@ export interface GenerationServiceDeps {
 }
 
 export type TriggerResult =
-  | { outcome: "job"; job: GenerationJobRecord }
-  | { outcome: "existing"; snapshotId: string };
+  | { outcome: "job"; job: GenerationJobRecord; created: boolean }
+  | { outcome: "existing"; snapshotId: string }
+  /** 仅预生成内部可达：期望的 syllabusRevisionId 已不是 current（防御网，design §3.1）。 */
+  | { outcome: "stale" };
+
+/** HTTP 对外语义类型：trigger 不携带 expectedSyllabusRevisionId，stale 不可达。 */
+export type HttpTriggerResult = Exclude<TriggerResult, { outcome: "stale" }>;
 
 type ReconcileOutcome = "succeeded" | "failed" | "recovery-required";
 
@@ -67,11 +72,47 @@ export class GenerationService {
     return this.deps.reviewer ? "ai-augmented" : "deterministic-only";
   }
 
-  async trigger(courseId: string, blueprintId: string, idempotencyKey: string): Promise<TriggerResult> {
+  async trigger(courseId: string, blueprintId: string, idempotencyKey: string): Promise<HttpTriggerResult> {
     const requestHash = hashRequest({ courseId, blueprintId });
-    const result = await this.deps.lock.withLock(courseId, async () => {
+    const result = await this.resolveGeneration(courseId, blueprintId, idempotencyKey, requestHash, { requireProvider: true });
+    if (result.outcome === "job") void this.executeAttempt(result.job.jobId);
+    return result as HttpTriggerResult; // requireProvider 路径无 expectedSyllabusRevisionId → stale 不可达
+  }
+
+  /**
+   * 服务端预生成入口（design 2026-09-24 §3.1 双路径纪律）：persist-then-fail——
+   * 不做 provider fail-fast（Job 先落盘，attempt 以可见 failed(AI_UNAVAILABLE) 收场）。
+   * expectedSyllabusRevisionId 参与指针一致性防御（不等 → stale，不建 Job）。
+   * HTTP trigger 的对外语义（503 fail-fast / 幂等 / retry）逐字节不变。
+   */
+  async schedulePrefetch(
+    courseId: string,
+    blueprintId: string,
+    idempotencyKey: string,
+    expectedSyllabusRevisionId: string
+  ): Promise<TriggerResult> {
+    const requestHash = hashRequest({ courseId, blueprintId });
+    const result = await this.resolveGeneration(courseId, blueprintId, idempotencyKey, requestHash, {
+      requireProvider: false,
+      expectedSyllabusRevisionId
+    });
+    if (result.outcome === "job") void this.executeAttempt(result.job.jobId);
+    return result;
+  }
+
+  private async resolveGeneration(
+    courseId: string,
+    blueprintId: string,
+    idempotencyKey: string,
+    requestHash: string,
+    options: { requireProvider: boolean; expectedSyllabusRevisionId?: string }
+  ): Promise<TriggerResult> {
+    return this.deps.lock.withLock(courseId, async () => {
       const { pointer, blueprints } = await this.requireCurrentRevision(courseId);
       const syllabusRevisionId = pointer.syllabusRevisionId!;
+      if (options.expectedSyllabusRevisionId !== undefined && syllabusRevisionId !== options.expectedSyllabusRevisionId) {
+        return { outcome: "stale" };
+      }
       if (!blueprints.some((blueprint) => blueprint.id === blueprintId)) {
         throw new AuthoringError(404, "VERSION_NOT_FOUND", `当前大纲中不存在版本 ${blueprintId}`);
       }
@@ -84,31 +125,28 @@ export class GenerationService {
           throw new AuthoringError(409, "IDEMPOTENCY_KEY_REUSED", "该 Idempotency-Key 已用于不同的生成请求");
         }
         const current = (await this.deps.jobs.get(sameKey.jobId)) ?? sameKey;
-        return { outcome: "job", job: current } as TriggerResult;
+        return { outcome: "job", job: current, created: false };
       }
 
       // ② 快照已留存 → 直接进入学习，永不重新生成（spec §6.1/§9.3）
       if (await this.deps.versions.hasSnapshotAt(courseId, syllabusRevisionId, blueprintId)) {
         const snapshots = await this.deps.versions.listSnapshots(courseId, syllabusRevisionId, blueprintId);
         const snapshotId = snapshots[snapshots.length - 1];
-        if (snapshotId !== undefined) return { outcome: "existing", snapshotId } as TriggerResult;
+        if (snapshotId !== undefined) return { outcome: "existing", snapshotId };
       }
 
-      // ③ 同身份已有 Job：在途 → 复用（后到者返回在途 Job，spec §9.5#8）；终态 → 指向 retry
+      // ③ 同身份已有 Job：一律返回该 Job（2023-09-23 修订，详见 trigger 注释）
       const existing = await this.deps.jobs.findByBusinessIdentity(courseId, syllabusRevisionId, blueprintId);
       if (existing !== null) {
-        // 同身份已有 Job：一律返回该 Job（202）——在途 → 页面轮询等待；
-        // 已失败/recovery-required → 页面进入轮询后展示真实 errorCode，重试按钮
-        // 携带 jobId 走专用 retry 端点。不再对失败 Job 抛 409（学习页自动启动流
-        // 在 409 下拿不到 jobId，会陷入「再触发 → 再 409」死循环，2026-09-23 实测）。
-        return { outcome: "job", job: existing } as TriggerResult;
+        return { outcome: "job", job: existing, created: false };
       }
 
-      if (this.deps.generator === null) {
+      // ④ provider 检查仅 HTTP fail-fast 路径执行；预生成 persist-then-fail（design §3.1）
+      if (options.requireProvider && this.deps.generator === null) {
         throw new AuthoringError(503, "AI_UNAVAILABLE", "未配置 AI provider（需 LEARNING_STUDIO_AI_BASE_URL 与 LEARNING_STUDIO_AI_MODEL；开发离线模式可设 LEARNING_STUDIO_VERSION_GENERATOR=fake）");
       }
 
-      // ④ Job 先持久化（queued）再执行
+      // ⑤ Job 先持久化（queued）再执行
       return {
         outcome: "job",
         job: await this.deps.jobs.create({
@@ -118,11 +156,10 @@ export class GenerationService {
           blueprintId,
           key: idempotencyKey,
           requestHash
-        })
-      } as TriggerResult;
+        }),
+        created: true
+      };
     });
-    if (result.outcome === "job") void this.executeAttempt(result.job.jobId);
-    return result;
   }
 
   /** 显式 retry（spec §9.1）：恢复原 Job（attemptNo+1、retry 自有键）；in-flight/成功为幂等 no-op。 */

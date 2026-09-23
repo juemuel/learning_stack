@@ -6,8 +6,8 @@
 
 | Task | 内容 | 状态 | Commit | 验证 | 风险/备注 |
 |---|---|---|---|---|---|
-| 0 | 设计 spec + ROADMAP + 脚手架 | in-progress | — | `pnpm test -- tests/shared/eager-version-generation-docs.test.ts` | 文档契约测试驱动 |
-| 1 | VersionPrefetchScheduler 预生成调度器 | not-started | — | — | 双路径纪律：HTTP fail-fast 不变 |
+| 0 | 设计 spec + ROADMAP + 脚手架 | done | docs: define eager version generation flow | 文档契约 5/5 | — |
+| 1 | VersionPrefetchScheduler 预生成调度器 | done | feat: add durable version prefetch scheduler | `pnpm test`（560 passed）+ typecheck 0 | 快照前置检查在调度器层；stale 防御网映射 failed(SYLLABUS_CHANGED) |
 | 2 | 激活即冻结 + 预生成 v1 | not-started | — | — | 暂停点；slice-sa fork 用例重写 |
 | 3 | 完成后锁外预生成下一版 | not-started | — | — | 暂停点；CourseLock 非重入 |
 | 4 | 移除学习页懒生成与轮询 | not-started | — | — | 暂停点；not-started 手动自救入口 |
@@ -18,3 +18,5 @@
 ## 执行记录
 
 - 2026-09-24 开工前基线整理：工作树上发现前会话遗留的未提交改动（课程库展示 contract 阶段课程 + 行级 contractRevisionId，56 测试过、typecheck 0 错），作为独立提交 `ec2a7868` 固化，本切片以干净基线开工。
+- 2026-09-24 Task 0 done（fde07926）：设计 spec（supersede S-A fork 条款 + 新建课程出路 + 双路径纪律 + 手动自救入口全部写入）、ROADMAP 批次切换（Activity 切片真实验收挂起、与本切片 Task 5 合并执行）、文档契约测试 5 项（路径修 cwd 相对仓库根）。
+- 2026-09-24 Task 1 done：GenerationService.trigger 重构为共享 resolveGeneration（options.requireProvider + expectedSyllabusRevisionId）；新增 schedulePrefetch 内部入口（persist-then-fail：Job 先落盘、provider 缺失由 attempt 以 AI_UNAVAILABLE 可见失败）；TriggerResult 增 created 标志与 stale 分支（HttpTriggerResult = Exclude<stale> 保持 HTTP 类型不变）。version-prefetch.ts：稳定 key `version-prefetch:<syl>:<bp>`、快照前置检查（生成完成后的重复调度回答 existing-snapshot 而非 same-key Job——resolveGeneration 内同键检查先于快照，HTTP 顺序保持逐字节不变）、stale → failed(SYLLABUS_CHANGED) 防御网、generationStatusForVersion 三段查询（succeeded/not-started/Job 态含 errorCode）。测试 7 项：调度/去重/快照复用/persist-then-fail/HTTP fail-fast 回归/状态三段/失败可见性。
