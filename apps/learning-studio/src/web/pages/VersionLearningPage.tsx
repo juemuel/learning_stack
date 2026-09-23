@@ -663,7 +663,7 @@ function ActivityQuestions({
   onRefresh: () => Promise<void>;
 }) {
   const [localAnswers, setLocalAnswers] = useState<Record<string, unknown>>({});
-  const [outcome, setOutcome] = useState<Record<string, { result: string; feedback: string }>>({});
+  const [outcome, setOutcome] = useState<Record<string, { result: string; feedback: string; judgedBy?: string }>>({});
   const [busy, setBusy] = useState<string | null>(null);
 
   // 已有正确记录的 binding：显示达成状态
@@ -675,7 +675,7 @@ function ActivityQuestions({
     setBusy(bindingId);
     try {
       const outcome = await client.submitAttempt(sessionId, bindingId, localAnswers[bindingId]);
-      setOutcome((prev) => ({ ...prev, [bindingId]: { result: outcome.result, feedback: outcome.feedback } }));
+      setOutcome((prev) => ({ ...prev, [bindingId]: { result: outcome.result, feedback: outcome.feedback, judgedBy: outcome.judgedBy } }));
       if (outcome.activityCompleted) await onRefresh();
     } finally {
       setBusy(null);
@@ -779,7 +779,7 @@ function ActivityQuestions({
                       const outcome = await client.submitAttempt(sessionId, binding.bindingId, answer);
                       setOutcome((prev) => ({
                         ...prev,
-                        [binding.bindingId]: { result: outcome.result, feedback: outcome.feedback }
+                        [binding.bindingId]: { result: outcome.result, feedback: outcome.feedback, judgedBy: outcome.judgedBy }
                       }));
                       if (outcome.activityCompleted) await onRefresh();
                     } finally {
@@ -794,6 +794,12 @@ function ActivityQuestions({
                 <p role="status" className={feedback.result === "correct" ? "muted" : "error-panel"}>
                   {feedback.result === "correct" ? "✓ " : feedback.result === "incorrect" ? "✗ " : ""}
                   {feedback.feedback}
+                  {feedback.judgedBy === "ai" && (
+                    <>
+                      {" · "}
+                      <span className="muted">AI 判定</span>
+                    </>
+                  )}
                 </p>
               )}
               {satisfied && <p className="muted">✓ 已答对</p>}

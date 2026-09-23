@@ -185,7 +185,7 @@ export class LearningService {
         aiFeedback = verdict.feedback;
       } catch (error) {
         // 降级（design §6.4）：verdict 保持 rule 结果；原因只进服务端日志，不进用户文案
-        console.error("[learning] ai judge degraded:", error instanceof Error ? error.message : String(error));
+        console.warn("[learning] ai judge degraded:", error instanceof Error ? error.message : String(error));
       }
     }
 

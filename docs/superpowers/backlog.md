@@ -49,3 +49,10 @@
 （零题版本完成后 `reviewOpen=false` 路径已存在；零题 + required 组合被快照自洽
 规则天然禁止）。
 
+
+## 任务 D：`questions: min(0)` 纯阅读小课程（延后自 2026-09-22 activity-teaching-page 设计 §7）
+
+- 设计要点：`questionSetSchema.questions` 放宽为 `min(0)`；OneShot 提示词允许契约声明无评估时输出空 questions（提示词契约测试同步）；`FakeVersionGenerator` 增零题夹具。
+- 连带影响已评估：零题快照的版本完成后无复习项（`reviewOpen=false` 路径已存在）；Activity 必须全部 `content-read`（含 required binding 的自洽规则天然禁止零题+required 组合）；质量门 `question-count` 指标已按「未声明不设限」处理。
+- 延后理由（设计 §13.5 评审倾向）：A/B/C 已是完整可验收切片；D 触及生成侧提示词契约，是真实 provider 漂移高发区，并入会加重真实验收负担；当前无实际纯阅读课程需求，与 A/B/C 零依赖。
+- 建议归宿：S-F 或独立小切片。

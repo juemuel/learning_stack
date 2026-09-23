@@ -10,7 +10,7 @@
 | 1 | Activity 轨道与单 Activity 退化 | done | feat: activity rail and single-activity layout in version learning page | `pnpm test`（530 passed）+ `pnpm typecheck` | 执行裁定：移动端为 CSS 横滑条而非 Collapse（见记录） |
 | 2 | 锚点题就地渲染 | done | feat: render anchored question bindings inline after their blocks | `pnpm test`（532 passed）+ `pnpm typecheck` | 暂停点①已关闭：2026-09-23 实测验收通过（布局错位、已完成活动堆叠两轮修复，见执行记录） |
 | 3 | AI 增强判定（aiEnhanceFeedback） | done | feat: ai-enhanced short-answer judging with rule fallback | `pnpm test`（542 passed）+ `pnpm typecheck` + `pnpm build` | 暂停点②已关闭（2026-09-23 三项复核通过，独立复跑确认） |
-| 4 | judgedBy 标注 + 提示词引导 + 收尾 | not-started | — | — | 暂停点③：最终回归收口 |
+| 4 | judgedBy 标注 + 提示词引导 + 收尾 | done | feat: judged-by badge, prompt guidance and docs wrap-up | `pnpm test`（546 passed）+ `pnpm typecheck` + `pnpm build` | 暂停点③：真实 provider 收口验收待排（提示词变更硬门槛） |
 
 验证命令：`pnpm test` / `pnpm typecheck` / `pnpm build`
 
@@ -27,3 +27,5 @@
 - 2026-09-23 Task 3 done：新增 answer-judge.ts（AiAnswerJudge：extractJson+校验，仅 INVALID_RESPONSE 重试 1 次，网络错直抛；JUDGE_SYSTEM_PROMPT 导出待 Task 4 契约锁定；createAnswerJudgeFromEnv 未配置→null）。submitAttempt 重构为锁外判定（rule→满足五条件才外呼：short-answer+aiEnhanceFeedback+非空字符串+rule 判错+judge 在位；AI 只可把 incorrect 升级 correct）+锁内落盘（重读 session+requireOpen+重定位 binding 后 append——§6.2 硬要求落实，并发测试用受控 gate 验证锁不被长持有）。judgedBy：attempt 记录仅 ai 时落字段（旧记录无字段=rule）；AttemptOutcome 始终返回（降级也标 "rule"，design 验收 3）。languageStyle：采纳设计 §13.6 倾向（覆盖计划裁定 6）——versionSnapshotMetadataSchema 可选 languageStyle，生成时从 teachingNorms 捕获写入并纳入读回校验，判定输入携带、提示词缺省回退简体中文。执行备注：本地测试生成器把第一个 single-choice 改写为 aiEnhance short-answer（Fake 契约链不会自发产出该题型）；测试 judge 需按接口包对象（vi.fn 裸函数踩坑）。
 
 - 2026-09-23 暂停点② 复核通过（审批方独立对拍 2aa68546 + 复跑全量）：①降级——未配置 provider→null→rule；judge 抛错→保持 rule 结果/judgedBy:"rule"/题库文案/提交不失败；仅 INVALID_RESPONSE 层内重试 1 次（REQUEST_FAILED 直抛由服务层降级，单元 4 用例）；rule 判对/choice/空串零外呼（spy 断言）；降级原因仅服务端日志。②隐私——attempt 仅增可选 judgedBy，答案原文与 AI 反馈不落盘；原文仅发已配置 provider（同 AIGateway 通道与 SSRF 守卫），不进事件日志/job store；学习视图脱敏既有锁定不变。③锁——AI 判定在课程锁外（并发 gate 测试实证：judge 挂起期间另一提交即时完成）；锁内重读 session + requireOpen + 重定位 binding 后 append（§6.2 硬要求落实）；升级单向（rule 正确永不外呼）。审批裁定 2 项：AttemptOutcome.judgedBy 始终返回（贴合设计验收 3 字面、客户端契约更简；Task 4 UI 徽章仅 AI 时显示——维持现状）；空字符串零外呼由设计 §8「提示词层拒绝」改为代码层短路——更 fail-closed，采纳为改良偏差。非阻塞备注（Task 4 顺手处理）：降级日志用 console.error 与库内 console.warn 惯例不一；测试夹具 choiceBindingId 实指 self-check（命名误导，注释已说明）。独立复跑：typecheck 0 错 / 542 passed + 5 skipped / build 绿，工作树干净。
+- 2026-09-23 Task 4 done：前端反馈区 judgedBy==='ai' 时标注「AI 判定」徽标（仅 AI 显示，rule=无徽标；outcome 状态全程携带 judgedBy）；SYSTEM_PROMPT 追加 placement/aiEnhanceFeedback 使用引导（只增不删，锚定「需要立即回忆」微型题、incorrect 反馈引导方向）；JUDGE_SYSTEM_PROMPT 契约锁定入 oneshot-prompt-contract.test.ts（裁判角色/verdict 枚举/≤2000/教练式三要素/语言风格/不反问）；README 新增学习页与 AI 判定章节；backlog 落任务 D。复核顺手修：降级日志 console.error→console.warn（对齐库内惯例）；夹具 choiceBindingId→secondaryBindingId（消除 self-check 兜底的命名误导）。
+- 切片收口提醒：本切片改动三个提示词（OneShot 自检+引导、JUDGE），真实 provider 收口验收（新课程走查锚点题渲染 + aiEnhance 判定/降级）为硬门槛，待排期。

@@ -77,6 +77,12 @@ Question 的公共字段（所有题型必填）：{ "id", "prompt", "feedback":
    都会被确定性质量门整体拒绝。
 4. 只输出一个 JSON 对象（无围栏、无解释文字），结构严格遵循上述字段定义。
 
+placement 与 aiEnhanceFeedback 使用引导：
+- placement 用 { "anchorBlockId": ... } 仅限「需要立即回忆」的微型检查题（如假名辨认、
+  公式代入验算、代码输出判断——讲完紧邻内容块就该作答的），其余一律 "activity-end"。
+- short-answer 的 aiEnhanceFeedback 仅在契约评估允许自由文本作答时设 true（此时 rule 判错
+  会由 AI 语义判定兜底）；设 true 时 feedback.incorrect 应引导思考方向而非直接给出标准答案。
+
 summaryForNextVersion：30-200 字，回顾本版达成的能力证据（对应契约 competencyGoal 与
 本版 expectedEvidence），供下一版本衔接；不要只复述标题。`;
 

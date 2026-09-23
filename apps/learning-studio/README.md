@@ -110,6 +110,12 @@ sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; fo
 - **用 AI 创建大纲**（`/author/syllabus/new`）：普通用户唯一的新建课程入口（NL 描述 + 参考资料）。
 - 内部诊断（无主导航入口，路由保留）：三步向导 `/author/courses/new`、课程地图编辑器 `/author/courses/:id/map`、修订页 `/author/revisions`——属冻结的旧制作主线，不投入。
 
+## 学习页与 AI 判定（Activity Teaching Page，2026-09-22）
+
+- **学习步骤轨道**：多 Activity 版本左侧导航（已完成 ✓ 可回看、当前高亮、未解锁置灰）；已完成活动默认折叠为标题行，「展开回看」可查看内容块（题目不回放）。
+- **锚点题就地渲染**：`placement: { anchorBlockId }` 的题目渲染在锚定内容块之后（讲完当场检查），`activity-end` 题保持在末尾。
+- **AI 语义判定（aiEnhanceFeedback）**：主线 short-answer 在 rule 精确匹配判错时外呼 AI 做语义判定（可把 incorrect 升级为 correct，反馈为教练式逐句点评，按快照生成时的 languageStyle 行文）；rule 判对/选择题/空答案零外呼。**AI 通道任何失败静默降级为 rule 结果**（`judgedBy: "rule"`），学习提交永不因 AI 失败报错——与生成链路的 503 `AI_UNAVAILABLE` 语义故意不同。学员答案原文与 AI 反馈不落盘。
+
 ## 自主课程设计（Autonomous Course Design，2026-09-21）
 
 课程创建是 AI 主导的初始化流程（`docs/superpowers/specs/2026-09-21-autonomous-course-design-design.md`）：

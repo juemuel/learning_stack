@@ -73,6 +73,8 @@ function makeBackend(
     initialProgress?: Record<string, string>;
     /** 覆盖题库（锚点题夹具用）。 */
     questionsOverride?: typeof defaultQuestions;
+    /** attempts 端点响应附带的 judgedBy（AI 判定徽标用例）。 */
+    attemptJudgedBy?: string;
   } = {}
 ) {
   let withSnapshot = options.withSnapshot ?? true;
@@ -173,7 +175,8 @@ function makeBackend(
       return json({
         result,
         feedback: result === "correct" ? question.feedback.correct : question.feedback.incorrect,
-        activityCompleted
+        activityCompleted,
+        ...(options.attemptJudgedBy === undefined ? {} : { judgedBy: options.attemptJudgedBy })
       });
     }
     const completeMatch = /\/api\/learning\/sessions\/(sess-[0-9a-f]+)\/activities\/([^/]+)\/complete/.exec(url);
@@ -459,5 +462,44 @@ describe("锚点题就地渲染（Task 2）", () => {
     const doneSection = screen.getByRole("heading", { name: /概念导入.*已完成/ }).closest("div");
     expect(doneSection?.querySelectorAll("input").length ?? 0).toBe(0);
     expect(doneSection?.textContent).toContain("✓ 本活动已完成");
+  });
+});
+
+describe("AI 判定徽标（Task 4：judgedBy 标注，仅 AI 时显示）", () => {
+  afterEach(() => {
+    cleanup();
+    window.sessionStorage.clear();
+    vi.restoreAllMocks();
+  });
+
+  it("attempts 响应带 judgedBy: ai → 反馈区出现「AI 判定」徽标", async () => {
+    const backend = makeBackend({ attemptJudgedBy: "ai" });
+    globalThis.fetch = vi.spyOn(globalThis, "fetch").mockImplementation(backend.handler) as unknown as typeof fetch;
+    const user = userEvent.setup();
+    renderPage();
+
+    // 进入 act-2（核心练习）：先完成 act-1 的阅读
+    await screen.findByText(/概念讲解/);
+    await user.click(screen.getByRole("button", { name: "我已读完，继续" }));
+
+    // 答错必做单选 → 反馈出现且带 AI 判定徽标
+    await user.click((await screen.findAllByRole("radio", { name: "学会语法" }))[0]);
+    await user.click(screen.getAllByRole("button", { name: "提交答案" })[0]);
+    expect(await screen.findByText(/再想想/)).toBeInTheDocument();
+    expect(screen.getByText("AI 判定")).toBeInTheDocument();
+  });
+
+  it("无字段或 rule → 不出现徽标", async () => {
+    const backend = makeBackend({ attemptJudgedBy: "rule" });
+    globalThis.fetch = vi.spyOn(globalThis, "fetch").mockImplementation(backend.handler) as unknown as typeof fetch;
+    const user = userEvent.setup();
+    renderPage();
+
+    await screen.findByText(/概念讲解/);
+    await user.click(screen.getByRole("button", { name: "我已读完，继续" }));
+    await user.click((await screen.findAllByRole("radio", { name: "学会语法" }))[0]);
+    await user.click(screen.getAllByRole("button", { name: "提交答案" })[0]);
+    expect(await screen.findByText(/再想想/)).toBeInTheDocument();
+    expect(screen.queryByText("AI 判定")).not.toBeInTheDocument();
   });
 });

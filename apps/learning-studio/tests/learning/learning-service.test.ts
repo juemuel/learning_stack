@@ -351,7 +351,7 @@ describe("AI 增强判定（Task 3：aiEnhanceFeedback；design §6）", () => {
     };
   }
 
-  async function seed(h: Harness): Promise<{ sessionId: string; shortAnswerBindingId: string; shortAnswerQuestionId: string; choiceBindingId: string; choiceCorrectAnswer: string; choiceWrongAnswer: string }> {
+  async function seed(h: Harness): Promise<{ sessionId: string; shortAnswerBindingId: string; shortAnswerQuestionId: string; secondaryBindingId: string; secondaryAnswer: string; secondaryWrongAnswer: string }> {
     // harness 已生成 v1 快照但未学习完成 → 先完成 v1（解锁 v2），再生成 v2
     const s1 = await h.service.startOrResumeSession(h.courseId, "v1", "ai-session-pre");
     const view1 = await h.service.getLearningView(s1.session.sessionId);
@@ -378,6 +378,7 @@ describe("AI 增强判定（Task 3：aiEnhanceFeedback；design §6）", () => {
     const { session } = await h.service.startOrResumeSession(h.courseId, "v2", "ai-session-2");
     const view = await h.service.getLearningView(session.sessionId);
     const shortQuestion = view.questions.find((q) => q.type === "short-answer");
+    // 次题型：优先 single-choice（choice 零外呼语义）；Fake 契约链只有 short-answer + self-check 时兜底 self-check
     const choiceQuestion = view.questions.find((q) => q.type === "single-choice") ?? view.questions.find((q) => q.type === "self-check");
     if (shortQuestion === undefined || choiceQuestion === undefined) throw new Error("fake 生成器未产出期望题型");
     const findBinding = (questionId: string) => {
@@ -391,9 +392,9 @@ describe("AI 增强判定（Task 3：aiEnhanceFeedback；design §6）", () => {
       sessionId: session.sessionId,
       shortAnswerBindingId: findBinding(shortQuestion.id).bindingId,
       shortAnswerQuestionId: shortQuestion.id,
-      choiceBindingId: findBinding(choiceQuestion.id).bindingId,
-      choiceCorrectAnswer: "c-a",
-      choiceWrongAnswer: "c-b"
+      secondaryBindingId: findBinding(choiceQuestion.id).bindingId,
+      secondaryAnswer: "c-a",
+      secondaryWrongAnswer: "c-b"
     };
   }
 
@@ -438,7 +439,7 @@ describe("AI 增强判定（Task 3：aiEnhanceFeedback；design §6）", () => {
     expect(hit.judgedBy).toBe("rule");
 
     // 非 short-answer 题型判错也不外呼（choice 兜底可能是 self-check → self-checked 同样非 correct）
-    const wrongChoice = await h.service.submitAttempt(ctx.sessionId, ctx.choiceBindingId, ctx.choiceWrongAnswer);
+    const wrongChoice = await h.service.submitAttempt(ctx.sessionId, ctx.secondaryBindingId, ctx.secondaryWrongAnswer);
     expect(wrongChoice.result).not.toBe("correct");
 
     // 空字符串答案判错也不外呼
@@ -464,7 +465,7 @@ describe("AI 增强判定（Task 3：aiEnhanceFeedback；design §6）", () => {
     await waitFor(() => judge.judge.mock.calls.length === 1);
 
     // 提交 2（非 AI 判定题型）在挂起期间完成——证明锁未被长持有
-    const quick = await h.service.submitAttempt(ctx.sessionId, ctx.choiceBindingId, ctx.choiceCorrectAnswer);
+    const quick = await h.service.submitAttempt(ctx.sessionId, ctx.secondaryBindingId, ctx.secondaryAnswer);
     expect(quick.result).not.toBe("correct"); // self-check → self-checked（或 incorrect），均即时返回
 
     releaseJudge!();
@@ -474,7 +475,7 @@ describe("AI 增强判定（Task 3：aiEnhanceFeedback；design §6）", () => {
     const after = await h.service.getLearningView(ctx.sessionId);
     const ids = after.session.attempts.map((a) => a.bindingId);
     expect(ids).toContain(ctx.shortAnswerBindingId);
-    expect(ids).toContain(ctx.choiceBindingId);
+    expect(ids).toContain(ctx.secondaryBindingId);
   });
 
   it("未配置 answerJudge（null）→ 行为与现状一致：rule 判错直接落盘，无异常", async () => {
