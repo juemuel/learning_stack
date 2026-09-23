@@ -62,6 +62,21 @@ class ExtraQuestionsFake implements VersionGenerationStrategy {
   }
 }
 
+/** 生成 Job 等待：截止时间制（全量套件并发负载下 2s 固定预算会偶发耗尽 → 响亮报错而非静默带 undefined 继续）。 */
+async function waitForGeneration(app: FastifyInstance, courseId: string, jobId: string, timeoutMs = 15_000): Promise<void> {
+  const deadline = Date.now() + timeoutMs;
+  for (;;) {
+    const poll = await app.inject({ method: "GET", url: `/api/courses/${courseId}/generation-jobs/${jobId}` });
+    const status = poll.json().status as string;
+    if (status === "succeeded") return;
+    if (status === "failed" || status === "recovery-required") {
+      throw new Error(`generation ended as ${status}: ${String(poll.body).slice(0, 300)}`);
+    }
+    if (Date.now() > deadline) throw new Error(`generation poll timeout (${timeoutMs}ms): ${String(poll.body).slice(0, 300)}`);
+    await new Promise((resolve) => setTimeout(resolve, 25));
+  }
+}
+
 interface App {
   app: FastifyInstance;
   courseId: string;
@@ -114,11 +129,7 @@ async function makeAppAndCompleteV1(tag: string, wrongFirst: boolean): Promise<A
     headers: { "idempotency-key": `rr-gen-${tag}` }
   });
   const jobId = start.json().jobId as string;
-  for (let i = 0; i < 200; i++) {
-    const poll = await app.inject({ method: "GET", url: `/api/courses/${courseId}/generation-jobs/${jobId}` });
-    if (poll.json().status !== "queued" && poll.json().status !== "running") break;
-    await new Promise((resolve) => setTimeout(resolve, 10));
-  }
+  await waitForGeneration(app, courseId, jobId);
   const created = await app.inject({
     method: "POST",
     url: "/api/learning/sessions",

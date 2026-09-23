@@ -70,6 +70,21 @@ async function makeApp(runtimeRoot: string, dataRoot: string) {
   });
 }
 
+/** 生成 Job 等待：截止时间制（全量套件并发负载下 2s 固定预算会偶发耗尽 → 响亮报错而非静默带 undefined 继续）。 */
+async function waitForGeneration(app: Awaited<ReturnType<typeof makeApp>>, courseId: string, jobId: string, timeoutMs = 15_000): Promise<void> {
+  const deadline = Date.now() + timeoutMs;
+  for (;;) {
+    const poll = await app.inject({ method: "GET", url: `/api/courses/${courseId}/generation-jobs/${jobId}` });
+    const status = poll.json().status as string;
+    if (status === "succeeded") return;
+    if (status === "failed" || status === "recovery-required") {
+      throw new Error(`generation ended as ${status}: ${String(poll.body).slice(0, 300)}`);
+    }
+    if (Date.now() > deadline) throw new Error(`generation poll timeout (${timeoutMs}ms): ${String(poll.body).slice(0, 300)}`);
+    await new Promise((resolve) => setTimeout(resolve, 25));
+  }
+}
+
 /** 契约链种子 + 生成 v1 + 完成主线（wrongFirst 决定错题）。返回 courseId。 */
 async function seedCourseAndCompleteV1(app: Awaited<ReturnType<typeof makeApp>>, tag: string, wrongFirst: boolean): Promise<string> {
   const seeded = await app.inject({
@@ -105,11 +120,7 @@ async function seedCourseAndCompleteV1(app: Awaited<ReturnType<typeof makeApp>>,
     headers: { "idempotency-key": `sd-gen-${tag}` }
   });
   const jobId = start.json().jobId as string;
-  for (let i = 0; i < 200; i++) {
-    const poll = await app.inject({ method: "GET", url: `/api/courses/${courseId}/generation-jobs/${jobId}` });
-    if (poll.json().status !== "queued" && poll.json().status !== "running") break;
-    await new Promise((resolve) => setTimeout(resolve, 10));
-  }
+  await waitForGeneration(app, courseId, jobId);
 
   const created = await app.inject({
     method: "POST",
@@ -249,11 +260,7 @@ describe("S-D 端到端验收（spec §9）", () => {
       headers: { "idempotency-key": "sd-dec-gen-v2" }
     });
     const jobId = start.json().jobId as string;
-    for (let i = 0; i < 200; i++) {
-      const poll = await app.inject({ method: "GET", url: `/api/courses/${courseId}/generation-jobs/${jobId}` });
-      if (poll.json().status !== "queued" && poll.json().status !== "running") break;
-      await new Promise((resolve) => setTimeout(resolve, 10));
-    }
+    await waitForGeneration(app, courseId, jobId);
     const created = await app.inject({
       method: "POST",
       url: "/api/learning/sessions",
