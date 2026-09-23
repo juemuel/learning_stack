@@ -1,7 +1,7 @@
 # Activity 教学页与教练式反馈设计规范
 
 日期：2026-09-22  
-状态：**待审阅**（Design 阶段；用户批准后进入 Plan）  
+状态：**已批准，实施中**（2026-09-22 批准进入实施；Task 0–2 完成、暂停点①已关闭，Task 3/4 待执行——进度见 [progress](../progress/2026-09-22-activity-teaching-page-progress.md)，排期见 [ROADMAP](../ROADMAP.md) 阶段 1）  
 评审修订（2026-09-22）：§6.2 补「锁内重读重验」硬要求；§13.5/§13.6 附评审倾向。  
 范围：`VersionLearningPage` 学习播放层（Activity 轨道 / 单 Activity 退化 / 锚点题就地渲染）、
 主线 short-answer 的 AI 增强判定（aiEnhanceFeedback 落地）、快照 schema 一处可选放宽  
