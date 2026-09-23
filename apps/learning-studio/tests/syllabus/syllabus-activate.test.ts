@@ -44,7 +44,7 @@ describe("SyllabusService.activate（事件化激活）", () => {
     expect(current.baseSyllabusRevisionId).toBeNull();
     expect(result.overview.draft).toBeNull();
     expect(result.overview.expectedCurrentSyllabusRevisionId).toBe(current.syllabusRevisionId);
-    expect(result.overview.locked).toBe(false);
+    expect(result.overview.locked).toBe(true); // 冻结语义（2026-09-24）：激活即锁定（查 current）
     expect(current.content.userBrief).toBe(gen.draft.userBrief);
     expect(current.content.versionBlueprints).toHaveLength(3);
 
@@ -61,8 +61,8 @@ describe("SyllabusService.activate（事件化激活）", () => {
     await service.activate(gen.courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 }, "act-key-2");
     await expect(
       service.activate(gen.courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 }, "act-key-2b")
-    ).rejects.toMatchObject({ status: 409, code: "SYLLABUS_CHANGED" });
-    expect((await events.startedEvents()).filter((e) => e.key === "act-key-2b")).toHaveLength(0); // 令牌先于 appendStarted 拦下
+    ).rejects.toMatchObject({ status: 409, code: "SYLLABUS_LOCKED" }); // 冻结（2026-09-24）：旧 token 统一 SYLLABUS_LOCKED
+    expect((await events.startedEvents()).filter((e) => e.key === "act-key-2b")).toHaveLength(0); // 冻结先于 appendStarted 拦下
   });
 
   it("同 key 同 body 重放 → 幂等返回（不新增修订，即使令牌已过期也不 409）", async () => {
@@ -75,24 +75,25 @@ describe("SyllabusService.activate（事件化激活）", () => {
     expect(await store.listRevisions(gen.courseId)).toEqual(["rev-1"]);
   });
 
-  it("重放返回**原激活结果**（v2 评审修复）：A 激活 rev-1 后 B 激活 rev-2，重放 A 仍得 rev-1 而非当前 rev-2", async () => {
+  it("重放返回**原激活结果**（2026-09-24 冻结重写：二次激活不可达，重放在冻结下仍返回原 rev）", async () => {
     const { service, store } = await makeService();
     const gen = await service.generateOutline({ userBrief: "我想学日语五十音" }, "act-gen-3b");
     const a = await service.activate(gen.courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 }, "act-key-3b");
     const syl1 = a.overview.current!.syllabusRevisionId;
-    await service.fineTune(gen.courseId, { feedback: "再加一版", expectedDraftRevision: 0 }, "tune-key-3b");
-    const b = await service.activate(gen.courseId, { expectedCurrentSyllabusRevisionId: syl1, expectedDraftRevision: 1 }, "act-key-3c");
-    expect(b.overview.current?.revisionNumber).toBe(2);
+    // 冻结：不同 key 的二次激活（含 fork 路径）统一 SYLLABUS_LOCKED
+    await expect(
+      service.activate(gen.courseId, { expectedCurrentSyllabusRevisionId: syl1, expectedDraftRevision: 1 }, "act-key-3c")
+    ).rejects.toMatchObject({ status: 409, code: "SYLLABUS_LOCKED" });
 
-    // key A 的重放（响应丢失重试）：返回它自己的 rev-1，而不是当前 rev-2
+    // key A 的重放（响应丢失重试）：completed 事件命中 → 返回原 rev-1，不受冻结影响
     const replayA = await service.activate(gen.courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 }, "act-key-3b");
     expect(replayA.overview.current?.revisionNumber).toBe(1);
     expect(replayA.overview.current?.syllabusRevisionId).toBe(syl1);
     expect(replayA.overview.expectedCurrentSyllabusRevisionId).toBe(syl1);
     expect(replayA.overview.draft).toBeNull();
     // 磁盘状态不受重放影响
-    expect(await store.listRevisions(gen.courseId)).toEqual(["rev-1", "rev-2"]);
-    expect((await store.readCurrentPointer(gen.courseId)).revisionNumber).toBe(2);
+    expect(await store.listRevisions(gen.courseId)).toEqual(["rev-1"]);
+    expect((await store.readCurrentPointer(gen.courseId)).revisionNumber).toBe(1);
   });
 
   it("重放标题取原修订 manifest.courseTitle（v2 复审收口）：rev-1/rev-2 标题不同时，重放旧 key 不返回当前标题", async () => {
@@ -141,36 +142,36 @@ describe("SyllabusService.activate（事件化激活）", () => {
     ).rejects.toMatchObject({ status: 409, code: "IDEMPOTENCY_KEY_REUSED" });
   });
 
-  it("versions/<courseId> 已有已提交快照 → SYLLABUS_LOCKED（draft 保留、无事件副作用；空目录不算快照）", async () => {
+  it("锁定统一查 current（2026-09-24）：无 current 的注入快照不触发锁定；激活后再激活被冻结拒绝", async () => {
     const { service, store, events } = await makeService();
     const gen = await service.generateOutline({ userBrief: "我想学日语" }, "act-gen-5");
-    // 先只建空目录 → 不算快照，可正常激活路径继续（此处直接测锁定分支用完整 manifest）
-    await mkdir(join(store.versionsRoot, gen.courseId, "syl-empty", "v1", "snap-empty"), { recursive: true });
-    const emptyLocked = await service.getOverview(gen.courseId);
-    expect(emptyLocked.locked).toBe(false);
-
+    // 无 current + 注入快照（自然流程不可达的状态）：locked 口径不再查快照
     const snapDir = join(store.versionsRoot, gen.courseId, "syl-0123456789abcdef", "v1", "snap-t1");
     await mkdir(snapDir, { recursive: true });
     await writeFile(join(snapDir, "manifest.json"), JSON.stringify({ metadata: { snapshotId: "snap-t1" } }), "utf8");
+    expect((await service.getOverview(gen.courseId)).locked).toBe(false);
+
+    // 激活成功（冻结前）→ 再激活（不同 key）被冻结拒绝；无新事件副作用
+    await service.activate(gen.courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 }, "act-key-5");
+    const startedCount = (await events.startedEvents()).length;
     await expect(
-      service.activate(gen.courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 }, "act-key-5")
+      service.activate(gen.courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 }, "act-key-5b")
     ).rejects.toMatchObject({ status: 409, code: "SYLLABUS_LOCKED" });
-    expect(await store.readDraft(gen.courseId)).not.toBeNull();
-    expect(await events.startedEvents()).toHaveLength(0);
+    expect((await events.startedEvents()).length).toBe(startedCount);
   });
 
-  it("fork 微调（无快照阶段允许重激活）→ rev-2，baseSyllabusRevisionId=rev-1 修订，历史 rev-1 保留", async () => {
+  it("激活后不可 fork 重激活（2026-09-24 冻结，supersede spec §5.6）：微调与再激活均 SYLLABUS_LOCKED", async () => {
     const { service, store } = await makeService();
     const gen = await service.generateOutline({ userBrief: "我想学日语五十音和自我介绍" }, "act-gen-6");
     const first = await service.activate(gen.courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 }, "act-key-6");
     const syl1 = first.overview.current!.syllabusRevisionId;
-    const tuned = await service.fineTune(gen.courseId, { feedback: "请增加复习环节", expectedDraftRevision: 0 }, "tune-key-6");
-    expect(tuned.draft?.draftRevision).toBe(1);
-    const second = await service.activate(gen.courseId, { expectedCurrentSyllabusRevisionId: syl1, expectedDraftRevision: 1 }, "act-key-6b");
-    expect(second.overview.current?.revisionNumber).toBe(2);
-    expect(second.overview.current?.baseSyllabusRevisionId).toBe(syl1);
-    expect(second.overview.current?.content.description).toContain("请增加复习环节");
-    expect(await store.listRevisions(gen.courseId)).toEqual(["rev-1", "rev-2"]);
+    await expect(
+      service.fineTune(gen.courseId, { feedback: "请增加复习环节", expectedDraftRevision: 0 }, "tune-key-6")
+    ).rejects.toMatchObject({ status: 409, code: "SYLLABUS_LOCKED" });
+    await expect(
+      service.activate(gen.courseId, { expectedCurrentSyllabusRevisionId: syl1, expectedDraftRevision: 0 }, "act-key-6b")
+    ).rejects.toMatchObject({ status: 409, code: "SYLLABUS_LOCKED" });
+    expect(await store.listRevisions(gen.courseId)).toEqual(["rev-1"]); // 历史唯一，无 rev-2
   });
 
   it("未知课程 → COURSE_NOT_FOUND", async () => {
@@ -193,7 +194,8 @@ describe("SyllabusService.activate 并发（课程级锁，v2 修订）", () => 
     const rejected = results.filter((r) => r.status === "rejected") as PromiseRejectedResult[];
     expect(fulfilled).toHaveLength(1);
     expect(rejected).toHaveLength(1);
-    expect(rejected[0].reason).toMatchObject({ status: 409, code: "SYLLABUS_CHANGED" });
+    // 冻结语义（2026-09-24）：胜者提交 current 后，败者撞冻结（旧口径为 SYLLABUS_CHANGED）
+    expect(rejected[0].reason).toMatchObject({ status: 409, code: "SYLLABUS_LOCKED" });
 
     const winner = fulfilled[0].value;
     expect(await store.listRevisions(gen.courseId)).toEqual(["rev-1"]); // 恰好一个 rev 包

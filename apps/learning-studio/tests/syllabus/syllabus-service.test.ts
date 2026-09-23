@@ -20,23 +20,61 @@ afterAll(async () => {
   await Promise.all(tempRoots.map((root) => rm(root, { recursive: true, force: true })));
 });
 
+/** 可观测锁：记录当前持有中的 courseId（Task 2 锁外纪律验证用）。 */
+class TrackedLock extends CourseLock {
+  private readonly held = new Set<string>();
+  async withLock<T>(courseId: string, action: () => Promise<T>): Promise<T> {
+    this.held.add(courseId);
+    try {
+      return await super.withLock(courseId, action);
+    } finally {
+      this.held.delete(courseId);
+    }
+  }
+  isLocked(courseId: string): boolean {
+    return this.held.has(courseId);
+  }
+}
+
+/** 预生成调度 spy：记录调用与调用时锁状态（Task 2 锁外纪律验证）。 */
+function makePrefetchSpy(lock: TrackedLock) {
+  const calls: Array<{ courseId: string; syllabusRevisionId: string; blueprintId: string; reason: string }> = [];
+  const spy = {
+    calls,
+    lockHeldDuringCall: false,
+    schedule: async (input: { courseId: string; syllabusRevisionId: string; blueprintId: string; reason: string }) => {
+      spy.lockHeldDuringCall = lock.isLocked(input.courseId);
+      calls.push(input);
+      return { ...input, outcome: "scheduled" as const, status: "queued" as const, jobId: "job-prefetch-1" };
+    }
+  };
+  return spy;
+}
+
 async function makeService(
-  options: { generator?: OutlineGenerator | null; contractGenerator?: ContractGenerator | null } = {}
-): Promise<{ service: SyllabusService; store: SyllabusStore; root: string; contractStore: ContractStore }> {
+  options: {
+    generator?: OutlineGenerator | null;
+    contractGenerator?: ContractGenerator | null;
+    prefetch?: ReturnType<typeof makePrefetchSpy> | null;
+  } = {}
+): Promise<{ service: SyllabusService; store: SyllabusStore; root: string; contractStore: ContractStore; prefetch: ReturnType<typeof makePrefetchSpy> | null }> {
   const root = await mkdtemp(join(tmpdir(), "syllabus-svc-"));
   tempRoots.push(root);
   const store = new SyllabusStore(join(root, "syllabus"), join(root, "versions"));
   const contractStore = new ContractStore(join(root, "syllabus"));
+  const lock = new TrackedLock();
+  const prefetch = options.prefetch === undefined ? null : options.prefetch;
   const service = new SyllabusService({
     store,
     generator: options.generator === undefined ? new FakeOutlineGenerator() : options.generator,
     contractStore,
     contractGenerator: options.contractGenerator === undefined ? null : options.contractGenerator,
     events: new EventLog(join(root, "authoring", "events.jsonl")),
-    lock: new CourseLock(),
-    quarantineRoot: join(root, "quarantine")
+    lock,
+    quarantineRoot: join(root, "quarantine"),
+    versionPrefetch: prefetch
   });
-  return { service, store, root, contractStore };
+  return { service, store, root, contractStore, prefetch };
 }
 
 /** 录制调用的 Contract 生成器 stub：由 seed 文本确定性构造合法 ContractDraftRecord。 */
@@ -145,19 +183,21 @@ describe("SyllabusService.generateOutline", () => {
     ).rejects.toMatchObject({ status: 409, code: "IDEMPOTENCY_KEY_REUSED" });
   });
 
-  it("grounding 连续性：生成(带参考资料) → 激活(draft 删除) → fork 微调仍携带原始参考资料", async () => {
+  it("grounding 连续性（2026-09-24 冻结语义）：激活前微调携带原始参考资料；激活后微调被 SYLLABUS_LOCKED 拒绝", async () => {
     const generator = new CapturingGenerator();
     const { service } = await makeService({ generator });
     const refs = [{ label: "official-outline", content: "CFA Level II topic outline" }];
     const generated = await service.generateOutline({ userBrief: "备考", references: refs }, "gen-cont-1");
 
-    // 激活后 draft 被删除（激活流程第 ④ 步）
-    await service.activate(generated.courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 }, "act-cont-1");
-
-    const before = generator.calls.length;
+    // 激活前微调：references 连续性仍成立
     await service.fineTune(generated.courseId, { feedback: "请增加案例题", expectedDraftRevision: 0 }, "ft-cont-1");
-    const forkCall = generator.calls[before]!;
-    expect(forkCall.references).toEqual(refs); // fork 自激活修订 → references 不丢失
+    expect(generator.calls[0]!.references).toEqual(refs);
+
+    // 激活（最终确认）→ 微调被拒（supersede S-A §5.6 fork 条款）
+    await service.activate(generated.courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 1 }, "act-cont-1");
+    await expect(
+      service.fineTune(generated.courseId, { feedback: "再改", expectedDraftRevision: 1 }, "ft-cont-2")
+    ).rejects.toMatchObject({ status: 409, code: "SYLLABUS_LOCKED" });
   });
 
   it("同 key 不同 brief → IDEMPOTENCY_KEY_REUSED；新 key 建新课程", async () => {
@@ -207,15 +247,15 @@ describe("SyllabusService.getOverview", () => {
     expect(overview.draft?.draftRevision).toBe(0);
   });
 
-  it("versions/<courseId> 有已提交 snapshot manifest → locked/hasSnapshots 为 true（注入法）", async () => {
+  it("locked 查 current 而非快照（2026-09-24 冻结语义）：draft-only 课程注入快照 → hasSnapshots=true、locked=false", async () => {
     const { service, store } = await makeService();
     const generated = await service.generateOutline({ userBrief: "我想学日语" }, "gen-key-7");
     const snapDir = join(store.versionsRoot, generated.courseId, "syl-0123456789abcdef", "v1", "snap-t1");
     await mkdir(snapDir, { recursive: true });
     await writeFile(join(snapDir, "manifest.json"), JSON.stringify({ metadata: { snapshotId: "snap-t1" } }), "utf8");
     const overview = await service.getOverview(generated.courseId);
-    expect(overview.locked).toBe(true);
     expect(overview.hasSnapshots).toBe(true);
+    expect(overview.locked).toBe(false); // 无已激活 current → 未冻结（旧口径为 true，已 supersede）
   });
 });
 
@@ -250,7 +290,7 @@ describe("SyllabusService.fineTune（幂等，PUT 必带 key）", () => {
     ).rejects.toMatchObject({ status: 409, code: "IDEMPOTENCY_KEY_REUSED" });
   });
 
-  it("无 draft 但有激活修订（无快照阶段，spec §5.6）→ 从 current 派生工作副本再微调（fork 也吃幂等）", async () => {
+  it("激活后（无快照也）不可再微调（2026-09-24 冻结语义，supersede spec §5.6 fork）", async () => {
     const { service, store } = await makeService();
     const generated = await service.generateOutline({ userBrief: "我想学日语五十音" }, "gen-key-6");
     await writeActivated(
@@ -270,15 +310,11 @@ describe("SyllabusService.fineTune（幂等，PUT 必带 key）", () => {
     const overview = await service.getOverview(generated.courseId);
     expect(overview.draft).toBeNull();
     expect(overview.current?.syllabusRevisionId).toBe("syl-abcdef0123456789");
-    expect(overview.expectedCurrentSyllabusRevisionId).toBe("syl-abcdef0123456789");
+    expect(overview.locked).toBe(true); // 冻结 = 查 current（无快照也锁定）
 
-    const tuned = await service.fineTune(generated.courseId, { feedback: "请加些复习环节", expectedDraftRevision: 0 }, "tune-key-6");
-    expect(tuned.draft?.draftRevision).toBe(1);
-    expect(tuned.draft?.description).toContain("请加些复习环节");
-    expect(tuned.current?.syllabusRevisionId).toBe("syl-abcdef0123456789"); // 激活修订仍保留（锁定前可重激活）
-
-    const replay = await service.fineTune(generated.courseId, { feedback: "请加些复习环节", expectedDraftRevision: 0 }, "tune-key-6");
-    expect(replay.draft?.draftRevision).toBe(1);
+    await expect(
+      service.fineTune(generated.courseId, { feedback: "请加些复习环节", expectedDraftRevision: 0 }, "tune-key-6")
+    ).rejects.toMatchObject({ status: 409, code: "SYLLABUS_LOCKED" });
   });
 
   it("未知课程 → COURSE_NOT_FOUND；空课程（无 draft 无 current）→ DRAFT_NOT_FOUND；未配置生成器 → AI_UNAVAILABLE", async () => {
@@ -544,5 +580,76 @@ describe("Contract 生成有界自纠重试（真实 provider 验收回填）", 
     });
     expect(alwaysBad.calls).toBe(2);
     expect(await contractStore.readDraft((await import("../../src/modules/syllabus/ids.js")).courseIdFromKey("retry-key-2"))).toBeNull();
+  });
+});
+
+describe("激活即冻结与 v1 预生成（2026-09-24 eager 切片 Task 2）", () => {
+  async function seedActivatedPrefetchable() {
+    const lock = new TrackedLock();
+    const prefetch = makePrefetchSpy(lock);
+    const { service, store, root, contractStore } = await makeService({ contractGenerator: new RecordingContractGenerator(), prefetch });
+    const seeded = await service.generateContract({ seed: "我想学日语五十音和自我介绍" }, "freeze-ck");
+    const approved = await service.approveContract(seeded.courseId, { expectedDraftRevision: 0 }, "freeze-ca");
+    await service.generateOutlineFromContract(seeded.courseId, approved.contractRevisionId, "freeze-ok");
+    return { service, store, root, contractStore, prefetch, courseId: seeded.courseId, contractRevisionId: approved.contractRevisionId };
+  }
+
+  it("激活即冻结：locked=true 且无快照时 fineTune/generateOutlineFromContract/再激活全部 SYLLABUS_LOCKED", async () => {
+    const ctx = await seedActivatedPrefetchable();
+    const activated = await ctx.service.activate(ctx.courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 }, "freeze-ak");
+    expect(activated.overview.locked).toBe(true);
+    expect(activated.overview.hasSnapshots).toBe(false);
+
+    const overview = await ctx.service.getOverview(ctx.courseId);
+    await expect(
+      ctx.service.fineTune(ctx.courseId, { feedback: "改一下", expectedDraftRevision: 0 }, "freeze-tune")
+    ).rejects.toMatchObject({ status: 409, code: "SYLLABUS_LOCKED" });
+    await expect(
+      ctx.service.generateOutlineFromContract(ctx.courseId, ctx.contractRevisionId, "freeze-ok2")
+    ).rejects.toMatchObject({ status: 409, code: "SYLLABUS_LOCKED" });
+    await expect(
+      ctx.service.activate(ctx.courseId, { expectedCurrentSyllabusRevisionId: overview.expectedCurrentSyllabusRevisionId, expectedDraftRevision: 0 }, "freeze-ak2")
+    ).rejects.toMatchObject({ status: 409, code: "SYLLABUS_LOCKED" });
+  });
+
+  it("激活后锁外调度 v1：blueprintId=v1、reason=syllabus-activated、调用时课程锁未持有", async () => {
+    const ctx = await seedActivatedPrefetchable();
+    await ctx.service.activate(ctx.courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 }, "freeze-ak");
+    expect(ctx.prefetch!.calls).toEqual([
+      expect.objectContaining({ courseId: ctx.courseId, blueprintId: "v1", reason: "syllabus-activated" })
+    ]);
+    expect(ctx.prefetch!.lockHeldDuringCall).toBe(false);
+  });
+
+  it("同 key 激活重放：幂等返回原激活结果，重放路径同样经过调度（不绕过；去重由调度器负责）", async () => {
+    const ctx = await seedActivatedPrefetchable();
+    const first = await ctx.service.activate(ctx.courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 }, "freeze-replay");
+    const second = await ctx.service.activate(ctx.courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 }, "freeze-replay");
+    expect(second.overview.expectedCurrentSyllabusRevisionId).toBe(first.overview.expectedCurrentSyllabusRevisionId);
+    // 审批条件 3：early-return 重放路径不绕过锁外幂等调度（第二次调用目标一致）
+    expect(ctx.prefetch!.calls).toHaveLength(2);
+    expect(ctx.prefetch!.calls[0]).toEqual(ctx.prefetch!.calls[1]);
+    expect(ctx.prefetch!.lockHeldDuringCall).toBe(false);
+  });
+
+  it("调度失败不回滚激活：主线 current 已落盘，异常只记日志", async () => {
+    const lock = new TrackedLock();
+    const broken = {
+      calls: [] as unknown[],
+      lockHeldDuringCall: false,
+      schedule: async () => {
+        throw new Error("scheduler unavailable");
+      }
+    };
+    const { service } = await makeService({ contractGenerator: new RecordingContractGenerator(), prefetch: broken });
+    const seeded = await service.generateContract({ seed: "我想学日语" }, "nofail-ck");
+    const approved = await service.approveContract(seeded.courseId, { expectedDraftRevision: 0 }, "nofail-ca");
+    await service.generateOutlineFromContract(seeded.courseId, approved.contractRevisionId, "nofail-ok");
+
+    const activated = await service.activate(seeded.courseId, { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 }, "nofail-ak");
+    expect(activated).toBeDefined();
+    const overview = await service.getOverview(seeded.courseId);
+    expect(overview.current).not.toBeNull();
+    void lock;
   });
 });

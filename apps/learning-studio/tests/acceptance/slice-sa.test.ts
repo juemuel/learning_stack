@@ -153,7 +153,7 @@ describe("S-A end-to-end acceptance", () => {
       payload: { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 1 }
     });
     expect(staleAct.statusCode).toBe(409);
-    expect(staleAct.json().code).toBe("SYLLABUS_CHANGED");
+    expect(staleAct.json().code).toBe("SYLLABUS_LOCKED"); // 2026-09-24 冻结：激活后再激活统一拒绝
 
     // 8) 磁盘布局（S-2）：激活即弃 draft；course/current/rev-1 就位；无 .activating-* 残留
     await expect(readFile(join(courseDir, "draft.json"))).rejects.toThrow();

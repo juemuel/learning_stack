@@ -152,7 +152,7 @@ describe("syllabus routes", () => {
     await app.inject({ method: "POST", url: `/api/authoring/courses/${courseIdB}/syllabus/activate`, headers: { "idempotency-key": "a2" }, payload: { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 } });
     const changed = await app.inject({ method: "POST", url: `/api/authoring/courses/${courseIdB}/syllabus/activate`, headers: { "idempotency-key": "a3" }, payload: { expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 0 } });
     expect(changed.statusCode).toBe(409);
-    expect(changed.json().code).toBe("SYLLABUS_CHANGED");
+    expect(changed.json().code).toBe("SYLLABUS_LOCKED"); // 2026-09-24 冻结：再激活统一拒绝
 
     const lib = await app.inject({ method: "GET", url: "/api/authoring/syllabus/courses" });
     expect(lib.json().courses).toHaveLength(2);
@@ -160,7 +160,7 @@ describe("syllabus routes", () => {
     await app.close();
   });
 
-  it("无快照阶段 fork 重激活（HTTP 全链）：rev-1 → 微调（带 key）→ rev-2（base=rev-1）", async () => {
+  it("激活后不可 fork 重激活（HTTP 全链，2026-09-24 冻结）：微调与再激活均 409 SYLLABUS_LOCKED", async () => {
     const { app } = await makeApp();
     const gen = await generate(app, "g6");
     const courseId = gen.json().courseId;
@@ -169,12 +169,12 @@ describe("syllabus routes", () => {
     const syl1 = act1.json().overview.current.syllabusRevisionId;
 
     const tuned = await app.inject({ method: "PUT", url: `/api/authoring/courses/${courseId}/syllabus`, headers: { "idempotency-key": "t6" }, payload: { feedback: "请增加复习环节", expectedDraftRevision: 0 } });
-    expect(tuned.json().draft.draftRevision).toBe(1);
+    expect(tuned.statusCode).toBe(409);
+    expect(tuned.json().code).toBe("SYLLABUS_LOCKED");
 
-    const act2 = await app.inject({ method: "POST", url: `/api/authoring/courses/${courseId}/syllabus/activate`, headers: { "idempotency-key": "a6b" }, payload: { expectedCurrentSyllabusRevisionId: syl1, expectedDraftRevision: 1 } });
-    expect(act2.statusCode).toBe(200);
-    expect(act2.json().overview.current.revisionNumber).toBe(2);
-    expect(act2.json().overview.current.baseSyllabusRevisionId).toBe(syl1);
+    const act2 = await app.inject({ method: "POST", url: `/api/authoring/courses/${courseId}/syllabus/activate`, headers: { "idempotency-key": "a6b" }, payload: { expectedCurrentSyllabusRevisionId: syl1, expectedDraftRevision: 0 } });
+    expect(act2.statusCode).toBe(409);
+    expect(act2.json().code).toBe("SYLLABUS_LOCKED");
     await app.close();
   });
 });

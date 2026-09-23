@@ -29,6 +29,7 @@ import type { CourseLock } from "../authoring/course-lock.js";
 import { AuthoringError } from "../authoring/errors.js";
 import type { EventLog } from "../authoring/event-log.js";
 import type { ContractStore } from "./contract-store.js";
+import type { PrefetchResult, VersionPrefetchScheduler } from "../generation/version-prefetch.js";
 import { runContractQualityGate } from "./contract-quality-gate.js";
 import type { ContractGenerateInput, ContractGenerator } from "./contract-generator.js";
 import { courseIdFromKey, newContractRevisionId, newSyllabusRevisionId } from "./ids.js";
@@ -52,6 +53,8 @@ export interface SyllabusServiceDeps {
   lock: CourseLock;
   /** reconcileActivate 隔离孤儿 rev-N 包的目标目录（Task S-6/S-7 使用）。 */
   quarantineRoot: string;
+  /** 激活后 v1 预生成调度（design 2026-09-24）：锁外调用；null = 不调度（测试/旧装配）。 */
+  versionPrefetch?: VersionPrefetchScheduler | null;
 }
 
 function toDraftDTO(draft: SyllabusDraft): SyllabusDraftDTO {
@@ -367,6 +370,11 @@ export class SyllabusService {
     const requestHash = hashRequest({ courseId, contractRevisionId });
     return this.deps.lock.withLock(courseId, async () => {
       await this.requireCourse(courseId);
+      // 冻结（design 2026-09-24 §2）：已激活 current → 拒绝再生成大纲草稿
+      const pointerNow = await this.deps.store.readCurrentPointer(courseId);
+      if (pointerNow.syllabusRevisionId !== null) {
+        throw new AuthoringError(409, "SYLLABUS_LOCKED", "大纲已激活（最终确认）；激活后不可再生成或修改大纲，如需调整请新建课程");
+      }
       const approved = await this.deps.contractStore.readCurrentRevision(courseId);
       if (approved === null || approved.manifest.contractRevisionId !== contractRevisionId) {
         throw new AuthoringError(409, "CONTRACT_NOT_APPROVED", "必须先确认课程设计（approve）且 revision 仍为当前生效版本");
@@ -546,25 +554,16 @@ export class SyllabusService {
     const requestHash = hashRequest({ courseId, body: input });
     return this.deps.lock.withLock(courseId, async () => {
       const record = await this.requireCourse(courseId);
+      // 冻结（design 2026-09-24 §2，supersede S-A §5.6 fork 条款）：已激活 current → 拒绝微调
+      const pointerNow = await this.deps.store.readCurrentPointer(courseId);
+      if (pointerNow.syllabusRevisionId !== null) {
+        throw new AuthoringError(409, "SYLLABUS_LOCKED", "大纲已激活（最终确认）；激活后不可微调或重新激活，如需调整请新建课程");
+      }
       let draft = await this.deps.store.readDraft(courseId);
       if (draft === null) {
-        const activated = await this.readActivated(courseId);
-        if (activated === null) {
-          throw new AuthoringError(404, "DRAFT_NOT_FOUND", "没有可微调的 draft 或激活修订");
-        }
-        // fork：从当前激活修订派生工作副本（spec §5.6 无快照阶段允许微调并重新激活）
-        draft = {
-          courseId,
-          title: record.title,
-          description: activated.content.description,
-          userBrief: activated.content.userBrief,
-          teachingNorms: activated.content.teachingNorms,
-          versionBlueprints: activated.content.versionBlueprints,
-          references: activated.content.references ?? [],
-          draftRevision: 0,
-          updatedAt: new Date().toISOString()
-        };
+        throw new AuthoringError(404, "DRAFT_NOT_FOUND", "没有可微调的大纲草稿；大纲激活后已冻结（最终确认）");
       }
+      void record;
       // 幂等重放：同 key 同 body → 上次写入已落盘，返回现状；同 key 异 body → 409
       if (draft.lastRequest !== undefined && draft.lastRequest.key === idempotencyKey) {
         if (draft.lastRequest.requestHash !== requestHash) {
@@ -634,7 +633,8 @@ export class SyllabusService {
       title: record.title,
       kind: "new",
       hasSnapshots,
-      locked: hasSnapshots,
+      // 冻结语义（design 2026-09-24 §2）：locked = 存在已激活 current（不再是「存在快照」）
+      locked: pointer.syllabusRevisionId !== null,
       expectedCurrentSyllabusRevisionId: pointer.syllabusRevisionId,
       draft: draft === null ? null : toDraftDTO(draft),
       current
@@ -731,7 +731,7 @@ export class SyllabusService {
     idempotencyKey: string
   ): Promise<ActivateSyllabusResult> {
     const requestHash = hashRequest({ courseId, body: input });
-    return this.deps.lock.withLock(courseId, async () => {
+    const result = await this.deps.lock.withLock(courseId, async () => {
       await this.requireCourse(courseId);
 
       const completed = await this.deps.events.completedEvent(idempotencyKey);
@@ -759,11 +759,13 @@ export class SyllabusService {
       }
 
       const pointer = await this.deps.store.readCurrentPointer(courseId);
+      // 冻结（design 2026-09-24 §2）：已激活 current → 再激活一律拒绝（含旧 token；
+      // 同 key 重放已在上方 completed/priorStarted 分支幂等返回，不经过此处）
+      if (pointer.syllabusRevisionId !== null) {
+        throw new AuthoringError(409, "SYLLABUS_LOCKED", "大纲已激活（最终确认）；不可重复激活或修改，如需调整请新建课程");
+      }
       if (pointer.syllabusRevisionId !== input.expectedCurrentSyllabusRevisionId) {
         throw new AuthoringError(409, "SYLLABUS_CHANGED");
-      }
-      if (await this.deps.store.hasAnySnapshot(courseId)) {
-        throw new AuthoringError(409, "SYLLABUS_LOCKED", "该大纲已生成过版本快照并进入锁定；后续修改走版本生成流程（S-B）");
       }
       const draft = await this.deps.store.readDraft(courseId);
       if (draft === null) throw new AuthoringError(404, "DRAFT_NOT_FOUND");
@@ -829,6 +831,33 @@ export class SyllabusService {
         throw error;
       }
     });
+
+    // 锁外预生成 v1（design 2026-09-24 §1/§4）：激活事务已提交、课程锁已释放；
+    // 覆盖新激活与 completed 重放两条路径（调度器内部幂等，重放返回 existing-job/快照）。
+    // 调度失败只记日志，不撤销已完成的激活。
+    const firstVersionPrefetch = await this.scheduleFirstVersionAfterActivation(courseId);
+    return firstVersionPrefetch === null ? result : { ...result, firstVersionPrefetch };
+  }
+
+  /** 激活后预生成当前大纲第一个 Version（锁外调用；未装配调度器 → null）。 */
+  private async scheduleFirstVersionAfterActivation(courseId: string): Promise<PrefetchResult | null> {
+    if (this.deps.versionPrefetch == null) return null;
+    try {
+      const pointer = await this.deps.store.readCurrentPointer(courseId);
+      if (pointer.syllabusRevisionId === null || pointer.revisionNumber === null) return null;
+      const parsed = await this.deps.store.readRevision(courseId, `rev-${pointer.revisionNumber}`);
+      if (parsed === null || parsed.content.versionBlueprints.length === 0) return null;
+      const first = parsed.content.versionBlueprints[0]!;
+      return await this.deps.versionPrefetch.schedule({
+        courseId,
+        syllabusRevisionId: pointer.syllabusRevisionId,
+        blueprintId: first.id,
+        reason: "syllabus-activated"
+      });
+    } catch (error) {
+      console.warn("[syllabus] v1 prefetch failed:", error instanceof Error ? error.message : String(error));
+      return null;
+    }
   }
 
   /**

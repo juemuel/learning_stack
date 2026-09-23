@@ -332,4 +332,13 @@ export interface GenerateOutlineResult {
 export interface ActivateSyllabusResult {
   courseId: string;
   overview: SyllabusCourseOverviewDTO;
+  /** 激活后首个 Version 预生成调度结果（design 2026-09-24；未装配调度器时缺省）。 */
+  firstVersionPrefetch?: {
+    blueprintId: string;
+    outcome: "scheduled" | "existing-job" | "existing-snapshot" | "failed";
+    jobId?: string;
+    snapshotId?: string;
+    status?: string;
+    errorCode?: string;
+  };
 }

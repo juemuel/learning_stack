@@ -312,17 +312,35 @@ describe("GenerationService 失败与重试（spec §9.5）", () => {
     expect(done.snapshotId).toMatch(/^snap-[0-9a-f]{16}$/);
   });
 
-  it("锁内重核：生成运行中大纲换修订 → failed(SYLLABUS_CHANGED)、EventLog aborted、无快照落盘；retry 被拒（不可重试）", async () => {
+  it("锁内重核（2026-09-24 冻结重写，防御网）：生成运行中指针漂移 → failed(SYLLABUS_CHANGED)、无快照落盘；retry 被拒", async () => {
     const deferred = deferredGenerator();
     const h = await makeHarness({ generator: deferred });
     const first = await h.service.trigger(h.courseId, "v1", "gen-key-sc");
     if (first.outcome !== "job") throw new Error("expected job");
     await waitFor(() => deferred.pending === 1);
 
-    // 大纲变更：fork 微调并激活 rev-2（无快照阶段允许）
-    await h.syllabusService.fineTune(h.courseId, { feedback: "调整大纲", expectedDraftRevision: 0 }, "tune-sc");
-    const overview = await h.syllabusService.getOverview(h.courseId);
-    await h.syllabusService.activate(h.courseId, { expectedCurrentSyllabusRevisionId: overview.expectedCurrentSyllabusRevisionId, expectedDraftRevision: 1 }, "act-sc");
+    // 用户路径的 fork 微调已冻结（SYLLABUS_LOCKED）；防御网经 store 层模拟指针漂移到 rev-2
+    await expect(h.syllabusService.fineTune(h.courseId, { feedback: "调整大纲", expectedDraftRevision: 0 }, "tune-sc")).rejects.toMatchObject({
+      status: 409,
+      code: "SYLLABUS_LOCKED"
+    });
+    const pointer = await h.syllabusStore.readCurrentPointer(h.courseId);
+    const rev1 = await h.syllabusStore.readRevision(h.courseId, `rev-${pointer.revisionNumber}`);
+    const manifest2 = await h.syllabusStore.writeRevisionPackage(
+      h.courseId,
+      "rev-2",
+      rev1!.content,
+      { eventId: "evt-sc-defensive", key: "sc-defensive", requestHash: "h".repeat(64), targetSyllabusRevisionId: "syl-scdefensive001" },
+      pointer.syllabusRevisionId,
+      rev1!.manifest.courseTitle
+    );
+    await h.syllabusStore.writeCurrentPointer(h.courseId, {
+      syllabusRevisionId: "syl-scdefensive001",
+      revisionNumber: manifest2.revisionNumber,
+      activation: pointer.activation!
+    });
+    const record = await h.syllabusStore.readCourse(h.courseId);
+    await h.syllabusStore.saveCourse({ ...record!, currentSyllabusRevisionId: "syl-scdefensive001" });
 
     deferred.settle();
     await waitFor(async () => (await jobStatus(h, first.job.jobId)) === "failed");

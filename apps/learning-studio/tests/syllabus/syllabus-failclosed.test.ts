@@ -67,15 +67,16 @@ describe("损坏状态 fail-closed（v2 复审收口）", () => {
     ).rejects.toThrow();
   });
 
-  it("snap 目录下存在不可解析的 manifest.json → hasAnySnapshot 返回 true（无法排除已提交 → 按锁定处理）", async () => {
+  it("snap 目录下存在不可解析的 manifest.json → hasAnySnapshot 返回 true（store 层 fail-closed 不变）；locked 改查 current", async () => {
     const { service, store } = await makeService();
     const gen = await service.generateOutline({ userBrief: "我想学日语" }, "fc-gen-4");
     const snapDir = join(store.versionsRoot, gen.courseId, "syl-failclosed0001", "v1", "snap-x");
     await mkdir(snapDir, { recursive: true });
     await writeFile(join(snapDir, "manifest.json"), "{ truncated", "utf8");
-    expect(await store.hasAnySnapshot(gen.courseId)).toBe(true);
+    expect(await store.hasAnySnapshot(gen.courseId)).toBe(true); // store 层：无法排除已提交 → true
     const overview = await service.getOverview(gen.courseId);
-    expect(overview.locked).toBe(true);
+    expect(overview.hasSnapshots).toBe(true);
+    expect(overview.locked).toBe(false); // 2026-09-24 冻结语义：locked 查 current，不再由快照触发
   });
 
   it("库列表单课损坏不拖垮整页：损坏课程降级可见，健康课程照常列出", async () => {

@@ -280,22 +280,38 @@ describe("S-B end-to-end acceptance（设计包 B.8 七场景）", () => {
     });
     const jobId = start.json().jobId as string;
 
-    // 生成挂起期间：微调并激活 rev-2
+    // 2026-09-24 冻结：用户路径的「微调 + 重激活」已不可达（409 SYLLABUS_LOCKED）
     const tuned = await app.inject({
       method: "PUT",
       url: `/api/authoring/courses/${courseId}/syllabus`,
       headers: { "idempotency-key": "s4-tune" },
       payload: { feedback: "调整大纲", expectedDraftRevision: 0 }
     });
-    expect(tuned.statusCode).toBe(200);
-    const overview = await app.inject({ method: "GET", url: `/api/authoring/courses/${courseId}/syllabus` });
-    const activated = await app.inject({
-      method: "POST",
-      url: `/api/authoring/courses/${courseId}/syllabus/activate`,
-      headers: { "idempotency-key": "s4-act" },
-      payload: { expectedCurrentSyllabusRevisionId: overview.json().expectedCurrentSyllabusRevisionId, expectedDraftRevision: 1 }
+    expect(tuned.statusCode).toBe(409);
+    expect(tuned.json().code).toBe("SYLLABUS_LOCKED");
+
+    // 防御网验证（非用户可达）：生成挂起期间，经 store 层直接把 current 指针迁到 rev-2，
+    // 模拟并发/迁移类指针漂移 → 释放生成器后锁内重核应失败为 SYLLABUS_CHANGED
+    const { SyllabusStore } = await import("../../src/modules/syllabus/syllabus-store.js");
+    const store = new SyllabusStore(join(hang, "runtime", "syllabus"), join(hang, "runtime", "versions"));
+    const pointer = await store.readCurrentPointer(courseId);
+    const rev1 = await store.readRevision(courseId, `rev-${pointer.revisionNumber}`);
+    const identity = pointer.activation!;
+    const manifest2 = await store.writeRevisionPackage(
+      courseId,
+      "rev-2",
+      rev1!.content,
+      { eventId: "evt-s4-defensive", key: "s4-defensive", requestHash: "h".repeat(64), targetSyllabusRevisionId: "syl-s4defensive00001" },
+      pointer.syllabusRevisionId,
+      rev1!.manifest.courseTitle
+    );
+    await store.writeCurrentPointer(courseId, {
+      syllabusRevisionId: "syl-s4defensive00001",
+      revisionNumber: manifest2.revisionNumber,
+      activation: identity
     });
-    expect(activated.statusCode).toBe(200);
+    const record = await store.readCourse(courseId);
+    await store.saveCourse({ ...record!, currentSyllabusRevisionId: "syl-s4defensive00001" });
 
     // 释放生成器 → 锁内重核失败
     const generation = (app as unknown as { generation?: { startupGenerationRecovery: () => Promise<unknown> } }).generation;
