@@ -81,13 +81,16 @@ export function CourseDetailPage({ client: clientProp }: { client?: CatalogClien
 
           <section aria-labelledby="learnable-heading">
             <h2 id="learnable-heading">版本路线</h2>
-            <p className="muted">点击版本进入学习页；未生成的版本会在进入时自动生成内容。</p>
+            <p className="muted">版本按顺序解锁；内容在解锁前由系统预生成，生成状态见各版本徽标。</p>
             <ol className="version-list">
               {state.versions.map((version, index) => {
                 const badge = aiVersionBadge(version);
                 // 主线顺序解锁：存在更早未完成版本 → 锁定（不可点，提示先修前置）
                 const earlierIncomplete = state.versions.slice(0, index).find((v) => !v.completed);
                 const locked = earlierIncomplete !== undefined && !version.completed;
+                // 解锁参照 = 紧邻前序版本（逐级链式解锁）：v3 显示「完成 v2 后解锁」，
+                // 而不是「第一个未完成的 v1」——后者会误导为完成 v1 即全部解锁（2026-09-24 用户报障）
+                const predecessor = index > 0 ? state.versions[index - 1]! : null;
                 return (
                   <li key={version.blueprintId} className="version-row">
                     <span className="version-id">{version.blueprintId}</span>
@@ -101,7 +104,7 @@ export function CourseDetailPage({ client: clientProp }: { client?: CatalogClien
                       </Link>
                     )}
                     <span className="status-badge" data-status={badge.status}>
-                      {locked ? `完成 ${earlierIncomplete!.blueprintId} 后解锁` : badge.label}
+                      {locked ? `完成 ${predecessor?.blueprintId ?? earlierIncomplete!.blueprintId} 后解锁` : badge.label}
                     </span>
                   </li>
                 );
