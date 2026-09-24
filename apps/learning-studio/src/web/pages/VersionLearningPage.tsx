@@ -244,39 +244,12 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
   /** 已完成活动的回看展开集合（design 2026-09-23 验收裁定：默认折叠，轨道/标题可展开）。 */
   const [expandedCompleted, setExpandedCompleted] = useState<ReadonlySet<string>>(new Set());
   const [answers, setAnswers] = useState<Record<string, unknown>>({});
-  const pollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const createSession = useCallback(async (): Promise<LearningViewDTO> => {
     const sessionKey = persistedKey("sb-learn-key", courseId, blueprintId);
     const result = await client.createSession(courseId, blueprintId, sessionKey);
     return client.getLearningView(result.session.sessionId);
   }, [client, courseId, blueprintId]);
-
-  const pollJob = useCallback(
-    (jobId: string, onSucceeded: () => void, onError: (message: string) => void, attempt = 0) => {
-      if (attempt > 300) {
-        onError("生成超时，请稍后重试");
-        return;
-      }
-      pollTimer.current = setTimeout(async () => {
-        try {
-          const job = await client.getJob(courseId, jobId);
-          if (job.status === "succeeded") {
-            onSucceeded();
-          } else if (job.status === "failed") {
-            onError(generationFailureMessage(job));
-          } else if (job.status === "recovery-required") {
-            onError("生成结果无法安全恢复，已保留证据等待管理员处理");
-          } else {
-            pollJob(jobId, onSucceeded, onError, attempt + 1);
-          }
-        } catch (cause) {
-          onError(cause instanceof Error ? cause.message : "生成状态查询失败");
-        }
-      }, 300);
-    },
-    [client, courseId]
-  );
 
   useEffect(() => {
     let stale = false;
@@ -309,107 +282,40 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
       } catch (error) {
         if (stale) return;
         if (error instanceof ApiError && error.status === 404) {
-          // 快照未生成 → 触发生成（幂等键绑定浏览器会话；重试换新键）
-          const genKey = persistedKey("sb-gen-key", courseId, blueprintId);
+          // 2026-09-24 预生成：学习页不触发、不轮询——一次性读取版本状态并展示引导
           try {
-            const start = await client.startGeneration(courseId, blueprintId, genKey);
-            if (start.status === "succeeded" && typeof start.snapshotId === "string") {
-              const view = await createSession();
-              if (!stale) {
-                setView(view);
-                setPhase({ kind: "learning" });
-              }
+            const statuses = await client.versionStatuses(courseId);
+            const status = statuses.versions.find((v) => v.blueprintId === blueprintId);
+            if (status === undefined) {
+              setPhase({ kind: "error", message: "当前大纲中不存在该版本", stage: "generate" });
               return;
             }
-            if (typeof start.jobId === "string") {
-              if (!stale) setPhase({ kind: "generating", jobId: start.jobId });
-              pollJob(
-                start.jobId,
-                async () => {
-                  const view = await createSession();
-                  if (!stale) {
-                    setView(view);
-                    setPhase({ kind: "learning" });
-                  }
-                },
-                (message) => {
-                  if (!stale) setPhase({ kind: "error", message, stage: "generate", jobId: start.jobId });
-                }
-              );
-              return;
-            }
-            if (!stale) setPhase({ kind: "error", message: "生成启动失败，请重试", stage: "generate" });
-            return;
-          } catch (startError) {
-            if (!stale) {
+            if (status.generationStatus === "queued" || status.generationStatus === "running") {
+              setPhase({ kind: "error", message: "内容正在后台生成，请稍后从课程总览进入。", stage: "generate" });
+            } else if (status.generationStatus === "failed") {
               setPhase({
                 kind: "error",
-                message: startError instanceof Error ? startError.message : "生成启动失败，请重试",
+                message: `内容生成失败${status.generationErrorCode === undefined ? "" : `（${status.generationErrorCode}）`}；请返回课程总览重试。`,
                 stage: "generate"
               });
+            } else if (status.generationStatus === "recovery-required") {
+              setPhase({ kind: "error", message: "生成结果无法安全恢复，已保留证据等待管理员处理。", stage: "generate" });
+            } else {
+              setPhase({ kind: "error", message: "该版本尚未开始生成；请返回课程总览发起。", stage: "generate" });
             }
-            return;
+          } catch {
+            setPhase({ kind: "error", message: "版本状态不可用，请返回课程总览。", stage: "generate" });
           }
+          return;
         }
-        if (!stale) {
-          setPhase({ kind: "error", message: error instanceof Error ? error.message : "加载失败", stage: "session" });
-        }
+        setPhase({ kind: "error", message: error instanceof Error ? error.message : "加载失败", stage: "session" });
       }
     };
     void boot();
     return () => {
       stale = true;
-      if (pollTimer.current !== null) clearTimeout(pollTimer.current);
     };
-  }, [courseId, blueprintId, client, createSession, pollJob]);
-
-  const retryGeneration = async () => {
-    setPhase({ kind: "error", message: "正在重试…", stage: "generate" });
-    const freshKey = crypto.randomUUID();
-    try {
-      // 已有 Job（含失败）→ 专用 retry 端点；否则会 409 GENERATION_IN_PROGRESS
-      if (phase.kind === "error" && phase.stage === "generate" && typeof phase.jobId === "string") {
-        const job = await client.retryGeneration(courseId, phase.jobId, freshKey);
-        setPhase({ kind: "generating", jobId: job.jobId });
-        pollJob(
-          job.jobId,
-          async () => {
-            const view = await createSession();
-            setView(view);
-            setPhase({ kind: "learning" });
-          },
-          (message) => setPhase({ kind: "error", message, stage: "generate", jobId: job.jobId })
-        );
-        return;
-      }
-      const start = await client.startGeneration(courseId, blueprintId, freshKey);
-      if (start.status === "succeeded") {
-        const view = await createSession();
-        setView(view);
-        setPhase({ kind: "learning" });
-        return;
-      }
-      if (typeof start.jobId === "string") {
-        setPhase({ kind: "generating", jobId: start.jobId });
-        pollJob(
-          start.jobId,
-          async () => {
-            const view = await createSession();
-            setView(view);
-            setPhase({ kind: "learning" });
-          },
-          (message) => setPhase({ kind: "error", message, stage: "generate" })
-        );
-        return;
-      }
-      // 已有快照（此前其实已生成成功）→ 直接进入
-      const view = await createSession();
-      setView(view);
-      setPhase({ kind: "learning" });
-    } catch (cause) {
-      setPhase({ kind: "error", message: cause instanceof Error ? cause.message : "重试失败", stage: "generate" });
-    }
-  };
+  }, [courseId, blueprintId, client, createSession]);
 
   // ---- 渲染分支 ----
 
@@ -420,20 +326,6 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
         ← 返回课程总览
       </Link>
         <p className="muted" role="status">正在加载…</p>
-      </section>
-    );
-  }
-
-  if (phase.kind === "generating") {
-    return (
-      <section className="version-learning">
-      <Link to={`/learn/courses/${courseId}`} className="back-link">
-        ← 返回课程总览
-      </Link>
-        <h1>正在生成 {blueprintId}…</h1>
-        <p className="muted" role="status">
-          AI 正在为这一版本生成全部学习内容，通常需要几十秒。生成完成后将自动进入学习。
-        </p>
       </section>
     );
   }
@@ -450,14 +342,13 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
             {phase.stage === "generate" ? "生成失败：" : "加载失败："}
             {phase.message}
           </span>
-          {phase.stage === "generate" ? (
-            <button type="button" className="button secondary" onClick={() => void retryGeneration()}>
-              重试生成
-            </button>
-          ) : (
-            <button type="button" className="button secondary" onClick={() => window.location.reload()}>
-              重试
-            </button>
+          <button type="button" className="button secondary" onClick={() => window.location.reload()}>
+            重新加载
+          </button>
+          {phase.stage === "generate" && (
+            <Link to={`/learn/courses/${courseId}`} className="button secondary">
+              返回课程总览
+            </Link>
           )}
         </div>
       </section>

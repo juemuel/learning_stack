@@ -131,6 +131,9 @@ export async function buildServer(options: BuildServerOptions): Promise<FastifyI
       answerJudge: options.answerJudge !== undefined ? options.answerJudge : createAnswerJudgeFromEnv(process.env),
       onVersionCompleted: (courseId, session) =>
         createReviewItemsFromSession({ review: reviewStore, versions: versionStore, now: reviewNow }, courseId, session),
+      // Task 4：版本列表携带逐版本生成状态（scheduler 的状态查询）
+      generationStatusFor: (courseId, syllabusRevisionId, blueprintId) =>
+        versionPrefetch.generationStatusForVersion(courseId, syllabusRevisionId, blueprintId),
       // Task 3：完成后锁外预生成紧邻下一版（同一调度器实例；reason 仅日志）
       afterVersionCompleted: async (input) => {
         if (input.nextBlueprintId === null) return;

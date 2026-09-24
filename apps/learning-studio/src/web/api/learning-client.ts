@@ -13,6 +13,10 @@ export interface VersionStatus {
   title: string;
   hasSnapshot: boolean;
   completed: boolean;
+  /** 生成状态（design 2026-09-24 §5）：hasSnapshot=true 恒为 succeeded；无 Job 无快照 = not-started。 */
+  generationStatus: "not-started" | "queued" | "running" | "succeeded" | "failed" | "recovery-required";
+  generationJobId?: string;
+  generationErrorCode?: string;
 }
 
 export interface VersionStatusesResult {

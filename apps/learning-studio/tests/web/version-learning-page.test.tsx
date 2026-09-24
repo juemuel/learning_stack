@@ -75,6 +75,8 @@ function makeBackend(
     questionsOverride?: typeof defaultQuestions;
     /** attempts 端点响应附带的 judgedBy（AI 判定徽标用例）。 */
     attemptJudgedBy?: string;
+    /** /versions 列表中 v1 的生成状态（默认已就绪）。 */
+    generationStatus?: string;
   } = {}
 ) {
   let withSnapshot = options.withSnapshot ?? true;
@@ -82,6 +84,7 @@ function makeBackend(
   const activities = (options.activitiesOverride ?? defaultActivities) as typeof defaultActivities;
   const initialProgress = options.initialProgress ?? {};
   const questionsFull = options.questionsOverride ?? defaultQuestions;
+  let jobPollCalls = 0;
   let snapshotId = withSnapshot ? "snap-aaaaaaaaaaaaaaaa" : "";
   let session: {
     sessionId: string;
@@ -102,6 +105,19 @@ function makeBackend(
     const url = String(input);
     const method = init?.method ?? "GET";
     const body = init?.body ? (JSON.parse(String(init.body)) as Record<string, unknown>) : {};
+
+    // 版本状态列表（2026-09-24：学习页一次性读取；带逐版本生成状态）
+    if (url === "/api/courses/cabc/versions" && method === "GET") {
+      return json({
+        courseId: "cabc",
+        syllabusRevisionId: "syl-x",
+        versions: [
+          { blueprintId: "v1", title: "概念导入", hasSnapshot: withSnapshot, completed: false, generationStatus: withSnapshot ? "succeeded" : (options.generationStatus ?? "queued") },
+          { blueprintId: "v2", title: "核心练习", hasSnapshot: false, completed: false, generationStatus: "not-started" }
+        ]
+      });
+    }
+    if (/\/generation-jobs\//.test(url) && method === "GET") jobPollCalls += 1;
 
     // 生成（SB-12 流程：404 后触发；始终 202 queued，由轮询出结果）
     if (url === "/api/courses/cabc/versions/v1/generation" && method === "POST") {
@@ -200,7 +216,7 @@ function makeBackend(
     }
     return json({ code: "NOT_FOUND" }, 404);
   };
-  return { handler, stats: { get generationCalls() { return generationCalls; } } };
+  return { handler, stats: { get generationCalls() { return generationCalls; }, get jobPollCalls() { return jobPollCalls; } } };
 }
 
 function renderPage() {
@@ -225,16 +241,33 @@ describe("版本学习页（SB-12）", () => {
     cleanup();
   });
 
-  it("快照未生成 → 自动触发生成并等待 → 会话建立 → 渲染学习流", async () => {
-    backend = makeBackend({ withSnapshot: false });
+    it("无快照且后台生成中 → 静态提示，零 generation POST、零 Job 轮询（2026-09-24 预生成）", async () => {
+    backend = makeBackend({ withSnapshot: false, generationStatus: "running" });
     globalThis.fetch = vi.spyOn(globalThis, "fetch").mockImplementation(backend.handler) as unknown as typeof fetch;
-    const user = userEvent.setup();
     renderPage();
 
-    expect(await screen.findByText(/正在生成 v1/)).toBeInTheDocument();
-    await waitFor(() => expect(screen.getByRole("heading", { name: /概念导入/ })).toBeInTheDocument(), { timeout: 3000 });
-    expect(backend.stats.generationCalls).toBe(1);
-    void user;
+    expect(await screen.findByText(/内容正在后台生成/)).toBeInTheDocument();
+    expect(backend.stats.generationCalls).toBe(0);
+    expect(backend.stats.jobPollCalls).toBe(0);
+  });
+
+  it("生成失败 → 显示失败原因与返回入口；零 POST 零轮询", async () => {
+    backend = makeBackend({ withSnapshot: false, generationStatus: "failed" });
+    globalThis.fetch = vi.spyOn(globalThis, "fetch").mockImplementation(backend.handler) as unknown as typeof fetch;
+    renderPage();
+
+    expect(await screen.findByText(/内容生成失败/)).toBeInTheDocument();
+    expect(backend.stats.generationCalls).toBe(0);
+    expect(backend.stats.jobPollCalls).toBe(0);
+  });
+
+  it("not-started → 提示尚未开始生成并引导返回总览", async () => {
+    backend = makeBackend({ withSnapshot: false, generationStatus: "not-started" });
+    globalThis.fetch = vi.spyOn(globalThis, "fetch").mockImplementation(backend.handler) as unknown as typeof fetch;
+    renderPage();
+
+    expect(await screen.findByText(/尚未开始生成/)).toBeInTheDocument();
+    expect(backend.stats.generationCalls).toBe(0);
   });
 
   it("学习流：content-read 完成按钮 → 题目先错后对 → Activity 自动完成 → 完成版本 → 完成页（解锁 v2）", async () => {
@@ -289,20 +322,14 @@ describe("版本学习页（SB-12）", () => {
     expect(screen.getByText(/v1-act-1/)).toHaveTextContent("已完成");
   });
 
-  it("生成失败 → 受控错误 + 重试 → 成功后进入学习流", async () => {
-    backend = makeBackend({ withSnapshot: false, failGeneration: true });
+    it("预生成就位 → 直接进入学习流（零 POST）", async () => {
+    backend = makeBackend({ withSnapshot: true });
     globalThis.fetch = vi.spyOn(globalThis, "fetch").mockImplementation(backend.handler) as unknown as typeof fetch;
-    const user = userEvent.setup();
     renderPage();
 
-    expect(await screen.findByText(/生成失败/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "重试生成" })).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "重试生成" }));
-    await waitFor(
-      async () => expect(screen.queryByRole("heading", { name: /概念导入/ })).not.toBeNull(),
-      { timeout: 3000 }
-    );
-    expect(screen.getByRole("heading", { name: /概念导入/ })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /概念导入/ })).toBeInTheDocument();
+    expect(backend.stats.generationCalls).toBe(0);
+    expect(backend.stats.jobPollCalls).toBe(0);
   });
 });
 

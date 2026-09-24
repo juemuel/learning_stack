@@ -10,7 +10,7 @@
 | 1 | VersionPrefetchScheduler 预生成调度器 | done | feat: add durable version prefetch scheduler | `pnpm test`（560 passed）+ typecheck 0 | 快照前置检查在调度器层；stale 防御网映射 failed(SYLLABUS_CHANGED) |
 | 2 | 激活即冻结 + 预生成 v1 | done | feat: freeze activated syllabi and prefetch v1 | `pnpm test`（564 passed）+ typecheck 0 + build 绿 | 暂停点：待用户复核 |
 | 3 | 完成后锁外预生成下一版 | done | feat: prefetch next version after completion | `pnpm test`（571 passed）+ typecheck 0 + build 绿 | 暂停点：待用户复核 |
-| 4 | 移除学习页懒生成与轮询 | not-started | — | — | 暂停点；not-started 手动自救入口 |
+| 4 | 移除学习页懒生成与轮询 | done | feat: remove lazy generation from learning pages | `pnpm test`×3 稳定（573 passed）+ typecheck 0 + build 绿 | 暂停点：待用户复核 |
 | 5 | 补偿扫描 + 全链验收 + 真实 provider | not-started | — | — | 暂停点/收口；真实 provider 硬门槛 |
 
 验证命令：`pnpm test` / `pnpm typecheck` / `pnpm build`；真实 provider：`LEARNING_STUDIO_REAL_AI=1` + manual 用例。
@@ -25,3 +25,4 @@
 - 用户报障课程的处置说明：该课为切片前激活的存量课程，装配修复后也不会回溯调度（激活时已过）；Task 5 启动补偿扫描负责此类课程的 v1 补调度。
 - 2026-09-24 用户报障 2（解锁标签）：课程总览锁定徽标引用「第一个未完成版本」——全未完成时 v2–v12 全显「完成 v1 后解锁」，误导为完成 v1 即全部解锁。修复：标签改引用紧邻前序版本（v3←v2、v4←v3，链式逐级）；锁定条件不变（仍为存在任意更早未完成）。新增全未完成场景测试（v2←v1/v3←v2/v4←v3，仅 v2 指向 v1）；总览页过时文案同步（预生成语义）。
 - 2026-09-24 Task 3 done：completeVersion 重构为 withinCompleteVersion（锁内：VERSION_INCOMPLETE 校验 → progress/session/review 钩子 → next 解析 → 返回 {result, sessionSnapshot, next}）→ 锁释放后 afterLock 回调（afterVersionCompleted seam，调度紧邻下一版；异常仅 console.warn 不回滚；next=null 不调度）。app.ts 注入 afterVersionCompleted → 同一 versionPrefetch 调度器（reason=version-completed）。测试：3 单元（锁外纪律 TrackedLock 验证、末版零调度、调度抛错不回滚）+ HTTP 全链验收（学完 v1 → v2 快照自动就位、v1 completed + v2 hasSnapshot 同屏可见）。
+- 2026-09-24 Task 4 done：VersionLearningPage 删除 startGeneration 触发、pollJob 递归轮询与 retryGeneration（连同 generating 渲染分支、pollTimer ref）；无快照时一次性 versionStatuses 读取 → 按 generationStatus 四分支静态展示（后台生成中/失败含 errorCode/待恢复/未开始）+ 返回总览链接，error 分支保留 reload。学习页对 generation POST 与 Job 轮询零调用（测试断言 stats 双零）。versionStatuses 端点扩展：LearningService 注入 generationStatusFor（scheduler 状态查询），逐版本返回 generationStatus/generationJobId/generationErrorCode（快照优先 succeeded，无 Job 无快照=not-started）。CourseDetailPage：六态徽章（+生成中…/生成失败/待恢复）、失败重试（原 Job retry 端点）与 not-started 手动「开始生成」（幂等 POST；审批条件 4 自救入口）——均仅对未锁定版本显示。SyllabusCoursePage 的激活后微调入口随 Task 2 冻结已自然不可用。

@@ -13,10 +13,24 @@ type DetailState =
   /** AI 课程（kind:"new"）：不在 data/ 目录里，走学习客户端的版本状态与大纲标题。 */
   | { phase: "ai-ready"; title: string; versions: VersionStatus[] };
 
-/** AI 版本状态 → 徽章文案（legacy statusLabel 体系之外的三态）。 */
+/** 最小 POST 助手（Idempotency-Key 必带；失败静默由调用方 reload 兜底）。 */
+async function requestPost(path: string, key: string): Promise<void> {
+  await fetch(path, { method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": key } }).catch(() => undefined);
+}
+
+/** AI 版本状态 → 徽章文案（完成/生成/失败/生成中多态；design 2026-09-24 §5）。 */
 function aiVersionBadge(version: VersionStatus): { label: string; status: string } {
   if (version.completed) return { label: "已完成", status: "mastered" };
   if (version.hasSnapshot) return { label: "已生成 · 可学习", status: "in-progress" };
+  if (version.generationStatus === "queued" || version.generationStatus === "running") {
+    return { label: "生成中…", status: "generating" };
+  }
+  if (version.generationStatus === "failed") {
+    return { label: "生成失败", status: "failed" };
+  }
+  if (version.generationStatus === "recovery-required") {
+    return { label: "待恢复", status: "recovery" };
+  }
   return { label: "未生成", status: "not-started" };
 }
 
@@ -54,6 +68,33 @@ export function CourseDetailPage({ client: clientProp }: { client?: CatalogClien
       cancelled = true;
     };
   }, [client, learning, courseId]);
+
+  const reloadList = async () => {
+    if (state.phase !== "ai-ready" || courseId === undefined) return;
+    try {
+      const statuses = await learning.versionStatuses(courseId);
+      setState({ phase: "ai-ready", title: state.title, versions: statuses.versions });
+    } catch {
+      /* 保留当前展示 */
+    }
+  };
+
+  /** 用户显式「开始生成」（审批条件 4 自救入口；服务端幂等去重，再点不建第二个 Job）。 */
+  const startVersion = async (version: { blueprintId: string }) => {
+    await requestPost(`/api/courses/${courseId}/versions/${version.blueprintId}/generation`, crypto.randomUUID());
+    await reloadList();
+  };
+
+
+  /** 失败 Job 重试：走原 Job retry 端点（不新建业务身份）。 */
+  const retryVersion = async (version: { blueprintId: string; generationJobId?: string }) => {
+    if (version.generationJobId === undefined) return;
+    await requestPost(
+      `/api/courses/${courseId}/generation-jobs/${version.generationJobId}/retry`,
+      crypto.randomUUID()
+    );
+    await reloadList();
+  };
 
   return (
     <section>

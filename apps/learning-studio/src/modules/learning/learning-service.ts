@@ -26,6 +26,13 @@ export interface LearningServiceDeps {
   lock: CourseLock;
   /** 可选 AI 简答题语义判定（design 2026-09-22 §6）：null/缺省 = 一律 rule 判定（现状行为）。 */
   answerJudge?: AnswerJudge | null;
+  /** 逐版本生成状态查询（design 2026-09-24 §5）：注入 scheduler 的 generationStatusForVersion；
+   * 缺省 = 无状态（版本列表不带生成态，旧测试/装配兼容）。 */
+  generationStatusFor?: (
+    courseId: string,
+    syllabusRevisionId: string,
+    blueprintId: string
+  ) => Promise<{ status: string; jobId?: string; snapshotId?: string; errorCode?: string }>;
   /**
    * Version 完成后的锁外调度 seam（design 2026-09-24 §4）：completeVersion 的课程锁
    * 释放后调用（预生成紧邻下一版）；异常只记日志，不回滚主线完成。实现方内部不得
@@ -348,18 +355,44 @@ export class LearningService {
   async versionStatuses(courseId: string): Promise<{
     courseId: string;
     syllabusRevisionId: string;
-    versions: Array<{ blueprintId: string; title: string; hasSnapshot: boolean; completed: boolean }>;
+    versions: Array<{
+      blueprintId: string;
+      title: string;
+      hasSnapshot: boolean;
+      completed: boolean;
+      /** 生成状态（design 2026-09-24 §5）：hasSnapshot=true 时恒为 succeeded；无 Job 且无快照 = not-started。 */
+      generationStatus: "not-started" | "queued" | "running" | "succeeded" | "failed" | "recovery-required";
+      generationJobId?: string;
+      generationErrorCode?: string;
+    }>;
   }> {
     const { pointer, blueprints } = await this.requireCurrentRevision(courseId);
     const syllabusRevisionId = pointer.syllabusRevisionId!;
     const progress = (await this.deps.learning.readProgress(courseId)) ?? emptyProgress(courseId, syllabusRevisionId);
     const versions = await Promise.all(
-      blueprints.map(async (blueprint) => ({
-        blueprintId: blueprint.id,
-        title: blueprint.title,
-        hasSnapshot: await this.deps.versions.hasSnapshotAt(courseId, syllabusRevisionId, blueprint.id),
-        completed: progress.completedBlueprintIds.includes(blueprint.id)
-      }))
+      blueprints.map(async (blueprint) => {
+        const hasSnapshot = await this.deps.versions.hasSnapshotAt(courseId, syllabusRevisionId, blueprint.id);
+        let generationStatus: "not-started" | "queued" | "running" | "succeeded" | "failed" | "recovery-required" = "not-started";
+        let generationJobId: string | undefined;
+        let generationErrorCode: string | undefined;
+        if (hasSnapshot) {
+          generationStatus = "succeeded";
+        } else if (this.deps.generationStatusFor !== undefined) {
+          const status = await this.deps.generationStatusFor(courseId, syllabusRevisionId, blueprint.id);
+          generationStatus = status.status as typeof generationStatus;
+          generationJobId = status.jobId;
+          generationErrorCode = status.errorCode;
+        }
+        return {
+          blueprintId: blueprint.id,
+          title: blueprint.title,
+          hasSnapshot,
+          completed: progress.completedBlueprintIds.includes(blueprint.id),
+          generationStatus,
+          ...(generationJobId === undefined ? {} : { generationJobId }),
+          ...(generationErrorCode === undefined ? {} : { generationErrorCode })
+        };
+      })
     );
     return { courseId, syllabusRevisionId, versions };
   }
