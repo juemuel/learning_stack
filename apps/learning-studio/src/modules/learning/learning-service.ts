@@ -27,6 +27,18 @@ export interface LearningServiceDeps {
   /** 可选 AI 简答题语义判定（design 2026-09-22 §6）：null/缺省 = 一律 rule 判定（现状行为）。 */
   answerJudge?: AnswerJudge | null;
   /**
+   * Version 完成后的锁外调度 seam（design 2026-09-24 §4）：completeVersion 的课程锁
+   * 释放后调用（预生成紧邻下一版）；异常只记日志，不回滚主线完成。实现方内部不得
+   * 再进入任何锁（CourseLock 非重入）。
+   */
+  afterVersionCompleted?: (input: {
+    courseId: string;
+    syllabusRevisionId: string;
+    completedBlueprintId: string;
+    nextBlueprintId: string | null;
+    endedAt: string;
+  }) => Promise<void>;
+  /**
    * S-D：Version 完成钩子（复习项创建）。在 completeVersion 课程锁内、进度与会话落盘后
    * 调用；失败只记日志不回滚主线（spec §4：rebuild 标记留存，启动恢复补齐）。
    * 实现方内部不得再进入任何锁（CourseLock 非重入）。
@@ -263,7 +275,29 @@ export class LearningService {
 
   /** 完成版本（spec §8.2）：全部 Activity 达标由服务端推导；写进度、结束会话、解锁下一版本。 */
   async completeVersion(sessionId: string): Promise<CompleteVersionResult> {
-    return this.deps.lock.withLock(await this.courseIdOfSession(sessionId), async () => {
+    const result = await this.withinCompleteVersion(sessionId, async (session, next, endedAt) => {
+      if (this.deps.afterVersionCompleted === undefined || next === null) return;
+      // 锁已释放（design §4）：调度紧邻下一版；失败不回滚（progress/session 已落盘）
+      try {
+        await this.deps.afterVersionCompleted({
+          courseId: session.courseId,
+          syllabusRevisionId: session.syllabusRevisionId,
+          completedBlueprintId: session.blueprintId,
+          nextBlueprintId: next.id,
+          endedAt
+        });
+      } catch (error) {
+        console.warn("[learning] next version prefetch failed:", error instanceof Error ? error.message : String(error));
+      }
+    });
+    return result;
+  }
+
+  private async withinCompleteVersion(
+    sessionId: string,
+    afterLock: (session: LearningSessionRecord, next: { id: string } | null, endedAt: string) => Promise<void>
+  ): Promise<CompleteVersionResult> {
+    const outcome = await this.deps.lock.withLock(await this.courseIdOfSession(sessionId), async () => {
       const { session } = await this.loadSessionWithSnapshot(sessionId);
       this.requireOpen(session);
 
@@ -297,8 +331,17 @@ export class LearningService {
       const { blueprints } = await this.requireCurrentRevision(session.courseId);
       const index = blueprints.findIndex((entry) => entry.id === session.blueprintId);
       const next = index >= 0 && index + 1 < blueprints.length ? blueprints[index + 1] : null;
-      return { completed: true as const, endedAt: now, nextBlueprintId: next?.id ?? null };
+      return {
+        result: { completed: true as const, endedAt: now, nextBlueprintId: next?.id ?? null } as CompleteVersionResult,
+        sessionSnapshot: { ...session, endedAt: now },
+        next,
+        endedAt: now
+      };
     });
+
+    // 课程锁已释放：预生成调度在锁外执行（CourseLock 非重入；design §4）
+    await afterLock(outcome.sessionSnapshot, outcome.next, outcome.endedAt);
+    return outcome.result;
   }
 
   /** 当前大纲逐版本状态（大纲页「开始/继续/已完成」解锁数据源；S-B 设计包 C.1/裁定 3）。 */

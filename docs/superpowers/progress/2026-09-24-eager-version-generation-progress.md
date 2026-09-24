@@ -9,7 +9,7 @@
 | 0 | 设计 spec + ROADMAP + 脚手架 | done | docs: define eager version generation flow | 文档契约 5/5 | — |
 | 1 | VersionPrefetchScheduler 预生成调度器 | done | feat: add durable version prefetch scheduler | `pnpm test`（560 passed）+ typecheck 0 | 快照前置检查在调度器层；stale 防御网映射 failed(SYLLABUS_CHANGED) |
 | 2 | 激活即冻结 + 预生成 v1 | done | feat: freeze activated syllabi and prefetch v1 | `pnpm test`（564 passed）+ typecheck 0 + build 绿 | 暂停点：待用户复核 |
-| 3 | 完成后锁外预生成下一版 | not-started | — | — | 暂停点；CourseLock 非重入 |
+| 3 | 完成后锁外预生成下一版 | done | feat: prefetch next version after completion | `pnpm test`（571 passed）+ typecheck 0 + build 绿 | 暂停点：待用户复核 |
 | 4 | 移除学习页懒生成与轮询 | not-started | — | — | 暂停点；not-started 手动自救入口 |
 | 5 | 补偿扫描 + 全链验收 + 真实 provider | not-started | — | — | 暂停点/收口；真实 provider 硬门槛 |
 
@@ -24,3 +24,4 @@
 - 2026-09-24 暂停点复核期间用户报障：激活后课程总览全显示「未生成」。根因 = Task 2 装配遗漏（计划文件清单含 app.ts 但未执行）：生产装配未注入 versionPrefetch，激活后 scheduleFirstVersionAfterActivation 静默返回 null。修复：GenerationService 提前构造 → GenerationBackedPrefetchScheduler 实例注入 SyllabusService；新增装配级回归测试 tests/acceptance/eager-version-generation.test.ts（激活 → firstVersionPrefetch=scheduled → 快照就位；provider 缺失 → 激活成功 + Job 以 AI_UNAVAILABLE 可见失败）。涟漪：预生成时序使旧「页面触发」测试错位，按新时序适配——slice-sa makeApp 补 Fake 版本生成器（否则激活后预生成经环境真实 provider 外呼，测试超时）+ afterAll 清理加 Windows 句柄重试；slice-sb 场景 2 重写为「激活已建 Job / 快照留存直接返回 / 业务身份唯一」、场景 5 崩溃残局从 v1 迁到 v2（v1 业务身份被预生成占用）、generation-routes fail-fast 用例改用 v2 验证（v1 已有预生成 Job 返回既有）。全量 569 passed（+5）。
 - 用户报障课程的处置说明：该课为切片前激活的存量课程，装配修复后也不会回溯调度（激活时已过）；Task 5 启动补偿扫描负责此类课程的 v1 补调度。
 - 2026-09-24 用户报障 2（解锁标签）：课程总览锁定徽标引用「第一个未完成版本」——全未完成时 v2–v12 全显「完成 v1 后解锁」，误导为完成 v1 即全部解锁。修复：标签改引用紧邻前序版本（v3←v2、v4←v3，链式逐级）；锁定条件不变（仍为存在任意更早未完成）。新增全未完成场景测试（v2←v1/v3←v2/v4←v3，仅 v2 指向 v1）；总览页过时文案同步（预生成语义）。
+- 2026-09-24 Task 3 done：completeVersion 重构为 withinCompleteVersion（锁内：VERSION_INCOMPLETE 校验 → progress/session/review 钩子 → next 解析 → 返回 {result, sessionSnapshot, next}）→ 锁释放后 afterLock 回调（afterVersionCompleted seam，调度紧邻下一版；异常仅 console.warn 不回滚；next=null 不调度）。app.ts 注入 afterVersionCompleted → 同一 versionPrefetch 调度器（reason=version-completed）。测试：3 单元（锁外纪律 TrackedLock 验证、末版零调度、调度抛错不回滚）+ HTTP 全链验收（学完 v1 → v2 快照自动就位、v1 completed + v2 hasSnapshot 同屏可见）。

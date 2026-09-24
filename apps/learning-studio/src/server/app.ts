@@ -130,7 +130,17 @@ export async function buildServer(options: BuildServerOptions): Promise<FastifyI
       // 学习判定 AI：未配置 provider → null → rule 判定（与生成链 503 语义故意不同，design §6.4）
       answerJudge: options.answerJudge !== undefined ? options.answerJudge : createAnswerJudgeFromEnv(process.env),
       onVersionCompleted: (courseId, session) =>
-        createReviewItemsFromSession({ review: reviewStore, versions: versionStore, now: reviewNow }, courseId, session)
+        createReviewItemsFromSession({ review: reviewStore, versions: versionStore, now: reviewNow }, courseId, session),
+      // Task 3：完成后锁外预生成紧邻下一版（同一调度器实例；reason 仅日志）
+      afterVersionCompleted: async (input) => {
+        if (input.nextBlueprintId === null) return;
+        await versionPrefetch.schedule({
+          courseId: input.courseId,
+          syllabusRevisionId: input.syllabusRevisionId,
+          blueprintId: input.nextBlueprintId,
+          reason: "version-completed"
+        });
+      }
     });
     // 启动恢复（spec §4.1）：generation 恢复之后追加。恢复器本体不带锁；此处按 courseId
     // 逐个进入课程锁，使恢复与实时创建/复习端点在同一把锁上串行化（锁纪律见 item-creation.ts）。

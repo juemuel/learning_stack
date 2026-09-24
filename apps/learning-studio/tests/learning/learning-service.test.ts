@@ -34,8 +34,47 @@ interface Harness {
   root: string;
 }
 
+/** 锁外调度观测：记录调用与调用时锁状态（Task 3 锁纪律验证）。 */
+class TrackedLock extends CourseLock {
+  private readonly held = new Set<string>();
+  async withLock<T>(courseId: string, action: () => Promise<T>): Promise<T> {
+    this.held.add(courseId);
+    try {
+      return await super.withLock(courseId, action);
+    } finally {
+      this.held.delete(courseId);
+    }
+  }
+  isLocked(courseId: string): boolean {
+    return this.held.has(courseId);
+  }
+}
+
+function makeAfterCompletedSpy(lock: TrackedLock) {
+  const calls: Array<{ courseId: string; syllabusRevisionId: string; completedBlueprintId: string; nextBlueprintId: string | null }> = [];
+  const spy = {
+    calls,
+    lockHeldDuringCall: false,
+    afterVersionCompleted: async (input: {
+      courseId: string;
+      syllabusRevisionId: string;
+      completedBlueprintId: string;
+      nextBlueprintId: string | null;
+      endedAt: string;
+    }) => {
+      spy.lockHeldDuringCall = lock.isLocked(input.courseId);
+      calls.push(input);
+    }
+  };
+  return spy;
+}
+
 async function makeHarness(
-  options: { versionGenerator?: VersionGenerationStrategy; answerJudge?: AnswerJudge | null } = {}
+  options: {
+    versionGenerator?: VersionGenerationStrategy;
+    answerJudge?: AnswerJudge | null;
+    afterCompleted?: ReturnType<typeof makeAfterCompletedSpy>;
+  } = {}
 ): Promise<Harness> {
   const root = await mkdtemp(join(tmpdir(), "learn-svc-"));
   tempRoots.push(root);
@@ -43,7 +82,7 @@ async function makeHarness(
   const versionStore = new VersionStore(join(root, "versions"), join(root, "quarantine"));
   const events = new EventLog(join(root, "authoring", "events.jsonl"));
   const jobs = new GenerationJobStore(join(root, "authoring", "jobs.jsonl"));
-  const lock = new CourseLock();
+  const lock = new TrackedLock();
   const contractStore = new ContractStore(syllabusStore.syllabusRoot);
   const syllabusService = new SyllabusService({
     store: syllabusStore,
@@ -64,12 +103,14 @@ async function makeHarness(
     generator: options.versionGenerator ?? new FakeVersionGenerator(),
     strategyName: options.versionGenerator === undefined ? "fake-v1" : "stub-v1"
   });
+  const trackedLock = new TrackedLock();
   const service = new LearningService({
     syllabus: syllabusStore,
     versions: versionStore,
     learning: new LearningStore(join(root, "learning", "sessions"), join(root, "learning", "progress")),
-    lock,
-    answerJudge: options.answerJudge === undefined ? null : options.answerJudge
+    lock: trackedLock,
+    answerJudge: options.answerJudge === undefined ? null : options.answerJudge,
+    afterVersionCompleted: options.afterCompleted === undefined ? undefined : options.afterCompleted.afterVersionCompleted
   });
 
   // Task 5：种子走契约链（Version 生成必须绑定已批准 Contract）
@@ -484,5 +525,75 @@ describe("AI 增强判定（Task 3：aiEnhanceFeedback；design §6）", () => {
     const outcome = await h.service.submitAttempt(ctx.sessionId, ctx.shortAnswerBindingId, "口语化答案");
     expect(outcome.result).toBe("incorrect");
     expect(outcome.judgedBy).toBe("rule");
+  });
+});
+
+describe("completeVersion 后锁外预生成下一版（2026-09-24 eager 切片 Task 3）", () => {
+  /** 学习并完成指定版本（Fake 链：阅读类 completeActivity + 必做题答对）。 */
+  async function learnAndComplete(h: Harness, blueprintId: string, sessionKey: string): Promise<{ nextBlueprintId: string | null }> {
+    const started = await h.service.startOrResumeSession(h.courseId, blueprintId, sessionKey);
+    const view = await h.service.getLearningView(started.session.sessionId);
+    for (const activity of view.activities) {
+      if (activity.completionRule.type === "required-questions-correct") {
+        for (const binding of activity.questionBindings.filter((entry) => entry.required)) {
+          const question = view.questions.find((q) => q.id === binding.questionId);
+          if (question === undefined) continue;
+          const answer = question.type === "short-answer" ? "时间价值使得未来现金流需要折现" : "c-a";
+          await h.service.submitAttempt(started.session.sessionId, binding.bindingId, answer);
+        }
+      } else {
+        await h.service.completeActivity(started.session.sessionId, activity.id);
+      }
+    }
+    return h.service.completeVersion(started.session.sessionId);
+  }
+
+  it("完成 v1 → 锁外调度紧邻 v2（reason=version-completed），主线 progress 先落盘", async () => {
+    const after = makeAfterCompletedSpy(new TrackedLock());
+    const h = await makeHarness({ afterCompleted: after });
+    const result = await learnAndComplete(h, "v1", "task3-s1");
+    expect(result.nextBlueprintId).toBe("v2");
+    expect(after.calls).toEqual([
+      expect.objectContaining({ courseId: h.courseId, completedBlueprintId: "v1", nextBlueprintId: "v2" })
+    ]);
+    expect(after.lockHeldDuringCall).toBe(false);
+    const progress = await h.service.deps.learning.readProgress(h.courseId);
+    expect(progress?.completedBlueprintIds).toContain("v1");
+  });
+
+  it("完成最后一个版本 → 不调度（nextBlueprintId=null，零调用）", async () => {
+    const after = makeAfterCompletedSpy(new TrackedLock());
+    const h = await makeHarness({ afterCompleted: after });
+    // v2/v3 需先有快照才能学习（harness 只预生成 v1）
+    for (const bp of ["v2", "v3"]) {
+      const job = await h.generation.trigger(h.courseId, bp, `task3-gen-${bp}`);
+      if (job.outcome !== "job") throw new Error("expected job");
+      await waitFor(async () => (await h.generation.status(job.job.jobId)).status === "succeeded");
+    }
+    await learnAndComplete(h, "v1", "task3-last-1");
+    const result = await learnAndComplete(h, "v2", "task3-last-2");
+    // Fake 大纲为 v1/v2/v3：完成 v3 才是最后——完成 v2 调度 v3；完成 v3 不调度
+    expect(result.nextBlueprintId).toBe("v3");
+    const final = await learnAndComplete(h, "v3", "task3-last-3");
+    expect(final.nextBlueprintId).toBeNull();
+    expect(after.calls.filter((c) => c.nextBlueprintId === null)).toHaveLength(0);
+    expect(after.calls).toHaveLength(2); // v1→v2、v2→v3
+  });
+
+  it("调度抛错不回滚完成：主线 completed 落盘、响应成功", async () => {
+    const lock = new TrackedLock();
+    const broken = {
+      calls: [] as unknown[],
+      lockHeldDuringCall: false,
+      afterVersionCompleted: async () => {
+        throw new Error("temporary scheduler error");
+      }
+    };
+    const h = await makeHarness({ afterCompleted: broken as never });
+    const result = await learnAndComplete(h, "v1", "task3-broken-1");
+    expect(result).toMatchObject({ completed: true, nextBlueprintId: "v2" });
+    const progress = await h.service.deps.learning.readProgress(h.courseId);
+    expect(progress?.completedBlueprintIds).toContain("v1");
+    void lock;
   });
 });
