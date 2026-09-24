@@ -7,12 +7,27 @@ import { buildServer } from "../../src/server/app.js";
 import { FileCourseCatalog } from "../../src/modules/catalog/file-course-catalog.js";
 import { EventLog } from "../../src/modules/authoring/event-log.js";
 import { FakeOutlineGenerator } from "../../src/modules/syllabus/outline-generator.js";
+import { FakeContractGenerator } from "../../src/modules/syllabus/contract-generator.js";
+import { FakeVersionGenerator } from "../../src/modules/generation/version-generator.js";
 import { SyllabusStore } from "../../src/modules/syllabus/syllabus-store.js";
 
 const tempRoots: string[] = [];
 
+/** Windows 清理重试：激活预生成的异步 attempt 可能仍持有句柄（ENOTEMPTY/EBUSY）。 */
+async function rmWithRetry(root: string, attempts = 6): Promise<void> {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      await rm(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+      return;
+    } catch (error) {
+      if (attempt >= attempts) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 150 * attempt));
+    }
+  }
+}
+
 afterAll(async () => {
-  await Promise.all(tempRoots.map((root) => rm(root, { recursive: true, force: true })));
+  await Promise.all(tempRoots.map((root) => rmWithRetry(root)));
 });
 
 async function makeTempDir(prefix: string): Promise<string> {
@@ -28,7 +43,11 @@ async function makeApp() {
   const app = await buildServer({
     catalog: new FileCourseCatalog(dataRoot),
     runtimeRoot,
-    outlineGenerator: new FakeOutlineGenerator()
+    outlineGenerator: new FakeOutlineGenerator(),
+    contractGenerator: new FakeContractGenerator(),
+    // 2026-09-24 预生成：激活即调度 v1，测试必须用确定性 Fake（否则环境里的真实
+    // provider 会在激活后被预生成调度外呼，测试超时/目录清理竞态 ENOTEMPTY）
+    versionGenerator: new FakeVersionGenerator()
   });
   return { app, dataRoot, runtimeRoot };
 }

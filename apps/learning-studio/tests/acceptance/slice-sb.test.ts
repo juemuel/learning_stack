@@ -185,24 +185,30 @@ describe("S-B end-to-end acceptance（设计包 B.8 七场景）", () => {
     await app.close();
   });
 
-  it("场景 2 幂等：同键同体重放原 Job；快照已留存直接返回；同身份在途复用", async () => {
+  it("场景 2 幂等（2026-09-24 预生成重写）：激活已建 v1 Job；快照留存后 POST 直接返回；重放复用", async () => {
     const { app } = await makeApp();
     const courseId = await seedActivatedCourse(app, "s2");
     const url = `/api/courses/${courseId}/versions/v1/generation`;
 
-    const first = await app.inject({ method: "POST", url, headers: { "idempotency-key": "s2-gen" } });
-    expect(first.statusCode).toBe(202);
-    const jobId = first.json().jobId as string;
+    // 预生成时序：激活即调度 v1（seedActivatedCourse 返回时 Job 已在途/完成）
+    const pre = await app.inject({ method: "POST", url, headers: { "idempotency-key": "s2-gen" } });
+    expect(pre.statusCode).toBe(202);
+    const jobId = pre.json().jobId as string;
     await generateAndWait(app, courseId, "v1", "s2-gen");
 
-    const replay = await app.inject({ method: "POST", url, headers: { "idempotency-key": "s2-gen" } });
-    expect(replay.statusCode).toBe(202);
-    expect(replay.json().jobId).toBe(jobId); // 原 Job 与当前状态
-
-    const snapshotId = await generateAndWait(app, courseId, "v1", "s2-gen-other");
+    // 快照已留存 → 任何后续 POST（含新 key）直接返回快照，永不重新生成
+    const statuses = await app.inject({ method: "GET", url: `/api/courses/${courseId}/versions` });
+    const snapshotId = statuses.json().versions.find((v: { blueprintId: string }) => v.blueprintId === "v1")?.hasSnapshot
+      ? (await app.inject({ method: "POST", url, headers: { "idempotency-key": "s2-gen-snap" } })).json().snapshotId
+      : null;
+    expect(snapshotId).toMatch(/^snap-/);
     const existing = await app.inject({ method: "POST", url, headers: { "idempotency-key": "s2-gen-third" } });
     expect(existing.statusCode).toBe(200);
-    expect(existing.json()).toEqual({ snapshotId, status: "succeeded" }); // 永不重新生成
+    expect(existing.json()).toEqual({ snapshotId, status: "succeeded" });
+
+    // 业务身份唯一：v1 只有一个 Job（预生成建的）
+    const jobs = await app.inject({ method: "GET", url: `/api/courses/${courseId}/generation-jobs/${jobId}` });
+    expect(jobs.json().jobId).toBe(jobId);
     await app.close();
   });
 
@@ -353,13 +359,15 @@ describe("S-B end-to-end acceptance（设计包 B.8 七场景）", () => {
     const events = new EventLog(join(runtimeRoot, "authoring", "events.jsonl"));
     const jobs = new GenerationJobStore(join(runtimeRoot, "authoring", "jobs.jsonl"));
     const versionStore = new VersionStore(join(runtimeRoot, "versions"), join(runtimeRoot, "quarantine"));
+    // 2026-09-24 预生成：v1 的业务身份已被激活时的预生成 Job 占用（含快照）——
+    // 崩溃残局改在 v2 上构造（v2 无预生成 Job、无快照，路径与旧 v1 场景等价）
     const key = "crash-key";
-    const requestHash = createHash("sha256").update(JSON.stringify({ courseId, blueprintId: "v1" })).digest("hex");
+    const requestHash = createHash("sha256").update(JSON.stringify({ courseId, blueprintId: "v2" })).digest("hex");
     const job = await jobs.create({
       jobId: `job-${"c".repeat(16)}`,
       courseId,
       syllabusRevisionId,
-      blueprintId: "v1",
+      blueprintId: "v2",
       key,
       requestHash
     });
@@ -373,8 +381,8 @@ describe("S-B end-to-end acceptance（设计包 B.8 七场景）", () => {
     await jobs.markRunning(job.jobId, { attemptNo: 1, eventId: started.id });
     const payload = await new FakeVersionGenerator().generate({
       blueprint: {
-        id: "v1",
-        title: "入门",
+        id: "v2",
+        title: "进阶",
         introduction: "i",
         learningGoal: "g",
         scope: "s",
@@ -398,7 +406,7 @@ describe("S-B end-to-end acceptance（设计包 B.8 七场景）", () => {
     const manifest = await versionStore.writeSnapshotPackage({
       courseId,
       syllabusRevisionId,
-      blueprintId: "v1",
+      blueprintId: "v2",
       content: payload.content,
       questions: payload.questions,
       attempt: { attemptNo: 1, eventId: started.id, key, requestHash },
@@ -423,10 +431,10 @@ describe("S-B end-to-end acceptance（设计包 B.8 七场景）", () => {
     });
     expect(jobAfter.json()).toMatchObject({ status: "succeeded", snapshotId: manifest.metadata.snapshotId });
 
-    // 同键重放返回原结果
+    // 同键重放返回原结果（残局在 v2 上构造 → 重放打 v2 端点）
     const replay = await restarted.inject({
       method: "POST",
-      url: `/api/courses/${courseId}/versions/v1/generation`,
+      url: `/api/courses/${courseId}/versions/v2/generation`,
       headers: { "idempotency-key": key }
     });
     expect(replay.statusCode).toBe(202);

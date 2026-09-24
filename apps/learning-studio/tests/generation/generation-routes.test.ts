@@ -110,16 +110,21 @@ describe("generation routes（SB-7）", () => {
     await app.close();
   });
 
-  it("未配置 versionGenerator → 202 不返回；直接 503 AI_UNAVAILABLE 且不建 Job；缺 key → 400", async () => {
+  it("未配置 versionGenerator → HTTP 503 AI_UNAVAILABLE fail-fast 不变（预生成已为 v1 建 Job；v2 无 Job → 503）", async () => {
     const { app } = await makeApp({ versionGenerator: null });
     const courseId = await seedCourse(app, "g3");
-    const url = GENERATE_URL(courseId);
 
-    const res = await app.inject({ method: "POST", url, headers: { "idempotency-key": "tg-3" } });
+    // v1：激活预生成已建 Job（persist-then-fail，AI_UNAVAILABLE 可见失败）→ POST 返回既有 Job（202 语义）
+    const v1 = await app.inject({ method: "POST", url: GENERATE_URL(courseId), headers: { "idempotency-key": "tg-3" } });
+    expect(v1.statusCode).toBe(202);
+
+    // v2：无 Job（预生成只调度首个版本）→ HTTP fail-fast 503、不建 Job（双路径纪律回归）
+    const v2Url = `/api/courses/${courseId}/versions/v2/generation`;
+    const res = await app.inject({ method: "POST", url: v2Url, headers: { "idempotency-key": "tg-3b" } });
     expect(res.statusCode).toBe(503);
     expect(res.json().code).toBe("AI_UNAVAILABLE");
 
-    const noKey = await app.inject({ method: "POST", url });
+    const noKey = await app.inject({ method: "POST", url: v2Url });
     expect(noKey.statusCode).toBe(400);
     expect(noKey.json().code).toBe("IDEMPOTENCY_KEY_REUSED");
     await app.close();

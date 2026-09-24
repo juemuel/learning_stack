@@ -26,6 +26,7 @@ import { GenerationJobStore } from "../modules/generation/job-store.js";
 import { VersionStore } from "../modules/generation/version-store.js";
 import { createVersionGeneratorFromEnv } from "../modules/generation/version-generator-provider.js";
 import type { VersionGenerationStrategy } from "../modules/generation/version-generator.js";
+import { GenerationBackedPrefetchScheduler } from "../modules/generation/version-prefetch.js";
 import { createAnswerJudgeFromEnv, type AnswerJudge } from "../modules/learning/answer-judge.js";
 import { LearningService } from "../modules/learning/learning-service.js";
 import { registerLearningRoutes } from "../modules/learning/learning-routes.js";
@@ -87,17 +88,6 @@ export async function buildServer(options: BuildServerOptions): Promise<FastifyI
         : options.outlineGenerator === undefined
           ? createContractGeneratorFromEnv(process.env)
           : null;
-    const syllabus = new SyllabusService({
-      store: syllabusStore,
-      contractStore,
-      // 正常运行 = 环境装配的真实 provider；未配置 = null（503 AI_UNAVAILABLE，不回落模板）。
-      // Fake 只能经本参数显式注入（测试/开发）——v2 BLOCKER 1 修订。
-      contractGenerator,
-      generator: options.outlineGenerator !== undefined ? options.outlineGenerator : createOutlineGeneratorFromEnv(process.env),
-      events,
-      lock,
-      quarantineRoot: join(options.runtimeRoot, "quarantine")
-    });
     const generation = new GenerationService({
       syllabus: syllabusStore,
       contractStore,
@@ -108,6 +98,21 @@ export async function buildServer(options: BuildServerOptions): Promise<FastifyI
       // 同 outline：正常运行 = 环境装配；未配置 = null；Fake 仅显式注入（测试/开发）。
       generator: options.versionGenerator !== undefined ? options.versionGenerator : createVersionGeneratorFromEnv(process.env),
       strategyName: options.versionGenerator === undefined ? "one-shot-v1" : "fake-v1"
+    });
+    // 2026-09-24 预生成调度器（Task 2 装配遗漏修复）：SyllabusService 激活后 v1 预生成
+    // 经此实例调度（persist-then-fail；Task 3 将把同一实例注入 LearningService 的完成后调度）。
+    const versionPrefetch = new GenerationBackedPrefetchScheduler(generation);
+    const syllabus = new SyllabusService({
+      store: syllabusStore,
+      contractStore,
+      // 正常运行 = 环境装配的真实 provider；未配置 = null（503 AI_UNAVAILABLE，不回落模板）。
+      // Fake 只能经本参数显式注入（测试/开发）——v2 BLOCKER 1 修订。
+      contractGenerator,
+      generator: options.outlineGenerator !== undefined ? options.outlineGenerator : createOutlineGeneratorFromEnv(process.env),
+      events,
+      lock,
+      quarantineRoot: join(options.runtimeRoot, "quarantine"),
+      versionPrefetch
     });
     await authoring.startupRecovery();
     await syllabus.startupRecovery();
