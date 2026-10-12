@@ -1,3 +1,6 @@
+import { createPromptSnapshot, DEVELOPMENT_PROMPTS, promptText } from "../prompts/prompt-bundle.js";
+import { runtimeModeOf, runtimeModeSchema, type RuntimeMode, type RunIdentity } from "../../shared/adaptive-contracts.js";
+import type { JobSummary } from "../adaptive/adaptive-generation-service.js";
 import { createHash } from "node:crypto";
 import { mkdir, rename, rm } from "node:fs/promises";
 import { join } from "node:path";
@@ -55,6 +58,10 @@ export interface SyllabusServiceDeps {
   quarantineRoot: string;
   /** 激活后 v1 预生成调度（design 2026-09-24）：锁外调用；null = 不调度（测试/旧装配）。 */
   versionPrefetch?: VersionPrefetchScheduler | null;
+  adaptiveActivation?: {
+    prepareLocked(identity: RunIdentity): Promise<void>;
+    afterCommitted(identity: RunIdentity): Promise<JobSummary>;
+  };
 }
 
 function toDraftDTO(draft: SyllabusDraft): SyllabusDraftDTO {
@@ -100,7 +107,8 @@ function toActivatedDTO(content: SyllabusRevisionContent, manifest: SyllabusMani
     revisionNumber: manifest.revisionNumber,
     activatedAt: manifest.activatedAt,
     baseSyllabusRevisionId: manifest.baseSyllabusRevisionId,
-    content
+    content,
+    runtimeMode: runtimeModeOf(content)
   };
 }
 
@@ -155,7 +163,9 @@ export class SyllabusService {
    * 失败路径不落盘，重试不破坏幂等（成功前无持久副作用）。
    */
   private async runContractGenerator(input: ContractGenerateInput): Promise<ContractDraftRecord> {
-    const generator = this.requireContractGenerator();
+    input = structuredClone(input);
+    const originalGenerator = this.requireContractGenerator();
+    const generator = originalGenerator.freezePrompts?.() ?? originalGenerator;
     const MAX_ATTEMPTS = 2;
     let lastFailure: { code: "AI_UNAVAILABLE" | "CONTRACT_GATE_FAILED"; message: string } | undefined;
     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
@@ -164,7 +174,7 @@ export class SyllabusService {
           ? input
           : {
               ...input,
-              feedback: `上一次输出被确定性校验拒绝，请修正后重新输出完整 JSON：${lastFailure!.message}`
+              feedback: generator.retryFeedback?.(lastFailure!.message) ?? promptText(createPromptSnapshot(DEVELOPMENT_PROMPTS),"shared.contract-retry.guidance",{message:lastFailure!.message})
             };
       let draft: ContractDraftRecord;
       try {
@@ -345,6 +355,8 @@ export class SyllabusService {
       const revisionNumber = stampIsOurs ? stamp!.revisionNumber : await this.deps.contractStore.nextRevisionNumber(courseId);
       const contractRevisionId = stampIsOurs ? stamp!.contractRevisionId : newContractRevisionId();
       const content: ContractRevisionContent = {
+        ...(draft.generationResponseRaw === undefined ? {} : { generationResponseRaw: draft.generationResponseRaw }),
+        ...(draft.evidencePathNormalization === undefined ? {} : { evidencePathNormalization: draft.evidencePathNormalization }),
         seed: draft.seed,
         draftRevision: draft.draftRevision,
         contract: draft.contract,
@@ -727,16 +739,23 @@ export class SyllabusService {
    */
   async activate(
     courseId: string,
-    input: { expectedCurrentSyllabusRevisionId: string | null; expectedDraftRevision: number },
+    input: { expectedCurrentSyllabusRevisionId: string | null; expectedDraftRevision: number; runtimeMode?: RuntimeMode },
     idempotencyKey: string
   ): Promise<ActivateSyllabusResult> {
-    const requestHash = hashRequest({ courseId, body: input });
+    const runtimeMode = runtimeModeSchema.parse(input.runtimeMode ?? "version-snapshot");
+    const body = { expectedCurrentSyllabusRevisionId: input.expectedCurrentSyllabusRevisionId, expectedDraftRevision: input.expectedDraftRevision, runtimeMode };
+    const requestHash = hashRequest({ courseId, body });
+    // Historical events hashed a body without mode. Only default/explicit legacy may replay that identity.
+    const historicalHash = runtimeMode === "version-snapshot"
+      ? hashRequest({ courseId, body: { expectedCurrentSyllabusRevisionId: input.expectedCurrentSyllabusRevisionId, expectedDraftRevision: input.expectedDraftRevision } })
+      : null;
+    const matchesHash = (hash: string) => hash === requestHash || hash === historicalHash;
     const result = await this.deps.lock.withLock(courseId, async () => {
       await this.requireCourse(courseId);
 
       const completed = await this.deps.events.completedEvent(idempotencyKey);
       if (completed !== null && completed.action === "syllabus-activate") {
-        if (completed.courseId !== courseId || completed.requestHash !== requestHash) {
+        if (completed.courseId !== courseId || !matchesHash(completed.requestHash)) {
           throw new AuthoringError(409, "IDEMPOTENCY_KEY_REUSED");
         }
         // 重放返回**本次激活的原结果**（result 记录的修订），不是课程当前状态：
@@ -747,11 +766,14 @@ export class SyllabusService {
         (e) => e.key === idempotencyKey && e.action === "syllabus-activate"
       );
       if (priorStarted !== undefined) {
+        if (priorStarted.courseId !== courseId || !matchesHash(priorStarted.requestHash)) {
+          throw new AuthoringError(409, "IDEMPOTENCY_KEY_REUSED");
+        }
         // 从不跳过 started：先对账（§5.7），能闭合则补 completed 并幂等返回
         await this.reconcileActivate(priorStarted);
         const after = await this.deps.events.latestTerminal(idempotencyKey);
         if (after !== null && after.phase === "completed") {
-          if (after.courseId !== courseId || after.requestHash !== requestHash) {
+          if (after.courseId !== courseId || !matchesHash(after.requestHash)) {
             throw new AuthoringError(409, "IDEMPOTENCY_KEY_REUSED");
           }
           return { courseId, overview: await this.buildReplayOverview(courseId, after.result) };
@@ -777,6 +799,7 @@ export class SyllabusService {
       const revisionId = `rev-${revisionNumber}`;
       const targetSyllabusRevisionId = newSyllabusRevisionId();
       const content: SyllabusRevisionContent = {
+        runtimeMode,
         description: draft.description,
         userBrief: draft.userBrief,
         teachingNorms: draft.teachingNorms,
@@ -815,6 +838,7 @@ export class SyllabusService {
         await this.deps.store.saveCourse({ ...record, title: draft.title, currentSyllabusRevisionId: targetSyllabusRevisionId });
         // ④ 再删 draft
         await this.deps.store.deleteDraft(courseId);
+        await this.prepareAdaptiveLocked(courseId, targetSyllabusRevisionId, content);
         // ⑤ completed 只在全部收尾成功后写
         await this.deps.events.appendTerminal(startedEvent, "completed", {
           syllabusRevisionId: targetSyllabusRevisionId,
@@ -835,8 +859,22 @@ export class SyllabusService {
     // 锁外预生成 v1（design 2026-09-24 §1/§4）：激活事务已提交、课程锁已释放；
     // 覆盖新激活与 completed 重放两条路径（调度器内部幂等，重放返回 existing-job/快照）。
     // 调度失败只记日志，不撤销已完成的激活。
+    const current = result.overview.current;
+    if (current && runtimeModeOf(current.content) === "adaptive-activity") {
+      const first = current.content.versionBlueprints[0];
+      if (first && this.deps.adaptiveActivation) {
+        await this.deps.adaptiveActivation.afterCommitted({ courseId, syllabusRevisionId: current.syllabusRevisionId, blueprintId: first.id, learnerId: "default" }).catch(() => {});
+      }
+      return result;
+    }
     const firstVersionPrefetch = await this.scheduleFirstVersionAfterActivation(courseId);
     return firstVersionPrefetch === null ? result : { ...result, firstVersionPrefetch };
+  }
+
+  private async prepareAdaptiveLocked(courseId: string, syllabusRevisionId: string, content: SyllabusRevisionContent): Promise<void> {
+    if (runtimeModeOf(content) !== "adaptive-activity" || !this.deps.adaptiveActivation) return;
+    const first = content.versionBlueprints[0];
+    if (first) await this.deps.adaptiveActivation.prepareLocked({ courseId, syllabusRevisionId, blueprintId: first.id, learnerId: "default" });
   }
 
   /** 激活后预生成当前大纲第一个 Version（锁外调用；未装配调度器 → null）。 */
@@ -846,7 +884,7 @@ export class SyllabusService {
       const pointer = await this.deps.store.readCurrentPointer(courseId);
       if (pointer.syllabusRevisionId === null || pointer.revisionNumber === null) return null;
       const parsed = await this.deps.store.readRevision(courseId, `rev-${pointer.revisionNumber}`);
-      if (parsed === null || parsed.content.versionBlueprints.length === 0) return null;
+      if (parsed === null || parsed.content.versionBlueprints.length === 0 || runtimeModeOf(parsed.content) !== "version-snapshot") return null;
       const first = parsed.content.versionBlueprints[0]!;
       return await this.deps.versionPrefetch.schedule({
         courseId,
@@ -904,6 +942,8 @@ export class SyllabusService {
         });
       }
       await this.deps.store.deleteDraft(courseId);
+      const revision = await this.deps.store.readRevision(courseId, `rev-${pointer.revisionNumber}`);
+      if (revision) await this.prepareAdaptiveLocked(courseId, targetSyllabusRevisionId, revision.content);
       await this.deps.events.appendTerminal(event, "completed", {
         syllabusRevisionId: pointer.syllabusRevisionId,
         revisionNumber: pointer.revisionNumber
@@ -975,7 +1015,7 @@ export class SyllabusService {
     for (const event of await this.deps.events.startedEvents()) {
       if (event.action !== "syllabus-activate") continue; // authoring 事件由 AuthoringService 对账（skip-guard）
       try {
-        await this.reconcileActivate(event);
+        await this.deps.lock.withLock(event.courseId, () => this.reconcileActivate(event));
         reconciled += 1;
       } catch {
         // 对账中收尾失败（IO 等）不阻塞启动；保留 started，下次启动再试

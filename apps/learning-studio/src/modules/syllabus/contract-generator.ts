@@ -1,3 +1,4 @@
+import type { PromptSnapshot } from "../prompts/prompt-bundle.js";
 import type { ContractDraftRecord, CourseSeed } from "../../shared/syllabus-contracts.js";
 
 /**
@@ -19,6 +20,8 @@ export interface ContractGenerateInput {
 }
 
 export interface ContractGenerator {
+  retryFeedback?(message:string):string;
+  freezePrompts?(snapshot?:PromptSnapshot): ContractGenerator;
   generate(input: ContractGenerateInput): Promise<ContractDraftRecord>;
 }
 

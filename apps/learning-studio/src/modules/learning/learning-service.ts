@@ -1,3 +1,5 @@
+import type { AdaptiveLearningService } from "../adaptive/adaptive-learning-service.js";
+import type { CompletedVersionDetails, CourseCatalog, LearningStartResult } from "../../shared/api-contracts.js";
 import { createHash } from "node:crypto";
 import type { AuthoringErrorCode } from "../../shared/api-contracts.js";
 import type {
@@ -20,6 +22,7 @@ import type { VersionStore } from "../generation/version-store.js";
 const LEARNER_ID = "default";
 
 export interface LearningServiceDeps {
+  adaptive?: AdaptiveLearningService;
   syllabus: SyllabusStore;
   versions: VersionStore;
   learning: LearningStore;
@@ -106,6 +109,50 @@ function emptyProgress(courseId: string, syllabusRevisionId: string): CourseProg
  */
 export class LearningService {
   constructor(readonly deps: LearningServiceDeps) {}
+
+  /** Read actual completed content; never creates a session or schedules generation. */
+  async getCompletedVersionDetails(courseId: string, blueprintId: string, catalog?: CourseCatalog): Promise<CompletedVersionDetails> {
+    const { pointer, blueprints } = await this.requireCurrentRevision(courseId);
+    const syllabusRevisionId = pointer.syllabusRevisionId!;
+    const blueprint = blueprints.find(entry => entry.id === blueprintId);
+    if (!blueprint) throw new AuthoringError(404, "VERSION_NOT_FOUND");
+    const progress = await this.deps.learning.readProgress(courseId);
+    if (progress && (progress.courseId !== courseId || progress.syllabusRevisionId !== syllabusRevisionId)) throw new AuthoringError(409, "SYLLABUS_CHANGED");
+    if (!progress?.completedBlueprintIds.includes(blueprintId)) throw new AuthoringError(409, "VERSION_LOCKED");
+    const completedAt = progress.completedAt[blueprintId] ?? null;
+    const base = { courseId, syllabusRevisionId, blueprint, completedAt, legacyAssets: [] };
+    const adaptive = this.deps.adaptive
+      ? await this.deps.adaptive.getCompletedContent({ courseId, syllabusRevisionId, blueprintId, learnerId: "default" }, completedAt)
+      : null;
+    if (adaptive) return { ...base, source: "adaptive-activity", ...adaptive };
+    const learned = [];
+    for (const session of await this.deps.learning.listEndedSessionsForVersion(courseId, syllabusRevisionId, blueprintId, LEARNER_ID)) {
+      const snapshotId = session.snapshotId;
+      if (session.courseId !== courseId || session.syllabusRevisionId !== syllabusRevisionId || session.blueprintId !== blueprintId
+        || session.snapshotId !== snapshotId || session.learnerId !== LEARNER_ID || !session.endedAt
+        || (completedAt !== null && session.endedAt !== completedAt)) throw new AuthoringError(409, "RECOVERY_REQUIRED");
+      const snapshot = await this.deps.versions.readSnapshot(courseId, syllabusRevisionId, blueprintId, snapshotId);
+      const meta = snapshot?.manifest.metadata;
+      if (!snapshot || !meta || meta.courseId !== courseId || meta.syllabusRevisionId !== syllabusRevisionId
+        || meta.versionBlueprintId !== blueprintId || meta.snapshotId !== snapshotId
+        || await this.deps.versions.fileSha256(courseId, syllabusRevisionId, blueprintId, snapshotId, "content") !== snapshot.manifest.contentSha256
+        || await this.deps.versions.fileSha256(courseId, syllabusRevisionId, blueprintId, snapshotId, "questions") !== snapshot.manifest.questionsSha256
+        || snapshot.content.activities.some(activity => !session.activityProgress?.some(entry => entry.activityId === activity.id && entry.state === "completed"))) throw new AuthoringError(409, "RECOVERY_REQUIRED");
+      learned.push(snapshot);
+    }
+    if (learned.length > 1) throw new AuthoringError(409, "RECOVERY_REQUIRED");
+    const snapshot = learned[0];
+    if (snapshot) return { ...base, source: "version-snapshot", activities: snapshot.content.activities.map(({ id, title, purpose, contentBlocks }) => ({ id, title, purpose, contentBlocks })), summary: snapshot.manifest.metadata.summaryForNextVersion };
+    const legacyCourse = catalog ? await catalog.getCourse(courseId) : null;
+    const legacyAssets = (legacyCourse?.versions.find(version => version.id === blueprintId)?.legacyAssets ?? [])
+      .filter(asset => asset.versionId === blueprintId && (asset.kind === "lesson" || asset.kind === "summary"));
+    return { ...base, source: legacyAssets.length ? "legacy-html" : "metadata-only", activities: [], summary: null, legacyAssets };
+  }
+  /** Safe discriminated API result; the legacy direct-caller signature remains unchanged. */
+  async startOrResumeForApi(courseId: string, blueprintId: string, key: string): Promise<LearningStartResult> {
+    if (this.deps.adaptive && await this.deps.adaptive.isAdaptiveCourse(courseId)) return this.deps.adaptive.startOrResume(courseId, blueprintId, key);
+    return { runtimeMode: "version-snapshot", ...await this.startOrResumeSession(courseId, blueprintId, key) };
+  }
 
   async startOrResumeSession(courseId: string, blueprintId: string, idempotencyKey: string): Promise<StartSessionResult> {
     return this.deps.lock.withLock(courseId, async () => {
@@ -364,8 +411,18 @@ export class LearningService {
       generationStatus: "not-started" | "queued" | "running" | "succeeded" | "failed" | "recovery-required";
       generationJobId?: string;
       generationErrorCode?: string;
+      runtimeMode?: "adaptive-activity";
+      sessionId?: string;
+      runId?: string;
+      ready?: boolean;
+      plannedCount?: number;
+      readyCount?: number;
+      completedCount?: number;
+      jobId?: string;
+      errorCode?: string;
     }>;
   }> {
+    if (this.deps.adaptive && await this.deps.adaptive.isAdaptiveCourse(courseId)) return this.deps.adaptive.versionStatuses(courseId);
     const { pointer, blueprints } = await this.requireCurrentRevision(courseId);
     const syllabusRevisionId = pointer.syllabusRevisionId!;
     const progress = (await this.deps.learning.readProgress(courseId)) ?? emptyProgress(courseId, syllabusRevisionId);

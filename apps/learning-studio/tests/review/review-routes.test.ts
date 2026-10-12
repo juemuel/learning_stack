@@ -1,3 +1,4 @@
+import { VersionStore } from "../../src/modules/generation/version-store.js";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -355,8 +356,21 @@ describe("复习 API：POST sessions（幂等 + 模式语义 + 上界 + 空队�
       sourceSnapshotId: string;
     }).sourceSnapshotId;
     void summary;
-    for (let i = 0; i < 25; i++) {
-      await seedItem(runtimeRoot, courseId, snapshotId, { questionId: `v1-q-bulk-${i}`, origin: "reviewable", nextReviewAt: new Date("2026-09-01T00:00:00Z").toISOString() });
+    const versions = new VersionStore(join(runtimeRoot, "versions"), join(runtimeRoot, "quarantine"));
+    const location = (await versions.locateSnapshot(courseId, snapshotId))!;
+    const original = (await versions.readSnapshot(courseId, location.syllabusRevisionId, location.blueprintId, snapshotId))!;
+    const questions = Array.from({ length: 25 }, (_, index) => ({ ...original.questions.questions[0]!, id: `v1-q-bulk-${index}` }));
+    const activity = { ...original.content.activities[0]!,
+      questionBindings: questions.map((question, order) => ({ bindingId: `bulk-binding-${order}`, questionId: question.id,
+        required: false, placement: "activity-end" as const, order })),
+      completionRule: { type: "content-read" as const } };
+    const bulk = await versions.writeSnapshotPackage({ courseId, syllabusRevisionId: location.syllabusRevisionId, blueprintId: "bulk",
+      content: { activities: [activity] }, questions: { questions },
+      attempt: { attemptNo: 1, eventId: "bulk", key: "bulk", requestHash: "bulk" }, generatorStrategy: "explicit-test-fixture",
+      validation: { status: "valid", gateVersion: "test", checkedAt: new Date().toISOString() },
+      summaryForNextVersion: "Bulk review fixture", tempKey: "bulk", contractRevisionId: original.manifest.metadata.contractRevisionId! });
+    for (const question of questions) {
+      await seedItem(runtimeRoot, courseId, bulk.metadata.snapshotId, { questionId: question.id, sourceBlueprintId: "bulk", origin: "reviewable", nextReviewAt: new Date("2026-09-01T00:00:00Z").toISOString() });
     }
     const created = await app.inject({
       method: "POST",

@@ -1,5 +1,6 @@
 import type { LearningStore } from "../learning/learning-store.js";
-import { deriveAndPersistReviewItems, type ReviewItemCreationDeps } from "./item-creation.js";
+import { ReviewSourceResolver } from "./source-resolver.js";
+import { deriveAdaptiveReviewItems, deriveAndPersistReviewItems, type ReviewItemCreationDeps } from "./item-creation.js";
 import type { RebuildMarker } from "./review-schema.js";
 
 /**
@@ -39,6 +40,19 @@ export async function recoverReviewMarkers(
 }
 
 async function recoverOneMarker(deps: ReviewRecoveryDeps, marker: RebuildMarker): Promise<void> {
+  if (marker.kind === "activity-run") {
+    try {
+      if (!deps.adaptive) throw new Error("adaptive store unavailable");
+      const archive = await deps.adaptive.readArchive(marker.runId, marker.archiveId);
+      if (!archive || archive.courseId !== marker.courseId || archive.syllabusRevisionId !== marker.syllabusRevisionId || archive.blueprintId !== marker.blueprintId) throw new Error("completed archive unavailable");
+      await deriveAdaptiveReviewItems({ review: deps.review, adaptive: deps.adaptive,
+        resolver: deps.resolver ?? new ReviewSourceResolver({ versions: deps.versions, adaptive: deps.adaptive }), now: deps.now }, archive);
+      await deps.review.deleteMarker(marker.courseId, marker.runId);
+    } catch (error) {
+      deps.warn(`[review] rebuild marker kept (fail-closed): ${marker.courseId}/${marker.runId} — ${error instanceof Error ? error.message : String(error)}`);
+    }
+    return;
+  }
   const where = `${marker.courseId}/${marker.snapshotId}`;
   const session = await deps.learning.findEndedSessionBySnapshot(marker.courseId, marker.snapshotId);
   if (session === null) {

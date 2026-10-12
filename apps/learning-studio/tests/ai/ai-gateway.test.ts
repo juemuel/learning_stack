@@ -232,3 +232,24 @@ describe("HttpAIGateway.complete", () => {
 afterAll(() => {
   // 让 vitest 干净退出（http agent sockets）
 });
+
+it.each([undefined, false, true])('api-key request maps internal provider thinking %s without changing content or token budget', async providerThinking => {
+  const postJson = vi.fn<PostJson>(async () => ({status:200,body:JSON.stringify({choices:[{message:{content:'<think>literal content</think>{}',reasoning_content:'separate reasoning is not content'}}]})}));
+  const gateway = new HttpAIGateway({baseUrl:'https://public.example.com/v1',model:'offline-test',apiKeyHeader:'api-key'}, {lookupHost:async()=>['93.184.216.34'],postJson});
+  expect(await gateway.complete({system:'sys',user:'usr',...(providerThinking === undefined ? {} : {providerThinking})})).toBe('<think>literal content</think>{}');
+  const body=JSON.parse(postJson.mock.calls[0]![0]!.body);
+  expect(body.chat_template_kwargs).toEqual({enable_thinking:providerThinking ?? false});
+  expect(body.stream).toBe(false);expect(body.max_tokens).toBe(12000);
+  expect(body.messages).toEqual([{role:'system',content:'sys'},{role:'user',content:'usr'}]);
+  expect(postJson).toHaveBeenCalledTimes(1);
+});
+it('Bearer ignores internal provider thinking and does not add provider-specific wire fields',async()=>{
+  const postJson=vi.fn<PostJson>(async()=>({status:200,body:JSON.stringify({choices:[{message:{content:'{}'}}]})}));
+  const gateway=new HttpAIGateway({baseUrl:'https://public.example.com/v1',model:'offline-test'}, {lookupHost:async()=>['93.184.216.34'],postJson});
+  await gateway.complete({system:'sys',user:'usr',providerThinking:true});
+  expect(JSON.parse(postJson.mock.calls[0]![0]!.body)).toEqual({model:'offline-test',messages:[{role:'system',content:'sys'},{role:'user',content:'usr'}]});
+});
+it('reasoning-only provider response remains invalid rather than replacing normal content',async()=>{
+  const gateway=new HttpAIGateway({baseUrl:'https://public.example.com/v1',model:'offline-test',apiKeyHeader:'api-key'}, {lookupHost:async()=>['93.184.216.34'],postJson:async()=>({status:200,body:JSON.stringify({choices:[{message:{reasoning_content:'{}'}}]})})});
+  await expect(gateway.complete({system:'sys',user:'usr',providerThinking:true})).rejects.toMatchObject({reason:'INVALID_RESPONSE'});
+});

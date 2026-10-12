@@ -1,4 +1,6 @@
-import { BrowserRouter, Navigate, NavLink, Route, Routes } from "react-router-dom";
+import {WorkbenchLearningPreviewPage} from "../pages/WorkbenchLearningPreviewPage.js";
+import { PromptWorkbenchPage } from "../pages/PromptWorkbenchPage.js";
+import { BrowserRouter, Navigate, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { AuthoringCoursesPage } from "../pages/AuthoringCoursesPage.js";
 import { AuthorRevisionsPage } from "../pages/AuthorRevisionsPage.js";
 import { CourseCatalogPage } from "../pages/CourseCatalogPage.js";
@@ -9,6 +11,7 @@ import { LegacyLessonPage } from "../pages/LegacyLessonPage.js";
 import { CourseContractPage } from "../pages/CourseContractPage.js";
 import { NlSyllabusCreatePage } from "../pages/NlSyllabusCreatePage.js";
 import { SyllabusCoursePage } from "../pages/SyllabusCoursePage.js";
+import { CompletedVersionDetailsPage } from "../pages/CompletedVersionDetailsPage.js";
 import { VersionLearningPage } from "../pages/VersionLearningPage.js";
 import { ReviewCoursePage } from "../pages/ReviewCoursePage.js";
 import { ReviewSessionPage } from "../pages/ReviewSessionPage.js";
@@ -19,9 +22,10 @@ import { ReviewSessionPage } from "../pages/ReviewSessionPage.js";
  * drafts/published) with routes for the create wizard, map editor, and revision
  * history. No dashboard statistics or fake learning progress.
  */
-export function App() {
+function WorkspaceLayout() {
+  const isPromptWorkbench = useLocation().pathname === "/author/prompts";
   return (
-    <BrowserRouter>
+    <>
       <div className="app-shell">
         <a className="skip-link" href="#main-content">
           跳到主要内容
@@ -40,16 +44,20 @@ export function App() {
             <p className="side-nav-group">制作</p>
             <NavLink to="/author/courses">课程库</NavLink>
             <NavLink to="/author/syllabus/new">用 AI 创建课程</NavLink>
+            <NavLink to="/author/prompts">AI 提示词</NavLink>
           </nav>
-          <main className="content" id="main-content">
+          <main className={`content ${isPromptWorkbench ? "content-prompt-canvas" : ""}`} id="main-content">
             <Routes>
               <Route path="/" element={<Navigate to="/learn/courses" replace />} />
               <Route path="/learn/courses" element={<CourseCatalogPage />} />
               <Route path="/learn/courses/:courseId" element={<CourseDetailPage />} />
               <Route path="/learn/courses/:courseId/versions/:blueprintId" element={<VersionLearningPage />} />
+              <Route path="/learn/courses/:courseId/versions/:blueprintId/details" element={<CompletedVersionDetailsPage />} />
               <Route path="/review/courses/:courseId" element={<ReviewCoursePage />} />
               <Route path="/review/courses/:courseId/sessions/:mode" element={<ReviewSessionPage />} />
               <Route path="/learn/courses/:courseId/legacy/:assetId" element={<LegacyLessonPage />} />
+              <Route path="/author/prompts/flows/:flowId/preview" element={<WorkbenchLearningPreviewPage/>}/>
+              <Route path="/author/prompts" element={<PromptWorkbenchPage />} />
               <Route path="/author/courses" element={<AuthoringCoursesPage />} />
               <Route path="/author/courses/new" element={<CreateCourseWizardPage />} />
               <Route path="/author/syllabus/new" element={<NlSyllabusCreatePage />} />
@@ -72,6 +80,8 @@ export function App() {
           </main>
         </div>
       </div>
-    </BrowserRouter>
+    </>
   );
 }
+
+export function App() { return <BrowserRouter><WorkspaceLayout /></BrowserRouter>; }

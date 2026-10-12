@@ -1,3 +1,4 @@
+import { runtimeModeOf, type RuntimeMode } from "../../shared/adaptive-contracts.js";
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ApiError } from "../api/authoring-client.js";
@@ -60,14 +61,11 @@ function StartControl({
   if (status.completed) {
     return (
       <span>
-        {reviewOpen ? (
+        <Link className="button" to={`/learn/courses/${courseId}/versions/${blueprintId}/details`}>已完成 · 查看详情</Link>{" "}
+        {reviewOpen && (
           <Link className="button" to={`/review/courses/${courseId}`}>
             已完成 · 去复习
           </Link>
-        ) : (
-          <button type="button" className="button" disabled title="该版本已完成主线；暂无到期复习项或错题">
-            已完成
-          </button>
         )}
         {mastery !== undefined && (
           <span className="muted">
@@ -79,9 +77,12 @@ function StartControl({
     );
   }
   return (
+    <span>
     <Link className="button" to={`/learn/courses/${courseId}/versions/${blueprintId}`}>
-      {status.hasSnapshot ? "继续" : "开始"} {blueprintId}
+      {status.hasSnapshot || status.ready ? "继续" : status.runtimeMode === "adaptive-activity" ? "查看进度 / 继续" : "开始"} {blueprintId}
     </Link>
+    {status.runtimeMode === "adaptive-activity" && <span className="muted"> {status.generationStatus === "failed" ? "生成失败，可进入重试" : status.generationStatus === "recovery-required" ? "需要恢复" : status.ready ? `已就绪 ${status.readyCount ?? 0}/${status.plannedCount ?? 0} 步` : status.generationStatus === "not-started" ? "尚未开始，可进入继续" : "规划与首步骤正在准备"}</span>}
+    </span>
   );
 }
 
@@ -194,6 +195,7 @@ export function SyllabusCoursePage() {
   const [actionRetry, setActionRetry] = useState<(() => void) | null>(null);
   const [busy, setBusy] = useState<"tune" | "activate" | null>(null);
   const [feedback, setFeedback] = useState("");
+  const [runtimeMode, setRuntimeMode] = useState<RuntimeMode>("version-snapshot");
   const [forkOpen, setForkOpen] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const tuneAttemptRef = useRef<{ sig: string; key: string } | null>(null);
@@ -275,7 +277,7 @@ export function SyllabusCoursePage() {
 
   const submitActivate = async () => {
     if (overview === null || overview.draft === null || busy !== null) return;
-    const sig = `${overview.expectedCurrentSyllabusRevisionId ?? ""}|${overview.draft.draftRevision}`;
+    const sig = `${overview.expectedCurrentSyllabusRevisionId ?? ""}|${overview.draft.draftRevision}|${runtimeMode}`;
     const key = activateAttemptRef.current?.sig === sig ? activateAttemptRef.current.key : crypto.randomUUID();
     if (activateAttemptRef.current?.sig !== sig) activateAttemptRef.current = { sig, key };
     setBusy("activate");
@@ -284,7 +286,7 @@ export function SyllabusCoursePage() {
     try {
       const result = await client.activate(
         courseId,
-        { expectedCurrentSyllabusRevisionId: overview.expectedCurrentSyllabusRevisionId, expectedDraftRevision: overview.draft.draftRevision },
+        { expectedCurrentSyllabusRevisionId: overview.expectedCurrentSyllabusRevisionId, expectedDraftRevision: overview.draft.draftRevision, runtimeMode },
         key
       );
       setOverview(result.overview);
@@ -347,7 +349,7 @@ export function SyllabusCoursePage() {
 
       {locked && (
         <p role="status" className="muted">
-          该课程已生成版本快照，大纲已锁定；后续内容走版本生成流程（S-B）。
+          该课程大纲已锁定；后续按已冻结的学习模式推进内容。
         </p>
       )}
 
@@ -381,6 +383,11 @@ export function SyllabusCoursePage() {
             </p>
           </form>
 
+          <fieldset disabled={busy !== null}>
+            <legend>学习模式（激活后冻结）</legend>
+            <label><input type="radio" name="runtimeMode" value="version-snapshot" checked={runtimeMode === "version-snapshot"} onChange={() => { setRuntimeMode("version-snapshot"); setActionRetry(null); }} />整版学习</label>
+            <label><input type="radio" name="runtimeMode" value="adaptive-activity" checked={runtimeMode === "adaptive-activity"} onChange={() => { setRuntimeMode("adaptive-activity"); setActionRetry(null); }} />逐 Activity 学习</label>
+          </fieldset>
           <p>
             <button type="button" className="button" disabled={busy !== null} onClick={() => void submitActivate()}>
               {busy === "activate" ? "激活中…" : "激活大纲"}
@@ -391,6 +398,7 @@ export function SyllabusCoursePage() {
       ) : current !== null ? (
         <div>
           <h2>课程大纲（已激活）</h2>
+          <p>学习模式：{(current.runtimeMode ?? runtimeModeOf(current.content)) === "adaptive-activity" ? "逐 Activity 学习" : "整版学习"}（已冻结）</p>
           <p className="page-meta">
             修订 #{current.revisionNumber} · 激活于 {formatTime(current.activatedAt)}
           </p>

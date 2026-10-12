@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "steps": {
+    "outline-input-transfer": {
+      "label": "大纲输入映射",
+      "safeOps": [
+        {
+          "op": "map-field",
+          "target": "userBrief",
+          "source": "flow.seed",
+          "pointer": "/userBrief"
+        },
+        {
+          "op": "map-field",
+          "target": "references",
+          "source": "flow.seed",
+          "pointer": "/references"
+        }
+      ]
+    },
+    "version-select": {
+      "label": "选择版本",
+      "safeOps": [
+        {
+          "op": "select-version",
+          "selector": {
+            "kind": "index",
+            "value": 0
+          }
+        }
+      ]
+    },
+    "plan-context-transfer": {
+      "label": "计划摘要映射",
+      "safeOps": [
+        {
+          "op": "map-field",
+          "target": "previousSummaries",
+          "source": "flow.seedHistory",
+          "pointer": "/previousSummaries"
+        }
+      ]
+    },
+    "slot-select": {
+      "label": "选择活动槽",
+      "safeOps": [
+        {
+          "op": "select-slot",
+          "selector": {
+            "kind": "index",
+            "value": 0
+          }
+        }
+      ]
+    },
+    "activity-context-transfer": {
+      "label": "教学历史映射",
+      "safeOps": [
+        {
+          "op": "map-field",
+          "target": "history",
+          "source": "flow.seedHistory",
+          "pointer": "/history"
+        }
+      ]
+    }
+  }
+}

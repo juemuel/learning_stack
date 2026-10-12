@@ -1,3 +1,7 @@
+import type { PromptSnapshot } from "../prompts/prompt-bundle.js";
+import { compilePromptRequest } from "../prompts/prompt-compiler.js";
+import { createPromptSnapshot, DEVELOPMENT_PROMPTS, promptText, staticPromptSource, freezePromptSource, type PromptSource } from "../prompts/prompt-bundle.js";
+import { randomUUID } from "node:crypto";
 import { AIGatewayError, aiGatewayConfigFromEnv, HttpAIGateway, type AIGateway } from "../ai/ai-gateway.js";
 import { extractJson } from "../ai/extract-json.js";
 
@@ -16,22 +20,12 @@ export interface AnswerJudgeVerdict {
 }
 
 export interface AnswerJudge {
+  freezePrompts?(snapshot?:PromptSnapshot): AnswerJudge;
   judge(input: AnswerJudgeInput): Promise<AnswerJudgeVerdict>;
 }
 
 /** 导出供提示词契约测试锁定（design 2026-09-22 plan Task 3）。 */
-export const JUDGE_SYSTEM_PROMPT = `你是学习系统的简答题裁判。规则引擎已按精确匹配判定该答案「不正确」；你的任务是做语义判定：学员的表述与参考答案在知识上是否等价（同义、口语化、部分表述不规范但含义正确均可判 correct）。
-
-输入会给出：题目、参考答案、学员原文、语言风格。
-
-只输出一个 JSON 对象（无围栏、无解释）：
-{"verdict":"correct"|"incorrect","feedback":"..."}
-
-feedback 要求（教练式逐句点评，≤2000 字）：
-- 指出学员答案中对的部分（哪怕只有方向对）；
-- 纠正错的部分并给出标准表述（参考答案口径）；
-- 使用输入给出的「语言风格」行文；未提供时用简体中文；
-- 语气参照题面附带的正确/错误反馈文案；不给多轮对话钩子，不反问。`;
+export const JUDGE_SYSTEM_PROMPT = promptText(createPromptSnapshot(DEVELOPMENT_PROMPTS), "answer-judge.system.guidance");
 
 const MAX_FEEDBACK_LENGTH = 2000;
 
@@ -62,19 +56,17 @@ function parseVerdict(raw: string): AnswerJudgeVerdict {
  * 不进锁、不落盘、不写日志中的学员原文。
  */
 export class AiAnswerJudge implements AnswerJudge {
-  constructor(private readonly gateway: AIGateway) {}
+  constructor(private readonly gateway: AIGateway, private readonly promptSource: PromptSource = staticPromptSource()) {}
+  freezePrompts(snapshot = this.promptSource.capture()): AiAnswerJudge { return new AiAnswerJudge(this.gateway, freezePromptSource(this.promptSource,snapshot)); }
 
   async judge(input: AnswerJudgeInput): Promise<AnswerJudgeVerdict> {
-    const user = [
-      `题目：${input.prompt}`,
-      `参考答案（知识口径）：${input.acceptedValues.join("；")}`,
-      `学员原文：${input.answer}`,
-      `语言风格：${input.languageStyle ?? "简体中文"}`
-    ].join("\n");
-
+    const snapshot = this.promptSource.capture();
+    const request = compilePromptRequest("answer-judge", structuredClone(input), snapshot);
+    const operationId = randomUUID();
     let lastError: AIGatewayError | null = null;
     for (let attempt = 1; attempt <= 2; attempt += 1) {
-      const raw = await this.gateway.complete({ system: JUDGE_SYSTEM_PROMPT, user });
+      await this.promptSource.recordUse(snapshot, "answer-judge", request, operationId);
+      const raw = await this.gateway.complete(request);
       try {
         return parseVerdict(raw);
       } catch (error) {
@@ -87,8 +79,8 @@ export class AiAnswerJudge implements AnswerJudge {
 }
 
 /** env 装配：AI provider 未配置 → null（服务层静默降级为 rule 结果，design §6.4）。 */
-export function createAnswerJudgeFromEnv(env: Record<string, string | undefined>): AnswerJudge | null {
+export function createAnswerJudgeFromEnv(env: Record<string, string | undefined>, promptSource?: PromptSource): AnswerJudge | null {
   const config = aiGatewayConfigFromEnv(env);
   if (config === null) return null;
-  return new AiAnswerJudge(new HttpAIGateway(config));
+  return new AiAnswerJudge(new HttpAIGateway(config),promptSource);
 }

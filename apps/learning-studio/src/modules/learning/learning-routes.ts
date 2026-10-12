@@ -1,3 +1,6 @@
+import type { CourseCatalog } from "../../shared/api-contracts.js";
+import { adaptiveAttemptBodySchema, adaptiveCompleteActivityBodySchema } from "../../shared/api-contracts.js";
+import type { AdaptiveLearningService } from "../adaptive/adaptive-learning-service.js";
 import type { FastifyInstance } from "fastify";
 import { AuthoringError } from "../authoring/errors.js";
 import { COURSE_ID_RE } from "../syllabus/syllabus-schema.js";
@@ -49,7 +52,13 @@ async function guard(reply: { code: (code: number) => { send: (body: unknown) =>
  * POST …/question-bindings/:bindingId/attempts（服务端判定）
  * POST …/complete-version（服务端推导全部达标）
  */
-export async function registerLearningRoutes(app: FastifyInstance, service: LearningService): Promise<void> {
+export async function registerLearningRoutes(app: FastifyInstance, service: LearningService, adaptive?: AdaptiveLearningService, catalog?: CourseCatalog): Promise<void> {
+  app.get("/api/courses/:courseId/versions/:blueprintId/details", async (request, reply) => guard(reply, async () => {
+    const { courseId, blueprintId } = request.params as Record<string, string>;
+    if (!courseId || !ID_CHARSET.test(courseId)) throw new AuthoringError(404, "COURSE_NOT_FOUND");
+    if (!blueprintId || !ID_CHARSET.test(blueprintId)) throw new AuthoringError(404, "VERSION_NOT_FOUND");
+    return service.getCompletedVersionDetails(courseId, blueprintId, catalog);
+  }));
   // 当前大纲逐版本状态（大纲页/学习目录「开始/继续/已完成」数据源）
   app.get("/api/courses/:courseId/versions", async (request, reply) => {
     return guard(reply, async () => {
@@ -63,18 +72,26 @@ export async function registerLearningRoutes(app: FastifyInstance, service: Lear
     return guard(reply, async () => {
       const { courseId, blueprintId } = courseBody(request);
       const key = idempotencyKey(request.headers);
-      const result = await service.startOrResumeSession(courseId, blueprintId, key);
+      const result = await service.startOrResumeForApi(courseId, blueprintId, key);
       return reply.code(result.created ? 201 : 200).send(result);
     });
   });
 
   app.get("/api/learning/sessions/:sessionId", async (request, reply) => {
-    return guard(reply, async () => service.getLearningView(pathParam(request, "sessionId")));
+    return guard(reply, async () => adaptive && await adaptive.ownsSession(pathParam(request, "sessionId"))
+      ? adaptive.getLearningView(pathParam(request, "sessionId"))
+      : service.getLearningView(pathParam(request, "sessionId")));
   });
 
   app.post("/api/learning/sessions/:sessionId/activities/:activityId/complete", async (request, reply) => {
     return guard(reply, async () => {
       const sessionId = pathParam(request, "sessionId");
+      if (adaptive && await adaptive.ownsSession(sessionId)) {
+        const key = idempotencyKey(request.headers);
+        const parsed = adaptiveCompleteActivityBodySchema.safeParse(request.body);
+        if (!parsed.success) throw new AuthoringError(400, "INVALID_ANSWER");
+        return adaptive.completeActivity(sessionId, pathParam(request, "activityId"), key, parsed.data.activitySnapshotId);
+      }
       return service.completeActivity(sessionId, pathParam(request, "activityId"));
     });
   });
@@ -83,12 +100,37 @@ export async function registerLearningRoutes(app: FastifyInstance, service: Lear
     return guard(reply, async () => {
       const sessionId = pathParam(request, "sessionId");
       const bindingId = pathParam(request, "bindingId");
+      if (adaptive && await adaptive.ownsSession(sessionId)) {
+        const key = idempotencyKey(request.headers);
+        const parsed = adaptiveAttemptBodySchema.safeParse(request.body);
+        if (!parsed.success) throw new AuthoringError(400, "INVALID_ANSWER");
+        return adaptive.submitAttempt(sessionId, bindingId, parsed.data.answer, key, parsed.data.activitySnapshotId);
+      }
       const body = (request.body ?? {}) as { answer?: unknown };
       return service.submitAttempt(sessionId, bindingId, body.answer);
     });
   });
 
+  app.post("/api/learning/sessions/:sessionId/continue", async (request, reply) => {
+    return guard(reply, async () => {
+      const sessionId = pathParam(request, "sessionId");
+      const key = idempotencyKey(request.headers);
+      if (!adaptive || !await adaptive.ownsSession(sessionId)) throw new AuthoringError(409, "RUNTIME_MODE_CONFLICT");
+      const before = (await adaptive.getLearningView(sessionId)).generation;
+      const result = await adaptive.continueRun(sessionId, key);
+      const scheduled = result.status === "queued" && (result.jobId !== before.jobId || before.status === "failed");
+      return reply.code(scheduled ? 202 : 200).send(result);
+    });
+  });
+
   app.post("/api/learning/sessions/:sessionId/complete-version", async (request, reply) => {
-    return guard(reply, async () => service.completeVersion(pathParam(request, "sessionId")));
+    return guard(reply, async () => {
+      const sessionId = pathParam(request, "sessionId");
+      if (adaptive && await adaptive.ownsSession(sessionId)) {
+        const key = idempotencyKey(request.headers);
+        return adaptive.completeVersion(sessionId, key);
+      }
+      return service.completeVersion(sessionId);
+    });
   });
 }

@@ -31,7 +31,7 @@ export function CourseMapEditorPage({ client: clientProp }: { client?: Authoring
     void load();
   }, [load]);
 
-  if (state.phase === "loading") return <p role="status">正在加载草稿…</p>;
+  if (state.phase === "loading") return <p className="muted" role="status">正在加载草稿…</p>;
   if (state.phase === "error") {
     return (
       <section>
@@ -143,7 +143,7 @@ export function CourseMapEditorPage({ client: clientProp }: { client?: Authoring
   };
 
   return (
-    <section>
+    <section className="course-map-editor">
       <h1>课程地图 · {state.draft.title}</h1>
       <p className="page-meta">ID：{state.draft.id} · draftRevision {state.draft.draftRevision}</p>
 

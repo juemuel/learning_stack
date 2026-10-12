@@ -1,3 +1,5 @@
+import { promptText, createPromptSnapshot, DEVELOPMENT_PROMPTS, type PromptSnapshot } from "../prompts/prompt-bundle.js";
+import defaultTexts from "../prompts/defaults/development.json" with { type: "json" };
 import type { UserReference } from "../../shared/syllabus-contracts.js";
 
 /**
@@ -11,9 +13,9 @@ export const USER_REFERENCE_MAX_COUNT = 4;
 export const USER_REFERENCE_MAX_CHARS = 4_000;
 export const GROUNDING_PROMPT_TOTAL_MAX_CHARS = 12_000;
 
-const OPEN_MARK = (label: string) => `<<<USER_REFERENCE label=${label}>>>`;
-const CLOSE_MARK = "<<<END_USER_REFERENCE>>>";
-export const TRUNCATED_MARK = "[truncated]";
+const OPEN_MARK = (label: string, snapshot: PromptSnapshot) => promptText(snapshot, "shared.reference-open.schema", {label});
+const CLOSE_MARK = defaultTexts.texts["shared.reference-close.schema"];
+export const TRUNCATED_MARK = defaultTexts.texts["shared.reference-truncated.schema"];
 /** 剩余预算低于该长度时不渲染该来源（截断也须有最低信息量）。 */
 const MIN_RENDER_FLOOR = 200;
 
@@ -38,19 +40,19 @@ export interface GroundingRender {
  * 字符为硬上限——剩余预算不足以完整放下某条资料时，将其内容截断到剩余空间
  * （带 [truncated] 标记）；剩余空间低于最小可用长度时整体忽略后续来源。
  */
-export function formatGroundingForPrompt(references: UserReference[]): GroundingRender {
+export function formatGroundingForPrompt(references: UserReference[], snapshot = createPromptSnapshot(DEVELOPMENT_PROMPTS)): GroundingRender {
   const blocks: string[] = [];
   const sourceLabels: string[] = [];
   let total = 0;
   for (const reference of references.slice(0, USER_REFERENCE_MAX_COUNT)) {
     const label = sanitizeLabel(reference.label);
     if (label === "") continue;
-    const overhead = OPEN_MARK(label).length + CLOSE_MARK.length + 2; // 含前后换行
+    const overhead = OPEN_MARK(label, snapshot).length + CLOSE_MARK.length + 2; // 含前后换行
     const remaining = GROUNDING_PROMPT_TOTAL_MAX_CHARS - total;
     if (remaining <= overhead + MIN_RENDER_FLOOR) break;
     const budget = Math.min(USER_REFERENCE_MAX_CHARS, remaining - overhead - (blocks.length > 0 ? 2 : 0));
     const content = boundTo(reference.content, budget);
-    const block = `${OPEN_MARK(label)}\n${content}\n${CLOSE_MARK}`;
+    const block = `${OPEN_MARK(label, snapshot)}\n${content}\n${CLOSE_MARK}`;
     blocks.push(block);
     sourceLabels.push(label);
     total += block.length + (blocks.length > 1 ? 2 : 0); // 与 join("\n\n") 后的实际总长一致

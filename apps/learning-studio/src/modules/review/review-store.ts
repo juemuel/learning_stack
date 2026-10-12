@@ -1,13 +1,14 @@
 import { mkdir, readdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { atomicWriteJson, readJson } from "../authoring/fs-utils.js";
+import { type ContentSource } from "../../shared/adaptive-contracts.js";
 import { COURSE_ID_RE, SNAPSHOT_ID_RE } from "../../shared/version-contracts.js";
 import type { RebuildMarker, ReviewItem, ReviewSessionRecord } from "./review-schema.js";
-import { REVIEW_ITEM_ID_RE, REVIEW_SESSION_ID_RE } from "./review-schema.js";
+import { REVIEW_ITEM_ID_RE, REVIEW_SESSION_ID_RE, normalizeReviewSource, reviewSourceKey, reviewItemSchema, reviewSessionSchema, rebuildMarkerSchema } from "./review-schema.js";
 
 const ITEM_FILE_RE = /^review-itm-[0-9a-f]{16}\.json$/;
 const SESSION_FILE_RE = /^review-ses-[0-9a-f]{16}\.json$/;
-const MARKER_FILE_RE = /^snap-[0-9a-f]{16}\.json$/;
+const MARKER_FILE_RE = /^(?:snap-[0-9a-f]{16}|run-[0-9a-f]{16})\.json$/;
 
 /**
  * 复习轨文件存储（spec §3.3，对齐 LearningStore 模式：mkdir + atomicWriteJson）：
@@ -29,18 +30,20 @@ export class ReviewStore {
 
   async readItem(courseId: string, itemId: string): Promise<ReviewItem | null> {
     if (!COURSE_ID_RE.test(courseId) || !REVIEW_ITEM_ID_RE.test(itemId)) return null;
-    return readJson<ReviewItem>(join(this.reviewRoot, courseId, "items", `${itemId}.json`));
+    const raw = await readJson<unknown>(join(this.reviewRoot, courseId, "items", `${itemId}.json`));
+    return raw === null ? null : this.normalizeItem(raw);
   }
 
   /** 课程全部复习项（按文件名稳定排序）。 */
   async listItems(courseId: string): Promise<ReviewItem[]> {
-    return this.listDir<ReviewItem>(join(this.reviewRoot, courseId, "items"), ITEM_FILE_RE);
+    return (await this.listDir<unknown>(join(this.reviewRoot, courseId, "items"), ITEM_FILE_RE)).map(record => this.normalizeItem(record));
   }
 
   /** 自然键 (courseId, sourceSnapshotId, questionId) 查重（实时创建与恢复补齐共用）。 */
-  async findItemByNaturalKey(courseId: string, sourceSnapshotId: string, questionId: string): Promise<ReviewItem | null> {
+  async findItemByNaturalKey(courseId: string, sourceSnapshotId: string | ContentSource, questionId: string): Promise<ReviewItem | null> {
     const items = await this.listItems(courseId);
-    return items.find((item) => item.sourceSnapshotId === sourceSnapshotId && item.questionId === questionId) ?? null;
+    const source = typeof sourceSnapshotId === "string" ? { kind: "version-snapshot" as const, snapshotId: sourceSnapshotId } : sourceSnapshotId;
+    return items.find(item => reviewSourceKey(normalizeReviewSource(item)) === reviewSourceKey(source) && item.questionId === questionId) ?? null;
   }
 
   // ---- sessions ----
@@ -53,7 +56,8 @@ export class ReviewStore {
 
   async readSession(courseId: string, reviewSessionId: string): Promise<ReviewSessionRecord | null> {
     if (!COURSE_ID_RE.test(courseId) || !REVIEW_SESSION_ID_RE.test(reviewSessionId)) return null;
-    return readJson<ReviewSessionRecord>(join(this.reviewRoot, courseId, "sessions", `${reviewSessionId}.json`));
+    const raw = await readJson<unknown>(join(this.reviewRoot, courseId, "sessions", `${reviewSessionId}.json`));
+    return raw === null ? null : this.normalizeSession(raw);
   }
 
   /** 同 (courseId, key) 的既有会话（创建幂等：同键重放返回原会话）。 */
@@ -63,7 +67,7 @@ export class ReviewStore {
   }
 
   async listSessions(courseId: string): Promise<ReviewSessionRecord[]> {
-    return this.listDir<ReviewSessionRecord>(join(this.reviewRoot, courseId, "sessions"), SESSION_FILE_RE);
+    return (await this.listDir<unknown>(join(this.reviewRoot, courseId, "sessions"), SESSION_FILE_RE)).map(record => this.normalizeSession(record));
   }
 
   /** 按 reviewSessionId 反查会话（GET 路由不带 courseId；扫描课程目录，排除 rebuild 标记目录）。 */
@@ -88,17 +92,17 @@ export class ReviewStore {
   async writeMarker(marker: RebuildMarker): Promise<void> {
     const dir = join(this.reviewRoot, "rebuild", marker.courseId);
     await mkdir(dir, { recursive: true });
-    await atomicWriteJson(join(dir, `${marker.snapshotId}.json`), marker);
+    await atomicWriteJson(join(dir, `${marker.kind === "activity-run" ? marker.runId : marker.snapshotId}.json`), marker);
   }
 
   async readMarker(courseId: string, snapshotId: string): Promise<RebuildMarker | null> {
-    if (!COURSE_ID_RE.test(courseId) || !SNAPSHOT_ID_RE.test(snapshotId)) return null;
+    if (!COURSE_ID_RE.test(courseId) || !(SNAPSHOT_ID_RE.test(snapshotId) || /^run-[0-9a-f]{16}$/.test(snapshotId))) return null;
     return readJson<RebuildMarker>(join(this.reviewRoot, "rebuild", courseId, `${snapshotId}.json`));
   }
 
   /** 删除标记（仅允许发生在全部项持久化成功之后，spec §4 步骤 5）；不存在时幂等 no-op。 */
   async deleteMarker(courseId: string, snapshotId: string): Promise<void> {
-    if (!COURSE_ID_RE.test(courseId) || !SNAPSHOT_ID_RE.test(snapshotId)) return;
+    if (!COURSE_ID_RE.test(courseId) || !(SNAPSHOT_ID_RE.test(snapshotId) || /^run-[0-9a-f]{16}$/.test(snapshotId))) return;
     await rm(join(this.reviewRoot, "rebuild", courseId, `${snapshotId}.json`), { force: true });
   }
 
@@ -123,10 +127,24 @@ export class ReviewStore {
       for (const file of files) {
         if (!file.isFile() || !MARKER_FILE_RE.test(file.name)) continue;
         const marker = await readJson<RebuildMarker>(join(dir, file.name));
-        if (marker !== null) markers.push(marker);
+        const parsed = rebuildMarkerSchema.safeParse(marker);
+        if (parsed.success && parsed.data.courseId === entry.name) {
+          const expected = parsed.data.kind === "activity-run" ? parsed.data.runId : parsed.data.snapshotId;
+          if (file.name === expected + ".json") markers.push(parsed.data);
+        }
       }
     }
     return markers;
+  }
+
+  private normalizeItem(raw: unknown): ReviewItem {
+    const item = reviewItemSchema.parse(raw);
+    return { ...item, source: normalizeReviewSource(item) };
+  }
+
+  private normalizeSession(raw: unknown): ReviewSessionRecord {
+    const session = reviewSessionSchema.parse(raw);
+    return { ...session, items: session.items.map(item => ({ ...item, source: normalizeReviewSource(item) })) };
   }
 
   // ---- 私有 helper ----

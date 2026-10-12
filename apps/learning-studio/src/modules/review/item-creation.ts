@@ -1,6 +1,9 @@
+import type { AdaptiveStore } from "../adaptive/adaptive-store.js";
+import type { CompletionArchive, ContentSource } from "../../shared/adaptive-contracts.js";
+import { ReviewSourceResolver } from "./source-resolver.js";
 import type { LearningAttemptRecord, LearningSessionRecord } from "../../shared/learning-contracts.js";
 import type { VersionStore } from "../generation/version-store.js";
-import { newReviewItemId, rebuildMarkerSchema, reviewItemSchema } from "./review-schema.js";
+import { newReviewItemId, rebuildMarkerSchema, reviewItemSchema, normalizeReviewSource, reviewSourceKey } from "./review-schema.js";
 import type { ReviewStore } from "./review-store.js";
 
 /**
@@ -14,6 +17,8 @@ import type { ReviewStore } from "./review-store.js";
 export interface ReviewItemCreationDeps {
   review: ReviewStore;
   versions: VersionStore;
+  resolver?: ReviewSourceResolver;
+  adaptive?: AdaptiveStore;
   now: () => Date;
 }
 
@@ -85,14 +90,19 @@ export async function deriveAndPersistReviewItems(
   identity: SnapshotIdentity,
   attempts: LearningAttemptRecord[]
 ): Promise<{ created: number; skipped: number }> {
-  const snapshot = await deps.versions.readSnapshot(identity.courseId, identity.syllabusRevisionId, identity.blueprintId, identity.snapshotId);
-  if (snapshot === null) {
+  const resolver = deps.resolver ?? new ReviewSourceResolver({ versions: deps.versions });
+  let contents;
+  try {
+    contents = await resolver.contents(identity.courseId, { kind: "version-snapshot", snapshotId: identity.snapshotId });
+    if (contents.syllabusRevisionId !== identity.syllabusRevisionId || contents.blueprintId !== identity.blueprintId) throw new Error("identity mismatch");
+  } catch {
     throw new Error(`snapshot unreadable for review items: ${identity.courseId}/${identity.syllabusRevisionId}/${identity.blueprintId}/${identity.snapshotId}`);
   }
+  const snapshot = { content: { activities: contents.activities }, questions: { questions: contents.questions } };
   const expected = deriveExpectedItems(snapshot, attempts);
   const existingQuestionIds = new Set(
     (await deps.review.listItems(identity.courseId))
-      .filter((item) => item.sourceSnapshotId === identity.snapshotId)
+      .filter(item => reviewSourceKey(normalizeReviewSource(item)) === reviewSourceKey({ kind: "version-snapshot", snapshotId: identity.snapshotId }))
       .map((item) => item.questionId)
   );
 
@@ -106,11 +116,14 @@ export async function deriveAndPersistReviewItems(
     }
     const question = snapshot.questions.questions.find((item) => item.id === questionId);
     if (question === undefined) continue; // attempt 指向的题目不在快照（异常输入）→ 跳过
+    await resolver.resolve(identity.courseId, { kind: "version-snapshot", snapshotId: identity.snapshotId }, questionId);
     const item = reviewItemSchema.parse({
       itemId: newReviewItemId(),
       courseId: identity.courseId,
       questionId,
       sourceSnapshotId: identity.snapshotId,
+      source: { kind: "version-snapshot", snapshotId: identity.snapshotId },
+      syllabusRevisionId: identity.syllabusRevisionId,
       sourceBlueprintId: identity.blueprintId,
       sourceActivityId: entry.sourceActivityId,
       originBindingId: entry.originBindingId,
@@ -161,4 +174,58 @@ export async function createReviewItemsFromSession(
     session.attempts
   );
   await deps.review.deleteMarker(courseId, session.snapshotId);
+}
+
+/** Caller holds the course lock. Archive refs, not the latest blueprint content, define this set. */
+export async function deriveAdaptiveReviewItems(
+  deps: { review: ReviewStore; adaptive: AdaptiveStore; resolver: ReviewSourceResolver; now: () => Date },
+  archive: CompletionArchive
+): Promise<{ created: number; skipped: number }> {
+  const run = await deps.adaptive.readRun(archive.runId);
+  const session = await deps.adaptive.readSession(archive.sessionId);
+  const frozen = await deps.adaptive.readArchive(archive.runId, archive.archiveId);
+  if (!run || !session || !frozen || run.state !== "completed" || run.completionArchiveId !== archive.archiveId || session.endedAt !== archive.endedAt || JSON.stringify(frozen) !== JSON.stringify(archive) || JSON.stringify(run.activityRefs) !== JSON.stringify(archive.activityRefs)) {
+    throw new Error("completed adaptive archive unavailable");
+  }
+  const attempts = archive.attemptIds.map(id => {
+    const attempt = session.attempts.find(entry => entry.attemptId === id);
+    if (!attempt) throw new Error("archived attempt unavailable");
+    return attempt;
+  });
+  const candidates: Array<{ source: ContentSource; questionId: string; entry: ExpectedEntry }> = [];
+  for (const ref of archive.activityRefs) {
+    const source: ContentSource = { kind: "activity-snapshot", runId: archive.runId, activitySnapshotId: ref.activitySnapshotId };
+    const contents = await deps.resolver.contents(archive.courseId, source);
+    const activity = contents.activities[0]!;
+    if (activity.id !== ref.slotId || contents.syllabusRevisionId !== archive.syllabusRevisionId || contents.blueprintId !== archive.blueprintId) throw new Error("archived activity unavailable");
+    const localAttempts = attempts.filter(attempt => attempt.runId === archive.runId && attempt.activitySnapshotId === ref.activitySnapshotId);
+    for (const attempt of localAttempts) {
+      if (!contents.questions.some(question => question.id === attempt.questionId) || !activity.questionBindings.some(binding => binding.bindingId === attempt.bindingId && binding.questionId === attempt.questionId) || attempt.activityId !== activity.id) throw new Error("archived attempt source mismatch");
+    }
+    const expected = deriveExpectedItems({ content: { activities: [activity] }, questions: { questions: contents.questions } }, localAttempts);
+    for (const [questionId, entry] of expected) {
+      await deps.resolver.resolve(archive.courseId, source, questionId);
+      candidates.push({ source, questionId, entry });
+    }
+  }
+  let created = 0;
+  let skipped = 0;
+  const now = deps.now().toISOString();
+  for (const candidate of candidates) {
+    if (await deps.review.findItemByNaturalKey(archive.courseId, candidate.source, candidate.questionId)) {
+      skipped += 1;
+      continue;
+    }
+    const resolved = await deps.resolver.resolve(archive.courseId, candidate.source, candidate.questionId);
+    await deps.review.saveItem(reviewItemSchema.parse({
+      itemId: newReviewItemId(), courseId: archive.courseId, questionId: candidate.questionId,
+      source: candidate.source, syllabusRevisionId: resolved.syllabusRevisionId,
+      sourceBlueprintId: resolved.blueprintId, sourceActivityId: resolved.activityId,
+      originBindingId: candidate.entry.originBindingId, knowledgePointIds: resolved.question.knowledgePointIds,
+      origin: candidate.entry.origin, status: "pending", passStreak: 0, lastResult: candidate.entry.lastResult,
+      nextReviewAt: now, createdAt: now, updatedAt: now
+    }));
+    created += 1;
+  }
+  return { created, skipped };
 }

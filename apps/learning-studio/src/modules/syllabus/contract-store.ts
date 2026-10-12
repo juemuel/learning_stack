@@ -1,3 +1,4 @@
+import { CONTRACT_REVISION_ID_RE, COURSE_ID_RE } from "../../shared/version-contracts.js";
 import { mkdir, readFile, rename, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type {
@@ -194,6 +195,27 @@ export class ContractStore {
   async readRevision(courseId: string, revisionId: string): Promise<ApprovedContract | null> {
     if (!REV_DIR_RE.test(revisionId)) return null;
     return this.readPackage(this.revDir(courseId, revisionId), courseId);
+  }
+
+  /** Resolve an activated syllabus' frozen opaque identity without consulting current.json. */
+  async readByContractRevisionId(courseId: string, contractRevisionId: string): Promise<ApprovedContract | null> {
+    if (!COURSE_ID_RE.test(courseId) || !CONTRACT_REVISION_ID_RE.test(contractRevisionId)) return null;
+    let entries;
+    try {
+      entries = await readdir(this.contractDir(courseId), { withFileTypes: true });
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+      throw error;
+    }
+    let found: ApprovedContract | null = null;
+    for (const entry of entries) {
+      if (!entry.isDirectory() || !REV_DIR_RE.test(entry.name)) continue;
+      const revision = await this.readRevision(courseId, entry.name);
+      if (!revision || revision.manifest.contractRevisionId !== contractRevisionId) continue;
+      if (revision.manifest.revisionNumber !== Number(entry.name.slice(4)) || found !== null) return null;
+      found = revision;
+    }
+    return found;
   }
 
   /**

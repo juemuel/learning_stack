@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readdir, readFile, rm, writeFile, rename } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ContractStore } from "../../src/modules/syllabus/contract-store.js";
@@ -76,6 +76,18 @@ describe("ContractStore（Task 1：独立于 SyllabusDraft 的课程 Contract �
     await rm(root, { recursive: true, force: true });
   });
 
+  it("preserves verified evidence path conversions through draft and revision storage", async () => {
+    const changes = [{ index: 0, from: "contract.competencyGoal", to: "competencyGoal", reason: "verified-contract-prefix" as const }];
+    const draft = makeContractDraft("path-trace", { evidencePathNormalization: changes, generationResponseRaw: "original-provider-response" });
+    await store.writeDraft("path-trace", draft);
+    const stored = await store.readDraft("path-trace");
+    expect(stored?.evidencePathNormalization).toEqual(changes);
+    expect(stored?.generationResponseRaw).toBe("original-provider-response");
+    const content = { ...makeRevisionContent(stored!), evidencePathNormalization: changes, generationResponseRaw: stored?.generationResponseRaw };
+    const manifest = await store.writeRevisionPackage("path-trace", "rev-1", content, newContractRevisionId());
+    await store.writeCurrentPointer("path-trace", manifest);
+    expect((await new ContractStore(root).readCurrentRevision("path-trace"))?.content.evidencePathNormalization).toEqual(changes);
+  });
   it("persists a contract draft independently from syllabus draft", async () => {
     await store.writeDraft("cfa-level-2", makeContractDraft("cfa-level-2", { draftRevision: 0 }));
     expect(await store.readDraft("cfa-level-2")).toMatchObject({ courseId: "cfa-level-2", draftRevision: 0 });
@@ -197,5 +209,46 @@ describe("domainModeUnresolved（Task 1：Intent mode 与 Contract mode 差异�
     expect(diff).toMatchObject({ severity: "informational" });
     expect(diff?.reason).toContain("theory");
     expect(diff?.reason).toContain("exam-prep");
+  });
+});
+
+describe("ContractStore frozen opaque revision lookup", () => {
+  let root: string;
+  let store: ContractStore;
+  beforeAll(async () => {
+    root = await mkdtemp(join(tmpdir(), "contract-frozen-"));
+    store = new ContractStore(root);
+  });
+  afterAll(async () => {
+    await rm(root, { recursive: true, force: true });
+  });
+
+  it("reads the historical approved package by opaque ID after current advances", async () => {
+    const original = await store.writeRevisionPackage("frozen-course", "rev-1", makeRevisionContent(makeContractDraft("frozen-course")), "ctr-original");
+    const replacement = await store.writeRevisionPackage("frozen-course", "rev-2", makeRevisionContent(makeContractDraft("frozen-course", { contract: makeContract({ learnerLevel: "Replacement" }) })), "ctr-replacement");
+    await store.writeCurrentPointer("frozen-course", replacement);
+    expect((await store.readByContractRevisionId("frozen-course", original.contractRevisionId))!.content.contract.learnerLevel).toBe("中级");
+    expect((await store.readCurrentRevision("frozen-course"))!.content.contract.learnerLevel).toBe("Replacement");
+    expect(await store.readByContractRevisionId("../escape", original.contractRevisionId)).toBeNull();
+    expect(await store.readByContractRevisionId("frozen-course", "../escape")).toBeNull();
+    expect(await store.readByContractRevisionId("another-course", original.contractRevisionId)).toBeNull();
+  });
+
+  it("missing and SHA-corrupt frozen packages fail closed while another approved current stays valid", async () => {
+    const original = await store.writeRevisionPackage("damaged-course", "rev-1", makeRevisionContent(makeContractDraft("damaged-course")), "ctr-damaged");
+    const replacement = await store.writeRevisionPackage("damaged-course", "rev-2", makeRevisionContent(makeContractDraft("damaged-course")), "ctr-validcurrent");
+    await store.writeCurrentPointer("damaged-course", replacement);
+    const path = join(root, "damaged-course", "contract", "rev-1", "content.json");
+    await writeFile(path, (await readFile(path, "utf8")) + " ");
+    expect(await store.readByContractRevisionId("damaged-course", original.contractRevisionId)).toBeNull();
+    await rename(join(root, "damaged-course", "contract", "rev-1"), join(root, "damaged-course", "contract", "unavailable-rev-1"));
+    expect(await store.readByContractRevisionId("damaged-course", original.contractRevisionId)).toBeNull();
+    expect((await store.readCurrentRevision("damaged-course"))!.manifest.contractRevisionId).toBe("ctr-validcurrent");
+  });
+
+  it("rejects ambiguous opaque identity rather than picking a directory", async () => {
+    await store.writeRevisionPackage("ambiguous-course", "rev-1", makeRevisionContent(makeContractDraft("ambiguous-course")), "ctr-duplicate");
+    await store.writeRevisionPackage("ambiguous-course", "rev-2", makeRevisionContent(makeContractDraft("ambiguous-course")), "ctr-duplicate");
+    expect(await store.readByContractRevisionId("ambiguous-course", "ctr-duplicate")).toBeNull();
   });
 });

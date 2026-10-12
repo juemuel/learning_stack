@@ -125,7 +125,9 @@ export function ReviewSessionPage({ client: clientProp }: { client?: ReviewClien
 
   // ---- 闭卷逐题作答 ----
   const entry = items[currentIndex];
-  const question = view.questions.find((candidate) => candidate.id === entry.questionId);
+  const question = view.questionItems !== undefined
+    ? view.questionItems.find((item) => item.itemId === entry.itemId)?.question
+    : view.questions.find((candidate) => candidate.id === entry.questionId);
   if (question === undefined) {
     return (
       <section className="review-session">

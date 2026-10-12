@@ -1,3 +1,4 @@
+import type { RuntimeMode } from "../../shared/adaptive-contracts.js";
 import type {
   ActivateSyllabusResult,
   AiCourseSummaryRow,
@@ -38,7 +39,7 @@ export interface SyllabusClient {
   getOverview(courseId: string): Promise<SyllabusCourseOverviewDTO>;
   /** 微调也走 Idempotency-Key（spec §14.3）：key 由页面绑定「意图签名」（同反馈重试复用、变更换新）。 */
   fineTune(courseId: string, feedback: string, expectedDraftRevision: number, idempotencyKey: string): Promise<SyllabusCourseOverviewDTO>;
-  activate(courseId: string, body: { expectedCurrentSyllabusRevisionId: string | null; expectedDraftRevision: number }, idempotencyKey: string): Promise<ActivateSyllabusResult>;
+  activate(courseId: string, body: { expectedCurrentSyllabusRevisionId: string | null; expectedDraftRevision: number; runtimeMode?: RuntimeMode }, idempotencyKey: string): Promise<ActivateSyllabusResult>;
   listAiCourses(): Promise<AiCourseSummaryRow[]>;
 }
 

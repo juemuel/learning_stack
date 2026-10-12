@@ -1,3 +1,4 @@
+import type { RuntimeMode } from "./adaptive-contracts.js";
 export type CourseKind = "new" | "legacy-adapter";
 
 export interface Boundaries {
@@ -121,6 +122,10 @@ export interface UnresolvedItem {
 
 /** Contract 草稿（course 作用域，独立于 SyllabusDraft 持久化；spec §13.1）。 */
 export interface ContractDraftRecord {
+  /** Original provider response, retained for production generation audit. */
+  generationResponseRaw?: string;
+  /** Verified path spelling conversions; raw responses are stored separately. */
+  evidencePathNormalization?: Array<{ index: number; from: string; to: string; reason: "verified-contract-prefix" }>;
   courseId: string;
   seed: CourseSeed;
   draftRevision: number;
@@ -135,6 +140,8 @@ export interface ContractDraftRecord {
 
 /** 不可变 Contract revision 包的 content.json 载荷（rev-N 包内）。 */
 export interface ContractRevisionContent {
+  generationResponseRaw?: string;
+  evidencePathNormalization?: ContractDraftRecord["evidencePathNormalization"];
   seed: CourseSeed;
   /** 批准时的草稿修订号（溯源）。 */
   draftRevision: number;
@@ -238,6 +245,7 @@ export interface SyllabusDraft extends OutlineDraft {
 
 /** 激活后的 SyllabusRevision 持久化内容（rev-N content.json）。title 属 course，不入 revision。 */
 export interface SyllabusRevisionContent {
+  runtimeMode?: RuntimeMode;
   description: string;
   userBrief: string;
   teachingNorms: TeachingNorms;
@@ -296,6 +304,7 @@ export interface SyllabusDraftDTO extends OutlineDraft {
 }
 
 export interface ActivatedSyllabusDTO {
+  runtimeMode?: RuntimeMode;
   syllabusRevisionId: string;
   revisionNumber: number;
   activatedAt: string;

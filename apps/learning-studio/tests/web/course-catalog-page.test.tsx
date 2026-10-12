@@ -63,18 +63,19 @@ const DRAFT_OVERVIEW = {
   current: null
 };
 
-type FetchOptions = { ai?: AiCourseSummaryRow[]; versionStatuses?: unknown };
+type FetchOptions = { ai?: AiCourseSummaryRow[]; versionStatuses?: unknown; legacy?: unknown[]; statusFailure?: boolean };
 
 function fetchMockFor(options: FetchOptions = {}): ReturnType<typeof vi.fn> {
   return vi.fn(async (input: RequestInfo | URL) => {
     const url = String(input);
     if (url === "/api/courses") {
-      return json({ courses: [], scannedAt: "2026-09-14T00:00:00.000Z" });
+      return json({ courses: options.legacy ?? [], scannedAt: "2026-09-14T00:00:00.000Z" });
     }
     if (url === "/api/authoring/syllabus/courses") {
       return json({ courses: options.ai ?? [] });
     }
-    if (url === `/api/courses/${ACTIVATED_ROW.courseId}/versions`) {
+    if (url.endsWith("/versions")) {
+      if (options.statusFailure) return json({ code: "UNAVAILABLE" }, 503);
       return json(
         options.versionStatuses ?? {
           courseId: ACTIVATED_ROW.courseId,
@@ -144,5 +145,23 @@ describe("learning catalog AI course links（S-B 修复：入口分流）", () =
       `/learn/courses/${ACTIVATED_ROW.courseId}`
     );
     // 完成态体现在 meta 文案中（上方已断言「主线已全部完成 · 查看版本总览」）
+  });
+});
+
+const legacyCourse = { id: "cfa--level-1", title: "CFA Level I", sourcePath: "cfa/level-1", status: "in-progress", currentVersion: "v2", versions: [], legacyAssets: [], warningCount: 0 };
+describe("same course identity overlay", () => {
+  afterEach(() => { cleanup(); vi.unstubAllGlobals(); window.history.replaceState({}, "", "/"); });
+  it("shows one legacy-titled card for an activated same-ID syllabus", async () => {
+    await renderCatalog(fetchMockFor({ legacy: [legacyCourse], ai: [{ ...ACTIVATED_ROW, courseId: "cfa--level-1", title: "Imported syllabus" }] }));
+    await screen.findByText("下一步：v2 · 查看版本总览");
+    expect(screen.getAllByRole("link", { name: /CFA Level I/ })).toHaveLength(1);
+    expect(screen.queryByText("Imported syllabus")).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "AI 课程" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /CFA Level I/ })).toHaveAttribute("href", "/learn/courses/cfa--level-1");
+  });
+  it("does not call unreadable activated status all completed", async () => {
+    await renderCatalog(fetchMockFor({ ai: [ACTIVATED_ROW], statusFailure: true }));
+    expect(await screen.findByText(/版本状态暂不可读/)).toBeInTheDocument();
+    expect(screen.queryByText(/主线已全部完成/)).not.toBeInTheDocument();
   });
 });

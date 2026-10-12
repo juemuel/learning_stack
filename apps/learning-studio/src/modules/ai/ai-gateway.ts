@@ -6,6 +6,8 @@ import { BlockList, isIP } from "node:net";
 export interface AIGatewayRequest {
   system: string;
   user: string;
+  /** Internal api-key provider option; omitted requests retain the existing default. */
+  providerThinking?: boolean;
 }
 
 export interface AIGatewayConfig {
@@ -245,7 +247,7 @@ export class HttpAIGateway implements AIGateway {
       }
     }
     const providerBody = this.config.apiKeyHeader === "api-key"
-      ? { stream: false, max_tokens: 12_000, chat_template_kwargs: { enable_thinking: false } }
+      ? { stream: false, max_tokens: 12_000, chat_template_kwargs: { enable_thinking: request.providerThinking ?? false } }
       : {};
     let response: { status: number; body: string };
     try {

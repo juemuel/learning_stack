@@ -68,6 +68,20 @@ export class LearningStore {
     return best;
   }
 
+  /** Read every ended source for this exact current learner/version, including dangling snapshot references. */
+  async listEndedSessionsForVersion(courseId: string, syllabusRevisionId: string, blueprintId: string, learnerId = "default"): Promise<LearningSessionRecord[]> {
+    let entries;
+    try { entries = await readdir(this.sessionsRoot, { withFileTypes: true }); }
+    catch (error) { if ((error as NodeJS.ErrnoException).code === "ENOENT") return []; throw error; }
+    const sessions: LearningSessionRecord[] = [];
+    for (const entry of entries) {
+      if (!entry.isFile() || !SESSION_FILE_RE.test(entry.name)) continue;
+      const record = await readJson<LearningSessionRecord>(join(this.sessionsRoot, entry.name));
+      if (record && record.courseId === courseId && record.syllabusRevisionId === syllabusRevisionId
+        && record.blueprintId === blueprintId && record.learnerId === learnerId && record.endedAt !== null) sessions.push(record);
+    }
+    return sessions;
+  }
   async readProgress(courseId: string): Promise<CourseProgressRecord | null> {
     if (!/^[a-z0-9][a-z0-9-]*$/.test(courseId)) return null;
     return readJson<CourseProgressRecord>(join(this.progressRoot, `${courseId}.json`));

@@ -448,6 +448,18 @@ describe("SyllabusService 自主课程设计（Task 3：Contract 分阶段状态
     ).rejects.toMatchObject({ status: 409, code: "CONTRACT_DRAFT_STALE" });
   });
 
+  it("approveContract retains provider response and verified path audit after deleting draft and restart", async () => {
+    const { service, contractStore, root } = await makeService({ contractGenerator: new RecordingContractGenerator() });
+    const { courseId } = await service.generateContract({ seed: "创建一门课程" }, "trace-generate");
+    const draft = (await contractStore.readDraft(courseId))!;
+    const changes = [{ index: 0, from: "contract.competencyGoal", to: "competencyGoal", reason: "verified-contract-prefix" as const }];
+    await contractStore.writeDraft(courseId, { ...draft, generationResponseRaw: "original-provider-response", evidencePathNormalization: changes });
+    await service.approveContract(courseId, { expectedDraftRevision: 0 }, "trace-approve");
+    expect(await contractStore.readDraft(courseId)).toBeNull();
+    const approved = await new ContractStore(join(root, "syllabus")).readCurrentRevision(courseId);
+    expect(approved?.content.generationResponseRaw).toBe("original-provider-response");
+    expect(approved?.content.evidencePathNormalization).toEqual(changes);
+  });
   it("approveContract：不可变 revision + current 指针 + 删 draft；同 key 重放返回同一 revision；重启后无大纲状态可恢复", async () => {
     const { service, store, contractStore, root } = await makeService({ contractGenerator: new RecordingContractGenerator() });
     const { courseId } = await service.generateContract({ seed: "创建一门课程" }, "k1");

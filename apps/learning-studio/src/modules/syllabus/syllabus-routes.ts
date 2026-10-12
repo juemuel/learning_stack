@@ -129,10 +129,10 @@ export async function registerSyllabusRoutes(app: FastifyInstance, service: Syll
     return guard(reply, async () => {
       const parsed = activateBodySchema.safeParse(request.body);
       if (!parsed.success) throw new AuthoringError(400, "INVALID_DRAFT", "请求体需含 expectedCurrentSyllabusRevisionId 与 expectedDraftRevision");
-      const { expectedCurrentSyllabusRevisionId, expectedDraftRevision } = parsed.data;
+      const { expectedCurrentSyllabusRevisionId, expectedDraftRevision, runtimeMode } = parsed.data;
       return service.activate(
         courseParam(request),
-        { expectedCurrentSyllabusRevisionId, expectedDraftRevision },
+        { expectedCurrentSyllabusRevisionId, expectedDraftRevision, runtimeMode },
         idempotencyKey(request.headers)
       );
     });

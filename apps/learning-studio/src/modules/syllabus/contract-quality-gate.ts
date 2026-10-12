@@ -1,3 +1,4 @@
+import { contractPathExists } from "./contract-evidence-paths.js";
 import type { ContractDraftRecord, UnresolvedItem } from "../../shared/syllabus-contracts.js";
 
 /**
@@ -132,6 +133,8 @@ export function runContractQualityGate(input: ContractGateInput): ContractGateRe
     const anchor = entry.rulePath.split(/[.[]/, 1)[0];
     if (!CONTRACT_TOP_LEVEL_FIELDS.has(anchor)) {
       issues.push(`evidence.rulePath 锚点非法（${entry.rulePath}）：必须指向 Contract 顶层字段`);
+    } else if (!contractPathExists(contract, entry.rulePath)) {
+      issues.push(`evidence.rulePath 未指向实际字段（${entry.rulePath}）`);
     }
   }
 

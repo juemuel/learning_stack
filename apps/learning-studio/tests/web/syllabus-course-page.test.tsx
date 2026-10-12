@@ -354,7 +354,42 @@ describe("课程大纲页（S-11 回归 U1–U9 + S-12 激活/路线页 V1–V8�
     expect(posts).toHaveLength(1);
     expect(headersOf(posts[0])["Idempotency-Key"]).toBeTruthy();
     const sent = JSON.parse(String(posts[0][1]?.body)) as { expectedCurrentSyllabusRevisionId: string | null; expectedDraftRevision: number };
-    expect(sent).toEqual({ expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 2 });
+    expect(sent).toEqual({ expectedCurrentSyllabusRevisionId: null, expectedDraftRevision: 2, runtimeMode: "version-snapshot" });
+  });
+
+  it("selects adaptive before activation and shows its frozen mode", async () => {
+    const adaptive = {...ACTIVATED, locked:true, current:{...ACTIVATED.current!, runtimeMode:"adaptive-activity" as const, content:{...ACTIVATED.current!.content,runtimeMode:"adaptive-activity" as const}}};
+    const fetchMock = vi.fn(async (input:RequestInfo|URL,init?:RequestInit) => {
+      if (String(input) === OVERVIEW_URL) return json(DRAFT_ONLY);
+      if (String(input) === ACTIVATE_URL) return json({courseId:"cabc",overview:adaptive});
+      return json({versions:[]});
+    });
+    vi.stubGlobal("fetch",fetchMock);
+    const user=userEvent.setup();renderPage();
+    const legacy=await screen.findByRole("radio",{name:"整版学习"});
+    expect(legacy).toBeChecked();
+    await user.click(screen.getByRole("radio",{name:"逐 Activity 学习"}));
+    await user.click(screen.getByRole("button",{name:"激活大纲"}));
+    expect(await screen.findByText("学习模式：逐 Activity 学习（已冻结）")).toBeInTheDocument();
+    expect(screen.queryByRole("radio")).not.toBeInTheDocument();
+    expect(JSON.parse(String(activateCalls(fetchMock)[0][1]?.body)).runtimeMode).toBe("adaptive-activity");
+  });
+  it("changed mode after failed activation gets a new key", async () => {
+    const fetchMock=vi.fn(async(input:RequestInfo|URL,init?:RequestInit)=>{
+      if(String(input)===OVERVIEW_URL)return json(DRAFT_ONLY);
+      if(String(input)===ACTIVATE_URL)return json({code:"INTERNAL"},500);
+      return json({},404);
+    });
+    vi.stubGlobal("fetch",fetchMock);
+    const user=userEvent.setup();renderPage();
+    await screen.findByRole("button",{name:"激活大纲"});
+    await user.click(screen.getByRole("button",{name:"激活大纲"}));
+    await screen.findByRole("alert");
+    await user.click(screen.getByRole("radio",{name:"逐 Activity 学习"}));
+    await user.click(screen.getByRole("button",{name:"激活大纲"}));
+    await screen.findByRole("alert");
+    const calls=activateCalls(fetchMock);
+    expect(headersOf(calls[0])["Idempotency-Key"]).not.toBe(headersOf(calls[1])["Idempotency-Key"]);
   });
 
   it("V3 激活失败重试：同令牌同修订复用同一 key（ref 防闭包旧值）", async () => {
@@ -461,7 +496,7 @@ describe("课程大纲页（S-11 回归 U1–U9 + S-12 激活/路线页 V1–V8�
     expect(sent.expectedDraftRevision).toBe(0);
   });
 
-  it("V7 锁定态：版本入口渲染为已完成（禁用）；一切修改入口隐藏", async () => {
+  it("V7 锁定态：版本入口可查看完成详情；一切修改入口隐藏", async () => {
     const LOCKED: SyllabusCourseOverviewDTO = { ...ACTIVATED, hasSnapshots: true, locked: true };
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input);
@@ -483,10 +518,8 @@ describe("课程大纲页（S-11 回归 U1–U9 + S-12 激活/路线页 V1–V8�
 
     expect(await screen.findByText(/状态：已锁定/)).toBeInTheDocument();
     expect(screen.getByText(/大纲已锁定/)).toBeInTheDocument();
-    const doneButtons = await screen.findAllByRole("button", { name: /已完成/ });
-    for (const button of doneButtons) {
-      expect(button).toBeDisabled();
-    }
+    const details = await screen.findAllByRole("link", { name: "已完成 · 查看详情" });
+    expect(details.map(link => link.getAttribute("href"))).toEqual(["/learn/courses/cabc/versions/v1/details", "/learn/courses/cabc/versions/v2/details"]);
     expect(screen.queryByRole("button", { name: /微调当前大纲/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /激活大纲/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /保存微调/ })).not.toBeInTheDocument();

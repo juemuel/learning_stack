@@ -1,3 +1,4 @@
+import type { PromptSnapshot } from "../prompts/prompt-bundle.js";
 import type { LearningDesignContract, OutlineDraft, TeachingNorms, UserReference } from "../../shared/syllabus-contracts.js";
 
 /**
@@ -22,6 +23,7 @@ export interface OutlineGenerateInput {
 }
 
 export interface OutlineGenerator {
+  freezePrompts?(snapshot?:PromptSnapshot): OutlineGenerator;
   generate(input: OutlineGenerateInput): Promise<OutlineDraft>;
 }
 

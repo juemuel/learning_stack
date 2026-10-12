@@ -14,6 +14,14 @@ function learnEntryHref(courseId: string, statuses: VersionStatus[] | null | und
   return next === undefined ? null : `/learn/courses/${courseId}/versions/${next.blueprintId}`;
 }
 
+
+function activatedMeta(courseId: string, statuses: VersionStatus[] | null | undefined): string {
+  if (statuses === undefined) return "正在读取版本状态… · 查看版本总览";
+  if (statuses === null) return "版本状态暂不可读 · 查看版本总览";
+  const entry = learnEntryHref(courseId, statuses);
+  return entry === null ? "主线已全部完成 · 查看版本总览" : `下一步：${entry.split("/").pop()} · 查看版本总览`;
+}
+
 type CatalogState =
   | { phase: "loading" }
   | { phase: "error"; message: string }
@@ -78,24 +86,20 @@ export function CourseCatalogPage({
     void load();
   }, [load]);
 
+  const aiOnlyRows = (aiCourses ?? []).filter((row) => state.phase !== "ready" || !state.courses.some((course) => course.id === row.courseId));
+
   return (
     <section>
       <h1>课程</h1>
-      {aiCourses !== null && aiCourses.length > 0 && (
+      {aiOnlyRows.length > 0 && (
         <div>
           <h2>AI 课程</h2>
           <ul className="course-list">
-            {aiCourses.map((row) => {
+            {aiOnlyRows.map((row) => {
               // 总览优先：课程卡进入版本总览页（/learn/courses/:id），
               // 由用户从清单选择版本；草稿仍直达大纲审阅页。
               const href = row.state === "draft" ? `/author/syllabus/${row.courseId}` : `/learn/courses/${row.courseId}`;
-              const entry = learnEntryHref(row.courseId, entryStatuses[row.courseId]);
-              const meta =
-                row.state === "draft"
-                  ? "大纲草稿中 · 前往审阅"
-                  : entry !== null
-                    ? `下一步：${entry.split("/").pop()} · 查看版本总览`
-                    : "主线已全部完成 · 查看版本总览";
+              const meta = row.state === "draft" ? "大纲草稿中 · 前往审阅" : activatedMeta(row.courseId, entryStatuses[row.courseId]);
               const card = (
                 <>
                   <span className="course-title">{row.title}</span>
@@ -140,7 +144,9 @@ export function CourseCatalogPage({
                   {statusLabel(course.status)}
                 </span>
                 <span className="course-meta">
-                  当前版本 {course.currentVersion ?? "—"} · 共 {course.versions.length} 个版本
+                  {aiCourses?.some((row) => row.courseId === course.id && row.state === "activated")
+                    ? activatedMeta(course.id, entryStatuses[course.id])
+                    : `当前版本 ${course.currentVersion ?? "—"} · 共 ${course.versions.length} 个版本`}
                 </span>
               </Link>
             </li>
@@ -148,7 +154,7 @@ export function CourseCatalogPage({
         </ul>
       )}
 
-      <p className="footnote">Slice 1 为只读导入阶段：这里不显示学习进度、连续天数或统计信息。</p>
+      <p className="footnote">选择课程查看版本总览；旧 HTML 资料与系统生成的学习内容均可从课程内进入。</p>
     </section>
   );
 }

@@ -332,3 +332,14 @@ describe("锁纪律（spec §4 硬约束：钩子/补齐核心源码无锁调用
     expect(app).toContain("lock.withLock(courseId, action)");
   });
 });
+
+it("legacy review rebuild deduplicates a source-union item without optional sourceSnapshotId", async () => {
+  const h = await makeHarness();
+  const session = await completeV1(h, true);
+  const items = await h.reviewStore.listItems(h.courseId);
+  const first = items[0]!;
+  const { sourceSnapshotId: _legacyField, ...sourceOnly } = first;
+  await h.reviewStore.saveItem(sourceOnly);
+  await createReviewItemsFromSession(h.hookDeps(), h.courseId, session);
+  expect(await h.reviewStore.listItems(h.courseId)).toHaveLength(3);
+});

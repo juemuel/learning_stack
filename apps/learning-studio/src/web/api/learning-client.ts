@@ -1,7 +1,8 @@
+import type { AdaptiveLearningView, RuntimeMode } from "../../shared/adaptive-contracts.js";
+import type { CompletedVersionDetails, LearningStartResult } from "../../shared/api-contracts.js";
 import type {
   ActivityProgressEntry,
-  LearningAttemptRecord,
-  LearningSessionRecord
+  LearningAttemptRecord
 } from "../../shared/learning-contracts.js";
 import type { ContentBlock } from "../../shared/version-contracts.js";
 import { ApiError } from "./authoring-client.js";
@@ -12,6 +13,13 @@ export interface VersionStatus {
   blueprintId: string;
   title: string;
   hasSnapshot: boolean;
+  runtimeMode?: RuntimeMode;
+  sessionId?: string;
+  runId?: string;
+  ready?: boolean;
+  plannedCount?: number;
+  readyCount?: number;
+  completedCount?: number;
   completed: boolean;
   /** 生成状态（design 2026-09-24 §5）：hasSnapshot=true 恒为 succeeded；无 Job 无快照 = not-started。 */
   generationStatus: "not-started" | "queued" | "running" | "succeeded" | "failed" | "recovery-required";
@@ -32,7 +40,10 @@ export interface GenerationJobStatus {
   snapshotId?: string | null;
 }
 
-export interface LearningViewDTO {
+export type LearningViewDTO = LegacyLearningViewDTO | AdaptiveLearningView;
+export interface AdaptiveActionOptions { key: string; activitySnapshotId: string }
+export interface LegacyLearningViewDTO {
+  runtimeMode?: "version-snapshot";
   session: {
     sessionId: string;
     courseId: string;
@@ -97,23 +108,26 @@ function idempotencyHeaders(key: string): Record<string, string> {
 }
 
 export interface LearningClient {
+  getCompletedVersionDetails(courseId: string, blueprintId: string): Promise<CompletedVersionDetails>;
   /** 当前大纲逐版本状态（无快照 → 学习页触发生成；已生成 → 直接进入）。 */
   versionStatuses(courseId: string): Promise<VersionStatusesResult>;
   startGeneration(courseId: string, blueprintId: string, idempotencyKey: string): Promise<{ jobId?: string; snapshotId?: string; status: string }>;
   getJob(courseId: string, jobId: string): Promise<GenerationJobStatus>;
   retryGeneration(courseId: string, jobId: string, idempotencyKey: string): Promise<GenerationJobStatus>;
-  createSession(courseId: string, blueprintId: string, idempotencyKey: string): Promise<{ created: boolean; session: LearningSessionRecord }>;
+  createSession(courseId: string, blueprintId: string, idempotencyKey: string): Promise<LearningStartResult>;
   getLearningView(sessionId: string): Promise<LearningViewDTO>;
-  completeActivity(sessionId: string, activityId: string): Promise<{ activityId: string; completed: true }>;
-  submitAttempt(sessionId: string, bindingId: string, answer: unknown): Promise<{ result: string; feedback: string; activityCompleted: boolean; judgedBy?: string }>;
-  completeVersion(sessionId: string): Promise<{ completed: true; endedAt: string; nextBlueprintId: string | null }>;
+  completeActivity(sessionId: string, activityId: string, options?: AdaptiveActionOptions): Promise<{ activityId: string; completed: true }>;
+  submitAttempt(sessionId: string, bindingId: string, answer: unknown, options?: AdaptiveActionOptions): Promise<{ result: string; feedback: string; activityCompleted: boolean; judgedBy?: string }>;
+  continueRun(sessionId: string, key: string): Promise<{ status: string; jobId?: string; errorCode?: string }>;
+  completeVersion(sessionId: string, key?: string): Promise<{ completed: true; endedAt: string; nextBlueprintId: string | null }>;
   /** 大纲修订内容（学习页头部展示 blueprint 元信息用）。 */
-  getOutlineView(courseId: string): Promise<{ current: { content: { versionBlueprints: BlueprintSummary[] } } | null; title: string }>;
+  getOutlineView(courseId: string): Promise<{ current: { runtimeMode?: RuntimeMode; content: { versionBlueprints: BlueprintSummary[] } } | null; title: string }>;
 }
 
 export function createLearningClient(): LearningClient {
   const esc = encodeURIComponent;
   return {
+    getCompletedVersionDetails: (courseId, blueprintId) => request(`/api/courses/${esc(courseId)}/versions/${esc(blueprintId)}/details`),
     versionStatuses: (courseId) => request(`/api/courses/${esc(courseId)}/versions`),
     startGeneration: (courseId, blueprintId, key) =>
       request(`/api/courses/${esc(courseId)}/versions/${esc(blueprintId)}/generation`, { method: "POST", headers: idempotencyHeaders(key) }),
@@ -127,15 +141,18 @@ export function createLearningClient(): LearningClient {
         body: JSON.stringify({ courseId, blueprintId })
       }),
     getLearningView: (sessionId) => request(`/api/learning/sessions/${esc(sessionId)}`),
-    completeActivity: (sessionId, activityId) =>
-      request(`/api/learning/sessions/${esc(sessionId)}/activities/${esc(activityId)}/complete`, { method: "POST" }),
-    submitAttempt: (sessionId, bindingId, answer) =>
+    completeActivity: (sessionId, activityId, options) =>
+      request(`/api/learning/sessions/${esc(sessionId)}/activities/${esc(activityId)}/complete`, {
+        method: "POST", ...(options ? { headers: { ...idempotencyHeaders(options.key), "Content-Type": "application/json" }, body: JSON.stringify({ activitySnapshotId: options.activitySnapshotId }) } : {})
+      }),
+    submitAttempt: (sessionId, bindingId, answer, options) =>
       request(`/api/learning/sessions/${esc(sessionId)}/question-bindings/${esc(bindingId)}/attempts`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ answer })
+        headers: { "Content-Type": "application/json", ...(options ? idempotencyHeaders(options.key) : {}) },
+        body: JSON.stringify({ answer, ...(options ? { activitySnapshotId: options.activitySnapshotId } : {}) })
       }),
-    completeVersion: (sessionId) => request(`/api/learning/sessions/${esc(sessionId)}/complete-version`, { method: "POST" }),
+    continueRun: (sessionId, key) => request(`/api/learning/sessions/${esc(sessionId)}/continue`, { method: "POST", headers: idempotencyHeaders(key) }),
+    completeVersion: (sessionId, key) => request(`/api/learning/sessions/${esc(sessionId)}/complete-version`, { method: "POST", ...(key ? { headers: idempotencyHeaders(key) } : {}) }),
     getOutlineView: (courseId) =>
       request(`/api/authoring/courses/${esc(courseId)}/syllabus`) as Promise<{
         current: { content: { versionBlueprints: BlueprintSummary[] } } | null;

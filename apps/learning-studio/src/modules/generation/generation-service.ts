@@ -1,3 +1,4 @@
+import { runtimeModeOf } from "../../shared/adaptive-contracts.js";
 import { createHash } from "node:crypto";
 import type { AuthoringErrorCode } from "../../shared/api-contracts.js";
 import type { IdempotencyEvent } from "../../shared/authoring-contracts.js";
@@ -110,6 +111,8 @@ export class GenerationService {
     return this.deps.lock.withLock(courseId, async () => {
       const { pointer, blueprints } = await this.requireCurrentRevision(courseId);
       const syllabusRevisionId = pointer.syllabusRevisionId!;
+      const revision = await this.deps.syllabus.readRevision(courseId, `rev-${pointer.revisionNumber}`);
+      if (revision && runtimeModeOf(revision.content) === "adaptive-activity") throw new AuthoringError(409, "RUNTIME_MODE_CONFLICT", "Use adaptive learning continue for this revision");
       if (options.expectedSyllabusRevisionId !== undefined && syllabusRevisionId !== options.expectedSyllabusRevisionId) {
         return { outcome: "stale" };
       }

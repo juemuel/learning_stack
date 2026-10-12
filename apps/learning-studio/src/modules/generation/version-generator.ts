@@ -1,3 +1,4 @@
+import type { PromptSnapshot } from "../prompts/prompt-bundle.js";
 import type { LearningDesignContract, TeachingNorms, VersionBlueprint } from "../../shared/syllabus-contracts.js";
 import type { QuestionSet, VersionSnapshotContent } from "../../shared/version-contracts.js";
 import { declaredMaximum } from "../syllabus/teaching-norms.js";
@@ -11,6 +12,7 @@ export interface GeneratedVersionPayload {
 
 /** Version 内容生成策略 seam：实现 = OneShot（真实 provider）与 Fake（测试/显式开发）。 */
 export interface VersionGenerationStrategy {
+  freezePrompts?(snapshot?:PromptSnapshot): VersionGenerationStrategy;
   generate(context: VersionGenerationContext): Promise<GeneratedVersionPayload>;
 }
 

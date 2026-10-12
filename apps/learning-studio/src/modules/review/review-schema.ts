@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
+import { contentSourceSchema, archiveIdSchema, runIdSchema, type ContentSource } from "../../shared/adaptive-contracts.js";
 import { COURSE_ID_RE, SNAPSHOT_ID_RE, SYLLABUS_REVISION_ID_RE } from "../../shared/version-contracts.js";
 
 /**
@@ -26,7 +27,9 @@ export const reviewItemSchema = z.object({
   /** 复习主对象 = 题目（规范 §8.4）。 */
   questionId: stableIdSchema,
   /** 题目所在快照（复习题唯一来源，不生成新题）。 */
-  sourceSnapshotId: snapshotIdSchema,
+  sourceSnapshotId: snapshotIdSchema.optional(),
+  source: contentSourceSchema.optional(),
+  syllabusRevisionId: syllabusRevisionIdSchema.optional(),
   /** Version 聚合展示用。 */
   sourceBlueprintId: blueprintIdSchema,
   sourceActivityId: stableIdSchema.nullable(),
@@ -43,7 +46,7 @@ export const reviewItemSchema = z.object({
   nextReviewAt: z.string().datetime(),
   createdAt: z.string().datetime(),
   updatedAt: z.string().datetime()
-});
+}).superRefine(validateReviewSource);
 
 export type ReviewItem = z.infer<typeof reviewItemSchema>;
 
@@ -58,10 +61,14 @@ export const reviewSessionSchema = z.object({
       z.object({
         itemId: z.string().regex(REVIEW_ITEM_ID_RE),
         questionId: stableIdSchema,
-        sourceSnapshotId: snapshotIdSchema,
+        sourceSnapshotId: snapshotIdSchema.optional(),
+        source: contentSourceSchema.optional(),
+        syllabusRevisionId: syllabusRevisionIdSchema.optional(),
+        sourceBlueprintId: blueprintIdSchema.optional(),
+        sourceActivityId: stableIdSchema.nullable().optional(),
         answered: z.boolean(),
         result: z.enum(["pass", "gap-found"]).nullable()
-      })
+      }).superRefine(validateReviewSource)
     )
     .max(20),
   /** 队列来源：到期复习 / 错题本重练。 */
@@ -78,13 +85,24 @@ export type ReviewSessionRecord = z.infer<typeof reviewSessionSchema>;
 
 // ---- rebuild 标记（spec §3.3/§4.1：意图先行，恢复成功后删除）----
 
-export const rebuildMarkerSchema = z.object({
+const legacyRebuildMarkerSchema = z.object({
+  kind: z.literal("version-snapshot").optional(),
   courseId: courseIdSchema,
   snapshotId: snapshotIdSchema,
   syllabusRevisionId: syllabusRevisionIdSchema,
   blueprintId: blueprintIdSchema,
   requestedAt: z.string().datetime()
 });
+
+export const rebuildMarkerSchema = z.union([
+  legacyRebuildMarkerSchema,
+  z.object({
+    kind: z.literal("activity-run"), courseId: courseIdSchema,
+    syllabusRevisionId: syllabusRevisionIdSchema, blueprintId: blueprintIdSchema,
+    runId: runIdSchema, archiveId: archiveIdSchema,
+    requestedAt: z.string().datetime(), snapshotId: z.undefined().optional()
+  }).strict()
+]);
 
 export type RebuildMarker = z.infer<typeof rebuildMarkerSchema>;
 
@@ -98,4 +116,25 @@ export function newReviewItemId(): string {
 /** 不透明 reviewSessionId：`review-ses-` + 16 位 hex。 */
 export function newReviewSessionId(): string {
   return `review-ses-${randomUUID().replaceAll("-", "").slice(0, 16)}`;
+}
+
+export function normalizeReviewSource(record: { source?: ContentSource; sourceSnapshotId?: string }): ContentSource {
+  if (record.source) return contentSourceSchema.parse(record.source);
+  return contentSourceSchema.parse({ kind: "version-snapshot", snapshotId: record.sourceSnapshotId });
+}
+
+export function reviewSourceKey(source: ContentSource): string {
+  return source.kind === "version-snapshot"
+    ? `version-snapshot:${source.snapshotId}`
+    : `activity-snapshot:${source.runId}:${source.activitySnapshotId}`;
+}
+
+function validateReviewSource(record: { source?: ContentSource; sourceSnapshotId?: string; syllabusRevisionId?: string }, context: z.RefinementCtx): void {
+  if (!record.source && !record.sourceSnapshotId) context.addIssue({ code: "custom", message: "review source is required" });
+  if (record.source?.kind === "activity-snapshot" && (record.sourceSnapshotId || !record.syllabusRevisionId)) {
+    context.addIssue({ code: "custom", message: "adaptive source requires historical revision and cannot use sourceSnapshotId" });
+  }
+  if (record.source?.kind === "version-snapshot" && record.sourceSnapshotId && record.source.snapshotId !== record.sourceSnapshotId) {
+    context.addIssue({ code: "custom", message: "legacy source mismatch" });
+  }
 }

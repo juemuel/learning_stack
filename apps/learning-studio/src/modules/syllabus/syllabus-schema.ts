@@ -1,3 +1,4 @@
+import { runtimeModeSchema } from "../../shared/adaptive-contracts.js";
 import { z } from "zod";
 import { learningDesignContractSchema, teachingNormsSchema } from "./teaching-norms.js";
 import type { SyllabusDraft, SyllabusRevisionContent } from "../../shared/syllabus-contracts.js";
@@ -77,6 +78,7 @@ export const syllabusDraftSchema = outlineDraftSchema.extend({
 });
 
 export const syllabusRevisionContentSchema = z.object({
+  runtimeMode: runtimeModeSchema.optional(),
   description: z.string().min(1).max(4000),
   userBrief: z.string().min(1).max(4000),
   teachingNorms: teachingNormsSchema,
@@ -126,8 +128,9 @@ export const fineTuneBodySchema = z.object({
 
 export const activateBodySchema = z.object({
   expectedCurrentSyllabusRevisionId: syllabusRevisionIdSchema.nullable(),
-  expectedDraftRevision: z.number().int().min(0)
-});
+  expectedDraftRevision: z.number().int().min(0),
+  runtimeMode: runtimeModeSchema.optional()
+}).strict();
 
 // ---- 自主课程设计（spec 2026-09-21 §6/§13）：CourseSeed / 推断元数据 / Contract 持久化记录 ----
 
@@ -168,7 +171,11 @@ const unresolvedSchema = z.array(unresolvedItemSchema).max(50);
  * 本存储只承载新代码写入的数据；旧 teachingNorms 的兼容默认注入在
  * teaching-norms.ts 的读取边界完成，二者不混用。
  */
+const evidencePathNormalizationSchema = z.array(z.object({ index: z.number().int().min(0), from: z.string(), to: z.string(), reason: z.literal("verified-contract-prefix") })).max(100);
+
 export const contractDraftRecordSchema = z.object({
+  generationResponseRaw: z.string().optional(),
+  evidencePathNormalization: evidencePathNormalizationSchema.optional(),
   courseId: courseIdSchema,
   seed: courseSeedSchema,
   draftRevision: z.number().int().min(0),
@@ -181,6 +188,8 @@ export const contractDraftRecordSchema = z.object({
 });
 
 export const contractRevisionContentSchema = z.object({
+  generationResponseRaw: z.string().optional(),
+  evidencePathNormalization: evidencePathNormalizationSchema.optional(),
   seed: courseSeedSchema,
   draftRevision: z.number().int().min(0),
   contract: learningDesignContractSchema,

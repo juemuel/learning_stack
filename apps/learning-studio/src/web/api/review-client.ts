@@ -1,3 +1,4 @@
+import type { ContentSource } from "../../shared/adaptive-contracts.js";
 import { ApiError } from "./authoring-client.js";
 
 /** 复习端 HTTP 客户端（S-D；端点语义见 review-routes）。 */
@@ -14,7 +15,8 @@ export interface ReviewSummary {
 export interface ReviewQueueEntryDTO {
   itemId: string;
   questionId: string;
-  sourceSnapshotId: string;
+  sourceSnapshotId?: string;
+  source?: ContentSource;
   origin: "wrong-answer" | "reviewable";
   status: "pending" | "mastered" | "needs-review";
   passStreak: number;
@@ -46,8 +48,16 @@ export interface ReviewSessionViewDTO {
     mode: "review" | "wrong-answer";
     startedAt: string;
     endedAt: string | null;
-    items: Array<{ itemId: string; questionId: string; sourceSnapshotId: string; answered: boolean; result: "pass" | "gap-found" | null }>;
+    items: Array<{
+      itemId: string;
+      questionId: string;
+      sourceSnapshotId?: string;
+      source?: ContentSource;
+      answered: boolean;
+      result: "pass" | "gap-found" | null;
+    }>;
   };
+  questionItems?: Array<{ itemId: string; source: ContentSource; question: ReviewQueueEntryDTO["question"] }>;
   questions: ReviewQueueEntryDTO["question"][];
 }
 

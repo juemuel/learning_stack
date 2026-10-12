@@ -147,3 +147,16 @@ describe("复习会话页（spec §7：闭卷回忆 + 即时反馈 + 结束汇�
     expect(await screen.findByText("课程复习页")).toBeInTheDocument();
   });
 });
+
+it("mixed review chooses the item-bound question when two historical runs reuse questionId", async () => {
+  const question = { id: "shared", type: "single-choice", prompt: "Historical second run question", choices: [{ id: "c", text: "Second run choice" }], knowledgePointIds: [], reviewable: true };
+  vi.stubGlobal("fetch", async (_url: string, init?: RequestInit) => init?.method === "POST"
+    ? json({ session: { reviewSessionId: "review-ses-0000000000000001" } })
+    : json({ session: { reviewSessionId: "review-ses-0000000000000001", courseId: "cabc", mode: "review", startedAt: "2026-10-08T00:00:00.000Z", endedAt: null, items: [{ itemId: "first", questionId: "shared", answered: true, result: "pass" }, { itemId: "second", questionId: "shared", answered: false, result: null }] },
+      questions: [{ ...question, prompt: "Wrong historical first run question" }, question],
+      questionItems: [{ itemId: "first", source: { kind: "activity-snapshot", runId: "run-1111111111111111", activitySnapshotId: "act-snap-1111111111111111" }, question: { ...question, prompt: "Wrong historical first run question" } },
+        { itemId: "second", source: { kind: "activity-snapshot", runId: "run-2222222222222222", activitySnapshotId: "act-snap-2222222222222222" }, question }] }));
+  renderPage();
+  expect(await screen.findByText("Historical second run question")).toBeInTheDocument();
+  expect(screen.queryByText("Wrong historical first run question")).not.toBeInTheDocument();
+});

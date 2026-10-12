@@ -1,4 +1,24 @@
-# Learning Studio — MVP 基线（2026-09-21 复习分轨接入）
+# Learning Studio — 当前运行时（2026-10-08 逐 Activity 学习接入）
+
+## 固定 D 盘启动 Learning Studio
+
+源码、构建和启动目录统一为 `D:\proj\learning_stack\apps\learning-studio`。从任意工作目录运行：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File D:\proj\learning_stack\scripts\start-learning-studio.ps1
+```
+
+默认端口 4450，先构建 D 项目的网页资源，再启动现有 CFA 学习服务。保持原数据目录 `D:\proj\learning_stack\data`、运行目录 `.learning-studio\cfa-adaptive`、课程 `cfa--level-1` 和应用内 `.env`。AI 超时默认 240000 ms，可用 `-AiTimeoutMs` 指定。
+
+只检查解析出的路径（不加载 `.env`、不构建、不启动服务）：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File D:\proj\learning_stack\scripts\start-learning-studio.ps1 -CheckOnly
+```
+
+已有 D 网页构建可使用 `-SkipBuild`；需要其他端口时加 `-Port 4451`。入口不会自动停止现有服务，也不会根据端口杀进程。迁移后 D 的 `scripts\start-cfa-learning.ts` 必须存在；缺文件时会明确失败，不能转回历史 C 副本。
+
+
 
 本地学习与制作工作区。当前为**可验收的 MVP 基线**：AI-first 主链（S-A 大纲闭环 +
 S-B Version 生成底座 + 学习播放核心）与 S-D 复习分轨（错题/闭卷回忆/间隔调度）已固化；
@@ -13,7 +33,8 @@ legacy 课程经只读导入展示，`data/` **只读归档，本产品永不写
 
 ```text
 用户描述/参考资料 → LearningDesignContract（两阶段 AI）→ 大纲审阅/激活
-  → Version 按需生成（不可变快照 + 质量门）→ 主线学习（会话/断点/完成解锁下一版本）
+  → 激活冻结运行模式：默认整版快照 / 逐 Activity 规划与逐步生成
+  → 主线学习（不可变来源、会话/断点、完成归档解锁下一版本）
   → 复习分轨（Version 完成 → 错题/复习项 → 闭卷回忆 → mastered/needs-review → 间隔调度）
 ```
 
@@ -114,7 +135,7 @@ sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; fo
 
 - **学习步骤轨道**：多 Activity 版本左侧导航（已完成 ✓ 可回看、当前高亮、未解锁置灰）；已完成活动默认折叠为标题行，「展开回看」可查看内容块（题目不回放）。
 - **锚点题就地渲染**：`placement: { anchorBlockId }` 的题目渲染在锚定内容块之后（讲完当场检查），`activity-end` 题保持在末尾。
-- **AI 语义判定（aiEnhanceFeedback）**：主线 short-answer 在 rule 精确匹配判错时外呼 AI 做语义判定（可把 incorrect 升级为 correct，反馈为教练式逐句点评，按快照生成时的 languageStyle 行文）；rule 判对/选择题/空答案零外呼。**AI 通道任何失败静默降级为 rule 结果**（`judgedBy: "rule"`），学习提交永不因 AI 失败报错——与生成链路的 503 `AI_UNAVAILABLE` 语义故意不同。学员答案原文与 AI 反馈不落盘。
+- **AI 语义判定（aiEnhanceFeedback）**：主线 short-answer 在 rule 精确匹配判错时外呼 AI 做语义判定（可把 incorrect 升级为 correct，反馈为教练式逐句点评，按快照生成时的 languageStyle 行文）；rule 判对/选择题/空答案零外呼。**AI 通道任何失败静默降级为 rule 结果**（`judgedBy: "rule"`），学习提交永不因 AI 失败报错——与生成链路的 503 `AI_UNAVAILABLE` 语义故意不同。整版模式学员答案原文与 AI 反馈不落盘；逐 Activity 模式采用下述独立 Evidence 例外。
 
 ## 自主课程设计（Autonomous Course Design，2026-09-21）
 
@@ -125,10 +146,8 @@ sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; fo
 - **Contract 审阅暂停点**：AI 先生成课程设计草稿（`LearningDesignContract`，含互动节奏
   `interactionPolicy` 与掌握/复习规则 `masteryPolicy`），用户在摘要页「接受课程设计」或用
   一句话修改（重新推导为新草稿修订）；确认后生成正式大纲。
-- **未确认 Contract 不产生正式 Version 快照**：Version 生成要求当前大纲修订绑定**仍为当前
-  生效**的已批准 Contract revision（`contractRevisionId` 贯穿大纲激活包与快照 manifest）。
-  用户批准新 Contract 后，旧大纲上的版本生成会被拒绝（`CONTRACT_NOT_APPROVED`），需从新
-  Contract 重新生成大纲。
+- **未确认 Contract 不产生正式 Version 快照**：Version 生成要求当前大纲修订绑定**激活时绑定**的已批准 Contract revision（`contractRevisionId` 贯穿大纲激活包与快照 manifest）。
+  生成读取激活时绑定的历史 Contract，之后批准新的 Contract 不改变已冻结课程的目标与预算。
 - **旧 `userBrief` 兼容**：`POST /api/authoring/syllabus/generate` 保留为兼容 shim——生成
   provisional 大纲草稿（provider 可用时附带未批准的 Contract 草稿），不批准、不激活、不产
   生快照；新 UI 走显式 Contract 流程（`/api/authoring/contract/generate` → `approve` →
@@ -179,6 +198,8 @@ LEARNING_STUDIO_AI_AUTH_HEADER=api-key
 ├── authoring/jobs.jsonl          # 生成 Job（append-only，状态机 queued→running→succeeded/failed/recovery-required）
 ├── syllabus/<courseId>/          # course.json / draft.json / current.json / rev-N（原子包）
 ├── versions/<courseId>/<syl>/<bp>/snap-<id>/.   # 不可变 Version 快照（manifest/content/questions）
+├── adaptive/<course>/<syl>/<bp>/<run>/ # run/session/plan、activities、jobs/inputs/evidence、intents、archives
+├── adaptive-diagnostics/<job>/<attempt>.txt # 服务端诊断，1 MiB 上限，不能作为 web root
 ├── learning/sessions|progress/   # LearningSession 与主线进度
 ├── review/<courseId>/            # items/（ReviewItem 每项一文件）+ sessions/（ReviewSession）
 ├── review/rebuild/<courseId>/    # 补齐标记（意图先行：写项前落盘，全部项持久化成功才删除）
@@ -187,11 +208,13 @@ LEARNING_STUDIO_AI_AUTH_HEADER=api-key
 
 ### 启动恢复
 
-每次启动依次执行 authoring → syllabus → generation → **review** 四个恢复器：临时目录清理、
+每次启动依次执行 authoring → syllabus → legacy generation → adaptive intent/publication/bootstrap → **mixed review**：临时目录清理、
 事件对账（激活闭环补 completed；生成 Job queued 续跑、running 按快照/manifest/事件对账为
 succeeded / failed(retryable) / recovery-required+隔离）；review 恢复对每个 rebuild 标记定位
 已结束 LearningSession 幂等补齐缺失项后删标记——无会话/快照不可读 → 标记保留告警
-（fail-closed）。恢复器本体不带锁，由装配层按 courseId 逐个进入课程锁串行化。
+（fail-closed）。adaptive 先重放所有作答事实，再所有完成事实，然后对账发布引用和任务、
+补齐最早未完成版 pending/bootstrap，最后恢复两种来源的复习标记。锁内 primitive 不递归加锁，
+调度与 provider 在锁外；失败任务仅显式重试。
 
 ## 说明
 
@@ -201,3 +224,36 @@ succeeded / failed(retryable) / recovery-required+隔离）；review 恢复对�
   封顶、连续 3 次判对 mastered（`scheduler.ts` 常量）；复习 attempt 只写 ReviewSession 不写主线；
   复习与主线完全解耦（互不阻塞）。
 - UI 为占位视觉方向，正式视觉由独立的设计审批流程决定。
+
+## 逐 Activity 模式 API 与验收
+
+激活请求可带 runtimeMode: "adaptive-activity"；缺省为 "version-snapshot"。模式冻结后不迁移旧记录。
+POST /api/learning/sessions 绑定稳定 pending session/run，即使首步仍在生成也能 GET 等待状态。
+GET /api/learning/sessions/:id 包含 runtimeMode、全部 slots、已发布 activities/questions、
+activitySources、generation 和安全 completion.status（not-started/pending/completed）；学习读取不调度。版本状态的 ready/readyCount/plannedCount
+独立于 hasSnapshot（逐 Activity 恒为 false）。
+
+该模式的 attempts 请求体为 {answer,activitySnapshotId}，complete-activity 为
+{activitySnapshotId}，二者必须带 Idempotency-Key；complete-version 也必须带 key。
+POST /api/learning/sessions/:id/continue（key 必带，无 body）用于显式补偿/失败重试。
+全部活动已完成但 completion 为 pending 时显示「继续完成收尾」，endedAt 已写也保留入口。
+200 完成响应若复习或下版效果未补齐，页面继续显示收尾状态；非空计划全完成/归档后停止轮询。
+空 slots 的 queued/running 规划初屏仍只 GET 轮询到首步出现。
+completion 字段对历史客户端可选，旧整版 DTO 不变；GET 不重放 intent。
+全计划完成后冻结 completion archive，复习使用 source 联合和 itemId 对应的 questionItems；
+旧 sourceSnapshotId 与 questions 仍兼容读取。原始 Evidence/答案/判定载荷/诊断不会出现在学习 DTO。
+
+服务器在独立 evidence/ 中保存本运行受限答案、实际反馈和全部错答/重试，跟随运行保留。
+生成输入逐条绑定并冻结 immutable 原题 prompt/type/choices ID→text，结合所有错答与正确
+重试解释答案；同 job 重试不改变原题语义、输入哈希或实际请求。缺失/串来源拒绝生成。
+规划与发布先保证 content-block-count 能容纳全部必需槽位，为每个后续槽位预留一块；
+remainingLoadBudget 为本步可消费预算。同 metric 重复规则取最严有限上限，null 不覆盖它，
+完成终检使用相同归一规则。沿用现有可计数指标，不新增 minimum 或领域计数系统。
+纯阅读不产生掌握证据；结构质量门与真实教学质量验收分开。
+公式提供可访问 LaTeX 文本 fallback，无数学排版依赖。
+
+[可复现验收说明](../../docs/superpowers/progress/2026-10-08-adaptive-activity-learning-acceptance.md)
+包含实际应用的临时 HTTP 入口、模式选择与完整路线。本轮真实 AI 外呼为 0；explicit fake
+协议夹具不能当作真实 AI 教学质量或 V2 教学深度证明。
+
+当前定向修复验证（2026-10-08）：96 passed / 1 skipped测试文件，740 passed / 5 skipped用例；typecheck、离线build、diffcheck通过，真实AI0。最新本地临时验收服务为4418；02845的736为历史结果，详见上述验收说明。

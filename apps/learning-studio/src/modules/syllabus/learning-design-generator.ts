@@ -1,3 +1,4 @@
+import type { PromptSnapshot } from "../prompts/prompt-bundle.js";
 import type { LearningDesignContract, UserReference } from "../../shared/syllabus-contracts.js";
 
 /**
@@ -16,5 +17,6 @@ export interface LearningDesignGenerateInput {
 }
 
 export interface LearningDesignGenerator {
+  freezePrompts?(snapshot?:PromptSnapshot): LearningDesignGenerator;
   generate(input: LearningDesignGenerateInput): Promise<LearningDesignContract>;
 }

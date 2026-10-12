@@ -1,3 +1,11 @@
+import { z } from "zod";
+import { activitySnapshotIdSchema } from "./adaptive-contracts.js";
+import type { LearningSessionRecord } from "./learning-contracts.js";
+export const adaptiveAttemptBodySchema = z.object({ answer: z.union([z.string().max(4000), z.array(z.string().max(128)).max(10)]), activitySnapshotId: activitySnapshotIdSchema }).strict();
+export const adaptiveCompleteActivityBodySchema = z.object({ activitySnapshotId: activitySnapshotIdSchema }).strict();
+export type LearningStartResult =
+  | { runtimeMode: "version-snapshot"; created: boolean; session: LearningSessionRecord }
+  | { runtimeMode: "adaptive-activity"; created: boolean; session: { sessionId: string; runId: string; runtimeMode: "adaptive-activity" } };
 export type LearningStatus =
   | "not-started"
   | "in-progress"
@@ -79,6 +87,9 @@ export type AuthoringErrorCode =
   | "QUALITY_GATE_FAILED"
   | "ID_CONFLICT"
   | "RECOVERY_REQUIRED"
+  | "RUNTIME_MODE_CONFLICT"
+  | "INVALID_ANSWER"
+  | "CONTENT_SOURCE_MISMATCH"
   | "SESSION_CONFLICT"
   | "SESSION_NOT_FOUND"
   | "BINDING_NOT_FOUND"
@@ -142,4 +153,18 @@ export interface IntegrityCourseResult {
 
 export interface IntegrityResult {
   courses: IntegrityCourseResult[];
+}
+import type { Activity } from './version-contracts.js';
+import type { VersionBlueprint } from './syllabus-contracts.js';
+
+/** Completed history deliberately excludes questions, grading rules and learner evidence. */
+export interface CompletedVersionDetails {
+  courseId: string;
+  syllabusRevisionId: string;
+  blueprint: VersionBlueprint;
+  completedAt: string | null;
+  source: 'adaptive-activity' | 'version-snapshot' | 'legacy-html' | 'metadata-only';
+  activities: Array<Pick<Activity, 'id' | 'title' | 'purpose' | 'contentBlocks'>>;
+  summary: string | null;
+  legacyAssets: LegacyAssetSummary[];
 }

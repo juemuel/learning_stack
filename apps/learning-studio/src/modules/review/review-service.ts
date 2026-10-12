@@ -1,5 +1,8 @@
 import { createHash } from "node:crypto";
 import { judgeAnswer, sanitizeQuestion, type JudgedResult, type SanitizedQuestion } from "../../shared/question-judging.js";
+import type { ContentSource } from "../../shared/adaptive-contracts.js";
+import { ReviewSourceResolver } from "./source-resolver.js";
+import { normalizeReviewSource, reviewSourceKey } from "./review-schema.js";
 import type { Question } from "../../shared/version-contracts.js";
 import type { CourseLock } from "../authoring/course-lock.js";
 import { AuthoringError } from "../authoring/errors.js";
@@ -14,6 +17,7 @@ export const MAX_REVIEW_SESSION_ITEMS = 20;
 export interface ReviewServiceDeps {
   review: ReviewStore;
   versions: VersionStore;
+  resolver?: ReviewSourceResolver;
   lock: CourseLock;
   now: () => Date;
 }
@@ -22,7 +26,8 @@ export interface ReviewServiceDeps {
 export interface ReviewQueueEntry {
   itemId: string;
   questionId: string;
-  sourceSnapshotId: string;
+  sourceSnapshotId?: string;
+  source: ContentSource;
   origin: ReviewItem["origin"];
   status: ReviewItem["status"];
   passStreak: number;
@@ -57,6 +62,7 @@ export interface ReviewSessionView {
     items: ReviewSessionRecord["items"];
   };
   questions: SanitizedQuestion[];
+  questionItems: Array<{ itemId: string; source: ContentSource; question: SanitizedQuestion }>;
 }
 
 export interface ReviewAttemptOutcome {
@@ -77,7 +83,10 @@ function hashRequest(value: unknown): string {
  * 与钩子的「锁内普通方法」相对，两类入口不得混用同一约束）。
  */
 export class ReviewService {
-  constructor(readonly deps: ReviewServiceDeps) {}
+  readonly resolver: ReviewSourceResolver;
+  constructor(readonly deps: ReviewServiceDeps) {
+    this.resolver = deps.resolver ?? new ReviewSourceResolver({ versions: deps.versions });
+  }
 
   async summary(courseId: string): Promise<ReviewSummary> {
     return this.deps.lock.withLock(courseId, async () => {
@@ -152,12 +161,16 @@ export class ReviewService {
       const record = reviewSessionSchema.parse({
         reviewSessionId: newReviewSessionId(),
         courseId,
-        items: selected.map((item) => ({
-          itemId: item.itemId,
-          questionId: item.questionId,
-          sourceSnapshotId: item.sourceSnapshotId,
-          answered: false,
-          result: null
+        items: await Promise.all(selected.map(async item => {
+          const source = normalizeReviewSource(item);
+          const resolved = await this.resolver.resolve(courseId, source, item.questionId);
+          return {
+            itemId: item.itemId, questionId: item.questionId,
+            ...(item.sourceSnapshotId ? { sourceSnapshotId: item.sourceSnapshotId } : {}),
+            source, syllabusRevisionId: resolved.syllabusRevisionId,
+            sourceBlueprintId: resolved.blueprintId, sourceActivityId: resolved.activityId,
+            answered: false, result: null
+          };
         })),
         mode,
         key: idempotencyKey,
@@ -174,7 +187,7 @@ export class ReviewService {
     const stored = await this.deps.review.findSessionById(reviewSessionId);
     if (stored === null) throw new AuthoringError(404, "REVIEW_SESSION_NOT_FOUND");
     const questions = await Promise.all(
-      stored.items.map(async (entry) => sanitizeQuestion(await this.loadQuestion(stored.courseId, entry.sourceSnapshotId, entry.questionId)))
+      stored.items.map(async (entry) => sanitizeQuestion(await this.loadQuestion(stored.courseId, normalizeReviewSource(entry), entry.questionId)))
     );
     return {
       session: {
@@ -185,7 +198,9 @@ export class ReviewService {
         endedAt: stored.endedAt,
         items: stored.items
       },
-      questions
+      questions,
+      questionItems: stored.items.map((entry, index) => ({ itemId: entry.itemId,
+        source: normalizeReviewSource(entry), question: questions[index]! }))
     };
   }
 
@@ -207,10 +222,10 @@ export class ReviewService {
 
       const item = await this.deps.review.readItem(session.courseId, itemId);
       if (item === null) throw new AuthoringError(404, "REVIEW_ITEM_NOT_FOUND");
-      if (item.questionId !== entry.questionId || item.sourceSnapshotId !== entry.sourceSnapshotId) {
+      if (item.questionId !== entry.questionId || reviewSourceKey(normalizeReviewSource(item)) !== reviewSourceKey(normalizeReviewSource(entry))) {
         throw new AuthoringError(404, "REVIEW_ITEM_NOT_FOUND", "复习项与会话记录不一致");
       }
-      const question = await this.loadQuestion(session.courseId, item.sourceSnapshotId, item.questionId);
+      const question = await this.loadQuestion(session.courseId, normalizeReviewSource(item), item.questionId);
 
       const judged = judgeAnswer(question, answer);
       const result = toReviewResult(judged, selfAssessment);
@@ -239,23 +254,18 @@ export class ReviewService {
     return {
       itemId: item.itemId,
       questionId: item.questionId,
-      sourceSnapshotId: item.sourceSnapshotId,
+      ...(item.sourceSnapshotId ? { sourceSnapshotId: item.sourceSnapshotId } : {}),
+      source: normalizeReviewSource(item),
       origin: item.origin,
       status: item.status,
       passStreak: item.passStreak,
       nextReviewAt: item.nextReviewAt,
-      question: sanitizeQuestion(await this.loadQuestion(item.courseId, item.sourceSnapshotId, item.questionId))
+      question: sanitizeQuestion(await this.loadQuestion(item.courseId, normalizeReviewSource(item), item.questionId))
     };
   }
 
   /** 复习题唯一来源 = 原快照题目（questionId + sourceSnapshotId 定位，不生成新题，spec §2）。 */
-  private async loadQuestion(courseId: string, sourceSnapshotId: string, questionId: string): Promise<Question> {
-    const location = await this.deps.versions.locateSnapshot(courseId, sourceSnapshotId);
-    if (location === null) throw new AuthoringError(404, "REVIEW_ITEM_NOT_FOUND", "复习题来源快照不可读");
-    const snapshot = await this.deps.versions.readSnapshot(courseId, location.syllabusRevisionId, location.blueprintId, sourceSnapshotId);
-    if (snapshot === null) throw new AuthoringError(404, "REVIEW_ITEM_NOT_FOUND", "复习题来源快照不可读");
-    const question = snapshot.questions.questions.find((entry) => entry.id === questionId);
-    if (question === undefined) throw new AuthoringError(404, "REVIEW_ITEM_NOT_FOUND", `快照中不存在题目 ${questionId}`);
-    return question;
+  private async loadQuestion(courseId: string, source: ContentSource, questionId: string): Promise<Question> {
+    return (await this.resolver.resolve(courseId, source, questionId)).question;
   }
 }

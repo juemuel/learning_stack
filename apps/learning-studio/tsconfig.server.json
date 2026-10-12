@@ -7,7 +7,14 @@
     "skipLibCheck": true,
     "rootDir": "src",
     "outDir": "dist/server",
-    "types": ["node"]
+    "types": [
+      "node"
+    ],
+    "resolveJsonModule": true
   },
-  "include": ["src/server/**/*.ts", "src/modules/**/*.ts", "src/shared/**/*.ts"]
+  "include": [
+    "src/server/**/*.ts",
+    "src/modules/**/*.ts",
+    "src/shared/**/*.ts"
+  ]
 }

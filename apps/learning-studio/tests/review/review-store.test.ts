@@ -87,7 +87,7 @@ describe("ReviewStore items（原子写/读/更新 + 自然键查重，spec §3.
 
     expect(existsSync(join(root, "c-demo", "items", `${item.itemId}.json`))).toBe(true);
     const read = await store.readItem("c-demo", item.itemId);
-    expect(read).toEqual(item);
+    expect(read).toEqual({ ...item, source: { kind: "version-snapshot", snapshotId: SNAP } });
   });
 
   it("整体覆盖写 = 更新路径（passStreak/status 推进后重写）", async () => {
@@ -131,7 +131,7 @@ describe("ReviewStore sessions（写读 + 幂等键定位，spec §3.2）", () =
     const session = makeSession();
     await store.saveSession(session);
     expect(existsSync(join(root, "c-demo", "sessions", `${session.reviewSessionId}.json`))).toBe(true);
-    expect(await store.readSession("c-demo", session.reviewSessionId)).toEqual(session);
+    expect(await store.readSession("c-demo", session.reviewSessionId)).toEqual({ ...session, items: session.items.map(item => ({ ...item, source: { kind: "version-snapshot", snapshotId: SNAP } })) });
   });
 
   it("findSessionByKey：同 courseId+key 返回原会话；不同 key/课程 → null", async () => {

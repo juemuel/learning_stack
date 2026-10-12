@@ -1,3 +1,4 @@
+import type { PromptSource } from "../prompts/prompt-bundle.js";
 import { HttpAIGateway, aiGatewayConfigFromEnv } from "../ai/ai-gateway.js";
 import { AiContractGenerator } from "./ai-contract-generator.js";
 import { AiLearningDesignGenerator } from "./ai-learning-design-generator.js";
@@ -14,13 +15,13 @@ import type { OutlineGenerator } from "./outline-generator.js";
  * - 两者皆无 → **null**：服务层对 generate/fineTune 返回 503 AI_UNAVAILABLE，
  *   绝不静默回落固定模板。
  */
-export function createOutlineGeneratorFromEnv(env: Record<string, string | undefined>): OutlineGenerator | null {
+export function createOutlineGeneratorFromEnv(env: Record<string, string | undefined>, promptSource?: PromptSource): OutlineGenerator | null {
   if (env.LEARNING_STUDIO_OUTLINE_GENERATOR?.trim() === "fake") return new FakeOutlineGenerator();
   const gatewayConfig = aiGatewayConfigFromEnv(env);
   if (gatewayConfig === null) return null;
   // 两阶段共享同一 AIGateway（spec 2026-09-14 §6.1）
   const gateway = new HttpAIGateway(gatewayConfig);
-  return new AiOutlineGenerator(gateway, new AiLearningDesignGenerator(gateway));
+  return new AiOutlineGenerator(gateway, new AiLearningDesignGenerator(gateway,promptSource),promptSource);
 }
 
 /**
@@ -29,9 +30,9 @@ export function createOutlineGeneratorFromEnv(env: Record<string, string | undef
  * - AI 环境已配置 → AiContractGenerator(HttpAIGateway)；
  * - 未配置 → **null**：服务层返回 503 AI_UNAVAILABLE，绝不静默回落。
  */
-export function createContractGeneratorFromEnv(env: Record<string, string | undefined>): ContractGenerator | null {
+export function createContractGeneratorFromEnv(env: Record<string, string | undefined>, promptSource?: PromptSource): ContractGenerator | null {
   if (env.LEARNING_STUDIO_CONTRACT_GENERATOR?.trim() === "fake") return new FakeContractGenerator();
   const gatewayConfig = aiGatewayConfigFromEnv(env);
   if (gatewayConfig === null) return null;
-  return new AiContractGenerator(new HttpAIGateway(gatewayConfig));
+  return new AiContractGenerator(new HttpAIGateway(gatewayConfig),promptSource);
 }
