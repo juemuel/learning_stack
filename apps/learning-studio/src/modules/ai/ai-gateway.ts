@@ -176,7 +176,34 @@ function completionEndpointUrl(baseUrl: URL): URL {
   return endpoint;
 }
 
-// ---- OpenAI 兼容 HTTP 网关（固定 IP 直连、拒绝重定向） ----
+// ---- OpenAI 兼容 HTTP 网关（固定 IP 直连、拒绝重定向、流式 SSE）----
+
+/**
+ * 2026-10-13：改用流式请求（stream: true）。活动草稿等大生成（max_tokens 12000）
+ * 在非流式下要等模型全部生成完才返回首个字节，慢供应商 10+ 分钟无字节，任何空闲
+ * 超时都会误杀（实测 240s/600s 均超时）。流式下生成期间持续有 SSE 块到达，每个块
+ * 重置空闲超时，总时长不再受 timeoutMs 限制；timeoutMs 退化为「块间最大停顿」。
+ */
+function contentFromSseBody(body: string): string {
+  let content = "";
+  let sawDone = false;
+  for (const rawLine of body.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (line === "" || line.startsWith(":")) continue; // 注释/心跳行
+    if (!line.startsWith("data:")) continue;
+    const payload = line.slice(5).trim();
+    if (payload === "[DONE]") { sawDone = true; continue; }
+    let chunk: unknown;
+    try { chunk = JSON.parse(payload); } catch { continue; } // 单块损坏不判整体失败，交由最终内容校验
+    const choice = (chunk as { choices?: Array<{ delta?: { content?: unknown }; message?: { content?: unknown } }> })?.choices?.[0];
+    const delta = choice?.delta?.content;
+    if (typeof delta === "string") { content += delta; continue; }
+    const message = choice?.message?.content; // 少数供应商在流式里一次性给完整 message
+    if (typeof message === "string") content += message;
+  }
+  if (content === "" && !sawDone) return ""; // 无任何有效块：交给调用方按缺少内容报错
+  return content;
+}
 
 export interface PostJsonOptions {
   url: URL;
@@ -247,8 +274,8 @@ export class HttpAIGateway implements AIGateway {
       }
     }
     const providerBody = this.config.apiKeyHeader === "api-key"
-      ? { stream: false, max_tokens: 12_000, chat_template_kwargs: { enable_thinking: request.providerThinking ?? false } }
-      : {};
+      ? { stream: true, max_tokens: 12_000, chat_template_kwargs: { enable_thinking: request.providerThinking ?? false } }
+      : { stream: true };
     let response: { status: number; body: string };
     try {
       response = await this.postJson({
@@ -277,6 +304,16 @@ export class HttpAIGateway implements AIGateway {
     }
     if (response.status < 200 || response.status >= 300) {
       throw new AIGatewayError("REQUEST_FAILED", `AI 服务返回 HTTP ${response.status}`);
+    }
+    // 流式优先：SSE 响应（任一行以 data: 开头，首行可能是注释/心跳）→ 累计增量内容；
+    // 供应商忽略 stream 时回落整段 JSON。
+    const trimmed = response.body.trimStart();
+    if (/^data:/m.test(trimmed)) {
+      const streamed = contentFromSseBody(response.body);
+      if (streamed.trim() === "") {
+        throw new AIGatewayError("INVALID_RESPONSE", "AI 流式响应缺少内容块");
+      }
+      return streamed;
     }
     let payload: unknown;
     try {
