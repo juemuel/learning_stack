@@ -32,9 +32,18 @@ export function checkOutlineDraft(parsed:unknown,approvedContract?:OutlineGenera
         `AI 大纲输出未通过 Schema 校验：${issue?.path.join(".")} ${issue?.message ?? ""}（返回字段：${topLevelShape(parsed)}）`
       );
     }
-    // 绑定纪律的确定性闭环：大纲必须原样内嵌已批准 Contract（差异 = 模型漂移，拒绝）
+    // 绑定纪律的确定性闭环（2026-10-13 修订）：大纲必须原样内嵌已批准 Contract。
+    // 旧实现：转录有任何差异（实测曾仅为契约里一个中文逗号被模型写成句号）即整单拒绝，
+    // 烧掉已消耗的 AI 调用并阻塞流程。现改为服务端定稿：模型未抄对时直接以已批准契约
+    // 覆盖回嵌字段——「教学规则不得被替换」由构造保证（强于校验模型抄写），漂移降级为
+    // 可观测告警；大纲其余字段仍过 schema 与质量门。
     if (approvedContract !== undefined && !isDeepStrictEqual(draft.data.teachingNorms.learningDesign, approvedContract)) {
-      throw new AIGatewayError("INVALID_RESPONSE", "大纲未原样内嵌已批准的 LearningDesignContract（教学规则不得被替换）");
+      const embedded = draft.data.teachingNorms.learningDesign as unknown as Record<string, unknown>;
+      const driftedFields = Object.entries(approvedContract as unknown as Record<string, unknown>)
+        .filter(([key, value]) => !isDeepStrictEqual(embedded[key], value))
+        .map(([key]) => key);
+      console.warn(`[outline] 契约转录漂移（服务端已用已批准契约定稿 learningDesign）：${driftedFields.join("、") || "整体差异"}`);
+      draft.data.teachingNorms.learningDesign = structuredClone(approvedContract);
     }
     return draft.data;
 }

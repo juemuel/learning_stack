@@ -227,14 +227,15 @@ describe("ApprovedContract 绑定生成（Task 4：大纲消费已批准 Contrac
     expect(outlineDraftSchema.safeParse(draft).success).toBe(true);
   });
 
-  it("approvedContract 下大纲未原样内嵌契约 → INVALID_RESPONSE（不静默替换教学规则）", async () => {
+  it("approvedContract 下大纲转录漂移 → 服务端以已批准契约定稿（2026-10-13：不再整单拒绝）", async () => {
     const drifted = JSON.parse(JSON.stringify(OUTLINE_STAGE_TWO)) as { teachingNorms: { learningDesign: LearningDesignContract } };
     drifted.teachingNorms.learningDesign.courseMode = "language"; // 模型漂移：擅自改教学模式
     const gateway = queueGateway([JSON.stringify(drifted)]);
     const generator = new AiOutlineGenerator(gateway);
-    await expect(
-      generator.generate({ userBrief: "系统复习一个认证考试", base: null, approvedContract: CONTRACT })
-    ).rejects.toMatchObject({ reason: "INVALID_RESPONSE" });
+    const draft = await generator.generate({ userBrief: "系统复习一个认证考试", base: null, approvedContract: CONTRACT });
+    // 教学规则不得被替换：由服务端定稿保证——回嵌字段被已批准契约覆盖，大纲其余字段保留
+    expect(draft.teachingNorms.learningDesign).toEqual(CONTRACT);
+    expect(draft.versionBlueprints).toEqual((OUTLINE_STAGE_TWO as { versionBlueprints: unknown }).versionBlueprints);
   });
 
   it("approvedContract 缺席时保持旧两阶段行为（shim 路径不变）", async () => {
