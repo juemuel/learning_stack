@@ -1,6 +1,7 @@
 import { validateSnapshotConsistency, versionSnapshotContentSchema, questionSetSchema, type QuestionSet, type VersionSnapshotContent } from "../../shared/version-contracts.js";
 import type { LearningDesignContract, TeachingNorms, VersionBlueprint } from "../../shared/syllabus-contracts.js";
 import { runLearningDesignQualityGate } from "../syllabus/learning-design-quality-gate.js";
+import { boundaryHitsText, exemptProhibition } from "./disclaimer.js";
 
 /** 质量门版本（spec §9.8 / 设计包 B.4）：MVP 确定性七项；检查 3 语义级与检查 6 领域规则显式收窄。 */
 export const QUALITY_GATE_VERSION = "sb-mvp-1";
@@ -16,7 +17,9 @@ export interface QualityGateInput {
   /** 学习设计契约（spec §8.2：先 Contract 门再内容门）。 */
   learningDesign: LearningDesignContract;
   summaryForNextVersion: string;
-  /** 检查 5 禁用词表（MVP 默认空表=通过；结构就位，spec §9.8#5）。 */
+  /** 检查 5 禁用词表（MVP 默认空表=通过；结构就位，spec §9.8#5）。
+   *  调用方传入 blueprint.boundaries 全部条目：词条逐字严格；句子式规则句只在其被整句复述为
+   *  声明时豁免（见 disclaimer.ts）。 */
   bannedTerms?: string[];
   /** 检查 6 领域规则注册表（MVP 缺省空=通过；留扩展接口）。 */
   domainRuleCheckers?: DomainRuleChecker[];
@@ -45,7 +48,7 @@ function isBlank(value: string): boolean {
  * 3 内容与答案一致性 **MVP 降级**：判定载荷非空白（choices/正确答案/accepted.values），
  *   语义级启发式与 AI 复核留待后续 gateVersion；
  * 4 teachingNorms：requiredContentSections 关键词匹配 + 词汇/语法负载上限（弱启发式，已知限制）；
- * 5 边界禁用词表（MVP 空表=通过）；6 领域规则（MVP 空注册表=通过）；
+ * 5 边界禁用词表（MVP 空表=通过；句子式规则句的整句复述不算越界）；6 领域规则（MVP 空注册表=通过）；
  * 7 summaryForNextVersion 非空且 ≤ 上限。
  */
 export function runQualityGate(input: QualityGateInput): QualityGateResult {
@@ -132,11 +135,12 @@ export function runQualityGate(input: QualityGateInput): QualityGateResult {
   }
 
   // ---- 检查 5：边界禁用词表（blueprint.boundaries 进 prompt 约束由生成器负责；门内校验词表）----
+  //     真实大纲把边界写成规则句：内容把一句禁令原样复述成声明是遵守边界，不算命中（disclaimer.ts）。
   const banned = input.bannedTerms ?? [];
   if (banned.length > 0) {
     for (const text of texts) {
       for (const term of banned) {
-        if (term !== "" && text.toLowerCase().includes(term.toLowerCase())) {
+        if (term !== "" && boundaryHitsText(term, text)) {
           issues.push(`边界禁用词命中：${term}`);
         }
       }
@@ -144,8 +148,21 @@ export function runQualityGate(input: QualityGateInput): QualityGateResult {
   }
 
   // ---- 检查 5b：Contract excludedSections —— 内容文本不得出现排除板块文字 ----
+  //     字面禁止声明豁免与 adaptive 门共用（2026-10-11 先例）：仅 prose 段落与 summary 要点的独立字符串可豁免。
   for (const section of input.learningDesign.contentPolicy.excludedSections) {
-    if (section !== "" && haystack.includes(section.toLowerCase())) {
+    if (section === "") continue;
+    const exclusionHaystack = content.data.activities
+      .flatMap((activity) => [
+        ...collectTexts({ ...activity, contentBlocks: [] }),
+        ...activity.contentBlocks.flatMap((block) => {
+          if (block.type === "prose") return block.paragraphs.map((paragraph) => exemptProhibition(paragraph, section));
+          if (block.type === "summary") return block.points.map((point) => exemptProhibition(point, section));
+          return collectTexts(block);
+        })
+      ])
+      .join("\n")
+      .toLowerCase();
+    if (exclusionHaystack.includes(section.toLowerCase())) {
       issues.push(`contentPolicy.excludedSections 命中内容文本：${section}`);
     }
   }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { QUALITY_GATE_VERSION, runQualityGate } from "../../src/modules/generation/quality-gate.js";
-import type { QuestionSet, VersionSnapshotContent } from "../../src/shared/version-contracts.js";
+import type { ContentBlock, QuestionSet, VersionSnapshotContent } from "../../src/shared/version-contracts.js";
 import type { TeachingNorms, VersionBlueprint } from "../../src/shared/syllabus-contracts.js";
 import { normalizeTeachingNorms } from "../../src/modules/syllabus/teaching-norms.js";
 
@@ -58,6 +58,13 @@ function makeQuestions(): QuestionSet {
       }
     ]
   };
+}
+
+/** 在首个 Activity 末尾追加内容块（保留原有「五十音」段落，检查 4 不受影响）。 */
+function withBlocks(blocks: ContentBlock[]): VersionSnapshotContent {
+  const content = makeContent();
+  content.activities[0]!.contentBlocks.push(...blocks);
+  return content;
 }
 
 function gate(overrides: Partial<Parameters<typeof runQualityGate>[0]> = {}) {
@@ -182,6 +189,45 @@ describe("quality-gate（SB-3：B.4 七项 MVP）", () => {
     });
     expect(result.ok).toBe(false);
     if (!result.ok) expect(result.issues.join(";")).toContain("字母表");
+  });
+
+  it("检查 5b：字面禁止声明豁免与 adaptive 门共用——仅 prose / summary 的独立「请勿用于 X。」不命中，其余提及照常命中", () => {
+    const excluded = {
+      ...norms.learningDesign,
+      contentPolicy: { ...norms.learningDesign.contentPolicy, excludedSections: ["实盘交易"] }
+    };
+    // 真实样本句式（2026-10-11 adaptive 误报的同一句）：独立的禁止用途声明不是排除板块内容
+    expect(gate({ learningDesign: excluded, content: withBlocks([{ type: "prose", blockId: "blk-3", paragraphs: ["本内容仅为教育目的，不构成投资建议，请勿用于实盘交易。"] }]) }).ok).toBe(true);
+    expect(gate({ learningDesign: excluded, content: withBlocks([{ type: "summary", blockId: "blk-3", points: ["请勿用于实盘交易。"] }]) }).ok).toBe(true);
+    // 肯定提及 / 带引号 / 非 prose·summary 块（heading）：照常命中
+    expect(gate({ learningDesign: excluded, content: withBlocks([{ type: "prose", blockId: "blk-3", paragraphs: ["下面介绍实盘交易的入门技巧。"] }]) }).ok).toBe(false);
+    expect(gate({ learningDesign: excluded, content: withBlocks([{ type: "prose", blockId: "blk-3", paragraphs: ["原则是“请勿用于实盘交易”。"] }]) }).ok).toBe(false);
+    expect(gate({ learningDesign: excluded, content: withBlocks([{ type: "heading", blockId: "blk-3", level: 2, text: "请勿用于实盘交易。" }]) }).ok).toBe(false);
+  });
+
+  it("检查 5：句子式边界被整句复述成声明不算越界（2026-12-20 真实 v2 安全提示误拒）；词条与反转引导保持严格", () => {
+    const safety = "日食观测具有潜在的眼部伤害风险，本课程仅作原理科普，不提供任何实际裸眼观测或仪器使用指导。";
+    const withText = (text: string): VersionSnapshotContent =>
+      withBlocks([{ type: "callout", blockId: "blk-3", tone: "warning", text }]);
+    // 独立提示块 / 段末整句复述 / 冒号引导 / 整句后接补充提醒：都是在遵守这条边界
+    expect(gate({ bannedTerms: [safety], content: withText(safety) }).ok).toBe(true);
+    expect(gate({ bannedTerms: [safety], content: withText(`观测日食前必须了解风险。${safety}`) }).ok).toBe(true);
+    expect(gate({ bannedTerms: [safety], content: withText(`安全提示：${safety}`) }).ok).toBe(true);
+    expect(gate({ bannedTerms: [safety], content: withText(`${safety}请务必使用专业滤光片。`) }).ok).toBe(true);
+    // 反转引导 / 带引号：不豁免
+    const reversed = gate({ bannedTerms: [safety], content: withText(`下面这句话不对：${safety}`) });
+    expect(reversed.ok).toBe(false);
+    if (!reversed.ok) expect(reversed.issues).toContain(`边界禁用词命中：${safety}`);
+    expect(gate({ bannedTerms: [safety], content: withText(`“${safety}”`) }).ok).toBe(false);
+    // 词条式边界：逐字严格（行为不变）
+    expect(gate({ bannedTerms: ["实盘交易"], content: withText("下面介绍实盘交易技巧。") }).ok).toBe(false);
+    // 不以句末标点收尾的规则句（大纲对敏感主题的必含声明）：只有整句独立出现才豁免，被接续成半句仍命中
+    const mandated = "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达";
+    expect(gate({ bannedTerms: [mandated], content: withText(mandated) }).ok).toBe(true);
+    expect(gate({ bannedTerms: [mandated], content: withText(`${mandated}是本课程的底线。`) }).ok).toBe(false);
+    // 短句式条目同样只在整句复述时豁免：嵌在别的句子里仍命中
+    expect(gate({ bannedTerms: ["本课程不提供医疗建议。"], content: withText("请注意，本课程不提供医疗建议。") }).ok).toBe(true);
+    expect(gate({ bannedTerms: ["本课程不提供医疗建议。"], content: withText("我们承诺本课程不提供医疗建议。") }).ok).toBe(false);
   });
 
   it("检查 7：summary 空白 → QUALITY_GATE_FAILED", () => {

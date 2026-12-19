@@ -254,6 +254,47 @@ describe("OneShotVersionGenerator（真实 provider 适配）", () => {
     const payload = await generator.generate(makeContext());
     expect(payload.summaryForNextVersion).toBeTruthy();
   });
+
+  it("INVALID_RESPONSE 带形状诊断（顶层键 / 输出规模 / finish_reason），不含模型正文", async () => {
+    const messageOf = async (generator: OneShotVersionGenerator): Promise<string> => {
+      try {
+        await generator.generate(makeContext());
+      } catch (error) {
+        expect(error).toMatchObject({ reason: "INVALID_RESPONSE" });
+        return (error as Error).message;
+      }
+      throw new Error("expected rejection");
+    };
+
+    // 形状不符：模型给了别的顶层结构 → 报出实际顶层键，正文不进错误信息
+    const oddShape = await messageOf(
+      new OneShotVersionGenerator(stubGateway(JSON.stringify({ id: "v1-act-1", title: "模型正文不应进入错误信息", kind: "orientation" })))
+    );
+    expect(oddShape).toMatch(/^AI Version 输出缺少 activities\/questions 数组（顶层键 id\/title\/kind（共 3 个）；模型输出 \d+ 字符）$/);
+    expect(oddShape).not.toContain("模型正文不应进入错误信息");
+
+    // 截断：整份 JSON 不配平 → extractJson 退回首个配平的嵌套对象（这里是第一个内容块）
+    const whole = JSON.stringify(VALID_PAYLOAD);
+    const truncated = await messageOf(new OneShotVersionGenerator(stubGateway(whole.slice(0, whole.indexOf('"questionBindings"')))));
+    expect(truncated).toContain("顶层键 type/blockId/level/text（共 4 个）");
+
+    // 顶层不是对象 / summary 非法：同样带上规模信息
+    expect(await messageOf(new OneShotVersionGenerator(stubGateway("[1,2]")))).toContain("解析结果为数组（2 项）");
+    expect(await messageOf(new OneShotVersionGenerator(stubGateway("这不是 JSON")))).toMatch(/^AI Version 输出不是合法 JSON（模型输出 8 字符）$/);
+    expect(await messageOf(new OneShotVersionGenerator(stubGateway(JSON.stringify({ ...VALID_PAYLOAD, summaryForNextVersion: 42 }))))).toMatch(/summaryForNextVersion 字符串（模型输出 \d+ 字符）$/);
+
+    // 流式进度带 finish_reason 时一并报出（截断的直接证据）
+    const cutOff: AIGateway = {
+      complete: async (_request, options) => {
+        options?.onProgress?.({
+          startedAt: "2026-12-20T00:00:00.000Z", firstByteAt: null, lastDataAt: null, doneAt: null,
+          bytesReceived: 0, contentCharacters: 0, reasoningCharacters: 0, finishReason: "length"
+        });
+        return "```json\n{}";
+      }
+    };
+    expect(await messageOf(new OneShotVersionGenerator(cutOff))).toContain("模型输出 10 字符，finish_reason=length");
+  });
 });
 
 describe("createVersionGeneratorFromEnv（装配，绝不静默回落）", () => {

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { SYSTEM_PROMPT } from "../../src/modules/generation/oneshot-version-generator.js";
 import { JUDGE_SYSTEM_PROMPT } from "../../src/modules/learning/answer-judge.js";
+import { ACCEPTED_PROMPTS, DEVELOPMENT_PROMPTS } from "../../src/modules/prompts/prompt-bundle.js";
 
 /**
  * 提示词 ↔ Schema 契约锁定（2026-09-15 真实主链验收发现）：
@@ -48,6 +49,23 @@ describe("OneShot system prompt covers the content schema contract", () => {
     }
     for (const field of ["feedback", "knowledgePointIds", "reviewable", "correctChoiceId", "correctChoiceIds", "accepted"]) {
       expect(SYSTEM_PROMPT, `提示词缺少题目字段 ${field}`).toContain(field);
+    }
+  });
+
+  it("id 格式规则覆盖 knowledgePointIds（schema 强制 stableId；2026-12-20 真实主链验收 SCHEMA_FAILED）", () => {
+    // 真实模型把中文知识点名称写进 knowledgePointIds → questions.json schema 校验整体失败。
+    // 逐 Activity 路径（activity-editor / final-checklist）早已声明「所有稳定 ID 包括
+    // knowledgePointIds」，兼容路径 version-content 的规则当时漏了这一项。
+    const rule = SYSTEM_PROMPT.split("\n").find((line) => line.startsWith("所有 id（"));
+    expect(rule, "缺少 id 格式规则行").toBeDefined();
+    expect(rule).toContain("knowledgePointIds 的每一项");
+    expect(rule).toContain("[A-Za-z0-9._:-]");
+    expect(SYSTEM_PROMPT).toContain("knowledgePointIds 填知识点 id");
+  });
+
+  it("accepted 与 development 两份内置包的 version-content id 规则同步", () => {
+    for (const [name, bundle] of [["accepted", ACCEPTED_PROMPTS], ["development", DEVELOPMENT_PROMPTS]] as const) {
+      expect(bundle.texts["version-content.system.guidance"], name).toContain("knowledgePointIds 的每一项");
     }
   });
 });

@@ -4,6 +4,7 @@ import { slotSchema, versionTeachingPlanSchema } from "../../shared/adaptive-con
 import { activitySchema, questionSchema, validateSnapshotConsistency } from "../../shared/version-contracts.js";
 import type { ActivitySnapshot } from "../../shared/adaptive-contracts.js";
 import type { ActivityContext, GeneratedActivity, GeneratedPlan, PlanContext } from "./adaptive-generator.js";
+import { exemptProhibition } from "../generation/disclaimer.js";
 
 export const ADAPTIVE_GATE_VERSION = "adaptive-activity-v1";
 export type GateResult<T> =
@@ -62,16 +63,9 @@ function monetaryScalarAliasesDisagree(prompt: string, values: string[]): boolea
   if (!normalized.every(value => /^[+-]?\d+(?:\.\d+)?$/.test(value) && Number.isFinite(Number(value)))) return false;
   return new Set(normalized.map(Number)).size > 1;
 }
-/** A narrow literal disclaimer exception; all other topic mentions remain strict. */
+/** A narrow literal disclaimer exception; all other topic mentions remain strict. Shared with the whole-version gate. */
 function exclusionHaystack(blocks: GeneratedActivity["activity"]["contentBlocks"], section: string): string {
-  const escaped = section.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const prohibition = new RegExp("(^|[，。；！？\\n])\\s*(?:请勿用于|不得用于|不要用于)\\s*" + escaped + "(?=\\s*(?:[。；！？\\n]|$))", "g");
-  const body = (text: string): string => {
-    const lower = text.toLowerCase();
-    // Quotation and explicit reversals are not independent prohibitions.
-    if (/["'“”‘’「」《》]/.test(text) || /并非|不是|不要照做|不要遵守|以下规定|引用/.test(text)) return lower;
-    return lower.replace(prohibition, "$1");
-  };
+  const body = (text: string): string => exemptProhibition(text, section);
   return texts(blocks.map(block => {
     if (block.type === "prose") return { ...block, paragraphs: block.paragraphs.map(body) };
     if (block.type === "summary") return { ...block, points: block.points.map(body) };

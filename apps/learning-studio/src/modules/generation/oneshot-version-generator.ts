@@ -4,17 +4,36 @@ import { randomUUID } from "node:crypto";
 import { AIGatewayError, type AIGateway } from "../ai/ai-gateway.js";
 import { extractJson } from "../ai/extract-json.js";
 import type { GeneratedVersionPayload, VersionGenerationStrategy, VersionGenerationContext } from "./version-generator.js";
+import type { AIStreamProgress } from "../../shared/ai-stream-progress.js";
 
-export function materializeVersionPayload(parsed:unknown):GeneratedVersionPayload {
+/**
+ * INVALID_RESPONSE 的失败诊断（2026-12-20 真实 provider 验收：整版生成以「缺少
+ * activities/questions 数组」失败后无从判断是截断还是形状不符）。只含形状与规模，
+ * 不含模型正文——extractJson 对不配平的输出会退回某个配平的嵌套对象，截断与
+ * 「模型给了别的形状」在这里表现为不同的顶层键。
+ */
+function describeShape(parsed: unknown): string {
+  if (parsed === null || typeof parsed !== "object") return `解析结果为 ${parsed === null ? "null" : typeof parsed}`;
+  if (Array.isArray(parsed)) return `解析结果为数组（${parsed.length} 项）`;
+  const keys = Object.keys(parsed as Record<string, unknown>);
+  return keys.length === 0 ? "解析结果为空对象" : `顶层键 ${keys.slice(0, 12).join("/")}${keys.length > 12 ? "/…" : ""}（共 ${keys.length} 个）`;
+}
+
+function describeOutput(content: string, progress: AIStreamProgress | undefined): string {
+  const finish = progress?.finishReason ? `，finish_reason=${progress.finishReason}` : "";
+  return `模型输出 ${content.length} 字符${finish}`;
+}
+
+export function materializeVersionPayload(parsed:unknown,output = ""):GeneratedVersionPayload {
     if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
-      throw new AIGatewayError("INVALID_RESPONSE", "AI Version 输出不是 JSON 对象");
+      throw new AIGatewayError("INVALID_RESPONSE", `AI Version 输出不是 JSON 对象（${describeShape(parsed)}${output ? `；${output}` : ""}）`);
     }
     const candidate = parsed as { activities?: unknown; questions?: unknown; summaryForNextVersion?: unknown };
     if (!Array.isArray(candidate.activities) || !Array.isArray(candidate.questions)) {
-      throw new AIGatewayError("INVALID_RESPONSE", "AI Version 输出缺少 activities/questions 数组");
+      throw new AIGatewayError("INVALID_RESPONSE", `AI Version 输出缺少 activities/questions 数组（${describeShape(parsed)}${output ? `；${output}` : ""}）`);
     }
     if (typeof candidate.summaryForNextVersion !== "string" || candidate.summaryForNextVersion.trim() === "") {
-      throw new AIGatewayError("INVALID_RESPONSE", "AI Version 输出缺少非空 summaryForNextVersion 字符串");
+      throw new AIGatewayError("INVALID_RESPONSE", `AI Version 输出缺少非空 summaryForNextVersion 字符串${output ? `（${output}）` : ""}`);
     }
     // 拆成三文件布局的形状（spec §14.2）：content.json = { activities[] }，questions.json = { questions[] }
     return {
@@ -49,14 +68,16 @@ export class OneShotVersionGenerator implements VersionGenerationStrategy {
     const request = compilePromptRequest("version-content", structuredClone(context), snapshot);
     const operationId = randomUUID();
     await this.promptSource.recordUse(snapshot, "version-content", request, operationId);
-    const content = await this.gateway.complete(request);
+    let progress: AIStreamProgress | undefined;
+    const content = await this.gateway.complete(request, { onProgress: (value) => { progress = value; } });
+    const output = describeOutput(content, progress);
 
     let parsed: unknown;
     try {
       parsed = extractJson(content);
     } catch {
-      throw new AIGatewayError("INVALID_RESPONSE", "AI Version 输出不是合法 JSON");
+      throw new AIGatewayError("INVALID_RESPONSE", `AI Version 输出不是合法 JSON（${output}）`);
     }
-    return materializeVersionPayload(parsed);
+    return materializeVersionPayload(parsed, output);
   }
 }
