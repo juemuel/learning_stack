@@ -4,6 +4,7 @@ import type { PromptFlowClient } from "../api/prompt-flow-client.js";
 import { flowKindLabel, flowStatusLabel } from "./PromptFlowExecutionCanvas.js";
 import { PromptReadableValue } from "./PromptReadableValue.js";
 import { PromptFlowElapsed } from "./PromptFlowElapsed.js";
+import {AIStreamProgressView} from './AIStreamProgressView.js';
 
 export function FlowJson({ title, value }: { title: string; value: unknown }) {
   return <details className="flow-json"><summary>{title}</summary><pre>{JSON.stringify(value, null, 2) ?? "无产物"}</pre></details>;
@@ -42,6 +43,7 @@ export function PromptFlowStepDetails({ client, flowId, step, readInterrupted = 
     try { readableOutput = JSON.parse(rawForPreview); derivedRaw = true; } catch { /* Invalid raw remains available verbatim in advanced details. */ }
   }
   return <section aria-label="实际流程步骤详情">
+    {(step.streamProgress??visible?.streamProgress)&&<AIStreamProgressView progress={(step.streamProgress??visible?.streamProgress)!}/>}
     <p>{flowKindLabel[step.kind]} · {flowStatusLabel[step.status]} · <PromptFlowElapsed label="本步骤耗时" startedAt={step.startedAt} duration={step.durationMilliseconds} active={step.status === "running" && !readInterrupted && !error} unconfirmed={step.status === "running" && (readInterrupted || !!error)}/></p>
     {step.reason && <p>{step.reason}</p>}{step.issues.map((issue, index) => <p role="note" key={index}>{issue}</p>)}
     {!canRead && <p>此步骤尚无已执行详情。{step.status === "seeded" ? "前置结构来自起始输入，未调用此 AI。" : ""}</p>}

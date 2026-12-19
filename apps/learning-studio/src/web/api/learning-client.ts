@@ -12,6 +12,7 @@ import { ApiError } from "./authoring-client.js";
 export interface VersionStatus {
   blueprintId: string;
   title: string;
+  learningGoal?: string;
   hasSnapshot: boolean;
   runtimeMode?: RuntimeMode;
   sessionId?: string;

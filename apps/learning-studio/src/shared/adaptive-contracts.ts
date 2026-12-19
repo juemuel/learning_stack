@@ -62,6 +62,6 @@ export type AdaptiveLearningView={
  completion?:{status:"not-started"|"pending"|"completed"};
  activities:Activity[];questions:SanitizedQuestion[];
  activitySources:Array<{activityId:string;source:Extract<ContentSource,{kind:"activity-snapshot"}>}>;
- slots:Array<{slotId:string;title:string;state:"not-started"|"in-progress"|"completed";ready:boolean}>;
+ slots:Array<{slotId:string;title:string;goal?:string;state:"not-started"|"in-progress"|"completed";ready:boolean}>;
  generation:{status:AdaptiveJobStatus;jobId?:string;slotId?:string;errorCode?:string};
 };

@@ -5,7 +5,7 @@ it("view derives planned slots from empty persisted progress without writes or s
   const h = await learningHarness();
   const before = await h.store.readSession(h.run.sessionId);
   const view = await h.learningService.getLearningView(h.run.sessionId);
-  expect(view.slots).toEqual([{ slotId: "a0", title: "Step 0", state: "not-started", ready: true }, { slotId: "a1", title: "Step 1", state: "not-started", ready: false }]);
+  expect(view.slots).toEqual([{ slotId: "a0", title: "Step 0", goal: h.plan.slots[0]!.goal, state: "not-started", ready: true }, { slotId: "a1", title: "Step 1", goal: h.plan.slots[1]!.goal, state: "not-started", ready: false }]);
   expect(view.activitySources[0]!.source).toEqual({ kind: "activity-snapshot", runId: h.run.runId, activitySnapshotId: h.snapshot.activitySnapshotId });
   expect(JSON.stringify(view)).not.toMatch(/accepted|evidenceId|correctChoice|feedback|requestHash/);
   expect(await h.store.readSession(h.run.sessionId)).toEqual(before);

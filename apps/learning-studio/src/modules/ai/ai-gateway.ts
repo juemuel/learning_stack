@@ -1,6 +1,8 @@
 import { lookup } from "node:dns/promises";
 import http from "node:http";
 import https from "node:https";
+import { StringDecoder } from "node:string_decoder";
+import type { AIStreamProgress } from "../../shared/ai-stream-progress.js";
 import { BlockList, isIP } from "node:net";
 
 export interface AIGatewayRequest {
@@ -16,6 +18,7 @@ export interface AIGatewayConfig {
   /** API key header used by the provider. Defaults to OpenAI's Bearer auth. */
   apiKeyHeader?: "authorization" | "api-key";
   model: string;
+  /** Maximum HTTP request duration, also used as the socket inactivity timeout. */
   timeoutMs?: number;
 }
 
@@ -35,8 +38,9 @@ export class AIGatewayError extends Error {
 
 export interface AIGateway {
   /** 单轮文本补全（提示词约定模型返回 JSON 字符串）。网络/解析失败统一抛 AIGatewayError。 */
-  complete(request: AIGatewayRequest): Promise<string>;
+  complete(request: AIGatewayRequest, options?: AIGatewayOptions): Promise<string>;
 }
+export interface AIGatewayOptions {signal?:AbortSignal;onProgress?:(progress:AIStreamProgress)=>void;}
 
 // ---- SSRF 守卫：仅 http/https；请求前校验 host，拒绝环回/私有/链路本地/保留/组播/映射地址 ----
 
@@ -182,7 +186,7 @@ function completionEndpointUrl(baseUrl: URL): URL {
  * 2026-10-13：改用流式请求（stream: true）。活动草稿等大生成（max_tokens 12000）
  * 在非流式下要等模型全部生成完才返回首个字节，慢供应商 10+ 分钟无字节，任何空闲
  * 超时都会误杀（实测 240s/600s 均超时）。流式下生成期间持续有 SSE 块到达，每个块
- * 重置空闲超时，总时长不再受 timeoutMs 限制；timeoutMs 退化为「块间最大停顿」。
+ * 重置空闲超时，但独立的总时长计时器仍使用 timeoutMs，避免上游持续心跳导致无限等待。
  */
 function contentFromSseBody(body: string): string {
   let content = "";
@@ -212,6 +216,8 @@ export interface PostJsonOptions {
   headers: Record<string, string>;
   body: string;
   timeoutMs: number;
+  signal?:AbortSignal;
+  onProgress?:(progress:AIStreamProgress)=>void;
 }
 
 export type PostJson = (options: PostJsonOptions) => Promise<{ status: number; body: string }>;
@@ -223,6 +229,20 @@ export function nodePostJson(options: PostJsonOptions): Promise<{ status: number
   const port = url.port ? Number(url.port) : secure ? 443 : 80;
   const hostHeader = url.port ? `${url.hostname}:${url.port}` : url.hostname;
   return new Promise((resolve, reject) => {
+    let settled=false;
+    const progress:AIStreamProgress={startedAt:new Date().toISOString(),firstByteAt:null,lastDataAt:null,doneAt:null,bytesReceived:0,contentCharacters:0,reasoningCharacters:0,finishReason:null};
+    const report=()=>options.onProgress?.({...progress});
+    const decoder=new StringDecoder('utf8');let pending='';
+    const parseLine=(line:string)=>{
+      if(!line.startsWith('data:'))return;
+      const data=line.slice(5).trim();
+      if(data==='[DONE]'){progress.doneAt=new Date().toISOString();return;}
+      try{const value=JSON.parse(data),choice=value.choices?.[0],delta=choice?.delta??choice?.message;
+        if(typeof delta?.content==='string')progress.contentCharacters+=delta.content.length;
+        if(typeof delta?.reasoning_content==='string')progress.reasoningCharacters+=delta.reasoning_content.length;
+        if(typeof choice?.finish_reason==='string')progress.finishReason=choice.finish_reason;
+      }catch{/* Partial/invalid SSE events are not accepted as model content. */}
+    };
     const request = (secure ? https : http).request(
       {
         host: pinnedAddress,
@@ -231,17 +251,32 @@ export function nodePostJson(options: PostJsonOptions): Promise<{ status: number
         path: `${url.pathname}${url.search}`,
         headers: { ...headers, Host: hostHeader },
         servername: secure ? url.hostname : undefined, // TLS SNI 与证书校验仍针对原域名
-        timeout: timeoutMs
+        timeout: timeoutMs,
+        ...(options.signal?{signal:options.signal}:{})
       },
       (response) => {
         const chunks: Buffer[] = [];
-        response.on("data", (chunk: Buffer) => chunks.push(chunk));
-        response.on("end", () => resolve({ status: response.statusCode ?? 0, body: Buffer.concat(chunks).toString("utf8") }));
-        response.on("error", reject);
+        const complete=()=>{
+          if(settled)return;settled=true;clearTimeout(totalDeadline);report();
+          resolve({status:response.statusCode??0,body:Buffer.concat(chunks).toString('utf8')});
+        };
+        response.on("data", (chunk: Buffer) => {
+          chunks.push(chunk);progress.bytesReceived+=chunk.length;
+          progress.firstByteAt??=new Date().toISOString();progress.lastDataAt=new Date().toISOString();
+          pending+=decoder.write(chunk);const lines=pending.split(/\r?\n/);pending=lines.pop()??'';
+          for(const line of lines)parseLine(line);report();
+          if(progress.doneAt){complete();response.destroy();}
+        });
+        response.on("end", () => {
+          pending+=decoder.end();if(pending)parseLine(pending);progress.doneAt??=new Date().toISOString();complete();
+        });
+        response.on("error", error => { if(!settled){settled=true;clearTimeout(totalDeadline);report();reject(error);} });
       }
     );
-    request.setTimeout(timeoutMs, () => request.destroy(new Error(`AI 请求超时（${timeoutMs}ms）`)));
-    request.on("error", reject);
+    const totalDeadline = setTimeout(() => request.destroy(new Error(`AI 请求总时长超时（${timeoutMs}ms）`)), timeoutMs);
+    request.setTimeout(timeoutMs, () => request.destroy(new Error(`AI 连接空闲超时（${timeoutMs}ms）`)));
+    request.on("error", error => { if(!settled){settled=true;clearTimeout(totalDeadline);report();reject(error);} });
+    report();
     request.end(body, "utf8");
   });
 }
@@ -261,9 +296,11 @@ export class HttpAIGateway implements AIGateway {
     this.postJson = deps.postJson ?? nodePostJson;
   }
 
-  async complete(request: AIGatewayRequest): Promise<string> {
+  async complete(request: AIGatewayRequest, options: AIGatewayOptions = {}): Promise<string> {
+    if(options.signal?.aborted)throw new AIGatewayError('REQUEST_FAILED','AI 请求已取消');
     // ① 校验 + 固定连接地址（此后不再有传输层 DNS 解析 → 无 rebinding/TOCTOU 窗口）
     const { url: baseUrl, addresses } = await resolvePublicEndpoint(this.config.baseUrl, this.lookupHost);
+    if(options.signal?.aborted)throw new AIGatewayError('REQUEST_FAILED','AI 请求已取消');
     const url = completionEndpointUrl(baseUrl);
     const apiKeyHeaders: Record<string, string> = {};
     if (this.config.apiKey) {
@@ -293,7 +330,9 @@ export class HttpAIGateway implements AIGateway {
           ],
           ...providerBody
         }),
-        timeoutMs: this.config.timeoutMs ?? 30_000
+        timeoutMs: this.config.timeoutMs ?? 30_000,
+        ...(options.signal?{signal:options.signal}:{}),
+        ...(options.onProgress?{onProgress:options.onProgress}:{})
       });
     } catch (cause) {
       throw new AIGatewayError("REQUEST_FAILED", `AI 请求失败：${cause instanceof Error ? cause.message : String(cause)}`, cause);

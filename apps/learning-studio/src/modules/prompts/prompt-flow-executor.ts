@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { AIGateway,AIGatewayRequest } from "../ai/ai-gateway.js";
+import type { AIGateway,AIGatewayRequest,AIGatewayOptions } from "../ai/ai-gateway.js";
 import type { FlowRun,FlowStepDetail,FlowStepRecord,FlowStepTemplate,FlowTransition } from "../../shared/prompt-flow-contracts.js";
 import type { ActivityContext,PlanContext } from "../adaptive/adaptive-generator.js";
 import { parseAdaptiveJson,needsAssessmentReview,conservedAssessmentFinal,normalizeActivityOutput } from "../adaptive/ai-adaptive-generator.js";
@@ -28,9 +28,18 @@ export function initialFlowRun(flowId:string,p:PreparedFlow,model:string|null,ex
 }
 export class FlowExecutor {
  private readonly state:State;
- constructor(private readonly store:PromptFlowStore,private readonly gateway:AIGateway,private readonly p:PreparedFlow,private readonly run:FlowRun){
+ constructor(private readonly store:PromptFlowStore,private readonly gateway:AIGateway,private readonly p:PreparedFlow,private readonly run:FlowRun,private readonly options:AIGatewayOptions={}){
  const context=structuredClone(p.context),activity=context.originalRequest?JSON.parse(context.originalRequest.user):context;
  this.state={context,contract:context.approvedContract??context.contract??activity.learningDesign??null,outlineInput:p.input.startNodeId==="course-outline"?context:null,outline:null,planContext:activity.identity?activity:null,plan:activity.plan??null,activityContext:activity.plan?activity:null,originalRequest:context.originalRequest??null,draft:context.draft??null,edited:context.edited??null,final:null,raw:"",decoded:null,review:false,diagnostics:context.draftDiagnostics};
+ }
+ private async call(request:AIGatewayRequest):Promise<string>{
+  const signal=this.options.signal;if(signal?.aborted)throw new Error('流程已取消');
+  if(!signal)return this.gateway.complete(request,this.options);
+  return new Promise((resolve,reject)=>{
+   const abort=()=>reject(new Error('流程已取消'));
+   signal.addEventListener('abort',abort,{once:true});
+   this.gateway.complete(request,this.options).then(resolve,reject).finally(()=>signal.removeEventListener('abort',abort));
+  });
  }
  private async checkpoint():Promise<void>{this.run.revision++;await this.store.write(this.run);}
  private async transition(index:number,status:FlowTransition["status"],reason:string|null=null):Promise<void>{
@@ -100,6 +109,7 @@ export class FlowExecutor {
  const began=Date.now();this.run.status="running";this.run.startedAt=new Date(began).toISOString();
  try{await this.checkpoint();const templates=FLOW_REGISTRY[this.p.input.flowKind].steps;
  for(let index=this.p.startIndex;index<templates.length;index++){const template=templates[index]!,record=this.run.steps[index]!;
+  if(this.options.signal?.aborted)throw new Error('流程已取消');
   if(this.p.input.startNodeId!=="activity-assessment"&&!this.state.review&&["ai:activity-assessment","decode:activity-assessment","assessment-conservation"].includes(template.templateStepId)){
    record.status="skipped";record.reason="固定复核条件不成立；没有 AI 调用";await this.transition(index,"skipped",record.reason);continue;
   }
@@ -112,7 +122,7 @@ export class FlowExecutor {
    if(template.nodeId==="activity-draft")this.state.originalRequest=structuredClone(request);
    const at=new Date().toISOString(),hash=requestHash(request);detail.request=request;detail.requestHash=hash;record.requestHash=hash;detail.record=structuredClone(record);await this.store.writeDetail(detail);await this.checkpoint();
    await this.store.callStarted(this.run.flowId,record.stepId,request,hash,at);detail.callStarted=at;record.callStarted=at;detail.record=structuredClone(record);await this.store.writeDetail(detail);this.run.actualAICalls++;await this.checkpoint();
-   const raw=await this.gateway.complete(structuredClone(request));await this.store.raw(this.run.flowId,record.stepId,raw);this.state.raw=raw;detail.raw=raw;detail.responseHash=rawHash(raw);record.responseHash=detail.responseHash;result={output:raw};
+   const raw=await this.call(structuredClone(request));if(this.options.signal?.aborted)throw new Error('流程已取消');await this.store.raw(this.run.flowId,record.stepId,raw);this.state.raw=raw;detail.raw=raw;detail.responseHash=rawHash(raw);record.responseHash=detail.responseHash;result={output:raw};
   }else result=await this.process(template.templateStepId,input);
   detail.output=result.output;detail.outputHash=contentHash(result.output);detail.normalization=result.normalization??[];detail.gate=result.gate??null;
   record.outputHash=detail.outputHash;record.issues=result.issues??[];record.status=result.failure?"failed":"succeeded";record.reason=result.failure??null;record.finishedAt=new Date().toISOString();record.durationMilliseconds=Date.now()-started;record.artifactAvailable=true;detail.record=structuredClone(record);
@@ -120,7 +130,9 @@ export class FlowExecutor {
   await this.transition(index,"completed");this.run.activeStepId=null;await this.checkpoint();
   }catch(error){record.status="failed";record.reason=(error as Error).message;record.issues=record.issues.length?record.issues:[record.reason];record.finishedAt=new Date().toISOString();record.durationMilliseconds=Date.now()-started;detail.record=structuredClone(record);await this.store.writeDetail(detail);await this.checkpoint();throw error;}
  }
+ if(this.options.signal?.aborted)throw new Error('流程已取消');
  this.run.status="succeeded";this.run.activeStepId=null;this.run.activeEdgeId=null;this.run.finishedAt=new Date().toISOString();this.run.durationMilliseconds=Date.now()-began;await this.checkpoint();
- }catch(error){const message=(error as Error).message;this.run.status="failed";this.run.error={code:"FLOW_EXECUTION_FAILED",stepId:this.run.activeStepId,message};this.run.activeStepId=null;this.run.activeEdgeId=null;this.run.finishedAt=new Date().toISOString();this.run.durationMilliseconds=Date.now()-began;await this.checkpoint();}
+ if(this.options.signal?.aborted)throw new Error('流程已取消');
+ }catch(error){const cancelled=this.options.signal?.aborted;const message=cancelled?'用户取消执行':(error as Error).message;this.run.status=cancelled?'interrupted':"failed";this.run.error={code:cancelled?'FLOW_CANCELLED':"FLOW_EXECUTION_FAILED",stepId:this.run.activeStepId,message};this.run.activeStepId=null;this.run.activeEdgeId=null;this.run.finishedAt=new Date().toISOString();this.run.durationMilliseconds=Date.now()-began;await this.checkpoint();}
  }
 }

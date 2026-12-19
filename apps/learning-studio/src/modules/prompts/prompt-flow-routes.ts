@@ -18,6 +18,7 @@ export async function registerPromptFlowRoutes(app:FastifyInstance,service:Promp
  app.post(prefix+"/flow-preview",async(r,reply)=>guard(reply,()=>service.preview(parse(flowPreviewInputSchema,r.body) as FlowPreviewInput)));
  app.post(prefix+"/flow-processing-preview",async(r,reply)=>guard(reply,()=>service.processingPreview(parse(processing,r.body) as FlowProcessingPreviewInput)));
  app.post(prefix+"/flows",async(r,reply)=>guard(reply,async()=>reply.code(202).send(await service.start(parse(start,r.body) as FlowStartInput))));
+ app.post(prefix+'/flows/:flowId/cancel',async(r,reply)=>guard(reply,()=>{parse(z.object({}).strict(),r.body??{});return service.cancel((r.params as {flowId:string}).flowId);}));
  app.get(prefix+"/flows/:flowId",async(r,reply)=>guard(reply,()=>service.get((r.params as {flowId:string}).flowId)));
  app.get(prefix+"/flows/:flowId/steps/:stepId",async(r,reply)=>guard(reply,()=>{const {flowId,stepId}=r.params as {flowId:string;stepId:string};return service.step(flowId,stepId);}));
 }

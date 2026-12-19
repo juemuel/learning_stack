@@ -297,7 +297,12 @@ export function PromptFlowRunPanel({ promptBundle, client: suppliedClient, candi
     {error && <p role="alert" className="error-panel">{error}</p>}{notice && <p role="status">{notice}</p>}
     <div className="flow-phase"><span role="status" aria-live="polite" aria-atomic="true">{phase}</span>{visibleRun && <><PromptFlowElapsed label="流程总耗时" startedAt={visibleRun.startedAt} duration={visibleRun.durationMilliseconds} active={enabled && isRunning(visibleRun) && !readError && !reading} unconfirmed={!!isRunning(visibleRun) && (!enabled || !!readError || reading)}/><span>已调用 {visibleRun.actualAICalls} / 最多 {visibleRun.maxAICalls}</span></>}
       {flowId && <button type="button" className="button secondary" disabled={reading} onClick={() => { setReading(true); setReadAttempt(previous => previous + 1); }}>重新读取流程状态（GET）</button>}
+      {visibleRun && isRunning(visibleRun) && client.cancel && <button type="button" className="button secondary" disabled={busy} onClick={() => void action(async () => {
+        const target=visibleRun.flowId;const result=await client.cancel!(target);
+        if(flowTarget.current===target){setRun(result);setNotice(result.status==='interrupted'&&result.error?.code==='FLOW_CANCELLED'?"流程已取消；保留已执行记录，不自动重试。":`流程已结束：${terminalLabel[result.status]}。`);}
+      })}>取消当前流程</button>}
     </div>{readError && <p role="alert">{readError}</p>}
+    {current?.streamProgress && <AIStreamProgressView progress={current.streamProgress}/>}
     {visibleRun?.flowKind==="adaptive-activity"&&visibleRun.status==="succeeded"&&visibleRun.steps.some(step=>step.templateStepId==="activity-final-gate"&&step.status==="succeeded")&&<div className="flow-preview-actions"><Link className="button" to={"/author/prompts/flows/"+encodeURIComponent(visibleRun.flowId)+"/preview"}>预览学习效果</Link><Link className="button secondary" to={"/author/prompts/flows/"+encodeURIComponent(visibleRun.flowId)+"/preview?view=course"}>查看课程预览</Link><span className="muted">采用本次实际定稿 · 预览试答不计入进度</span></div>}
     {editorSourceAvailable && <button type="button" className="button secondary" disabled={busy || !!submission || !!readError || reading || !enabled} onClick={() => void prepareEditor()}>从本次教学编辑继续试跑</button>}
     {busy && editorPreparation.current.controller && <p role="status">正在读取本次教学编辑实际输入（GET）…</p>}
@@ -342,3 +347,4 @@ export function PromptFlowRunPanel({ promptBundle, client: suppliedClient, candi
     </div></div>
   </section>;
 }
+import {AIStreamProgressView} from './AIStreamProgressView.js';

@@ -8,6 +8,7 @@ import {
   assertPublicEndpoint,
   isBlockedAddress,
   looksNumericLiteral,
+  nodePostJson,
   resolvePublicEndpoint
 } from "../../src/modules/ai/ai-gateway.js";
 import type { PostJson } from "../../src/modules/ai/ai-gateway.js";
@@ -274,4 +275,88 @@ it('streaming SSE response with no content blocks is INVALID_RESPONSE',async()=>
 it('reasoning-only provider response remains invalid rather than replacing normal content',async()=>{
   const gateway=new HttpAIGateway({baseUrl:'https://public.example.com/v1',model:'offline-test',apiKeyHeader:'api-key'}, {lookupHost:async()=>['93.184.216.34'],postJson:async()=>({status:200,body:JSON.stringify({choices:[{message:{reasoning_content:'{}'}}]})})});
   await expect(gateway.complete({system:'sys',user:'usr',providerThinking:true})).rejects.toMatchObject({reason:'INVALID_RESPONSE'});
+});
+
+it('a continuously streaming heartbeat cannot extend the total request deadline', async () => {
+  let heartbeatCount = 0;
+  const server = http.createServer((_req, response) => {
+    response.writeHead(200, { 'Content-Type': 'text/event-stream' });
+    const heartbeat = setInterval(() => { heartbeatCount++; response.write(': heartbeat\n\n'); }, 10);
+    // The old transport only returns when the upstream finishes, despite continuous heartbeats.
+    const finish = setTimeout(() => response.end('data: [DONE]\n\n'), 500);
+    response.on('close', () => { clearInterval(heartbeat); clearTimeout(finish); });
+  });
+  await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve));
+  try {
+    const port = (server.address() as AddressInfo).port;
+    await expect(nodePostJson({ url: new URL(`http://localhost:${port}/chat/completions`), pinnedAddress: '127.0.0.1', headers: {}, body: '{}', timeoutMs: 120 })).rejects.toThrow(/总时长/);
+    expect(heartbeatCount).toBeGreaterThan(1);
+  } finally {
+    server.closeAllConnections();
+    await new Promise<void>(resolve => server.close(() => resolve()));
+  }
+});
+
+it('a complete streaming response within the deadline retains every content chunk', async () => {
+  const first = 'data: {"choices":[{"delta":{"content":"hello"}}]}\n\n';
+  const last = 'data: {"choices":[{"delta":{"content":" world"}}]}\n\ndata: [DONE]\n\n';
+  const server = http.createServer((_req, response) => {
+    response.writeHead(200, { 'Content-Type': 'text/event-stream' });
+    response.write(first);
+    const finish = setTimeout(() => response.end(last), 10);
+    response.on('close', () => clearTimeout(finish));
+  });
+  await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve));
+  try {
+    const port = (server.address() as AddressInfo).port;
+    expect(await nodePostJson({ url: new URL(`http://localhost:${port}/chat/completions`), pinnedAddress: '127.0.0.1', headers: {}, body: '{}', timeoutMs: 500 })).toEqual({ status: 200, body: first + last });
+  } finally {
+    server.closeAllConnections();
+    await new Promise<void>(resolve => server.close(() => resolve()));
+  }
+});
+
+it('SSE DONE completes without waiting for HTTP EOF and reports only progress metadata',async()=>{
+ const progress:any[]=[];
+ const server=http.createServer((_req,response)=>{
+  response.writeHead(200,{'Content-Type':'text/event-stream'});
+  response.write('data: {"choices":[{"delta":{"reasoning_content":"private-reasoning"}}]}\n\n');
+  response.write('data: {"choices":[{"delta":{"content":"OK"},"finish_reason":"stop"}]}\n\n');
+  response.write('data: [DO');
+  const finish=setTimeout(()=>response.write('NE]\n\n'),10);
+  response.on('close',()=>clearTimeout(finish));
+ });
+ await new Promise<void>(resolve=>server.listen(0,'127.0.0.1',resolve));
+ try{
+  const port=(server.address() as AddressInfo).port;
+  const result=await nodePostJson({url:new URL(`http://localhost:${port}/chat/completions`),pinnedAddress:'127.0.0.1',headers:{},body:'{}',timeoutMs:120,onProgress:(p:any)=>progress.push(p)});
+  expect(result.body).toContain('[DONE]');
+  expect(progress.at(-1)).toMatchObject({contentCharacters:2,reasoningCharacters:17,finishReason:'stop'});
+  expect(progress.at(-1).doneAt).toEqual(expect.any(String));
+  expect(JSON.stringify(progress)).not.toContain('private-reasoning');
+ }finally{server.closeAllConnections();await new Promise<void>(resolve=>server.close(()=>resolve()));}
+});
+
+it('cancellation aborts an in-flight HTTP request',async()=>{
+ const controller=new AbortController();
+ const server=http.createServer((_req,response)=>{response.writeHead(200);response.write('partial');controller.abort();});
+ await new Promise<void>(resolve=>server.listen(0,'127.0.0.1',resolve));
+ try{
+  const port=(server.address() as AddressInfo).port;
+  await expect(nodePostJson({url:new URL(`http://localhost:${port}/chat/completions`),pinnedAddress:'127.0.0.1',headers:{},body:'{}',timeoutMs:1000,signal:controller.signal})).rejects.toMatchObject({name:'AbortError'});
+ }finally{server.closeAllConnections();await new Promise<void>(resolve=>server.close(()=>resolve()));}
+});
+
+it('EOF without DONE produces a terminal progress update with final counters',async()=>{
+ const progress:any[]=[];
+ const server=http.createServer((_req,response)=>{
+  response.writeHead(200,{'Content-Type':'text/event-stream'});
+  response.end('data: {"choices":[{"delta":{"content":"abc"},"finish_reason":"stop"}]}\n\n');
+ });
+ await new Promise<void>(resolve=>server.listen(0,'127.0.0.1',resolve));
+ try{
+  const port=(server.address() as AddressInfo).port;
+  await nodePostJson({url:new URL(`http://localhost:${port}/chat/completions`),pinnedAddress:'127.0.0.1',headers:{},body:'{}',timeoutMs:500,onProgress:p=>progress.push(p)});
+  expect(progress.at(-1)).toMatchObject({contentCharacters:3,finishReason:'stop',doneAt:expect.any(String)});
+ }finally{server.closeAllConnections();await new Promise<void>(resolve=>server.close(()=>resolve()));}
 });

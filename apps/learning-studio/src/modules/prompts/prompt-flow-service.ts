@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
 import type { AIGateway } from "../ai/ai-gateway.js";
+import type {AIStreamProgress} from '../../shared/ai-stream-progress.js';
 import type { FlowWorkspace,FlowPreviewInput,FlowPreview,FlowStartInput,FlowRun,FlowStepDetail,FlowSaveDraftInput,FlowActivateInput,FlowRestoreInput,FlowProcessingPreviewInput,FlowProcessingResult } from "../../shared/prompt-flow-contracts.js";
 import { contentHash } from "./prompt-bundle.js";
 import { PromptWorkbenchError } from "./prompt-store.js";
@@ -12,6 +13,7 @@ import { PromptFlowStore } from "./prompt-flow-store.js";
 import { initialFlowRun,FlowExecutor } from "./prompt-flow-executor.js";
 interface OpenOptions {root:string;gateway:AIGateway|null;model:string|null;}
 export class PromptFlowService {
+ private readonly executing=new Map<string,{controller:AbortController;completion:Promise<void>}>();
  private sourceValidator:((input:FlowPreviewInput)=>Promise<void>)|null=null;
  bindSourceValidator(validate:(input:FlowPreviewInput)=>Promise<void>):void{this.sourceValidator=validate;}
  private async validateSource(input:FlowPreviewInput):Promise<void>{if(input.sourceRef){if(!this.sourceValidator)throw new PromptWorkbenchError(400,'INVALID_SOURCE_REF');await this.sourceValidator(input);}}
@@ -52,9 +54,20 @@ export class PromptFlowService {
  if(typeof copied.clientRequestId!=="string"||!copied.clientRequestId.trim()||copied.clientRequestId.length>255)throw new PromptWorkbenchError(400,"INVALID_FLOW_REQUEST_ID");
  const {clientRequestId,...previewInput}=copied;const prepared=prepareFlow(previewInput),payloadHash=contentHash(copied),executionHash=contentHash(prepared),flowId="flow-"+randomUUID(),run=initialFlowRun(flowId,prepared,this.model,executionHash);
  const outcome=await this.store.reserve(clientRequestId,{prepared,payloadHash,executionHash},run,this.gateway!==null);
- if(outcome.created)queueMicrotask(()=>{void new FlowExecutor(this.store,this.gateway!,prepared,outcome.run).execute().catch(()=>{});});
+ if(outcome.created){
+  const controller=new AbortController();let lastProgressAt=0,lastStepId:string|null=null;let progressWrites=Promise.resolve();let latestProgress:{stepId:string;progress:AIStreamProgress}|null=null;
+  const completion=Promise.resolve().then(()=>new FlowExecutor(this.store,this.gateway!,prepared,outcome.run,{signal:controller.signal,onProgress:progress=>{
+   const stepId=outcome.run.activeStepId;if(!stepId)return;const now=Date.now();latestProgress={stepId,progress};
+   if(lastStepId===stepId&&now-lastProgressAt<1000&&!progress.doneAt)return;
+   lastStepId=stepId;lastProgressAt=now;progressWrites=progressWrites.catch(()=>{}).then(()=>this.store.writeProgress(outcome.run.flowId,stepId,progress));
+   // Progress contains counters only; failures are observed when the task drains.
+   void progressWrites.catch(()=>{});
+  }}).execute()).finally(async()=>{try{await progressWrites.catch(()=>{});if(latestProgress)await this.store.writeProgress(outcome.run.flowId,latestProgress.stepId,latestProgress.progress);}finally{this.executing.delete(outcome.run.flowId);}});
+  this.executing.set(outcome.run.flowId,{controller,completion});void completion.catch(()=>{});
+ }
  return structuredClone(outcome.run);
  }
- get(flowId:string):Promise<FlowRun>{return this.store.read(flowId);}
- step(flowId:string,stepId:string):Promise<FlowStepDetail>{return this.store.detail(flowId,stepId);}
+ async cancel(flowId:string):Promise<FlowRun>{const run=await this.store.read(flowId);if(!['queued','running'].includes(run.status))return this.get(flowId);const current=this.executing.get(flowId);if(!current)throw new PromptWorkbenchError(409,'FLOW_NOT_CANCELLABLE','This execution is not owned by the current process');current.controller.abort();await current.completion;return this.get(flowId);}
+ async get(flowId:string):Promise<FlowRun>{const run=await this.store.read(flowId);await Promise.all(run.steps.filter(step=>step.kind==='ai'&&step.callStarted).map(async step=>{const progress=await this.store.readProgress(flowId,step.stepId);if(progress)step.streamProgress=progress;}));return run;}
+ async step(flowId:string,stepId:string):Promise<FlowStepDetail>{const detail=await this.store.detail(flowId,stepId);const progress=await this.store.readProgress(flowId,stepId);if(progress)detail.streamProgress=progress;return detail;}
 }

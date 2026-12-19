@@ -6,6 +6,7 @@ import { contentHash,createPromptSnapshot } from "./prompt-bundle.js";
 import { rawHash,requestHash,atomicPromptWrite,PromptWorkbenchError } from "./prompt-store.js";
 import { optionalFlowJson,publishImmutableFlowJson } from "./prompt-flow-transfer-config.js";
 import { validateFlowTransferBundle } from "./prompt-flow-transfers.js";
+import {aiStreamProgressSchema,type AIStreamProgress} from '../../shared/ai-stream-progress.js';
 import type { PreparedFlow } from "./prompt-flow-input.js";
 const flowPattern=/^flow-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 export interface FlowSnapshot {payloadHash:string;prepared:PreparedFlow;executionHash:string;}
@@ -66,6 +67,8 @@ export class PromptFlowStore {
  if(d.responseHash!==null){let raw:string;try{raw=await readFile(join(this.dir(flowId),"steps",stepId+".raw.txt"),"utf8");}catch{return recovery("Missing required provider raw");}if(rawHash(raw)!==d.responseHash||d.raw!==raw)recovery("Provider raw hash mismatch");}
  return d;}
  async writeDetail(detail:FlowStepDetail):Promise<void>{await atomicPromptWrite(this.stepFile(detail.flowId,detail.stepId),{...detail,artifactHash:contentHash(detail)});}
+ async writeProgress(flowId:string,stepId:string,progress:AIStreamProgress):Promise<void>{await atomicPromptWrite(this.stepFile(flowId,stepId)+'.progress.json',aiStreamProgressSchema.parse(progress));}
+ async readProgress(flowId:string,stepId:string):Promise<AIStreamProgress|null>{const raw=await optionalFlowJson<unknown>(this.stepFile(flowId,stepId)+'.progress.json');if(raw===null)return null;const parsed=aiStreamProgressSchema.safeParse(raw);if(!parsed.success)recovery('Invalid stream progress');return parsed.data;}
  async callStarted(flowId:string,stepId:string,request:unknown,hash:string,at:string):Promise<void>{await publishImmutableFlowJson(join(this.dir(flowId),"steps",stepId+".call-started.json"),{flowId,stepId,request,requestHash:hash,at});}
  async raw(flowId:string,stepId:string,raw:string):Promise<void>{const file=join(this.dir(flowId),"steps",stepId+".raw.txt"),temp=file+"."+randomUUID()+".tmp";await mkdir(join(file,".."),{recursive:true});try{await writeFile(temp,raw,{encoding:"utf8",flag:"wx"});try{await link(temp,file);}catch(e){if((e as NodeJS.ErrnoException).code!=="EEXIST")throw e;const existing=await readFile(file,"utf8");if(existing!==raw)recovery("Immutable raw collision");}}finally{await unlink(temp).catch(()=>{});}}
  async event(flowId:string,event:FlowTransition):Promise<void>{await publishImmutableFlowJson(join(this.dir(flowId),"events",String(event.seq).padStart(6,"0")+".json"),event);}

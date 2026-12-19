@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import "@testing-library/jest-dom/vitest";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, expect, it, vi } from "vitest";
@@ -11,6 +11,23 @@ function pending(status = "running") {
   return { runtimeMode: "adaptive-activity", session: { sessionId: "sess-1111111111111111", runId: "run-1111111111111111", lastActivityId: null, activityProgress: [{ activityId: "first", state: "completed" }, { activityId: "next", state: "not-started" }], attempts: [], endedAt: null }, activities: [], questions: [], activitySources: [], slots: [{ slotId: "first", title: "已完成步骤", state: "completed", ready: false }, { slotId: "next", title: "下一步骤", state: "not-started", ready: false }], generation: { status } };
 }
 function page() { render(<MemoryRouter initialEntries={["/learn/courses/cabc/versions/v1"]}><Routes><Route path="/learn/courses/:courseId/versions/:blueprintId" element={<VersionLearningPage />} /></Routes></MemoryRouter>); }
+it("shows the complete activity directory with goals before future content is generated", async () => {
+  const view = pending("failed");
+  const slots = view.slots.map((slot, index) => ({ ...slot, goal: `独立学习目标${index + 1}` }));
+  vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
+    if (url.endsWith("/versions")) return json({ versions: [{ blueprintId: "v1", title: "把规则用于实际问题", learningGoal: "能独立解决本版本的问题", completed: false }] });
+    if (init?.method === "POST") return json({ session: { sessionId: view.session.sessionId } });
+    return json({ ...view, slots });
+  });
+  page();
+  const directory = await screen.findByRole("navigation", { name: "完整活动目录" });
+  expect(within(directory).getByText("独立学习目标1")).toBeInTheDocument();
+  expect(within(directory).getByText("独立学习目标2")).toBeInTheDocument();
+  expect(within(directory).getByText("未开始")).toBeInTheDocument();
+  expect(within(directory).getByText("已完成 1 / 2")).toBeInTheDocument();
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("把规则用于实际问题");
+  expect(screen.getByText("能独立解决本版本的问题")).toBeInTheDocument();
+});
 it("pending adaptive view waits for every planned slot and polls GET without generation POST", async () => {
   const calls: string[] = [];
   vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => { calls.push(`${init?.method ?? "GET"} ${url}`); if (url.endsWith("/versions")) return json({ versions: [{ blueprintId: "v1", completed: false, runtimeMode: "adaptive-activity" }] }); if (init?.method === "POST") return json({ session: { sessionId: "sess-1111111111111111" } }); return json(pending()); });

@@ -18,6 +18,19 @@ async function useExampleFlowInput() {
   if ((source as HTMLSelectElement).value === 'simple') fireEvent.change(source, { target: { value: 'example' } });
 }
 afterEach(() => { cleanup(); vi.useRealTimers(); });
+it('cancels the selected running flow without starting another provider call',async()=>{
+ const c=client(),running=run('flow-cancel-ui','running');
+ c.get=vi.fn(async()=>running);const cancelled={...running,status:'interrupted' as const,activeStepId:null,error:{code:'FLOW_CANCELLED',stepId:null,message:'用户取消执行'}};
+ c.cancel=vi.fn(async()=>cancelled);mount(c,'/author/prompts?flowId=flow-cancel-ui');
+ fireEvent.click(await screen.findByRole('button',{name:'取消当前流程'}));
+ await screen.findByText('流程已取消；保留已执行记录，不自动重试。');
+ expect(c.cancel).toHaveBeenCalledWith('flow-cancel-ui');expect(c.start).not.toHaveBeenCalled();
+});
+it('does not claim cancellation if the flow completed before the cancellation request',async()=>{
+ const c=client();c.get=vi.fn(async()=>run('flow-cancel-race','running'));c.cancel=vi.fn(async()=>run('flow-cancel-race','succeeded'));
+ mount(c,'/author/prompts?flowId=flow-cancel-race');fireEvent.click(await screen.findByRole('button',{name:'取消当前流程'}));
+ await screen.findByText(/流程已结束：/);expect(screen.queryByText('流程已取消；保留已执行记录，不自动重试。')).not.toBeInTheDocument();
+});
 it('business stage sidebar folds real internal actions and keeps failed partial detail GET accessible', async () => {
   const c = client(), failed = run('flow-business-failed', 'failed'); failed.steps[15]!.status = 'failed'; failed.steps[15]!.artifactAvailable = false; failed.steps[15]!.outputHash = null; failed.error = { code: 'INVALID_JSON', stepId: failed.steps[15]!.stepId, message: 'raw decode failed' }; c.get = vi.fn(async () => failed); const d = detail(failed.flowId, 15); c.step = vi.fn(async () => ({ ...d, record: failed.steps[15]!, input: { raw: '真实失败原文' }, output: null, outputHash: null }));
   mount(c, '/author/prompts?flowId=flow-business-failed'); fireEvent.click(await screen.findByRole('button', { name: '活动起草' }));
