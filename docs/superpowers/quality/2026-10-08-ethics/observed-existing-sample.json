@@ -1,0 +1,183 @@
+{
+  "source": ".learning-studio/versions/c6d37ff92f5d0f5c8/syl-c7cedb8ca9354b05/v1/snap-9c5c8c45885941a4",
+  "note": "历史二级基础复习样本，与旧一级小节目标不同；仅做问题诊断，不能用于公平模型比较",
+  "payload": {
+    "content": {
+      "activities": [
+        {
+          "id": "v1-act-1",
+          "title": "01. 伦理与职业标准回顾",
+          "kind": "concept",
+          "purpose": "回顾CFA伦理与职业标准的关键概念，包括道德规范、行为准则和伦理决策框架。",
+          "contentBlocks": [
+            {
+              "type": "heading",
+              "blockId": "v1-act-1-b1",
+              "level": 2,
+              "text": "概念讲解"
+            },
+            {
+              "type": "prose",
+              "blockId": "v1-act-1-b2",
+              "paragraphs": [
+                "CFA Institute的伦理与职业标准是CFA课程的核心。道德规范要求候选人在所有专业活动中保持诚信、客观和专业。行为准则包括维护与客户的信任、保持专业胜任能力、以及避免利益冲突。伦理决策框架帮助从业者在面临道德困境时做出正确选择。此外，全球投资业绩标准（GIPS）为投资业绩报告提供了道德基准。"
+              ]
+            },
+            {
+              "type": "heading",
+              "blockId": "v1-act-1-b3",
+              "level": 2,
+              "text": "案例练习"
+            },
+            {
+              "type": "prose",
+              "blockId": "v1-act-1-b4",
+              "paragraphs": [
+                "假设你是一名投资分析师，你的雇主要求你使用未经核实的内部信息来做出投资建议。你会如何应对？考虑CFA道德规范的相关准则。"
+              ]
+            },
+            {
+              "type": "heading",
+              "blockId": "v1-act-1-b5",
+              "level": 2,
+              "text": "课后测试"
+            }
+          ],
+          "questionBindings": [
+            {
+              "bindingId": "v1-act-1-bind-1",
+              "questionId": "v1-q-eth-1",
+              "placement": {
+                "anchorBlockId": "v1-act-1-b5"
+              },
+              "required": true,
+              "order": 0
+            },
+            {
+              "bindingId": "v1-act-1-bind-2",
+              "questionId": "v1-q-eth-2",
+              "placement": {
+                "anchorBlockId": "v1-act-1-b5"
+              },
+              "required": true,
+              "order": 1
+            },
+            {
+              "bindingId": "v1-act-1-bind-3",
+              "questionId": "v1-q-eth-3",
+              "placement": {
+                "anchorBlockId": "v1-act-1-b5"
+              },
+              "required": true,
+              "order": 2
+            }
+          ],
+          "completionRule": {
+            "type": "required-questions-correct"
+          }
+        }
+      ]
+    },
+    "questions": {
+      "questions": [
+        {
+          "type": "single-choice",
+          "id": "v1-q-eth-1",
+          "prompt": "以下哪项最符合CFA道德规范中关于‘专业胜任能力’的要求？",
+          "feedback": {
+            "correct": "正确。专业胜任能力要求持续保持知识和技能。",
+            "incorrect": "不正确。专业胜任能力要求主动保持必要的知识和技能，以提供合格的服务。"
+          },
+          "knowledgePointIds": [
+            "ethics-competence"
+          ],
+          "reviewable": true,
+          "choices": [
+            {
+              "id": "a",
+              "text": "仅在必要时才更新知识"
+            },
+            {
+              "id": "b",
+              "text": "保持必要的知识和技能以提供合格的服务"
+            },
+            {
+              "id": "c",
+              "text": "依赖他人的专业判断"
+            },
+            {
+              "id": "d",
+              "text": "只在考试中展示专业能力"
+            }
+          ],
+          "correctChoiceId": "b"
+        },
+        {
+          "type": "single-choice",
+          "id": "v1-q-eth-2",
+          "prompt": "GIPS的主要目的是什么？",
+          "feedback": {
+            "correct": "正确。GIPS为投资业绩报告提供了道德基准，确保业绩报告的一致性和完整性。",
+            "incorrect": "不正确。GIPS是关于业绩报告的道德标准，不涉及投资方法或回报最大化。"
+          },
+          "knowledgePointIds": [
+            "gips"
+          ],
+          "reviewable": true,
+          "choices": [
+            {
+              "id": "a",
+              "text": "规定投资组合的构建方法"
+            },
+            {
+              "id": "b",
+              "text": "为投资业绩报告提供道德基准"
+            },
+            {
+              "id": "c",
+              "text": "确保投资回报最大化"
+            },
+            {
+              "id": "d",
+              "text": "替代CFA道德规范"
+            }
+          ],
+          "correctChoiceId": "b"
+        },
+        {
+          "type": "single-choice",
+          "id": "v1-q-eth-3",
+          "prompt": "当面临利益冲突时，CFA道德规范要求首先：",
+          "feedback": {
+            "correct": "正确。披露利益冲突是处理冲突的首要步骤。",
+            "incorrect": "不正确。及时、充分地披露利益冲突是CFA道德规范的关键要求。"
+          },
+          "knowledgePointIds": [
+            "conflict-of-interest"
+          ],
+          "reviewable": true,
+          "choices": [
+            {
+              "id": "a",
+              "text": "忽略冲突"
+            },
+            {
+              "id": "b",
+              "text": "披露冲突"
+            },
+            {
+              "id": "c",
+              "text": "寻求法律建议"
+            },
+            {
+              "id": "d",
+              "text": "辞职"
+            }
+          ],
+          "correctChoiceId": "b"
+        }
+      ]
+    },
+    "summaryForNextVersion": "仅抽取历史样本供评审，不是本轮模型生成"
+  }
+}

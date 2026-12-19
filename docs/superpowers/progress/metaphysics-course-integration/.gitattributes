@@ -1,0 +1,4 @@
+*.txt -text
+*.json -text
+*.jsonl -text
+*.png -text

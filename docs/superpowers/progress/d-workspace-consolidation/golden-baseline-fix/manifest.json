@@ -1,0 +1,17 @@
+[
+  {
+    "path": "tests/prompts/prompt-compiler.test.ts",
+    "afterHash": "e8cc43e785475ccf44b8f00161775bff078327bc26211c0eae0e7cd0ed2c84c6",
+    "changed": true
+  },
+  {
+    "path": "tests/prompts/fixtures/committed-original-bundles.json",
+    "afterHash": "406d5f4a27c1e3f2a24d4366e80a3c0b12bc541a59f47a2b74729adc580650ad",
+    "changed": true
+  },
+  {
+    "path": "tests/prompts/fixtures/committed-requests.json",
+    "afterHash": "8a434fce3c3b4adaf5202de946345281fc84c809f46cf45dfad0d3cd27a3c7b8",
+    "changed": false
+  }
+]

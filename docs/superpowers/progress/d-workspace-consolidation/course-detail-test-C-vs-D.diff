@@ -1,0 +1,94 @@
+warning: in the working copy of 'D:/proj/learning_stack/apps/learning-studio/tests/web/course-detail-page.test.tsx', LF will be replaced by CRLF the next time Git touches it
+diff --git a/D:/proj/learning_stack/apps/learning-studio/tests/web/course-detail-page.test.tsx b/C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/tests/web/course-detail-page.test.tsx
+index 6bd02b5..4a921f6 100644
+--- a/D:/proj/learning_stack/apps/learning-studio/tests/web/course-detail-page.test.tsx
++++ b/C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/tests/web/course-detail-page.test.tsx
+@@ -1,6 +1,6 @@
+ // @vitest-environment jsdom
+ import "@testing-library/jest-dom/vitest";
+-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
++import { cleanup, render, screen } from "@testing-library/react";
+ import { MemoryRouter, Route, Routes } from "react-router-dom";
+ import { afterEach, describe, expect, it, vi } from "vitest";
+ import { CourseDetailPage } from "../../src/web/pages/CourseDetailPage.js";
+@@ -53,20 +53,16 @@ describe("CourseDetailPage AI 课程分支（课程总览：版本清单入口
+     expect(screen.getByText("共 3 个版本 · 已完成 1 个 · 已生成 2 个")).toBeInTheDocument();
+ 
+     const v1 = screen.getByRole("link", { name: "估值建模基础" });
+-    expect(v1).toHaveAttribute("href", "/learn/courses/caifull123456789/versions/v1");
+-    // 默认只看已完成（2026-10-12）：v1 留在记录列表；当前可学的 v2 由「继续学习」卡承接；
+-    // 锁定的 v3 整行隐藏。
+-    const v2 = screen.getByRole("link", { name: /案例分析应用/ });
++    expect(v1).toHaveAttribute("href", "/learn/courses/caifull123456789/versions/v1/details");
++    // v1 已完成 → v2 解锁可点击；v3 锁定且参照紧邻前序 v2（链式逐级，不指向第一个未完成）
++    const v2 = screen.getByRole("link", { name: "案例分析应用" });
+     expect(v2).toHaveAttribute("href", "/learn/courses/caifull123456789/versions/v2");
+-    expect(screen.getByText("继续学习")).toBeInTheDocument();
+-    expect(screen.queryByText("完成 v2 后解锁")).not.toBeInTheDocument();
+-    expect(screen.getAllByText("已完成").length).toBeGreaterThan(0);
+-    expect(screen.getByText("已生成 · 可学习")).toBeInTheDocument();
+-
+-    // 切到「全部」：v3 锁定行出现，且参照紧邻前序 v2（链式逐级，不指向第一个未完成）
+-    fireEvent.click(screen.getByRole("button", { name: "全部" }));
+-    expect(await screen.findByText("完成 v2 后解锁")).toBeInTheDocument();
+     expect(screen.queryByRole("link", { name: "闭卷复述巩固" })).not.toBeInTheDocument();
++    expect(screen.getByText("完成 v2 后解锁")).toBeInTheDocument();
++    // 全未完成场景：v2←v1、v3←v2（而非全部指向 v1）
++
++    expect(screen.getByText("已完成")).toBeInTheDocument();
++    expect(screen.getByText("已生成 · 可学习")).toBeInTheDocument();
+   });
+ 
+   it("catalog 与 AI 数据都不可得 → 受控错误", async () => {
+@@ -119,3 +115,51 @@ describe("解锁标签链式参照（2026-09-24 用户报障修复）", () => {
+     expect(screen.getAllByText("完成 v1 后解锁")).toHaveLength(1); // 只有 v2 指向 v1
+   });
+ });
++
++const importedLegacy = { id: "cfa--level-1", title: "CFA Level I", sourcePath: "cfa/level-1", status: "in-progress", currentVersion: "v2", legacyAssets: [], warningCount: 0, versions: [{ id: "v1", title: "Ethics", status: "mastered", legacyAssets: [{ id: "v1-learn", kind: "lesson", label: "v1 HTML" }] }] };
++function importedFetch(statusFailure: false | number = false, noSyllabus = false, runtimeMode = "adaptive-activity") {
++  return vi.fn(async (input: RequestInfo | URL) => {
++    const url = String(input);
++    if (url === "/api/courses/cfa--level-1") return json({ course: importedLegacy, warnings: [] });
++    if (url.endsWith("/syllabus")) return noSyllabus ? json({ code: "NOT_FOUND" }, 404) : json({ title: "Imported CFA", current: { runtimeMode, content: { versionBlueprints: [] } } });
++    if (url.endsWith("/versions")) return statusFailure ? json({ code: "UNAVAILABLE" }, statusFailure) : json({ versions: [
++      { blueprintId: "v1", title: "Ethics", completed: true, hasSnapshot: false },
++      { blueprintId: "v2", title: "Quantitative Methods", completed: false, hasSnapshot: false },
++      ...["v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10"].map(id => ({ blueprintId: id, title: id + " topic", completed: false, hasSnapshot: false }))
++    ] });
++    return json({ code: "NOT_FOUND" }, 404);
++  });
++}
++describe("imported course integrated version overview", () => {
++  afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
++  it("uses full route and preserves legacy access without missing completed AI links", async () => {
++    vi.stubGlobal("fetch", importedFetch()); renderPage("cfa--level-1");
++    expect(await screen.findByRole("heading", { name: "版本路线" })).toBeInTheDocument();
++    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("CFA Level I");
++    expect(screen.getByText(/共 10 个版本 · 已完成 1 个/)).toBeInTheDocument();
++    expect(screen.getByRole("link", { name: "Quantitative Methods" })).toHaveAttribute("href", "/learn/courses/cfa--level-1/versions/v2");
++    expect(screen.queryByRole("link", { name: "v3 topic" })).not.toBeInTheDocument();
++    expect(screen.getByText("完成 v2 后解锁")).toBeInTheDocument();
++    expect(screen.getByRole("link", { name: /打开旧版学习页/ })).toHaveAttribute("href", "/learn/courses/cfa--level-1/legacy/v1-learn");
++    expect(screen.getByRole("link", { name: "Ethics" })).toHaveAttribute("href", "/learn/courses/cfa--level-1/versions/v1/details");
++  });
++  it.each([
++    ["adaptive-activity", /逐 Activity 学习/],
++    ["version-snapshot", /内容在解锁前由系统预生成/]
++  ])("explains the actual %s generation workflow", async (mode, description) => {
++    vi.stubGlobal("fetch", importedFetch(false, false, mode)); renderPage("cfa--level-1");
++    expect(await screen.findByText(description)).toBeInTheDocument();
++  });
++  it("preserves legacy detail without a syllabus", async () => {
++    vi.stubGlobal("fetch", importedFetch(false, true)); renderPage("cfa--level-1");
++    expect(await screen.findByRole("link", { name: /打开旧版学习页/ })).toBeInTheDocument();
++    expect(screen.queryByRole("heading", { name: "版本路线" })).not.toBeInTheDocument();
++  });
++  it.each([503, 404])("reports status failure %i instead of silently reverting to legacy", async (status) => {
++    vi.stubGlobal("fetch", importedFetch(status)); renderPage("cfa--level-1");
++    expect(await screen.findByRole("alert")).toHaveTextContent(/版本状态/);
++    expect(screen.queryByRole("heading", { name: "可学习内容" })).not.toBeInTheDocument();
++    expect(screen.getByRole("link", { name: /打开旧版学习页/ })).toHaveAttribute("href", "/learn/courses/cfa--level-1/legacy/v1-learn");
++    expect(screen.queryByText("已完成")).not.toBeInTheDocument();
++  });
++});

@@ -1,0 +1,6 @@
+src/modules/adaptive/knowledge-point-tag-codec.ts
+src/modules/adaptive/ai-adaptive-generator.ts
+src/modules/adaptive/adaptive-generator.ts
+src/modules/adaptive/adaptive-store.ts
+tests/adaptive/mechanical-knowledge-point-normalization.test.ts
+tests/prompts/mechanical-knowledge-point-flow.test.ts

@@ -1,0 +1,12 @@
+{
+  "count": 7,
+  "nodes": [
+    "course-contract",
+    "course-outline",
+    "activity-plan",
+    "activity-draft",
+    "activity-editor",
+    "activity-draft",
+    "activity-editor"
+  ]
+}

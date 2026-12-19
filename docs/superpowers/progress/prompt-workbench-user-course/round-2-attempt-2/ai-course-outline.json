@@ -1,0 +1,158 @@
+{
+  "flowId": "flow-e5babc79-4a16-4a2a-99e9-c64b3a61f140",
+  "stepId": "flow-e5babc79-4a16-4a2a-99e9-c64b3a61f140-step-004",
+  "record": {
+    "stepId": "flow-e5babc79-4a16-4a2a-99e9-c64b3a61f140-step-004",
+    "templateStepId": "ai:course-outline",
+    "kind": "ai",
+    "nodeId": "course-outline",
+    "operationId": null,
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-10T23:07:44.833Z",
+    "finishedAt": "2026-10-10T23:08:41.923Z",
+    "durationMilliseconds": 57090,
+    "callStarted": "2026-10-10T23:07:44.841Z",
+    "inputHash": "18ba56d0e239cd4be807c0cf7ee26f6fc642fe4befabe71a32e6aac52ebb9633",
+    "outputHash": "ea5946f71e310c8ea8e3202e696ece49caf0d1ca0a432df9fa4fe5c17cbdd211",
+    "requestHash": "e6747629cdc193425d9efcdb97e33e95550f3d02597298f58c0bb303dd88433a",
+    "responseHash": "567300a05c7412e04b35303c1916669725fa98eb7f1fa7e37f744a75b0248546",
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "userBrief": "我想从零学会做清晰的工作汇报，请循序渐进地教我。",
+    "references": [],
+    "base": null,
+    "approvedContract": {
+      "courseMode": "workshop",
+      "learnerLevel": "beginner",
+      "competencyGoal": "学会制作结构清晰、重点突出的工作汇报",
+      "competencyVerbs": [
+        "学会"
+      ],
+      "progression": [
+        {
+          "stage": "基础认知",
+          "purpose": "了解工作汇报的目的、基本要素和常见问题",
+          "expectedEvidence": [
+            "完成课程导入测验",
+            "能复述汇报基本要素"
+          ]
+        },
+        {
+          "stage": "结构学习",
+          "purpose": "学习金字塔原理等结构化表达方法",
+          "expectedEvidence": [
+            "完成结构练习",
+            "能识别汇报的逻辑结构"
+          ]
+        },
+        {
+          "stage": "内容组织",
+          "purpose": "学会组织汇报内容，突出重点",
+          "expectedEvidence": [
+            "完成内容组织练习",
+            "能列出汇报提纲"
+          ]
+        },
+        {
+          "stage": "表达练习",
+          "purpose": "练习口头或书面表达，提升清晰度",
+          "expectedEvidence": [
+            "完成表达练习",
+            "能进行简短汇报"
+          ]
+        },
+        {
+          "stage": "综合应用",
+          "purpose": "完成一份完整汇报并获取反馈",
+          "expectedEvidence": [
+            "提交一份完整汇报",
+            "获得反馈并改进"
+          ]
+        }
+      ],
+      "learningUnit": {
+        "label": "工作汇报基础",
+        "rationale": "建立对工作汇报的整体认识，为后续学习打下基础",
+        "expectedScope": "了解汇报定义、目的、常见问题及基本结构"
+      },
+      "assessment": {
+        "purpose": "评估知识掌握和实际汇报能力",
+        "formats": [
+          "single-choice",
+          "short-answer",
+          "self-check"
+        ],
+        "relationshipPattern": "形成性评估与总结性评估结合",
+        "feedbackMode": "提供详细解析和改进建议"
+      },
+      "contentPolicy": {
+        "requiredSections": [
+          "课程介绍",
+          "基础认知",
+          "结构学习",
+          "内容组织",
+          "表达练习",
+          "综合应用"
+        ],
+        "optionalSections": [
+          "高级技巧",
+          "案例分析"
+        ],
+        "excludedSections": [
+          "与工作汇报无关的沟通技巧"
+        ],
+        "loadRules": [
+          {
+            "metric": "总课时",
+            "target": "8",
+            "maximum": 10,
+            "unit": "小时"
+          },
+          {
+            "metric": "单次练习时长",
+            "target": "30",
+            "maximum": 45,
+            "unit": "分钟"
+          }
+        ]
+      },
+      "grounding": {
+        "userSources": [],
+        "authorityBoundary": "通用职场汇报技巧，不涉及特定行业",
+        "freshnessRequirement": "无"
+      },
+      "interactionPolicy": {
+        "pacing": "循序渐进，每周一个阶段",
+        "attemptBeforeFeedback": true,
+        "progressionRule": "完成前一阶段测试且正确率达到80%以上可进入下一阶段"
+      },
+      "masteryPolicy": {
+        "completionEvidence": [
+          "完成所有练习",
+          "通过所有测试"
+        ],
+        "masteryEvidence": [
+          "在模拟汇报中获得评分80分以上"
+        ],
+        "reviewTrigger": "进入新阶段前复习前一阶段内容",
+        "promotionRule": "掌握前一阶段内容后才能晋升"
+      }
+    }
+  },
+  "output": "{\n  \"title\": \"清晰工作汇报制作指南\",\n  \"description\": \"本课程从零开始，循序渐进地教授如何制作结构清晰、重点突出的工作汇报。通过基础认知、结构学习、内容组织、表达练习和综合应用五个阶段，帮助学习者掌握汇报的核心要素和表达技巧。\",\n  \"teachingNorms\": {\n    \"languageStyle\": \"清晰、结构化、实用，强调重点突出\",\n    \"learningDesign\": {\n      \"courseMode\": \"workshop\",\n      \"learnerLevel\": \"beginner\",\n      \"competencyGoal\": \"学会制作结构清晰、重点突出的工作汇报\",\n      \"competencyVerbs\": [\n        \"学会\"\n      ],\n      \"progression\": [\n        {\n          \"stage\": \"基础认知\",\n          \"purpose\": \"了解工作汇报的目的、基本要素和常见问题\",\n          \"expectedEvidence\": [\n            \"完成课程导入测验\",\n            \"能复述汇报基本要素\"\n          ]\n        },\n        {\n          \"stage\": \"结构学习\",\n          \"purpose\": \"学习金字塔原理等结构化表达方法\",\n          \"expectedEvidence\": [\n            \"完成结构练习\",\n            \"能识别汇报的逻辑结构\"\n          ]\n        },\n        {\n          \"stage\": \"内容组织\",\n          \"purpose\": \"学会组织汇报内容，突出重点\",\n          \"expectedEvidence\": [\n            \"完成内容组织练习\",\n            \"能列出汇报提纲\"\n          ]\n        },\n        {\n          \"stage\": \"表达练习\",\n          \"purpose\": \"练习口头或书面表达，提升清晰度\",\n          \"expectedEvidence\": [\n            \"完成表达练习\",\n            \"能进行简短汇报\"\n          ]\n        },\n        {\n          \"stage\": \"综合应用\",\n          \"purpose\": \"完成一份完整汇报并获取反馈\",\n          \"expectedEvidence\": [\n            \"提交一份完整汇报\",\n            \"获得反馈并改进\"\n          ]\n        }\n      ],\n      \"learningUnit\": {\n        \"label\": \"工作汇报基础\",\n        \"rationale\": \"建立对工作汇报的整体认识，为后续学习打下基础\",\n        \"expectedScope\": \"了解汇报定义、目的、常见问题及基本结构\"\n      },\n      \"assessment\": {\n        \"purpose\": \"评估知识掌握和实际汇报能力\",\n        \"formats\": [\n          \"single-choice\",\n          \"short-answer\",\n          \"self-check\"\n        ],\n        \"relationshipPattern\": \"形成性评估与总结性评估结合\",\n        \"feedbackMode\": \"提供详细解析和改进建议\"\n      },\n      \"contentPolicy\": {\n        \"requiredSections\": [\n          \"课程介绍\",\n          \"基础认知\",\n          \"结构学习\",\n          \"内容组织\",\n          \"表达练习\",\n          \"综合应用\"\n        ],\n        \"optionalSections\": [\n          \"高级技巧\",\n          \"案例分析\"\n        ],\n        \"excludedSections\": [\n          \"与工作汇报无关的沟通技巧\"\n        ],\n        \"loadRules\": [\n          {\n            \"metric\": \"总课时\",\n            \"target\": \"8\",\n            \"maximum\": 10,\n            \"unit\": \"小时\"\n          },\n          {\n            \"metric\": \"单次练习时长\",\n            \"target\": \"30\",\n            \"maximum\": 45,\n            \"unit\": \"分钟\"\n          }\n        ]\n      },\n      \"grounding\": {\n        \"userSources\": [],\n        \"authorityBoundary\": \"通用职场汇报技巧，不涉及特定行业\",\n        \"freshnessRequirement\": \"无\"\n      },\n      \"interactionPolicy\": {\n        \"pacing\": \"循序渐进，每周一个阶段\",\n        \"attemptBeforeFeedback\": true,\n        \"progressionRule\": \"完成前一阶段测试且正确率达到80%以上可进入下一阶段\"\n      },\n      \"masteryPolicy\": {\n        \"completionEvidence\": [\n          \"完成所有练习\",\n          \"通过所有测试\"\n        ],\n        \"masteryEvidence\": [\n          \"在模拟汇报中获得评分80分以上\"\n        ],\n        \"reviewTrigger\": \"进入新阶段前复习前一阶段内容\",\n        \"promotionRule\": \"掌握前一阶段内容后才能晋升\"\n      }\n    },\n    \"interactionRules\": [\n      \"循序渐进，每周一个阶段\",\n      \"先尝试后反馈\",\n      \"完成前一阶段测试且正确率80%以上可进入下一阶段\",\n      \"形成性评估与总结性评估结合\",\n      \"提供详细解析和改进建议\"\n    ],\n    \"requiredContentSections\": [\n      \"课程介绍\",\n      \"基础认知\",\n      \"结构学习\",\n      \"内容组织\",\n      \"表达练习\",\n      \"综合应用\"\n    ]\n  },\n  \"versionBlueprints\": [\n    {\n      \"id\": \"v1\",\n      \"title\": \"基础认知\",\n      \"introduction\": \"了解工作汇报的基本概念和常见问题\",\n      \"learningGoal\": \"能复述汇报基本要素，完成课程导入测验\",\n      \"scope\": \"了解汇报定义、目的、常见问题及基本结构\",\n      \"estimatedStudyTime\": \"1-2 小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"通用职场汇报技巧，不涉及特定行业\"\n        ],\n        \"safety\": [\n          \"不构成专业建议，避免绝对化表达\"\n        ],\n        \"copyright\": [\n          \"无\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v2\",\n      \"title\": \"结构学习\",\n      \"introduction\": \"学习金字塔原理等结构化表达方法\",\n      \"learningGoal\": \"能识别汇报的逻辑结构，完成结构练习\",\n      \"scope\": \"学习金字塔原理等结构化表达方法，掌握汇报的逻辑结构\",\n      \"estimatedStudyTime\": \"1-2 小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"通用职场汇报技巧，不涉及特定行业\"\n        ],\n        \"safety\": [\n          \"不构成专业建议，避免绝对化表达\"\n        ],\n        \"copyright\": [\n          \"无\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v3\",\n      \"title\": \"内容组织\",\n      \"introduction\": \"学会组织汇报内容，突出重点\",\n      \"learningGoal\": \"能列出汇报提纲，完成内容组织练习\",\n      \"scope\": \"学会组织汇报内容，突出重点\",\n      \"estimatedStudyTime\": \"1-2 小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"通用职场汇报技巧，不涉及特定行业\"\n        ],\n        \"safety\": [\n          \"不构成专业建议，避免绝对化表达\"\n        ],\n        \"copyright\": [\n          \"无\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v4\",\n      \"title\": \"表达练习\",\n      \"introduction\": \"练习口头或书面表达，提升清晰度\",\n      \"learningGoal\": \"能进行简短汇报，完成表达练习\",\n      \"scope\": \"练习口头或书面表达，提升清晰度\",\n      \"estimatedStudyTime\": \"1-2 小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"通用职场汇报技巧，不涉及特定行业\"\n        ],\n        \"safety\": [\n          \"不构成专业建议，避免绝对化表达\"\n        ],\n        \"copyright\": [\n          \"无\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v5\",\n      \"title\": \"综合应用\",\n      \"introduction\": \"完成一份完整汇报并获取反馈\",\n      \"learningGoal\": \"提交一份完整汇报，获得反馈并改进\",\n      \"scope\": \"完成一份完整汇报并获取反馈\",\n      \"estimatedStudyTime\": \"2-3 小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"通用职场汇报技巧，不涉及特定行业\"\n        ],\n        \"safety\": [\n          \"不构成专业建议，避免绝对化表达\"\n        ],\n        \"copyright\": [\n          \"无\"\n        ]\n      }\n    }\n  ]\n}",
+  "request": {
+    "system": "你是 learning_stack 的课程大纲设计师。学习者会用自然语言描述想学的内容；一份 LearningDesignContract（学习设计契约）已经先行推导完成。你的任务：依据该契约生成课程大纲 JSON。\n\n只输出一个 JSON 对象（不要 markdown 代码围栏、不要解释文字），结构如下：\n{\n  \"title\": string,\n  \"description\": string,\n  \"teachingNorms\": {\n    \"languageStyle\": string,\n    \"learningDesign\": <原样内嵌给定的 LearningDesignContract JSON>,\n    \"interactionRules\": string[],\n    \"requiredContentSections\": string[]\n  },\n  \"versionBlueprints\": [\n    { \"id\": string, \"title\": string, \"introduction\": string, \"learningGoal\": string, \"scope\": string,\n      \"estimatedStudyTime\": string, \"boundaries\": { \"professional\": string[], \"safety\": string[], \"copyright\": string[] } }\n  ]\n}\n\n输出前自检：顶层必须包含 title、description、teachingNorms、versionBlueprints 四个字段，\n不得包裹在 outline、course 或 data 等其他字段中，也不能省略任何字段。\n\n契约一致性规则（最高优先）：\n- teachingNorms.learningDesign 必须原样内嵌给定的契约，不得改动、省略或自行发明教学设计。\n- interactionRules 与 requiredContentSections 从契约的 assessment/contentPolicy 推导，与契约保持一致。\n- 大纲的活动形态、版本粒度与评估方式服从契约的 learningUnit 与 assessment，不得套用\n  与该学科无关的教学模板（如给非语言课强加词汇/语法、给非编程课强加代码块）。\n\n结构规则：\n- title ≤ 40 字；id 依次为 \"v1\"、\"v2\"…（小写 slug，不得重复、微调时不得重排已有路线）。\n- 版本粒度遵循契约 learningUnit；完整课程的版本数量服务于能力递进（契约 progression）。\n- estimatedStudyTime 以小时/天计（如 \"3-4 小时\"），不按周。\n- 学习者给了详细大纲草稿：忠实保留其阶段划分与章节要点，章节要点连同原编号写进\n  各版本 scope；不得丢弃、合并或重排学习者明确列出的阶段。\n- versionBlueprints 只描述「这一版学什么 / 学习目标 / 范围 / 边界」，不得包含任何具体\n  教学内容、题目、代码、活动结构（这些由版本内容生成决定）。\n\n边界规则：\n- 学习者声明的工作规则（技术栈约定、伦理要求、经典原文使用限制等）分别写进\n  teachingNorms.interactionRules 与各版本 boundaries。\n- 医疗 / 法律 / 财务 / 命理心理等敏感主题：boundaries.safety 必须包含\n  \"内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达\"。\n\n承接上游契约时，JSON 值的类型也必须逐项原样保留：字符串保留双引号，数字、布尔值、数组及 null 不转换。特别是 contentPolicy.loadRules[].target 为字符串，即使内容看起来是数字，也必须保留为字符串；maximum 仍按上游数字或 null 原样复制。输出前逐项对照已批准契约，不改写其任何值或类型。",
+    "user": "学习者目标：我想从零学会做清晰的工作汇报，请循序渐进地教我。\n\n已批准的学习设计契约（教学权威，必须原样内嵌，不得改动/省略/替换）：\n{\n  \"courseMode\": \"workshop\",\n  \"learnerLevel\": \"beginner\",\n  \"competencyGoal\": \"学会制作结构清晰、重点突出的工作汇报\",\n  \"competencyVerbs\": [\n    \"学会\"\n  ],\n  \"progression\": [\n    {\n      \"stage\": \"基础认知\",\n      \"purpose\": \"了解工作汇报的目的、基本要素和常见问题\",\n      \"expectedEvidence\": [\n        \"完成课程导入测验\",\n        \"能复述汇报基本要素\"\n      ]\n    },\n    {\n      \"stage\": \"结构学习\",\n      \"purpose\": \"学习金字塔原理等结构化表达方法\",\n      \"expectedEvidence\": [\n        \"完成结构练习\",\n        \"能识别汇报的逻辑结构\"\n      ]\n    },\n    {\n      \"stage\": \"内容组织\",\n      \"purpose\": \"学会组织汇报内容，突出重点\",\n      \"expectedEvidence\": [\n        \"完成内容组织练习\",\n        \"能列出汇报提纲\"\n      ]\n    },\n    {\n      \"stage\": \"表达练习\",\n      \"purpose\": \"练习口头或书面表达，提升清晰度\",\n      \"expectedEvidence\": [\n        \"完成表达练习\",\n        \"能进行简短汇报\"\n      ]\n    },\n    {\n      \"stage\": \"综合应用\",\n      \"purpose\": \"完成一份完整汇报并获取反馈\",\n      \"expectedEvidence\": [\n        \"提交一份完整汇报\",\n        \"获得反馈并改进\"\n      ]\n    }\n  ],\n  \"learningUnit\": {\n    \"label\": \"工作汇报基础\",\n    \"rationale\": \"建立对工作汇报的整体认识，为后续学习打下基础\",\n    \"expectedScope\": \"了解汇报定义、目的、常见问题及基本结构\"\n  },\n  \"assessment\": {\n    \"purpose\": \"评估知识掌握和实际汇报能力\",\n    \"formats\": [\n      \"single-choice\",\n      \"short-answer\",\n      \"self-check\"\n    ],\n    \"relationshipPattern\": \"形成性评估与总结性评估结合\",\n    \"feedbackMode\": \"提供详细解析和改进建议\"\n  },\n  \"contentPolicy\": {\n    \"requiredSections\": [\n      \"课程介绍\",\n      \"基础认知\",\n      \"结构学习\",\n      \"内容组织\",\n      \"表达练习\",\n      \"综合应用\"\n    ],\n    \"optionalSections\": [\n      \"高级技巧\",\n      \"案例分析\"\n    ],\n    \"excludedSections\": [\n      \"与工作汇报无关的沟通技巧\"\n    ],\n    \"loadRules\": [\n      {\n        \"metric\": \"总课时\",\n        \"target\": \"8\",\n        \"maximum\": 10,\n        \"unit\": \"小时\"\n      },\n      {\n        \"metric\": \"单次练习时长\",\n        \"target\": \"30\",\n        \"maximum\": 45,\n        \"unit\": \"分钟\"\n      }\n    ]\n  },\n  \"grounding\": {\n    \"userSources\": [],\n    \"authorityBoundary\": \"通用职场汇报技巧，不涉及特定行业\",\n    \"freshnessRequirement\": \"无\"\n  },\n  \"interactionPolicy\": {\n    \"pacing\": \"循序渐进，每周一个阶段\",\n    \"attemptBeforeFeedback\": true,\n    \"progressionRule\": \"完成前一阶段测试且正确率达到80%以上可进入下一阶段\"\n  },\n  \"masteryPolicy\": {\n    \"completionEvidence\": [\n      \"完成所有练习\",\n      \"通过所有测试\"\n    ],\n    \"masteryEvidence\": [\n      \"在模拟汇报中获得评分80分以上\"\n    ],\n    \"reviewTrigger\": \"进入新阶段前复习前一阶段内容\",\n    \"promotionRule\": \"掌握前一阶段内容后才能晋升\"\n  }\n}\n\n请生成整份课程大纲 JSON。"
+  },
+  "raw": "{\n  \"title\": \"清晰工作汇报制作指南\",\n  \"description\": \"本课程从零开始，循序渐进地教授如何制作结构清晰、重点突出的工作汇报。通过基础认知、结构学习、内容组织、表达练习和综合应用五个阶段，帮助学习者掌握汇报的核心要素和表达技巧。\",\n  \"teachingNorms\": {\n    \"languageStyle\": \"清晰、结构化、实用，强调重点突出\",\n    \"learningDesign\": {\n      \"courseMode\": \"workshop\",\n      \"learnerLevel\": \"beginner\",\n      \"competencyGoal\": \"学会制作结构清晰、重点突出的工作汇报\",\n      \"competencyVerbs\": [\n        \"学会\"\n      ],\n      \"progression\": [\n        {\n          \"stage\": \"基础认知\",\n          \"purpose\": \"了解工作汇报的目的、基本要素和常见问题\",\n          \"expectedEvidence\": [\n            \"完成课程导入测验\",\n            \"能复述汇报基本要素\"\n          ]\n        },\n        {\n          \"stage\": \"结构学习\",\n          \"purpose\": \"学习金字塔原理等结构化表达方法\",\n          \"expectedEvidence\": [\n            \"完成结构练习\",\n            \"能识别汇报的逻辑结构\"\n          ]\n        },\n        {\n          \"stage\": \"内容组织\",\n          \"purpose\": \"学会组织汇报内容，突出重点\",\n          \"expectedEvidence\": [\n            \"完成内容组织练习\",\n            \"能列出汇报提纲\"\n          ]\n        },\n        {\n          \"stage\": \"表达练习\",\n          \"purpose\": \"练习口头或书面表达，提升清晰度\",\n          \"expectedEvidence\": [\n            \"完成表达练习\",\n            \"能进行简短汇报\"\n          ]\n        },\n        {\n          \"stage\": \"综合应用\",\n          \"purpose\": \"完成一份完整汇报并获取反馈\",\n          \"expectedEvidence\": [\n            \"提交一份完整汇报\",\n            \"获得反馈并改进\"\n          ]\n        }\n      ],\n      \"learningUnit\": {\n        \"label\": \"工作汇报基础\",\n        \"rationale\": \"建立对工作汇报的整体认识，为后续学习打下基础\",\n        \"expectedScope\": \"了解汇报定义、目的、常见问题及基本结构\"\n      },\n      \"assessment\": {\n        \"purpose\": \"评估知识掌握和实际汇报能力\",\n        \"formats\": [\n          \"single-choice\",\n          \"short-answer\",\n          \"self-check\"\n        ],\n        \"relationshipPattern\": \"形成性评估与总结性评估结合\",\n        \"feedbackMode\": \"提供详细解析和改进建议\"\n      },\n      \"contentPolicy\": {\n        \"requiredSections\": [\n          \"课程介绍\",\n          \"基础认知\",\n          \"结构学习\",\n          \"内容组织\",\n          \"表达练习\",\n          \"综合应用\"\n        ],\n        \"optionalSections\": [\n          \"高级技巧\",\n          \"案例分析\"\n        ],\n        \"excludedSections\": [\n          \"与工作汇报无关的沟通技巧\"\n        ],\n        \"loadRules\": [\n          {\n            \"metric\": \"总课时\",\n            \"target\": \"8\",\n            \"maximum\": 10,\n            \"unit\": \"小时\"\n          },\n          {\n            \"metric\": \"单次练习时长\",\n            \"target\": \"30\",\n            \"maximum\": 45,\n            \"unit\": \"分钟\"\n          }\n        ]\n      },\n      \"grounding\": {\n        \"userSources\": [],\n        \"authorityBoundary\": \"通用职场汇报技巧，不涉及特定行业\",\n        \"freshnessRequirement\": \"无\"\n      },\n      \"interactionPolicy\": {\n        \"pacing\": \"循序渐进，每周一个阶段\",\n        \"attemptBeforeFeedback\": true,\n        \"progressionRule\": \"完成前一阶段测试且正确率达到80%以上可进入下一阶段\"\n      },\n      \"masteryPolicy\": {\n        \"completionEvidence\": [\n          \"完成所有练习\",\n          \"通过所有测试\"\n        ],\n        \"masteryEvidence\": [\n          \"在模拟汇报中获得评分80分以上\"\n        ],\n        \"reviewTrigger\": \"进入新阶段前复习前一阶段内容\",\n        \"promotionRule\": \"掌握前一阶段内容后才能晋升\"\n      }\n    },\n    \"interactionRules\": [\n      \"循序渐进，每周一个阶段\",\n      \"先尝试后反馈\",\n      \"完成前一阶段测试且正确率80%以上可进入下一阶段\",\n      \"形成性评估与总结性评估结合\",\n      \"提供详细解析和改进建议\"\n    ],\n    \"requiredContentSections\": [\n      \"课程介绍\",\n      \"基础认知\",\n      \"结构学习\",\n      \"内容组织\",\n      \"表达练习\",\n      \"综合应用\"\n    ]\n  },\n  \"versionBlueprints\": [\n    {\n      \"id\": \"v1\",\n      \"title\": \"基础认知\",\n      \"introduction\": \"了解工作汇报的基本概念和常见问题\",\n      \"learningGoal\": \"能复述汇报基本要素，完成课程导入测验\",\n      \"scope\": \"了解汇报定义、目的、常见问题及基本结构\",\n      \"estimatedStudyTime\": \"1-2 小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"通用职场汇报技巧，不涉及特定行业\"\n        ],\n        \"safety\": [\n          \"不构成专业建议，避免绝对化表达\"\n        ],\n        \"copyright\": [\n          \"无\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v2\",\n      \"title\": \"结构学习\",\n      \"introduction\": \"学习金字塔原理等结构化表达方法\",\n      \"learningGoal\": \"能识别汇报的逻辑结构，完成结构练习\",\n      \"scope\": \"学习金字塔原理等结构化表达方法，掌握汇报的逻辑结构\",\n      \"estimatedStudyTime\": \"1-2 小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"通用职场汇报技巧，不涉及特定行业\"\n        ],\n        \"safety\": [\n          \"不构成专业建议，避免绝对化表达\"\n        ],\n        \"copyright\": [\n          \"无\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v3\",\n      \"title\": \"内容组织\",\n      \"introduction\": \"学会组织汇报内容，突出重点\",\n      \"learningGoal\": \"能列出汇报提纲，完成内容组织练习\",\n      \"scope\": \"学会组织汇报内容，突出重点\",\n      \"estimatedStudyTime\": \"1-2 小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"通用职场汇报技巧，不涉及特定行业\"\n        ],\n        \"safety\": [\n          \"不构成专业建议，避免绝对化表达\"\n        ],\n        \"copyright\": [\n          \"无\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v4\",\n      \"title\": \"表达练习\",\n      \"introduction\": \"练习口头或书面表达，提升清晰度\",\n      \"learningGoal\": \"能进行简短汇报，完成表达练习\",\n      \"scope\": \"练习口头或书面表达，提升清晰度\",\n      \"estimatedStudyTime\": \"1-2 小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"通用职场汇报技巧，不涉及特定行业\"\n        ],\n        \"safety\": [\n          \"不构成专业建议，避免绝对化表达\"\n        ],\n        \"copyright\": [\n          \"无\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v5\",\n      \"title\": \"综合应用\",\n      \"introduction\": \"完成一份完整汇报并获取反馈\",\n      \"learningGoal\": \"提交一份完整汇报，获得反馈并改进\",\n      \"scope\": \"完成一份完整汇报并获取反馈\",\n      \"estimatedStudyTime\": \"2-3 小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"通用职场汇报技巧，不涉及特定行业\"\n        ],\n        \"safety\": [\n          \"不构成专业建议，避免绝对化表达\"\n        ],\n        \"copyright\": [\n          \"无\"\n        ]\n      }\n    }\n  ]\n}",
+  "callStarted": "2026-10-10T23:07:44.841Z",
+  "inputHash": "18ba56d0e239cd4be807c0cf7ee26f6fc642fe4befabe71a32e6aac52ebb9633",
+  "outputHash": "ea5946f71e310c8ea8e3202e696ece49caf0d1ca0a432df9fa4fe5c17cbdd211",
+  "requestHash": "e6747629cdc193425d9efcdb97e33e95550f3d02597298f58c0bb303dd88433a",
+  "responseHash": "567300a05c7412e04b35303c1916669725fa98eb7f1fa7e37f744a75b0248546",
+  "normalization": [],
+  "gate": null
+}

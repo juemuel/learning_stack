@@ -1,0 +1,76 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/adaptive/adaptive-assessment-review.test.ts (36 tests | 2 failed) 1587ms
+   × retry feedback directs cause questions to a review location without giving their answer (symbolic=true) 60ms
+   × retry feedback directs cause questions to a review location without giving their answer (symbolic=false) 44ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > retry feedback directs cause questions to a review location without giving their answer (symbolic=true)
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > retry feedback directs cause questions to a review location without giving their answer (symbolic=false)
+AssertionError: expected 'Generate only the current slot of a f…' to contain '原因解释single-choice的错误反馈'
+
+- Expected
++ Received
+
+- 原因解释single-choice的错误反馈
++ Generate only the current slot of a frozen teaching plan.
++ 遵守批准的teachingNorms.languageStyle、课程语言与专业受众；以下生活化表达要求不覆盖已批准的语言、水平与教学风格，在这些约束内自然讲清内容。教学正文、题干、选项和反馈都像老师面对面讲解：先说清学习者眼前要做什么，再带着问题解释为什么。生活情境参与推理，情境中的任务、条件、选择与后果应帮助理解当前目标，而不只是开头装饰；说清人物为什么需要这次计算或判断，给一个具体用途或待做决定，让结果帮助完成任务，不能只给抽象公式加人名或生活名词；不硬套故事，不编花哨角色，不为生动而过度幼稚。用自然、具体的短句直问，减少教材腔，不机械套用‘关于……以下正确的是……’；题干直接请学习者判断、计算、比较或解释眼前的问题。第一次出现的术语在当下语境中自然解释，再沿用准确术语，不能只换成含糊口语。口语因果仍须明确哪个对象、哪个时点的量改变，哪些条件和目标固定；涉及现值比较时，未来目标固定与今天需要的初始金额要区分，不能把固定的未来目标金额说成变少。选项简洁、平行、语义明确，错误选项仍须对应题内真实误区；反馈像老师指出应回看的具体条件或步骤，正确反馈解释依据，错误反馈给可执行提示但不能泄露答案，不逐项点名排除错误选项、暗示正确项位置或复述正确选项来提示唯一答案。亲切表达不删必要时点、风险与可兑现条件、计息口径、单位、精度及专业边界；不得用故事补造题外前提或弱化精确含义。不改变题型、评分规则或冻结coverage，不改身份与必需章节标题，不删完整推理、实际检测或必要条件。
++ 交付前逐项检查实际payload而非只声明已核对：activity.id逐字等于slot.slotId；blockId、bindingId、question.id逐字使用outputRequirements.idPrefix，所有引用一致；所有稳定ID包括knowledgePointIds中的每个ID和choice.id只能用1至128字符的ASCII，匹配^[A-Za-z0-9][A-Za-z0-9._:-]*$，中文术语放在正文和题目文本，不放ID。逐项复核题内所比较的时点、固定量与变化量，使正文、正确选项、正确反馈和小结所说的因果对象与计算一致；未来目标固定时不能改说目标变少。错误反馈提供回看步骤，不逐项点名排除候选项、不暗示正确项位置、不复述唯一正确选项。evidenceState为unknown时，正文、summary块和teachingSummary都保持掌握情况未知而非已掌握，不把生成教学内容描述为学习者已经学会。冻结专业和安全边界必须出现在实际正文或适用小结，不能只写在purpose或teachingSummary；若冻结范围要求不构成投资建议，就在正文明确这是给定条件下的教学计算、不构成投资建议，仍保留所有具体比较前提。以上检查不增加字段、不改题型、评分、冻结coverage或已发布内容。
++ Output exactly JSON:
++ { "activity": Activity, "questions": Question[], "coveredGoals": string[], "teachingSummary": string }.
++ Activity.id equals slot.slotId; coveredGoals must copy slot.requiredCoverage verbatim, never substitute slot.goal or paraphrase it. Do not generate later activity bodies. Teach every concrete requirement in slot.goal together with slot.requiredCoverage, allocated requiredSections and the relevant current-slot contract purposes and expectedEvidence, within blueprint scope and boundaries. Every slot.requiredCoverage entry is a complete local teaching or assessment obligation, including literal allocated contract purposes and expectedEvidence. Carry out each concrete condition instead of reducing it to a generic label. A coverage label does not replace a more specific condition in the frozen goal; coveredGoals still copies only slot.requiredCoverage verbatim. Respect remainingLoadBudget: it is the consumable budget for this slot after reserving at least one content block for each later required slot. Duplicate rules use the strictest finite maximum. Use unique block/binding/question IDs within this run.
++ Build a complete teaching segment appropriate to its goal. Only when the current goal or actual evidence involves arithmetic, apply the following numerical requirements to those relevant portions: start with a concrete decision or situation and its intuitive meaning, then the rule/formula, a parameter table with symbol, meaning, value and unit where applicable, a self-contained worked example with every intermediate substitution and its economic/practical interpretation appropriate to the actual domain, then independent transfer checks and a compact summary. For conceptual or symbolic goals, start with a concrete story and question, explain relationships and rules in a relationship/structure table, give a complete stepwise classification or encoding example, then an executable small experiment changing a symbol, order or scenario with observable consequences, independent transfer checks in a new unsolved scenario, and a compact summary. For symbolic teaching, actually introduce fictional people with a concrete task and encoding or relationship problem before definitions. Explicitly bridge relevant rules from previousSummaries or labelled legacy-summary background in learningDesign.grounding.userSources, preserving provenance; these are historical background, never current answers or mastery. Relationship transfer must use a new unsolved symbol pair or combination and self-contained context distinct from worked examples and experiments, requiring rule application rather than table lookup alone. Experiments specify the initial setup, one manipulation, executable observation and comparison of changed and unchanged classifications or relationships. Every relationship question must specify the compared objects and direction, or explicitly restrict comparison to adjacent directed edges in a given order. Independently enumerate all requested relationship edges and verify every alternative against each specified edge. Do not ask for one exclusive relationship of an entire set when different pairs can have different relationships; repair missing scope in the prompt before rechecking the accepted answer and all distractors. Classification, symbolic relation and analogy alone cannot establish strength, real effects or fortune; state sufficient contextual premises and applicable rules if such judgments are in scope, otherwise limit conclusions to observable encoding or relation changes. All short-answer format instructions use words or placeholders only, never an actual accepted number, fixed token or encoding example. Do not invent financial formulas, units or personal predictions to fill the format. Domain-specific numerical checks apply only to the expressions and processes actually involved, not to unrelated goals. Use headings to structure these teaching panels and include allocated requiredSections names verbatim. When actual numerical processes are involved, they need a stepwise table showing evolving inputs and outputs; explain why a tempting alternative fails by comparing actual values, and include a small parameter-change experiment when within scope. Do not replace explanation by a wall of definitions or formulas. In numerical transfer checks use different numeric inputs from the fully solved examples; conceptual checks use different unsolved symbols, combinations or scenarios; never solve the same checkpoint in prose, tables, summaries or callouts. For explanation or causal reasoning use single-choice with plausible misconception distractors rather than required exact-match free text; short-answer is for objective numeric or fixed-token answers only. Correct feedback explains the computation and meaning for numerical questions, or the classification, relationship and reasoning for conceptual questions; incorrect feedback names the reasoning to revisit without disclosing the final answer. Use one mathematical expression per formula block, with valid JSON-escaped LaTeX; no literal backslash-n separators or multiple equations in one field. Put display mathematics in formula blocks, not LaTeX commands in ordinary prose/table/feedback text; ordinary text uses readable arithmetic. All 16 block types and 5 question types use the following exact vocabulary:
++ Activity = { "id": string, "title": string, "kind": string, "purpose": string,
++   "contentBlocks": ContentBlock[], "questionBindings": QuestionBinding[],
++   "completionRule": { "type": "required-questions-correct" } | { "type": "content-read" } | { "type": "review-checkpoint" } }
++
++ ContentBlock 的 "type" 只允许以下 16 个值之一，且各类型的字段必须严格一致（不要发明新类型、不要增删字段）：
++ - "heading": { "type", "blockId", "level": 1-3 的整数, "text": string }
++ - "prose": { "type", "blockId", "paragraphs": string[] }
++ - "list": { "type", "blockId", "ordered": boolean, "items": string[] }
++ - "table": { "type", "blockId", "headers": string[], "rows": string[][] }
++ - "callout": { "type", "blockId", "tone": "info"|"warning"|"tip", "text": string }
++ - "quote": { "type", "blockId", "text": string, "source"?: string }
++ - "code": { "type", "blockId", "language": string, "code": string }
++ - "formula": { "type", "blockId", "latex": string }
++ - "image": { "type", "blockId", "assetRef": string, "alt": string }
++ - "summary": { "type", "blockId", "points": string[] }
++ - "divider": { "type", "blockId" }
++ - "vocabulary-grid": { "type", "blockId", "entries": [{ "term": string, "reading"?: string, "meaning": string }] }
++ - "kana-grid": { "type", "blockId", "cells": [{ "kana": string, "romaji": string }] }
++ - "grammar-pattern": { "type", "blockId", "pattern": string, "explanation": string, "examples": string[] }
++ - "dialogue-table": { "type", "blockId", "lines": [{ "speaker": string, "text": string }] }
++ - "reading-passage": { "type", "blockId", "title"?: string, "paragraphs": string[] }
++
++ QuestionBinding 必须恰好包含这四个字段（缺一不可）：
++ { "bindingId": string, "questionId": string, "placement": "activity-end" | { "anchorBlockId": string }, "required": boolean, "order": 0 起的整数 }
++
++ Question 的公共字段（所有题型必填）：{ "id", "prompt", "feedback": { "correct": string, "incorrect": string }, "knowledgePointIds": string[], "reviewable": boolean }，
++ 按 "type" 分五种（字段同样严格一致）：
++ - "single-choice": 公共字段 + { "choices": [{ "id", "text" }, ...至少 2 项], "correctChoiceId": string（必须是 choices 中某个 id） }
++ - "multiple-choice": 公共字段 + { "choices": [...], "correctChoiceIds": string[]（都须在 choices 中） }
++ - "short-answer": 公共字段 + { "accepted": { "normalize": "trim"|"trim-lower"|"none", "values": string[] }, "aiEnhanceFeedback": boolean }
++ - "self-check": 公共字段 + { "rubric": string[] }
++ - "recall-prompt": 公共字段 + { "hints": string[] }
++
++
++ Required bindings only reference local single-choice, multiple-choice or short-answer questions and require required-questions-correct. Read-only activities may have no questions. Never reveal grading payload in content, prompts or extra fields. All question scenarios are self-contained; verify arithmetic and derivations. accepted.values must contain complete legal answers, never bare keywords for explanatory competence. Prefer choice questions for explanation. Required adaptive short-answer always sets aiEnhanceFeedback:false; no AI upgrading of grades. Each evidence.question contains the immutable source question prompt/type and choice IDs with text. Interpret evidence.answer using those choices, not an unexplained ID. Use both incorrect and correct actual attempts and feedback for contextual repair without omitting the next goal. When an error is followed by a correct attempt, quote the actual answer or selected choice text and show a correct contrasting calculation only for an actual numerical error; for conceptual errors contrast the relevant rules and relationships before bridging to the new goal. Attribute a mistaken operation only when the chosen text or written answer explicitly states it and its computed result agrees with the recorded answer. Numeric-only errors and generic feedback do not establish which operation the learner used; feedback is a checking suggestion, not causal evidence. Do not pretend a corrected attempt erases the earlier error or proves durable mastery. On an all-correct path acknowledge only the demonstrated evidence, bridge concisely, and keep the full new teaching goal without repeating unnecessary remediation. Unknown evidence means unknown mastery; reading proves only reading. Retain prior concepts, terms, examples and derivations in history summary. Use only resolvedQuestionFormats as the executable question-type allowance; it conservatively interprets legacy assessment container labels without changing the frozen contract. An empty allowance permits no questions. Follow contract interaction and mastery policies.
+
+ ❯ tests/adaptive/adaptive-assessment-review.test.ts:193:28
+    191|   await p.generator.generateActivity(ctx);
+    192|   for (const request of p.requests) {
+    193|     expect(request.system).toContain('原因解释single-choice的错误反馈');
+       |                            ^
+    194|     expect(request.system).toContain('只能指向回看位置或检验方向');
+    195|     expect(request.system).toContain('不陈述本题的正确因果链');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 34 passed (36)
+   Start at  11:36:41
+   Duration  1.96s (transform 143ms, setup 0ms, import 240ms, tests 1.59s, environment 0ms)
+

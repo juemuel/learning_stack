@@ -1,0 +1,165 @@
+diff --git a/apps/learning-studio/src/web/components/PromptFlowRunPanel.tsx b/apps/learning-studio/src/web/components/PromptFlowRunPanel.tsx
+index 74013716..b44a9f60 100644
+--- a/apps/learning-studio/src/web/components/PromptFlowRunPanel.tsx
++++ b/apps/learning-studio/src/web/components/PromptFlowRunPanel.tsx
+@@ -152,7 +152,7 @@ export function PromptFlowRunPanel({ promptBundle, client: suppliedClient, enabl
+         <div className="prompt-actions flow-start-actions"><button type="button" className="button secondary" disabled={busy} onClick={() => void action(async () => { const payload = input(), signature = formSignature, token = ++previewGeneration.current; const result = await client.preview(payload); if (mounted.current && token === previewGeneration.current && latestForm.current === signature && result.flowKind === payload.flowKind && result.startNodeId === payload.startNodeId) { setPreview(result); setSettingsOpen(true); } })}>预览流程范围（0 AI）</button>
+           <button type="button" className="button" disabled={busy || isRunning(visibleRun) || !!readError || (!workspace.provider.configured && submission !== "unknown")} onClick={() => void start()}>{submission === "unknown" ? "确认本次流程提交（同 key 原输入）" : "运行流程试跑"}</button></div>
+       </div>
+-      <p className="flow-working-caption">下一次运行冻结当前 working 提示词（{promptBundle.baseProfile}）与处理配置 · 处理 working：{dirty ? "有未保存修改" : "与保存内容一致"}{preview ? ` · 已预览 AI 预算：${preview.minAICalls}–${preview.maxAICalls} 次` : ""}</p>
++      <p className="flow-working-caption">下一次运行冻结当前编辑提示词与处理配置 · 处理 working：{dirty ? "有未保存修改" : "与保存内容一致"}{preview ? ` · 已预览 AI 预算：${preview.minAICalls}–${preview.maxAICalls} 次` : ""}</p>
+       <details className="flow-advanced-inputs" open={settingsOpen} onToggle={event => setSettingsOpen(event.currentTarget.open)}><summary>高级输入与预览结果</summary><div className="flow-advanced-scroll">
+       <p className="muted">{contextSource === "example" ? "前置结构来自示例，不是本次 AI 上游结果。" : "前置结构来自用户提供。"} 学习证据未知；没有读取正式作答历史。</p>
+       <label>后续槽策略<select value={continuationMode} onChange={event => setContinuationMode(event.target.value as FlowStartInput["continuationMode"])}><option value="first-slot-only">仅首槽</option><option value="independent-seed">孤立生成后槽；前置学习未发生</option></select></label>
+diff --git a/apps/learning-studio/src/web/pages/PromptWorkbenchPage.tsx b/apps/learning-studio/src/web/pages/PromptWorkbenchPage.tsx
+index 04f2b074..7c648a76 100644
+--- a/apps/learning-studio/src/web/pages/PromptWorkbenchPage.tsx
++++ b/apps/learning-studio/src/web/pages/PromptWorkbenchPage.tsx
+@@ -6,6 +6,7 @@ import { ApiError } from "../api/authoring-client.js";
+ import { PromptSidebarResizeHandle } from "../components/PromptSidebarResizeHandle.js";
+ import { PromptFlowCanvas } from "../components/PromptFlowCanvas.js";
+ import { PromptFlowRunPanel } from "../components/PromptFlowRunPanel.js";
++import { PromptConfigPreviewDialog } from "../components/PromptConfigPreviewDialog.js";
+ import type { PromptFlowClient } from "../api/prompt-flow-client.js";
+ import { createPromptClient, type PromptClient } from "../api/prompt-client.js";
+ 
+@@ -137,12 +138,9 @@ export function PromptWorkbenchPage({ client: suppliedClient, flowClient }: { cl
+     {error && <p className="error-panel" role="alert">{error}</p>}
+     {notice && <p role="status">{notice}</p>}
+     {!workspace || !working ? <p role="status">{error ? "配置尚未载入，请刷新重试。" : "正在读取提示词配置…"}</p> : <>
+-      <details className="prompt-config-container" open={graphMode === "prompt"}>
+-      <summary>提示词配置 · 当前 working：{working.baseProfile} · {dirty ? "有未保存修改" : "无未保存修改"}</summary>
+-      <section className="prompt-config-state" aria-label="配置状态">
+-        <p className="prompt-current-revision">当前生效：<code>{workspace.active.revisionId}</code> · 来源 {workspace.active.bundle.baseProfile}</p>
+-        <p className="prompt-draft-revision">已保存草稿：<code>{workspace.draft?.revisionId ?? "暂无"}</code> · {dirty ? "有未保存修改" : "无未保存修改"}</p>
+-        <div className="prompt-actions">
++      <section className="prompt-config-state prompt-config-compact" aria-label="配置状态">
++        <p className="prompt-config-summary">当前编辑：{working.baseProfile} · {dirty ? "有未保存修改" : "无未保存修改"} · 已保存草稿：{!workspace.draft ? "暂无" : workspace.draft.revisionId === workspace.active.revisionId ? "已启用" : "尚未启用"}</p>
++        <div className="prompt-actions prompt-config-actions">
+           <button className="button" disabled={busy || !dirty} onClick={() => void run(async () => {
+             adopt(await client.saveDraft({ expectedDraftRevisionId: workspace.draft?.revisionId ?? null, bundle: working })); setNotice("草稿已保存，尚未启用。");
+           })}>保存草稿</button>
+@@ -150,18 +148,17 @@ export function PromptWorkbenchPage({ client: suppliedClient, flowClient }: { cl
+             if (!workspace.draft) return;
+             adopt(await client.activate({ expectedDraftRevisionId: workspace.draft.revisionId, expectedActiveRevisionId: workspace.active.revisionId })); setNotice("已启用保存的草稿，后续新操作使用此配置。");
+           })}>启用已保存草稿</button>
++          <PromptConfigPreviewDialog working={working} active={workspace.active} draft={workspace.draft} dirty={dirty}/>
+           <button className="button secondary" disabled={busy || !dirty} onClick={() => { setWorking(structuredClone(saved!)); setPreview(null); setNotice("已撤销本地未保存修改。"); }}>撤销本地修改</button>
+-          <button className="button secondary" disabled={busy} onClick={() => void run(async () => { setWorkspace(await client.workspace()); setNotice("已重新载入配置状态，保留当前编辑内容。"); })}>重新载入状态</button>
+-        </div>
+-        <details className="prompt-history"><summary>配置来源与历史恢复</summary>
+-        <p>编辑内容基线：{working.baseProfile}（只读） · 默认内容 hash：<code>{workspace.defaults.bundleHash}</code></p>
+-        <label>恢复来源<select value={restoreRevisionId} onChange={event => setRestoreRevisionId(event.target.value)} disabled={busy || dirty}>{workspace.history.map(item => <option key={item.revisionId} value={item.revisionId}>{item.title} · {item.baseProfile} · {item.sourceCommit ?? item.revisionId}</option>)}</select></label>
++        <details className="prompt-config-more"><summary>更多操作</summary><div className="prompt-config-more-content">
++        <button className="button secondary" disabled={busy} onClick={() => void run(async () => { setWorkspace(await client.workspace()); setNotice("已重新载入配置状态，保留当前编辑内容。"); })}>重新载入状态</button>
++        <label>恢复来源<select value={restoreRevisionId} onChange={event => setRestoreRevisionId(event.target.value)} disabled={busy || dirty}>{workspace.history.map(item => <option key={item.revisionId} value={item.revisionId}>{item.title} · {item.baseProfile}{item.createdAt ? ` · ${item.createdAt}` : item.builtin ? " · 内置" : ""}</option>)}</select></label>
+         <button className="button secondary" disabled={busy || dirty} onClick={() => void run(async () => {
+           adopt(await client.restore({ expectedDraftRevisionId: workspace.draft?.revisionId ?? null, revisionId: restoreRevisionId })); setNotice("已恢复为草稿，尚未启用。");
+         })}>恢复为草稿</button>
+         {dirty && <p className="muted">启用或恢复前，请先保存草稿或撤销本地修改。</p>}
+-        </details>
+-      </section></details>
++        </div></details></div>
++      </section>
+       {graphMode === "prompt" && visibleStatus && <div className="prompt-current-trial"><span>当前试跑：{workspace.nodes.find(item => item.id === visibleStatus.nodeId)?.title ?? visibleStatus.nodeId}</span><PromptTrialProgress status={visibleStatus} /><button type="button" className="button secondary" onClick={() => { setSelected(visibleStatus.nodeId); setDetailTab("effects"); }}>查看试跑</button></div>}
+       {graphMode === "prompt" && pollError && <p className="prompt-trial-read-error"><span>状态读取中断，生成状态待确认</span> · {pollError} <button type="button" className="button secondary" disabled={readingStatus} onClick={() => { setReadingStatus(true); setReadAttempt(previous => previous + 1); }}>重新读取试跑状态</button></p>}
+       <div className="prompt-graph-modes" role="group" aria-label="工作台画布模式">
+diff --git a/apps/learning-studio/src/web/styles.css b/apps/learning-studio/src/web/styles.css
+index 158ab96e..a89772da 100644
+--- a/apps/learning-studio/src/web/styles.css
++++ b/apps/learning-studio/src/web/styles.css
+@@ -1114,9 +1114,29 @@ h2 {
+ .flow-run-panel .prompt-sidebar-tabs button[aria-pressed="true"] { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+ 
+ /* Keep primary launch actions and execution camera visible; only optional inputs scroll. */
+-.prompt-config-container { flex: 0 0 auto; min-width: 0; font-size: 12px; }
+-.prompt-config-container > summary { cursor: pointer; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); overflow-wrap: anywhere; }
+-.prompt-config-container[open] > .prompt-config-state { margin-top: 4px; }
++.prompt-config-compact { flex: 0 0 auto; min-width: 0; }
++.prompt-config-compact .prompt-config-summary { flex: 1 1 240px; }
++.prompt-config-actions { gap: 5px; align-items: center; }
++.prompt-config-actions .button { min-height: 32px; font-size: 12px; padding: 5px 8px; }
++.prompt-config-more { position: relative; font-size: 12px; }
++.prompt-config-more > summary { cursor: pointer; padding: 5px 8px; white-space: nowrap; }
++.prompt-config-more-content { position: absolute; right: 0; top: 100%; z-index: 5; width: min(360px, calc(100vw - 44px)); max-height: 40dvh; overflow: auto; padding: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 20px #24344b25; }
++.prompt-config-more-content label { display: block; margin: 8px 0; }
++.prompt-config-more-content select { display: block; width: 100%; margin-top: 4px; }
++.prompt-config-dialog { width: min(860px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--line); border-radius: 10px; color: var(--text); background: var(--panel); }
++.prompt-config-dialog[open] { display: flex; flex-direction: column; }
++.prompt-config-dialog::backdrop { background: #18223480; }
++.prompt-config-dialog-header { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
++.prompt-config-dialog-header h2 { font-size: 18px; margin: 0; }
++.prompt-config-dialog-header .button { flex: 0 0 auto; }
++.prompt-config-dialog-info { flex: 0 0 auto; padding: 8px 16px; font-size: 12px; }
++.prompt-config-dialog-info label { display: flex; align-items: center; gap: 8px; }
++.prompt-config-dialog-info select { padding: 5px 8px; }
++.prompt-config-dialog-info p { margin: 6px 0; }
++.prompt-config-dialog-metadata { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 8px; margin: 6px 0; }
++.prompt-config-dialog-metadata dd { margin: 0; overflow-wrap: anywhere; }
++.prompt-config-dialog .prompt-config-json { flex: 1 1 auto; min-height: 0; max-height: 55dvh; overflow: auto; margin: 0; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: anywhere; background: #f4f6f9; font-size: 12px; border-top: 1px solid var(--line); }
++@media (max-width: 700px) { .prompt-config-more-content { position: fixed; top: auto; right: 12px; margin-top: 6px; } .prompt-config-dialog-header { padding: 10px; gap: 8px; } .prompt-config-dialog-header h2 { font-size: 16px; } .prompt-config-dialog-info { padding: 8px 10px; } }
+ .flow-controls > .flow-control-fields { display: grid; grid-template-columns: repeat(3, minmax(120px, 1fr)) minmax(280px, auto); align-items: end; gap: 8px; margin-top: 0; }
+ .flow-controls > .flow-control-fields > label { margin: 0; }
+ .flow-controls > .flow-control-fields select { margin-top: 3px; padding: 5px; min-height: 32px; }
+diff --git a/apps/learning-studio/tests/web/PromptWorkbenchPage.test.tsx b/apps/learning-studio/tests/web/PromptWorkbenchPage.test.tsx
+index 6ee77450..e2ca39dc 100644
+--- a/apps/learning-studio/tests/web/PromptWorkbenchPage.test.tsx
++++ b/apps/learning-studio/tests/web/PromptWorkbenchPage.test.tsx
+@@ -1,9 +1,10 @@
+ // @vitest-environment jsdom
+ import '@testing-library/jest-dom/vitest';
+-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
++import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+ import userEvent from '@testing-library/user-event';
+ import { MemoryRouter } from 'react-router-dom';
+-import { afterEach, expect, it, vi } from 'vitest';
++import { afterEach, beforeEach, expect, it, vi } from 'vitest';
++import { installDialogTestShim } from './dialog-test-shim.js';
+ import { PromptWorkbenchPage } from '../../src/web/pages/PromptWorkbenchPage.js';
+ import type { PromptClient } from '../../src/web/api/prompt-client.js';
+ import { PROMPT_NODE_IDS, type PromptWorkspace, type PromptTrial } from '../../src/shared/prompt-contracts.js';
+@@ -13,8 +14,19 @@ const workspace:PromptWorkspace={nodes:PROMPT_NODE_IDS.map(id=>({id,title:id,pur
+ const terminal:PromptTrial={trialId:'trial-1',nodeId:'course-contract',bundleHash:'hash1',requestHash:'request-hash',model:'model',contextSource:'example',status:'succeeded',startedAt:null,finishedAt:null,durationMilliseconds:42,rawResponse:'{"real":"response"}',responseHash:'response-hash',parsedOutput:{real:'response'},validation:{status:'shape-passed',issues:[]},error:null};
+ function client():PromptClient{return {workspace:vi.fn(async()=>structuredClone(workspace)),saveDraft:vi.fn(async input=>({...workspace,draft:{...revision,revisionId:'r2',bundle:input.bundle}})),activate:vi.fn(async()=>({...workspace,active:{...revision,revisionId:'r2'},draft:{...revision,revisionId:'r2'}})),restore:vi.fn(async()=>({...workspace,draft:revision})),preview:vi.fn(async input=>({nodeId:input.nodeId,bundleHash:'hash1',request:{system:'实际 system',user:'实际 user'},contextSource:'example' as const,warnings:[]})),startTrial:vi.fn(async()=>({...terminal,status:'queued' as const,rawResponse:null})),getTrial:vi.fn(async()=>terminal)};}
+ function mount(c:PromptClient,path='/author/prompts'){render(<MemoryRouter initialEntries={[path]}><PromptWorkbenchPage client={c}/></MemoryRouter>);}
+-async function open(c:PromptClient) { mount(c); await userEvent.click(await screen.findByRole("button",{name:"course-contract"})); await userEvent.click(screen.getByText("配置来源与历史恢复")); }
+-afterEach(cleanup);
++async function open(c:PromptClient) { mount(c); await userEvent.click(await screen.findByRole("button",{name:"course-contract"})); await userEvent.click(screen.getByText("更多操作")); }
++let restoreDialog: () => void;
++beforeEach(() => { restoreDialog = installDialogTestShim(); });
++afterEach(() => { cleanup(); restoreDialog(); });
++it('configuration JSON preview separates dirty working, active and saved draft without saving or generation', async () => {
++  const c = client(); c.workspace = vi.fn(async () => ({ ...workspace, draft: { ...revision, revisionId: 'preview-draft', bundleHash: 'saved-draft-hash', bundle: { ...bundle, texts: { ...bundle.texts, style: 'saved draft content' } } } })); mount(c);
++  fireEvent.click(await screen.findByRole('button', { name: 'course-contract' })); fireEvent.change(screen.getByLabelText('教学指导'), { target: { value: 'unsaved working content' } });
++  const trigger = screen.getByRole('button', { name: '预览配置文件' }); fireEvent.click(trigger); const dialog = screen.getByRole('dialog', { name: '配置文件预览' }), modal = within(dialog);
++  expect(JSON.parse(modal.getByLabelText('配置 JSON').textContent!).texts.style).toBe('unsaved working content'); expect(modal.getByText(/未保存编辑/)).toBeInTheDocument(); expect(modal.queryByText('saved-draft-hash')).not.toBeInTheDocument();
++  fireEvent.change(modal.getByLabelText('预览内容'), { target: { value: 'active' } }); expect(JSON.parse(modal.getByLabelText('配置 JSON').textContent!).texts.style).toBe('原指导'); expect(modal.getByText('r1')).toBeInTheDocument();
++  fireEvent.change(modal.getByLabelText('预览内容'), { target: { value: 'draft' } }); expect(JSON.parse(modal.getByLabelText('配置 JSON').textContent!).texts.style).toBe('saved draft content'); expect(modal.getByText('saved-draft-hash')).toBeInTheDocument();
++  fireEvent.click(modal.getByRole('button', { name: '关闭配置预览' })); expect(trigger).toHaveFocus(); expect(screen.getByLabelText('教学指导')).toHaveValue('unsaved working content'); expect(c.saveDraft).not.toHaveBeenCalled(); expect(c.activate).not.toHaveBeenCalled(); expect(c.restore).not.toHaveBeenCalled(); expect(c.preview).not.toHaveBeenCalled(); expect(c.startTrial).not.toHaveBeenCalled();
++});
+ it('fixed nodes and protection are visible; shared edits survive selection and remain inactive',async()=>{const c=client();await open(c);await screen.findByRole('button',{name:'course-contract'});expect(PROMPT_NODE_IDS.every(id=>screen.getByRole('button',{name:id}))).toBe(true);expect(screen.getByText('固定 schema')).toBeInTheDocument();const user=userEvent.setup();await user.clear(screen.getByLabelText('教学指导'));await user.type(screen.getByLabelText('教学指导'),'改进');await user.click(screen.getByRole('button',{name:'activity-editor'}));expect(screen.getByLabelText('教学指导')).toHaveValue('改进');expect(screen.getByRole('button',{name:'启用已保存草稿'})).toBeDisabled();expect(c.startTrial).not.toHaveBeenCalled();expect(c.preview).not.toHaveBeenCalled();});
+ it('explicit preview passes working edits and displays actual requests without AI trial',async()=>{const c=client();await open(c);const user=userEvent.setup();await screen.findByLabelText('教学指导');await user.click(screen.getByRole('tab',{name:'上下文与效果'}));await user.click(screen.getByRole('button',{name:'预览实际请求'}));expect(await screen.findByText('实际 system')).toBeInTheDocument();expect(screen.getByText('实际 user')).toBeInTheDocument();expect(screen.getAllByText(/示例上下文/).length).toBeGreaterThan(0);expect(c.startTrial).not.toHaveBeenCalled();});
+ it('save conflict preserves working and blocks restore instead of dropping edits',async()=>{const c=client();c.saveDraft=vi.fn(async()=>{throw new Error('草稿版本冲突');});await open(c);const user=userEvent.setup();await screen.findByLabelText('教学指导');await user.type(screen.getByLabelText('教学指导'),'新内容');await user.click(screen.getByRole('button',{name:'保存草稿'}));expect(await screen.findByRole('alert')).toHaveTextContent('草稿版本冲突');expect(screen.getByLabelText('教学指导')).toHaveValue('原指导新内容');expect(screen.getByRole('button',{name:'恢复为草稿'})).toBeDisabled();expect(c.activate).not.toHaveBeenCalled();});
+@@ -204,16 +216,19 @@ it('URL flow mode selects only flow GET polling when both identities are restore
+   const calls = vi.mocked(flowClient.start).mock.calls; expect(calls[1]![0]).toEqual(calls[0]![0]);
+ });
+ import { useLocation, useSearchParams } from 'react-router-dom';
+-it('B1: flow mode folds prompt configuration while retaining working and dirty provenance', async () => {
++it('configuration status and JSON preview remain available in both modes without duplicate baseline controls', async () => {
+   const c = client(), flowClient = flowClientFixture();
+   render(<MemoryRouter><PromptWorkbenchPage client={c} flowClient={flowClient}/></MemoryRouter>);
+   fireEvent.click(await screen.findByRole('button', { name: 'course-contract' }));
+   const editable = screen.getAllByRole('textbox')[0]!; fireEvent.change(editable, { target: { value: 'new working prompt' } });
+   fireEvent.click(screen.getByRole('button', { name: '流程试跑' }));
+   await screen.findByRole('button', { name: '运行流程试跑' });
+-  const summary = screen.getByText(/提示词配置 · 当前 working：/); expect(summary.closest('details')).not.toHaveAttribute('open'); expect(summary).toHaveTextContent('有未保存修改');
+-  expect(screen.getByText(/下一次运行冻结当前 working 提示词/)).toBeInTheDocument();
++  const status = screen.getByRole('region', { name: '配置状态' }); expect(status.closest('details')).toBeNull(); expect(within(status).getByText(/当前编辑：accepted/)).toHaveTextContent('有未保存修改');
++  expect(within(status).getByText(/已保存草稿：暂无/)).toBeInTheDocument(); expect(screen.queryByText(/编辑内容基线：|默认内容 hash：/)).not.toBeInTheDocument();
++  expect(screen.getByText(/下一次运行冻结当前编辑提示词与处理配置/)).toBeInTheDocument();
+   expect(screen.getByRole('button', { name: '运行流程试跑' }).closest('details')).toBeNull();
++  const trigger = screen.getByRole('button', { name: '预览配置文件' }); fireEvent.click(trigger); const dialog = screen.getByRole('dialog', { name: '配置文件预览' }); expect(JSON.parse(within(dialog).getByLabelText('配置 JSON').textContent!).texts.style).toBe('new working prompt');
++  fireEvent(dialog, new Event('cancel', { cancelable: true })); expect(trigger).toHaveFocus(); fireEvent.click(screen.getByRole('button', { name: '提示词编辑' })); expect(screen.getByLabelText('教学指导')).toHaveValue('new working prompt'); expect(screen.getByRole('button', { name: '预览配置文件' })).toBeInTheDocument(); expect(flowClient.start).not.toHaveBeenCalled(); expect(c.startTrial).not.toHaveBeenCalled();
+ });
+ import { run as flowRunFixture } from './flow-test-fixtures.js';
+ function ReviewUrlObserver() {

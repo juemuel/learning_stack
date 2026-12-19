@@ -1,0 +1,197 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - paragraph: Learning Studio
+  - navigation "工作区切换":
+    - link "学习":
+      - /url: /learn/courses
+    - link "制作":
+      - /url: /author/courses
+- navigation "工作区导航":
+  - paragraph: 学习
+  - link "课程":
+    - /url: /learn/courses
+  - paragraph: 制作
+  - link "课程库":
+    - /url: /author/courses
+  - link "用 AI 创建课程":
+    - /url: /author/syllabus/new
+- main:
+  - link "← 返回课程":
+    - /url: /learn/courses/chinese-metaphysics
+  - heading "v1 · 阴阳五行：先看关系，不急背结论" [level=1]
+  - paragraph: 已完成 · 只读查看，不会写入学习进度或重新生成内容。
+  - paragraph: 学习目标：用对立统一、相生相克、旺衰节律建立第一套结构图。
+  - paragraph: 预计学习时间：按实际Activity路线和学习节奏确定 · 完成时间：2026/6/17 08:00:00
+  - heading "原学习页" [level=2]
+  - paragraph: 旧教材只读预览，页面脚本已禁用。
+  - iframe:
+    - banner:
+      - paragraph: "Course: @chinese-metaphysics"
+      - heading "V1 学习记录：阴阳五行，先看关系，不急背结论" [level=1]
+      - paragraph: 版本目标：用对立统一、相生相克、旺衰节律建立第一套结构图。当前状态：mastered，已通过闭卷回忆。
+      - paragraph:
+        - link "返回进度页":
+          - /url: progress.html
+        - text: ·
+        - link "查看总结":
+          - /url: v1_summary.html
+    - main:
+      - heading "1. 故事入口" [level=2]
+      - paragraph: 从房间观察开始：窗边阳光强，人容易兴奋；角落阴暗安静，人容易沉下来。V1 不先问“这是什么东西”，而先问它偏动还是偏静、偏扩张还是偏收敛、和周围形成支持还是失衡。
+      - table:
+        - rowgroup:
+          - row "符号 先理解成":
+            - columnheader "符号"
+            - columnheader "先理解成"
+        - rowgroup:
+          - row "阴 收敛、安静、内向、保存":
+            - cell "阴"
+            - cell "收敛、安静、内向、保存"
+          - row "阳 发散、活跃、外向、推动":
+            - cell "阳"
+            - cell "发散、活跃、外向、推动"
+          - row "木 生发、伸展、规划、向上":
+            - cell "木"
+            - cell "生发、伸展、规划、向上"
+          - row "火 明亮、表达、热度、显现":
+            - cell "火"
+            - cell "明亮、表达、热度、显现"
+          - row "土 承载、转化、稳定、居中":
+            - cell "土"
+            - cell "承载、转化、稳定、居中"
+          - row "金 收敛、规则、切割、边界":
+            - cell "金"
+            - cell "收敛、规则、切割、边界"
+          - row "水 流动、潜藏、滋养、向下":
+            - cell "水"
+            - cell "流动、潜藏、滋养、向下"
+      - paragraph: 检查点：阴阳五行不是简单标签，而是描述状态、变化方向和相互关系的一套符号语言。
+      - heading "2. 相生：生产链" [level=2]
+      - code: 木 -> 火 -> 土 -> 金 -> 水 -> 木
+      - paragraph: 相生不是简单的吉利关系，而是资源如何转化为行动、行动如何显现、显现如何沉淀、沉淀如何形成规则、规则又如何回到新资源的循环。
+      - table:
+        - rowgroup:
+          - row "学习阶段 五行趋势":
+            - columnheader "学习阶段"
+            - columnheader "五行趋势"
+        - rowgroup:
+          - row "资料积累 水":
+            - cell "资料积累"
+            - cell "水"
+          - row "开始计划 木":
+            - cell "开始计划"
+            - cell "木"
+          - row "公开表达/练习 火":
+            - cell "公开表达/练习"
+            - cell "火"
+          - row "沉淀笔记 土":
+            - cell "沉淀笔记"
+            - cell "土"
+          - row "归纳复盘 金":
+            - cell "归纳复盘"
+            - cell "金"
+      - heading "3. 相克：调节机制" [level=2]
+      - code: 木克土 土克水 水克火 火克金 金克木
+      - paragraph: 相克不是坏事，而是当某一行过于旺盛、使系统失衡时，用另一种趋势提供约束、边界、降温或疏通，让系统重新稳定运转。
+      - table:
+        - rowgroup:
+          - row "场景 调节":
+            - columnheader "场景"
+            - columnheader "调节"
+        - rowgroup:
+          - row "想法太多，项目不断开新坑 木旺用金克木；水旺用土克水":
+            - cell "想法太多，项目不断开新坑"
+            - cell "木旺用金克木；水旺用土克水"
+          - row "情绪和表达太热，容易争论 火旺用水克火":
+            - cell "情绪和表达太热，容易争论"
+            - cell "火旺用水克火"
+          - row "规则太死，流程僵硬 土重用木克土；金旺用火克金":
+            - cell "规则太死，流程僵硬"
+            - cell "土重用木克土；金旺用火克金"
+      - heading "4. 旺相休囚死：力量判断" [level=2]
+      - code: 当季五行 = 旺 当季所生 = 相 生当季者 = 休 当季所克 = 囚 克当季者 = 死
+      - table:
+        - rowgroup:
+          - row "季节 旺 相 休 囚 死":
+            - columnheader "季节"
+            - columnheader "旺"
+            - columnheader "相"
+            - columnheader "休"
+            - columnheader "囚"
+            - columnheader "死"
+        - rowgroup:
+          - row "春 木 火 水 土 金":
+            - cell "春"
+            - cell "木"
+            - cell "火"
+            - cell "水"
+            - cell "土"
+            - cell "金"
+          - row "夏 火 土 木 金 水":
+            - cell "夏"
+            - cell "火"
+            - cell "土"
+            - cell "木"
+            - cell "金"
+            - cell "水"
+          - row "秋 金 水 土 木 火":
+            - cell "秋"
+            - cell "金"
+            - cell "水"
+            - cell "土"
+            - cell "木"
+            - cell "火"
+          - row "冬 水 木 金 火 土":
+            - cell "冬"
+            - cell "水"
+            - cell "木"
+            - cell "金"
+            - cell "火"
+            - cell "土"
+      - paragraph: 关键句：五行关系告诉我们“谁能影响谁”，旺相休囚死告诉我们“此时有没有力量影响”。
+      - heading "5. 综合框架" [level=2]
+      - table:
+        - rowgroup:
+          - row "观察问题 对应结构":
+            - columnheader "观察问题"
+            - columnheader "对应结构"
+        - rowgroup:
+          - row "整体偏躁动还是停滞？ 阴阳":
+            - cell "整体偏躁动还是停滞？"
+            - cell "阴阳"
+          - row "哪个趋势最强？ 五行":
+            - cell "哪个趋势最强？"
+            - cell "五行"
+          - row "是在支持系统还是失衡？ 相生/相克":
+            - cell "是在支持系统还是失衡？"
+            - cell "相生/相克"
+          - row "调节力量够不够？ 旺相休囚死":
+            - cell "调节力量够不够？"
+            - cell "旺相休囚死"
+      - paragraph: 学习者总结的方法论：木代表多方向、支线；土代表限定容器；金代表约束路径、删支线；火代表输出理解；水代表保留、滋养、查资料。
+      - complementary:
+        - heading "互动记录" [level=2]
+        - paragraph:
+          - generic: 木
+          - text: 学习、规划、启动新项目。
+        - paragraph:
+          - generic: 火
+          - text: 会议、表达、争论。
+        - paragraph:
+          - generic: 土重
+          - text: 杂物堆积、行动变慢。
+        - paragraph:
+          - generic: 水木过旺
+          - text: 资料多、方向多、无法坚持。
+        - heading "小测结果" [level=2]
+        - paragraph: 小测通过。学习者能说明阴阳、相生、相克、旺相休囚死，并能用水旺木旺、土克水、金克木分析学习失衡场景。
+        - heading "理性边界" [level=2]
+        - paragraph: 本版本只把阴阳五行作为传统文化学习和结构化观察语言，不构成医学、法律、财务、婚恋或人生重大决策建议。
+        - heading "下一步" [level=2]
+        - paragraph: V1 已掌握。下一步进入 V2：
+        - code: /course teach v2 @chinese-metaphysics
+  - navigation "原学习总结":
+    - paragraph:
+      - link "中华术数渐进式学习课程：命理学 / 八字 / 风水 / 易经占卜 · v1 阴阳五行：先看关系，不急背结论 总结页":
+        - /url: /learn/courses/chinese-metaphysics/legacy/bOs32HUQLmcw-iveb3qmjK

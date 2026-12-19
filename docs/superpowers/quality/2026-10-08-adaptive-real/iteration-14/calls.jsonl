@@ -1,0 +1,5 @@
+{"n":1,"phase":"plan","model":"dots3-note-prev","hash":"8dc24909dedae3a734e11a36a638d72c0560409552b4a35f25f5f0d37b7c185f","milliseconds":20220,"status":"received","bytes":2185}
+{"n":2,"phase":"draft","model":"dots3-note-prev","hash":"a44084d93069c00dc2669f75e4f41620897d6a543752bbab080c48a416a96fb9","milliseconds":120038,"status":"received","bytes":9870}
+{"n":3,"phase":"editor","model":"dots3-note-prev","hash":"2163bd180cf091c84a03902f7a9c70d86ff82938194a6d64385bbf04644060cc","milliseconds":56711,"status":"received","bytes":10424}
+{"n":4,"phase":"draft","model":"dots3-note-prev","hash":"2606e0df31f4b0a9cbf199153ada98df1ef289070ff5631339582cd66e83534f","milliseconds":82550,"status":"received","bytes":8698}
+{"n":5,"phase":"editor","model":"dots3-note-prev","hash":"4bd8bcb6c39e6578734b00cbea4b9cd20a34be5beba57ab098b6bca179554bc5","milliseconds":276117,"status":"received","bytes":8461}

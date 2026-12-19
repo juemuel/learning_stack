@@ -1,0 +1,27 @@
+{
+  "note": "内容清点，不是教学质量评分；单次采样不能证明稳定性",
+  "measurements": [
+    {
+      "label": "A · 当前生产提示词",
+      "activities": 1,
+      "blocks": 10,
+      "tables": 1,
+      "summaries": 0,
+      "questions": 2,
+      "serializedCharacters": 2531,
+      "structuralGate": true,
+      "failure": null
+    },
+    {
+      "label": "B · 增加教学展开要求",
+      "activities": 1,
+      "blocks": 16,
+      "tables": 1,
+      "summaries": 1,
+      "questions": 2,
+      "serializedCharacters": 4072,
+      "structuralGate": true,
+      "failure": null
+    }
+  ]
+}

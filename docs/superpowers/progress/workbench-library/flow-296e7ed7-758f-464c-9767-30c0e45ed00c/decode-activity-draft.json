@@ -1,0 +1,323 @@
+{
+  "flowId": "flow-296e7ed7-758f-464c-9767-30c0e45ed00c",
+  "stepId": "flow-296e7ed7-758f-464c-9767-30c0e45ed00c-step-015",
+  "record": {
+    "stepId": "flow-296e7ed7-758f-464c-9767-30c0e45ed00c-step-015",
+    "templateStepId": "decode:activity-draft",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:activity-draft",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T19:07:44.300Z",
+    "finishedAt": "2026-10-11T19:07:44.304Z",
+    "durationMilliseconds": 4,
+    "callStarted": null,
+    "inputHash": "b046803d2bbe68abb12b7d7de9ab6d7db159af19d73c075af1d050ba3d1eee60",
+    "outputHash": "32fba03abd94f8c8646a3c3a331a073d4d9a3220041fe09081f7d04a2bcca77d",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\n  \"activity\": {\n    \"id\": \"slot-0\",\n    \"title\": \"单期货币时间价值与计算器逻辑\",\n    \"kind\": \"lesson\",\n    \"purpose\": \"理解现值和终值的含义、单位与计算条件，掌握手机普通计算器的基本操作，能进行双向一期代入计算。\",\n    \"contentBlocks\": [\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot-0-block-intro\",\n        \"level\": 1,\n        \"text\": \"概念讲解\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot-0-block-prose1\",\n        \"paragraphs\": [\n          \"小明有一笔钱，他想知道一年后能变成多少，或者一年后需要一笔钱，现在该存多少。这就是货币时间价值要解决的问题。我们把现在的钱叫做现值（Present Value，PV），把未来的钱叫做终值（Future Value，FV）。在这个例子中，我们只考虑一年期，所以是单期计算。PV和FV的单位都是元，代表货币金额。单期计算的条件是：利率固定，计息一次，没有额外存取。\"\n        ]\n      },\n      {\n        \"type\": \"callout\",\n        \"blockId\": \"slot-0-block-disclaimer\",\n        \"tone\": \"info\",\n        \"text\": \"注意：本课程内容仅为概念训练，不构成投资建议。\"\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot-0-block-example\",\n        \"level\": 1,\n        \"text\": \"示例\"\n      },\n      {\n        \"type\": \"table\",\n        \"blockId\": \"slot-0-block-table1\",\n        \"headers\": [\"符号\", \"含义\", \"数值\", \"单位\"],\n        \"rows\": [\n          [\"PV\", \"现值\", \"1000\", \"元\"],\n          [\"r\", \"年利率\", \"5%\", \"无单位\"],\n          [\"FV\", \"终值\", \"1050\", \"元\"]\n        ]\n      },\n      {\n        \"type\": \"formula\",\n        \"blockId\": \"slot-0-block-formula1\",\n        \"latex\": \"FV = PV \\\\times (1 + r)\"\n      },\n      {\n        \"type\": \"formula\",\n        \"blockId\": \"slot-0-block-formula2\",\n        \"latex\": \"PV = \\\\frac{FV}{1 + r}\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot-0-block-prose2\",\n        \"paragraphs\": [\n          \"我们用手机普通计算器来操作。先计算终值：输入1000，按乘号（×），再输入1.05（即1+0.05），按等号（=），屏幕显示1050。所以一年后的终值FV = 1000 × (1 + 5%) = 1050元。\",\n          \"反过来，如果小明一年后需要1050元，利率仍是5%，那么现在需要存的钱PV = 1050 ÷ 1.05 = 1000元。计算器操作：输入1050，按除号（÷），输入1.05，按等号，得到1000。\"\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot-0-block-experiment\",\n        \"level\": 1,\n        \"text\": \"小实验\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot-0-block-prose3\",\n        \"paragraphs\": [\n          \"我们固定利率为5%，只改变本金。把本金从1000元增加到2000元，重复上面的计算：FV = 2000 × 1.05 = 2100元。再把本金减少到500元：FV = 500 × 1.05 = 525元。\",\n          \"观察：当利率不变时，终值和本金成正比，本金翻倍，终值也翻倍。这是因为公式 FV = PV × (1+r) 中，1+r 是常数。\"\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot-0-block-summary\",\n        \"level\": 1,\n        \"text\": \"小结\"\n      },\n      {\n        \"type\": \"summary\",\n        \"blockId\": \"slot-0-block-summary-points\",\n        \"points\": [\n          \"现值(PV)是现在的钱，终值(FV)是未来的钱，单位都是元。\",\n          \"单期计算公式：FV = PV × (1+r)，PV = FV ÷ (1+r)。\",\n          \"利率固定时，终值与现值成正比。\",\n          \"手机计算器可以直接进行乘除运算，注意输入顺序和小数点。\"\n        ]\n      }\n    ],\n    \"questionBindings\": [\n      {\n        \"bindingId\": \"slot-0-b1\",\n        \"questionId\": \"slot-0-q1\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 0\n      },\n      {\n        \"bindingId\": \"slot-0-b2\",\n        \"questionId\": \"slot-0-q2\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 1\n      },\n      {\n        \"bindingId\": \"slot-0-b3\",\n        \"questionId\": \"slot-0-q3\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 2\n      },\n      {\n        \"bindingId\": \"slot-0-b4\",\n        \"questionId\": \"slot-0-q4\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 3\n      }\n    ],\n    \"completionRule\": {\n      \"type\": \"required-questions-correct\"\n    }\n  },\n  \"questions\": [\n    {\n      \"id\": \"slot-0-q1\",\n      \"prompt\": \"小明现在有1500元，存入银行一年，年利率为4%。一年后他能取出多少钱？\",\n      \"type\": \"single-choice\",\n      \"choices\": [\n        {\"id\": \"a\", \"text\": \"1500元\"},\n        {\"id\": \"b\", \"text\": \"1560元\"},\n        {\"id\": \"c\", \"text\": \"1620元\"},\n        {\"id\": \"d\", \"text\": \"1440元\"}\n      ],\n      \"correctChoiceId\": \"b\",\n      \"feedback\": {\n        \"correct\": \"正确！根据公式 FV = PV × (1+r)，代入1500和0.04得到1560元。注意利率要转换为小数0.04。\",\n        \"incorrect\": \"请再检查一下：用本金乘以（1+利率），即1500×1.04。你可以用计算器输入1500×1.04验证。\"\n      },\n      \"knowledgePointIds\": [\"tvm\", \"FV\"],\n      \"reviewable\": true\n    },\n    {\n      \"id\": \"slot-0-q2\",\n      \"prompt\": \"小明希望一年后取出1248元，银行年利率为4%。现在他需要存入多少钱？\",\n      \"type\": \"single-choice\",\n      \"choices\": [\n        {\"id\": \"a\", \"text\": \"1200元\"},\n        {\"id\": \"b\", \"text\": \"1248元\"},\n        {\"id\": \"c\", \"text\": \"1198.08元\"},\n        {\"id\": \"d\", \"text\": \"1300元\"}\n      ],\n      \"correctChoiceId\": \"a\",\n      \"feedback\": {\n        \"correct\": \"正确！用终值除以（1+利率）：1248 ÷ 1.04 = 1200元。这是现值的计算。\",\n        \"incorrect\": \"记得反向计算：现值等于终值除以（1+利率），而不是减去利息。选项C是1248减去利息的结果，是错误的。你可以用计算器输入1248÷1.04验证。\"\n      },\n      \"knowledgePointIds\": [\"tvm\", \"PV\"],\n      \"reviewable\": true\n    },\n    {\n      \"id\": \"slot-0-q3\",\n      \"prompt\": \"如果小明把本金增加到3000元，利率仍为4%，一年后他能取出多少钱？\",\n      \"type\": \"single-choice\",\n      \"choices\": [\n        {\"id\": \"a\", \"text\": \"3000元\"},\n        {\"id\": \"b\", \"text\": \"3120元\"},\n        {\"id\": \"c\", \"text\": \"3240元\"},\n        {\"id\": \"d\", \"text\": \"2880元\"}\n      ],\n      \"correctChoiceId\": \"b\",\n      \"feedback\": {\n        \"correct\": \"正确！本金变为原来的2倍（相对于1500），终值也变为原来的2倍：3000 × 1.04 = 3120元。这体现了终值与现值的正比关系。\",\n        \"incorrect\": \"注意利率没有变，所以终值等于新本金乘以1.04，而不是乘以其他数。试试用计算器算3000×1.04。\"\n      },\n      \"knowledgePointIds\": [\"tvm\", \"FV\", \"比例\"],\n      \"reviewable\": true\n    },\n    {\n      \"id\": \"slot-0-q4\",\n      \"prompt\": \"关于单期货币时间价值计算，以下说法正确的是：\",\n      \"type\": \"single-choice\",\n      \"choices\": [\n        {\"id\": \"a\", \"text\": \"终值一定大于现值，因为钱会生钱\"},\n        {\"id\": \"b\", \"text\": \"现值和终值的单位可以不同，取决于利率单位\"},\n        {\"id\": \"c\", \"text\": \"如果利率为0，现值等于终值\"},\n        {\"id\": \"d\", \"text\": \"计算现值时，应该用终值乘以(1+利率)\"}\n      ],\n      \"correctChoiceId\": \"c\",\n      \"feedback\": {\n        \"correct\": \"正确！当利率为0时，FV = PV × (1+0) = PV，所以现值等于终值。这也说明了利率是决定两者差异的关键。\",\n        \"incorrect\": \"A不对，如果利率为0或负数，终值可能不大于现值；B不对，PV和FV都是货币金额，单位相同；D不对，计算现值应该用终值除以(1+利率)，而不是乘以。\"\n      },\n      \"knowledgePointIds\": [\"tvm\", \"概念\"],\n      \"reviewable\": true\n    }\n  ],\n  \"coveredGoals\": [\n    \"解释PV和FV的含义\",\n    \"确定PV和FV的单位\",\n    \"理解单期计算的条件\",\n    \"使用计算器进行PV和FV的双向代入计算\"\n  ],\n  \"teachingSummary\": \"本节课通过小明的存款情境，讲解了现值和终值的含义、单位（元）和单期计算条件。示范了用手机计算器进行双向代入：已知PV求FV用乘法（1000×1.05=1050），已知FV求PV用除法（1050÷1.05=1000）。通过固定利率5%、改变本金的实验（2000→2100，500→525），观察到终值与现值成正比。最后通过选择题巩固了计算和概念。\"\n}"
+  },
+  "output": {
+    "activity": {
+      "id": "slot-0",
+      "title": "单期货币时间价值与计算器逻辑",
+      "kind": "lesson",
+      "purpose": "理解现值和终值的含义、单位与计算条件，掌握手机普通计算器的基本操作，能进行双向一期代入计算。",
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "blockId": "slot-0-block-intro",
+          "level": 1,
+          "text": "概念讲解"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-block-prose1",
+          "paragraphs": [
+            "小明有一笔钱，他想知道一年后能变成多少，或者一年后需要一笔钱，现在该存多少。这就是货币时间价值要解决的问题。我们把现在的钱叫做现值（Present Value，PV），把未来的钱叫做终值（Future Value，FV）。在这个例子中，我们只考虑一年期，所以是单期计算。PV和FV的单位都是元，代表货币金额。单期计算的条件是：利率固定，计息一次，没有额外存取。"
+          ]
+        },
+        {
+          "type": "callout",
+          "blockId": "slot-0-block-disclaimer",
+          "tone": "info",
+          "text": "注意：本课程内容仅为概念训练，不构成投资建议。"
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-0-block-example",
+          "level": 1,
+          "text": "示例"
+        },
+        {
+          "type": "table",
+          "blockId": "slot-0-block-table1",
+          "headers": [
+            "符号",
+            "含义",
+            "数值",
+            "单位"
+          ],
+          "rows": [
+            [
+              "PV",
+              "现值",
+              "1000",
+              "元"
+            ],
+            [
+              "r",
+              "年利率",
+              "5%",
+              "无单位"
+            ],
+            [
+              "FV",
+              "终值",
+              "1050",
+              "元"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "blockId": "slot-0-block-formula1",
+          "latex": "FV = PV \\times (1 + r)"
+        },
+        {
+          "type": "formula",
+          "blockId": "slot-0-block-formula2",
+          "latex": "PV = \\frac{FV}{1 + r}"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-block-prose2",
+          "paragraphs": [
+            "我们用手机普通计算器来操作。先计算终值：输入1000，按乘号（×），再输入1.05（即1+0.05），按等号（=），屏幕显示1050。所以一年后的终值FV = 1000 × (1 + 5%) = 1050元。",
+            "反过来，如果小明一年后需要1050元，利率仍是5%，那么现在需要存的钱PV = 1050 ÷ 1.05 = 1000元。计算器操作：输入1050，按除号（÷），输入1.05，按等号，得到1000。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-0-block-experiment",
+          "level": 1,
+          "text": "小实验"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-block-prose3",
+          "paragraphs": [
+            "我们固定利率为5%，只改变本金。把本金从1000元增加到2000元，重复上面的计算：FV = 2000 × 1.05 = 2100元。再把本金减少到500元：FV = 500 × 1.05 = 525元。",
+            "观察：当利率不变时，终值和本金成正比，本金翻倍，终值也翻倍。这是因为公式 FV = PV × (1+r) 中，1+r 是常数。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-0-block-summary",
+          "level": 1,
+          "text": "小结"
+        },
+        {
+          "type": "summary",
+          "blockId": "slot-0-block-summary-points",
+          "points": [
+            "现值(PV)是现在的钱，终值(FV)是未来的钱，单位都是元。",
+            "单期计算公式：FV = PV × (1+r)，PV = FV ÷ (1+r)。",
+            "利率固定时，终值与现值成正比。",
+            "手机计算器可以直接进行乘除运算，注意输入顺序和小数点。"
+          ]
+        }
+      ],
+      "questionBindings": [
+        {
+          "bindingId": "slot-0-b1",
+          "questionId": "slot-0-q1",
+          "placement": "activity-end",
+          "required": true,
+          "order": 0
+        },
+        {
+          "bindingId": "slot-0-b2",
+          "questionId": "slot-0-q2",
+          "placement": "activity-end",
+          "required": true,
+          "order": 1
+        },
+        {
+          "bindingId": "slot-0-b3",
+          "questionId": "slot-0-q3",
+          "placement": "activity-end",
+          "required": true,
+          "order": 2
+        },
+        {
+          "bindingId": "slot-0-b4",
+          "questionId": "slot-0-q4",
+          "placement": "activity-end",
+          "required": true,
+          "order": 3
+        }
+      ],
+      "completionRule": {
+        "type": "required-questions-correct"
+      }
+    },
+    "questions": [
+      {
+        "id": "slot-0-q1",
+        "prompt": "小明现在有1500元，存入银行一年，年利率为4%。一年后他能取出多少钱？",
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "a",
+            "text": "1500元"
+          },
+          {
+            "id": "b",
+            "text": "1560元"
+          },
+          {
+            "id": "c",
+            "text": "1620元"
+          },
+          {
+            "id": "d",
+            "text": "1440元"
+          }
+        ],
+        "correctChoiceId": "b",
+        "feedback": {
+          "correct": "正确！根据公式 FV = PV × (1+r)，代入1500和0.04得到1560元。注意利率要转换为小数0.04。",
+          "incorrect": "请再检查一下：用本金乘以（1+利率），即1500×1.04。你可以用计算器输入1500×1.04验证。"
+        },
+        "knowledgePointIds": [
+          "tvm",
+          "FV"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot-0-q2",
+        "prompt": "小明希望一年后取出1248元，银行年利率为4%。现在他需要存入多少钱？",
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "a",
+            "text": "1200元"
+          },
+          {
+            "id": "b",
+            "text": "1248元"
+          },
+          {
+            "id": "c",
+            "text": "1198.08元"
+          },
+          {
+            "id": "d",
+            "text": "1300元"
+          }
+        ],
+        "correctChoiceId": "a",
+        "feedback": {
+          "correct": "正确！用终值除以（1+利率）：1248 ÷ 1.04 = 1200元。这是现值的计算。",
+          "incorrect": "记得反向计算：现值等于终值除以（1+利率），而不是减去利息。选项C是1248减去利息的结果，是错误的。你可以用计算器输入1248÷1.04验证。"
+        },
+        "knowledgePointIds": [
+          "tvm",
+          "PV"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot-0-q3",
+        "prompt": "如果小明把本金增加到3000元，利率仍为4%，一年后他能取出多少钱？",
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "a",
+            "text": "3000元"
+          },
+          {
+            "id": "b",
+            "text": "3120元"
+          },
+          {
+            "id": "c",
+            "text": "3240元"
+          },
+          {
+            "id": "d",
+            "text": "2880元"
+          }
+        ],
+        "correctChoiceId": "b",
+        "feedback": {
+          "correct": "正确！本金变为原来的2倍（相对于1500），终值也变为原来的2倍：3000 × 1.04 = 3120元。这体现了终值与现值的正比关系。",
+          "incorrect": "注意利率没有变，所以终值等于新本金乘以1.04，而不是乘以其他数。试试用计算器算3000×1.04。"
+        },
+        "knowledgePointIds": [
+          "tvm",
+          "FV",
+          "比例"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot-0-q4",
+        "prompt": "关于单期货币时间价值计算，以下说法正确的是：",
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "a",
+            "text": "终值一定大于现值，因为钱会生钱"
+          },
+          {
+            "id": "b",
+            "text": "现值和终值的单位可以不同，取决于利率单位"
+          },
+          {
+            "id": "c",
+            "text": "如果利率为0，现值等于终值"
+          },
+          {
+            "id": "d",
+            "text": "计算现值时，应该用终值乘以(1+利率)"
+          }
+        ],
+        "correctChoiceId": "c",
+        "feedback": {
+          "correct": "正确！当利率为0时，FV = PV × (1+0) = PV，所以现值等于终值。这也说明了利率是决定两者差异的关键。",
+          "incorrect": "A不对，如果利率为0或负数，终值可能不大于现值；B不对，PV和FV都是货币金额，单位相同；D不对，计算现值应该用终值除以(1+利率)，而不是乘以。"
+        },
+        "knowledgePointIds": [
+          "tvm",
+          "概念"
+        ],
+        "reviewable": true
+      }
+    ],
+    "coveredGoals": [
+      "解释PV和FV的含义",
+      "确定PV和FV的单位",
+      "理解单期计算的条件",
+      "使用计算器进行PV和FV的双向代入计算"
+    ],
+    "teachingSummary": "本节课通过小明的存款情境，讲解了现值和终值的含义、单位（元）和单期计算条件。示范了用手机计算器进行双向代入：已知PV求FV用乘法（1000×1.05=1050），已知FV求PV用除法（1050÷1.05=1000）。通过固定利率5%、改变本金的实验（2000→2100，500→525），观察到终值与现值成正比。最后通过选择题巩固了计算和概念。"
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "b046803d2bbe68abb12b7d7de9ab6d7db159af19d73c075af1d050ba3d1eee60",
+  "outputHash": "32fba03abd94f8c8646a3c3a331a073d4d9a3220041fe09081f7d04a2bcca77d",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

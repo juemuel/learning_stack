@@ -1,0 +1,308 @@
+{
+  "flowId": "flow-a01f3858-dd5e-4f8a-95dc-a23f4aa022f2",
+  "stepId": "flow-a01f3858-dd5e-4f8a-95dc-a23f4aa022f2-step-012",
+  "record": {
+    "stepId": "flow-a01f3858-dd5e-4f8a-95dc-a23f4aa022f2-step-012",
+    "templateStepId": "slot-select",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "slot-select",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T19:01:02.374Z",
+    "finishedAt": "2026-10-11T19:01:02.381Z",
+    "durationMilliseconds": 7,
+    "callStarted": null,
+    "inputHash": "fb7bf0d514f0baa54e1666741773f3ded4f070c9cc1c7602bde0a298a22fb25c",
+    "outputHash": "809dfaf653b41519f3b903345f04245a49e30ab2a3e35598d63ae3307cc1be3e",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "plan": {
+      "planId": "plan-4201daa4db52eb54",
+      "identity": {
+        "courseId": "cfa--level-1",
+        "syllabusRevisionId": "syl-00b188c8058340e3",
+        "blueprintId": "v2",
+        "learnerId": "default"
+      },
+      "slots": [
+        {
+          "slotId": "slot0",
+          "order": 0,
+          "title": "货币时间价值基础：现值与终值",
+          "goal": "理解现值与终值的含义、单位与单期代入",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "理解现值与终值含义"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例"
+          ]
+        },
+        {
+          "slotId": "slot1",
+          "order": 1,
+          "title": "复利计算与单利比较",
+          "goal": "掌握复利计算，理解利息再生息与指数因子",
+          "dependsOn": [
+            "slot0"
+          ],
+          "requiredCoverage": [
+            "掌握复利计算"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验"
+          ]
+        },
+        {
+          "slotId": "slot2",
+          "order": 2,
+          "title": "收益率计算与判断",
+          "goal": "理解收益率概念，能计算并判断应用条件",
+          "dependsOn": [
+            "slot1"
+          ],
+          "requiredCoverage": [
+            "理解收益率计算"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot3",
+          "order": 3,
+          "title": "基础统计描述",
+          "goal": "掌握均值、标准差等统计量",
+          "dependsOn": [
+            "slot2"
+          ],
+          "requiredCoverage": [
+            "掌握统计描述"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot4",
+          "order": 4,
+          "title": "概率基础与综合应用",
+          "goal": "理解概率基础，并综合运用所学",
+          "dependsOn": [
+            "slot3"
+          ],
+          "requiredCoverage": [
+            "打牢计算器逻辑、货币时间价值和基础统计。",
+            "完成各版本目标并根据真实作答调整下一活动",
+            "独立迁移练习",
+            "唯一原因判断与实际作答反馈",
+            "理解概率基础"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        }
+      ],
+      "requiredCoverage": [
+        "理解现值与终值含义",
+        "掌握复利计算",
+        "理解收益率计算",
+        "掌握统计描述",
+        "理解概率基础",
+        "打牢计算器逻辑、货币时间价值和基础统计。",
+        "完成各版本目标并根据真实作答调整下一活动",
+        "独立迁移练习",
+        "唯一原因判断与实际作答反馈"
+      ],
+      "inputHash": "eb68d865c86fc619702ea25b55c6865313f77b042dabd0cf0f46316ab2d604d0",
+      "generatedAt": "2026-10-11T19:01:02.353Z"
+    }
+  },
+  "output": {
+    "templateStepId": "slot-select",
+    "status": "computed",
+    "input": {
+      "plan": {
+        "planId": "plan-4201daa4db52eb54",
+        "identity": {
+          "courseId": "cfa--level-1",
+          "syllabusRevisionId": "syl-00b188c8058340e3",
+          "blueprintId": "v2",
+          "learnerId": "default"
+        },
+        "slots": [
+          {
+            "slotId": "slot0",
+            "order": 0,
+            "title": "货币时间价值基础：现值与终值",
+            "goal": "理解现值与终值的含义、单位与单期代入",
+            "dependsOn": [],
+            "requiredCoverage": [
+              "理解现值与终值含义"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例"
+            ]
+          },
+          {
+            "slotId": "slot1",
+            "order": 1,
+            "title": "复利计算与单利比较",
+            "goal": "掌握复利计算，理解利息再生息与指数因子",
+            "dependsOn": [
+              "slot0"
+            ],
+            "requiredCoverage": [
+              "掌握复利计算"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验"
+            ]
+          },
+          {
+            "slotId": "slot2",
+            "order": 2,
+            "title": "收益率计算与判断",
+            "goal": "理解收益率概念，能计算并判断应用条件",
+            "dependsOn": [
+              "slot1"
+            ],
+            "requiredCoverage": [
+              "理解收益率计算"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot3",
+            "order": 3,
+            "title": "基础统计描述",
+            "goal": "掌握均值、标准差等统计量",
+            "dependsOn": [
+              "slot2"
+            ],
+            "requiredCoverage": [
+              "掌握统计描述"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot4",
+            "order": 4,
+            "title": "概率基础与综合应用",
+            "goal": "理解概率基础，并综合运用所学",
+            "dependsOn": [
+              "slot3"
+            ],
+            "requiredCoverage": [
+              "打牢计算器逻辑、货币时间价值和基础统计。",
+              "完成各版本目标并根据真实作答调整下一活动",
+              "独立迁移练习",
+              "唯一原因判断与实际作答反馈",
+              "理解概率基础"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          }
+        ],
+        "requiredCoverage": [
+          "理解现值与终值含义",
+          "掌握复利计算",
+          "理解收益率计算",
+          "掌握统计描述",
+          "理解概率基础",
+          "打牢计算器逻辑、货币时间价值和基础统计。",
+          "完成各版本目标并根据真实作答调整下一活动",
+          "独立迁移练习",
+          "唯一原因判断与实际作答反馈"
+        ],
+        "inputHash": "eb68d865c86fc619702ea25b55c6865313f77b042dabd0cf0f46316ab2d604d0",
+        "generatedAt": "2026-10-11T19:01:02.353Z"
+      }
+    },
+    "output": {
+      "selected": {
+        "slotId": "slot0",
+        "order": 0,
+        "title": "货币时间价值基础：现值与终值",
+        "goal": "理解现值与终值的含义、单位与单期代入",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "理解现值与终值含义"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例"
+        ]
+      },
+      "index": 0,
+      "total": 5
+    },
+    "inputHash": "fb7bf0d514f0baa54e1666741773f3ded4f070c9cc1c7602bde0a298a22fb25c",
+    "outputHash": "607982f45731723b28a0ab768e0cc78959181bf9125de3852fe37b42c5a484b1",
+    "changes": [
+      {
+        "target": "selected",
+        "source": "flow.plan",
+        "pointer": "/0",
+        "value": {
+          "slotId": "slot0",
+          "order": 0,
+          "title": "货币时间价值基础：现值与终值",
+          "goal": "理解现值与终值的含义、单位与单期代入",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "理解现值与终值含义"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例"
+          ]
+        },
+        "valueHash": "015ddbb2b30f7e37ca2a6cd19b7223b4f4f036250c039bc9fd535621fc7ba462"
+      }
+    ],
+    "requiredSources": [],
+    "warnings": []
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "fb7bf0d514f0baa54e1666741773f3ded4f070c9cc1c7602bde0a298a22fb25c",
+  "outputHash": "809dfaf653b41519f3b903345f04245a49e30ab2a3e35598d63ae3307cc1be3e",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

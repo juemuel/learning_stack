@@ -1,0 +1,30 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/web/PromptWorkbenchPage.test.tsx (20 tests | 1 failed | 19 skipped) 223ms
+   × a delayed preview for A cannot appear in B sidebar after selecting a different node 223ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/web/PromptWorkbenchPage.test.tsx > a delayed preview for A cannot appear in B sidebar after selecting a different node
+Error: expect(element).not.toBeInTheDocument()
+
+expected document not to contain element, found <pre>
+  stale A system
+</pre> instead
+ ❯ tests/web/PromptWorkbenchPage.test.tsx:168:51
+    166|  await user.click(screen.getByRole('tab',{name:'上下文与效果'}));
+    167|  await act(async()=>resolve({nodeId:'course-contract',bundleHash:'hash…
+    168|  expect(screen.queryByText('stale A system')).not.toBeInTheDocument();
+       |                                                   ^
+    169|  expect(screen.queryByText('stale A user')).not.toBeInTheDocument();
+    170|  expect(screen.getByRole('button',{name:'activity-editor'})).toHaveAtt…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 19 skipped (20)
+   Start at  17:29:37
+   Duration  1.88s (transform 84ms, setup 0ms, import 510ms, tests 223ms, environment 991ms)
+

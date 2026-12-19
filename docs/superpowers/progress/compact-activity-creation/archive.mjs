@@ -1,0 +1,6 @@
+import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';import {join,dirname} from 'node:path';import {createHash} from 'node:crypto';import {spawnSync} from 'node:child_process';
+const root='C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio';const dest='D:/proj/learning_stack/docs/superpowers/progress/compact-activity-creation';
+const files=['src/shared/prompt-contracts.ts','src/modules/prompts/prompt-bundle.ts','src/modules/prompts/prompt-compiler.ts','src/modules/prompts/compact-request-layout.ts','src/web/api/prompt-client.ts','src/web/pages/PromptWorkbenchPage.tsx','tests/prompts/compact-request-layout.test.ts','tests/web/prompt-client.test.ts','tests/web/prompt-workbench-unified.test.tsx'];
+const manifest=[];let diff='';for(const p of files){const target=join(dest,'source',p);await mkdir(dirname(target),{recursive:true});await copyFile(join(root,p),target);const bytes=await readFile(target);manifest.push({path:p,sha256:createHash('sha256').update(bytes).digest('hex')});
+ const result=spawnSync('git',['diff','--no-index','--',join(dest,'baseline',p),target],{encoding:'utf8'});if(result.stdout)diff+=result.stdout;else diff+='NEW FILE '+p+'\n'+bytes.toString()+'\n';}
+await writeFile(join(dest,'source-manifest.json'),JSON.stringify(manifest,null,2));await writeFile(join(dest,'changes.diff'),diff);

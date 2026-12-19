@@ -1,0 +1,33 @@
+{
+  "formalFrozenInputSampling": "rejected before execution by automatic approval review",
+  "destination": "note3-prev-api.askdiandian.com",
+  "statedReason": "Existing authorization does not establish approval of this specific formal frozen course payload to the external destination",
+  "formalCommandExecuted": false,
+  "formalPayloadSent": false,
+  "saferAlternative": "Wholly original public mathematics demo fixture; no formal course input, old textbook, learner history or production course metadata",
+  "notEquivalentTo": "same-frozen-input controlled course regeneration",
+  "subsequentExplicitAuthorization": {
+    "authorized": "2026-10-09T12:14:48.4667376+08:00",
+    "payload": "CFA Level I v2 outline, teaching rules, first Activity frozen input with empty history/evidence; no learner answers",
+    "destination": "note3-prev-api.askdiandian.com",
+    "purpose": "controlled comparison diagnosis and acceptance",
+    "executionReview": "approved",
+    "sessionId": 91226,
+    "evidenceDirectory": "formal-cfa-01",
+    "originalRejection": "retained as historical event above"
+  },
+  "formalCfa02Execution": {
+    "sessionId": 29115,
+    "executionReview": "approved",
+    "result": "SCHEMA_FAILED; independent quality FAIL; not published",
+    "destination": "note3-prev-api.askdiandian.com",
+    "output": "formal-cfa-02",
+    "sourceCommit": "823fbd4b",
+    "authorization": "Same explicit user authorization of CFA v2 frozen outline/rules/first Activity without learner answers",
+    "calls": 2,
+    "milliseconds": [
+      59503,
+      58002
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "records": [
+    {
+      "flowId": "flow-ee5290ab-b228-474a-a124-8b3ebb1ea710",
+      "title": "解释传统符号、比较结构关系、独立分类和编码，并区分象征性解释与现实证据。",
+      "startedAt": "2026-10-11T17:15:22.251Z",
+      "status": "running",
+      "flowKind": "adaptive-activity",
+      "startNodeId": "activity-plan",
+      "actualAICalls": 1,
+      "source": {
+        "courseId": "chinese-metaphysics",
+        "title": "中华术数渐进式学习课程：命理学 / 八字 / 风水 / 易经占卜",
+        "blueprintId": "v1"
+      },
+      "publications": [],
+      "issue": null
+    }
+  ],
+  "nextCursor": "eyJ2IjoxLCJzdGFydGVkQXQiOiIyMDI2LTEwLTExVDE3OjE1OjIyLjI1MVoiLCJmbG93SWQiOiJmbG93LWVlNTI5MGFiLWIyMjgtNDc0YS1hMTI0LThiM2ViYjFlYTcxMCIsImZpbHRlckhhc2giOiJkNzU5ZTU4MGU5NzBiODMxOTZjZGJlMDQyMDgzOTE2MzMzMGJhMjUwZDgwNTJhNWExNGYyMWE0M2MwNDFiZDFkIn0"
+}

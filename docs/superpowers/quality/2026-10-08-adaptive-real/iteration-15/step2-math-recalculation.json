@@ -1,0 +1,171 @@
+{
+  "source": "final editor raw05 and published snapshot, including editor-added calculations",
+  "calculations": [
+    {
+      "expression": "100*0.05",
+      "actual": 5,
+      "stated": 5,
+      "comparison": "absolute error < 1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100*(1+0.05)",
+      "actual": 105,
+      "stated": 105,
+      "comparison": "absolute error < 1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "105*0.05",
+      "actual": 5.25,
+      "stated": 5.25,
+      "comparison": "absolute error < 1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "105*(1+0.05)",
+      "actual": 110.25,
+      "stated": 110.25,
+      "comparison": "absolute error < 1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100*0.05*2",
+      "actual": 10,
+      "stated": 10,
+      "comparison": "absolute error < 1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100+10",
+      "actual": 110,
+      "stated": 110,
+      "comparison": "absolute error < 1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "110.25-110",
+      "actual": 0.25,
+      "stated": 0.25,
+      "comparison": "absolute error < 1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "5*0.05",
+      "actual": 0.25,
+      "stated": 0.25,
+      "comparison": "absolute error < 1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "1.05*1.05",
+      "actual": 1.1025,
+      "stated": 1.1025,
+      "comparison": "absolute error < 1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100*(1+0.05*2)",
+      "actual": 110.00000000000001,
+      "stated": 110,
+      "comparison": "absolute error < 1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "110.25*1.05",
+      "actual": 115.7625,
+      "stated": 115.7625,
+      "comparison": "absolute error < 1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "110.25*0.05",
+      "actual": 5.5125,
+      "stated": 5.5125,
+      "comparison": "absolute error < 1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100*0.05*3",
+      "actual": 15,
+      "stated": 15,
+      "comparison": "absolute error < 1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100+15",
+      "actual": 115,
+      "stated": 115,
+      "comparison": "absolute error < 1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "115.7625-115",
+      "actual": 0.7625000000000028,
+      "stated": 0.7625,
+      "comparison": "absolute error < 1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "1.06*1.06",
+      "actual": 1.1236000000000002,
+      "stated": 1.1236,
+      "comparison": "absolute error < 1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "150*1.1236",
+      "actual": 168.54,
+      "stated": 168.54,
+      "comparison": "absolute error < 1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "150*1.06",
+      "actual": 159,
+      "stated": 159,
+      "comparison": "absolute error < 1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "150*(1+0.06*2)",
+      "actual": 168.00000000000003,
+      "stated": 168,
+      "comparison": "absolute error < 1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "150+150*0.06*2",
+      "actual": 168,
+      "stated": 168,
+      "comparison": "absolute error < 1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "240/1.04",
+      "actual": 230.76923076923077,
+      "stated": 230.77,
+      "comparison": "rounded to cents",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "N1 compound100*1.05",
+      "actual": 105,
+      "stated": 105,
+      "comparison": "absolute error < 1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "N1 simple100*(1+0.05)",
+      "actual": 105,
+      "stated": 105,
+      "comparison": "absolute error < 1e-10",
+      "arithmeticAgrees": true
+    }
+  ],
+  "arithmeticAllAgree": true,
+  "semanticGate": "No",
+  "temporalFailure": "The 5 earning .25 in Year2 is Year1 interest, not Year2 interest. Year2 total interest is 5.25.",
+  "scopeFailure": "Positive r alone does not imply compound > simple: N1 both 105. Cause item omitted multi-period restriction.",
+  "contentModified": false
+}

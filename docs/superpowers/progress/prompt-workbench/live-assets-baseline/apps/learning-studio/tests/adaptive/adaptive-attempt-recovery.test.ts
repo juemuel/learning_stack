@@ -1,0 +1,82 @@
+import { expect, it } from "vitest";
+import { AdaptiveLearningService } from "../../src/modules/adaptive/adaptive-learning-service.js";
+import { learningHarness } from "./adaptive-learning-fixtures.js";
+import { waitFor } from "./adaptive-fixtures.js";
+it.each(["intent", "evidence", "attempt", "progress"])("replay after %s crash preserves one fixed verdict and evidence", async boundary => {
+  const h = await learningHarness();
+  h.learningService.deps.crashPoint = point => { if (point === boundary) throw new Error("simulated crash"); };
+  await expect(h.learningService.submitAttempt(h.run.sessionId, "b", "121", "once", h.snapshot.activitySnapshotId)).rejects.toThrow("simulated crash");
+  expect(await h.store.listJobs(h.run.runId)).toEqual([]);
+  const intent = await h.learningService.intents.readAttemptByKey(h.run.sessionId, "once");
+  const restart = new AdaptiveLearningService({ ...h.learningService.deps, crashPoint: undefined });
+  const outcome = await restart.submitAttempt(h.run.sessionId, "b", "121", "once", h.snapshot.activitySnapshotId);
+  expect(outcome).toMatchObject({ result: "correct", activityCompleted: true });
+  const session = (await h.store.readSession(h.run.sessionId))!;
+  expect(session.attempts).toHaveLength(1);
+  expect(session.attempts[0]!.submittedAt).toBe(intent!.evidence!.submittedAt);
+  expect(await h.store.readEvidence(h.run.runId, session.attempts[0]!.evidenceId)).toEqual(intent!.evidence);
+  expect(await h.store.listJobs(h.run.runId)).toHaveLength(1);
+  await waitFor(async () => (await h.generation.statusForRun(h.run.runId)).status === "failed");
+  expect(await restart.submitAttempt(h.run.sessionId, "b", "121", "once", h.snapshot.activitySnapshotId)).toEqual(outcome);
+  expect((await h.store.readSession(h.run.sessionId))!.attempts).toHaveLength(1);
+});
+it("concurrent same key deduplicates and changed full body conflicts", async () => {
+  const h = await learningHarness();
+  const answers = await Promise.all([1, 2].map(() => h.learningService.submitAttempt(h.run.sessionId, "b", "100", "same", h.snapshot.activitySnapshotId)));
+  expect(answers[0]).toEqual(answers[1]);
+  expect((await h.store.readSession(h.run.sessionId))!.attempts).toHaveLength(1);
+  await expect(h.learningService.submitAttempt(h.run.sessionId, "b", "121", "same", h.snapshot.activitySnapshotId)).rejects.toMatchObject({ status: 409, code: "IDEMPOTENCY_KEY_REUSED" });
+});
+it("concurrent changed body allows exactly one committed attempt", async () => {
+  const h = await learningHarness();
+  const results = await Promise.allSettled(["100", "101"].map(answer => h.learningService.submitAttempt(h.run.sessionId, "b", answer, "same", h.snapshot.activitySnapshotId)));
+  expect(results.filter(result => result.status === "fulfilled")).toHaveLength(1);
+  expect(results.find(result => result.status === "rejected")).toMatchObject({ reason: { status: 409, code: "IDEMPOTENCY_KEY_REUSED" } });
+  expect((await h.store.readSession(h.run.sessionId))!.attempts).toHaveLength(1);
+});
+it("explicit continue replays durable intent before scheduling", async () => {
+  const h = await learningHarness();
+  h.learningService.deps.crashPoint = point => { if (point === "evidence") throw new Error("crash"); };
+  await expect(h.learningService.submitAttempt(h.run.sessionId, "b", "121", "once", h.snapshot.activitySnapshotId)).rejects.toThrow("crash");
+  const restart = new AdaptiveLearningService({ ...h.learningService.deps, crashPoint: undefined });
+  await restart.continueRun(h.run.sessionId, "continue");
+  expect((await h.store.readSession(h.run.sessionId))!.activityProgress[0]!.state).toBe("completed");
+  await waitFor(async () => (await h.generation.statusForRun(h.run.runId)).status === "failed");
+  expect(await h.store.listJobs(h.run.runId)).toHaveLength(1);
+});
+it.each(["intent", "progress"])("reading completion replay after %s crash creates no mastery evidence", async boundary => {
+  const h = await learningHarness("self-check");
+  h.learningService.deps.crashPoint = point => { if (point === boundary) throw new Error("read crash"); };
+  await expect(h.learningService.completeActivity(h.run.sessionId, "a0", "read", h.snapshot.activitySnapshotId)).rejects.toThrow("read crash");
+  expect(await h.store.listJobs(h.run.runId)).toEqual([]);
+  const restart = new AdaptiveLearningService({ ...h.learningService.deps, crashPoint: undefined });
+  expect(await restart.completeActivity(h.run.sessionId, "a0", "read", h.snapshot.activitySnapshotId)).toEqual({ activityId: "a0", completed: true });
+  expect((await h.store.readSession(h.run.sessionId))!.attempts).toEqual([]);
+  await waitFor(async () => (await h.generation.statusForRun(h.run.runId)).status === "failed");
+  const input = await h.store.readInput((await h.store.listJobs(h.run.runId))[0]!.jobId);
+  expect(input.kind === "activity" && input.context.evidenceState).toBe("unknown");
+});
+it("scheduling allocation failure leaves committed answer replayable through continue", async () => {
+  const h = await learningHarness();
+  h.generation.deps.crashPoint = point => { if (point === "job-written") throw new Error("allocation crash"); };
+  expect(await h.learningService.submitAttempt(h.run.sessionId, "b", "121", "one", h.snapshot.activitySnapshotId)).toMatchObject({ result: "correct", activityCompleted: true });
+  expect((await h.learningService.intents.readAttemptByKey(h.run.sessionId, "one"))!.phase).toBe("committed");
+  expect((await h.store.readSession(h.run.sessionId))!.activityProgress[0]!.state).toBe("completed");
+  h.generation.deps.crashPoint = undefined;
+  await h.learningService.continueRun(h.run.sessionId, "continue");
+  await waitFor(async () => (await h.generation.statusForRun(h.run.runId)).status === "failed");
+  expect(await h.store.listJobs(h.run.runId)).toHaveLength(1);
+  expect((await h.store.readSession(h.run.sessionId))!.attempts).toHaveLength(1);
+});
+it("completion intent store freezes archive facts and supports independent compensation phases", async () => {
+  const h = await learningHarness();
+  const run = (await h.store.readRun(h.run.runId))!;
+  const intent = { intentId: "intent-" + "a".repeat(16), sessionId: run.sessionId, runId: run.runId, key: "version-complete", requestHash: "f".repeat(64), archive: { ...h.context.identity, archiveId: "archive-" + "a".repeat(16), runId: run.runId, sessionId: run.sessionId, planId: h.plan.planId, activityRefs: run.activityRefs, coveredGoals: h.plan.requiredCoverage, attemptIds: [], endedAt: "2026-10-08T00:00:00.000Z" }, nextBlueprintId: "v2", nextRunId: null, phase: "prepared" as const, createdAt: "2026-10-08T00:00:00.000Z" };
+  await h.learningService.intents.writeCompletionIntent(intent);
+  expect(await h.learningService.intents.readCompletionByKey(run.sessionId, intent.key)).toEqual(intent);
+  await expect(h.learningService.intents.writeCompletionIntent({ ...intent, nextBlueprintId: "v3" })).rejects.toMatchObject({ status: 409 });
+  await h.learningService.intents.saveCompletionPhase(intent, "archive");
+  expect(await h.learningService.intents.listPendingCompletionIntents(run.sessionId)).toMatchObject([{ phase: "archive", archive: { endedAt: "2026-10-08T00:00:00.000Z" } }]);
+  await h.learningService.intents.saveCompletionPhase(intent, "scheduled");
+  expect(await h.learningService.intents.listPendingCompletionIntents(run.sessionId)).toEqual([]);
+});

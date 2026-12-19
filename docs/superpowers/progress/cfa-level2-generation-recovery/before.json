@@ -1,0 +1,32 @@
+{
+  "courseId": "cc77b8e8a893c08d8",
+  "immutableHashes": [
+    {
+      "path": "D:/proj/learning_stack/.learning-studio/cfa-adaptive/syllabus/cc77b8e8a893c08d8/contract/rev-1/content.json",
+      "sha256": "04F668948EB513E839FDF150847DC706EB7B659D2B96D96B122055F07D9320B3"
+    },
+    {
+      "path": "D:/proj/learning_stack/.learning-studio/cfa-adaptive/syllabus/cc77b8e8a893c08d8/rev-1/content.json",
+      "sha256": "A4F0AB41647CA770C2303F1BC6C8CA60D009F504D0D804ABE322204786B518C8"
+    },
+    {
+      "path": "D:/proj/learning_stack/.learning-studio/cfa-adaptive/adaptive/cc77b8e8a893c08d8/syl-8d9edb550aff494a/v1/run-59ecdabea99e451a/inputs/adapt-job-7a31597c08a64e87.json",
+      "sha256": "0801390CFD3D00F1CE19717748B82038AAC10446BDA872180C66F1ED0C6640F0"
+    }
+  ],
+  "secondAttempt": {
+    "issues": [
+      "undeclared question format",
+      "undeclared question format"
+    ],
+    "errorCode": "QUALITY_GATE_FAILED",
+    "rawDraft": "2.draft.txt",
+    "rawFinal": "2.txt"
+  },
+  "jobId": "adapt-job-7a31597c08a64e87",
+  "firstAttempt": {
+    "responseCaptured": false,
+    "errorCode": "AI_UNAVAILABLE",
+    "providerFailureDetail": "not retained; exact transport cause unknown"
+  }
+}

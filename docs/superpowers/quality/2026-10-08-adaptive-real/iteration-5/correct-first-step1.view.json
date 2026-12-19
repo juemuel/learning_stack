@@ -1,0 +1,276 @@
+{
+  "runtimeMode": "adaptive-activity",
+  "completion": {
+    "status": "not-started"
+  },
+  "session": {
+    "sessionId": "sess-29241d086cc34101",
+    "runId": "run-a637445b13134e94",
+    "lastActivityId": "slot0",
+    "endedAt": null,
+    "activityProgress": [
+      {
+        "activityId": "slot0",
+        "state": "not-started"
+      },
+      {
+        "activityId": "slot1",
+        "state": "not-started"
+      }
+    ],
+    "attempts": []
+  },
+  "activities": [
+    {
+      "id": "slot0",
+      "title": "Step 1：货币时间价值",
+      "kind": "lesson",
+      "purpose": "理解货币时间价值基本概念，掌握单笔现金流的现值与未来值计算",
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "blockId": "slot0-h1",
+          "level": 1,
+          "text": "概念讲解"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot0-p1",
+          "paragraphs": [
+            "在金融中，不同时间点的现金流不能直接比较。我们需要把它们换算到同一个时点，才能判断哪个更值钱。这就是货币时间价值（TVM）的核心思想。假设你今天可以收到100元，或者一年后收到105元，在年利率5%的情况下，两者实际上是等值的。这一节我们将学习如何进行这种换算。"
+          ]
+        },
+        {
+          "type": "list",
+          "blockId": "slot0-l1",
+          "ordered": false,
+          "items": [
+            "假设现金流风险相同且可自由兑现",
+            "利率为正且计息期间无其他现金流",
+            "利率与期数的单位必须一致（例如年利率配年期数）"
+          ]
+        },
+        {
+          "type": "table",
+          "blockId": "slot0-t1",
+          "headers": [
+            "符号",
+            "含义",
+            "本例值",
+            "单位"
+          ],
+          "rows": [
+            [
+              "PV",
+              "现值",
+              "100",
+              "元"
+            ],
+            [
+              "FV",
+              "未来值",
+              "105",
+              "元"
+            ],
+            [
+              "r",
+              "年利率",
+              "5%",
+              "—"
+            ],
+            [
+              "N",
+              "期数",
+              "1",
+              "年"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "blockId": "slot0-f1",
+          "latex": "FV = PV \\times (1 + r)^N"
+        },
+        {
+          "type": "formula",
+          "blockId": "slot0-f2",
+          "latex": "PV = \\frac{FV}{(1 + r)^N}"
+        },
+        {
+          "type": "heading",
+          "blockId": "slot0-h2",
+          "level": 1,
+          "text": "示例"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot0-p2",
+          "paragraphs": [
+            "假设你面临两个选择：今天拿100元，或一年后拿105元。年利率为5%。我们分别计算它们的等值金额。"
+          ]
+        },
+        {
+          "type": "table",
+          "blockId": "slot0-t2",
+          "headers": [
+            "步骤",
+            "计算",
+            "结果"
+          ],
+          "rows": [
+            [
+              "计算100元的一期未来值",
+              "100 × (1 + 0.05)",
+              "105 元"
+            ],
+            [
+              "计算105元的一期现值",
+              "105 ÷ (1 + 0.05)",
+              "100 元"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot0-p3",
+          "paragraphs": [
+            "两个金额在今天看来是等值的，因此你可以任意选择。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot0-h3",
+          "level": 1,
+          "text": "小结"
+        },
+        {
+          "type": "summary",
+          "blockId": "slot0-s1",
+          "points": [
+            "现值与未来值可以通过公式互相换算",
+            "指数表示连续乘同一个因子若干次，不可误认为乘以期数",
+            "利率与期数的单位必须一致"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot0-h4",
+          "level": 1,
+          "text": "小实验"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot0-p4",
+          "paragraphs": [
+            "如果年利率变为6%，其他条件不变，重新计算。"
+          ]
+        },
+        {
+          "type": "table",
+          "blockId": "slot0-t3",
+          "headers": [
+            "参数",
+            "原值",
+            "新值"
+          ],
+          "rows": [
+            [
+              "r",
+              "5%",
+              "6%"
+            ],
+            [
+              "PV",
+              "100",
+              "100"
+            ],
+            [
+              "FV",
+              "105",
+              "105"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot0-p5",
+          "paragraphs": [
+            "100元的一期未来值 = 100 × 1.06 = 106 元",
+            "105元的一期现值 = 105 ÷ 1.06 ≈ 99.06 元",
+            "结论：利率上升后，一年后的105元在今天只值99.06元，不如现在拿100元；同时今天的100元在未来能变成106元，超过105元。这说明利率越高，未来的钱折到现在越不值钱。"
+          ]
+        }
+      ],
+      "questionBindings": [
+        {
+          "bindingId": "slot0-b1",
+          "questionId": "slot0-q1",
+          "placement": "activity-end",
+          "required": true,
+          "order": 0
+        }
+      ],
+      "completionRule": {
+        "type": "required-questions-correct"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "slot0-q1",
+      "type": "single-choice",
+      "prompt": "假设你可以选择现在收到200元，或一年后收到215元，年利率为4%。下列哪项陈述正确？",
+      "knowledgePointIds": [
+        "tvm_pv_fv"
+      ],
+      "reviewable": true,
+      "choices": [
+        {
+          "id": "a",
+          "text": "现值 = 215 ÷ 1.04 = 206.73，所以应选现在"
+        },
+        {
+          "id": "b",
+          "text": "现值 = 215 ÷ 1.04 = 206.73，所以应选一年后"
+        },
+        {
+          "id": "c",
+          "text": "现值 = 215 × 1.04 = 223.6，所以应选一年后"
+        },
+        {
+          "id": "d",
+          "text": "现值 = 200 ÷ 1.04 = 192.31，所以应选现在"
+        }
+      ]
+    }
+  ],
+  "activitySources": [
+    {
+      "activityId": "slot0",
+      "source": {
+        "kind": "activity-snapshot",
+        "runId": "run-a637445b13134e94",
+        "activitySnapshotId": "act-snap-7686a7188f9f4ad6"
+      }
+    }
+  ],
+  "slots": [
+    {
+      "slotId": "slot0",
+      "title": "Step 1：货币时间价值",
+      "state": "not-started",
+      "ready": true
+    },
+    {
+      "slotId": "slot1",
+      "title": "Step 2：复利与单利比较",
+      "state": "not-started",
+      "ready": false
+    }
+  ],
+  "generation": {
+    "status": "succeeded",
+    "jobId": "adapt-job-1a6bc08a68e84dde",
+    "slotId": "slot0"
+  }
+}

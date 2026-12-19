@@ -1,0 +1,4 @@
+src/modules/prompts/activity-checkpoint-guidance.ts
+src/modules/prompts/defaults/accepted.json
+src/modules/prompts/defaults/development.json
+tests/prompts/progressive-checkpoints.test.ts

@@ -1,0 +1,9 @@
+{
+  "onlyIndependentCalls": 1,
+  "recordedNodes": [
+    "activity-editor"
+  ],
+  "existingFlowStatus": "interrupted",
+  "existingFlowCalls": 1,
+  "realAI": false
+}

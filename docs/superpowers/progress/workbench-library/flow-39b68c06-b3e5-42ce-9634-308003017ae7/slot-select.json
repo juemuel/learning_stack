@@ -1,0 +1,308 @@
+{
+  "flowId": "flow-39b68c06-b3e5-42ce-9634-308003017ae7",
+  "stepId": "flow-39b68c06-b3e5-42ce-9634-308003017ae7-step-012",
+  "record": {
+    "stepId": "flow-39b68c06-b3e5-42ce-9634-308003017ae7-step-012",
+    "templateStepId": "slot-select",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "slot-select",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T17:36:39.436Z",
+    "finishedAt": "2026-10-11T17:36:39.442Z",
+    "durationMilliseconds": 6,
+    "callStarted": null,
+    "inputHash": "01c881d1ed8bcdb30c5388a6185ef543468fd12f06662094a928b686e08162b2",
+    "outputHash": "6e73d933c7d87347d2d43e405da5b97910c9affeeb515b741a6a4872425830c6",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "plan": {
+      "planId": "plan-182e74b731aae91a",
+      "identity": {
+        "courseId": "chinese-metaphysics",
+        "syllabusRevisionId": "syl-850eb684b4c04cf3",
+        "blueprintId": "v1",
+        "learnerId": "default"
+      },
+      "slots": [
+        {
+          "slotId": "slot-0",
+          "order": 0,
+          "title": "阴阳概念",
+          "goal": "理解阴阳对立统一，能观察并描述生活中的阴阳现象。",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "能观察并描述阴阳现象"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot-1",
+          "order": 1,
+          "title": "五行概念",
+          "goal": "理解五行基本属性与生发、显现、承载、边界、滋养的含义，并能对符号进行分类。",
+          "dependsOn": [
+            "slot-0"
+          ],
+          "requiredCoverage": [
+            "独立符号分类或编码"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot-2",
+          "order": 2,
+          "title": "生克关系",
+          "goal": "理解相生相克关系，能解释结构关系。",
+          "dependsOn": [
+            "slot-1"
+          ],
+          "requiredCoverage": [
+            "结构关系解释"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot-3",
+          "order": 3,
+          "title": "旺相休囚死",
+          "goal": "掌握旺衰节律，能判断力量边界。",
+          "dependsOn": [
+            "slot-2"
+          ],
+          "requiredCoverage": [
+            "理性边界判断"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot-4",
+          "order": 4,
+          "title": "综合结构图",
+          "goal": "整合阴阳五行生克旺衰，建立结构图，并能进行独立分类和边界判断。",
+          "dependsOn": [
+            "slot-3"
+          ],
+          "requiredCoverage": [
+            "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。",
+            "用对立统一、相生相克、旺衰节律建立第一套结构图。"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        }
+      ],
+      "requiredCoverage": [
+        "能观察并描述阴阳现象",
+        "独立符号分类或编码",
+        "结构关系解释",
+        "理性边界判断",
+        "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。",
+        "用对立统一、相生相克、旺衰节律建立第一套结构图。"
+      ],
+      "inputHash": "cbe87c4803e214df0531f7a92b1631466af6ed7bbe534c96d03ab202546eda9e",
+      "generatedAt": "2026-10-11T17:36:39.410Z"
+    }
+  },
+  "output": {
+    "templateStepId": "slot-select",
+    "status": "computed",
+    "input": {
+      "plan": {
+        "planId": "plan-182e74b731aae91a",
+        "identity": {
+          "courseId": "chinese-metaphysics",
+          "syllabusRevisionId": "syl-850eb684b4c04cf3",
+          "blueprintId": "v1",
+          "learnerId": "default"
+        },
+        "slots": [
+          {
+            "slotId": "slot-0",
+            "order": 0,
+            "title": "阴阳概念",
+            "goal": "理解阴阳对立统一，能观察并描述生活中的阴阳现象。",
+            "dependsOn": [],
+            "requiredCoverage": [
+              "能观察并描述阴阳现象"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot-1",
+            "order": 1,
+            "title": "五行概念",
+            "goal": "理解五行基本属性与生发、显现、承载、边界、滋养的含义，并能对符号进行分类。",
+            "dependsOn": [
+              "slot-0"
+            ],
+            "requiredCoverage": [
+              "独立符号分类或编码"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot-2",
+            "order": 2,
+            "title": "生克关系",
+            "goal": "理解相生相克关系，能解释结构关系。",
+            "dependsOn": [
+              "slot-1"
+            ],
+            "requiredCoverage": [
+              "结构关系解释"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot-3",
+            "order": 3,
+            "title": "旺相休囚死",
+            "goal": "掌握旺衰节律，能判断力量边界。",
+            "dependsOn": [
+              "slot-2"
+            ],
+            "requiredCoverage": [
+              "理性边界判断"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot-4",
+            "order": 4,
+            "title": "综合结构图",
+            "goal": "整合阴阳五行生克旺衰，建立结构图，并能进行独立分类和边界判断。",
+            "dependsOn": [
+              "slot-3"
+            ],
+            "requiredCoverage": [
+              "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。",
+              "用对立统一、相生相克、旺衰节律建立第一套结构图。"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          }
+        ],
+        "requiredCoverage": [
+          "能观察并描述阴阳现象",
+          "独立符号分类或编码",
+          "结构关系解释",
+          "理性边界判断",
+          "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。",
+          "用对立统一、相生相克、旺衰节律建立第一套结构图。"
+        ],
+        "inputHash": "cbe87c4803e214df0531f7a92b1631466af6ed7bbe534c96d03ab202546eda9e",
+        "generatedAt": "2026-10-11T17:36:39.410Z"
+      }
+    },
+    "output": {
+      "selected": {
+        "slotId": "slot-0",
+        "order": 0,
+        "title": "阴阳概念",
+        "goal": "理解阴阳对立统一，能观察并描述生活中的阴阳现象。",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "能观察并描述阴阳现象"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      },
+      "index": 0,
+      "total": 5
+    },
+    "inputHash": "01c881d1ed8bcdb30c5388a6185ef543468fd12f06662094a928b686e08162b2",
+    "outputHash": "de53b2f0eb6b2ea9541984c852216bb1d205d1ca9d2ac2f53c20cd66cc5e4305",
+    "changes": [
+      {
+        "target": "selected",
+        "source": "flow.plan",
+        "pointer": "/0",
+        "value": {
+          "slotId": "slot-0",
+          "order": 0,
+          "title": "阴阳概念",
+          "goal": "理解阴阳对立统一，能观察并描述生活中的阴阳现象。",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "能观察并描述阴阳现象"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        "valueHash": "f15c8a46eef8a844856ae7f5dd85030b19d9dc2b1e3c2b6d9402d81a80a789a8"
+      }
+    ],
+    "requiredSources": [],
+    "warnings": []
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "01c881d1ed8bcdb30c5388a6185ef543468fd12f06662094a928b686e08162b2",
+  "outputHash": "6e73d933c7d87347d2d43e405da5b97910c9affeeb515b741a6a4872425830c6",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

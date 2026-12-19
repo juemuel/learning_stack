@@ -1,0 +1,7 @@
+warning: in the working copy of 'apps/learning-studio/src/web/components/PromptFlowExecutionCanvas.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'apps/learning-studio/src/web/components/PromptFlowRunPanel.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'apps/learning-studio/src/web/components/PromptFlowStepDetails.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'apps/learning-studio/src/web/pages/PromptWorkbenchPage.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'apps/learning-studio/src/web/styles.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'apps/learning-studio/tests/web/prompt-flow-step-details.test.tsx', LF will be replaced by CRLF the next time Git touches it
+exit=0

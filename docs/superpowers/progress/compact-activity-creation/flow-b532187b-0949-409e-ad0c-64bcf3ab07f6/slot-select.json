@@ -1,0 +1,246 @@
+{
+  "flowId": "flow-b532187b-0949-409e-ad0c-64bcf3ab07f6",
+  "stepId": "flow-b532187b-0949-409e-ad0c-64bcf3ab07f6-step-012",
+  "record": {
+    "stepId": "flow-b532187b-0949-409e-ad0c-64bcf3ab07f6-step-012",
+    "templateStepId": "slot-select",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "slot-select",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T07:12:08.213Z",
+    "finishedAt": "2026-10-11T07:12:08.217Z",
+    "durationMilliseconds": 4,
+    "callStarted": null,
+    "inputHash": "dd4e980d7833529f6aec26b28f4cc61659f4de0b997b7945fe38df092e7a501d",
+    "outputHash": "c251f4d6430c83a90e8ccfc1ecea83487137fe488abc9949d618652b44b204c2",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "plan": {
+      "planId": "plan-42baa68f73f51778",
+      "identity": {
+        "courseId": "flow-trial",
+        "syllabusRevisionId": "syl-flowtrial",
+        "blueprintId": "v1",
+        "learnerId": "default"
+      },
+      "slots": [
+        {
+          "slotId": "slot-0",
+          "order": 0,
+          "title": "阴阳爻的含义",
+          "goal": "能够识别并解释阴阳爻的含义",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+            "能够识别并解释阴阳爻的含义"
+          ],
+          "requiredSections": [
+            "引入",
+            "讲解",
+            "示范",
+            "练习",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot-1",
+          "order": 1,
+          "title": "八卦卦名与卦象及爻位规则",
+          "goal": "能够默写八卦卦名与基本卦象，能够描述爻位的基本规则",
+          "dependsOn": [
+            "slot-0"
+          ],
+          "requiredCoverage": [
+            "能够默写八卦卦名与基本卦象",
+            "能够描述爻位的基本规则"
+          ],
+          "requiredSections": [
+            "引入",
+            "讲解",
+            "示范",
+            "练习",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot-2",
+          "order": 2,
+          "title": "综合应用与验证",
+          "goal": "能够默写八卦卦名与基本卦象，识别并解释阴阳爻的含义，描述爻位的基本规则。",
+          "dependsOn": [
+            "slot-1"
+          ],
+          "requiredCoverage": [
+            "能够默写八卦卦名与基本卦象，识别并解释阴阳爻的含义，描述爻位的基本规则。"
+          ],
+          "requiredSections": [
+            "引入",
+            "讲解",
+            "示范",
+            "练习",
+            "小结"
+          ]
+        }
+      ],
+      "requiredCoverage": [
+        "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+        "能够默写八卦卦名与基本卦象",
+        "能够识别并解释阴阳爻的含义",
+        "能够描述爻位的基本规则",
+        "能够默写八卦卦名与基本卦象，识别并解释阴阳爻的含义，描述爻位的基本规则。"
+      ],
+      "inputHash": "31d5eff47ded9b70d15e26d1fcc3f450914f9ab30c97f73aefac43e2ffc45742",
+      "generatedAt": "2026-10-11T07:12:08.205Z"
+    }
+  },
+  "output": {
+    "templateStepId": "slot-select",
+    "status": "computed",
+    "input": {
+      "plan": {
+        "planId": "plan-42baa68f73f51778",
+        "identity": {
+          "courseId": "flow-trial",
+          "syllabusRevisionId": "syl-flowtrial",
+          "blueprintId": "v1",
+          "learnerId": "default"
+        },
+        "slots": [
+          {
+            "slotId": "slot-0",
+            "order": 0,
+            "title": "阴阳爻的含义",
+            "goal": "能够识别并解释阴阳爻的含义",
+            "dependsOn": [],
+            "requiredCoverage": [
+              "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+              "能够识别并解释阴阳爻的含义"
+            ],
+            "requiredSections": [
+              "引入",
+              "讲解",
+              "示范",
+              "练习",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot-1",
+            "order": 1,
+            "title": "八卦卦名与卦象及爻位规则",
+            "goal": "能够默写八卦卦名与基本卦象，能够描述爻位的基本规则",
+            "dependsOn": [
+              "slot-0"
+            ],
+            "requiredCoverage": [
+              "能够默写八卦卦名与基本卦象",
+              "能够描述爻位的基本规则"
+            ],
+            "requiredSections": [
+              "引入",
+              "讲解",
+              "示范",
+              "练习",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot-2",
+            "order": 2,
+            "title": "综合应用与验证",
+            "goal": "能够默写八卦卦名与基本卦象，识别并解释阴阳爻的含义，描述爻位的基本规则。",
+            "dependsOn": [
+              "slot-1"
+            ],
+            "requiredCoverage": [
+              "能够默写八卦卦名与基本卦象，识别并解释阴阳爻的含义，描述爻位的基本规则。"
+            ],
+            "requiredSections": [
+              "引入",
+              "讲解",
+              "示范",
+              "练习",
+              "小结"
+            ]
+          }
+        ],
+        "requiredCoverage": [
+          "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+          "能够默写八卦卦名与基本卦象",
+          "能够识别并解释阴阳爻的含义",
+          "能够描述爻位的基本规则",
+          "能够默写八卦卦名与基本卦象，识别并解释阴阳爻的含义，描述爻位的基本规则。"
+        ],
+        "inputHash": "31d5eff47ded9b70d15e26d1fcc3f450914f9ab30c97f73aefac43e2ffc45742",
+        "generatedAt": "2026-10-11T07:12:08.205Z"
+      }
+    },
+    "output": {
+      "selected": {
+        "slotId": "slot-0",
+        "order": 0,
+        "title": "阴阳爻的含义",
+        "goal": "能够识别并解释阴阳爻的含义",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+          "能够识别并解释阴阳爻的含义"
+        ],
+        "requiredSections": [
+          "引入",
+          "讲解",
+          "示范",
+          "练习",
+          "小结"
+        ]
+      },
+      "index": 0,
+      "total": 3
+    },
+    "inputHash": "dd4e980d7833529f6aec26b28f4cc61659f4de0b997b7945fe38df092e7a501d",
+    "outputHash": "88f99e7fb79ab928b39de27d3d37cde35962c374fd61e478251ce1b0beb35a0d",
+    "changes": [
+      {
+        "target": "selected",
+        "source": "flow.plan",
+        "pointer": "/0",
+        "value": {
+          "slotId": "slot-0",
+          "order": 0,
+          "title": "阴阳爻的含义",
+          "goal": "能够识别并解释阴阳爻的含义",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+            "能够识别并解释阴阳爻的含义"
+          ],
+          "requiredSections": [
+            "引入",
+            "讲解",
+            "示范",
+            "练习",
+            "小结"
+          ]
+        },
+        "valueHash": "88fecd756dcf28f1d98edcc19ab56c41a28f7b048396ff3a4f81d122076a3d0e"
+      }
+    ],
+    "requiredSources": [],
+    "warnings": []
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "dd4e980d7833529f6aec26b28f4cc61659f4de0b997b7945fe38df092e7a501d",
+  "outputHash": "c251f4d6430c83a90e8ccfc1ecea83487137fe488abc9949d618652b44b204c2",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

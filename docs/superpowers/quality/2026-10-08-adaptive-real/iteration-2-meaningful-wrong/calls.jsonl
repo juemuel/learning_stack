@@ -1,0 +1,2 @@
+{"n":1,"model":"dots3-note-prev","hash":"34b6940fb74a449e56bf003c0a086ba5254cd61ca3d23ef754e3504449778892","milliseconds":32986,"status":"received","bytes":2223}
+{"n":2,"model":"dots3-note-prev","hash":"2c6f8432eb8d0ea3f59c9e5ff401e733db5cdd64e772bdab54ed79e3dda89c78","milliseconds":120003,"status":"failed","reason":"AIGatewayError: AI 请求失败：AI 请求超时（120000ms）"}

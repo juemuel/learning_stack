@@ -1,0 +1,66 @@
+{
+  "flowId": "flow-05ac8499-19c4-487e-8970-451d20b766e6",
+  "stepId": "flow-05ac8499-19c4-487e-8970-451d20b766e6-step-018",
+  "record": {
+    "stepId": "flow-05ac8499-19c4-487e-8970-451d20b766e6-step-018",
+    "templateStepId": "decode:activity-editor",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:activity-editor",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-09T14:30:57.721Z",
+    "finishedAt": "2026-10-09T14:30:57.724Z",
+    "durationMilliseconds": 3,
+    "callStarted": null,
+    "inputHash": "1c317c7d1350a41be4449293ac9555eeb52303f6fe66a0b2f08e9139e5023184",
+    "outputHash": "9980d3129478ac7ea43024385ce029d221de8d3842bdb8d49ff1a64ed1c13ff4",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\"activity\":{\"id\":\"fixture-slot\",\"title\":\"plan-marker\",\"kind\":\"reading\",\"purpose\":\"能计算复利终值并解释变化 contract-marker\",\"contentBlocks\":[{\"type\":\"prose\",\"blockId\":\"fixture-slot-body\",\"paragraphs\":[\"editor-marker\",\"讲解\",\"例子\",\"小结\",\"能计算复利终值并解释变化 contract-marker\"]}],\"questionBindings\":[],\"completionRule\":{\"type\":\"content-read\"}},\"questions\":[],\"coveredGoals\":[\"能计算复利终值并解释变化 contract-marker\"],\"teachingSummary\":\"editor-marker\"}"
+  },
+  "output": {
+    "activity": {
+      "id": "fixture-slot",
+      "title": "plan-marker",
+      "kind": "reading",
+      "purpose": "能计算复利终值并解释变化 contract-marker",
+      "contentBlocks": [
+        {
+          "type": "prose",
+          "blockId": "fixture-slot-body",
+          "paragraphs": [
+            "editor-marker",
+            "讲解",
+            "例子",
+            "小结",
+            "能计算复利终值并解释变化 contract-marker"
+          ]
+        }
+      ],
+      "questionBindings": [],
+      "completionRule": {
+        "type": "content-read"
+      }
+    },
+    "questions": [],
+    "coveredGoals": [
+      "能计算复利终值并解释变化 contract-marker"
+    ],
+    "teachingSummary": "editor-marker"
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "1c317c7d1350a41be4449293ac9555eeb52303f6fe66a0b2f08e9139e5023184",
+  "outputHash": "9980d3129478ac7ea43024385ce029d221de8d3842bdb8d49ff1a64ed1c13ff4",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null,
+  "artifactHash": "7acd4677fedd2b1daa0e3e19652508c0f11c070ee337b1d7b44149b75c0ca997"
+}

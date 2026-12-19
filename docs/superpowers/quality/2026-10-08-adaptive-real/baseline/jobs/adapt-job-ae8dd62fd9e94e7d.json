@@ -1,0 +1,20 @@
+{
+  "jobId": "adapt-job-ae8dd62fd9e94e7d",
+  "identity": {
+    "courseId": "c7c5b76a5291691f3",
+    "syllabusRevisionId": "syl-97f8c5b9f15b41d7",
+    "blueprintId": "v2",
+    "learnerId": "default"
+  },
+  "runId": "run-a78cffb84e9e4f6a",
+  "kind": "plan",
+  "slotId": null,
+  "inputHash": "17ccd94330de53e0645732779ea59a8dade19243ac6d8d2b768d91b0b78c545b",
+  "status": "succeeded",
+  "attemptNo": 1,
+  "candidateSnapshotId": null,
+  "candidatePlanId": "plan-1a1f90ec70fe4e2f",
+  "errorCode": null,
+  "retryKeys": [],
+  "createdAt": "2026-10-08T11:29:09.391Z"
+}

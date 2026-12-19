@@ -1,0 +1,115 @@
+{
+  "sourceFlow": "flow-ff13af35-8add-435a-b8a7-4e3fe63fc03a",
+  "originalSchemaIssues": [
+    {
+      "question": 0,
+      "path": [
+        "knowledgePointIds",
+        0
+      ],
+      "message": "Invalid string: must match pattern /^[A-Za-z0-9][A-Za-z0-9._:-]*$/"
+    },
+    {
+      "question": 1,
+      "path": [
+        "knowledgePointIds",
+        0
+      ],
+      "message": "Invalid string: must match pattern /^[A-Za-z0-9][A-Za-z0-9._:-]*$/"
+    },
+    {
+      "question": 2,
+      "path": [
+        "knowledgePointIds",
+        0
+      ],
+      "message": "Invalid string: must match pattern /^[A-Za-z0-9][A-Za-z0-9._:-]*$/"
+    },
+    {
+      "question": 3,
+      "path": [
+        "knowledgePointIds",
+        0
+      ],
+      "message": "Invalid string: must match pattern /^[A-Za-z0-9][A-Za-z0-9._:-]*$/"
+    }
+  ],
+  "currentNormalizerChanges": [],
+  "prototypeChanges": [
+    {
+      "path": "questions[0].knowledgePointIds[0]",
+      "from": "计算器基本操作",
+      "to": "kp-utf8-e8aea1e7ae97e599a8e59fbae69cace6938de4bd9c"
+    },
+    {
+      "path": "questions[1].knowledgePointIds[0]",
+      "from": "现值与终值含义及单位",
+      "to": "kp-utf8-e78eb0e580bce4b88ee7bb88e580bce590abe4b989e58f8ae58d95e4bd8d"
+    },
+    {
+      "path": "questions[2].knowledgePointIds[0]",
+      "from": "双向一期代入",
+      "to": "kp-utf8-e58f8ce59091e4b880e69c9fe4bba3e585a5"
+    },
+    {
+      "path": "questions[3].knowledgePointIds[0]",
+      "from": "双向一期代入",
+      "to": "kp-utf8-e58f8ce59091e4b880e69c9fe4bba3e585a5"
+    }
+  ],
+  "originalGate": {
+    "ok": false,
+    "errorCode": "SCHEMA_FAILED",
+    "issues": [
+      "Invalid string: must match pattern /^[A-Za-z0-9][A-Za-z0-9._:-]*$/",
+      "Invalid string: must match pattern /^[A-Za-z0-9][A-Za-z0-9._:-]*$/",
+      "Invalid string: must match pattern /^[A-Za-z0-9][A-Za-z0-9._:-]*$/",
+      "Invalid string: must match pattern /^[A-Za-z0-9][A-Za-z0-9._:-]*$/"
+    ]
+  },
+  "prototypeGate": {
+    "ok": true,
+    "gateVersion": "adaptive-activity-v1",
+    "checkedAt": "2026-10-11T18:46:48.131Z",
+    "semantic": "not-run"
+  },
+  "nonTagFieldsUnchanged": true,
+  "idempotent": true,
+  "sharedTagAcrossQuestions": true,
+  "legalTagsPreserved": true,
+  "rejections": [
+    {
+      "name": "empty",
+      "result": "rejected"
+    },
+    {
+      "name": "whitespace",
+      "result": "rejected"
+    },
+    {
+      "name": "non-string",
+      "result": "rejected"
+    },
+    {
+      "name": "unpaired-surrogate",
+      "result": "rejected"
+    },
+    {
+      "name": "input-overlength",
+      "result": "rejected"
+    },
+    {
+      "name": "encoding-overlength",
+      "result": "rejected"
+    },
+    {
+      "name": "legal-prefix-collision",
+      "result": "rejected"
+    },
+    {
+      "name": "array-overlength",
+      "result": "rejected"
+    }
+  ],
+  "scope": "diagnostic-only; deterministic gate pass is not teaching acceptance or publication"
+}

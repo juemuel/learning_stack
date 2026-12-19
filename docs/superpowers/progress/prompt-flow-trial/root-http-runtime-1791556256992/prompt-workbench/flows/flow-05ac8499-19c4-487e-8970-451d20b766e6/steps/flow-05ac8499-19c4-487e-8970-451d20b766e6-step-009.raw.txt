@@ -1,0 +1,1 @@
+{"slots":[{"slotId":"fixture-slot","order":0,"title":"plan-marker","goal":"能计算复利终值并解释变化 contract-marker","dependsOn":[],"requiredCoverage":["能计算复利终值并解释变化 contract-marker"],"requiredSections":["讲解","例子","小结"]}],"requiredCoverage":["能计算复利终值并解释变化 contract-marker"]}

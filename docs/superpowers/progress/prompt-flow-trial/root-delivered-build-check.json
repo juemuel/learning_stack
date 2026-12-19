@@ -1,0 +1,17 @@
+{
+  "assets": [
+    {
+      "asset": "index-AE3o6oVQ.css",
+      "htmlReferences": true,
+      "hashMatches": true
+    },
+    {
+      "asset": "index-CZKuKPsi.js",
+      "htmlReferences": true,
+      "hashMatches": true
+    }
+  ],
+  "compiledDefaultJsonHash": "AC255C96BE92CAA90FEC7E68B02C5236C61165A3704B6DEBDA98010490398AC7",
+  "formalPort": 4450,
+  "realGenerationTriggered": false
+}

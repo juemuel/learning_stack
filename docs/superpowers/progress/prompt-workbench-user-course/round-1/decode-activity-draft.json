@@ -1,0 +1,229 @@
+{
+  "flowId": "flow-624c3d78-5fe3-4018-bb43-e5f150a688ac",
+  "stepId": "flow-624c3d78-5fe3-4018-bb43-e5f150a688ac-step-015",
+  "record": {
+    "stepId": "flow-624c3d78-5fe3-4018-bb43-e5f150a688ac-step-015",
+    "templateStepId": "decode:activity-draft",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:activity-draft",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-10T22:48:22.051Z",
+    "finishedAt": "2026-10-10T22:48:22.056Z",
+    "durationMilliseconds": 5,
+    "callStarted": null,
+    "inputHash": "d79bdd874c647fa922db17f4351bd969666bf2efcf3a4860443243401ee519d2",
+    "outputHash": "6ded86873a81e07221e4966ae64ad0c1da56bfb3a8960b2099f6acb3d943c52c",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\n  \"activity\": {\n    \"id\": \"slot0\",\n    \"title\": \"基础认知\",\n    \"kind\": \"基础认知\",\n    \"purpose\": \"理解汇报核心要素与常见误区，能识别汇报结构，能列举汇报要素\",\n    \"contentBlocks\": [\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot0-h1\",\n        \"level\": 1,\n        \"text\": \"汇报结构\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot0-p1\",\n        \"paragraphs\": [\n          \"假设小明是一名新入职的项目经理，需要向团队汇报一个紧急项目的进展。他应该如何组织汇报以确保清晰有效？\",\n          \"一个标准的汇报结构通常包括三个主要部分：引言、主体和结论。引言部分介绍背景和目的，让听众快速了解上下文；主体部分详细展示数据、分析和关键点；结论部分总结要点并提出下一步行动。\",\n          \"常见误区包括忽略引言导致听众困惑，或缺少结论使汇报不完整。例如，如果小明直接跳到数据而不介绍背景，团队可能无法理解汇报的意义。\"\n        ]\n      },\n      {\n        \"type\": \"table\",\n        \"blockId\": \"slot0-t1\",\n        \"headers\": [\"部分\", \"描述\"],\n        \"rows\": [\n          [\"引言\", \"介绍背景、目的和议程\"],\n          [\"主体\", \"呈现数据、分析和讨论\"],\n          [\"结论\", \"总结发现和建议下一步\"]\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot0-h2\",\n        \"level\": 1,\n        \"text\": \"核心要素\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot0-p2\",\n        \"paragraphs\": [\n          \"除了结构，汇报还需要包含核心要素来传递信息。这些要素确保汇报内容完整且有说服力。\",\n          \"核心要素包括目标、数据、分析和结论。目标定义汇报要达到的目的；数据提供支持观点的事实；分析解释数据的含义；结论总结要点和行动建议。\",\n          \"常见误区是只罗列数据而不分析，或缺少明确目标，使汇报失去焦点。\"\n        ]\n      },\n      {\n        \"type\": \"vocabulary-grid\",\n        \"blockId\": \"slot0-vg1\",\n        \"entries\": [\n          {\n            \"term\": \"目标\",\n            \"meaning\": \"汇报要达到的主要目的或信息\"\n          },\n          {\n            \"term\": \"数据\",\n            \"meaning\": \"支持观点的事实、数字或统计\"\n          },\n          {\n            \"term\": \"分析\",\n            \"meaning\": \"对数据的解释、原因或影响\"\n          },\n          {\n            \"term\": \"结论\",\n            \"meaning\": \"总结要点和后续行动建议\"\n          }\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot0-h3\",\n        \"level\": 1,\n        \"text\": \"案例分析\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot0-p3\",\n        \"paragraphs\": [\n          \"考虑一个实际案例：小明的汇报摘要为'在上个月，客户满意度得分从80分提升到85分。这得益于新服务流程的实施。未来，我们将继续优化流程。'\",\n          \"分析这个案例：\",\n          \"- 结构：引言隐含在开头，主体是得分提升和原因，结论是未来计划。\",\n          \"- 要素：目标（提升满意度）、数据（80到85分）、分析（得益于新流程）、结论（继续优化）。\",\n          \"这个案例展示了如何结合结构和要素来创建清晰的汇报。\"\n        ]\n      }\n    ],\n    \"questionBindings\": [\n      {\n        \"bindingId\": \"slot0-b1\",\n        \"questionId\": \"slot0-q1\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 0\n      },\n      {\n        \"bindingId\": \"slot0-b2\",\n        \"questionId\": \"slot0-q2\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 1\n      }\n    ],\n    \"completionRule\": {\n      \"type\": \"required-questions-correct\"\n    }\n  },\n  \"questions\": [\n    {\n      \"id\": \"slot0-q1\",\n      \"type\": \"single-choice\",\n      \"prompt\": \"在案例中，'客户满意度得分从80分提升到85分'属于哪个结构部分？\",\n      \"choices\": [\n        {\n          \"id\": \"a\",\n          \"text\": \"引言\"\n        },\n        {\n          \"id\": \"b\",\n          \"text\": \"主体\"\n        },\n        {\n          \"id\": \"c\",\n          \"text\": \"结论\"\n        }\n      ],\n      \"correctChoiceId\": \"b\",\n      \"feedback\": {\n        \"correct\": \"正确，这是主体部分，展示了具体数据和分析。\",\n        \"incorrect\": \"请复习汇报结构，主体部分负责详细内容，而引言和结论分别负责介绍和总结。\"\n      },\n      \"knowledgePointIds\": [\n        \"slot0-h1\"\n      ],\n      \"reviewable\": true\n    },\n    {\n      \"id\": \"slot0-q2\",\n      \"type\": \"multiple-choice\",\n      \"prompt\": \"根据核心要素，一个完整的工作汇报应该包括哪些要素？\",\n      \"choices\": [\n        {\n          \"id\": \"a\",\n          \"text\": \"目标\"\n        },\n        {\n          \"id\": \"b\",\n          \"text\": \"数据\"\n        },\n        {\n          \"id\": \"c\",\n          \"text\": \"分析\"\n        },\n        {\n          \"id\": \"d\",\n          \"text\": \"结论\"\n        }\n      ],\n      \"correctChoiceIds\": [\n        \"a\",\n        \"b\",\n        \"c\",\n        \"d\"\n      ],\n      \"feedback\": {\n        \"correct\": \"正确，这些是核心要素，缺一不可。\",\n        \"incorrect\": \"请检查核心要素部分，确保包括所有必要元素，如目标、数据、分析和结论。\"\n      },\n      \"knowledgePointIds\": [\n        \"slot0-h2\"\n      ],\n      \"reviewable\": true\n    }\n  ],\n  \"coveredGoals\": [\n    \"理解汇报核心要素与常见误区\",\n    \"能识别汇报结构\",\n    \"能列举汇报要素\",\n    \"能识别汇报结构，能列举汇报要素\"\n  ],\n  \"teachingSummary\": \"在本活动中，我们通过小明的案例介绍了工作汇报的基本结构，包括引言、主体和结论，并讨论了常见误区如忽略引言或缺少结论。核心要素部分列出了目标、数据、分析和结论，并强调了它们在汇报中的作用。通过案例分析，学习者练习了识别给定汇报的结构部分和列举核心要素，从而建立了对汇报基础的理解。\"\n}"
+  },
+  "output": {
+    "activity": {
+      "id": "slot0",
+      "title": "基础认知",
+      "kind": "基础认知",
+      "purpose": "理解汇报核心要素与常见误区，能识别汇报结构，能列举汇报要素",
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "blockId": "slot0-h1",
+          "level": 1,
+          "text": "汇报结构"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot0-p1",
+          "paragraphs": [
+            "假设小明是一名新入职的项目经理，需要向团队汇报一个紧急项目的进展。他应该如何组织汇报以确保清晰有效？",
+            "一个标准的汇报结构通常包括三个主要部分：引言、主体和结论。引言部分介绍背景和目的，让听众快速了解上下文；主体部分详细展示数据、分析和关键点；结论部分总结要点并提出下一步行动。",
+            "常见误区包括忽略引言导致听众困惑，或缺少结论使汇报不完整。例如，如果小明直接跳到数据而不介绍背景，团队可能无法理解汇报的意义。"
+          ]
+        },
+        {
+          "type": "table",
+          "blockId": "slot0-t1",
+          "headers": [
+            "部分",
+            "描述"
+          ],
+          "rows": [
+            [
+              "引言",
+              "介绍背景、目的和议程"
+            ],
+            [
+              "主体",
+              "呈现数据、分析和讨论"
+            ],
+            [
+              "结论",
+              "总结发现和建议下一步"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot0-h2",
+          "level": 1,
+          "text": "核心要素"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot0-p2",
+          "paragraphs": [
+            "除了结构，汇报还需要包含核心要素来传递信息。这些要素确保汇报内容完整且有说服力。",
+            "核心要素包括目标、数据、分析和结论。目标定义汇报要达到的目的；数据提供支持观点的事实；分析解释数据的含义；结论总结要点和行动建议。",
+            "常见误区是只罗列数据而不分析，或缺少明确目标，使汇报失去焦点。"
+          ]
+        },
+        {
+          "type": "vocabulary-grid",
+          "blockId": "slot0-vg1",
+          "entries": [
+            {
+              "term": "目标",
+              "meaning": "汇报要达到的主要目的或信息"
+            },
+            {
+              "term": "数据",
+              "meaning": "支持观点的事实、数字或统计"
+            },
+            {
+              "term": "分析",
+              "meaning": "对数据的解释、原因或影响"
+            },
+            {
+              "term": "结论",
+              "meaning": "总结要点和后续行动建议"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot0-h3",
+          "level": 1,
+          "text": "案例分析"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot0-p3",
+          "paragraphs": [
+            "考虑一个实际案例：小明的汇报摘要为'在上个月，客户满意度得分从80分提升到85分。这得益于新服务流程的实施。未来，我们将继续优化流程。'",
+            "分析这个案例：",
+            "- 结构：引言隐含在开头，主体是得分提升和原因，结论是未来计划。",
+            "- 要素：目标（提升满意度）、数据（80到85分）、分析（得益于新流程）、结论（继续优化）。",
+            "这个案例展示了如何结合结构和要素来创建清晰的汇报。"
+          ]
+        }
+      ],
+      "questionBindings": [
+        {
+          "bindingId": "slot0-b1",
+          "questionId": "slot0-q1",
+          "placement": "activity-end",
+          "required": true,
+          "order": 0
+        },
+        {
+          "bindingId": "slot0-b2",
+          "questionId": "slot0-q2",
+          "placement": "activity-end",
+          "required": true,
+          "order": 1
+        }
+      ],
+      "completionRule": {
+        "type": "required-questions-correct"
+      }
+    },
+    "questions": [
+      {
+        "id": "slot0-q1",
+        "type": "single-choice",
+        "prompt": "在案例中，'客户满意度得分从80分提升到85分'属于哪个结构部分？",
+        "choices": [
+          {
+            "id": "a",
+            "text": "引言"
+          },
+          {
+            "id": "b",
+            "text": "主体"
+          },
+          {
+            "id": "c",
+            "text": "结论"
+          }
+        ],
+        "correctChoiceId": "b",
+        "feedback": {
+          "correct": "正确，这是主体部分，展示了具体数据和分析。",
+          "incorrect": "请复习汇报结构，主体部分负责详细内容，而引言和结论分别负责介绍和总结。"
+        },
+        "knowledgePointIds": [
+          "slot0-h1"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot0-q2",
+        "type": "multiple-choice",
+        "prompt": "根据核心要素，一个完整的工作汇报应该包括哪些要素？",
+        "choices": [
+          {
+            "id": "a",
+            "text": "目标"
+          },
+          {
+            "id": "b",
+            "text": "数据"
+          },
+          {
+            "id": "c",
+            "text": "分析"
+          },
+          {
+            "id": "d",
+            "text": "结论"
+          }
+        ],
+        "correctChoiceIds": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "feedback": {
+          "correct": "正确，这些是核心要素，缺一不可。",
+          "incorrect": "请检查核心要素部分，确保包括所有必要元素，如目标、数据、分析和结论。"
+        },
+        "knowledgePointIds": [
+          "slot0-h2"
+        ],
+        "reviewable": true
+      }
+    ],
+    "coveredGoals": [
+      "理解汇报核心要素与常见误区",
+      "能识别汇报结构",
+      "能列举汇报要素",
+      "能识别汇报结构，能列举汇报要素"
+    ],
+    "teachingSummary": "在本活动中，我们通过小明的案例介绍了工作汇报的基本结构，包括引言、主体和结论，并讨论了常见误区如忽略引言或缺少结论。核心要素部分列出了目标、数据、分析和结论，并强调了它们在汇报中的作用。通过案例分析，学习者练习了识别给定汇报的结构部分和列举核心要素，从而建立了对汇报基础的理解。"
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "d79bdd874c647fa922db17f4351bd969666bf2efcf3a4860443243401ee519d2",
+  "outputHash": "6ded86873a81e07221e4966ae64ad0c1da56bfb3a8960b2099f6acb3d943c52c",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

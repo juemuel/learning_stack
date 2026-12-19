@@ -1,0 +1,143 @@
+{
+  "source": "final editor raw05 explicit numbers/table balances/questions/feedback",
+  "calculations": [
+    {
+      "expression": "150/1.06",
+      "actual": 141.50943396226415,
+      "stated": 141.51,
+      "comparison": "round cents",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100*0.05",
+      "actual": 5,
+      "stated": 5,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100*1.05",
+      "actual": 105,
+      "stated": 105,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "105*0.05",
+      "actual": 5.25,
+      "stated": 5.25,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "105*1.05",
+      "actual": 110.25,
+      "stated": 110.25,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100+100*0.05*2",
+      "actual": 110,
+      "stated": 110,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "110.25-110",
+      "actual": 0.25,
+      "stated": 0.25,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "5*0.05",
+      "actual": 0.25,
+      "stated": 0.25,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "110.25/1.05**2",
+      "actual": 100,
+      "stated": 100,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "110.25*0.05",
+      "actual": 5.5125,
+      "stated": 5.5125,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "110.25*1.05",
+      "actual": 115.7625,
+      "stated": 115.7625,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100+100*0.05*3",
+      "actual": 115,
+      "stated": 115,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "115.7625-115",
+      "actual": 0.7625000000000028,
+      "stated": 0.7625,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "1.04**2",
+      "actual": 1.0816000000000001,
+      "stated": 1.0816,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "200*1.0816",
+      "actual": 216.32,
+      "stated": 216.32,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "200*(1+0.04*2)",
+      "actual": 216,
+      "stated": 216,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "200*1.04",
+      "actual": 208,
+      "stated": 208,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "N1compound100*1.05",
+      "actual": 105,
+      "stated": 105,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "N1simple100*(1+0.05)",
+      "actual": 105,
+      "stated": 105,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    }
+  ],
+  "arithmeticAllAgree": true,
+  "periodSource": "first-year5 earns .25 in Year2; Year2interest5.25; Year3interest5.5125",
+  "semanticAcceptance": "No: first step already rejected; editor adds reversed economic-direction feedback quote into Step2",
+  "scopeConcern": "summary positive-rate-only compound FV>simple excludes neither N1 equality nor zero principal; independent review pending",
+  "contentModified": false
+}

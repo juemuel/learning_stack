@@ -1,0 +1,8 @@
+const fs=require('node:fs');const p='tests/web/PromptWorkbenchPage.test.tsx';let s=fs.readFileSync(p,'utf8').replaceAll('\r\n','\n');const boundary=s.indexOf("it('canvas starts without a sidebar");let old=s.slice(0,boundary),next=s.slice(boundary);
+old=old.replace('afterEach(cleanup);','async function open(c:PromptClient) { mount(c); await userEvent.click(await screen.findByRole("button",{name:"course-contract"})); await userEvent.click(screen.getByText("配置来源与历史恢复")); }\nafterEach(cleanup);');
+// Only adapt calls in tests, never the helper definition.
+const testsStart=old.indexOf("it('fixed nodes");old=old.slice(0,testsStart)+old.slice(testsStart).replaceAll('mount(c);','await open(c);');
+old=old.replaceAll("await user.click(screen.getByRole('button',{name:'预览实际请求'}));","await user.click(screen.getByRole('tab',{name:'上下文与效果'}));await user.click(screen.getByRole('button',{name:'预览实际请求'}));").replaceAll("await user.click(screen.getByRole('button',{name:'真实试跑当前节点（1次AI调用）'}));","await user.click(screen.getByRole('tab',{name:'上下文与效果'}));await user.click(screen.getByRole('button',{name:'真实试跑当前节点（1次AI调用）'}));");
+old=old.replace("  await user.click(screen.getByLabelText('使用自定义 JSON 上下文'));","  await user.click(screen.getByRole('tab',{name:'上下文与效果'}));\n  await user.click(screen.getByLabelText('使用自定义 JSON 上下文'));");
+next=next.replace("nodeId:'activity-editor'}","nodeId:'activity-editor' as const}");fs.writeFileSync(p,old+next);
+const canvas='tests/web/prompt-flow-canvas.test.tsx';let c=fs.readFileSync(canvas,'utf8');c=c.replace("expect(screen.getByText('批准后')).toBeInTheDocument();","expect(screen.getAllByText('批准后').length).toBeGreaterThan(0);");fs.writeFileSync(canvas,c);

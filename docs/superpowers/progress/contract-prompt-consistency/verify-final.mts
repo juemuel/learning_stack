@@ -1,0 +1,15 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {createPromptSnapshot} from 'file:///C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/src/modules/prompts/prompt-bundle.ts';
+import {compilePromptRequest} from 'file:///C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/src/modules/prompts/prompt-compiler.ts';
+const dir='D:/proj/learning_stack/docs/superpowers/progress/contract-prompt-consistency';
+const read=async n=>JSON.parse(await readFile(dir+'/'+n+'.json','utf8'));
+const before=await read('before'),bundle=await read('bundle'),original=await read('original-snapshot');
+const snapshot=createPromptSnapshot(bundle),key='course-contract.system.guidance';
+assert.deepEqual({...bundle,texts:{...bundle.texts,[key]:before.texts[key]}},before);
+const request=compilePromptRequest('course-contract',original.prepared.context,snapshot);
+assert.equal(request.user,compilePromptRequest('course-contract',original.prepared.context,createPromptSnapshot(before)).user);
+for(const s of ['intent.subject','仅 "informational" 不满足条件','progression[0].purpose','这里绝对不允许 project-default 或 user-reference','不要为通过校验删除已有低置信假设']) assert(request.system.includes(s),s);
+await writeFile(dir+'/final-request.json',JSON.stringify(request,null,2));
+await writeFile(dir+'/final-verification.json',JSON.stringify({bundleHash:snapshot.bundleHash,onlyTargetGuidanceChanged:true,sameUserRequest:true,sourceEnumsSeparated:true,protectedSchemasUnchanged:true},null,2));
+console.log('PASS: only course-contract guidance changed; schema/other prompts/user request unchanged; all three checks compiled.');

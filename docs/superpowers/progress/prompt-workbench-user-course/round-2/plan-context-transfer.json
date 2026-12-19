@@ -1,0 +1,722 @@
+{
+  "flowId": "flow-6d5c4be1-0739-4fff-ba69-40ce3de1c064",
+  "stepId": "flow-6d5c4be1-0739-4fff-ba69-40ce3de1c064-step-008",
+  "record": {
+    "stepId": "flow-6d5c4be1-0739-4fff-ba69-40ce3de1c064-step-008",
+    "templateStepId": "plan-context-transfer",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "plan-context-transfer",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-10T23:27:59.547Z",
+    "finishedAt": "2026-10-10T23:27:59.553Z",
+    "durationMilliseconds": 6,
+    "callStarted": null,
+    "inputHash": "0120d966f09f628b4b6acdf777432795190f2fdb94757d5fc44abd83ae0f58e2",
+    "outputHash": "4f954cbb005edf652612ed620faf54eef49789b92535362925828bdb6897d450",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "seedHistory": {
+      "previousSummaries": [],
+      "history": []
+    },
+    "seedHistorySource": "empty",
+    "outline": {
+      "title": "清晰工作汇报训练营",
+      "description": "本课程旨在帮助零基础学习者循序渐进地掌握工作汇报的核心技能，从建立基本概念到独立完成结构清晰、重点突出的汇报，并能根据反馈持续改进。",
+      "teachingNorms": {
+        "languageStyle": "专业、清晰、鼓励性，避免过于学术或晦涩的表达",
+        "learningDesign": {
+          "courseMode": "work-report-training",
+          "learnerLevel": "beginner",
+          "competencyGoal": "能够独立准备并呈现一份结构清晰、重点突出的工作汇报",
+          "competencyVerbs": [
+            "准备",
+            "呈现",
+            "评估"
+          ],
+          "progression": [
+            {
+              "stage": "基础阶段",
+              "purpose": "建立对工作汇报的基本认识，理解其结构和要素",
+              "expectedEvidence": [
+                "能列出汇报的基本组成部分",
+                "能识别不同类型的汇报"
+              ]
+            },
+            {
+              "stage": "进阶阶段",
+              "purpose": "学习组织汇报内容和有效表达的技巧",
+              "expectedEvidence": [
+                "能编写逻辑清晰的汇报大纲",
+                "能制作简洁的视觉辅助材料"
+              ]
+            },
+            {
+              "stage": "高级阶段",
+              "purpose": "应对不同场景和反馈，提升汇报适应性",
+              "expectedEvidence": [
+                "能针对不同受众调整汇报内容",
+                "能根据反馈改进汇报"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "工作汇报基础",
+            "rationale": "帮助学习者建立对汇报的基本认识，为后续技能学习打下基础",
+            "expectedScope": "涵盖汇报定义、结构、常见类型及重要性"
+          },
+          "assessment": {
+            "purpose": "评估学习者是否掌握汇报技能，并提供改进反馈",
+            "formats": [
+              "short-answer",
+              "self-check"
+            ],
+            "relationshipPattern": "形成性评估与总结性评估结合，每个阶段后有小测验，课程结束有最终项目",
+            "feedbackMode": "提供详细书面反馈和改进建议"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "问题引入",
+              "当前规则讲解",
+              "示范",
+              "独立练习",
+              "小结"
+            ],
+            "optionalSections": [
+              "额外资源",
+              "案例分析"
+            ],
+            "excludedSections": [
+              "高级演讲技巧",
+              "特定行业知识"
+            ],
+            "loadRules": [
+              {
+                "metric": "每个单元练习数量",
+                "target": "3-5个",
+                "maximum": 5,
+                "unit": "个"
+              },
+              {
+                "metric": "每个单元字数",
+                "target": "1000-2000字",
+                "maximum": 2000,
+                "unit": "字"
+              }
+            ]
+          },
+          "grounding": {
+            "userSources": [],
+            "authorityBoundary": "课程内容基于通用职场沟通原则，不涉及特定公司政策或行业标准",
+            "freshnessRequirement": "内容需定期更新以反映现代职场实践和技术发展"
+          },
+          "interactionPolicy": {
+            "pacing": "每周一个学习单元，循序渐进",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "完成当前阶段所有活动并通过评估后，方可进入下一阶段"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "完成所有单元的学习",
+              "提交所有练习作业"
+            ],
+            "masteryEvidence": [
+              "在最终评估中达到80%以上",
+              "成功完成一次模拟汇报并获得正面评价"
+            ],
+            "reviewTrigger": "当阶段评估未通过时，触发复习和重做练习",
+            "promotionRule": "满足掌握证据后，允许进入下一阶段或获得课程完成证书"
+          }
+        },
+        "interactionRules": [
+          "每周一个学习单元，循序渐进",
+          "学习者需先尝试练习，再获取反馈",
+          "完成当前阶段所有活动并通过评估后，方可进入下一阶段",
+          "评估方式包括短答案和自我检查，形成性与总结性评估结合",
+          "提供详细书面反馈和改进建议"
+        ],
+        "requiredContentSections": [
+          "问题引入",
+          "当前规则讲解",
+          "示范",
+          "独立练习",
+          "小结"
+        ]
+      },
+      "versionBlueprints": [
+        {
+          "id": "v1",
+          "title": "工作汇报基础",
+          "introduction": "建立对工作汇报的基本认识，理解其核心结构和常见类型，为后续技能学习打下基础。",
+          "learningGoal": "能列出汇报的基本组成部分，能识别不同类型的汇报",
+          "scope": "涵盖汇报定义、结构、常见类型及重要性",
+          "estimatedStudyTime": "2-3 小时",
+          "boundaries": {
+            "professional": [
+              "课程内容基于通用职场沟通原则，不涉及特定公司政策或行业标准"
+            ],
+            "safety": [
+              "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+            ],
+            "copyright": [
+              "课程内容仅供学习使用，禁止未经授权复制或分发"
+            ]
+          }
+        },
+        {
+          "id": "v2",
+          "title": "汇报内容与表达",
+          "introduction": "学习如何组织汇报内容、设计逻辑清晰的大纲，并制作简洁有效的视觉辅助材料。",
+          "learningGoal": "能编写逻辑清晰的汇报大纲，能制作简洁的视觉辅助材料",
+          "scope": "学习组织汇报内容、结构设计、视觉辅助工具使用",
+          "estimatedStudyTime": "3-4 小时",
+          "boundaries": {
+            "professional": [
+              "课程内容基于通用职场沟通原则，不涉及特定公司政策或行业标准"
+            ],
+            "safety": [
+              "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+            ],
+            "copyright": [
+              "课程内容仅供学习使用，禁止未经授权复制或分发"
+            ]
+          }
+        },
+        {
+          "id": "v3",
+          "title": "汇报适应与反馈",
+          "introduction": "应对不同汇报场景与受众，学习根据反馈调整内容并持续改进汇报效果。",
+          "learningGoal": "能针对不同受众调整汇报内容，能根据反馈改进汇报",
+          "scope": "学习受众分析、内容调整、反馈收集与改进",
+          "estimatedStudyTime": "3-4 小时",
+          "boundaries": {
+            "professional": [
+              "课程内容基于通用职场沟通原则，不涉及特定公司政策或行业标准"
+            ],
+            "safety": [
+              "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+            ],
+            "copyright": [
+              "课程内容仅供学习使用，禁止未经授权复制或分发"
+            ]
+          }
+        }
+      ]
+    },
+    "blueprint": {
+      "id": "v1",
+      "title": "工作汇报基础",
+      "introduction": "建立对工作汇报的基本认识，理解其核心结构和常见类型，为后续技能学习打下基础。",
+      "learningGoal": "能列出汇报的基本组成部分，能识别不同类型的汇报",
+      "scope": "涵盖汇报定义、结构、常见类型及重要性",
+      "estimatedStudyTime": "2-3 小时",
+      "boundaries": {
+        "professional": [
+          "课程内容基于通用职场沟通原则，不涉及特定公司政策或行业标准"
+        ],
+        "safety": [
+          "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+        ],
+        "copyright": [
+          "课程内容仅供学习使用，禁止未经授权复制或分发"
+        ]
+      }
+    }
+  },
+  "output": {
+    "templateStepId": "plan-context-transfer",
+    "status": "computed",
+    "input": {
+      "seedHistory": {
+        "previousSummaries": [],
+        "history": []
+      },
+      "seedHistorySource": "empty",
+      "outline": {
+        "title": "清晰工作汇报训练营",
+        "description": "本课程旨在帮助零基础学习者循序渐进地掌握工作汇报的核心技能，从建立基本概念到独立完成结构清晰、重点突出的汇报，并能根据反馈持续改进。",
+        "teachingNorms": {
+          "languageStyle": "专业、清晰、鼓励性，避免过于学术或晦涩的表达",
+          "learningDesign": {
+            "courseMode": "work-report-training",
+            "learnerLevel": "beginner",
+            "competencyGoal": "能够独立准备并呈现一份结构清晰、重点突出的工作汇报",
+            "competencyVerbs": [
+              "准备",
+              "呈现",
+              "评估"
+            ],
+            "progression": [
+              {
+                "stage": "基础阶段",
+                "purpose": "建立对工作汇报的基本认识，理解其结构和要素",
+                "expectedEvidence": [
+                  "能列出汇报的基本组成部分",
+                  "能识别不同类型的汇报"
+                ]
+              },
+              {
+                "stage": "进阶阶段",
+                "purpose": "学习组织汇报内容和有效表达的技巧",
+                "expectedEvidence": [
+                  "能编写逻辑清晰的汇报大纲",
+                  "能制作简洁的视觉辅助材料"
+                ]
+              },
+              {
+                "stage": "高级阶段",
+                "purpose": "应对不同场景和反馈，提升汇报适应性",
+                "expectedEvidence": [
+                  "能针对不同受众调整汇报内容",
+                  "能根据反馈改进汇报"
+                ]
+              }
+            ],
+            "learningUnit": {
+              "label": "工作汇报基础",
+              "rationale": "帮助学习者建立对汇报的基本认识，为后续技能学习打下基础",
+              "expectedScope": "涵盖汇报定义、结构、常见类型及重要性"
+            },
+            "assessment": {
+              "purpose": "评估学习者是否掌握汇报技能，并提供改进反馈",
+              "formats": [
+                "short-answer",
+                "self-check"
+              ],
+              "relationshipPattern": "形成性评估与总结性评估结合，每个阶段后有小测验，课程结束有最终项目",
+              "feedbackMode": "提供详细书面反馈和改进建议"
+            },
+            "contentPolicy": {
+              "requiredSections": [
+                "问题引入",
+                "当前规则讲解",
+                "示范",
+                "独立练习",
+                "小结"
+              ],
+              "optionalSections": [
+                "额外资源",
+                "案例分析"
+              ],
+              "excludedSections": [
+                "高级演讲技巧",
+                "特定行业知识"
+              ],
+              "loadRules": [
+                {
+                  "metric": "每个单元练习数量",
+                  "target": "3-5个",
+                  "maximum": 5,
+                  "unit": "个"
+                },
+                {
+                  "metric": "每个单元字数",
+                  "target": "1000-2000字",
+                  "maximum": 2000,
+                  "unit": "字"
+                }
+              ]
+            },
+            "grounding": {
+              "userSources": [],
+              "authorityBoundary": "课程内容基于通用职场沟通原则，不涉及特定公司政策或行业标准",
+              "freshnessRequirement": "内容需定期更新以反映现代职场实践和技术发展"
+            },
+            "interactionPolicy": {
+              "pacing": "每周一个学习单元，循序渐进",
+              "attemptBeforeFeedback": true,
+              "progressionRule": "完成当前阶段所有活动并通过评估后，方可进入下一阶段"
+            },
+            "masteryPolicy": {
+              "completionEvidence": [
+                "完成所有单元的学习",
+                "提交所有练习作业"
+              ],
+              "masteryEvidence": [
+                "在最终评估中达到80%以上",
+                "成功完成一次模拟汇报并获得正面评价"
+              ],
+              "reviewTrigger": "当阶段评估未通过时，触发复习和重做练习",
+              "promotionRule": "满足掌握证据后，允许进入下一阶段或获得课程完成证书"
+            }
+          },
+          "interactionRules": [
+            "每周一个学习单元，循序渐进",
+            "学习者需先尝试练习，再获取反馈",
+            "完成当前阶段所有活动并通过评估后，方可进入下一阶段",
+            "评估方式包括短答案和自我检查，形成性与总结性评估结合",
+            "提供详细书面反馈和改进建议"
+          ],
+          "requiredContentSections": [
+            "问题引入",
+            "当前规则讲解",
+            "示范",
+            "独立练习",
+            "小结"
+          ]
+        },
+        "versionBlueprints": [
+          {
+            "id": "v1",
+            "title": "工作汇报基础",
+            "introduction": "建立对工作汇报的基本认识，理解其核心结构和常见类型，为后续技能学习打下基础。",
+            "learningGoal": "能列出汇报的基本组成部分，能识别不同类型的汇报",
+            "scope": "涵盖汇报定义、结构、常见类型及重要性",
+            "estimatedStudyTime": "2-3 小时",
+            "boundaries": {
+              "professional": [
+                "课程内容基于通用职场沟通原则，不涉及特定公司政策或行业标准"
+              ],
+              "safety": [
+                "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+              ],
+              "copyright": [
+                "课程内容仅供学习使用，禁止未经授权复制或分发"
+              ]
+            }
+          },
+          {
+            "id": "v2",
+            "title": "汇报内容与表达",
+            "introduction": "学习如何组织汇报内容、设计逻辑清晰的大纲，并制作简洁有效的视觉辅助材料。",
+            "learningGoal": "能编写逻辑清晰的汇报大纲，能制作简洁的视觉辅助材料",
+            "scope": "学习组织汇报内容、结构设计、视觉辅助工具使用",
+            "estimatedStudyTime": "3-4 小时",
+            "boundaries": {
+              "professional": [
+                "课程内容基于通用职场沟通原则，不涉及特定公司政策或行业标准"
+              ],
+              "safety": [
+                "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+              ],
+              "copyright": [
+                "课程内容仅供学习使用，禁止未经授权复制或分发"
+              ]
+            }
+          },
+          {
+            "id": "v3",
+            "title": "汇报适应与反馈",
+            "introduction": "应对不同汇报场景与受众，学习根据反馈调整内容并持续改进汇报效果。",
+            "learningGoal": "能针对不同受众调整汇报内容，能根据反馈改进汇报",
+            "scope": "学习受众分析、内容调整、反馈收集与改进",
+            "estimatedStudyTime": "3-4 小时",
+            "boundaries": {
+              "professional": [
+                "课程内容基于通用职场沟通原则，不涉及特定公司政策或行业标准"
+              ],
+              "safety": [
+                "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+              ],
+              "copyright": [
+                "课程内容仅供学习使用，禁止未经授权复制或分发"
+              ]
+            }
+          }
+        ]
+      },
+      "blueprint": {
+        "id": "v1",
+        "title": "工作汇报基础",
+        "introduction": "建立对工作汇报的基本认识，理解其核心结构和常见类型，为后续技能学习打下基础。",
+        "learningGoal": "能列出汇报的基本组成部分，能识别不同类型的汇报",
+        "scope": "涵盖汇报定义、结构、常见类型及重要性",
+        "estimatedStudyTime": "2-3 小时",
+        "boundaries": {
+          "professional": [
+            "课程内容基于通用职场沟通原则，不涉及特定公司政策或行业标准"
+          ],
+          "safety": [
+            "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+          ],
+          "copyright": [
+            "课程内容仅供学习使用，禁止未经授权复制或分发"
+          ]
+        }
+      }
+    },
+    "output": {
+      "previousSummaries": []
+    },
+    "inputHash": "0120d966f09f628b4b6acdf777432795190f2fdb94757d5fc44abd83ae0f58e2",
+    "outputHash": "568eb06e28e757e2e3a11338e14f390bb03b07fd12bbca79c301c4fa6427d884",
+    "changes": [
+      {
+        "target": "previousSummaries",
+        "source": "empty-summaries",
+        "pointer": "",
+        "value": [],
+        "valueHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ],
+    "requiredSources": [],
+    "warnings": [],
+    "context": {
+      "identity": {
+        "courseId": "flow-trial",
+        "syllabusRevisionId": "syl-flowtrial",
+        "blueprintId": "v1",
+        "learnerId": "default"
+      },
+      "contractRevisionId": "ctr-flowtrial",
+      "learningDesign": {
+        "courseMode": "work-report-training",
+        "learnerLevel": "beginner",
+        "competencyGoal": "能够独立准备并呈现一份结构清晰、重点突出的工作汇报",
+        "competencyVerbs": [
+          "准备",
+          "呈现",
+          "评估"
+        ],
+        "progression": [
+          {
+            "stage": "基础阶段",
+            "purpose": "建立对工作汇报的基本认识，理解其结构和要素",
+            "expectedEvidence": [
+              "能列出汇报的基本组成部分",
+              "能识别不同类型的汇报"
+            ]
+          },
+          {
+            "stage": "进阶阶段",
+            "purpose": "学习组织汇报内容和有效表达的技巧",
+            "expectedEvidence": [
+              "能编写逻辑清晰的汇报大纲",
+              "能制作简洁的视觉辅助材料"
+            ]
+          },
+          {
+            "stage": "高级阶段",
+            "purpose": "应对不同场景和反馈，提升汇报适应性",
+            "expectedEvidence": [
+              "能针对不同受众调整汇报内容",
+              "能根据反馈改进汇报"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "工作汇报基础",
+          "rationale": "帮助学习者建立对汇报的基本认识，为后续技能学习打下基础",
+          "expectedScope": "涵盖汇报定义、结构、常见类型及重要性"
+        },
+        "assessment": {
+          "purpose": "评估学习者是否掌握汇报技能，并提供改进反馈",
+          "formats": [
+            "short-answer",
+            "self-check"
+          ],
+          "relationshipPattern": "形成性评估与总结性评估结合，每个阶段后有小测验，课程结束有最终项目",
+          "feedbackMode": "提供详细书面反馈和改进建议"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "问题引入",
+            "当前规则讲解",
+            "示范",
+            "独立练习",
+            "小结"
+          ],
+          "optionalSections": [
+            "额外资源",
+            "案例分析"
+          ],
+          "excludedSections": [
+            "高级演讲技巧",
+            "特定行业知识"
+          ],
+          "loadRules": [
+            {
+              "metric": "每个单元练习数量",
+              "target": "3-5个",
+              "maximum": 5,
+              "unit": "个"
+            },
+            {
+              "metric": "每个单元字数",
+              "target": "1000-2000字",
+              "maximum": 2000,
+              "unit": "字"
+            }
+          ]
+        },
+        "grounding": {
+          "userSources": [],
+          "authorityBoundary": "课程内容基于通用职场沟通原则，不涉及特定公司政策或行业标准",
+          "freshnessRequirement": "内容需定期更新以反映现代职场实践和技术发展"
+        },
+        "interactionPolicy": {
+          "pacing": "每周一个学习单元，循序渐进",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "完成当前阶段所有活动并通过评估后，方可进入下一阶段"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "完成所有单元的学习",
+            "提交所有练习作业"
+          ],
+          "masteryEvidence": [
+            "在最终评估中达到80%以上",
+            "成功完成一次模拟汇报并获得正面评价"
+          ],
+          "reviewTrigger": "当阶段评估未通过时，触发复习和重做练习",
+          "promotionRule": "满足掌握证据后，允许进入下一阶段或获得课程完成证书"
+        }
+      },
+      "teachingNorms": {
+        "languageStyle": "专业、清晰、鼓励性，避免过于学术或晦涩的表达",
+        "learningDesign": {
+          "courseMode": "work-report-training",
+          "learnerLevel": "beginner",
+          "competencyGoal": "能够独立准备并呈现一份结构清晰、重点突出的工作汇报",
+          "competencyVerbs": [
+            "准备",
+            "呈现",
+            "评估"
+          ],
+          "progression": [
+            {
+              "stage": "基础阶段",
+              "purpose": "建立对工作汇报的基本认识，理解其结构和要素",
+              "expectedEvidence": [
+                "能列出汇报的基本组成部分",
+                "能识别不同类型的汇报"
+              ]
+            },
+            {
+              "stage": "进阶阶段",
+              "purpose": "学习组织汇报内容和有效表达的技巧",
+              "expectedEvidence": [
+                "能编写逻辑清晰的汇报大纲",
+                "能制作简洁的视觉辅助材料"
+              ]
+            },
+            {
+              "stage": "高级阶段",
+              "purpose": "应对不同场景和反馈，提升汇报适应性",
+              "expectedEvidence": [
+                "能针对不同受众调整汇报内容",
+                "能根据反馈改进汇报"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "工作汇报基础",
+            "rationale": "帮助学习者建立对汇报的基本认识，为后续技能学习打下基础",
+            "expectedScope": "涵盖汇报定义、结构、常见类型及重要性"
+          },
+          "assessment": {
+            "purpose": "评估学习者是否掌握汇报技能，并提供改进反馈",
+            "formats": [
+              "short-answer",
+              "self-check"
+            ],
+            "relationshipPattern": "形成性评估与总结性评估结合，每个阶段后有小测验，课程结束有最终项目",
+            "feedbackMode": "提供详细书面反馈和改进建议"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "问题引入",
+              "当前规则讲解",
+              "示范",
+              "独立练习",
+              "小结"
+            ],
+            "optionalSections": [
+              "额外资源",
+              "案例分析"
+            ],
+            "excludedSections": [
+              "高级演讲技巧",
+              "特定行业知识"
+            ],
+            "loadRules": [
+              {
+                "metric": "每个单元练习数量",
+                "target": "3-5个",
+                "maximum": 5,
+                "unit": "个"
+              },
+              {
+                "metric": "每个单元字数",
+                "target": "1000-2000字",
+                "maximum": 2000,
+                "unit": "字"
+              }
+            ]
+          },
+          "grounding": {
+            "userSources": [],
+            "authorityBoundary": "课程内容基于通用职场沟通原则，不涉及特定公司政策或行业标准",
+            "freshnessRequirement": "内容需定期更新以反映现代职场实践和技术发展"
+          },
+          "interactionPolicy": {
+            "pacing": "每周一个学习单元，循序渐进",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "完成当前阶段所有活动并通过评估后，方可进入下一阶段"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "完成所有单元的学习",
+              "提交所有练习作业"
+            ],
+            "masteryEvidence": [
+              "在最终评估中达到80%以上",
+              "成功完成一次模拟汇报并获得正面评价"
+            ],
+            "reviewTrigger": "当阶段评估未通过时，触发复习和重做练习",
+            "promotionRule": "满足掌握证据后，允许进入下一阶段或获得课程完成证书"
+          }
+        },
+        "interactionRules": [
+          "每周一个学习单元，循序渐进",
+          "学习者需先尝试练习，再获取反馈",
+          "完成当前阶段所有活动并通过评估后，方可进入下一阶段",
+          "评估方式包括短答案和自我检查，形成性与总结性评估结合",
+          "提供详细书面反馈和改进建议"
+        ],
+        "requiredContentSections": [
+          "问题引入",
+          "当前规则讲解",
+          "示范",
+          "独立练习",
+          "小结"
+        ]
+      },
+      "blueprint": {
+        "id": "v1",
+        "title": "工作汇报基础",
+        "introduction": "建立对工作汇报的基本认识，理解其核心结构和常见类型，为后续技能学习打下基础。",
+        "learningGoal": "能列出汇报的基本组成部分，能识别不同类型的汇报",
+        "scope": "涵盖汇报定义、结构、常见类型及重要性",
+        "estimatedStudyTime": "2-3 小时",
+        "boundaries": {
+          "professional": [
+            "课程内容基于通用职场沟通原则，不涉及特定公司政策或行业标准"
+          ],
+          "safety": [
+            "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+          ],
+          "copyright": [
+            "课程内容仅供学习使用，禁止未经授权复制或分发"
+          ]
+        }
+      },
+      "previousSummaries": []
+    }
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "0120d966f09f628b4b6acdf777432795190f2fdb94757d5fc44abd83ae0f58e2",
+  "outputHash": "4f954cbb005edf652612ed620faf54eef49789b92535362925828bdb6897d450",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

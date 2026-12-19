@@ -1,0 +1,498 @@
+{
+  "flowId": "flow-6d5c4be1-0739-4fff-ba69-40ce3de1c064",
+  "stepId": "flow-6d5c4be1-0739-4fff-ba69-40ce3de1c064-step-016",
+  "record": {
+    "stepId": "flow-6d5c4be1-0739-4fff-ba69-40ce3de1c064-step-016",
+    "templateStepId": "draft-diagnostics",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "draft-diagnostics",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-10T23:29:52.420Z",
+    "finishedAt": "2026-10-10T23:29:52.427Z",
+    "durationMilliseconds": 7,
+    "callStarted": null,
+    "inputHash": "ec3d1b2ee5f5d489e077688a71198db3e24414ee8a71e9f59aeb9e6690a7940f",
+    "outputHash": "ddd94e76ee7e7cc905e32185f092c60c2a7a928ace9befde9ce69a9d0fc6bff3",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "context": {
+      "identity": {
+        "courseId": "flow-trial",
+        "syllabusRevisionId": "syl-flowtrial",
+        "blueprintId": "v1",
+        "learnerId": "default"
+      },
+      "contractRevisionId": "ctr-flowtrial",
+      "learningDesign": {
+        "courseMode": "work-report-training",
+        "learnerLevel": "beginner",
+        "competencyGoal": "能够独立准备并呈现一份结构清晰、重点突出的工作汇报",
+        "competencyVerbs": [
+          "准备",
+          "呈现",
+          "评估"
+        ],
+        "progression": [
+          {
+            "stage": "基础阶段",
+            "purpose": "建立对工作汇报的基本认识，理解其结构和要素",
+            "expectedEvidence": [
+              "能列出汇报的基本组成部分",
+              "能识别不同类型的汇报"
+            ]
+          },
+          {
+            "stage": "进阶阶段",
+            "purpose": "学习组织汇报内容和有效表达的技巧",
+            "expectedEvidence": [
+              "能编写逻辑清晰的汇报大纲",
+              "能制作简洁的视觉辅助材料"
+            ]
+          },
+          {
+            "stage": "高级阶段",
+            "purpose": "应对不同场景和反馈，提升汇报适应性",
+            "expectedEvidence": [
+              "能针对不同受众调整汇报内容",
+              "能根据反馈改进汇报"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "工作汇报基础",
+          "rationale": "帮助学习者建立对汇报的基本认识，为后续技能学习打下基础",
+          "expectedScope": "涵盖汇报定义、结构、常见类型及重要性"
+        },
+        "assessment": {
+          "purpose": "评估学习者是否掌握汇报技能，并提供改进反馈",
+          "formats": [
+            "short-answer",
+            "self-check"
+          ],
+          "relationshipPattern": "形成性评估与总结性评估结合，每个阶段后有小测验，课程结束有最终项目",
+          "feedbackMode": "提供详细书面反馈和改进建议"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "问题引入",
+            "当前规则讲解",
+            "示范",
+            "独立练习",
+            "小结"
+          ],
+          "optionalSections": [
+            "额外资源",
+            "案例分析"
+          ],
+          "excludedSections": [
+            "高级演讲技巧",
+            "特定行业知识"
+          ],
+          "loadRules": [
+            {
+              "metric": "每个单元练习数量",
+              "target": "3-5个",
+              "maximum": 5,
+              "unit": "个"
+            },
+            {
+              "metric": "每个单元字数",
+              "target": "1000-2000字",
+              "maximum": 2000,
+              "unit": "字"
+            }
+          ]
+        },
+        "grounding": {
+          "userSources": [],
+          "authorityBoundary": "课程内容基于通用职场沟通原则，不涉及特定公司政策或行业标准",
+          "freshnessRequirement": "内容需定期更新以反映现代职场实践和技术发展"
+        },
+        "interactionPolicy": {
+          "pacing": "每周一个学习单元，循序渐进",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "完成当前阶段所有活动并通过评估后，方可进入下一阶段"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "完成所有单元的学习",
+            "提交所有练习作业"
+          ],
+          "masteryEvidence": [
+            "在最终评估中达到80%以上",
+            "成功完成一次模拟汇报并获得正面评价"
+          ],
+          "reviewTrigger": "当阶段评估未通过时，触发复习和重做练习",
+          "promotionRule": "满足掌握证据后，允许进入下一阶段或获得课程完成证书"
+        }
+      },
+      "teachingNorms": {
+        "languageStyle": "专业、清晰、鼓励性，避免过于学术或晦涩的表达",
+        "learningDesign": {
+          "courseMode": "work-report-training",
+          "learnerLevel": "beginner",
+          "competencyGoal": "能够独立准备并呈现一份结构清晰、重点突出的工作汇报",
+          "competencyVerbs": [
+            "准备",
+            "呈现",
+            "评估"
+          ],
+          "progression": [
+            {
+              "stage": "基础阶段",
+              "purpose": "建立对工作汇报的基本认识，理解其结构和要素",
+              "expectedEvidence": [
+                "能列出汇报的基本组成部分",
+                "能识别不同类型的汇报"
+              ]
+            },
+            {
+              "stage": "进阶阶段",
+              "purpose": "学习组织汇报内容和有效表达的技巧",
+              "expectedEvidence": [
+                "能编写逻辑清晰的汇报大纲",
+                "能制作简洁的视觉辅助材料"
+              ]
+            },
+            {
+              "stage": "高级阶段",
+              "purpose": "应对不同场景和反馈，提升汇报适应性",
+              "expectedEvidence": [
+                "能针对不同受众调整汇报内容",
+                "能根据反馈改进汇报"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "工作汇报基础",
+            "rationale": "帮助学习者建立对汇报的基本认识，为后续技能学习打下基础",
+            "expectedScope": "涵盖汇报定义、结构、常见类型及重要性"
+          },
+          "assessment": {
+            "purpose": "评估学习者是否掌握汇报技能，并提供改进反馈",
+            "formats": [
+              "short-answer",
+              "self-check"
+            ],
+            "relationshipPattern": "形成性评估与总结性评估结合，每个阶段后有小测验，课程结束有最终项目",
+            "feedbackMode": "提供详细书面反馈和改进建议"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "问题引入",
+              "当前规则讲解",
+              "示范",
+              "独立练习",
+              "小结"
+            ],
+            "optionalSections": [
+              "额外资源",
+              "案例分析"
+            ],
+            "excludedSections": [
+              "高级演讲技巧",
+              "特定行业知识"
+            ],
+            "loadRules": [
+              {
+                "metric": "每个单元练习数量",
+                "target": "3-5个",
+                "maximum": 5,
+                "unit": "个"
+              },
+              {
+                "metric": "每个单元字数",
+                "target": "1000-2000字",
+                "maximum": 2000,
+                "unit": "字"
+              }
+            ]
+          },
+          "grounding": {
+            "userSources": [],
+            "authorityBoundary": "课程内容基于通用职场沟通原则，不涉及特定公司政策或行业标准",
+            "freshnessRequirement": "内容需定期更新以反映现代职场实践和技术发展"
+          },
+          "interactionPolicy": {
+            "pacing": "每周一个学习单元，循序渐进",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "完成当前阶段所有活动并通过评估后，方可进入下一阶段"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "完成所有单元的学习",
+              "提交所有练习作业"
+            ],
+            "masteryEvidence": [
+              "在最终评估中达到80%以上",
+              "成功完成一次模拟汇报并获得正面评价"
+            ],
+            "reviewTrigger": "当阶段评估未通过时，触发复习和重做练习",
+            "promotionRule": "满足掌握证据后，允许进入下一阶段或获得课程完成证书"
+          }
+        },
+        "interactionRules": [
+          "每周一个学习单元，循序渐进",
+          "学习者需先尝试练习，再获取反馈",
+          "完成当前阶段所有活动并通过评估后，方可进入下一阶段",
+          "评估方式包括短答案和自我检查，形成性与总结性评估结合",
+          "提供详细书面反馈和改进建议"
+        ],
+        "requiredContentSections": [
+          "问题引入",
+          "当前规则讲解",
+          "示范",
+          "独立练习",
+          "小结"
+        ]
+      },
+      "blueprint": {
+        "id": "v1",
+        "title": "工作汇报基础",
+        "introduction": "建立对工作汇报的基本认识，理解其核心结构和常见类型，为后续技能学习打下基础。",
+        "learningGoal": "能列出汇报的基本组成部分，能识别不同类型的汇报",
+        "scope": "涵盖汇报定义、结构、常见类型及重要性",
+        "estimatedStudyTime": "2-3 小时",
+        "boundaries": {
+          "professional": [
+            "课程内容基于通用职场沟通原则，不涉及特定公司政策或行业标准"
+          ],
+          "safety": [
+            "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+          ],
+          "copyright": [
+            "课程内容仅供学习使用，禁止未经授权复制或分发"
+          ]
+        }
+      },
+      "previousSummaries": [],
+      "runId": "run-19d6a7790e6db4de",
+      "plan": {
+        "planId": "plan-19d6a7790e6db4de",
+        "identity": {
+          "courseId": "flow-trial",
+          "syllabusRevisionId": "syl-flowtrial",
+          "blueprintId": "v1",
+          "learnerId": "default"
+        },
+        "slots": [
+          {
+            "slotId": "slot-0",
+            "order": 0,
+            "title": "工作汇报的定义与基本结构",
+            "goal": "建立对工作汇报的基本认识，理解其核心结构和要素，能列出汇报的基本组成部分",
+            "dependsOn": [],
+            "requiredCoverage": [
+              "建立对工作汇报的基本认识，理解其结构和要素",
+              "能列出汇报的基本组成部分"
+            ],
+            "requiredSections": [
+              "问题引入",
+              "当前规则讲解"
+            ]
+          },
+          {
+            "slotId": "slot-1",
+            "order": 1,
+            "title": "汇报的常见类型与识别",
+            "goal": "理解并掌握常见的汇报类型，能够识别不同类型的汇报",
+            "dependsOn": [
+              "slot-0"
+            ],
+            "requiredCoverage": [
+              "能识别不同类型的汇报"
+            ],
+            "requiredSections": [
+              "示范",
+              "独立练习"
+            ]
+          },
+          {
+            "slotId": "slot-2",
+            "order": 2,
+            "title": "汇报基础综合总结与评估",
+            "goal": "整合所学内容，总结汇报的基本组成部分和常见类型，达成整体学习目标",
+            "dependsOn": [
+              "slot-1"
+            ],
+            "requiredCoverage": [
+              "能列出汇报的基本组成部分",
+              "能识别不同类型的汇报",
+              "能列出汇报的基本组成部分，能识别不同类型的汇报",
+              "建立对工作汇报的基本认识，理解其结构和要素"
+            ],
+            "requiredSections": [
+              "小结",
+              "独立练习"
+            ]
+          }
+        ],
+        "requiredCoverage": [
+          "建立对工作汇报的基本认识，理解其结构和要素",
+          "能列出汇报的基本组成部分",
+          "能识别不同类型的汇报",
+          "能列出汇报的基本组成部分，能识别不同类型的汇报"
+        ],
+        "inputHash": "581de5777983d025c044ac1c97c1486ee0d3cb38d7aa848b9af1cccb7b4dfda1",
+        "generatedAt": "2026-10-10T23:28:58.042Z"
+      },
+      "slot": {
+        "slotId": "slot-0",
+        "order": 0,
+        "title": "工作汇报的定义与基本结构",
+        "goal": "建立对工作汇报的基本认识，理解其核心结构和要素，能列出汇报的基本组成部分",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "建立对工作汇报的基本认识，理解其结构和要素",
+          "能列出汇报的基本组成部分"
+        ],
+        "requiredSections": [
+          "问题引入",
+          "当前规则讲解"
+        ]
+      },
+      "history": [],
+      "evidence": [],
+      "evidenceState": "unknown",
+      "remainingLoadBudget": {
+        "每个单元练习数量": 5,
+        "每个单元字数": 2000
+      }
+    },
+    "draft": {
+      "activity": {
+        "id": "slot-0",
+        "title": "工作汇报的定义与基本结构",
+        "kind": "lesson",
+        "purpose": "建立对工作汇报的基本认识，理解其核心结构和要素，能列出汇报的基本组成部分",
+        "contentBlocks": [
+          {
+            "type": "heading",
+            "blockId": "slot-0-intro-heading",
+            "level": 2,
+            "text": "问题引入"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-intro-prose",
+            "paragraphs": [
+              "小李是一名新入职的员工，他需要向部门经理汇报本周的工作进展。他打开了演示软件，却不知道从何开始，担心汇报会混乱无章，听众失去兴趣。这样的场景你是否熟悉？有效的汇报不仅能清晰传达信息，还能展示专业能力。那么，如何构建一个结构清晰的工作汇报呢？让我们从基础入手，逐步掌握这项关键技能。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot-0-rule-heading",
+            "level": 2,
+            "text": "当前规则讲解"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-rule-prose",
+            "paragraphs": [
+              "工作汇报是一种结构化的沟通工具，用于向特定受众（如上级、同事或团队）报告工作进展、结果或计划。它的核心目的是确保信息透明、促进决策和展示责任感。一个标准的工作汇报通常包含以下基本组成部分，这些部分共同构成一个逻辑连贯的整体。"
+            ]
+          },
+          {
+            "type": "list",
+            "blockId": "slot-0-rule-list",
+            "ordered": true,
+            "items": [
+              "标题：简洁明了地概括汇报主题，便于受众快速识别内容",
+              "引言：说明汇报目的、背景和范围，为后续内容做铺垫",
+              "主体：详细阐述核心内容，如进展、问题或数据，通常分点叙述",
+              "结论：总结要点，提出建议或下一步计划，强调行动项",
+              "附件：补充材料，如图表或详细数据，增强说服力（可选）"
+            ]
+          }
+        ],
+        "questionBindings": [],
+        "completionRule": {
+          "type": "content-read"
+        }
+      },
+      "questions": [],
+      "coveredGoals": [
+        "建立对工作汇报的基本认识，理解其结构和要素",
+        "能列出汇报的基本组成部分"
+      ],
+      "teachingSummary": "本活动通过一个常见工作场景引入问题，讲解了工作汇报的定义和基本结构。重点列出了五个核心组成部分：标题、引言、主体、结论和附件，为后续学习奠定基础。"
+    }
+  },
+  "output": {
+    "draft": {
+      "activity": {
+        "id": "slot-0",
+        "title": "工作汇报的定义与基本结构",
+        "kind": "lesson",
+        "purpose": "建立对工作汇报的基本认识，理解其核心结构和要素，能列出汇报的基本组成部分",
+        "contentBlocks": [
+          {
+            "type": "heading",
+            "blockId": "slot-0-intro-heading",
+            "level": 2,
+            "text": "问题引入"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-intro-prose",
+            "paragraphs": [
+              "小李是一名新入职的员工，他需要向部门经理汇报本周的工作进展。他打开了演示软件，却不知道从何开始，担心汇报会混乱无章，听众失去兴趣。这样的场景你是否熟悉？有效的汇报不仅能清晰传达信息，还能展示专业能力。那么，如何构建一个结构清晰的工作汇报呢？让我们从基础入手，逐步掌握这项关键技能。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot-0-rule-heading",
+            "level": 2,
+            "text": "当前规则讲解"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-rule-prose",
+            "paragraphs": [
+              "工作汇报是一种结构化的沟通工具，用于向特定受众（如上级、同事或团队）报告工作进展、结果或计划。它的核心目的是确保信息透明、促进决策和展示责任感。一个标准的工作汇报通常包含以下基本组成部分，这些部分共同构成一个逻辑连贯的整体。"
+            ]
+          },
+          {
+            "type": "list",
+            "blockId": "slot-0-rule-list",
+            "ordered": true,
+            "items": [
+              "标题：简洁明了地概括汇报主题，便于受众快速识别内容",
+              "引言：说明汇报目的、背景和范围，为后续内容做铺垫",
+              "主体：详细阐述核心内容，如进展、问题或数据，通常分点叙述",
+              "结论：总结要点，提出建议或下一步计划，强调行动项",
+              "附件：补充材料，如图表或详细数据，增强说服力（可选）"
+            ]
+          }
+        ],
+        "questionBindings": [],
+        "completionRule": {
+          "type": "content-read"
+        }
+      },
+      "questions": [],
+      "coveredGoals": [
+        "建立对工作汇报的基本认识，理解其结构和要素",
+        "能列出汇报的基本组成部分"
+      ],
+      "teachingSummary": "本活动通过一个常见工作场景引入问题，讲解了工作汇报的定义和基本结构。重点列出了五个核心组成部分：标题、引言、主体、结论和附件，为后续学习奠定基础。"
+    },
+    "diagnostics": null,
+    "warning": null
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "ec3d1b2ee5f5d489e077688a71198db3e24414ee8a71e9f59aeb9e6690a7940f",
+  "outputHash": "ddd94e76ee7e7cc905e32185f092c60c2a7a928ace9befde9ce69a9d0fc6bff3",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

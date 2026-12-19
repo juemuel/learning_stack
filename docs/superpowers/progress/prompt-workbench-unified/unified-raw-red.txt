@@ -1,0 +1,39 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/web/prompt-workbench-unified.test.tsx (7 tests | 1 failed | 6 skipped) 96ms
+   × a successful AI raw-string output gets a derived reading preview without replacing the original raw 94ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/web/prompt-workbench-unified.test.tsx > a successful AI raw-string output gets a derived reading preview without replacing the original raw
+TestingLibraryElementError: Unable to find an element with the text: Actual readable goal. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="本次实际输出"
+>
+  <h3>
+    本次实际输出
+  </h3>
+  <p
+    class="prompt-readable-text"
+  >
+    {"competencyGoal":"Actual readable goal","references":[]}
+  </p>
+</section>
+ ❯ Object.getElementError D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/web/prompt-workbench-unified.test.tsx:53:88
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  01:16:00
+   Duration  2.92s (transform 697ms, setup 0ms, import 1.30s, tests 96ms, environment 1.34s)
+

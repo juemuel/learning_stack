@@ -1,0 +1,52 @@
+{
+  "source": "editor raw03 actual published Step1",
+  "calculations": [
+    {
+      "expression": "100*1.05",
+      "actual": 105,
+      "stated": 105,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "105/1.05",
+      "actual": 100,
+      "stated": 100,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "5/100",
+      "actual": 0.05,
+      "stated": 0.05,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100*1.06",
+      "actual": 106,
+      "stated": 106,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100*1.05**2",
+      "actual": 110.25,
+      "stated": 110.25,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "200/1.04",
+      "actual": 192.3076923076923,
+      "stated": 192.31,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "200*1.04",
+      "actual": 208,
+      "stated": 208,
+      "arithmeticAgrees": true
+    }
+  ],
+  "actualWrongAnswer": "196.15",
+  "correctAnswer": "192.31",
+  "wrongOperationInference": "none; observed wrong numeric alone cannot identify operation",
+  "semanticAcceptance": "independent reviewer pending; assumptions and cause uniqueness flagged",
+  "contentModified": false
+}

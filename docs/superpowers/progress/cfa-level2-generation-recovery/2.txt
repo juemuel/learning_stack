@@ -1,0 +1,189 @@
+{
+  "activity": {
+    "id": "slot_0",
+    "title": "伦理与职业标准复习",
+    "kind": "review",
+    "purpose": "回顾伦理与职业标准关键概念，完成复习测验，识别并解释核心概念",
+    "contentBlocks": [
+      {
+        "type": "heading",
+        "blockId": "slot_0-heading-1",
+        "level": 1,
+        "text": "伦理与职业标准"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot_0-prose-1",
+        "paragraphs": [
+          "在CFA课程中，伦理与职业标准是投资专业的基石。它不仅关乎个人操守，更影响市场诚信与投资者信任。本复习将回顾CFA协会《道德操守和职业行为准则》的核心框架，帮助你在复杂情境中做出合乎伦理的决策。"
+        ]
+      },
+      {
+        "type": "callout",
+        "blockId": "slot_0-callout-1",
+        "tone": "info",
+        "text": "准则要求所有会员和候选人在专业活动中保持诚信、客观和专业精神，避免利益冲突，并始终以客户利益为重。"
+      },
+      {
+        "type": "list",
+        "blockId": "slot_0-list-1",
+        "ordered": true,
+        "items": [
+          "标准I：专业精神 - 包括知识、技能和勤勉的持续提升",
+          "标准II：资本市场诚信 - 禁止内幕交易和市场操纵行为",
+          "标准III：对客户的义务 - 强调忠诚、谨慎和保密",
+          "标准IV：对雇主的义务 - 要求忠诚，妥善处理利益冲突",
+          "标准V：投资分析、建议和行动 - 确保建议有合理基础并充分披露",
+          "标准VI：利益冲突 - 要求披露并公平处理各方利益",
+          "标准VII：职业行为 - 避免任何损害协会或职业声誉的行为"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot_0-table-1",
+        "headers": [
+          "标准",
+          "核心要求"
+        ],
+        "rows": [
+          [
+            "标准I：专业精神",
+            "保持专业能力，遵守法律法规"
+          ],
+          [
+            "标准II：资本市场诚信",
+            "不得利用或传递内幕信息"
+          ],
+          [
+            "标准III：对客户的义务",
+            "以客户利益为先，严格保密"
+          ],
+          [
+            "标准IV：对雇主的义务",
+            "忠诚履职，不损害雇主利益"
+          ],
+          [
+            "标准V：投资分析",
+            "确保分析基于合理基础"
+          ],
+          [
+            "标准VI：利益冲突",
+            "全面披露并管理冲突"
+          ],
+          [
+            "标准VII：职业行为",
+            "避免不当行为，维护职业声誉"
+          ]
+        ]
+      },
+      {
+        "type": "prose",
+        "blockId": "slot_0-prose-2",
+        "paragraphs": [
+          "情境应用：假设你是一名分析师，得知公司计划收购某上市公司，且该信息尚未公开。根据标准II，你不得利用该内幕信息进行交易或向他人透露。利用或传递此类信息将严重违反资本市场诚信原则。在实际工作中，仅仅忽略消息而不采取回避措施，仍可能因无意识地使用该信息而违规。"
+        ]
+      },
+      {
+        "type": "summary",
+        "blockId": "slot_0-summary-1",
+        "points": [
+          "伦理决策需严格依据CFA协会准则",
+          "识别并管理利益冲突是关键义务",
+          "保密和忠诚贯穿所有专业活动",
+          "在实际案例中应用标准，避免内幕信息滥用"
+        ]
+      }
+    ],
+    "questionBindings": [
+      {
+        "bindingId": "slot_0-binding-1",
+        "questionId": "slot_0-question-1",
+        "placement": "activity-end",
+        "required": true,
+        "order": 0
+      },
+      {
+        "bindingId": "slot_0-binding-2",
+        "questionId": "slot_0-question-2",
+        "placement": "activity-end",
+        "required": true,
+        "order": 1
+      }
+    ],
+    "completionRule": {
+      "type": "required-questions-correct"
+    }
+  },
+  "questions": [
+    {
+      "id": "slot_0-question-1",
+      "type": "single-choice",
+      "prompt": "在上述例子中，分析师得知未公开的收购消息后，以下哪项行为是合乎伦理的？",
+      "choices": [
+        {
+          "id": "slot_0-q1-a",
+          "text": "立即买入该公司的股票"
+        },
+        {
+          "id": "slot_0-q1-b",
+          "text": "告诉朋友买入"
+        },
+        {
+          "id": "slot_0-q1-c",
+          "text": "向上级报告或回避相关决策"
+        },
+        {
+          "id": "slot_0-q1-d",
+          "text": "忽略消息，继续工作"
+        }
+      ],
+      "correctChoiceId": "slot_0-q1-c",
+      "feedback": {
+        "correct": "正确。根据标准II，利用或传递内幕信息是不道德的，报告或回避是符合资本市场诚信要求的做法。",
+        "incorrect": "不正确。请回顾标准II关于内幕信息处理的要求，确保行为符合资本市场诚信原则。"
+      },
+      "knowledgePointIds": [
+        "ethics-standard-II"
+      ],
+      "reviewable": true
+    },
+    {
+      "id": "slot_0-question-2",
+      "type": "single-choice",
+      "prompt": "以下哪项是标准III的主要焦点？",
+      "choices": [
+        {
+          "id": "slot_0-q2-a",
+          "text": "对雇主的忠诚"
+        },
+        {
+          "id": "slot_0-q2-b",
+          "text": "对客户的义务，包括保密"
+        },
+        {
+          "id": "slot_0-q2-c",
+          "text": "投资分析的合理性"
+        },
+        {
+          "id": "slot_0-q2-d",
+          "text": "职业行为规范"
+        }
+      ],
+      "correctChoiceId": "slot_0-q2-b",
+      "feedback": {
+        "correct": "正确。标准III主要关注对客户的义务，如忠诚、谨慎和保密。",
+        "incorrect": "不正确。请回顾标准III的具体要求，区分与其他标准的差异。"
+      },
+      "knowledgePointIds": [
+        "ethics-standard-III"
+      ],
+      "reviewable": true
+    }
+  ],
+  "coveredGoals": [
+    "回顾关键概念",
+    "完成复习测验",
+    "能够识别并解释伦理与职业标准的核心概念"
+  ],
+  "teachingSummary": "本复习涵盖了伦理与职业标准的核心框架，包括七大标准的具体要求。通过情境应用例子，强调了内幕信息处理的伦理决策，指出仅仅忽略消息而不回避相关决策仍可能违规。关键点包括专业精神、资本市场诚信、客户义务等，需在实际中严格遵守准则。"
+}

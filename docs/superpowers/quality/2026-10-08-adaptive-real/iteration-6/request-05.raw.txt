@@ -1,0 +1,225 @@
+{
+  "activity": {
+    "id": "slot1",
+    "title": "Step 1：货币时间价值",
+    "kind": "teaching",
+    "purpose": "理解现值与未来值的定义，掌握一期折现与终值计算，能比较不同时间点的现金流",
+    "contentBlocks": [
+      {
+        "type": "heading",
+        "blockId": "slot1-heading-concept",
+        "level": 2,
+        "text": "概念讲解"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot1-prose-intro",
+        "paragraphs": [
+          "在金融中，同样金额的钱在不同时间点的价值不同，这就是货币时间价值（Time Value of Money, TVM）。原因包括机会成本、通货膨胀和风险。为比较不同时间的现金流，我们需要把它们换算到同一个时点。",
+          "本节假设：无风险、无通货膨胀、利率固定、单笔现金流。"
+        ]
+      },
+      {
+        "type": "list",
+        "blockId": "slot1-list-assumptions",
+        "ordered": false,
+        "items": [
+          "无风险利率 r",
+          "单笔现金流",
+          "计息期数 N 与利率单位一致"
+        ]
+      },
+      {
+        "type": "formula",
+        "blockId": "slot1-formula-fv",
+        "latex": "FV = PV \\times (1 + r)^{N}"
+      },
+      {
+        "type": "formula",
+        "blockId": "slot1-formula-pv",
+        "latex": "PV = \\frac{FV}{(1 + r)^{N}}"
+      },
+      {
+        "type": "table",
+        "blockId": "slot1-table-params",
+        "headers": ["符号", "含义", "数值", "单位"],
+        "rows": [
+          ["PV", "现值", "100", "元"],
+          ["FV", "未来值", "105", "元"],
+          ["r", "每期利率", "0.05", "—"],
+          ["N", "计息期数", "1", "期"]
+        ]
+      },
+      {
+        "type": "prose",
+        "blockId": "slot1-prose-explain",
+        "paragraphs": [
+          "公式中的指数 N 表示将 (1+r) 连乘 N 次。当 N=1 时，指数运算等同于直接乘以 (1+r)。",
+          "现值 PV 是未来现金流在当前时点的价值，未来值 FV 是当前现金流在将来时点的价值。两者通过利率 r 相互换算。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot1-heading-example",
+        "level": 2,
+        "text": "示例"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot1-prose-situation",
+        "paragraphs": [
+          "假设你今天有 100 元，可以按 5% 的年利率存入银行一年。一年后这笔钱的未来值是多少？",
+          "反过来，如果一年后你需要支付 105 元，在 5% 利率下，现在需要准备多少现值？"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot1-table-fv",
+        "headers": ["步骤", "表达式", "结果"],
+        "rows": [
+          ["公式", "FV = PV × (1+r)^N", ""],
+          ["代入", "FV = 100 × (1+0.05)^1", ""],
+          ["计算", "FV = 100 × 1.05", "105 元"]
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot1-table-pv",
+        "headers": ["步骤", "表达式", "结果"],
+        "rows": [
+          ["公式", "PV = FV / (1+r)^N", ""],
+          ["代入", "PV = 105 / (1+0.05)^1", ""],
+          ["计算", "PV = 105 / 1.05", "100 元"]
+        ]
+      },
+      {
+        "type": "prose",
+        "blockId": "slot1-prose-interpret",
+        "paragraphs": [
+          "通过正向计算，今天 100 元在一年后变成 105 元；通过反向折现，一年后的 105 元相当于今天的 100 元。这说明在 5% 利率下，两个时点的金额可以等价换算。",
+          "折现的本质是把未来的钱按利率“打折”到当前，利率越高，同样未来金额的现值越低。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot1-heading-summary",
+        "level": 2,
+        "text": "小结"
+      },
+      {
+        "type": "summary",
+        "blockId": "slot1-summary-points",
+        "points": [
+          "货币时间价值（TVM）使得不同时间点的现金流需要换算到同一时点比较。",
+          "终值公式：FV = PV × (1+r)^N；现值公式：PV = FV / (1+r)^N。",
+          "利率 r 与期数 N 的单位必须一致。",
+          "折现是把未来金额乘以 1/(1+r)^N 得到现值。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot1-heading-experiment",
+        "level": 2,
+        "text": "小实验"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot1-prose-experiment",
+        "paragraphs": [
+          "保持现值 100 元和期数 1 不变，将利率从 5% 提高到 6%，重新计算未来值。",
+          "原参数：r=5%，FV=105 元；新参数：r=6%，FV=?"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot1-table-experiment",
+        "headers": ["参数", "原值", "新值"],
+        "rows": [
+          ["利率 r", "5%", "6%"],
+          ["现值 PV", "100 元", "100 元"],
+          ["期数 N", "1", "1"],
+          ["未来值 FV", "105 元", "106 元"]
+        ]
+      },
+      {
+        "type": "prose",
+        "blockId": "slot1-prose-comparison",
+        "paragraphs": [
+          "利率上升 1 个百分点，未来值从 105 元增加到 106 元，增加了 1 元。这体现了利率对终值的线性影响（在单期情况下）。",
+          "注意：如果期数增加，利率变化的影响会通过指数放大。"
+        ]
+      }
+    ],
+    "questionBindings": [
+      {
+        "bindingId": "slot1-bind1",
+        "questionId": "slot1-q1",
+        "placement": "activity-end",
+        "required": true,
+        "order": 0
+      },
+      {
+        "bindingId": "slot1-bind2",
+        "questionId": "slot1-q2",
+        "placement": "activity-end",
+        "required": true,
+        "order": 1
+      }
+    ],
+    "completionRule": {
+      "type": "required-questions-correct"
+    }
+  },
+  "questions": [
+    {
+      "id": "slot1-q1",
+      "prompt": "下列关于折现的说法，正确的是：",
+      "feedback": {
+        "correct": "正确！折现是把未来值除以 (1+r)^N 得到现值。",
+        "incorrect": "请再思考：折现的方向是从未来到现在，需要除以 (1+r)^N，而不是乘。"
+      },
+      "knowledgePointIds": ["TVM基础"],
+      "reviewable": true,
+      "type": "single-choice",
+      "choices": [
+        {
+          "id": "a",
+          "text": "折现是把现值乘以 (1+r)^N 得到未来值"
+        },
+        {
+          "id": "b",
+          "text": "折现是把未来值除以 (1+r)^N 得到现值"
+        },
+        {
+          "id": "c",
+          "text": "折现仅适用于多期现金流"
+        },
+        {
+          "id": "d",
+          "text": "折现率越低，同样未来金额的现值越小"
+        }
+      ],
+      "correctChoiceId": "b"
+    },
+    {
+      "id": "slot1-q2",
+      "prompt": "假设你一年后需要支付 1200 元，市场年利率为 4%。请计算现在需要准备的现值。只输入数字，不写单位或千分位，保留两位小数。",
+      "feedback": {
+        "correct": "现值 = 1200 / (1+0.04)^1 = 1153.85 元。你答对了！",
+        "incorrect": "请检查计算：现值 = 1200 / 1.04。注意利率要转换为小数 0.04，并做除法。"
+      },
+      "knowledgePointIds": ["TVM基础"],
+      "reviewable": true,
+      "type": "short-answer",
+      "accepted": {
+        "normalize": "trim",
+        "values": ["1153.85"]
+      },
+      "aiEnhanceFeedback": false
+    }
+  ],
+  "coveredGoals": [
+    "TVM基础"
+  ],
+  "teachingSummary": "本节讲解了货币时间价值（TVM）的基本概念，包括现值 PV、未来值 FV、利率 r 和期数 N。通过 100 元、5% 利率、一期演示了正向终值计算和反向折现计算，并解释了折现的含义。参数表列出了符号、含义、数值和单位。小实验将利率提高到 6%，展示终值变为 106 元，说明利率对终值的影响。常见误区包括混淆乘除方向和忽略指数含义。迁移检查点使用新参数 1200 元、4% 利率计算现值，检验独立计算能力。"
+}

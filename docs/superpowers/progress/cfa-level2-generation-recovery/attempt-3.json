@@ -1,0 +1,14 @@
+{
+  "draftGate": {
+    "semantic": "not-run",
+    "ok": true
+  },
+  "attempt": 3,
+  "exactTransportCause": "not retained",
+  "courseId": "cc77b8e8a893c08d8",
+  "errorCode": "AI_UNAVAILABLE",
+  "assessmentFixCommit": "873dfc69",
+  "status": "failed",
+  "draftCaptured": true,
+  "finalCaptured": false
+}

@@ -1,0 +1,1118 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/web/PromptWorkbenchPage.test.tsx (22 tests | 2 failed) 4514ms
+   × flow mode occupies the primary graph surface and keeps independent trial APIs separate 105ms
+   × URL flow mode selects only flow GET polling when both identities are restored 1008ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/web/PromptWorkbenchPage.test.tsx > flow mode occupies the primary graph surface and keeps independent trial APIs separate
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "流程试跑"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "AI 提示词工作台":
+  <h1 />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="page-meta"
+  />
+
+  Name "":
+  <p
+    class="prompt-current-revision"
+  />
+
+  Name "":
+  <p
+    class="prompt-draft-revision"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="prompt-canvas-hint"
+  />
+
+  --------------------------------------------------
+  region:
+
+  Name "配置状态":
+  <section
+    aria-label="配置状态"
+    class="prompt-config-state"
+  />
+
+  Name "AI 提示词无限画布":
+  <div
+    aria-label="AI 提示词无限画布"
+    class="prompt-canvas-viewport"
+    role="region"
+    tabindex="0"
+  />
+
+  --------------------------------------------------
+  code:
+
+  Name "":
+  <code />
+
+  Name "":
+  <code />
+
+  Name "":
+  <code />
+
+  --------------------------------------------------
+  button:
+
+  Name "保存草稿":
+  <button
+    class="button"
+    disabled=""
+  />
+
+  Name "启用已保存草稿":
+  <button
+    class="button"
+    disabled=""
+  />
+
+  Name "撤销本地修改":
+  <button
+    class="button secondary"
+    disabled=""
+  />
+
+  Name "重新载入状态":
+  <button
+    class="button secondary"
+  />
+
+  Name "恢复为草稿":
+  <button
+    class="button secondary"
+  />
+
+  Name "放大画布":
+  <button
+    aria-label="放大画布"
+    type="button"
+  />
+
+  Name "缩小画布":
+  <button
+    aria-label="缩小画布"
+    type="button"
+  />
+
+  Name "适应全图":
+  <button
+    type="button"
+  />
+
+  Name "居中画布":
+  <button
+    type="button"
+  />
+
+  Name "course-contract":
+  <button
+    aria-label="course-contract"
+    aria-pressed="false"
+    class="prompt-canvas-node "
+    data-prompt-node="course-contract"
+    style="left: 60px; top: 110px; width: 240px; height: 124px;"
+    type="button"
+  />
+
+  Name "learning-design":
+  <button
+    aria-label="learning-design"
+    aria-pressed="false"
+    class="prompt-canvas-node "
+    data-prompt-node="learning-design"
+    style="left: 60px; top: 330px; width: 240px; height: 124px;"
+    type="button"
+  />
+
+  Name "course-outline":
+  <button
+    aria-label="course-outline"
+    aria-pressed="false"
+    class="prompt-canvas-node "
+    data-prompt-node="course-outline"
+    style="left: 390px; top: 110px; width: 240px; height: 124px;"
+    type="button"
+  />
+
+  Name "version-content":
+  <button
+    aria-label="version-content"
+    aria-pressed="false"
+    class="prompt-canvas-node "
+    data-prompt-node="version-content"
+    style="left: 720px; top: 40px; width: 240px; height: 124px;"
+    type="button"
+  />
+
+  Name "activity-plan":
+  <button
+    aria-label="activity-plan"
+    aria-pressed="false"
+    class="prompt-canvas-node "
+    data-prompt-node="activity-plan"
+    style="left: 720px; top: 280px; width: 240px; height: 124px;"
+    type="button"
+  />
+
+  Name "activity-draft":
+  <button
+    aria-label="activity-draft"
+    aria-pressed="false"
+    class="prompt-canvas-node "
+    data-prompt-node="activity-draft"
+    style="left: 1050px; top: 280px; width: 240px; height: 124px;"
+    type="button"
+  />
+
+  Name "activity-editor":
+  <button
+    aria-label="activity-editor"
+    aria-pressed="false"
+    class="prompt-canvas-node "
+    data-prompt-node="activity-editor"
+    style="left: 1380px; top: 280px; width: 240px; height: 124px;"
+    type="button"
+  />
+
+  Name "activity-assessment":
+  <button
+    aria-label="activity-assessment"
+    aria-pressed="false"
+    class="prompt-canvas-node "
+    data-prompt-node="activity-assessment"
+    style="left: 1710px; top: 280px; width: 240px; height: 124px;"
+    type="button"
+  />
+
+  Name "answer-judge":
+  <button
+    aria-label="answer-judge"
+    aria-pressed="false"
+    class="prompt-canvas-node "
+    data-prompt-node="answer-judge"
+    style="left: 1380px; top: 510px; width: 240px; height: 124px;"
+    type="button"
+  />
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  <details
+    class="prompt-history"
+  />
+
+  --------------------------------------------------
+  combobox:
+
+  Name "恢复来源":
+  <select />
+
+  --------------------------------------------------
+  option:
+
+  Name "已接受默认 · accepted · 3653eb9b":
+  <option
+    value="builtin-default"
+  />
+
+  --------------------------------------------------
+  toolbar:
+
+  Name "画布视角工具":
+  <div
+    aria-label="画布视角工具"
+    class="prompt-canvas-toolbar"
+    role="toolbar"
+  />
+
+  --------------------------------------------------
+  status:
+
+  Name "画布缩放比例":
+  <output
+    aria-label="画布缩放比例"
+  />
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="prompt-workbench prompt-canvas-page"
+    >
+      <h1>
+        AI 提示词工作台
+      </h1>
+      <p
+        class="page-meta"
+      >
+        在画布中平移缩放，点击节点打开侧栏。执行关系固定，编辑不改变调用顺序。
+      </p>
+      <section
+        aria-label="配置状态"
+        class="prompt-config-state"
+      >
+        <p
+          class="prompt-current-revision"
+        >
+          当前生效：
+          <code>
+            r1
+          </code>
+           · 来源 
+          accepted
+        </p>
+        <p
+          class="prompt-draft-revision"
+        >
+          已保存草稿：
+          <code>
+            暂无
+          </code>
+           · 
+          无未保存修改
+        </p>
+        <div
+          class="prompt-actions"
+        >
+          <button
+            class="button"
+            disabled=""
+          >
+            保存草稿
+          </button>
+          <button
+            class="button"
+            disabled=""
+          >
+            启用已保存草稿
+          </button>
+          <button
+            class="button secondary"
+            disabled=""
+          >
+            撤销本地修改
+          </button>
+          <button
+            class="button secondary"
+          >
+            重新载入状态
+          </button>
+        </div>
+        <details
+          class="prompt-history"
+        >
+          <summary>
+            配置来源与历史恢复
+          </summary>
+          <p>
+            编辑内容基线：
+            accepted
+            （只读） · 默认内容 hash：
+            <code>
+              hash1
+            </code>
+          </p>
+          <label>
+            恢复来源
+            <select>
+              <option
+                value="builtin-default"
+              >
+                已接受默认
+                 · 
+                accepted
+                 · 
+                3653eb9b
+              </option>
+            </select>
+          </label>
+          <button
+            class="button secondary"
+          >
+            恢复为草稿
+          </button>
+        </details>
+      </section>
+      <div
+        class="prompt-canvas-workspace "
+        style="--prompt-sidebar-width: 420px;"
+      >
+        <div
+          class="prompt-canvas-shell"
+        >
+          <div
+            aria-label="画布视角工具"
+            class="prompt-canvas-toolbar"
+            role="toolbar"
+          >
+            <button
+              aria-label="放大画布"
+              type="button"
+            >
+              +
+            </button>
+            <button
+              aria-label="缩小画布"
+              type="button"
+            >
+              −
+            </button>
+            <output
+              aria-label="画布缩放比例"
+            >
+              40
+              %
+            </output>
+            <button
+              type="button"
+            >
+              适应全图
+            </button>
+            <button
+              type="button"
+            >
+              居中画布
+            </button>
+          </div>
+          <div
+            aria-label="AI 提示词无限画布"
+            class="prompt-canvas-viewport"
+            role="region"
+            tabindex="0"
+          >
+            <div
+              class="prompt-canvas-layer"
+              data-pan-x="0"
+              data-pan-y="0"
+              data-testid="prompt-canvas-layer"
+              data-zoom="0.4"
+              style="transform: translate(0px, 0px) scale(0.4);"
+            >
+              <svg
+                aria-label="固定流程关系"
+                class="prompt-canvas-edges"
+                height="690"
+                width="2010"
+              >
+                <defs>
+                  <marker
+                    id="prompt-arrow"
+                    markerHeight="8"
+                    markerWidth="8"
+                    orient="auto"
+                    refX="7"
+                    refY="4"
+                  >
+                    <path
+                      d="M0,0 L8,4 L0,8 Z"
+                      fill="currentColor"
+                    />
+                  </marker>
+                </defs>
+                <g>
+                  <path
+                    d="M1290,342 C1335,342 1335,342 1380,342"
+                    marker-end="url(#prompt-arrow)"
+                  />
+                  <text
+                    text-anchor="middle"
+                    x="1335"
+                    y="330"
+                  >
+                    <title>
+                      初稿后编辑
+                    </title>
+                    初稿后编辑
+                  </text>
+                </g>
+              </svg>
+              <span
+                class="prompt-canvas-lane"
+                style="left: 60px; top: 55px;"
+              >
+                课程设计
+              </span>
+              <span
+                class="prompt-canvas-lane"
+                style="left: 720px; top: 235px;"
+              >
+                逐活动学习
+              </span>
+              <span
+                class="prompt-canvas-lane"
+                style="left: 1380px; top: 465px;"
+              >
+                学习判定辅助
+              </span>
+              <button
+                aria-label="course-contract"
+                aria-pressed="false"
+                class="prompt-canvas-node "
+                data-prompt-node="course-contract"
+                style="left: 60px; top: 110px; width: 240px; height: 124px;"
+                type="button"
+              >
+                <strong>
+                  course-contract
+                </strong>
+                <span>
+                  用途
+                </span>
+                <small>
+                  固定条件
+                </small>
+              </button>
+              <button
+                aria-label="learning-design"
+                aria-pressed="false"
+                class="prompt-canvas-node "
+                data-prompt-node="learning-design"
+                style="left: 60px; top: 330px; width: 240px; height: 124px;"
+                type="button"
+              >
+                <strong>
+                  learning-design
+                </strong>
+                <span>
+                  用途
+                </span>
+                <small>
+                  固定条件
+                </small>
+              </button>
+              <button
+                aria-label="course-outline"
+                aria-pressed="false"
+                class="prompt-canvas-node "
+                data-prompt-node="course-outline"
+                style="left: 390px; top: 110px; width: 240px; height: 124px;"
+                type="button"
+              >
+                <strong>
+                  course-outline
+                </strong>
+                <span>
+                  用途
+                </span>
+                <small>
+                  固定条件
+                </small>
+              </button>
+              <button
+                aria-label="version-content"
+                aria-pressed="false"
+                class="prompt-canvas-node "
+                data-prompt-node="version-content"
+                style="left: 720px; top: 40px; width: 240px; height: 124px;"
+                type="button"
+              >
+                <strong>
+                  version-content
+                </strong>
+                <span>
+                  用途
+                </span>
+                <small>
+                  固定条件
+                </small>
+              </button>
+              <button
+                aria-label="activity-plan"
+                aria-pressed="false"
+                class="prompt-canvas-node "
+                data-prompt-node="activity-plan"
+                style="left: 720px; top: 280px; width: 240px; height: 124px;"
+                type="button"
+              >
+                <strong>
+                  activity-plan
+                </strong>
+                <span>
+                  用途
+                </span>
+                <small>
+                  固定条件
+                </small>
+              </button>
+              <button
+                aria-label="activity-draft"
+                aria-pressed="false"
+                class="prompt-canvas-node "
+                data-prompt-node="activity-draft"
+                style="left: 1050px; top: 280px; width: 240px; height: 124px;"
+                type="button"
+              >
+                <strong>
+                  activity-draft
+                </strong>
+                <span>
+                  用途
+                </span>
+                <small>
+                  固定条件
+                </small>
+              </button>
+              <button
+                aria-label="activity-editor"
+                aria-pressed="false"
+                class="prompt-canvas-node "
+                data-prompt-node="activity-editor"
+                style="left: 1380px; top: 280px; width: 240px; height: 124px;"
+                type="button"
+              >
+                <strong>
+                  activity-editor
+                </strong>
+                <span>
+                  用途
+                </span>
+                <small>
+                  固定条件
+                </small>
+              </button>
+              <button
+                aria-label="activity-assessment"
+                aria-pressed="false"
+                class="prompt-canvas-node "
+                data-prompt-node="activity-assessment"
+                style="left: 1710px; top: 280px; width: 240px; height: 124px;"
+                type="button"
+              >
+                <strong>
+                  activity-assessment
+                </strong>
+                <span>
+                  用途
+                </span>
+                <small>
+                  固定条件
+                </small>
+              </button>
+              <button
+                aria-label="answer-judge"
+                aria-pressed="false"
+                class="prompt-canvas-node "
+                data-prompt-node="answer-judge"
+                style="left: 1380px; top: 510px; width: 240px; height: 124px;"
+                type="button"
+              >
+                <strong>
+                  answer-judge
+                </strong>
+                <span>
+                  用途
+                </span>
+                <small>
+                  固定条件
+                </small>
+              </button>
+            </div>
+          </div>
+          <p
+            class="prompt-canvas-hint"
+          >
+            拖动画布空白处平移 · 滚轮缩放 · 点击节点编辑 · 键盘方向键平移，0 适应全图
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/web/PromptWorkbenchPage.test.tsx:180:26
+    178|   await screen.findByRole('region', { name: 'AI 提示词无限画布' });
+    179|   expect(flowClient.workspace).not.toHaveBeenCalled();
+    180|   fireEvent.click(screen.getByRole('button', { name: '流程试跑' }));
+       |                          ^
+    181|   await screen.findByRole('region', { name: '流程执行无限画布' });
+    182|   expect(screen.queryByRole('region', { name: 'AI 提示词无限画布' })).not.toB…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/web/PromptWorkbenchPage.test.tsx > URL flow mode selects only flow GET polling when both identities are restored
+TestingLibraryElementError: Unable to find an element with the text: frozen-prompt. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="prompt-workbench prompt-canvas-page"
+    >
+      <h1>
+        AI 提示词工作台
+      </h1>
+      <p
+        class="page-meta"
+      >
+        在画布中平移缩放，点击节点打开侧栏。执行关系固定，编辑不改变调用顺序。
+      </p>
+      <section
+        aria-label="配置状态"
+        class="prompt-config-state"
+      >
+        <p
+          class="prompt-current-revision"
+        >
+          当前生效：
+          <code>
+            r1
+          </code>
+           · 来源 
+          accepted
+        </p>
+        <p
+          class="prompt-draft-revision"
+        >
+          已保存草稿：
+          <code>
+            暂无
+          </code>
+           · 
+          无未保存修改
+        </p>
+        <div
+          class="prompt-actions"
+        >
+          <button
+            class="button"
+            disabled=""
+          >
+            保存草稿
+          </button>
+          <button
+            class="button"
+            disabled=""
+          >
+            启用已保存草稿
+          </button>
+          <button
+            class="button secondary"
+            disabled=""
+          >
+            撤销本地修改
+          </button>
+          <button
+            class="button secondary"
+          >
+            重新载入状态
+          </button>
+        </div>
+        <details
+          class="prompt-history"
+        >
+          <summary>
+            配置来源与历史恢复
+          </summary>
+          <p>
+            编辑内容基线：
+            accepted
+            （只读） · 默认内容 hash：
+            <code>
+              hash1
+            </code>
+          </p>
+          <label>
+            恢复来源
+            <select>
+              <option
+                value="builtin-default"
+              >
+                已接受默认
+                 · 
+                accepted
+                 · 
+                3653eb9b
+              </option>
+            </select>
+          </label>
+          <button
+            class="button secondary"
+          >
+            恢复为草稿
+          </button>
+        </details>
+      </section>
+      <div
+        class="prompt-current-trial"
+      >
+        <span>
+          当前试跑：
+          course-contract
+        </span>
+        <div
+          class="prompt-trial-progress prompt-trial-success"
+        >
+          <span
+            aria-hidden="true"
+            class="prompt-trial-marker"
+          >
+            ✓
+          </span>
+          <span
+            aria-live="polite"
+            role="status"
+          >
+            已返回，格式检查通过
+          </span>
+          <span
+            aria-label="本次试跑耗时"
+            aria-live="off"
+            role="timer"
+          >
+            耗时 0.04 秒
+          </span>
+        </div>
+        <button
+          class="button secondary"
+          type="button"
+        >
+          查看试跑
+        </button>
+      </div>
+      <div
+        class="prompt-canvas-workspace has-sidebar"
+        style="--prompt-sidebar-width: 420px;"
+      >
+        <div
+          class="prompt-canvas-shell"
+        >
+          <div
+            aria-label="画布视角工具"
+            class="prompt-canvas-toolbar"
+            role="toolbar"
+          >
+            <button
+              aria-label="放大画布"
+              type="button"
+            >
+              +
+            </button>
+            <button
+              aria-label="缩小画布"
+              type="button"
+            >
+              −
+            </button>
+            <output
+              aria-label="画布缩放比例"
+            >
+              42
+              %
+            </output>
+            <button
+              type="button"
+            >
+              适应全图
+            </button>
+            <button
+              type="button"
+            >
+              居中画布
+            </button>
+          </div>
+          <div
+            aria-label="AI 提示词无限画布"
+            class="prompt-canvas-viewport"
+            role="region"
+            tabindex="0"
+          >
+            <div
+              class="prompt-canvas-layer"
+              data-pan-x="32"
+              data-pan-y="156.50746268656718"
+              data-testid="prompt-canvas-layer"
+              data-zoom="0.41592039800995023"
+              style="transform: translate(32px, 156.50746268656718px) scale(0.41592039800995023);"
+            >
+              <svg
+                aria-label="固定流程关系"
+                class="prompt-canvas-edges"
+                height="690"
+                width="2010"
+              >
+                <defs>
+                  <marker
+                    id="prompt-arrow"
+                    markerHeight="8"
+                    markerWidth="8"
+                    ...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="prompt-workbench prompt-canvas-page"
+    >
+      <h1>
+        AI 提示词工作台
+      </h1>
+      <p
+        class="page-meta"
+      >
+        在画布中平移缩放，点击节点打开侧栏。执行关系固定，编辑不改变调用顺序。
+      </p>
+      <section
+        aria-label="配置状态"
+        class="prompt-config-state"
+      >
+        <p
+          class="prompt-current-revision"
+        >
+          当前生效：
+          <code>
+            r1
+          </code>
+           · 来源 
+          accepted
+        </p>
+        <p
+          class="prompt-draft-revision"
+        >
+          已保存草稿：
+          <code>
+            暂无
+          </code>
+           · 
+          无未保存修改
+        </p>
+        <div
+          class="prompt-actions"
+        >
+          <button
+            class="button"
+            disabled=""
+          >
+            保存草稿
+          </button>
+          <button
+            class="button"
+            disabled=""
+          >
+            启用已保存草稿
+          </button>
+          <button
+            class="button secondary"
+            disabled=""
+          >
+            撤销本地修改
+          </button>
+          <button
+            class="button secondary"
+          >
+            重新载入状态
+          </button>
+        </div>
+        <details
+          class="prompt-history"
+        >
+          <summary>
+            配置来源与历史恢复
+          </summary>
+          <p>
+            编辑内容基线：
+            accepted
+            （只读） · 默认内容 hash：
+            <code>
+              hash1
+            </code>
+          </p>
+          <label>
+            恢复来源
+            <select>
+              <option
+                value="builtin-default"
+              >
+                已接受默认
+                 · 
+                accepted
+                 · 
+                3653eb9b
+              </option>
+            </select>
+          </label>
+          <button
+            class="button secondary"
+          >
+            恢复为草稿
+          </button>
+        </details>
+      </section>
+      <div
+        class="prompt-current-trial"
+      >
+        <span>
+          当前试跑：
+          course-contract
+        </span>
+        <div
+          class="prompt-trial-progress prompt-trial-success"
+        >
+          <span
+            aria-hidden="true"
+            class="prompt-trial-marker"
+          >
+            ✓
+          </span>
+          <span
+            aria-live="polite"
+            role="status"
+          >
+            已返回，格式检查通过
+          </span>
+          <span
+            aria-label="本次试跑耗时"
+            aria-live="off"
+            role="timer"
+          >
+            耗时 0.04 秒
+          </span>
+        </div>
+        <button
+          class="button secondary"
+          type="button"
+        >
+          查看试跑
+        </button>
+      </div>
+      <div
+        class="prompt-canvas-workspace has-sidebar"
+        style="--prompt-sidebar-width: 420px;"
+      >
+        <div
+          class="prompt-canvas-shell"
+        >
+          <div
+            aria-label="画布视角工具"
+            class="prompt-canvas-toolbar"
+            role="toolbar"
+          >
+            <button
+              aria-label="放大画布"
+              type="button"
+            >
+              +
+            </button>
+            <button
+              aria-label="缩小画布"
+              type="button"
+            >
+              −
+            </button>
+            <output
+              aria-label="画布缩放比例"
+            >
+              42
+              %
+            </output>
+            <button
+              type="button"
+            >
+              适应全图
+            </button>
+            <button
+              type="button"
+            >
+              居中画布
+            </button>
+          </div>
+          <div
+            aria-label="AI 提示词无限画布"
+            class="prompt-canvas-viewport"
+            role="region"
+            tabindex="0"
+          >
+            <div
+              class="prompt-canvas-layer"
+              data-pan-x="32"
+              data-pan-y="156.50746268656718"
+              data-testid="prompt-canvas-layer"
+              data-zoom="0.41592039800995023"
+              style="transform: translate(32px, 156.50746268656718px) scale(0.41592039800995023);"
+            >
+              <svg
+                aria-label="固定流程关系"
+                class="prompt-canvas-edges"
+                height="690"
+                width="2010"
+              >
+                <defs>
+                  <marker
+                    id="prompt-arrow"
+                    markerHeight="8"
+                    markerWidth="8"
+                    ...
+ ❯ waitForWrapper D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/web/PromptWorkbenchPage.test.tsx:192:16
+    190|   const c = client(), flowClient = flowClientFixture();
+    191|   render(<MemoryRouter initialEntries={['/author/prompts?flowId=flow-1…
+    192|   await screen.findByText('frozen-prompt');
+       |                ^
+    193|   expect(c.getTrial).not.toHaveBeenCalled(); expect(c.startTrial).not.…
+    194| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 20 passed (22)
+   Start at  22:43:12
+   Duration  6.30s (transform 153ms, setup 0ms, import 596ms, tests 4.51s, environment 1.03s)
+

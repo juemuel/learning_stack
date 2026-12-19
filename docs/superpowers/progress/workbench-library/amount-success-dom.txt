@@ -1,0 +1,191 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - paragraph: Learning Studio
+  - navigation "工作区切换":
+    - link "学习":
+      - /url: /learn/courses
+    - link "制作":
+      - /url: /author/courses
+- navigation "工作区导航":
+  - paragraph: 学习
+  - link "课程":
+    - /url: /learn/courses
+  - paragraph: 制作
+  - link "课程库":
+    - /url: /author/courses
+  - link "用 AI 创建课程":
+    - /url: /author/syllabus/new
+  - link "AI 提示词":
+    - /url: /author/prompts
+- main:
+  - heading "AI 提示词工作台" [level=1]
+  - generic "配置 · 已保存未启用草稿"
+  - option "原始兼容"
+  - option "精简去重" [selected]
+  - option "正式默认（已接受基线） · accepted · 内置" [selected]
+  - option "开发实验基线（未作教学验收） · development · 内置"
+  - option "配置版本 05afb7f80c · accepted · 2026-10-10T23:44:30.745Z"
+  - option "配置版本 087899294f · accepted · 2026-10-11T01:34:47.662Z"
+  - option "配置版本 0f42555f23 · accepted · 2026-10-10T23:45:22.869Z"
+  - option "配置版本 166587aa59 · accepted · 2026-10-10T23:06:33.951Z"
+  - option "配置版本 19ced2b1c2 · accepted · 2026-10-11T07:18:14.937Z"
+  - option "配置版本 1cce3bb3e4 · accepted · 2026-10-10T23:25:59.816Z"
+  - option "配置版本 1cff32a8f5 · accepted · 2026-10-11T09:34:08.098Z"
+  - option "配置版本 1fa1741da1 · accepted · 2026-10-11T01:08:51.675Z"
+  - option "配置版本 29ceafd23c · accepted · 2026-10-11T18:17:43.551Z"
+  - option "配置版本 3088f7137f · accepted · 2026-10-11T18:32:20.737Z"
+  - option "配置版本 3c88ef4841 · accepted · 2026-10-11T09:58:34.982Z"
+  - option "配置版本 4e04774495 · accepted · 2026-10-10T23:58:54.232Z"
+  - option "配置版本 5b96c66ba0 · accepted · 2026-10-11T00:02:36.512Z"
+  - option "配置版本 698729089e · accepted · 2026-10-11T01:22:08.333Z"
+  - option "配置版本 7110f9be96 · accepted · 2026-10-11T09:30:39.084Z"
+  - option "配置版本 7efa0dc9ad · accepted · 2026-10-11T18:38:49.143Z"
+  - option "配置版本 848eb122fa · accepted · 2026-10-11T07:09:26.769Z"
+  - option "配置版本 92d886a184 · accepted · 2026-10-11T00:06:10.699Z"
+  - option "配置版本 9d8ba06d7d · accepted · 2026-10-10T23:34:03.206Z"
+  - option "配置版本 a685c75c08 · accepted · 2026-10-10T22:43:59.654Z"
+  - option "配置版本 a81e5cd631 · accepted · 2026-10-11T17:09:27.959Z"
+  - option "配置版本 b6d27a21da · accepted · 2026-10-11T09:43:09.439Z"
+  - option "配置版本 b76f8ff3c2 · accepted · 2026-10-10T22:54:29.495Z"
+  - option "配置版本 bf4ca9d934 · accepted · 2026-10-11T18:17:43.355Z"
+  - option "配置版本 ce129818f5 · accepted · 2026-10-11T17:34:44.225Z"
+  - option "配置版本 ce6d53aef5 · accepted · 2026-10-11T18:32:20.932Z"
+  - option "配置版本 cfab544334 · accepted · 2026-10-10T23:12:59.596Z"
+  - option "配置版本 d4d9326037 · accepted · 2026-10-11T17:50:52.605Z"
+  - option "配置版本 e1a2cdacbb · accepted · 2026-10-11T07:31:15.709Z"
+  - option "配置版本 e50610f188 · accepted · 2026-10-11T17:50:52.427Z"
+  - option "配置版本 e674e4169a · accepted · 2026-10-10T23:21:23.977Z"
+  - option "配置版本 f771da0122 · accepted · 2026-10-10T23:18:23.117Z"
+  - region "流程试跑工作区":
+    - group "下一次流程运行":
+      - button "记录与课程" [expanded]
+      - button "编辑下次输入"
+      - strong: 下一次运行 · 逐活动生成（仅当前活动） · 起点：活动规划
+      - button "运行流程试跑"
+      - button "新主题"
+    - generic: 正在查看
+    - code: 记录：flow-296e7ed7-758f-464c-9767-30c0e45ed00c
+    - status: 本次试跑完成
+    - generic: 流程总耗时：474.337 秒
+    - generic: 已调用 3 / 最多 4
+    - button "重新读取流程状态（GET）"
+    - link "预览学习效果":
+      - /url: /author/prompts/flows/flow-296e7ed7-758f-464c-9767-30c0e45ed00c/preview
+    - link "查看课程预览":
+      - /url: /author/prompts/flows/flow-296e7ed7-758f-464c-9767-30c0e45ed00c/preview?view=course
+    - button "从本次教学编辑继续试跑"
+    - generic "本次记录与冻结配置"
+    - complementary:
+      - strong: 记录与课程
+      - button "收起"
+      - complementary "记录与课程库":
+        - button "创作记录"
+        - button "正式课程" [pressed]
+        - article:
+          - link "CFA Level 2 渐进式备考课程":
+            - /url: /learn/courses/cc77b8e8a893c08d8
+          - paragraph: 没有本工作台的发布来源记录
+          - button "查看相关创作记录"
+          - button "以此课程创作"
+        - article:
+          - link "CFA Level I 渐进式学习课程":
+            - /url: /learn/courses/cfa--level-1
+          - paragraph: 没有本工作台的发布来源记录
+          - button "查看相关创作记录"
+          - button "以此课程创作"
+        - article:
+          - link "中华术数渐进式学习课程：命理学 / 八字 / 风水 / 易经占卜":
+            - /url: /learn/courses/chinese-metaphysics
+          - paragraph: 没有本工作台的发布来源记录
+          - button "查看相关创作记录"
+          - button "以此课程创作"
+        - article:
+          - link "工作台学习预览验收 · 阴阳入门":
+            - /url: /learn/courses/wce0997457ad5d66cf
+          - link "查看创作记录":
+            - /url: /author/prompts?flowId=flow-d06a3e11-de9f-4fdb-beb7-ddf7469418de
+          - button "查看相关创作记录"
+          - button "以此课程创作"
+        - article:
+          - link "从零实现一个渐进式区块链 / 比特币核心概念项目":
+            - /url: /learn/courses/bitcoin--v1_core_chain
+          - paragraph: 没有本工作台的发布来源记录
+          - paragraph: 仅可查看，暂不可承接：旧教材尚无可验证的已批准教学设计与已激活大纲；仅可查看旧教材，不能用作候选生成来源
+          - button "查看相关创作记录"
+          - button "以此课程创作" [disabled]
+        - article:
+          - link "JLPT N4 日语渐进式学习课程":
+            - /url: /learn/courses/languages--japanese--jlpt-n4
+          - paragraph: 没有本工作台的发布来源记录
+          - paragraph: 仅可查看，暂不可承接：旧教材尚无可验证的已批准教学设计与已激活大纲；仅可查看旧教材，不能用作候选生成来源
+          - button "查看相关创作记录"
+          - button "以此课程创作" [disabled]
+        - article:
+          - link "JLPT N5 日语渐进式学习课程":
+            - /url: /learn/courses/languages--japanese--jlpt-n5
+          - paragraph: 没有本工作台的发布来源记录
+          - paragraph: 仅可查看，暂不可承接：旧教材尚无可验证的已批准教学设计与已激活大纲；仅可查看旧教材，不能用作候选生成来源
+          - button "查看相关创作记录"
+          - button "以此课程创作" [disabled]
+        - article:
+          - link "OpenCV 信用卡数字识别":
+            - /url: /learn/courses/opencv-course
+          - paragraph: 没有本工作台的发布来源记录
+          - paragraph: 仅可查看，暂不可承接：旧教材尚无可验证的已批准教学设计与已激活大纲；仅可查看旧教材，不能用作候选生成来源
+          - button "查看相关创作记录"
+          - button "以此课程创作" [disabled]
+        - article:
+          - link "Quant 101":
+            - /url: /learn/courses/quant--quant-101
+          - paragraph: 没有本工作台的发布来源记录
+          - paragraph: 仅可查看，暂不可承接：旧教材尚无可验证的已批准教学设计与已激活大纲；仅可查看旧教材，不能用作候选生成来源
+          - button "查看相关创作记录"
+          - button "以此课程创作" [disabled]
+    - toolbar "流程画布视角工具":
+      - button "放大流程画布": +
+      - button "缩小流程画布": −
+      - status "流程画布缩放比例": 65%
+      - button "适应流程全图"
+      - button "居中流程画布"
+      - button "定位当前步骤" [disabled]
+      - checkbox "跟随当前步骤" [checked]
+      - text: 跟随当前步骤
+    - region "流程执行无限画布":
+      - img "业务阶段执行关系"
+      - button "课程设计":
+        - generic: 1 · 使用前置输入 · 用户前置，学习证据未知
+        - strong: 课程设计
+        - generic: 明确课程目标与教学要求
+        - generic: 3 项内部动作 · 点击查看
+      - button "课程大纲":
+        - generic: 2 · 使用前置输入 · 用户前置，学习证据未知
+        - strong: 课程大纲
+        - generic: 形成课程大纲并选择目标版本
+        - generic: 5 项内部动作 · 点击查看
+      - button "活动规划":
+        - generic: 3 · 已执行 · 用户前置，学习证据未知
+        - strong: 活动规划
+        - generic: 规划所选版本的活动顺序
+        - generic: 5 项内部动作 · 点击查看
+      - button "活动起草":
+        - generic: 4 · 初稿已生成
+        - strong: 活动起草
+        - generic: 生成当前活动初稿，交编辑器修订
+        - generic: 4 项内部动作 · 点击查看
+      - button "教学编辑":
+        - generic: 5 · 已执行
+        - strong: 教学编辑
+        - generic: 修订初稿中的教学内容与结构
+        - generic: 2 项内部动作 · 点击查看
+      - button "题目复核":
+        - generic: 6 · 按需跳过
+        - strong: 题目复核
+        - generic: 按需复核并修订题目
+        - generic: 4 项内部动作 · 点击查看
+      - button "活动定稿":
+        - generic: 7 · 已执行
+        - strong: 活动定稿
+        - generic: 整理并检查本次试跑结果，尚未发布
+        - generic: 2 项内部动作 · 点击查看
+    - paragraph: 拖动平移 · 滚轮缩放 · 点击业务阶段查看内部处理 · 方向键平移，0 适应全图

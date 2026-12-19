@@ -1,0 +1,6 @@
+{
+  "sameStartContext": true,
+  "samePrompts": true,
+  "sameTransfers": true,
+  "runtimeTimeoutMs": 240000
+}

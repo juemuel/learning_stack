@@ -1,0 +1,256 @@
+{
+  "runtimeMode": "adaptive-activity",
+  "completion": {
+    "status": "not-started"
+  },
+  "session": {
+    "sessionId": "sess-991e0c5160204466",
+    "runId": "run-c8e66f91c46f4188",
+    "lastActivityId": "slot-1-tvm",
+    "endedAt": null,
+    "activityProgress": [
+      {
+        "activityId": "slot-1-tvm",
+        "state": "not-started"
+      },
+      {
+        "activityId": "slot-2-compound",
+        "state": "not-started"
+      }
+    ],
+    "attempts": []
+  },
+  "activities": [
+    {
+      "id": "slot-1-tvm",
+      "title": "Step 1：货币时间价值（TVM）",
+      "kind": "teaching",
+      "purpose": "理解今天100元与一年后105元的同一时点比较，掌握PV、FV、r、N的定义，理解一期FV和PV的互逆关系，并确保利率与期数单位一致。",
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "blockId": "slot-1-tvm-block-concept",
+          "level": 1,
+          "text": "概念讲解"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-1-tvm-block-concept-prose",
+          "paragraphs": [
+            "你面临一个选择：今天收到100元，还是一年后收到105元。在年利率5%的情况下，两者在今天的价值是相等的。这就是货币时间价值（TVM）的核心：不同时间点的现金流需要换算到同一时点才能比较。",
+            "现值（PV）是未来现金流在今天的价值；未来值（FV）是当前现金流在未来某一时点的价值。r 表示每期利率，N 表示期数。当 N=1 时，FV 与 PV 的关系为："
+          ]
+        },
+        {
+          "type": "formula",
+          "blockId": "slot-1-tvm-block-formula-fv",
+          "latex": "FV = PV \\times (1 + r)"
+        },
+        {
+          "type": "formula",
+          "blockId": "slot-1-tvm-block-formula-pv",
+          "latex": "PV = \\frac{FV}{(1 + r)}"
+        },
+        {
+          "type": "list",
+          "blockId": "slot-1-tvm-block-assumptions",
+          "ordered": false,
+          "items": [
+            "无风险、无通胀",
+            "利率在期内固定",
+            "现金流为单笔，不考虑多次收付"
+          ]
+        },
+        {
+          "type": "table",
+          "blockId": "slot-1-tvm-block-param",
+          "headers": [
+            "符号",
+            "含义",
+            "本例值",
+            "单位"
+          ],
+          "rows": [
+            [
+              "PV",
+              "现值",
+              "100",
+              "元"
+            ],
+            [
+              "FV",
+              "未来值",
+              "105",
+              "元"
+            ],
+            [
+              "r",
+              "年利率",
+              "5% (0.05)",
+              "无单位"
+            ],
+            [
+              "N",
+              "期数",
+              "1",
+              "年"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "blockId": "slot-1-tvm-block-unit",
+          "tone": "warning",
+          "text": "确保利率与期数单位一致：若 r 为年利率，则 N 必须以年为单位；若 r 为月利率，则 N 应为月数。"
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-1-tvm-block-example",
+          "level": 1,
+          "text": "示例"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-1-tvm-block-example-prose",
+          "paragraphs": [
+            "例：你今天有100元，年利率5%，求一年后的未来值 FV。",
+            "代入公式：FV = 100 × (1 + 0.05) = 100 × 1.05 = 105（元）。",
+            "反过来，若一年后将收到105元，求其现值：PV = 105 / (1 + 0.05) = 105 / 1.05 = 100（元）。",
+            "这说明一期未来值与现值互逆：已知一时点的价值，可求另一时点的等值金额。"
+          ]
+        },
+        {
+          "type": "table",
+          "blockId": "slot-1-tvm-block-example-table",
+          "headers": [
+            "步骤",
+            "计算",
+            "结果"
+          ],
+          "rows": [
+            [
+              "已知 PV",
+              "100 元",
+              "—"
+            ],
+            [
+              "计算 FV",
+              "100 × (1+0.05)",
+              "105 元"
+            ],
+            [
+              "已知 FV",
+              "105 元",
+              "—"
+            ],
+            [
+              "计算 PV",
+              "105 / (1+0.05)",
+              "100 元"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-1-tvm-block-summary-head",
+          "level": 1,
+          "text": "小结"
+        },
+        {
+          "type": "summary",
+          "blockId": "slot-1-tvm-block-summary",
+          "points": [
+            "货币时间价值要求将不同时间点的现金流折算到同一时点比较。",
+            "PV 是未来现金流今天的价值，FV 是当前现金流未来的价值。",
+            "一期公式：FV = PV(1+r)，PV = FV/(1+r)，两者互逆。",
+            "必须保持利率与期数单位一致。",
+            "折现时现值小于未来名义金额，前提是利率为正。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-1-tvm-block-transfer-head",
+          "level": 2,
+          "text": "迁移练习"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-1-tvm-block-transfer-prose",
+          "paragraphs": [
+            "请用以下新参数独立计算：一年后将收到200元，年利率6%，求其现值（保留两位小数）。"
+          ]
+        }
+      ],
+      "questionBindings": [
+        {
+          "bindingId": "slot-1-tvm-binding-1",
+          "questionId": "slot-1-tvm-q1",
+          "placement": "activity-end",
+          "required": true,
+          "order": 0
+        }
+      ],
+      "completionRule": {
+        "type": "required-questions-correct"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "slot-1-tvm-q1",
+      "type": "single-choice",
+      "prompt": "一年后将收到200元，年利率6%，其现值是多少？（保留两位小数）",
+      "knowledgePointIds": [
+        "tvm-pv"
+      ],
+      "reviewable": true,
+      "choices": [
+        {
+          "id": "slot-1-tvm-choice-a",
+          "text": "188.68元"
+        },
+        {
+          "id": "slot-1-tvm-choice-b",
+          "text": "189.25元"
+        },
+        {
+          "id": "slot-1-tvm-choice-c",
+          "text": "190.50元"
+        },
+        {
+          "id": "slot-1-tvm-choice-d",
+          "text": "200.00元"
+        }
+      ]
+    }
+  ],
+  "activitySources": [
+    {
+      "activityId": "slot-1-tvm",
+      "source": {
+        "kind": "activity-snapshot",
+        "runId": "run-c8e66f91c46f4188",
+        "activitySnapshotId": "act-snap-504e520629e444c8"
+      }
+    }
+  ],
+  "slots": [
+    {
+      "slotId": "slot-1-tvm",
+      "title": "Step 1：货币时间价值（TVM）",
+      "state": "not-started",
+      "ready": true
+    },
+    {
+      "slotId": "slot-2-compound",
+      "title": "Step 2：复利与单利比较",
+      "state": "not-started",
+      "ready": false
+    }
+  ],
+  "generation": {
+    "status": "succeeded",
+    "jobId": "adapt-job-321f155414ba4896",
+    "slotId": "slot-1-tvm"
+  }
+}

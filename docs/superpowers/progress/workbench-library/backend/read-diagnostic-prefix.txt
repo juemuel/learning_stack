@@ -1,0 +1,28 @@
+vi.mock('node:fs/promises',{spy:true});
+const actualFS=await vi.importActual<typeof import('node:fs/promises')>('node:fs/promises');
+const mockedFS=await import('node:fs/promises');
+const writerTrace:Array<{op:string;phase:string;file:string;at:string;code?:string}>=[];
+function writer(op:string,phase:string,file:unknown,error?:unknown){
+ const path=String(file).replaceAll('\\','/');if(!path.includes('/prompt-workbench/flows/'))return;
+ writerTrace.push({op,phase,file:path,at:new Date().toISOString(),...(error?{code:(error as NodeJS.ErrnoException).code}: {})});
+ if(writerTrace.length>1000)writerTrace.shift();
+}
+vi.mocked(mockedFS.rename).mockImplementation(async(from,to)=>{
+ writer('rename','start',to);try{const result=await actualFS.rename(from,to);writer('rename','complete',to);return result;}catch(error){writer('rename','error',to,error);throw error;}
+});
+vi.mocked(mockedFS.writeFile).mockImplementation(async(file,data,options)=>{
+ writer('writeFile','start',file);try{const result=await actualFS.writeFile(file,data,options);writer('writeFile','complete',file);return result;}catch(error){writer('writeFile','error',file,error);throw error;}
+});
+vi.mocked(mockedFS.readFile).mockImplementation((async(file,options)=>{
+ try{return await actualFS.readFile(file,options as any);}catch(error){
+  const path=String(file).replaceAll('\\','/');
+  if((error as NodeJS.ErrnoException).code==='ENOENT'&&/\/prompt-workbench\/flows\/flow-[^/]+\/run\.json$/.test(path)){
+   const at=new Date().toISOString(),dir=path.slice(0,-9);
+   const entries=await actualFS.readdir(dir).catch(e=>({error:e.code}));
+   const states=await Promise.all([path,dir+'snapshot.json'].map(async name=>({path:name,stat:await actualFS.stat(name).then(s=>({size:s.size,mtime:s.mtime.toISOString()})).catch(e=>({error:e.code}))})));
+   const evidence={at,path,error:{code:(error as NodeJS.ErrnoException).code,message:(error as Error).message},entries,states,writerTrace:writerTrace.filter(e=>e.file.startsWith(dir))};
+   await actualFS.writeFile('D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/read-missing-'+randomUUID()+'.json',JSON.stringify(evidence,null,2));
+  }
+  throw error;
+ }
+}) as typeof mockedFS.readFile);

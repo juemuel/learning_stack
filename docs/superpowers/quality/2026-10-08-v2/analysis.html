@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V2 对照 · 内容映射与生成方式</title><style>*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#203449;font:16px/1.8 "Segoe UI","Microsoft YaHei",sans-serif}main{max-width:1050px;margin:28px auto;background:white;border:1px solid #dbe4ed;border-radius:12px;padding:28px}h1{font-size:27px}h2{font-size:21px;margin-top:30px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid #dbe4ed}th{background:#edf4fa}.table-scroll{overflow-x:auto}pre{background:#edf4fa;padding:16px;white-space:pre-wrap}code{overflow-wrap:anywhere}a{color:#245675}.note{background:#fff6e2;padding:15px;border-left:4px solid #be8922}li{margin:8px 0}@media(max-width:650px){main{margin:0;border:0;padding:18px}h1{font-size:23px}td,th{padding:7px}}</style></head><body><main>
+<a href="comparison.html">← 打开两步学习对照</a><h1>V2：把教学生成、内容存储和学习窗口分开</h1>
+<p>日期：2026-10-08。依据当前文档和代码；这是一份对照研究，不是已批准的生产改造规范。</p>
+<p class="note">建议保留“整版完整发布 + 逐 Activity 学习”的系统契约。后台不必把所有内容塞进一个 AI 请求：可以先规划整版教学步，再按完整 Activity 生成和审核，最后汇总校验、一次性保存不可变快照。这里的分阶段生成尚未实现。</p>
+<h2>旧 V2 到现有系统的映射</h2>
+<div class="table-scroll"><table><thead><tr><th>旧对象</th><th>当前系统</th><th>本次 V2 示例</th></tr></thead><tbody>
+<tr><td>CFA Level I 课程</td><td>Course：稳定课程容器</td><td>课程本身不会因切换 Step 而变成新课程。</td></tr>
+<tr><td>V2 Quantitative Methods</td><td>VersionBlueprint：目标与范围；VersionSnapshot：正式生成内容</td><td>旧 V2 包含 TVM、收益率、统计等学习范围；当前文件只有已讲到的前两步，不能当作整版成品。</td></tr>
+<tr><td>Step 1 时间价值</td><td>Activity 1</td><td>同一 Activity 内包含故事、未来值、现值三组讲解，不是三张卡就拆成三个 Activity。</td></tr>
+<tr><td>Step 2 复利</td><td>Activity 2</td><td>逐年推导、单利比较、小实验和检查题围绕同一个能力目标。</td></tr>
+<tr><td>故事、公式、参数表、提示卡</td><td>ContentBlock</td><td>多个块组成一个 Activity；heading 与后续块可在展示时分组为卡片，不新增 section 实体。</td></tr>
+<tr><td>检查点</td><td>Question + QuestionBinding</td><td>检查计算结果和复利原因，绑定到 Activity 2；判定载荷独立于正文。</td></tr>
+<tr><td>当前 Step、已完成步骤、学员互动</td><td>LearningSession / Attempt / activityProgress</td><td>学习记录改变，内容快照保持不变。</td></tr>
+<tr><td>同一路径 v2_learn.html 更新</td><td>固定路由下按会话状态渲染当前 Activity</td><td>页面换内容可以只通过展示切换实现，不需要覆盖 content.json。</td></tr>
+</tbody></table></div>
+<h2>你观察到的“每步替换”是什么意思？</h2>
+<p>旧状态文件明确要求一小步一小步教学，V2 的 currentStep 是 v2-step-2，当前状态是等待确认；旧学习记录表示检查点回答后进入 Step 3。同一路径 v2_learn.md/html 承载当前教学进展，符合“持续更新学习窗口”的用法。</p>
+<p>但当前 HTML 同时保留了 Step 1 和 Step 2。因此证据能支持“同一文件随教学更新”，不能支持“每次一定删除此前所有内容”。旧 V2 文件目前为未跟踪文件，没有可用 Git 历史验证每一次替换操作。</p>
+<p>当前学习页已经按会话找出最早未完成 Activity，展示当前 Activity；已完成项默认折叠，可展开回看；未来 Activity 不呈现正文。因此“先讲一小步”与“提前保存全部内容”已经可以同时成立。</p>
+<h2>当前到底一次生成什么？</h2>
+<pre>大纲激活 → 后台生成 v1
+v1 全部 Activity 完成 → 后台生成 v2
+生成 v2 时：OneShotVersionGenerator 一次请求返回
+  activities[] + questions[] + summaryForNextVersion
+整版校验 → 原子保存一个 VersionSnapshot
+学习过程中：推进 LearningSession，不重新生成该快照</pre>
+<p>当前生成上下文包含目标蓝图、契约、教学规范和此前版本内容摘要，没有当前 Activity 的实时答案或错因输入。它不是旧对话式的逐步自适应教师。已有 AI 增强能力主要在短答判定与反馈，不会据此改写下一步正文。</p>
+<h2>三种生成方式的取舍</h2>
+<div class="table-scroll"><table><thead><tr><th>方式</th><th>好处</th><th>代价与边界</th><th>本轮判断</th></tr></thead><tbody>
+<tr><td>单请求生成整版（现状）</td><td>整体前后一致；实现简单；学习时没有逐步生成等待。</td><td>范围越广、Activity 越多，输出更长，容易压缩讲解或出现格式、引用与答案错误。单次失败重做整版。</td><td>适合先作为基线，特别是范围较小的 Version。</td></tr>
+<tr><td>内部先规划，再按完整 Activity 生成，汇总成整版</td><td>每步可完整讲故事、推导、练习；可逐步检查教学质量与答案，自包含更容易验证。</td><td>AI 请求更多，总时间和成本可能更高；需要传递已生成摘要和术语，防止重复与衔接漂移。仍需整版总检。</td><td>推荐试验。保持最终 snapshot / 学习接口不变，属于生成策略演进。</td></tr>
+<tr><td>学员答完一步，再实时生成下一步</td><td>下一步可针对实际错误和掌握程度调整，接近旧对话教学。</td><td>需要部分内容就绪、逐步版本身份、题目与复习追溯、断点恢复、失败时的页面行为等新语义。</td><td>是新的架构方向，不能在当前不可变整版快照上直接追加或覆盖。需要单独规范与批准。</td></tr>
+</tbody></table></div>
+<h2>推荐的系统生成流程</h2>
+<ol><li><strong>先确保 Version 范围能承载教学深度。</strong>旧 V2 是逐步展开的大主题，不应因只有一个蓝图就把所有 Quant 内容压成几段简介。若范围过大，可在课程规划阶段拆为更聚焦的 Version；不能直接改已冻结课程。</li>
+<li><strong>在生成策略内部规划完整教学步。</strong>列出各 Activity 的能力目标、依赖、练习证据和教学展开，再生成内容。这份内部规划不写入 VersionBlueprint，蓝图仍不预设 Activity 数量和标题。</li>
+<li><strong>每次生成一个完整 Activity。</strong>时间价值一步应包含直觉、公式、参数解释、完整代入；复利一步应包含逐年变化、利息再计息的解释、单利对比和迁移检查。不是逐个小卡片分别生成。</li>
+<li><strong>逐步检查，再整版总检。</strong>核算例题与判定答案，检查每题情境完整、前后引用闭合、必做题能覆盖目标；防止把关键词当完整可接受答案。跨 Activity 再检查重复、跨度、术语和答案泄露。</li>
+<li><strong>完整成功后一次保存。</strong>内部草稿或部分结果不当作正式 VersionSnapshot；一次性发布，学习会话固定引用它。题目与复习引用不漂移。</li>
+<li><strong>学习页逐步呈现。</strong>正文聚焦当前 Activity，实验与题目按教学关系放置，过去步骤可回看。新解释或教练反馈与稳定教材区分，不能静默替换已学正文。</li></ol>
+<h2>本轮 V2 对照结果与限制</h2>
+<p>已把原 HTML 的五张讲解卡映射为两个 Activity，保留故事、参数表、公式、推导、复利比较与三年实验。对照页展示同一份结构化内容的卡片分栏与朴素近似，并允许切换 Step，直观看到“数据整批存在、窗口逐步变化”。</p>
+<p>数值题仅接受 220.50 / 220.5；220 和“复利”判错。解释原因改为人工设计的必做选择题，只能检查识别解释，不能证明自由复述能力。原 HTML 的侧栏三年实验已展示答案，这是示范实验而非闭卷测试；本例数值题换用 PV=200，避免直接照抄答案。</p>
+<p class="note">这是本地映射样稿，不是 AI 生成对照，也不是正式课程。仅覆盖旧 V2 已有两步；未对外发送旧 V2 内容、未修改 data/、未生成正式快照、未改变生产学习页。通过结构与引用检查不代表完成真实 AI、领域或浏览器视觉验收。</p>
+<h2>依据</h2><ul>
+<li><a href="../../../../apps/learning-studio/ARCHITECTURE.md">ARCHITECTURE：§2、§5、§6、§8</a>：Step=Activity，块与卡片的关系，快照不覆盖。</li>
+<li><a href="../../specs/2026-09-03-learning-studio-ai-first-version-runtime-design.md">运行时规范：§5.3、§6.2–6.4</a>：蓝图不规定 Activity，OneShot 与策略切换不变量。</li>
+<li><a href="../../specs/2026-09-24-eager-version-generation-design.md">预生成规范：§1</a>：激活预生成 v1，完成后预生成紧邻下一版；覆盖旧“首次进入生成”的时序。</li>
+<li><a href="../../../../apps/learning-studio/src/modules/generation/generation-service.ts">generation-service.ts</a>：一次返回全部 payload，整版质量门与原子提交。</li>
+<li><a href="../../../../apps/learning-studio/src/web/pages/VersionLearningPage.tsx">VersionLearningPage.tsx</a>：当前活动展示、完成项折叠、未来正文不呈现。</li>
+<li><a href="../../../../data/cfa/level-1/docs/course-state.json">旧课程状态</a> / <a href="../../../../data/cfa/level-1/docs/v2_learn.html">旧 V2 HTML</a> / <a href="../../../../data/cfa/level-1/docs/v2_learn.md">旧 V2 学习记录</a>。</li>
+<li><a href="mapped-content.json">映射数据</a> / <a href="validation.json">本地验证记录</a>。</li></ul>
+</main></body></html>

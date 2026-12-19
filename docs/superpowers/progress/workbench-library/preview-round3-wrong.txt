@@ -1,0 +1,128 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - paragraph: Learning Studio
+  - navigation "工作区切换":
+    - link "学习":
+      - /url: /learn/courses
+    - link "制作":
+      - /url: /author/courses
+- navigation "工作区导航":
+  - paragraph: 学习
+  - link "课程":
+    - /url: /learn/courses
+  - paragraph: 制作
+  - link "课程库":
+    - /url: /author/courses
+  - link "用 AI 创建课程":
+    - /url: /author/syllabus/new
+  - link "AI 提示词":
+    - /url: /author/prompts
+- main:
+  - link "← 返回提示词工作台":
+    - /url: /author/prompts?flowId=flow-54bd0445-aaf9-4aa2-a499-4a5599b7ca4c
+  - heading "学习效果预览" [level=1]
+  - paragraph: 预览 · 试答不计入学习进度
+  - paragraph: 来源：CFA Level I 渐进式学习课程 · v2 · 结构与确定性检查通过，教学质量待验收。
+  - button "发布为新课程"
+  - navigation "预览视图":
+    - button "活动预览" [pressed]
+    - button "课程预览"
+  - heading "货币时间价值与计算器基础" [level=2]
+  - paragraph: 理解货币时间价值的基本概念，掌握计算器操作，能够进行PV/FV的双向一期代入计算
+  - button "重置试答"
+  - paragraph: 在这个虚构的教学场景中，小明最近攒了100元零花钱。他看中了一个110元的篮球，但现在钱不够。他决定把这100元存入银行，一年后利率是10%。一年后，他能买到篮球吗？让我们一起帮小明算一算。
+  - heading "概念讲解" [level=3]
+  - paragraph: 在帮小明之前，我们先来了解两个基本概念：现值（Present Value, PV）和终值（Future Value, FV）。简单说，PV是现在的钱值多少，FV是未来的钱值多少。因为钱可以存起来赚利息，所以未来的钱通常比现在的钱多。我们计算时，需要用到利率（r）和期数（n）。这里我们先只考虑一期（n=1），也就是存一年。
+  - paragraph: 在计算之前，我们先明确本例的必要假设：小明将钱存入银行一年，利率为10%，中途不取出，没有其他费用或税收。在这些假设下，公式很简单：FV = PV × (1 + r)。反过来，如果知道未来的钱，求现在的钱，就是 PV = FV ÷ (1 + r)。我们可以用下面的公式块来展示：
+  - region "教学公式":
+    - math "FV = PV \\times (1 + r)":
+      - generic: FV
+      - generic: =
+      - generic: PV
+      - generic: ×
+      - generic: (
+      - generic: "1"
+      - generic: +
+      - generic: r
+      - generic: )
+  - region "教学公式":
+    - 'math "PV = \\frac{FV}{1 + r}"':
+      - generic: PV
+      - generic: =
+      - generic: FV
+      - generic: "1"
+      - generic: +
+      - generic: r
+  - heading "示例" [level=3]
+  - region "教学表格":
+    - table:
+      - rowgroup:
+        - row "符号 含义 本例值":
+          - columnheader "符号"
+          - columnheader "含义"
+          - columnheader "本例值"
+      - rowgroup:
+        - row "PV 现值（现在的钱） 100元":
+          - cell "PV"
+          - cell "现值（现在的钱）"
+          - cell "100元"
+        - row "FV 终值（未来的钱） 110元":
+          - cell "FV"
+          - cell "终值（未来的钱）"
+          - cell "110元"
+        - row "r 每期利率 10% (0.10)":
+          - cell "r"
+          - cell "每期利率"
+          - cell "10% (0.10)"
+        - row "n 期数 1期":
+          - cell "n"
+          - cell "期数"
+          - cell "1期"
+  - paragraph: 现在我们帮小明计算FV。他现在有100元（PV=100），利率10%（r=0.10），存一期。代入公式：FV = 100 × (1 + 0.10) = 100 × 1.10 = 110元。所以一年后，小明会有110元，刚好够买篮球！
+  - paragraph: 如果是反过来呢？假设小明一年后一定要有110元买篮球，现在需要存多少？那就是求PV：PV = 110 ÷ (1 + 0.10) = 110 ÷ 1.10 = 100元。所以现在需要存100元。
+  - paragraph: 在计算器上怎么操作呢？我们以常用的TI BA II Plus为例（其他计算器逻辑类似）。计算FV时，先输入PV值100，按【PV】；输入利率10，按【I/Y】；输入期数1，按【N】；然后按【CPT】【FV】，屏幕就会显示110。计算PV时，类似：输入FV值110，按【FV】；输入I/Y 10；输入N 1；按【CPT】【PV】，得到-100（负号表示现金流出，现在只需关注绝对值）。
+  - code: 计算FV按键顺序： 1. 输入 100 2. 按 PV 3. 输入 10 4. 按 I/Y 5. 输入 1 6. 按 N 7. 按 CPT 8. 按 FV 屏幕显示：110 计算PV按键顺序： 1. 输入 110 2. 按 FV 3. 输入 10 4. 按 I/Y 5. 输入 1 6. 按 N 7. 按 CPT 8. 按 PV 屏幕显示：-100
+  - heading "小实验" [level=3]
+  - paragraph: 现在我们做一个小实验，看看改变利率会怎样。原条件是：小明存100元，利率10%，一年后得到110元；或者一年后需要110元，现在存100元。这里固定的是本金或终值，以及期数一年。
+  - paragraph: 我们只改变利率，将利率从10%提高到20%，其他不变。请读者分别计算：（1）如果还是存100元，一年后能拿多少？（2）如果一年后还是需要110元，现在需要存多少？
+  - paragraph: 计算完成后，对照结果：（1）FV = 100 × (1 + 0.20) = 120元，比原来的110元多了10元。（2）PV = 110 ÷ (1 + 0.20) ≈ 91.67元，比原来的100元少了8.33元。观察发现：在正利率下，利率越高，同样的现在存的钱，未来值就越大；同样的未来值，现在需要存的钱就越小。这就是货币时间价值的基本规律。注意，本实验仅展示正利率情况，若利率为负或零，规律可能不同。
+  - heading "小结" [level=3]
+  - paragraph: 今天我们帮小明解决了存钱买篮球的问题，学会了现值（PV）和终值（FV）的概念，以及如何用计算器进行一期代入计算。记住公式：FV = PV × (1 + r)，PV = FV ÷ (1 + r)。在正利率下，利率越高，FV越大，PV越小。（本课程内容仅用于概念训练，不构成投资建议。）
+  - complementary "活动检查点":
+    - heading "检查点" [level=3]
+    - paragraph: 本地试答，只用于查看学习效果；不写入正式进度。
+    - paragraph:
+      - strong: 小红现在有500元，她把它存入银行，一年后她取出了525元。这里的500元和525元分别是什么？
+    - radio "500是PV，525是FV"
+    - text: 500是PV，525是FV
+    - radio "500是FV，525是PV" [checked]
+    - text: 500是FV，525是PV
+    - radio "两者都是PV"
+    - text: 两者都是PV
+    - radio "两者都是FV"
+    - text: 两者都是FV
+    - button "提交答案" [active]
+    - status: ✗ 再仔细读题，分清哪个是现在的钱，哪个是未来的钱。
+    - paragraph:
+      - strong: 小刚现在有200元，他决定存入银行一年，利率是4%。一年后他能取出多少钱？
+    - radio "200元"
+    - text: 200元
+    - radio "204元"
+    - text: 204元
+    - radio "208元"
+    - text: 208元
+    - radio "216元"
+    - text: 216元
+    - button "提交答案"
+    - paragraph:
+      - strong: 小丽一年后计划买一个2000元的手机。她现在有一笔钱，可以存入银行，一年后取出。如果银行的利率是5%，她现在需要存多少元？
+    - radio "1900元"
+    - text: 1900元
+    - radio "1904.76元"
+    - text: 1904.76元
+    - radio "2000元"
+    - text: 2000元
+    - radio "2100元"
+    - text: 2100元
+    - button "提交答案"

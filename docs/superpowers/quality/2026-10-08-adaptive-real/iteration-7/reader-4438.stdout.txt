@@ -1,0 +1,1 @@
+{"base":"http://127.0.0.1:4438","metadataDirectory":"D:\\proj\\learning_stack\\docs\\superpowers\\quality\\2026-10-08-adaptive-real\\iteration-7","runtimeRoot":"C:\\Users\\juemuel\\AppData\\Local\\Temp\\adaptive-real-quality-fFZ3Iq","source":"existing immutable real AI snapshots","generationProviders":"disabled explicitly, not fake","additionalAIRequests":0}

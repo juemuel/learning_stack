@@ -1,0 +1,29 @@
+{
+  "readerSha": "179a54a468abd097ec3737ed7439f5f64212df12",
+  "samplingSha": "940e260d4d9c0ffeae96a6edafe07135f1078118",
+  "url": "http://127.0.0.1:4433/learn/courses/c7c5b76a5291691f3/versions/v2",
+  "desktop": {
+    "requestedWidth": 1280,
+    "clientWidth": 1265,
+    "scrollWidth": 1265
+  },
+  "mobile": {
+    "requestedWidth": 390,
+    "clientWidth": 375,
+    "scrollWidth": 375
+  },
+  "expandedHistory": {
+    "math": 4,
+    "fractions": 1,
+    "tables": 4
+  },
+  "numericWrong": "216",
+  "numericCorrect": "216.32",
+  "wrongFeedbackObserved": true,
+  "correctFormulaFeedbackObserved": true,
+  "causeSelectedNotSubmitted": true,
+  "progress": "1/2",
+  "consoleErrorsOrWarnings": [],
+  "additionalAIRequests": 0,
+  "fullPageCaptureUnavailable": true
+}

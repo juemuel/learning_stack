@@ -1,0 +1,7 @@
+{
+  "model": "dots3-note-prev",
+  "inputSha256": "45431012ead40d282a8c1363e5a32984ccd971934177a1e38cc9fe76b551bf28",
+  "actualCourseId": "cfa--level-1",
+  "actualSlotId": "slot0",
+  "source": "actual frozen CFA v2 input; production AIAdaptiveGenerator and HttpAIGateway; isolated sample, not published and not learner evidence"
+}

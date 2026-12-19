@@ -1,0 +1,103 @@
+{
+  "flowId": "flow-b532187b-0949-409e-ad0c-64bcf3ab07f6",
+  "stepId": "flow-b532187b-0949-409e-ad0c-64bcf3ab07f6-step-010",
+  "record": {
+    "stepId": "flow-b532187b-0949-409e-ad0c-64bcf3ab07f6-step-010",
+    "templateStepId": "decode:activity-plan",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:activity-plan",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T07:12:08.189Z",
+    "finishedAt": "2026-10-11T07:12:08.193Z",
+    "durationMilliseconds": 4,
+    "callStarted": null,
+    "inputHash": "b579fd69160038e44426a6a4f3978f15c179daa18cc42477a53b2f776a06cde7",
+    "outputHash": "7b5e300cbf9f2effe6ebb518db6fc9d73b258f6dafce028d6678554a042b379d",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\n  \"slots\": [\n    {\n      \"slotId\": \"slot-0\",\n      \"order\": 0,\n      \"title\": \"阴阳爻的含义\",\n      \"goal\": \"能够识别并解释阴阳爻的含义\",\n      \"dependsOn\": [],\n      \"requiredCoverage\": [\n        \"建立对阴阳、八卦、爻象等《周易》基本语言的认知\",\n        \"能够识别并解释阴阳爻的含义\"\n      ],\n      \"requiredSections\": [\n        \"引入\",\n        \"讲解\",\n        \"示范\",\n        \"练习\",\n        \"小结\"\n      ]\n    },\n    {\n      \"slotId\": \"slot-1\",\n      \"order\": 1,\n      \"title\": \"八卦卦名与卦象及爻位规则\",\n      \"goal\": \"能够默写八卦卦名与基本卦象，能够描述爻位的基本规则\",\n      \"dependsOn\": [\n        \"slot-0\"\n      ],\n      \"requiredCoverage\": [\n        \"能够默写八卦卦名与基本卦象\",\n        \"能够描述爻位的基本规则\"\n      ],\n      \"requiredSections\": [\n        \"引入\",\n        \"讲解\",\n        \"示范\",\n        \"练习\",\n        \"小结\"\n      ]\n    },\n    {\n      \"slotId\": \"slot-2\",\n      \"order\": 2,\n      \"title\": \"综合应用与验证\",\n      \"goal\": \"能够默写八卦卦名与基本卦象，识别并解释阴阳爻的含义，描述爻位的基本规则。\",\n      \"dependsOn\": [\n        \"slot-1\"\n      ],\n      \"requiredCoverage\": [\n        \"能够默写八卦卦名与基本卦象，识别并解释阴阳爻的含义，描述爻位的基本规则。\"\n      ],\n      \"requiredSections\": [\n        \"引入\",\n        \"讲解\",\n        \"示范\",\n        \"练习\",\n        \"小结\"\n      ]\n    }\n  ],\n  \"requiredCoverage\": [\n    \"建立对阴阳、八卦、爻象等《周易》基本语言的认知\",\n    \"能够默写八卦卦名与基本卦象\",\n    \"能够识别并解释阴阳爻的含义\",\n    \"能够描述爻位的基本规则\",\n    \"能够默写八卦卦名与基本卦象，识别并解释阴阳爻的含义，描述爻位的基本规则。\"\n  ]\n}"
+  },
+  "output": {
+    "slots": [
+      {
+        "slotId": "slot-0",
+        "order": 0,
+        "title": "阴阳爻的含义",
+        "goal": "能够识别并解释阴阳爻的含义",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+          "能够识别并解释阴阳爻的含义"
+        ],
+        "requiredSections": [
+          "引入",
+          "讲解",
+          "示范",
+          "练习",
+          "小结"
+        ]
+      },
+      {
+        "slotId": "slot-1",
+        "order": 1,
+        "title": "八卦卦名与卦象及爻位规则",
+        "goal": "能够默写八卦卦名与基本卦象，能够描述爻位的基本规则",
+        "dependsOn": [
+          "slot-0"
+        ],
+        "requiredCoverage": [
+          "能够默写八卦卦名与基本卦象",
+          "能够描述爻位的基本规则"
+        ],
+        "requiredSections": [
+          "引入",
+          "讲解",
+          "示范",
+          "练习",
+          "小结"
+        ]
+      },
+      {
+        "slotId": "slot-2",
+        "order": 2,
+        "title": "综合应用与验证",
+        "goal": "能够默写八卦卦名与基本卦象，识别并解释阴阳爻的含义，描述爻位的基本规则。",
+        "dependsOn": [
+          "slot-1"
+        ],
+        "requiredCoverage": [
+          "能够默写八卦卦名与基本卦象，识别并解释阴阳爻的含义，描述爻位的基本规则。"
+        ],
+        "requiredSections": [
+          "引入",
+          "讲解",
+          "示范",
+          "练习",
+          "小结"
+        ]
+      }
+    ],
+    "requiredCoverage": [
+      "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+      "能够默写八卦卦名与基本卦象",
+      "能够识别并解释阴阳爻的含义",
+      "能够描述爻位的基本规则",
+      "能够默写八卦卦名与基本卦象，识别并解释阴阳爻的含义，描述爻位的基本规则。"
+    ]
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "b579fd69160038e44426a6a4f3978f15c179daa18cc42477a53b2f776a06cde7",
+  "outputHash": "7b5e300cbf9f2effe6ebb518db6fc9d73b258f6dafce028d6678554a042b379d",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

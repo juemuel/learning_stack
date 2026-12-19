@@ -1,0 +1,22 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {randomUUID} from 'node:crypto';
+import assert from 'node:assert/strict';
+const dir='D:/proj/learning_stack/docs/superpowers/progress/contract-prompt-consistency';
+const read=async n=>JSON.parse(await readFile(dir+'/'+n+'.json','utf8'));
+const initial=await read('workspace'),bundle=await read('bundle'),original=await read('original-snapshot');
+async function api(path,method='GET',body){const res=await fetch('http://127.0.0.1:4450/api/prompt-workbench'+path,{method,headers:{'content-type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});const value=await res.json();if(!res.ok)throw new Error(JSON.stringify(value));return value;}
+const latest=await api('');
+assert.equal(latest.draft?.revisionId??null,initial.draft?.revisionId??null,'Draft changed; do not overwrite');
+assert.deepEqual((latest.draft??latest.active).bundle,(initial.draft??initial.active).bundle,'Workspace content changed');
+const saved=await api('/draft','PUT',{expectedDraftRevisionId:initial.draft?.revisionId??null,bundle});
+assert.equal(saved.active.revisionId,initial.active.revisionId,'Active config must stay unchanged');
+await writeFile(dir+'/saved-workspace.json',JSON.stringify(saved,null,2));
+const input={...original.prepared.input,promptBundle:bundle,contextSource:'custom',startContext:original.prepared.context,clientRequestId:'contract-consistency-'+randomUUID()};
+const {clientRequestId,...preview}=input;
+const checked=await api('/flow-preview','POST',preview);
+assert.equal(checked.startContext.seed.seed,original.prepared.context.seed.seed);
+await writeFile(dir+'/preview.json',JSON.stringify(checked,null,2));
+await writeFile(dir+'/flow-request.json',JSON.stringify(input,null,2));
+const run=await api('/flows','POST',input);
+await writeFile(dir+'/initial-run.json',JSON.stringify(run,null,2));
+console.log(JSON.stringify({flowId:run.flowId,model:run.model,promptHash:run.promptHash,maxAICalls:run.maxAICalls,seed:input.startContext.seed.seed,activeUnchanged:true}));

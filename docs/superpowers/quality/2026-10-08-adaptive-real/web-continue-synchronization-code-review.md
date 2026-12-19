@@ -1,0 +1,11 @@
+# 故障收尾Continue同步独立代码门
+
+范围c7650407→6c0652953c1d99988bfccff69f1d67d30ce868c4。实际三个test文件与两个设计/验证文档已核提交一致，**本scope代码门Yes，无Critical/Important；整体工程门仍待最终全量。**
+
+observeContinueRefresh仅透传真实LearningClient：保留this、全部参数及原Promise；指定session的continueRun成功后才arm，下一匹配session且新开始的getLearningView实际body结算才完成。旧inflight GET与其他session不能满足门，提前POST/GET失败有handled observer链并保留。没有activityCompleted字段假设、额外HTTP、手动调度或空等全部任务。四个seam验证透传、等待匹配新body、session隔离和早期错误。
+
+仅三个同形故障用例的fresh recovery mount注入观测client，Continue真实click后act等待，再保留原归档文字findBy与completion断言。请求成功不是恢复成功证明；原DOM与持久状态继续决定。初次故障注入、预期progress500/其余pending、failed flag、fresh入口、只读GET不改数据、隐私不泄漏、精确两POST路径、endedAt/attempts不变、V1生成计数、完成进度、单个V2及复习队列、最后实际生成轮询全部未动。原findBy默认1秒及整个case12秒不变。
+
+作者RED4seam→聚焦12pass，最终关联六文件27pass/58.82s、typecheck/diffcheck通过；原完整c765的886pass/2fail/5skip及测量未复现边界诚实保留，不混称旧full已通过。本审阅未重复全量或调用AI。179生产src至6c065无差异，现有179 reader展示证据仍可用，但必须保留其真实SHA。
+
+暂无新增Minor；观察器依当前UI同步await续接的明确流程，不是通用事务监控。父代理下一完整回归及顺序type/build通过前，不能由本代码门宣布整体交付通过。

@@ -1,0 +1,17 @@
+{
+  "phase": "compat",
+  "realAI": 0,
+  "count": 1,
+  "nodes": [
+    "version-content"
+  ],
+  "requests": [
+    {
+      "index": 0,
+      "node": "version-content",
+      "systemHash": "c5d4092d868d1db7caa05a2544c729bed4ccb15fd9982da19ab133061ce1e071",
+      "userHash": "8460acd2ab9f67c5a043c39282eb34815b721d9b1a75cc03ac36df146161487f",
+      "fixtureVariant": false
+    }
+  ]
+}

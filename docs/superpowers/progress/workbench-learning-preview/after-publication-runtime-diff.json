@@ -1,0 +1,23 @@
+{
+  "changed": [],
+  "added": [
+    "adaptive/wce0997457ad5d66cf/syl-e0997457ad5d66cf/v1/run-02eb4d1be4524ccf/activities/act-snap-a5fc4b0417602832/content.json",
+    "adaptive/wce0997457ad5d66cf/syl-e0997457ad5d66cf/v1/run-02eb4d1be4524ccf/activities/act-snap-a5fc4b0417602832/manifest.json",
+    "adaptive/wce0997457ad5d66cf/syl-e0997457ad5d66cf/v1/run-02eb4d1be4524ccf/activities/act-snap-a5fc4b0417602832/questions.json",
+    "adaptive/wce0997457ad5d66cf/syl-e0997457ad5d66cf/v1/run-02eb4d1be4524ccf/inputs/adapt-job-2b0fcedba826c70b.json",
+    "adaptive/wce0997457ad5d66cf/syl-e0997457ad5d66cf/v1/run-02eb4d1be4524ccf/inputs/adapt-job-705a73fb8dd9b26f.json",
+    "adaptive/wce0997457ad5d66cf/syl-e0997457ad5d66cf/v1/run-02eb4d1be4524ccf/jobs/adapt-job-2b0fcedba826c70b.json",
+    "adaptive/wce0997457ad5d66cf/syl-e0997457ad5d66cf/v1/run-02eb4d1be4524ccf/jobs/adapt-job-705a73fb8dd9b26f.json",
+    "adaptive/wce0997457ad5d66cf/syl-e0997457ad5d66cf/v1/run-02eb4d1be4524ccf/plan.json",
+    "adaptive/wce0997457ad5d66cf/syl-e0997457ad5d66cf/v1/run-02eb4d1be4524ccf/run.json",
+    "adaptive/wce0997457ad5d66cf/syl-e0997457ad5d66cf/v1/run-02eb4d1be4524ccf/session.json",
+    "syllabus/wce0997457ad5d66cf/contract/current.json",
+    "syllabus/wce0997457ad5d66cf/contract/rev-1/content.json",
+    "syllabus/wce0997457ad5d66cf/contract/rev-1/manifest.json",
+    "syllabus/wce0997457ad5d66cf/course.json",
+    "syllabus/wce0997457ad5d66cf/current.json",
+    "syllabus/wce0997457ad5d66cf/rev-1/content.json",
+    "syllabus/wce0997457ad5d66cf/rev-1/manifest.json",
+    "syllabus/wce0997457ad5d66cf/workbench-provenance.json"
+  ]
+}

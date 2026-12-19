@@ -1,0 +1,11 @@
+[
+  {
+    "request": 1,
+    "phase": "plan",
+    "jobId": "adapt-job-2e29aa1c79f74319",
+    "attempt": 1,
+    "rawHash": "16a452b73b796fe58945b9a3d10a171c48a71584b6745e65a87eef7a5ef868bf",
+    "privateRawEqual": true,
+    "metadataMode": "legacy byte/truncation metadata; phase/inputHash/requestHash not present; one real plan call proven by ledger"
+  }
+]

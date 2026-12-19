@@ -1,0 +1,1 @@
+{"activity":{"id":"demo-slot","title":"复利计算","kind":"reading","purpose":"计算复利终值并解释变化","contentBlocks":[{"type":"prose","blockId":"demo-slot-body","paragraphs":["editor-marker","讲解","例子","小结","计算复利终值并解释变化"]}],"questionBindings":[],"completionRule":{"type":"content-read"}},"questions":[],"coveredGoals":["计算复利终值并解释变化"],"teachingSummary":"editor-marker"}

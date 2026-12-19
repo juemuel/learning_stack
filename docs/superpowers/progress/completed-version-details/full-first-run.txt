@@ -1,0 +1,74 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+stderr | tests/web/adaptive-http-pages.test.tsx > actual React mode selection, activation, course entry, anchored checkpoint, read-only step, final checkpoint and original review use real HTTP
+No routes matched location "/learn/courses/cd728668d88c54fe3/versions/v1/details" 
+
+stderr | tests/web/adaptive-http-pages.test.tsx > fresh React mount repairs HTTP completion after review storage failure without replaying learning
+No routes matched location "/learn/courses/cd728668d88c54fe3/versions/v1/details" 
+
+stderr | tests/web/adaptive-http-pages.test.tsx > fresh React mount repairs HTTP completion after next-run storage failure without replaying learning
+No routes matched location "/learn/courses/cd728668d88c54fe3/versions/v1/details" 
+
+ ❯ tests/web/adaptive-http-pages.test.tsx (4 tests | 3 failed) 8830ms
+   × actual React mode selection, activation, course entry, anchored checkpoint, read-only step, final checkpoint and original review use real HTTP 5057ms
+   × fresh React mount repairs HTTP completion after review storage failure without replaying learning 1631ms
+   × fresh React mount repairs HTTP completion after next-run storage failure without replaying learning 1475ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/web/adaptive-http-pages.test.tsx > actual React mode selection, activation, course entry, anchored checkpoint, read-only step, final checkpoint and original review use real HTTP
+TestingLibraryElementError: Unable to find an element with the text: /本版本已完成并归档/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ waitForWrapper D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/web/adaptive-http-pages.test.tsx:85:16
+     83|   const archivedTitle = progressBefore.versions[0].title;
+     84|   await user.click(await screen.findByRole("link", { name: archivedTit…
+     85|   await screen.findByText(/本版本已完成并归档/);
+       |                ^
+     86|   expect(sessionPosts).toBe(0);
+     87|   const expandButtons = screen.getAllByRole("button", { name: "展开回看" }…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/web/adaptive-http-pages.test.tsx > fresh React mount repairs HTTP completion after review storage failure without replaying learning
+ FAIL  tests/web/adaptive-http-pages.test.tsx > fresh React mount repairs HTTP completion after next-run storage failure without replaying learning
+TestingLibraryElementError: Unable to find role="button" and name "继续完成收尾"
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ waitForWrapper D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/web/adaptive-http-pages.test.tsx:152:58
+    150|   await h.view(); expect(await h.store.readSession(sessionId)).toEqual…
+    151|   const continued = observeContinueRefresh(createLearningClient(), ses…
+    152|   mount(continued.client); await user.click(await screen.findByRole("b…
+       |                                                          ^
+    153|   await act(async () => { await continued.completed; });
+    154|   await screen.findByText(/本版本已完成并归档/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  1 failed | 114 passed | 1 skipped (116)
+      Tests  3 failed | 1020 passed | 5 skipped (1028)
+   Start at  10:46:42
+   Duration  108.21s (transform 1.84s, setup 0ms, import 18.49s, tests 58.88s, environment 16.68s)
+

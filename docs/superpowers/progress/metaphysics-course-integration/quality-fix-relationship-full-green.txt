@@ -1,0 +1,10 @@
+$ vitest run
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+
+ Test Files  112 passed | 1 skipped (113)
+      Tests  960 passed | 5 skipped (965)
+   Start at  04:10:18
+   Duration  15.16s (transform 9.33s, setup 0ms, import 42.24s, tests 196.68s, environment 31.35s)
+

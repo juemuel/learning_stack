@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "auditedAt": "2026-10-09T01:47:55.450Z",
+  "reviewer": "symbolic_final_review",
+  "scope": "Read-only real three-stage first v2 activity provenance; no provider call and no learning submission",
+  "runId": "run-c7a88d143d2e47e3",
+  "planId": "plan-f0084436fe7b438f",
+  "jobId": "adapt-job-2e43023dec3647a2",
+  "attemptNo": 1,
+  "snapshotId": "act-snap-9be29ca7ecd64b96",
+  "inputHash": "f74828a9f658229a9b959f1a0c072205181b06015904e9356376880912b37da1",
+  "stages": [
+    {
+      "phase": "draft",
+      "pipelineVersion": "adaptive-ai-assessment-v2",
+      "savedBytes": 4540,
+      "rawHash": "3b1d78d14284e92d7cd6da7475769ed680d875e5d45292b57f08f3947cdea582",
+      "requestHash": "41881614a99897c2c2abcec5eb407a55cf35700d1f15bb97b0343cc9561edc07",
+      "inputHash": "f74828a9f658229a9b959f1a0c072205181b06015904e9356376880912b37da1"
+    },
+    {
+      "phase": "editor",
+      "pipelineVersion": "adaptive-ai-assessment-v2",
+      "savedBytes": 6198,
+      "rawHash": "38ec3fb30df1ea826ca2b2d7266189a4e9421464912f3e1853320c860a01b5fe",
+      "requestHash": "08a2d1beae24732267ead4dbc08ac8c9752e3b754874263df37bf408a29fe319",
+      "inputHash": "f74828a9f658229a9b959f1a0c072205181b06015904e9356376880912b37da1"
+    },
+    {
+      "phase": "final",
+      "pipelineVersion": "adaptive-ai-assessment-v2",
+      "savedBytes": 6222,
+      "rawHash": "4a21d689648e3a0c096227346e5c43feda848e61cb510149046d821137662160",
+      "requestHash": "684e1ef2d8fc307444e4c610e49a42bb5e7d8a532f5d15878808455d71a119f7",
+      "inputHash": "f74828a9f658229a9b959f1a0c072205181b06015904e9356376880912b37da1"
+    }
+  ],
+  "checks": {
+    "draftRawHash": true,
+    "draftRequestHash": true,
+    "draftByteCounts": true,
+    "draftIdentity": true,
+    "editorRawHash": true,
+    "editorRequestHash": true,
+    "editorByteCounts": true,
+    "editorIdentity": true,
+    "finalRawHash": true,
+    "finalRequestHash": true,
+    "finalByteCounts": true,
+    "finalIdentity": true,
+    "frozenInputJobAndRef": true,
+    "publishedJob": true,
+    "planIdentity": true,
+    "editorFinalActivityConserved": true,
+    "editorFinalCoverageConserved": true,
+    "editorFinalQuestionIdsConserved": true,
+    "publishedBodyMatchesRealFinal": true,
+    "publishedQuestionsMatchRealFinal": true,
+    "publishedSummaryMatchesRealFinal": true,
+    "publishedCoverageMatchesRealFinal": true,
+    "publishedManifestHashes": true,
+    "noLearningAnswersOrStart": true,
+    "honestRuntimeSemanticMarker": true
+  },
+  "normalization": null,
+  "questionCount": 1,
+  "questionIds": [
+    "slot-0-question-1"
+  ],
+  "runtimeSemanticValidation": "not-run",
+  "limitations": [
+    "No runtime semantic certificate: independent content review is a separate report.",
+    "Current first activity assesses classification; it does not prove a new relation question avoids the earlier leading Q2 defect.",
+    "Seven original sources, 56 historical runtime files, event prefix and readonly import replay are separately rechecked by root."
+  ]
+}

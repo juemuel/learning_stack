@@ -1,0 +1,56 @@
+{
+  "slots": [
+    {
+      "slotId": "slot0",
+      "order": 0,
+      "title": "引入",
+      "goal": "引导学习者进入工作汇报的学习情境，了解其重要性和应用场景",
+      "dependsOn": [],
+      "requiredCoverage": [],
+      "requiredSections": ["引入"]
+    },
+    {
+      "slotId": "slot1",
+      "order": 1,
+      "title": "概念讲解",
+      "goal": "详细讲解工作汇报的目的、受众和基本要素",
+      "dependsOn": ["slot0"],
+      "requiredCoverage": [],
+      "requiredSections": ["概念讲解"]
+    },
+    {
+      "slotId": "slot2",
+      "order": 2,
+      "title": "示范",
+      "goal": "通过示例展示工作汇报的结构和内容组织方式",
+      "dependsOn": ["slot1"],
+      "requiredCoverage": [],
+      "requiredSections": ["示范"]
+    },
+    {
+      "slotId": "slot3",
+      "order": 3,
+      "title": "练习",
+      "goal": "学习者练习列出汇报的关键组成部分",
+      "dependsOn": ["slot2"],
+      "requiredCoverage": [],
+      "requiredSections": ["练习"]
+    },
+    {
+      "slotId": "slot4",
+      "order": 4,
+      "title": "总结",
+      "goal": "总结学习内容，确保学习者能列举汇报的关键组成部分",
+      "dependsOn": ["slot3"],
+      "requiredCoverage": [
+        "理解工作汇报的目的、受众和基本要素",
+        "能列举汇报的关键组成部分"
+      ],
+      "requiredSections": ["总结"]
+    }
+  ],
+  "requiredCoverage": [
+    "理解工作汇报的目的、受众和基本要素",
+    "能列举汇报的关键组成部分"
+  ]
+}

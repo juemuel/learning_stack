@@ -1,0 +1,9 @@
+{
+  "bundleHash": "7110f9be960116b008767bbaf733758f470689220a6a44ed82b14304badc2fbd",
+  "changedParts": [
+    "course-contract.system.guidance"
+  ],
+  "otherPartsUnchanged": true,
+  "sameUserRequest": true,
+  "originalFailureStillRejected": true
+}

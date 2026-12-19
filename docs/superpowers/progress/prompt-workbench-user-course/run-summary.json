@@ -1,0 +1,127 @@
+{
+  "capturedAt": "2026-10-11T00:09:05.494Z",
+  "uniqueFlows": 13,
+  "realAICalls": 32,
+  "fullFlows": 9,
+  "editorOnlyFlows": 4,
+  "failedFlows": 7,
+  "runs": [
+    {
+      "directory": "round-1",
+      "flowId": "flow-624c3d78-5fe3-4018-bb43-e5f150a688ac",
+      "startNodeId": "course-contract",
+      "status": "succeeded",
+      "calls": 5,
+      "seconds": 207.095,
+      "promptHash": "a685c75c08440d9f3329f4bacf693c3f8cd37704cb61bef1b574a93d47a82287"
+    },
+    {
+      "directory": "round-1-attempt-1",
+      "flowId": "flow-63b3e1fd-bb06-4d23-8669-0f6c0f49c8ba",
+      "startNodeId": "course-contract",
+      "status": "failed",
+      "calls": 2,
+      "seconds": 114.873,
+      "promptHash": "a8e58378066564619be3217d7c165c6d22d357e249db4d159b7dff1323bbf0a8"
+    },
+    {
+      "directory": "round-2",
+      "flowId": "flow-6d5c4be1-0739-4fff-ba69-40ce3de1c064",
+      "startNodeId": "course-contract",
+      "status": "succeeded",
+      "calls": 5,
+      "seconds": 289.056,
+      "promptHash": "1cce3bb3e4b5ac16c678fd3731af8c0aa3723f2bc89a87d52ea4d067793706bc"
+    },
+    {
+      "directory": "round-2-attempt-1",
+      "flowId": "flow-52f9dfac-a654-44c8-a4d8-bd9fc1ef6ba9",
+      "startNodeId": "course-contract",
+      "status": "failed",
+      "calls": 1,
+      "seconds": 81.915,
+      "promptHash": "b76f8ff3c2f3a1abfe1105a7a0b9575304ff99231e827f5c3e7f53bd69253368"
+    },
+    {
+      "directory": "round-2-attempt-2",
+      "flowId": "flow-e5babc79-4a16-4a2a-99e9-c64b3a61f140",
+      "startNodeId": "course-contract",
+      "status": "failed",
+      "calls": 3,
+      "seconds": 226.09,
+      "promptHash": "166587aa596badcff8f32e38e74b34529e3b9d12ac7c52b538e5bca553c09092"
+    },
+    {
+      "directory": "round-2-attempt-3",
+      "flowId": "flow-d30eeb36-476d-4d89-b0ca-4243353a2483",
+      "startNodeId": "course-contract",
+      "status": "failed",
+      "calls": 3,
+      "seconds": 199.551,
+      "promptHash": "cfab5443345cd4cde4e2b9e5b450f11534f5d2ec37b6aebec834e3ad3141b9ec"
+    },
+    {
+      "directory": "round-2-attempt-4",
+      "flowId": "flow-d2680954-d148-43ae-b5c0-bd4c62504ab5",
+      "startNodeId": "course-contract",
+      "status": "failed",
+      "calls": 1,
+      "seconds": 82.1,
+      "promptHash": "f771da01228a4f86532ef775d19a0d512984ea3d28416fe4b47f231e62aae89a"
+    },
+    {
+      "directory": "round-2-attempt-5",
+      "flowId": "flow-f363e8a0-3b8f-43b0-8254-004e60339439",
+      "startNodeId": "course-contract",
+      "status": "failed",
+      "calls": 3,
+      "seconds": 158.717,
+      "promptHash": "e674e4169a8579a44f32cf26226187dd288e45ea3030e1d9f92d0ba6a0906004"
+    },
+    {
+      "directory": "round-3",
+      "flowId": "flow-2ff18c4d-1e69-474a-bcf1-74599e9fe332",
+      "startNodeId": "activity-editor",
+      "status": "succeeded",
+      "calls": 1,
+      "seconds": 76.31,
+      "promptHash": "92d886a18498b73f0f6ea652f2a6c71ca2e4517ccc472aeb20ffc2b8112a8c75"
+    },
+    {
+      "directory": "round-3-attempt-1",
+      "flowId": "flow-94d94e1b-ed0c-4813-8db9-cab0c4c96863",
+      "startNodeId": "course-contract",
+      "status": "failed",
+      "calls": 5,
+      "seconds": 348.328,
+      "promptHash": "9d8ba06d7df4fdb64cafafef716800ab65b99c447ec8f6527937384331f9a1c7"
+    },
+    {
+      "directory": "round-3-attempt-2",
+      "flowId": "flow-a6ee9dd8-2414-4d5b-9594-4ea530dfec08",
+      "startNodeId": "activity-editor",
+      "status": "succeeded",
+      "calls": 1,
+      "seconds": 75.857,
+      "promptHash": "0f42555f234dd757b34aa1f63722e2b170b8db8b83dff5d061cea2356e498a62"
+    },
+    {
+      "directory": "round-3-attempt-3",
+      "flowId": "flow-c147f65e-faca-4809-b750-a4067a5bc51b",
+      "startNodeId": "activity-editor",
+      "status": "succeeded",
+      "calls": 1,
+      "seconds": 60.475,
+      "promptHash": "4e047744959a7cc03586ed4df349ab6d143dfd1ff6de5e36c7155047adf900f1"
+    },
+    {
+      "directory": "round-3-attempt-4",
+      "flowId": "flow-f50b1143-a6f6-4bfe-8096-b52951d65ba2",
+      "startNodeId": "activity-editor",
+      "status": "succeeded",
+      "calls": 1,
+      "seconds": 72.354,
+      "promptHash": "5b96c66ba0723e89bb78f9032aad87a6679b5edd68efa0de0da2daa9c83e5638"
+    }
+  ]
+}

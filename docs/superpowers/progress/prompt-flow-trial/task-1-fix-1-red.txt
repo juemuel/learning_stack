@@ -1,0 +1,141 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/prompts/prompt-flow-review-fixes.test.ts (23 tests | 22 failed) 754ms
+   × production design freezes references before awaiting provenance 10ms
+   × production design freezes references before awaiting provider 2ms
+   × 'accepted' 'adaptive-activity'/'course-contract' example copies to custom through HTTP without AI 145ms
+   × 'development' 'adaptive-activity'/'course-contract' example copies to custom through HTTP without AI 19ms
+   × 'accepted' 'adaptive-activity'/'course-outline' example copies to custom through HTTP without AI 19ms
+   × 'development' 'adaptive-activity'/'course-outline' example copies to custom through HTTP without AI 17ms
+   × 'accepted' 'adaptive-activity'/'activity-plan' example copies to custom through HTTP without AI 20ms
+   × 'development' 'adaptive-activity'/'activity-plan' example copies to custom through HTTP without AI 19ms
+   × 'accepted' 'adaptive-activity'/'activity-draft' example copies to custom through HTTP without AI 23ms
+   × 'development' 'adaptive-activity'/'activity-draft' example copies to custom through HTTP without AI 20ms
+   × 'accepted' 'adaptive-activity'/'activity-editor' example copies to custom through HTTP without AI 21ms
+   × 'development' 'adaptive-activity'/'activity-editor' example copies to custom through HTTP without AI 18ms
+   × 'accepted' 'adaptive-activity'/'activity-assessment' example copies to custom through HTTP without AI 19ms
+   × 'development' 'adaptive-activity'/'activity-assessment' example copies to custom through HTTP without AI 18ms
+   × 'accepted' 'compat-version'/'learning-design' example copies to custom through HTTP without AI 16ms
+   × 'development' 'compat-version'/'learning-design' example copies to custom through HTTP without AI 16ms
+   × 'accepted' 'compat-version'/'course-outline' example copies to custom through HTTP without AI 17ms
+   × 'development' 'compat-version'/'course-outline' example copies to custom through HTTP without AI 17ms
+   × 'accepted' 'compat-version'/'version-content' example copies to custom through HTTP without AI 18ms
+   × 'development' 'compat-version'/'version-content' example copies to custom through HTTP without AI 18ms
+   × identity-free compat conflict rejects preview and POST with a path before reservation 18ms
+   × skipped assessment details report no output with their actual skip reason 162ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 22 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/prompts/prompt-flow-review-fixes.test.ts > production design freezes references before awaiting provenance
+ FAIL  tests/prompts/prompt-flow-review-fixes.test.ts > production design freezes references before awaiting provider
+AssertionError: expected [ 'MUTATED_AFTER_CALL' ] to deeply equal [ 'ORIGINAL_REFERENCE' ]
+
+- Expected
++ Received
+
+  [
+-   "ORIGINAL_REFERENCE",
++   "MUTATED_AFTER_CALL",
+  ]
+
+ ❯ tests/prompts/prompt-flow-review-fixes.test.ts:46:40
+     44|   expect(requests[0].user).toContain("ORIGINAL_REFERENCE");
+     45|   expect(requests[0].user).not.toContain("MUTATED_AFTER_CALL");
+     46|   expect(result.grounding.userSources).toEqual(["ORIGINAL_REFERENCE"]);
+       |                                        ^
+     47| });
+     48|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/22]⎯
+
+ FAIL  tests/prompts/prompt-flow-review-fixes.test.ts > 'accepted' 'adaptive-activity'/'course-contract' example copies to custom through HTTP without AI
+ FAIL  tests/prompts/prompt-flow-review-fixes.test.ts > 'development' 'adaptive-activity'/'course-contract' example copies to custom through HTTP without AI
+ FAIL  tests/prompts/prompt-flow-review-fixes.test.ts > 'accepted' 'adaptive-activity'/'course-outline' example copies to custom through HTTP without AI
+ FAIL  tests/prompts/prompt-flow-review-fixes.test.ts > 'development' 'adaptive-activity'/'course-outline' example copies to custom through HTTP without AI
+ FAIL  tests/prompts/prompt-flow-review-fixes.test.ts > 'accepted' 'adaptive-activity'/'activity-plan' example copies to custom through HTTP without AI
+ FAIL  tests/prompts/prompt-flow-review-fixes.test.ts > 'development' 'adaptive-activity'/'activity-plan' example copies to custom through HTTP without AI
+ FAIL  tests/prompts/prompt-flow-review-fixes.test.ts > 'accepted' 'adaptive-activity'/'activity-draft' example copies to custom through HTTP without AI
+ FAIL  tests/prompts/prompt-flow-review-fixes.test.ts > 'development' 'adaptive-activity'/'activity-draft' example copies to custom through HTTP without AI
+ FAIL  tests/prompts/prompt-flow-review-fixes.test.ts > 'accepted' 'adaptive-activity'/'activity-editor' example copies to custom through HTTP without AI
+ FAIL  tests/prompts/prompt-flow-review-fixes.test.ts > 'development' 'adaptive-activity'/'activity-editor' example copies to custom through HTTP without AI
+ FAIL  tests/prompts/prompt-flow-review-fixes.test.ts > 'accepted' 'adaptive-activity'/'activity-assessment' example copies to custom through HTTP without AI
+ FAIL  tests/prompts/prompt-flow-review-fixes.test.ts > 'development' 'adaptive-activity'/'activity-assessment' example copies to custom through HTTP without AI
+AssertionError: expected { Object (flowKind, startNodeId, ...) } to have property "startContext"
+ ❯ tests/prompts/prompt-flow-review-fixes.test.ts:62:21
+     60|     expect(response.statusCode).toBe(200);
+     61|     const example = response.json() as FlowPreview & { startContext?: …
+     62|     expect(example).toHaveProperty("startContext");
+       |                     ^
+     63|     const customResponse = await app.inject({
+     64|       method: "POST", url: "/api/prompt-workbench/flow-preview",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/22]⎯
+
+ FAIL  tests/prompts/prompt-flow-review-fixes.test.ts > 'accepted' 'compat-version'/'learning-design' example copies to custom through HTTP without AI
+ FAIL  tests/prompts/prompt-flow-review-fixes.test.ts > 'development' 'compat-version'/'learning-design' example copies to custom through HTTP without AI
+ FAIL  tests/prompts/prompt-flow-review-fixes.test.ts > 'accepted' 'compat-version'/'course-outline' example copies to custom through HTTP without AI
+ FAIL  tests/prompts/prompt-flow-review-fixes.test.ts > 'development' 'compat-version'/'course-outline' example copies to custom through HTTP without AI
+ FAIL  tests/prompts/prompt-flow-review-fixes.test.ts > 'accepted' 'compat-version'/'version-content' example copies to custom through HTTP without AI
+ FAIL  tests/prompts/prompt-flow-review-fixes.test.ts > 'development' 'compat-version'/'version-content' example copies to custom through HTTP without AI
+AssertionError: expected { flowKind: 'compat-version', …(13) } to have property "startContext"
+ ❯ tests/prompts/prompt-flow-review-fixes.test.ts:62:21
+     60|     expect(response.statusCode).toBe(200);
+     61|     const example = response.json() as FlowPreview & { startContext?: …
+     62|     expect(example).toHaveProperty("startContext");
+       |                     ^
+     63|     const customResponse = await app.inject({
+     64|       method: "POST", url: "/api/prompt-workbench/flow-preview",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/22]⎯
+
+ FAIL  tests/prompts/prompt-flow-review-fixes.test.ts > identity-free compat conflict rejects preview and POST with a path before reservation
+AssertionError: expected 200 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 200
+
+ ❯ tests/prompts/prompt-flow-review-fixes.test.ts:98:35
+     96|     for (const [url, payload] of [["/flow-preview", preview], ["/flows…
+     97|       const response = await app.inject({ method: "POST", url: "/api/p…
+     98|       expect(response.statusCode).toBe(400);
+       |                                   ^
+     99|       expect(response.json()).toMatchObject({ code: "INVALID_FLOW_CONT…
+    100|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/22]⎯
+
+ FAIL  tests/prompts/prompt-flow-review-fixes.test.ts > skipped assessment details report no output with their actual skip reason
+AssertionError: expected Error: Missing required step artifact { …(2) } to match object { status: 404, …(2) }
+
+- Expected
++ Received
+
+- {
+-   "code": "FLOW_STEP_NOT_READY",
+-   "message": "固定复核条件不成立；没有 AI 调用",
+-   "status": 404,
++ PromptWorkbenchError {
++   "code": "RECOVERY_REQUIRED",
++   "status": 409,
+  }
+
+ ❯ tests/prompts/prompt-flow-review-fixes.test.ts:129:56
+    127|   expect(skipped).toHaveLength(3);
+    128|   for (const step of skipped) {
+    129|     await expect(service.step(run.flowId, step.stepId)).rejects.toMatc…
+       |                                                        ^
+    130|   }
+    131| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/22]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  22 failed | 1 passed (23)
+   Start at  22:20:58
+   Duration  1.34s (transform 222ms, setup 0ms, import 445ms, tests 754ms, environment 0ms)
+

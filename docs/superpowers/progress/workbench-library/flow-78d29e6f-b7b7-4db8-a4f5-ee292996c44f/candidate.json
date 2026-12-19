@@ -1,0 +1,1007 @@
+{
+  "provenance": {
+    "finalStepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-024",
+    "promptHash": "ce6d53aef56c846b32fbcde529d50c8a0661c3f99fb9b82385ca2edc2cecdaf7",
+    "transferHash": "dbd522033ecf9c66779d796f54d5bb9aaa66f1a1ff4a38c89601d7fa0d817c10",
+    "executionHash": "d885fe5f129300b1b9ab5ae9a6b9296fcb1cfbc85f4b3cca4708f4d42a8f8f00",
+    "steps": [
+      {
+        "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-000",
+        "templateStepId": "ai:course-contract",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-001",
+        "templateStepId": "decode:course-contract",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-002",
+        "templateStepId": "contract-materialize-and-gate",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-003",
+        "templateStepId": "outline-input-transfer",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-004",
+        "templateStepId": "ai:course-outline",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-005",
+        "templateStepId": "decode:course-outline",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-006",
+        "templateStepId": "outline-check",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-007",
+        "templateStepId": "version-select",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-008",
+        "templateStepId": "plan-context-transfer",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-009",
+        "templateStepId": "ai:activity-plan",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-010",
+        "templateStepId": "decode:activity-plan",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-011",
+        "templateStepId": "plan-gate",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-012",
+        "templateStepId": "slot-select",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-013",
+        "templateStepId": "activity-context-transfer",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-014",
+        "templateStepId": "ai:activity-draft",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-015",
+        "templateStepId": "decode:activity-draft",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-016",
+        "templateStepId": "draft-diagnostics",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-017",
+        "templateStepId": "ai:activity-editor",
+        "inputHash": "e871f0bc0f96cd6e891d956c347e111c03819da422765604d01aac763ca591b6",
+        "outputHash": "0e85fe20c58bf298319e07b2eee16e025d5fa6474b2f3e50be8468305273f0ca",
+        "requestHash": "4d096fb2443ab973c7daf23f7cbe8427716f4339585d1c90d5b758e1ae32959e",
+        "responseHash": "7ac7f1fad5e73c8fad192dbca9d7d5ccb8071f26b5eaddc9bf677bbee3923e5d"
+      },
+      {
+        "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-018",
+        "templateStepId": "decode:activity-editor",
+        "inputHash": "214f7dba84de5c6a72d4ec85fd6e136d2b630461519bbcc8679403094164b950",
+        "outputHash": "05af37b583f90c478161dd59bb8fa18302335f694cff97a4de78c23df5de34a8",
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-019",
+        "templateStepId": "assessment-condition",
+        "inputHash": "2d6349711f4cbca7e103cc66774aaad82ace90b20017b419a7bd73aa72dddde9",
+        "outputHash": "6786cf1a891ab2f0146fbbf954d28183252c9041fe22754465d840102c3922fb",
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-020",
+        "templateStepId": "ai:activity-assessment",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-021",
+        "templateStepId": "decode:activity-assessment",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-022",
+        "templateStepId": "assessment-conservation",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-023",
+        "templateStepId": "activity-normalize",
+        "inputHash": "4c22fcdbaefc0d763634a16004e4ce589994de050d054101eb4d4bbe39e2c007",
+        "outputHash": "05af37b583f90c478161dd59bb8fa18302335f694cff97a4de78c23df5de34a8",
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-024",
+        "templateStepId": "activity-final-gate",
+        "inputHash": "d94dc041f66f15ef96d3912c861029f94eca2d6bceba3a3cf1e3ee1ff90fb437",
+        "outputHash": "05af37b583f90c478161dd59bb8fa18302335f694cff97a4de78c23df5de34a8",
+        "requestHash": null,
+        "responseHash": null
+      }
+    ]
+  },
+  "flowId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f",
+  "outputHash": "05af37b583f90c478161dd59bb8fa18302335f694cff97a4de78c23df5de34a8",
+  "activityPayload": {
+    "activity": {
+      "id": "slot-0",
+      "title": "货币时间价值与计算器基础",
+      "kind": "lesson",
+      "purpose": "理解货币时间价值的基本概念，掌握计算器操作，能够进行PV/FV的双向一期代入计算",
+      "contentBlocks": [
+        {
+          "type": "prose",
+          "blockId": "slot-0-intro",
+          "paragraphs": [
+            "欢迎来到今天的数学小课堂！我们有一个虚构的教学场景：小明最近攒了100元零花钱。他看中了一个110元的篮球，但现在钱不够。他决定把这100元存入银行，一年后利率是10%。一年后，他能买到篮球吗？让我们一起帮小明算一算，学习货币时间价值的基本概念。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-0-concept-h",
+          "level": 1,
+          "text": "概念讲解"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-concept-p1",
+          "paragraphs": [
+            "在帮小明之前，我们先来了解两个基本概念：现值（Present Value, PV）和终值（Future Value, FV）。简单说，PV是现在的钱值多少，FV是未来的钱值多少。因为钱可以存起来赚利息，所以未来的钱通常比现在的钱多。我们计算时，需要用到利率（r）和期数（n）。这里我们先只考虑一期（n=1），也就是存一年。"
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-concept-p2",
+          "paragraphs": [
+            "公式很简单：FV = PV × (1 + r)。反过来，如果知道未来的钱，求现在的钱，就是 PV = FV ÷ (1 + r)。我们可以用下面的公式块来展示："
+          ]
+        },
+        {
+          "type": "formula",
+          "blockId": "slot-0-fv-formula",
+          "latex": "FV = PV \\times (1 + r)"
+        },
+        {
+          "type": "formula",
+          "blockId": "slot-0-pv-formula",
+          "latex": "PV = \\frac{FV}{1 + r}"
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-0-example-h",
+          "level": 1,
+          "text": "示例"
+        },
+        {
+          "type": "table",
+          "blockId": "slot-0-example-table",
+          "headers": [
+            "符号",
+            "含义",
+            "本例值"
+          ],
+          "rows": [
+            [
+              "PV",
+              "现值（现在的钱）",
+              "100元"
+            ],
+            [
+              "FV",
+              "终值（未来的钱）",
+              "110元"
+            ],
+            [
+              "r",
+              "每期利率",
+              "10% (0.10)"
+            ],
+            [
+              "n",
+              "期数",
+              "1期"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-example-p1",
+          "paragraphs": [
+            "现在我们帮小明计算FV。他现在有100元（PV=100），利率10%（r=0.10），存一期。代入公式：FV = 100 × (1 + 0.10) = 100 × 1.10 = 110元。所以一年后，小明会有110元，刚好够买篮球！"
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-example-p2",
+          "paragraphs": [
+            "如果是反过来呢？假设小明一年后一定要有110元买篮球，现在需要存多少？那就是求PV：PV = 110 ÷ (1 + 0.10) = 110 ÷ 1.10 = 100元。所以现在需要存100元。"
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-example-p3",
+          "paragraphs": [
+            "在计算器上怎么操作呢？我们以常用的TI BA II Plus为例（其他计算器逻辑类似）。计算FV时，先输入PV值100，按【PV】；输入利率10，按【I/Y】；输入期数1，按【N】；然后按【CPT】【FV】，屏幕就会显示110。计算PV时，类似：输入FV值110，按【FV】；输入I/Y 10；输入N 1；按【CPT】【PV】，得到-100（负号表示现金流出，现在只需关注绝对值）。"
+          ]
+        },
+        {
+          "type": "code",
+          "blockId": "slot-0-example-code",
+          "language": "text",
+          "code": "计算FV按键顺序：\n1. 输入 100\n2. 按 PV\n3. 输入 10\n4. 按 I/Y\n5. 输入 1\n6. 按 N\n7. 按 CPT\n8. 按 FV\n屏幕显示：110\n\n计算PV按键顺序：\n1. 输入 110\n2. 按 FV\n3. 输入 10\n4. 按 I/Y\n5. 输入 1\n6. 按 N\n7. 按 CPT\n8. 按 PV\n屏幕显示：-100"
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-0-experiment-h",
+          "level": 1,
+          "text": "小实验"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-experiment-p1",
+          "paragraphs": [
+            "现在我们做一个小实验，看看只改变利率会怎样。原条件是：PV=100元，利率r=10%，一期后FV=110元；若目标FV=110元，则现在需要PV=100元。这次我们只改变利率，把利率从10%提高到20%，其他条件（PV=100，或目标FV=110）保持不变。请你用计算器或公式亲自算一算。"
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-experiment-p2",
+          "paragraphs": [
+            "先看正向求FV：FV = 100 × (1 + 0.20) = 120元。对照原结果110元，多了10元。说明在本金相同时，利率越高，到期得到的未来值越大。"
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-experiment-p3",
+          "paragraphs": [
+            "再看逆向求PV：若一年后仍需110元，利率变为20%，则 PV = 110 ÷ (1 + 0.20) ≈ 91.67元。对照原来需要的100元，现在只需存约91.67元，少了约8.33元。说明在目标未来值相同时，利率越高，现在需要存的钱就越少。"
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-experiment-p4",
+          "paragraphs": [
+            "通过这个实验，我们观察到：在正利率下，只提高利率，会使同样的现值产生更大的终值，也会使达到同样终值所需的现值变小。这就是货币时间价值的基本规律。注意，这个规律只在利率为正时成立；如果利率为零或负，结论会不同，但本节课我们只关注正利率的常见情况。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-0-summary-h",
+          "level": 1,
+          "text": "小结"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-summary-p1",
+          "paragraphs": [
+            "今天我们通过小明存钱买篮球的虚构教学场景，学会了现值（PV）和终值（FV）的概念，以及公式 FV = PV × (1 + r) 和 PV = FV ÷ (1 + r)。我们演示了使用计算器进行一期代入计算的基本操作，并通过只改变利率的小实验，观察到利率越高FV越大、PV越小的规律。记住，本课程内容仅用于概念训练，不构成投资建议。"
+          ]
+        }
+      ],
+      "questionBindings": [
+        {
+          "bindingId": "slot-0-bind-1",
+          "questionId": "slot-0-q1",
+          "placement": "activity-end",
+          "required": true,
+          "order": 0
+        },
+        {
+          "bindingId": "slot-0-bind-2",
+          "questionId": "slot-0-q2",
+          "placement": "activity-end",
+          "required": true,
+          "order": 1
+        },
+        {
+          "bindingId": "slot-0-bind-3",
+          "questionId": "slot-0-q3",
+          "placement": "activity-end",
+          "required": true,
+          "order": 2
+        }
+      ],
+      "completionRule": {
+        "type": "required-questions-correct"
+      }
+    },
+    "questions": [
+      {
+        "id": "slot-0-q1",
+        "prompt": "小红现在有500元，她把它存入银行，一年后她取出了525元。这里的500元和525元分别是什么？",
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "slot-0-q1-a",
+            "text": "500是PV，525是FV"
+          },
+          {
+            "id": "slot-0-q1-b",
+            "text": "500是FV，525是PV"
+          },
+          {
+            "id": "slot-0-q1-c",
+            "text": "两者都是PV"
+          },
+          {
+            "id": "slot-0-q1-d",
+            "text": "两者都是FV"
+          }
+        ],
+        "correctChoiceId": "slot-0-q1-a",
+        "feedback": {
+          "correct": "正确！500元是现在的钱，所以是现值（PV）；525元是未来的钱，所以是终值（FV）。",
+          "incorrect": "再仔细读题，分清哪个是现在的钱，哪个是未来的钱。"
+        },
+        "knowledgePointIds": [
+          "slot-0-pv-fv-concept"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot-0-q2",
+        "prompt": "小刚现在有200元，他决定存入银行一年，利率是4%。一年后他能取出多少钱？",
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "slot-0-q2-a",
+            "text": "200元"
+          },
+          {
+            "id": "slot-0-q2-b",
+            "text": "204元"
+          },
+          {
+            "id": "slot-0-q2-c",
+            "text": "208元"
+          },
+          {
+            "id": "slot-0-q2-d",
+            "text": "216元"
+          }
+        ],
+        "correctChoiceId": "slot-0-q2-c",
+        "feedback": {
+          "correct": "正确！用公式FV = PV × (1 + r)，200 × (1 + 0.04) = 208元。",
+          "incorrect": "检查一下是否用对了公式，以及利率是否转换成了小数（4% = 0.04）。"
+        },
+        "knowledgePointIds": [
+          "slot-0-fv-calc"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot-0-q3",
+        "prompt": "小丽一年后计划买一个2000元的手机。她现在有一笔钱，可以存入银行，一年后取出。如果银行的利率是5%，她现在需要存多少元？",
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "slot-0-q3-a",
+            "text": "1900元"
+          },
+          {
+            "id": "slot-0-q3-b",
+            "text": "1904.76元"
+          },
+          {
+            "id": "slot-0-q3-c",
+            "text": "2000元"
+          },
+          {
+            "id": "slot-0-q3-d",
+            "text": "2100元"
+          }
+        ],
+        "correctChoiceId": "slot-0-q3-b",
+        "feedback": {
+          "correct": "正确！这是求现值PV，用公式PV = FV ÷ (1 + r)，2000 ÷ (1 + 0.05) ≈ 1904.76元。",
+          "incorrect": "注意这是求现在的钱，要用除法而不是乘法。再检查一下利率是否转换成了小数。"
+        },
+        "knowledgePointIds": [
+          "slot-0-pv-calc"
+        ],
+        "reviewable": true
+      }
+    ],
+    "coveredGoals": [
+      "理解PV/FV含义、单位、条件与双向一期代入",
+      "掌握计算器基本操作"
+    ],
+    "teachingSummary": "本节课通过小明存钱买篮球的虚构教学场景，引入了现值（PV）和终值（FV）的概念，讲解了公式FV = PV × (1 + r)和PV = FV ÷ (1 + r)，并演示了使用计算器进行一期代入计算的基本操作。通过只改变利率的小实验，观察到利率越高FV越大、PV越小的规律。最后通过三道检查题巩固了概念识别、FV计算和PV计算的应用。"
+  },
+  "context": {
+    "identity": {
+      "courseId": "cfa--level-1",
+      "syllabusRevisionId": "syl-00b188c8058340e3",
+      "blueprintId": "v2",
+      "learnerId": "default"
+    },
+    "contractRevisionId": "ctr-30d7fd8dbe6e4e10",
+    "learningDesign": {
+      "courseMode": "generic-course",
+      "learnerLevel": "基础入门并逐步进阶",
+      "competencyGoal": "解释各主题概念、计算原创问题并判断应用条件",
+      "competencyVerbs": [
+        "解释",
+        "计算",
+        "判断"
+      ],
+      "progression": [
+        {
+          "stage": "逐主题学习",
+          "purpose": "完成各版本目标并根据真实作答调整下一活动",
+          "expectedEvidence": [
+            "独立迁移练习",
+            "唯一原因判断与实际作答反馈"
+          ]
+        }
+      ],
+      "learningUnit": {
+        "label": "Activity",
+        "rationale": "版本按主题组织，每个活动承接先前真实学习证据",
+        "expectedScope": "每个活动聚焦当前目标，整版冻结路线覆盖全部版本范围"
+      },
+      "assessment": {
+        "purpose": "检验本步独立迁移与因果理解",
+        "formats": [
+          "short-answer",
+          "single-choice"
+        ],
+        "relationshipPattern": "activity-end",
+        "feedbackMode": "actual-attempt-feedback"
+      },
+      "contentPolicy": {
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ],
+        "optionalSections": [
+          "跨步联系"
+        ],
+        "excludedSections": [
+          "未提交检查点答案泄漏",
+          "未经核实的考试权重和官方规则",
+          "聊天运行指令"
+        ],
+        "loadRules": []
+      },
+      "grounding": {
+        "userSources": [
+          "旧课程已记录的版本标题、目标和主题范围"
+        ],
+        "authorityBoundary": "旧元数据为导入配置，不是AI教学正文，也不是已核验官方规则或投资建议；使用原创解释和练习",
+        "freshnessRequirement": "年份、准则、考试规则等变化事项在教学前核实，不继承未核实权重"
+      },
+      "interactionPolicy": {
+        "pacing": "stepwise",
+        "attemptBeforeFeedback": true,
+        "progressionRule": "依据真实作答修复实际误区，同时完整教授当前目标；不臆造错误"
+      },
+      "masteryPolicy": {
+        "completionEvidence": [
+          "activity-completion"
+        ],
+        "masteryEvidence": [
+          "independent-transfer",
+          "explicit-review"
+        ],
+        "reviewTrigger": "incorrect-or-low-confidence",
+        "promotionRule": "completion-does-not-imply-mastery"
+      }
+    },
+    "teachingNorms": {
+      "languageStyle": "中文清晰讲解，保留必要英文术语；原始元数据导入配置",
+      "learningDesign": {
+        "courseMode": "generic-course",
+        "learnerLevel": "基础入门并逐步进阶",
+        "competencyGoal": "解释各主题概念、计算原创问题并判断应用条件",
+        "competencyVerbs": [
+          "解释",
+          "计算",
+          "判断"
+        ],
+        "progression": [
+          {
+            "stage": "逐主题学习",
+            "purpose": "完成各版本目标并根据真实作答调整下一活动",
+            "expectedEvidence": [
+              "独立迁移练习",
+              "唯一原因判断与实际作答反馈"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "Activity",
+          "rationale": "版本按主题组织，每个活动承接先前真实学习证据",
+          "expectedScope": "每个活动聚焦当前目标，整版冻结路线覆盖全部版本范围"
+        },
+        "assessment": {
+          "purpose": "检验本步独立迁移与因果理解",
+          "formats": [
+            "short-answer",
+            "single-choice"
+          ],
+          "relationshipPattern": "activity-end",
+          "feedbackMode": "actual-attempt-feedback"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ],
+          "optionalSections": [
+            "跨步联系"
+          ],
+          "excludedSections": [
+            "未提交检查点答案泄漏",
+            "未经核实的考试权重和官方规则",
+            "聊天运行指令"
+          ],
+          "loadRules": []
+        },
+        "grounding": {
+          "userSources": [
+            "旧课程已记录的版本标题、目标和主题范围"
+          ],
+          "authorityBoundary": "旧元数据为导入配置，不是AI教学正文，也不是已核验官方规则或投资建议；使用原创解释和练习",
+          "freshnessRequirement": "年份、准则、考试规则等变化事项在教学前核实，不继承未核实权重"
+        },
+        "interactionPolicy": {
+          "pacing": "stepwise",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "依据真实作答修复实际误区，同时完整教授当前目标；不臆造错误"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "activity-completion"
+          ],
+          "masteryEvidence": [
+            "independent-transfer",
+            "explicit-review"
+          ],
+          "reviewTrigger": "incorrect-or-low-confidence",
+          "promotionRule": "completion-does-not-imply-mastery"
+        }
+      },
+      "interactionRules": [
+        "每个活动只满足当前目标的适用教学要求，不强制整版全部要求落在每个活动。",
+        "v2先讲货币时间价值：PV/FV含义、单位、条件与双向一期代入；再讲复利：逐期基数、前期利息再生息、指数重复因子、公平单利比较与可观察参数实验；随后收益率、统计和概率按完整目标冻结合理路线。",
+        "检查点使用独立参数及唯一因果题，不在讲解或其他同时显示的题中泄漏答案；反馈须基于真实作答。",
+        "有前误区时承接实际题干、选项含义与反馈，修复误区并完整展开本步新目标；完成不等于长期掌握。"
+      ],
+      "requiredContentSections": [
+        "概念讲解",
+        "示例",
+        "小实验",
+        "小结"
+      ]
+    },
+    "blueprint": {
+      "id": "v2",
+      "title": "Quantitative Methods：TVM、收益率、统计描述",
+      "introduction": "Quantitative Methods",
+      "learningGoal": "打牢计算器逻辑、货币时间价值和基础统计。",
+      "scope": "Quantitative Methods；time value of money；returns；statistics；probability",
+      "estimatedStudyTime": "按实际Activity路线和学习节奏确定",
+      "boundaries": {
+        "professional": [
+          "课程用于概念训练和原创练习，不构成投资建议"
+        ],
+        "safety": [],
+        "copyright": [
+          "使用原创解释和练习，不复制官方教材或题库"
+        ]
+      }
+    },
+    "previousSummaries": [
+      "创作要求（不是已学内容或掌握证据；不得替换冻结教学设计）：用存零花钱的日常场景讲清复利，先从最简单的例子开始；练习先用选择题。"
+    ],
+    "runId": "run-99a85e8e00c539cc",
+    "plan": {
+      "planId": "plan-99a85e8e00c539cc",
+      "identity": {
+        "courseId": "cfa--level-1",
+        "syllabusRevisionId": "syl-00b188c8058340e3",
+        "blueprintId": "v2",
+        "learnerId": "default"
+      },
+      "slots": [
+        {
+          "slotId": "slot-0",
+          "order": 0,
+          "title": "货币时间价值与计算器基础",
+          "goal": "理解货币时间价值的基本概念，掌握计算器操作，能够进行PV/FV的双向一期代入计算",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "理解PV/FV含义、单位、条件与双向一期代入",
+            "掌握计算器基本操作"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot-1",
+          "order": 1,
+          "title": "复利原理与实验",
+          "goal": "理解复利的逐期基数、利息再生息、指数重复因子，能够进行公平单利比较和参数实验",
+          "dependsOn": [
+            "slot-0"
+          ],
+          "requiredCoverage": [
+            "理解复利：逐期基数、前期利息再生息、指数重复因子、公平单利比较与可观察参数实验"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot-2",
+          "order": 2,
+          "title": "收益率计算",
+          "goal": "理解收益率的概念，掌握基本计算方法",
+          "dependsOn": [
+            "slot-1"
+          ],
+          "requiredCoverage": [
+            "理解收益率概念与计算"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot-3",
+          "order": 3,
+          "title": "基础概率",
+          "goal": "理解概率的基本概念，能够进行简单应用",
+          "dependsOn": [
+            "slot-2"
+          ],
+          "requiredCoverage": [
+            "理解基础概率概念与应用"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot-4",
+          "order": 4,
+          "title": "统计描述与综合应用",
+          "goal": "掌握描述性统计的集中趋势和离散程度度量，综合应用计算器逻辑、货币时间价值和基础统计解决实际问题",
+          "dependsOn": [
+            "slot-3"
+          ],
+          "requiredCoverage": [
+            "打牢计算器逻辑、货币时间价值和基础统计。",
+            "完成各版本目标并根据真实作答调整下一活动",
+            "独立迁移练习",
+            "唯一原因判断与实际作答反馈",
+            "理解统计描述：集中趋势与离散程度度量"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        }
+      ],
+      "requiredCoverage": [
+        "打牢计算器逻辑、货币时间价值和基础统计。",
+        "完成各版本目标并根据真实作答调整下一活动",
+        "独立迁移练习",
+        "唯一原因判断与实际作答反馈",
+        "理解PV/FV含义、单位、条件与双向一期代入",
+        "掌握计算器基本操作",
+        "理解复利：逐期基数、前期利息再生息、指数重复因子、公平单利比较与可观察参数实验",
+        "理解收益率概念与计算",
+        "理解基础概率概念与应用",
+        "理解统计描述：集中趋势与离散程度度量"
+      ],
+      "inputHash": "87081057682fc4ebdff9df63d814bfb9ef756233a2271f48b08a34ef8bcef9e8",
+      "generatedAt": "2026-10-11T18:21:54.601Z"
+    },
+    "slot": {
+      "slotId": "slot-0",
+      "order": 0,
+      "title": "货币时间价值与计算器基础",
+      "goal": "理解货币时间价值的基本概念，掌握计算器操作，能够进行PV/FV的双向一期代入计算",
+      "dependsOn": [],
+      "requiredCoverage": [
+        "理解PV/FV含义、单位、条件与双向一期代入",
+        "掌握计算器基本操作"
+      ],
+      "requiredSections": [
+        "概念讲解",
+        "示例",
+        "小实验",
+        "小结"
+      ]
+    },
+    "history": [],
+    "evidence": [],
+    "evidenceState": "unknown",
+    "remainingLoadBudget": {},
+    "resolvedQuestionFormats": [
+      "short-answer",
+      "single-choice"
+    ],
+    "outputRequirements": {
+      "idPrefix": "slot-0-",
+      "fixedEnvelope": {
+        "activityId": "slot-0",
+        "coveredGoals": [
+          "理解PV/FV含义、单位、条件与双向一期代入",
+          "掌握计算器基本操作"
+        ],
+        "requiredSectionHeadings": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      },
+      "rules": [
+        "概念或符号教学须实际写出虚构人物、具体任务和待解决的编码或关系问题，再展开规则，不能只从定义和清单开始。有previousSummaries或grounding.userSources中明确标注的旧总结背景时明确承接其中与本槽相关的关键规则并保留来源限定；旧总结是有来源的历史背景，不是当前作答或掌握证据，没有本系统证据时当前掌握仍未知。关系迁移检查必须使用与已解例子及实验不同的未解答的新符号组合及自足情境，不能复用已完整解答的组合，不能只查表抄出标签；题目要求学习者按规则处理新组合并辨别其关系。小实验必须给可执行的操作—观察—对照：指定原组合或条件、只改变哪一项、学习者如何分类或编码、记录哪些变化与不变，并解释观察的边界；不能仅列出全部结果就称实验。每道关系题必须明确比较对象与方向，或限定按给定顺序逐对比较的相邻边；独立枚举题内全部待比较关系边，逐个核验全部选项在指定对象、方向及每条边上的真假。不同配对可能具有不同关系时，不能笼统询问整组的唯一关系；若缺少这些限定，先修正题干并同步重核答案与干扰项，不能把某一配对的关系当作整组的排他结论。分类、符号关系、象意约定与语境判断须区分；不能仅凭阴阳、类别或象征类比推出力量强弱、现实作用或吉凶；若目标确需这些判断，须先给足明确语境前提及适用规则，否则只观察编码或关系变化，明确关系不等于力量。所有短答格式仅用文字或占位说明，不能举任何与accepted相同的真实数字、固定词或编码答案；解释检测不能用裸关键词评分，客观分类题的“不写多余解释”不是要求解释。",
+        "概念或符号目标的最终修复优先项：若冻结规则要求结构关系表，正文必须保留或补齐实际table块，不能用长句、口诀、小结或声称已覆盖替代；当前目标涉及双维分类时，表格并列呈现两个独立属性及对应分类规则，使读者能逐对象对照。虚构故事须包含具体编码用途与待解决问题，说明人物为什么需要处理这些符号。独立分类或编码检查须使用与完整例子及实验不同的未演示的新混合符号组合，在题内自足条件下同时应用两个分类维度（仅当两维均在冻结目标范围内）；不能以正文整组口诀的原串识别替代独立迁移。保留已正确的结构表与完整教学，不为压缩输出删掉；逐题独立核验答案与全部选项唯一性，遵守冻结范围、负荷及允许题型，不能新增领域规则或评分字段。冻结的专业与安全边界须在实际正文或适用的小结中明确落实，不能只留在purpose、标签或自报覆盖中；涉及传统符号系统时明确符号约定不等于现实因果或命运预测，不能据此作重大专业决策，保留冻结来源及专业边界限定。关系检查题不能用只指向唯一正确关系类型的前缀提示答案；只限定比较对象与方向或待比较边，若需声明规则框架须允许题内所有候选关系，而不能把正确关系类型先作为已知前提。最终根对象严格仅含activity、questions、coveredGoals、teachingSummary四个字段；输出前检查完整JSON闭合，不多写外层对象或额外结束大括号，不添加说明、核对证书或代码围栏，保留全部既有题型字段及规则评分。",
+        "一节完整的局部小课必须让读者能独立做出来：具体任务→规则与条件→完整示范→适用的小实验→不同情境的操作和原因理解→短小结。概念/符号使用清晰结构表和逐步分类/编码；关系题明确比较对象、方向和边的范围，逐条验证每条边，不把不同对象间的关系混成整个集合唯一关系。实验明确初始对象、仅改变一项、可执行观察及改变/不变的对照，不把关系分类推断为现实强弱、效果或命运。涉及数值才启用数值规则；不扩展冻结目标，不把栏目分配当成省略示范或检查的理由。",
+        "activity.id必须逐字等于fixedEnvelope.activityId，不能添加后缀；每个fixedEnvelope.requiredSectionHeadings都以完全相同文字出现在heading.text中，不能换成近义标题。所有blockId、bindingId、question.id都以前面的idPrefix开头，避免跨Activity重名；引用同步使用完整ID。coveredGoals逐字复制slot.requiredCoverage，禁止替换为goal。输出前自检所有公共字段与题型必填字段齐备；数组用方括号，对象用花括号，所有字符串依法JSON转义，不增加额外字段。",
+        "逐条落实冻结slot.goal、slot.requiredCoverage及当前范围内契约purpose和expectedEvidence的具体要求；expectedEvidence指定的能力和结果量须用实际检查题检测，新案例独立计算不能被另一结果量计算或方法识别替代，遵守允许题型且不在正文提前解答；目标明确指定的期限、参数或逐步过程必须在正文实际展开，不能用另一参数的实验替代，purpose和teachingSummary声明不算覆盖。coveredGoals仍只逐字复制slot.requiredCoverage，不增改输出标签。",
+        "涉及数值计算的部分，先具体情境和直觉并简短列明必要假设，再公式、参数表、完整数值代入与中间结果、含义解释，再迁移检查与小结。涉及金融现金流等价比较时说明同风险且可兑现；现值小于未来名义金额的结论仅限给定正利率，不说未来的钱永远或必然更不值钱。用本活动实际出现的边界或相等案例反查题干前提和总结，严格比较条件须明示，不只核正确选项。实际数值参数表明确符号、含义、本例值和适用单位；涉及百分比时必须明确百分比转小数；涉及计息时明确N为多少个计息期间，利率和期间口径一致。",
+        "以下数值核验仅对实际涉及的表达式与过程适用：有正反向换算时，每个方向都将公式中的符号完整替换为示例数值，展示运算与结果再解释含义，不能仅用余额/利息表代替公式代入；有逐期过程时，列开始值、本期变化、期末值，并用数值对比解释常见错误。输出前逐项复算每个等号，包括讨论错误方法的算式；按实际运算顺序代入并独立展开括号分配，括号外乘数必须作用于全部项，不漏常数项。指数、整个括号相乘及只把某项乘系数不可互换；已有必要错误方法说明须写实际替换后的完整表达式，文字与其语法作用范围一致，无须新增额外错法例；单利本金只能加一次，每期利息按期数累计；差额分解项的总和必须等于差额，不确定多层分解就用已展示逐期结果相减，不编造额外解释；每个来源量明确产生期、进入后续输入期及贡献结果期，并与正文、callout、表和summary的同一时间轴交叉一致。公式含指数时，在正文明确指数表示连续乘同一因子若干次，并用当前例题展开重复乘积；不要把指数当乘以期数。",
+        "数值目标的契约范围包含参数变化实验时，正文必须实际给一个小实验：改变一个参数、展示可执行计算或逐期结果，并明确对照原参数解释观察到的变化；逐步区分改变的参数、当期结果量与后续输入，不能把一个参数变化声称为每期输入或基数都变化，未变的输入明确保留，后续变化由此前过程推导。不能以迁移检查题替代参数变化观察实验，实验仍不可提前解答检查点同组参数。概念或符号目标的小实验改变符号、顺序或情境，展示可执行的分类/编码步骤和关系观察，对照原例解释改变与不变之处；不得以迁移题替代实验，也不能解答检查点同一情境。",
+        "独立检测要用已教规则解决正文未解答的新条件、符号组合或情境，不能仅查定义表。按冻结目标分别检测操作能力和原因理解；数值题换一组新参数，概念题换具体对象或条件，不强加数值。与正文、示范、实验、小结、提示以及全部其他题逐一对照：不得直接或换一种写法给出本题结果，别题题干也不能提供本题答案；不同题不要共享同一个已求解组合。至少一题需在自足的新情境应用已教规则，不提前教授新规则救题。",
+        "题目如老师带练，自足、具体、口语自然。解释/原因理解在允许时用 single-choice，题内条件使恰有一个选项成立；各干扰项在这些条件下能实际判错。不能靠详略、最合适、额外假设或总是/肯定等绝对词造唯一性；同一因果链的机制与后果可能同时真，不可互当错误项。多选至少包含真实错误项，不默认全对。\n数值选择题给新参数、可独立复算的结果与单位，各错误项对应具体误区；选项不带完整推导或正确/错误标签。short-answer 只用于客观数值或固定短词，不能用固定长句精确判开放解释，显式 aiEnhanceFeedback:false。数值短答明确只输入数字、不写单位/千分位及精度，accepted 同时包含标准定点和可省略尾零的正确写法；其他固定短答 accepted 含题干允许的全部等价完整答案，不用裸关键词评解释。答题格式用文字/占位符，不举真实答案示例。\n正确反馈解释本题已教规则和必要推理，不另添新事实。错误反馈只提示一个可执行检查步骤或注意范围，让学习者自己对照教材再答；不得复述本题正确符号映射/分类关系、正确项、数值或同义答案，未写答案字母也不能泄露。不得凭未知作答断言用了哪种错误方法。",
+        "公式每块只放一个合法LaTeX表达式，不在latex字段夹字面反斜杠n；普通段落、表格和反馈用可读算式，不夹LaTeX命令。",
+        "有先错后对证据：准确引用实际选项或作答，用正确对比修复再推进新目标；仅实际数值错误要求正确计算对照，概念错误用规则与关系对照，不凭空增加数值错例；数值错答及通用反馈不能证明使用了某运算，明示运算时也须复算与选值一致才归因，反馈仅是检查提示；不能只说你已掌握或重复题目。全部答对路径简短承接已证明能力，但完整展开新目标。阅读和一次改对不等于长期掌握。",
+        "teachingSummary保留实际教过的内容：数值部分保留参数、关键数值过程，概念部分保留分类/编码步骤、关系与实验观察；均保留术语和实际误区，因果来源期与结果期须和正文及逐期表同一时间轴一致，供后续衔接；不要只复述标题，不擅自声称学习者已经掌握。"
+      ]
+    },
+    "finalEvidenceBrief": {
+      "evidenceState": "unknown",
+      "requiresRepair": false,
+      "questions": [],
+      "instruction": "有实际正确证据时简短承接已证明的概念，再完整展开本Activity新目标；没有证据时不推断掌握。不需要无根据的纠错，不声称一次正确代表长期掌握。"
+    }
+  },
+  "plan": {
+    "planId": "plan-99a85e8e00c539cc",
+    "identity": {
+      "courseId": "cfa--level-1",
+      "syllabusRevisionId": "syl-00b188c8058340e3",
+      "blueprintId": "v2",
+      "learnerId": "default"
+    },
+    "slots": [
+      {
+        "slotId": "slot-0",
+        "order": 0,
+        "title": "货币时间价值与计算器基础",
+        "goal": "理解货币时间价值的基本概念，掌握计算器操作，能够进行PV/FV的双向一期代入计算",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "理解PV/FV含义、单位、条件与双向一期代入",
+          "掌握计算器基本操作"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      },
+      {
+        "slotId": "slot-1",
+        "order": 1,
+        "title": "复利原理与实验",
+        "goal": "理解复利的逐期基数、利息再生息、指数重复因子，能够进行公平单利比较和参数实验",
+        "dependsOn": [
+          "slot-0"
+        ],
+        "requiredCoverage": [
+          "理解复利：逐期基数、前期利息再生息、指数重复因子、公平单利比较与可观察参数实验"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      },
+      {
+        "slotId": "slot-2",
+        "order": 2,
+        "title": "收益率计算",
+        "goal": "理解收益率的概念，掌握基本计算方法",
+        "dependsOn": [
+          "slot-1"
+        ],
+        "requiredCoverage": [
+          "理解收益率概念与计算"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      },
+      {
+        "slotId": "slot-3",
+        "order": 3,
+        "title": "基础概率",
+        "goal": "理解概率的基本概念，能够进行简单应用",
+        "dependsOn": [
+          "slot-2"
+        ],
+        "requiredCoverage": [
+          "理解基础概率概念与应用"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      },
+      {
+        "slotId": "slot-4",
+        "order": 4,
+        "title": "统计描述与综合应用",
+        "goal": "掌握描述性统计的集中趋势和离散程度度量，综合应用计算器逻辑、货币时间价值和基础统计解决实际问题",
+        "dependsOn": [
+          "slot-3"
+        ],
+        "requiredCoverage": [
+          "打牢计算器逻辑、货币时间价值和基础统计。",
+          "完成各版本目标并根据真实作答调整下一活动",
+          "独立迁移练习",
+          "唯一原因判断与实际作答反馈",
+          "理解统计描述：集中趋势与离散程度度量"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      }
+    ],
+    "requiredCoverage": [
+      "打牢计算器逻辑、货币时间价值和基础统计。",
+      "完成各版本目标并根据真实作答调整下一活动",
+      "独立迁移练习",
+      "唯一原因判断与实际作答反馈",
+      "理解PV/FV含义、单位、条件与双向一期代入",
+      "掌握计算器基本操作",
+      "理解复利：逐期基数、前期利息再生息、指数重复因子、公平单利比较与可观察参数实验",
+      "理解收益率概念与计算",
+      "理解基础概率概念与应用",
+      "理解统计描述：集中趋势与离散程度度量"
+    ],
+    "inputHash": "87081057682fc4ebdff9df63d814bfb9ef756233a2271f48b08a34ef8bcef9e8",
+    "generatedAt": "2026-10-11T18:21:54.601Z"
+  },
+  "source": null,
+  "course": null,
+  "validation": {
+    "scope": "single-activity",
+    "structural": "passed",
+    "deterministic": "passed",
+    "semantic": "not-run",
+    "issues": [],
+    "gateVersion": "adaptive-activity-v1",
+    "checkedAt": "2026-10-11T18:33:30.187Z"
+  },
+  "publication": {
+    "eligible": false,
+    "reasons": [
+      "缺少可信课程设计与完整大纲；独立/示例试跑仅可预览活动"
+    ]
+  }
+}

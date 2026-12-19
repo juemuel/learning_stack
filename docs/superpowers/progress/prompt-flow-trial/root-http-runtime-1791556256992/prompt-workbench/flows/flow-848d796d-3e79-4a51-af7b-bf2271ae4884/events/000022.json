@@ -1,0 +1,10 @@
+{
+  "eventId": "6fa0dd54-a09c-4f29-a81d-7e99b2a5d8d5",
+  "seq": 22,
+  "edgeId": "decode:activity-plan->plan-gate",
+  "fromStepId": "flow-848d796d-3e79-4a51-af7b-bf2271ae4884-step-010",
+  "toStepId": "flow-848d796d-3e79-4a51-af7b-bf2271ae4884-step-011",
+  "status": "completed",
+  "at": "2026-10-09T14:30:58.340Z",
+  "reason": null
+}

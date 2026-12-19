@@ -1,0 +1,158 @@
+{
+  "fixtureSha256": "8a434fce3c3b4adaf5202de946345281fc84c809f46cf45dfad0d3cd27a3c7b8",
+  "sources": [
+    {
+      "profile": "accepted",
+      "path": "D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/before/src/modules/prompts/defaults/accepted.json",
+      "sha256": "6964204f813bb28e95fb54861dae490a0dbbe4f8bc1107728549251490c51e68",
+      "bundleHash": "a8e58378066564619be3217d7c165c6d22d357e249db4d159b7dff1323bbf0a8",
+      "sourceCommit": "3653eb9b"
+    },
+    {
+      "profile": "development",
+      "path": "D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/before/src/modules/prompts/defaults/development.json",
+      "sha256": "bf8178beebdaaa51c290061870906faca2d03854c9e6f054797f945370290a04",
+      "bundleHash": "b7e0bf3bc726026325970e34519427affcf6b550c26bb42410abdafa50fdbd1c",
+      "sourceCommit": "0f432042"
+    }
+  ],
+  "frozenMatches": 18,
+  "frozenTotal": 18,
+  "currentMismatches": [
+    {
+      "profile": "accepted",
+      "node": "activity-draft",
+      "matchesGolden": false,
+      "userMatches": true,
+      "onlyAddedReviewedCheckpointBlock": true
+    },
+    {
+      "profile": "accepted",
+      "node": "activity-editor",
+      "matchesGolden": false,
+      "userMatches": true,
+      "onlyAddedReviewedCheckpointBlock": true
+    },
+    {
+      "profile": "accepted",
+      "node": "activity-assessment",
+      "matchesGolden": false,
+      "userMatches": true,
+      "onlyAddedReviewedCheckpointBlock": true
+    },
+    {
+      "profile": "development",
+      "node": "activity-draft",
+      "matchesGolden": false,
+      "userMatches": true,
+      "onlyAddedReviewedCheckpointBlock": true
+    },
+    {
+      "profile": "development",
+      "node": "activity-editor",
+      "matchesGolden": false,
+      "userMatches": true,
+      "onlyAddedReviewedCheckpointBlock": true
+    },
+    {
+      "profile": "development",
+      "node": "activity-assessment",
+      "matchesGolden": false,
+      "userMatches": true,
+      "onlyAddedReviewedCheckpointBlock": true
+    }
+  ],
+  "allCurrentRequestsMatchOutsideReviewedBlock": true,
+  "frozen": [
+    {
+      "profile": "accepted",
+      "node": "activity-plan",
+      "matchesGolden": true
+    },
+    {
+      "profile": "accepted",
+      "node": "activity-draft",
+      "matchesGolden": true
+    },
+    {
+      "profile": "accepted",
+      "node": "activity-editor",
+      "matchesGolden": true
+    },
+    {
+      "profile": "accepted",
+      "node": "activity-assessment",
+      "matchesGolden": true
+    },
+    {
+      "profile": "accepted",
+      "node": "course-contract",
+      "matchesGolden": true
+    },
+    {
+      "profile": "accepted",
+      "node": "learning-design",
+      "matchesGolden": true
+    },
+    {
+      "profile": "accepted",
+      "node": "course-outline",
+      "matchesGolden": true
+    },
+    {
+      "profile": "accepted",
+      "node": "version-content",
+      "matchesGolden": true
+    },
+    {
+      "profile": "accepted",
+      "node": "answer-judge",
+      "matchesGolden": true
+    },
+    {
+      "profile": "development",
+      "node": "activity-plan",
+      "matchesGolden": true
+    },
+    {
+      "profile": "development",
+      "node": "activity-draft",
+      "matchesGolden": true
+    },
+    {
+      "profile": "development",
+      "node": "activity-editor",
+      "matchesGolden": true
+    },
+    {
+      "profile": "development",
+      "node": "activity-assessment",
+      "matchesGolden": true
+    },
+    {
+      "profile": "development",
+      "node": "course-contract",
+      "matchesGolden": true
+    },
+    {
+      "profile": "development",
+      "node": "learning-design",
+      "matchesGolden": true
+    },
+    {
+      "profile": "development",
+      "node": "course-outline",
+      "matchesGolden": true
+    },
+    {
+      "profile": "development",
+      "node": "version-content",
+      "matchesGolden": true
+    },
+    {
+      "profile": "development",
+      "node": "answer-judge",
+      "matchesGolden": true
+    }
+  ]
+}

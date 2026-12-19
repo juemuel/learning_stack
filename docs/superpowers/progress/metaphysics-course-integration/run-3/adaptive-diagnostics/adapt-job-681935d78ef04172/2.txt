@@ -1,0 +1,240 @@
+{
+  "activity": {
+    "id": "slot-0",
+    "title": "天干：符号与阴阳五行属性",
+    "kind": "teaching",
+    "purpose": "理解天干的阴阳五行属性及相生相克关系",
+    "contentBlocks": [
+      {
+        "type": "heading",
+        "blockId": "slot-0-block-1",
+        "level": 2,
+        "text": "概念讲解"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-0-block-2",
+        "paragraphs": [
+          "小李在学习传统文化时，接到一个任务：将一组天干符号按阴阳和五行分类，以便后续编码时间。他首先需要了解十天干的基本属性。"
+        ]
+      },
+      {
+        "type": "list",
+        "blockId": "slot-0-block-3",
+        "ordered": false,
+        "items": [
+          "甲、乙、丙、丁、戊、己、庚、辛、壬、癸"
+        ]
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-0-block-4",
+        "paragraphs": [
+          "十天干分为阴阳：奇数位的甲、丙、戊、庚、壬为阳，偶数位的乙、丁、己、辛、癸为阴。",
+          "五行属性为：甲乙属木，丙丁属火，戊己属土，庚辛属金，壬癸属水。",
+          "五行相生关系为：木生火、火生土、土生金、金生水、水生木。这一规则承接自V1总结中关于相生的结构描述，该总结强调用生克观察支持与制约，是历史教学材料，非当前掌握证据。"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot-0-block-5",
+        "headers": [
+          "天干",
+          "阴阳",
+          "五行"
+        ],
+        "rows": [
+          [
+            "甲",
+            "阳",
+            "木"
+          ],
+          [
+            "乙",
+            "阴",
+            "木"
+          ],
+          [
+            "丙",
+            "阳",
+            "火"
+          ],
+          [
+            "丁",
+            "阴",
+            "火"
+          ],
+          [
+            "戊",
+            "阳",
+            "土"
+          ],
+          [
+            "己",
+            "阴",
+            "土"
+          ],
+          [
+            "庚",
+            "阳",
+            "金"
+          ],
+          [
+            "辛",
+            "阴",
+            "金"
+          ],
+          [
+            "壬",
+            "阳",
+            "水"
+          ],
+          [
+            "癸",
+            "阴",
+            "水"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-0-block-6",
+        "level": 2,
+        "text": "示例"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-0-block-7",
+        "paragraphs": [
+          "例如，小李需要找出属于阳木的天干。根据表格，甲同时满足阳和木，因此答案是甲。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-0-block-8",
+        "level": 2,
+        "text": "小实验"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-0-block-9",
+        "paragraphs": [
+          "实验：可执行的操作—观察—对照。",
+          "原组合：甲、丙、戊、庚、壬。学习者先分类：阴阳上全部为阳；五行上甲木、丙火、戊土、庚金、壬水，涵盖所有五行。",
+          "改变：将甲替换为乙，得到新组合：乙、丙、戊、庚、壬。",
+          "学习者任务：对新组合重新分类。阴阳上，乙为阴，其他为阳，阴阳分布改变；五行上，乙属木，丙火，戊土，庚金，壬水，五行分布不变，因甲和乙都属木。",
+          "观察：记录变化——阴阳维度从全阳变为有阴有阳；五行维度保持不变，仍包含木、火、土、金、水。",
+          "解释边界：为什么五行不变？因为替换的甲和乙在五行上同属木，所以五行分类未变。这展示了阴阳和五行是两个独立分类维度，改变一维不一定影响另一维。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-0-block-10",
+        "level": 2,
+        "text": "小结"
+      },
+      {
+        "type": "summary",
+        "blockId": "slot-0-block-11",
+        "points": [
+          "十天干各有固定的阴阳与五行归属。",
+          "阴阳按位置奇偶划分，五行按顺序两两一组。",
+          "相生关系描述了木、火、土、金、水之间的支持转化，承接自V1总结的结构框架。",
+          "通过替换天干可观察分类属性的变化，加深对二维分类独立性的理解。"
+        ]
+      }
+      ],
+      "questionBindings": [
+        {
+          "bindingId": "slot-0-bind1",
+          "questionId": "slot-0-q1",
+          "placement": "activity-end",
+          "required": true,
+          "order": 0
+        },
+        {
+          "bindingId": "slot-0-bind2",
+          "questionId": "slot-0-q2",
+          "placement": "activity-end",
+          "required": true,
+          "order": 1
+        }
+      ],
+      "completionRule": {
+        "type": "required-questions-correct"
+      }
+    },
+    "questions": [
+      {
+        "id": "slot-0-q1",
+        "type": "single-choice",
+        "prompt": "下列天干中，同时属于阳和金的是哪一个？",
+        "choices": [
+          {
+            "id": "slot-0-q1-a",
+            "text": "庚"
+          },
+          {
+            "id": "slot-0-q1-b",
+            "text": "辛"
+          },
+          {
+            "id": "slot-0-q1-c",
+            "text": "壬"
+          },
+          {
+            "id": "slot-0-q1-d",
+            "text": "癸"
+          }
+        ],
+        "correctChoiceId": "slot-0-q1-a",
+        "feedback": {
+          "correct": "正确。庚在天干中排第七位，为阳，五行属金，因此同时满足阳和金。",
+          "incorrect": "请回顾天干的阴阳与五行对应表。辛为阴金，壬为阳水，癸为阴水，只有庚是阳金。"
+        },
+        "knowledgePointIds": [
+          "stem-classification"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot-0-q2",
+        "type": "single-choice",
+        "prompt": "在五行相生关系中，从甲（木）到丁（火）的关系是什么？",
+        "choices": [
+          {
+            "id": "slot-0-q2-a",
+            "text": "相生"
+          },
+          {
+            "id": "slot-0-q2-b",
+            "text": "相克"
+          },
+          {
+            "id": "slot-0-q2-c",
+            "text": "同类"
+          },
+          {
+            "id": "slot-0-q2-d",
+            "text": "无"
+          }
+        ],
+        "correctChoiceId": "slot-0-q2-a",
+        "feedback": {
+          "correct": "正确。甲属木，丁属火，按五行相生规则，木生火，因此从甲到丁是相生关系。",
+          "incorrect": "请回忆五行相生顺序：木生火、火生土、土生金、金生水、水生木。甲为木，丁为火，木能生火，所以是相生，而非相克或同类。"
+        },
+        "knowledgePointIds": [
+          "stem-relationship"
+        ],
+        "reviewable": true
+      }
+    ],
+    "coveredGoals": [
+      "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。",
+      "独立符号分类或编码",
+      "结构关系解释"
+    ],
+    "teachingSummary": "本活动承接V1总结的五行框架，通过虚构人物小李的任务，系统介绍了十天干的阴阳五行属性，提供了分类表格，并演示了五行相生关系。通过替换天干的小实验，引导学习者观察分类维度的变化，最后以两道单选题分别检测独立分类和关系理解能力。"
+  }
+}

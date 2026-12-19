@@ -1,0 +1,19 @@
+{
+  "changes": {
+    "active": [
+      "activity-draft.system.guidance",
+      "activity-editor.system.guidance",
+      "activity-assessment.system.01.guidance"
+    ],
+    "draft": [
+      "activity-draft.system.guidance",
+      "activity-editor.system.guidance",
+      "activity-assessment.system.01.guidance"
+    ]
+  },
+  "activeLayout": "legacy",
+  "draftLayout": "compact-v1",
+  "oldFlowPromptHash": "3c88ef4841d38cbaf5086831e4d22ff7684a9bfd23538503edb87eac0045233c",
+  "oldFlowStatus": "succeeded",
+  "oldSnapshotHash": "c90bb3b9fe3b5a5fb0d84865e79b8151afd3430511a83d328286bc7f50c46ebc"
+}

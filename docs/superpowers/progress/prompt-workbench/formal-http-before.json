@@ -1,0 +1,148 @@
+{
+  "/api/health": {
+    "status": 200,
+    "responseHash": "a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288"
+  },
+  "/api/courses/cfa--level-1/versions": {
+    "status": 200,
+    "responseHash": "775c62da2d7b96dba22127e741bff459938c2b8b947627ff06816991fa54f43c",
+    "body": {
+      "courseId": "cfa--level-1",
+      "syllabusRevisionId": "syl-00b188c8058340e3",
+      "versions": [
+        {
+          "blueprintId": "v1",
+          "title": "Ethics：准则识别与案例判断",
+          "hasSnapshot": false,
+          "completed": true,
+          "runtimeMode": "adaptive-activity",
+          "ready": false,
+          "plannedCount": 0,
+          "readyCount": 0,
+          "completedCount": 0,
+          "generationStatus": "not-started"
+        },
+        {
+          "blueprintId": "v2",
+          "title": "Quantitative Methods：TVM、收益率、统计描述",
+          "hasSnapshot": false,
+          "completed": false,
+          "runtimeMode": "adaptive-activity",
+          "sessionId": "sess-6eb3fe1e91b24710",
+          "runId": "run-afce7e7ad2ee4728",
+          "ready": true,
+          "plannedCount": 5,
+          "readyCount": 1,
+          "completedCount": 0,
+          "generationStatus": "succeeded",
+          "jobId": "adapt-job-7b78ea18965144cb",
+          "generationJobId": "adapt-job-7b78ea18965144cb"
+        },
+        {
+          "blueprintId": "v3",
+          "title": "Financial Statement Analysis：三表与比率",
+          "hasSnapshot": false,
+          "completed": false,
+          "runtimeMode": "adaptive-activity",
+          "ready": false,
+          "plannedCount": 0,
+          "readyCount": 0,
+          "completedCount": 0,
+          "generationStatus": "not-started"
+        },
+        {
+          "blueprintId": "v4",
+          "title": "Economics：微观、宏观、国际经济",
+          "hasSnapshot": false,
+          "completed": false,
+          "runtimeMode": "adaptive-activity",
+          "ready": false,
+          "plannedCount": 0,
+          "readyCount": 0,
+          "completedCount": 0,
+          "generationStatus": "not-started"
+        },
+        {
+          "blueprintId": "v5",
+          "title": "Corporate Issuers：企业财务与治理",
+          "hasSnapshot": false,
+          "completed": false,
+          "runtimeMode": "adaptive-activity",
+          "ready": false,
+          "plannedCount": 0,
+          "readyCount": 0,
+          "completedCount": 0,
+          "generationStatus": "not-started"
+        },
+        {
+          "blueprintId": "v6",
+          "title": "Equity Investments：市场、行业与估值",
+          "hasSnapshot": false,
+          "completed": false,
+          "runtimeMode": "adaptive-activity",
+          "ready": false,
+          "plannedCount": 0,
+          "readyCount": 0,
+          "completedCount": 0,
+          "generationStatus": "not-started"
+        },
+        {
+          "blueprintId": "v7",
+          "title": "Fixed Income：债券定价与风险",
+          "hasSnapshot": false,
+          "completed": false,
+          "runtimeMode": "adaptive-activity",
+          "ready": false,
+          "plannedCount": 0,
+          "readyCount": 0,
+          "completedCount": 0,
+          "generationStatus": "not-started"
+        },
+        {
+          "blueprintId": "v8",
+          "title": "Derivatives：基础合约与风险管理",
+          "hasSnapshot": false,
+          "completed": false,
+          "runtimeMode": "adaptive-activity",
+          "ready": false,
+          "plannedCount": 0,
+          "readyCount": 0,
+          "completedCount": 0,
+          "generationStatus": "not-started"
+        },
+        {
+          "blueprintId": "v9",
+          "title": "Alternative Investments：另类资产",
+          "hasSnapshot": false,
+          "completed": false,
+          "runtimeMode": "adaptive-activity",
+          "ready": false,
+          "plannedCount": 0,
+          "readyCount": 0,
+          "completedCount": 0,
+          "generationStatus": "not-started"
+        },
+        {
+          "blueprintId": "v10",
+          "title": "Portfolio Management：组合与风险",
+          "hasSnapshot": false,
+          "completed": false,
+          "runtimeMode": "adaptive-activity",
+          "ready": false,
+          "plannedCount": 0,
+          "readyCount": 0,
+          "completedCount": 0,
+          "generationStatus": "not-started"
+        }
+      ]
+    }
+  },
+  "/api/courses/cfa--level-1/versions/v1/details": {
+    "status": 200,
+    "responseHash": "dffdc33e4ecf93a9837bfe667c13e9f2f42b96871a6927ce664670a24c318eb7"
+  },
+  "/api/courses/chinese-metaphysics/versions/v1/details": {
+    "status": 200,
+    "responseHash": "be21e8739fa63a40861de4069952605af40b346aae877902cd216301fc8a24f6"
+  }
+}

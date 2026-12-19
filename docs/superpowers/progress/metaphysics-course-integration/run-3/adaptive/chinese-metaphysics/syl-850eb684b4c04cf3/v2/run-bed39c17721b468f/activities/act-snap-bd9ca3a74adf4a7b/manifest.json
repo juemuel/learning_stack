@@ -1,0 +1,33 @@
+{
+  "activitySnapshotId": "act-snap-bd9ca3a74adf4a7b",
+  "identity": {
+    "courseId": "chinese-metaphysics",
+    "syllabusRevisionId": "syl-850eb684b4c04cf3",
+    "blueprintId": "v2",
+    "learnerId": "default"
+  },
+  "runId": "run-bed39c17721b468f",
+  "planId": "plan-a5c600f5673a45ec",
+  "slotId": "slot-0",
+  "coveredGoals": [
+    "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。",
+    "独立符号分类或编码",
+    "结构关系解释"
+  ],
+  "teachingSummary": "本活动通过虚构人物小明的具体任务引入十天干，明确承接旧总结中的阴阳五行基础，并强调其历史背景性质。系统列出天干的双维属性表，说明相生相克关系。以丙为例演示分类和关系推导，再通过将丙替换为庚进行可执行的小实验，展示符号改变对生克角色的影响，同时注明观察边界。最后总结编码方法和关系语言的非绝对性。检查部分使用未演示的新天干（癸）测试独立分类能力，并用新组合（乙和丁）测试结构关系解释，确保迁移检测。",
+  "provenance": {
+    "jobId": "adapt-job-681935d78ef04172",
+    "inputHash": "2412c37c0ff7dd557db29f25c101f81c5d10db97af66ab38240832f43b3824f2",
+    "strategy": "adaptive-ai-v1",
+    "generatedAt": "2026-10-08T20:40:35.576Z",
+    "validation": {
+      "gateVersion": "adaptive-activity-v1",
+      "structural": "passed",
+      "semantic": "not-run",
+      "checkedAt": "2026-10-08T20:40:35.576Z"
+    }
+  },
+  "schemaVersion": 1,
+  "contentSha256": "9fde77096c6d8d2ab8e2ea784ace6db543812835a2982480b070e47034119b42",
+  "questionsSha256": "54d31a00a8c9adf430f88dd05122e44f26c362e3382550f3dc99a5cf6b639990"
+}

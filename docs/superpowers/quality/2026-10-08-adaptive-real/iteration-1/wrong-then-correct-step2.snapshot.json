@@ -1,0 +1,168 @@
+{
+  "activitySnapshotId": "act-snap-777f1eed129942a1",
+  "identity": {
+    "courseId": "c7c5b76a5291691f3",
+    "syllabusRevisionId": "syl-56aa1055e0524e68",
+    "blueprintId": "v2",
+    "learnerId": "default"
+  },
+  "runId": "run-7ce91f79b3d94391",
+  "planId": "plan-7055c959408740ac",
+  "slotId": "slot-2-compounding",
+  "activity": {
+    "id": "slot-2-compounding",
+    "title": "Step 2：复利与单利的比较",
+    "kind": "teaching-activity",
+    "purpose": "理解复利逐年计息的机制，掌握两年复利的计算方法，能对比单利与复利的差额并解释利息上的利息的来源，能独立完成迁移案例计算。",
+    "contentBlocks": [
+      {
+        "type": "heading",
+        "blockId": "blk-1",
+        "level": 1,
+        "text": "概念讲解"
+      },
+      {
+        "type": "prose",
+        "blockId": "blk-2",
+        "paragraphs": [
+          "承接 Step 1，我们已知 100 元在年利率 5% 下一年后变为 105 元。复利的核心在于：第二年的利息不仅来自原始本金，还来自第一年产生的利息，即“利息上的利息”。"
+        ]
+      },
+      {
+        "type": "formula",
+        "blockId": "blk-3",
+        "latex": "FV = PV \\times (1 + r)^N"
+      },
+      {
+        "type": "prose",
+        "blockId": "blk-4",
+        "paragraphs": [
+          "其中 N 为计息期数，r 为每期利率，两者单位必须一致。当 N = 2 时，指数 2 表示利息在两期内重复计算。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "blk-5",
+        "level": 1,
+        "text": "示例"
+      },
+      {
+        "type": "table",
+        "blockId": "blk-6",
+        "headers": [
+          "年份",
+          "期初余额",
+          "利息(5%)",
+          "期末余额"
+        ],
+        "rows": [
+          [
+            "0",
+            "100.00",
+            "-",
+            "100.00"
+          ],
+          [
+            "1",
+            "100.00",
+            "5.00",
+            "105.00"
+          ],
+          [
+            "2",
+            "105.00",
+            "5.25",
+            "110.25"
+          ]
+        ]
+      },
+      {
+        "type": "prose",
+        "blockId": "blk-7",
+        "paragraphs": [
+          "若采用单利，两年后余额为 100 + 100 × 5% × 2 = 110 元。复利比单利多出 0.25 元，这正是第二年利息 5.25 元中来自第一年利息的 5% 部分。"
+        ]
+      },
+      {
+        "type": "callout",
+        "blockId": "blk-8",
+        "tone": "tip",
+        "text": "利息上的利息：第二年利息 = 第一年末余额 × 利率，因此多出的 0.25 元来源于第一年利息产生的利息。"
+      },
+      {
+        "type": "heading",
+        "blockId": "blk-9",
+        "level": 1,
+        "text": "小结"
+      },
+      {
+        "type": "summary",
+        "blockId": "blk-10",
+        "points": [
+          "复利公式 FV = PV(1+r)^N",
+          "两年复利 100 元 5% → 110.25 元",
+          "单利两年 → 110 元，差额 0.25 元",
+          "指数 N 表示重复计息次数",
+          "迁移：200 元两年 5% → 220.5 元"
+        ]
+      }
+    ],
+    "questionBindings": [
+      {
+        "bindingId": "bind-2",
+        "questionId": "q2",
+        "placement": "activity-end",
+        "required": true,
+        "order": 0
+      }
+    ],
+    "completionRule": {
+      "type": "required-questions-correct"
+    }
+  },
+  "questions": [
+    {
+      "type": "short-answer",
+      "id": "q2",
+      "prompt": "计算：年利率 5%，200 元两年后的未来值是多少？",
+      "feedback": {
+        "correct": "正确！200 元按 5% 复利两年，未来值为 220.5 元。",
+        "incorrect": "请检查复利公式：FV = PV × (1 + r)^N，注意指数 N 为 2。"
+      },
+      "knowledgePointIds": [
+        "compounding-fv"
+      ],
+      "reviewable": true,
+      "accepted": {
+        "normalize": "trim",
+        "values": [
+          "220.5",
+          "220.5元"
+        ]
+      },
+      "aiEnhanceFeedback": false
+    }
+  ],
+  "coveredGoals": [
+    "承接Step 1逐年余额",
+    "100元5%两年105到110.25",
+    "单利110对比",
+    "利息上的利息0.25",
+    "指数含义",
+    "迁移200元两年5%",
+    "能把不同时间点的现金流换算到同一时点，计算单笔现金流现值和未来值，并解释两年复利与单利的差额来源。"
+  ],
+  "teachingSummary": "本活动通过逐年余额展示复利机制，对比单利差额，并完成迁移计算。",
+  "provenance": {
+    "jobId": "adapt-job-41567cb1f74e4cad",
+    "inputHash": "2fa543fd622ccb072e6f56d5ce3cab337ca6d321ba00161369083472b3f28db2",
+    "strategy": "adaptive-injected-v1",
+    "generatedAt": "2026-10-08T11:35:43.684Z",
+    "validation": {
+      "gateVersion": "adaptive-activity-v1",
+      "structural": "passed",
+      "semantic": "not-run",
+      "checkedAt": "2026-10-08T11:35:43.684Z"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+New test trailing whitespace and EOF check: PASS exit 0

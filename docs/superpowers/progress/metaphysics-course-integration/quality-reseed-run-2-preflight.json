@@ -1,0 +1,61 @@
+{
+  "reason": "Independent review rejected teaching quality; no learner facts",
+  "source": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-1eb7452d9fb94884",
+  "target": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\quarantine\\quality-rejected\\chinese-metaphysics\\run-1eb7452d9fb94884",
+  "runId": "run-1eb7452d9fb94884",
+  "sessionId": "sess-5a47ee67b0f743bb",
+  "oldPlanId": "plan-65077db151bc424c",
+  "oldActivityRefs": [
+    {
+      "slotId": "slot-0",
+      "activitySnapshotId": "act-snap-44217f5e865c4adf",
+      "inputHash": "d575d953de3dd2a938604d6f7221aac470f9398d221ccf4681b04b8188787d80",
+      "jobId": "adapt-job-6cf65b0295424ba2"
+    }
+  ],
+  "beforeFiles": [
+    {
+      "path": "activities\\act-snap-44217f5e865c4adf\\content.json",
+      "sha256": "5EF1BAD69438F4666504EC3705E118A156995442FC5595A5BC2604F4A7315D9E"
+    },
+    {
+      "path": "activities\\act-snap-44217f5e865c4adf\\manifest.json",
+      "sha256": "1D12F23D134A081B28E2D4E436D488198CE2402035472FB3DF9A8CEB12BC5684"
+    },
+    {
+      "path": "activities\\act-snap-44217f5e865c4adf\\questions.json",
+      "sha256": "85ADFFE468E17C98F3FE3B4C0A0ECEC23A2C7A75934AB5646C4B1A2D252C21E3"
+    },
+    {
+      "path": "inputs\\adapt-job-6cf65b0295424ba2.json",
+      "sha256": "84A6153800BA165D4949DC07F25079F0CCD9FEC904A6488A23CAD28359685148"
+    },
+    {
+      "path": "inputs\\adapt-job-d7524a1749954b3a.json",
+      "sha256": "FF2EEABD7B1FA3DE46A62975F93A8311D53C0C7624681F790E78C74E0B0CE2FD"
+    },
+    {
+      "path": "jobs\\adapt-job-6cf65b0295424ba2.json",
+      "sha256": "EF676D7FD08AF92BFFFE05333C382B8A0FF4090ED79B39A4DCBA2945E634AF77"
+    },
+    {
+      "path": "jobs\\adapt-job-d7524a1749954b3a.json",
+      "sha256": "51F244301B7CDC0488BB7AA427D194E55510E39136866421E791BF2A5A32A19C"
+    },
+    {
+      "path": "plan.json",
+      "sha256": "C56B8E31D4A10258587E7C7CEB329C08A86139CCBE57E257C9115319A323B507"
+    },
+    {
+      "path": "run.json",
+      "sha256": "17B0B53C076EC510515D5F1B278CF65C34C073F41EFBAAD04CD37A66995AF277"
+    },
+    {
+      "path": "session.json",
+      "sha256": "32CD2007FA277D0D7884029180CE50EF3291863D778696B8C4808F6C5722F029"
+    }
+  ],
+  "preflightPassed": true,
+  "applied": false,
+  "checkedAt": "2026-10-09T04:20:48.9407080+08:00"
+}

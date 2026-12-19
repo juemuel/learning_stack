@@ -1,0 +1,16 @@
+{
+  "realRequests": 5,
+  "model": "dots3-note-prev",
+  "branches": [
+    {
+      "name": "wrong-then-correct",
+      "courseId": "c7c5b76a5291691f3",
+      "sessionId": "sess-1575cb4b0d48425a",
+      "runId": "run-24632caa6e8e43e8",
+      "url": "http://127.0.0.1:4439/learn/courses/c7c5b76a5291691f3/versions/v2",
+      "status": "generated",
+      "planned": 3
+    }
+  ],
+  "updatedAt": "2026-10-08T14:28:58.647Z"
+}

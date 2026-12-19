@@ -1,0 +1,21 @@
+{
+  "flowId": "flow-460b57f6-6683-40e9-aeeb-e19f7d347557",
+  "checks": {
+    "simpleUserBrief": true,
+    "noUserReference": true,
+    "userBriefCarriedToOutline": true,
+    "outlineReceivesActualContract": true,
+    "outlinePreservesContractTypes": true,
+    "planReceivesSelectedVersion": true,
+    "draftReceivesActualPlan": true,
+    "draftReceivesSelectedSlot": true,
+    "editorReceivesFrozenDraftRequest": true,
+    "editorReceivesActualDraft": true,
+    "finalActivityMatchesSlot": true,
+    "finalGatePassed": true,
+    "conditionalReviewTruth": true,
+    "allCalledAIHaveOriginalResponses": true,
+    "noSemanticReviewClaim": true
+  },
+  "ok": true
+}

@@ -1,0 +1,13 @@
+# Iteration13 活动数扩大与生产超时缺口：范围内最小修复
+
+本轮scope已由review_final通过：仅adaptive工厂未显式nonempty配置时将超时预算设为360000，显式配置沿用既有解析语义、未配置provider不可用、fake离线、公共网关及其它生成器默认不变；规划提示将globalgoal并入scope允许的既有最后教学槽，不添加总结槽。无环境文件变更、新flag、schema或调用次数改变。
+
+PLAN语义RED：iteration13 request01实际保留了原stage purpose和expectedEvidence字面值，但生成第三个整合与总结slot，违反当前blueprint严格两个Activity范围。原提示“final integrating slot”可能被解释为额外步骤。修订只明确globalgoal加入既有最后教学槽并遵守scope明示活动数，不手改冻结真实plan。
+
+超时根因：adaptive factory原样复用aiGatewayConfigFromEnv默认30000；真实模型教学请求已出现超过该预算的耗时。仅在factory复制config并于env timeout缺失/空白时设360000，显式非空继续保留common parser行为（如0/invalid沿既有fallback为30000）；common gateway/其它factory不改。
+
+超时边界：nodePostJson http.request.timeout及request.setTimeout是socket inactivity timeout，不是总wall-clock硬截止。本修复没有改变transport，不保证持续流式响应必在360秒内结束。每阶段均独立传相同配置，PLAN仍一次、Activity仍draft/editor最多两次。
+
+测试替换node:http.request这一外部传输边界，使用公开IP字面地址跳过DNS但不建立任何网络连接，实际调用factory、AIAdaptiveGenerator、HttpAIGateway、nodePostJson，观测传输option timeout及setTimeout。RED：未配置/空串/空白3 cases实际各阶段都是30000，3 failed/5 passed；显式覆盖、公共30秒、缺provider及fake原状先已通过。未读取/打印任何.env值或真实请求头。
+
+GREEN：factory/provider/normalization/driver/common gateway五文件81 tests通过（--maxWorkers=4，2.32秒）；项目typecheck、三个实验脚本strict TypeScript及diffcheck通过。仅离线stub，未外呼，未改.env或iteration13原文/已发布plan；提交后等待独立代码gate。

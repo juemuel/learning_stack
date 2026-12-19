@@ -1,0 +1,58 @@
+{
+  "flowId": "flow-05ac8499-19c4-487e-8970-451d20b766e6",
+  "stepId": "flow-05ac8499-19c4-487e-8970-451d20b766e6-step-010",
+  "record": {
+    "stepId": "flow-05ac8499-19c4-487e-8970-451d20b766e6-step-010",
+    "templateStepId": "decode:activity-plan",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:activity-plan",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-09T14:30:57.576Z",
+    "finishedAt": "2026-10-09T14:30:57.580Z",
+    "durationMilliseconds": 4,
+    "callStarted": null,
+    "inputHash": "823728edb2d3b25767ea7e6eb35486279229507c081cdb94729c1c9cdb31f73c",
+    "outputHash": "4185f48b96858b035d62fb11df689a00edddabacc6cf7bc8f547bfecdb17a564",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\"slots\":[{\"slotId\":\"fixture-slot\",\"order\":0,\"title\":\"plan-marker\",\"goal\":\"能计算复利终值并解释变化 contract-marker\",\"dependsOn\":[],\"requiredCoverage\":[\"能计算复利终值并解释变化 contract-marker\"],\"requiredSections\":[\"讲解\",\"例子\",\"小结\"]}],\"requiredCoverage\":[\"能计算复利终值并解释变化 contract-marker\"]}"
+  },
+  "output": {
+    "slots": [
+      {
+        "slotId": "fixture-slot",
+        "order": 0,
+        "title": "plan-marker",
+        "goal": "能计算复利终值并解释变化 contract-marker",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "能计算复利终值并解释变化 contract-marker"
+        ],
+        "requiredSections": [
+          "讲解",
+          "例子",
+          "小结"
+        ]
+      }
+    ],
+    "requiredCoverage": [
+      "能计算复利终值并解释变化 contract-marker"
+    ]
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "823728edb2d3b25767ea7e6eb35486279229507c081cdb94729c1c9cdb31f73c",
+  "outputHash": "4185f48b96858b035d62fb11df689a00edddabacc6cf7bc8f547bfecdb17a564",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null,
+  "artifactHash": "24a98b1c63ec3974a4ad92bf02cead63a7852a1ef5141e05dbdefae3abe24d82"
+}

@@ -1,0 +1,9 @@
+# 正向目录索引独立代码门
+
+范围940e260d→179a54a468abd097ec3737ed7439f5f64212df12。已对未提交源码/8case逐行审阅，再核最终commit生产diff及设计/验证报告一致（测试仅尾空行/BOM整理）。**代码scope门 Yes，无Critical/Important；整体工程回归仍Pending。**
+
+三个实例Map只保存成功验证或原子发布后的ID→目录；命中仍从磁盘读JSON并parse。runAt目录与身份绑定仍在，sessionAt校验请求sessionId及attempt.runId，jobAt仍校验请求jobId及run身份。没有保存payload或negative。仅缺失job文件清正向项再扫描；目标JSON/身份错误不吞掉，missingrun/session仍recovery失败。原activity SHA、frozen input hash及immutable save检查未改。跨实例新鲜内容/新ID发现、warm篡改与恢复、不可变job冲突均在测试范围。warm targeted读不再扫描不相关run，设计明示且listRuns全树审计保留。
+
+真实FS计数RED九次warm读取36枚举，GREEN为0；listJobs仅读当前jobs目录。这证实减少重复发现，不证明全部HTTP超时根因已消除。作者21测试通过、typecheck/diffcheck通过；关联四文件仍24pass/2failed（recovery5s、web等待/cleanup超时）已诚实记录。没有改超时或跳过断言；本审阅未重复full，也没有证据把这些失败归因新索引或排除其影响。父代理须统一消解后才能宣布最终工程验收。
+
+Minor：代码延续紧凑排版可defer。暂不裁定未知规模内存/吞吐，不扩大为LRU、持久索引或全局缓存。实现不涉及模型、提示词、公共schema、真实教材或调用参数；iteration18不能归因本性能改动。

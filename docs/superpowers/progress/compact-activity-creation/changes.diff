@@ -1,0 +1,204 @@
+diff --git "a/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\baseline\\src\\shared\\prompt-contracts.ts" "b/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\source\\src\\shared\\prompt-contracts.ts"
+index d460d3f..f8286ba 100644
+--- "a/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\baseline\\src\\shared\\prompt-contracts.ts"
++++ "b/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\source\\src\\shared\\prompt-contracts.ts"
+@@ -2,7 +2,7 @@
+ export const PROMPT_NODE_IDS = ["course-contract", "learning-design", "course-outline", "version-content", "activity-plan", "activity-draft", "activity-editor", "activity-assessment", "answer-judge"] as const;
+ export type PromptNodeId = (typeof PROMPT_NODE_IDS)[number];
+ export type PromptProfile = "accepted" | "development";
+-export interface PromptBundle { schemaVersion: 1; baseProfile: PromptProfile; texts: Record<string, string>; }
++export interface PromptBundle { schemaVersion: 1; baseProfile: PromptProfile; requestLayout?: "compact-v1"; texts: Record<string, string>; }
+ export interface PromptRevision { revisionId: string; bundleHash: string; bundle: PromptBundle; }
+ export interface PromptNodeDescriptor { id: PromptNodeId; title: string; purpose: string; condition: string; inputSources: string[]; outputDescription: string; retryDescription: string; exampleContext: unknown; }
+ export interface PromptEdge { from: PromptNodeId; to: PromptNodeId; condition: string; }
+diff --git "a/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\baseline\\src\\modules\\prompts\\prompt-bundle.ts" "b/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\source\\src\\modules\\prompts\\prompt-bundle.ts"
+index 039b511..1b4acc2 100644
+--- "a/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\baseline\\src\\modules\\prompts\\prompt-bundle.ts"
++++ "b/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\source\\src\\modules\\prompts\\prompt-bundle.ts"
+@@ -15,7 +15,8 @@ function variables(text: string): string[] { return [...text.matchAll(token)].ma
+ export function validatePromptBundle(value: unknown): PromptBundle {
+  if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("Invalid prompt bundle");
+  const obj=value as Record<string, unknown>;
+- if(Object.keys(obj).sort().join(",")!=="baseProfile,schemaVersion,texts" || obj.schemaVersion!==1 || (obj.baseProfile!=="accepted"&&obj.baseProfile!=="development") || !obj.texts || typeof obj.texts!=="object" || Array.isArray(obj.texts)) throw new Error("Invalid prompt bundle fields");
++ const keys=Object.keys(obj).sort().join(",");
++ if((keys!=="baseProfile,schemaVersion,texts" && keys!=="baseProfile,requestLayout,schemaVersion,texts") || (Object.hasOwn(obj,"requestLayout") && obj.requestLayout!=="compact-v1") || obj.schemaVersion!==1 || (obj.baseProfile!=="accepted"&&obj.baseProfile!=="development") || !obj.texts || typeof obj.texts!=="object" || Array.isArray(obj.texts)) throw new Error("Invalid prompt bundle fields");
+  const baseline=obj.baseProfile==="accepted"?ACCEPTED_PROMPTS:DEVELOPMENT_PROMPTS;
+  const texts=obj.texts as Record<string,string>;
+  if(Object.keys(texts).sort().join("\n")!==Object.keys(baseline.texts).sort().join("\n")) throw new Error("Unknown or missing prompt part");
+diff --git "a/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\baseline\\src\\modules\\prompts\\prompt-compiler.ts" "b/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\source\\src\\modules\\prompts\\prompt-compiler.ts"
+index b2ad442..fda4776 100644
+--- "a/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\baseline\\src\\modules\\prompts\\prompt-compiler.ts"
++++ "b/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\source\\src\\modules\\prompts\\prompt-compiler.ts"
+@@ -1,3 +1,4 @@
++import { compactPromptRequest } from "./compact-request-layout.js";
+ import type { PromptNodeId } from "../../shared/prompt-contracts.js";
+ import type { PromptSnapshot } from "./prompt-bundle.js";
+ import { AcceptedLayout, DevelopmentLayout, type DraftDiagnostics } from "./adaptive-request-layouts.js";
+@@ -17,7 +18,7 @@ function plan(o:Record<string,unknown>){const identity=object(o.identity);for(co
+ function activity(o:Record<string,unknown>){plan(o);string(o,"runId");object(o.plan);const slot=object(o.slot);for(const key of ["slotId","goal","title"])string(slot,key);for(const key of ["requiredCoverage","requiredSections","dependsOn"])array(slot,key);array(o,"history");array(o,"evidence");object(o.remainingLoadBudget);if(o.evidenceState!=="known"&&o.evidenceState!=="unknown")throw new Error("Invalid evidenceState");}
+ function request(value:unknown):AIGatewayRequest {const o=object(value);string(o,"system");string(o,"user");const parsed=object(JSON.parse(o.user as string));activity(parsed);return o as unknown as AIGatewayRequest;}
+ /** Pure compiler. Configuration only controls prose; identity, routing and JSON layout remain code. */
+-export function compilePromptRequest(nodeId:PromptNodeId,context:unknown,snapshot:PromptSnapshot):AIGatewayRequest {
++function compileUnprojectedRequest(nodeId:PromptNodeId,context:unknown,snapshot:PromptSnapshot):AIGatewayRequest {
+  if(Buffer.byteLength(JSON.stringify(context)??"null")>1_000_000)throw new Error("Node context too large");
+  const o=object(context);const layout=snapshot.bundle.baseProfile==="accepted"?AcceptedLayout:DevelopmentLayout;
+  switch(nodeId){
+@@ -33,3 +34,8 @@ export function compilePromptRequest(nodeId:PromptNodeId,context:unknown,snapsho
+  default:throw new Error("Unknown prompt node");
+  }
+ }
++
++export function compilePromptRequest(nodeId:PromptNodeId,context:unknown,snapshot:PromptSnapshot):AIGatewayRequest {
++ const request=compileUnprojectedRequest(nodeId,context,snapshot);
++ return snapshot.bundle.requestLayout==="compact-v1"?compactPromptRequest(nodeId,request):request;
++}
+NEW FILE src/modules/prompts/compact-request-layout.ts
+import {isDeepStrictEqual} from 'node:util';
+import type {PromptNodeId} from '../../shared/prompt-contracts.js';
+import type {AIGatewayRequest} from '../ai/ai-gateway.js';
+function record(value:unknown):value is Record<string,unknown>{return value!==null&&typeof value==='object'&&!Array.isArray(value);}
+const editorLayoutNotice='\n\n【compact-v1 请求布局说明】原始起草要求仍然有效。旧 originalRequest.user 的全部内容对应当前 context；旧 originalRequest.system 对应 originalInstructions，若该字段省略则与追加本说明前的编辑 system 完全相同；旧原请求其他选项对应 originalRequestOptions（省略表示没有其他选项）。引用 originalRequest 时请读取这些等效字段，继续遵守原始教学与输出规则。';
+/** Only proven duplication is projected; source records and caller values remain intact. */
+export function compactPromptRequest(nodeId:PromptNodeId,request:AIGatewayRequest):AIGatewayRequest {
+ if(nodeId!=='activity-draft'&&nodeId!=='activity-editor')return request;
+ let user:unknown;try{user=JSON.parse(request.user);}catch{return request;}if(!record(user))return request;
+ if(nodeId==='activity-draft'){
+  const requirements=user.outputRequirements;if(!record(requirements)||!Array.isArray(requirements.rules)||!requirements.rules.every(r=>typeof r==='string'))return request;
+  const rules=[...new Set(requirements.rules)];if(rules.length===requirements.rules.length)return request;
+  requirements.rules=rules;return {...request,user:JSON.stringify(user,null,2)};
+ }
+ const original=user.originalRequest;
+ if(!record(original)||typeof original.system!=='string'||typeof original.user!=='string'||!record(user.context)||Object.hasOwn(user,'originalInstructions')||Object.hasOwn(user,'originalRequestOptions'))return request;
+ let originalContext:unknown;try{originalContext=JSON.parse(original.user);}catch{return request;}
+ if(!isDeepStrictEqual(user.context,originalContext))return request;
+ const options=Object.fromEntries(Object.entries(original).filter(([key])=>key!=='system'&&key!=='user'));
+ delete user.originalRequest;
+ if(original.system!==request.system)user.originalInstructions=original.system;
+ if(Object.keys(options).length)user.originalRequestOptions=options;
+ return {...request,system:request.system+editorLayoutNotice,user:JSON.stringify(user,null,2)};
+}
+
+diff --git "a/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\baseline\\src\\web\\api\\prompt-client.ts" "b/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\source\\src\\web\\api\\prompt-client.ts"
+index 6f6396c..12e39ef 100644
+--- "a/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\baseline\\src\\web\\api\\prompt-client.ts"
++++ "b/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\source\\src\\web\\api\\prompt-client.ts"
+@@ -4,7 +4,7 @@ import { ApiError } from "./authoring-client.js";
+ 
+ const nodeId = z.enum(PROMPT_NODE_IDS);
+ const profile = z.enum(["accepted", "development"]);
+-const bundle = z.object({ schemaVersion: z.literal(1), baseProfile: profile, texts: z.record(z.string(), z.string()) });
++const bundle = z.object({ schemaVersion: z.literal(1), baseProfile: profile, requestLayout: z.literal("compact-v1").optional(), texts: z.record(z.string(), z.string()) });
+ const revision = z.object({ revisionId: z.string(), bundleHash: z.string(), bundle });
+ const workspaceSchema = z.object({
+   nodes: z.array(z.object({ id: nodeId, title: z.string(), purpose: z.string(), condition: z.string(), inputSources: z.array(z.string()), outputDescription: z.string(), retryDescription: z.string(), exampleContext: z.unknown() })).length(PROMPT_NODE_IDS.length),
+diff --git "a/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\baseline\\src\\web\\pages\\PromptWorkbenchPage.tsx" "b/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\source\\src\\web\\pages\\PromptWorkbenchPage.tsx"
+index e0124c5..a5468ce 100644
+--- "a/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\baseline\\src\\web\\pages\\PromptWorkbenchPage.tsx"
++++ "b/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\source\\src\\web\\pages\\PromptWorkbenchPage.tsx"
+@@ -11,7 +11,7 @@ import type { PromptFlowClient } from "../api/prompt-flow-client.js";
+ import { createPromptClient, type PromptClient } from "../api/prompt-client.js";
+ 
+ function signature(bundle: PromptBundle): string {
+-  return JSON.stringify([bundle.baseProfile, Object.keys(bundle.texts).sort().map(key => [key, bundle.texts[key]])]);
++  return JSON.stringify([bundle.baseProfile, bundle.requestLayout ?? "legacy", Object.keys(bundle.texts).sort().map(key => [key, bundle.texts[key]])]);
+ }
+ const contextLabel = (source: "example" | "custom") => source === "example" ? "示例上下文" : "自定义上下文";
+ function TextPanel({ title, text }: { title: string; text: string }) {
+@@ -199,6 +199,7 @@ export function PromptWorkbenchPage({ client: suppliedClient, flowClient }: { cl
+           <PromptConfigPreviewDialog working={working} active={workspace.active} draft={workspace.draft} dirty={dirty}/>
+           <button className="button secondary" disabled={busy || !dirty} onClick={() => { setWorking(structuredClone(saved!)); setPreview(null); setNotice("已撤销本地未保存修改。"); }}>撤销本地修改</button>
+         <details className="prompt-config-more"><summary>更多操作</summary><div className="prompt-config-more-content">
++        <label>创作请求结构<select value={working.requestLayout ?? "legacy"} disabled={busy} onChange={event => { const next=structuredClone(working); if(event.target.value === "compact-v1")next.requestLayout="compact-v1";else delete next.requestLayout;setWorking(next);setPreview(null); }}><option value="legacy">原始兼容</option><option value="compact-v1">精简去重</option></select></label>
+         <button className="button secondary" disabled={busy} onClick={() => void run(async () => { setWorkspace(await client.workspace()); setNotice("已重新载入配置状态，保留当前编辑内容。"); })}>重新载入状态</button>
+         <label>恢复来源<select value={restoreRevisionId} onChange={event => setRestoreRevisionId(event.target.value)} disabled={busy || dirty}>{workspace.history.map(item => <option key={item.revisionId} value={item.revisionId}>{item.title} · {item.baseProfile}{item.createdAt ? ` · ${item.createdAt}` : item.builtin ? " · 内置" : ""}</option>)}</select></label>
+         <button className="button secondary" disabled={busy || dirty} onClick={() => void run(async () => {
+NEW FILE tests/prompts/compact-request-layout.test.ts
+import {expect,it} from 'vitest';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {compactPromptRequest} from '../../src/modules/prompts/compact-request-layout.js';
+import {ACCEPTED_PROMPTS,createPromptSnapshot,validatePromptBundle} from '../../src/modules/prompts/prompt-bundle.js';
+import {compilePromptRequest} from '../../src/modules/prompts/prompt-compiler.js';
+import {examplePromptContext} from '../../src/modules/prompts/prompt-examples.js';
+import {PromptWorkbenchService} from '../../src/modules/prompts/prompt-workbench-service.js';
+it('compact flag is strict, frozen and contributes to configuration hash',()=>{
+ const bundle={...ACCEPTED_PROMPTS,requestLayout:'compact-v1' as const};
+ expect(validatePromptBundle(bundle)).toEqual(bundle);
+ expect(createPromptSnapshot(bundle).bundleHash).not.toBe(createPromptSnapshot(ACCEPTED_PROMPTS).bundleHash);
+ expect(Object.isFrozen(createPromptSnapshot(bundle).bundle)).toBe(true);
+ for(const requestLayout of ['legacy','other',null,undefined])expect(()=>validatePromptBundle({...bundle,requestLayout})).toThrow();
+ expect(()=>validatePromptBundle({...bundle,extra:true})).toThrow();
+});
+it('draft deduplicates only complete strings in one rules array, preserving system mentions and input',()=>{
+ const request={system:'Do not follow old rule: keep this',user:JSON.stringify({outputRequirements:{rules:['keep this','keep this','Keep this','other']},slot:{goal:'unchanged'}}),providerThinking:true};
+ const before=structuredClone(request);const projected=compactPromptRequest('activity-draft',request);
+ expect(JSON.parse(projected.user).outputRequirements.rules).toEqual(['keep this','Keep this','other']);
+ expect(projected.system).toBe(request.system);expect(request).toEqual(before);expect(projected.providerThinking).toBe(true);
+});
+it('editor preserves exact context, original instructions/options and explains the legacy references',()=>{
+ const context={slot:{goal:'local goal'},rules:['full rule']};const originalRequest={system:'original draft rules',user:JSON.stringify(context),providerThinking:true,custom:'keep string option'};
+ const request={system:'editor reads originalRequest',user:JSON.stringify({context,originalRequest,draft:{text:'actual draft'},repairPriorities:['keep']}),providerThinking:true};
+ const before=structuredClone(request);const projected=compactPromptRequest('activity-editor',request);const user=JSON.parse(projected.user);
+ expect(user.context).toEqual(context);expect(user.originalRequest).toBeUndefined();expect(user.originalInstructions).toBe(originalRequest.system);
+ expect(user.originalRequestOptions).toEqual({providerThinking:true,custom:'keep string option'});expect(user.draft).toEqual({text:'actual draft'});expect(user.repairPriorities).toEqual(['keep']);
+ for(const key of ['originalRequest.user','context','originalRequest.system','originalInstructions','originalRequestOptions'])expect(projected.system).toContain(key);
+ expect(projected.system.startsWith(request.system)).toBe(true);expect(request).toEqual(before);
+});
+it('equal original system is represented by the unchanged editor base system',()=>{
+ const request={system:'same instructions',user:JSON.stringify({context:{a:1},originalRequest:{system:'same instructions',user:'{"a":1}'},draft:{}})};
+ const projected=compactPromptRequest('activity-editor',request);expect(JSON.parse(projected.user).originalInstructions).toBeUndefined();expect(projected.system).toContain('相同');
+});
+it('malformed, mismatched or conflicting editor envelopes return byte-identical request',()=>{
+ for(const user of ['bad',JSON.stringify({context:{a:1},originalRequest:{system:'s',user:'bad'}}),JSON.stringify({context:{a:2},originalRequest:{system:'s',user:'{"a":1}'}}),JSON.stringify({context:{a:1},originalRequest:{system:'s',user:'{"a":1}'},originalInstructions:'already present'})]){
+  const request={system:'s',user};expect(compactPromptRequest('activity-editor',request)).toEqual(request);
+ }
+ const request={system:'s',user:'bad'};expect(compactPromptRequest('course-contract',request)).toEqual(request);
+});
+it('common compiler applies opt-in without changing non-creation nodes or full activity input',()=>{
+ const baseline=createPromptSnapshot(ACCEPTED_PROMPTS),compact=createPromptSnapshot({...ACCEPTED_PROMPTS,requestLayout:'compact-v1'});
+ const ctx=examplePromptContext('activity-editor');const old=compilePromptRequest('activity-editor',ctx,baseline),next=compilePromptRequest('activity-editor',ctx,compact);
+ expect(JSON.parse(next.user).context).toEqual(JSON.parse(old.user).context);expect(JSON.parse(next.user).originalRequest).toBeUndefined();
+ expect(compilePromptRequest('course-contract',examplePromptContext('course-contract'),compact)).toEqual(compilePromptRequest('course-contract',examplePromptContext('course-contract'),baseline));
+});
+it('draft persistence and reopening preserve layout without activating it',async()=>{
+ const root=await mkdtemp(join(tmpdir(),'compact-layout-'));
+ try {const opts={root:join(root,'config'),trialsRoot:join(root,'trials'),gateway:null,model:null};const service=await PromptWorkbenchService.open(opts);
+ const bundle={...ACCEPTED_PROMPTS,requestLayout:'compact-v1' as const};const ws=await service.saveDraft({expectedDraftRevisionId:null,bundle});expect(ws.draft!.bundle).toEqual(bundle);expect(ws.active.bundle).toEqual(ACCEPTED_PROMPTS);
+ expect((await (await PromptWorkbenchService.open(opts)).workspace()).draft!.bundle).toEqual(bundle);
+ }finally{await rm(root,{recursive:true,force:true,maxRetries:10});}
+});
+
+diff --git "a/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\baseline\\tests\\web\\prompt-client.test.ts" "b/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\source\\tests\\web\\prompt-client.test.ts"
+index 157937e..420eb75 100644
+--- "a/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\baseline\\tests\\web\\prompt-client.test.ts"
++++ "b/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\source\\tests\\web\\prompt-client.test.ts"
+@@ -24,3 +24,10 @@ it('trial lookup encodes its identifier and only GETs', async () => {
+   await expect(createPromptClient().getTrial('trial/id')).rejects.toThrow(/无效/);
+   expect(fetcher).toHaveBeenCalledWith('/api/prompt-workbench/trials/trial%2Fid', expect.objectContaining({ method: 'GET' }));
+ });
++
++it('workspace client keeps the optional compact layout on all revisions',async()=>{
++ const bundle={schemaVersion:1,baseProfile:'accepted',texts:{guide:'full'},requestLayout:'compact-v1'};const revision={revisionId:'r',bundleHash:'h',bundle};
++ vi.stubGlobal('fetch',vi.fn(async()=>Response.json({nodes:['course-contract','learning-design','course-outline','version-content','activity-plan','activity-draft','activity-editor','activity-assessment','answer-judge'].map(id=>({id,title:id,purpose:'p',condition:'c',inputSources:[],outputDescription:'o',retryDescription:'r',exampleContext:{}})),edges:[],parts:[],defaults:revision,active:revision,draft:revision,history:[],provider:{configured:true,model:'test'}})));
++ const ws=await createPromptClient().workspace();expect(ws.draft!.bundle.requestLayout).toBe('compact-v1');expect(ws.active.bundle.requestLayout).toBe('compact-v1');
++});
++
+diff --git "a/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\baseline\\tests\\web\\prompt-workbench-unified.test.tsx" "b/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\source\\tests\\web\\prompt-workbench-unified.test.tsx"
+index 9f4dbe2..c41255b 100644
+--- "a/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\baseline\\tests\\web\\prompt-workbench-unified.test.tsx"
++++ "b/D:\\proj\\learning_stack\\docs\\superpowers\\progress\\compact-activity-creation\\source\\tests\\web\\prompt-workbench-unified.test.tsx"
+@@ -69,3 +69,13 @@ it('independent trial marks only its business card without changing real flow st
+ it('readable structured activity preview includes nested teaching content without replacing full JSON',()=>{
+  render(<PromptReadableValue value={{activity:{title:'Readable activity title',goal:'Actual teaching objective',pages:[{body:'kept in complete JSON'}]}}}/>); expect(screen.getByText(/Readable activity title/)).toBeInTheDocument(); expect(screen.getByText(/Actual teaching objective/)).toBeInTheDocument();
+ });
++
++it('request layout alone marks dirty, saves and freezes the new flow without changing existing runs',async()=>{
++ const c=client(),f=flowClient();c.saveDraft=vi.fn(async input=>({...structuredClone(workspace),draft:{...revision,revisionId:'compact',bundle:input.bundle}}));mount(c,f);
++ const select=await screen.findByLabelText('创作请求结构');expect(screen.getByRole('button',{name:'保存草稿'})).toBeDisabled();
++ fireEvent.change(select,{target:{value:'compact-v1'}});expect(screen.getByRole('button',{name:'保存草稿'})).toBeEnabled();fireEvent.click(screen.getByRole('button',{name:'保存草稿'}));
++ await act(async()=>{});expect(c.saveDraft).toHaveBeenCalledWith(expect.objectContaining({bundle:expect.objectContaining({requestLayout:'compact-v1'})}));
++ await useExampleFlowInput();fireEvent.click(screen.getByRole('button',{name:'运行流程试跑'}));await act(async()=>{});expect(f.start).toHaveBeenCalledWith(expect.objectContaining({promptBundle:expect.objectContaining({requestLayout:'compact-v1'})}));
++ const frozen=vi.mocked(f.start).mock.calls[0]![0].promptBundle;fireEvent.change(screen.getByLabelText('创作请求结构'),{target:{value:'legacy'}});expect(frozen.requestLayout).toBe('compact-v1');
++ fireEvent.click(screen.getByRole('button',{name:'保存草稿'}));await act(async()=>{});expect(vi.mocked(c.saveDraft).mock.calls[1]![0].bundle).not.toHaveProperty('requestLayout');
++});

@@ -1,0 +1,71 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/adaptive/adaptive-teaching-contract.test.ts (4 tests | 1 failed) 231ms
+   × draft and editor explicitly repair the actual symbolic story, reuse and strength errors 60ms
+ ❯ tests/adaptive/adaptive-symbolic-quality.test.ts (18 tests | 1 failed) 887ms
+   × rejects exact fixed-token format examples: 写出编码，格式如：`5,阳,土`。 49ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/adaptive/adaptive-symbolic-quality.test.ts > rejects exact fixed-token format examples: 写出编码，格式如：`5,阳,土`。
+AssertionError: expected { ok: true, value: { …(4) }, …(3) } to match object { ok: false, …(1) }
+(8 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "issues": ArrayContaining [
+-     "answer format example reveals accepted answer",
+-   ],
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ tests/adaptive/adaptive-symbolic-quality.test.ts:33:43
+     31|   ["写出编码，格式如：5,阳,土。", ["5,阳,土"]],
+     32| ])("rejects exact fixed-token format examples: %s", async (prompt, val…
+     33|   expect(await candidate(prompt, values)).toMatchObject({ ok: false, i…
+       |                                           ^
+     34| });
+     35|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/adaptive/adaptive-teaching-contract.test.ts > draft and editor explicitly repair the actual symbolic story, reuse and strength errors
+AssertionError: expected '概念或符号教学须实际写出虚构人物、具体任务和待解决的编码或关系问题，再展开…' to contain 'grounding.userSources中明确标注的旧总结背景'
+
+- Expected
++ Received
+
+- grounding.userSources中明确标注的旧总结背景
++ 概念或符号教学须实际写出虚构人物、具体任务和待解决的编码或关系问题，再展开规则，不能只从定义和清单开始。有previousSummaries时明确承接其中与本槽相关的关键规则并保留来源限定；旧总结是有来源的历史背景，不是当前作答或掌握证据，没有本系统证据时当前掌握仍未知。关系迁移检查必须使用与已解例子及实验不同的未解答的新符号组合及自足情境，不能复用已完整解答的组合，不能只查表抄出标签；题目要求学习者按规则处理新组合并辨别其关系。小实验必须给可执行的操作—观察—对照：指定原组合或条件、只改变哪一项、学习者如何分类或编码、记录哪些变化与不变，并解释观察的边界；不能仅列出全部结果就称实验。分类、符号关系、象意约定与语境判断须区分；不能仅凭阴阳、类别或象征类比推出力量强弱、现实作用或吉凶；若目标确需这些判断，须先给足明确语境前提及适用规则，否则只观察编码或关系变化，明确关系不等于力量。所有短答格式仅用文字或占位说明，不能举任何与accepted相同的真实数字、固定词或编码答案；解释检测不能用裸关键词评分，客观分类题的“不写多余解释”不是要求解释。
++ 仅当当前目标或实际证据涉及数值计算，才对相关部分要求公式、参数单位、数值代入及计算对照；数值规则按实际涉及的表达式与过程适用，金融计息要求不扩展到无关目标。概念或符号目标按具体故事问题、关系/结构表、逐步完整分类或编码例子、改变符号、顺序或情境且有可观察结果的可执行小实验、独立迁移检测与小结展开；不为凑格式添加金融公式、单位或个人预测。
++ activity.id必须逐字等于fixedEnvelope.activityId，不能添加后缀；每个fixedEnvelope.requiredSectionHeadings都以完全相同文字出现在heading.text中，不能换成近义标题。所有blockId、bindingId、question.id都以前面的idPrefix开头，避免跨Activity重名；引用同步使用完整ID。coveredGoals逐字复制slot.requiredCoverage，禁止替换为goal。输出前自检所有公共字段与题型必填字段齐备；数组用方括号，对象用花括号，所有字符串依法JSON转义，不增加额外字段。
++ 逐条落实冻结slot.goal、slot.requiredCoverage及当前范围内契约purpose和expectedEvidence的具体要求；expectedEvidence指定的能力和结果量须用实际检查题检测，新案例独立计算不能被另一结果量计算或方法识别替代，遵守允许题型且不在正文提前解答；目标明确指定的期限、参数或逐步过程必须在正文实际展开，不能用另一参数的实验替代，purpose和teachingSummary声明不算覆盖。coveredGoals仍只逐字复制slot.requiredCoverage，不增改输出标签。
++ 涉及数值计算的部分，先具体情境和直觉并简短列明必要假设，再公式、参数表、完整数值代入与中间结果、含义解释，再迁移检查与小结。涉及金融现金流等价比较时说明同风险且可兑现；现值小于未来名义金额的结论仅限给定正利率，不说未来的钱永远或必然更不值钱。用本活动实际出现的边界或相等案例反查题干前提和总结，严格比较条件须明示，不只核正确选项。实际数值参数表明确符号、含义、本例值和适用单位；涉及百分比时必须明确百分比转小数；涉及计息时明确N为多少个计息期间，利率和期间口径一致。
++ 以下数值核验仅对实际涉及的表达式与过程适用：有正反向换算时，每个方向都将公式中的符号完整替换为示例数值，展示运算与结果再解释含义，不能仅用余额/利息表代替公式代入；有逐期过程时，列开始值、本期变化、期末值，并用数值对比解释常见错误。输出前逐项复算每个等号，包括讨论错误方法的算式；按实际运算顺序代入并独立展开括号分配，括号外乘数必须作用于全部项，不漏常数项。指数、整个括号相乘及只把某项乘系数不可互换；已有必要错误方法说明须写实际替换后的完整表达式，文字与其语法作用范围一致，无须新增额外错法例；单利本金只能加一次，每期利息按期数累计；差额分解项的总和必须等于差额，不确定多层分解就用已展示逐期结果相减，不编造额外解释；每个来源量明确产生期、进入后续输入期及贡献结果期，并与正文、callout、表和summary的同一时间轴交叉一致。公式含指数时，在正文明确指数表示连续乘同一因子若干次，并用当前例题展开重复乘积；不要把指数当乘以期数。
++ 数值目标的契约范围包含参数变化实验时，正文必须实际给一个小实验：改变一个参数、展示可执行计算或逐期结果，并明确对照原参数解释观察到的变化；逐步区分改变的参数、当期结果量与后续输入，不能把一个参数变化声称为每期输入或基数都变化，未变的输入明确保留，后续变化由此前过程推导。不能以迁移检查题替代参数变化观察实验，实验仍不可提前解答检查点同组参数。概念或符号目标的小实验改变符号、顺序或情境，展示可执行的分类/编码步骤和关系观察，对照原例解释改变与不变之处；不得以迁移题替代实验，也不能解答检查点同一情境。
++ 数值检查点不得使用已完整解答示例的同一组数值；另选一组未解答参数做独立迁移。不要在正文、表格、小结或提示提前给检查点最终答案。计算能力与原因理解需要分别检测。概念或符号检查点另选未解答的符号组合、分类/编码对象或情境，独立检测所要求的操作能力与原因理解，不强制使用数值。
++ 契约允许single-choice时，必做解释题使用single-choice；数值迁移优先使用single-choice，给自足新参数场景、可复算且唯一正确的数值选项、对应真实计算误区的干扰项；同时另测原因理解，不能降为术语记忆。原因single-choice必须只有一个唯一真命题，干扰项是题内明确条件下具体可反证的错误机制，不能复述正确机制后仅加总是/肯定等绝对词造错，也不能借题外假设判错；不能仅因另一个正确陈述不够详细而判错；机制与后果等同一因果链描述可能同时成立，不可互当错误干扰项，含糊但可成立的选项须限定为题干条件下确实错误的含义，再逐项核对语义互斥。数值选项不附完整推导，不加“正确/错误”等答案标签，只给结果与单位。错误选项对应具体误区。每个short-answer都必须显式带aiEnhanceFeedback:false；short-answer仅用于数值或固定词，不把一整段解释文本作为唯一精确匹配答案；数值short-answer的prompt统一明确“只输入数字，不写单位或千分位”及要求的精度，金额单位在情境说明。accepted包含同一正确数值的标准定点小数及可省略末尾零的纯数字写法，所有写法必须与prompt一致；不要要求写单位却只接受部分单位格式。数值答题格式仅用文字说明，不举任何数值示例，避免格式示例泄露检查点答案。
++ 公式每块只放一个合法LaTeX表达式，不在latex字段夹字面反斜杠n；普通段落、表格和反馈用可读算式，不夹LaTeX命令。
++ 有先错后对证据：准确引用实际选项或作答，用正确对比修复再推进新目标；仅实际数值错误要求正确计算对照，概念错误用规则与关系对照，不凭空增加数值错例；数值错答及通用反馈不能证明使用了某运算，明示运算时也须复算与选值一致才归因，反馈仅是检查提示；不能只说你已掌握或重复题目。全部答对路径简短承接已证明能力，但完整展开新目标。阅读和一次改对不等于长期掌握。
++ teachingSummary保留实际教过的内容：数值部分保留参数、关键数值过程，概念部分保留分类/编码步骤、关系与实验观察；均保留术语和实际误区，因果来源期与结果期须和正文及逐期表同一时间轴一致，供后续衔接；不要只复述标题，不擅自声称学习者已经掌握。
+
+ ❯ tests/adaptive/adaptive-teaching-contract.test.ts:89:21
+     87|       "不能仅凭阴阳、类别或象征类比推出力量强弱",
+     88|       "所有短答格式仅用文字或占位说明",
+     89|     ]) expect(text).toContain(requirement);
+       |                     ^
+     90|   }
+     91|   expect(JSON.parse(request.user).previousSummaries).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 20 passed (22)
+   Start at  04:02:32
+   Duration  1.26s (transform 267ms, setup 0ms, import 481ms, tests 1.12s, environment 0ms)
+

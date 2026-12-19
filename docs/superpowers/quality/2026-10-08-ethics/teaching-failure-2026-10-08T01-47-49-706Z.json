@@ -1,0 +1,10 @@
+{
+  "label": "B · 增加教学展开要求",
+  "model": "dots3-note-prev",
+  "generatedAt": "2026-10-08T01:47:49.706Z",
+  "elapsedMs": 59369,
+  "systemHash": "a1c800dc09c0775b192cd8a8f6af7b1bc68e341a719d0a2c7ed08f0f654f836d",
+  "userHash": "1958a3276dc7c52b4312fc26317609fbb5c01ab0afa261bf6f5972cdbb0e3c27",
+  "failure": "INVALID_RESPONSE",
+  "failureDetail": "no-safe-detail"
+}

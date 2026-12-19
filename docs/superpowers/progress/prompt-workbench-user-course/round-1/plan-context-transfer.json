@@ -1,0 +1,832 @@
+{
+  "flowId": "flow-624c3d78-5fe3-4018-bb43-e5f150a688ac",
+  "stepId": "flow-624c3d78-5fe3-4018-bb43-e5f150a688ac-step-008",
+  "record": {
+    "stepId": "flow-624c3d78-5fe3-4018-bb43-e5f150a688ac-step-008",
+    "templateStepId": "plan-context-transfer",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "plan-context-transfer",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-10T22:46:25.920Z",
+    "finishedAt": "2026-10-10T22:46:25.926Z",
+    "durationMilliseconds": 6,
+    "callStarted": null,
+    "inputHash": "9986f0270d2ec96ec49c3f37cb7996762a5a0a41708a0dc1fd6229e703786fa9",
+    "outputHash": "c07dba6e89035803efabf95da0ba68d9b71fb41018a3e832745244198db2f123",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "seedHistory": {
+      "previousSummaries": [],
+      "history": []
+    },
+    "seedHistorySource": "empty",
+    "outline": {
+      "title": "从零学会制作清晰工作汇报",
+      "description": "本课程面向职场初学者，循序渐进地教授工作汇报的设计与制作。从基础认知开始，依次学习结构搭建、内容填充、视觉优化，最后通过实战演练综合应用。课程注重实践练习与即时反馈，帮助学习者独立制作结构清晰、重点突出的工作汇报。",
+      "teachingNorms": {
+        "languageStyle": "清晰专业，注重实例与练习，鼓励学习者主动尝试",
+        "learningDesign": {
+          "courseMode": "skill-training",
+          "learnerLevel": "beginner",
+          "competencyGoal": "能够独立制作结构清晰、重点突出的工作汇报",
+          "competencyVerbs": [
+            "制作",
+            "组织",
+            "表达",
+            "呈现"
+          ],
+          "progression": [
+            {
+              "stage": "基础认知",
+              "purpose": "理解汇报核心要素与常见误区",
+              "expectedEvidence": [
+                "能识别汇报结构",
+                "能列举汇报要素"
+              ]
+            },
+            {
+              "stage": "结构搭建",
+              "purpose": "学习搭建逻辑框架",
+              "expectedEvidence": [
+                "能列出汇报大纲",
+                "能划分内容层级"
+              ]
+            },
+            {
+              "stage": "内容填充",
+              "purpose": "学会提炼和组织信息",
+              "expectedEvidence": [
+                "能撰写汇报初稿",
+                "能突出重点数据"
+              ]
+            },
+            {
+              "stage": "视觉优化",
+              "purpose": "提升视觉呈现效果",
+              "expectedEvidence": [
+                "能设计简洁幻灯片",
+                "能优化图文排版"
+              ]
+            },
+            {
+              "stage": "实战演练",
+              "purpose": "综合应用与反馈迭代",
+              "expectedEvidence": [
+                "能完成完整汇报",
+                "能根据反馈修改"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "工作汇报设计",
+            "rationale": "以汇报制作为核心单元，覆盖结构、内容、视觉三维度",
+            "expectedScope": "涵盖结构搭建、信息提炼、视觉设计全流程"
+          },
+          "assessment": {
+            "purpose": "检验汇报制作能力与学习效果",
+            "formats": [
+              "single-choice",
+              "multiple-choice",
+              "short-answer",
+              "self-check"
+            ],
+            "relationshipPattern": "形成性评估",
+            "feedbackMode": "即时反馈"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "汇报结构",
+              "核心要素",
+              "案例分析"
+            ],
+            "optionalSections": [
+              "高级技巧",
+              "工具推荐"
+            ],
+            "excludedSections": [
+              "无关内容"
+            ],
+            "loadRules": [
+              {
+                "metric": "内容长度",
+                "target": "适中",
+                "maximum": 5000,
+                "unit": "字"
+              }
+            ]
+          },
+          "grounding": {
+            "userSources": [
+              "用户输入"
+            ],
+            "authorityBoundary": "职场通用技能",
+            "freshnessRequirement": "无特殊要求"
+          },
+          "interactionPolicy": {
+            "pacing": "循序渐进",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "完成前一阶段后解锁下一阶段"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "完成所有练习"
+            ],
+            "masteryEvidence": [
+              "能独立制作合格汇报"
+            ],
+            "reviewTrigger": "评估未通过",
+            "promotionRule": "掌握证据达标后晋升"
+          }
+        },
+        "interactionRules": [
+          "学习节奏循序渐进，完成前一阶段后解锁下一阶段",
+          "鼓励先尝试练习，再查看反馈",
+          "每个阶段内容长度适中，不超过5000字",
+          "评估采用形成性评估，提供即时反馈",
+          "评估格式包括单选、多选、简答、自我检查"
+        ],
+        "requiredContentSections": [
+          "汇报结构",
+          "核心要素",
+          "案例分析"
+        ]
+      },
+      "versionBlueprints": [
+        {
+          "id": "v1",
+          "title": "基础认知",
+          "introduction": "了解工作汇报的核心要素和常见误区，建立正确汇报观念。",
+          "learningGoal": "能识别汇报结构，能列举汇报要素",
+          "scope": "汇报的基本概念、核心要素、常见结构类型、常见误区",
+          "estimatedStudyTime": "1-2 小时",
+          "boundaries": {
+            "professional": [
+              "职场通用技能"
+            ],
+            "safety": [
+              "无敏感内容"
+            ],
+            "copyright": [
+              "仅供学习使用"
+            ]
+          }
+        },
+        {
+          "id": "v2",
+          "title": "结构搭建",
+          "introduction": "学习搭建逻辑框架，掌握汇报大纲的构建方法。",
+          "learningGoal": "能列出汇报大纲，能划分内容层级",
+          "scope": "汇报结构设计、大纲构建、内容层级划分",
+          "estimatedStudyTime": "2-3 小时",
+          "boundaries": {
+            "professional": [
+              "职场通用技能"
+            ],
+            "safety": [
+              "无敏感内容"
+            ],
+            "copyright": [
+              "仅供学习使用"
+            ]
+          }
+        },
+        {
+          "id": "v3",
+          "title": "内容填充",
+          "introduction": "学习提炼和组织信息，突出重点数据和成果。",
+          "learningGoal": "能撰写汇报初稿，能突出重点数据",
+          "scope": "信息提炼、初稿撰写、重点突出技巧",
+          "estimatedStudyTime": "2-3 小时",
+          "boundaries": {
+            "professional": [
+              "职场通用技能"
+            ],
+            "safety": [
+              "无敏感内容"
+            ],
+            "copyright": [
+              "仅供学习使用"
+            ]
+          }
+        },
+        {
+          "id": "v4",
+          "title": "视觉优化",
+          "introduction": "提升视觉呈现效果，学习简洁幻灯片设计和图文排版。",
+          "learningGoal": "能设计简洁幻灯片，能优化图文排版",
+          "scope": "幻灯片设计原则、图文排版、视觉优化技巧",
+          "estimatedStudyTime": "2-3 小时",
+          "boundaries": {
+            "professional": [
+              "职场通用技能"
+            ],
+            "safety": [
+              "无敏感内容"
+            ],
+            "copyright": [
+              "仅供学习使用"
+            ]
+          }
+        },
+        {
+          "id": "v5",
+          "title": "实战演练",
+          "introduction": "综合应用所学，完成完整汇报并根据反馈迭代修改。",
+          "learningGoal": "能完成完整汇报，能根据反馈修改",
+          "scope": "综合练习、反馈与修改、完整汇报制作",
+          "estimatedStudyTime": "3-4 小时",
+          "boundaries": {
+            "professional": [
+              "职场通用技能"
+            ],
+            "safety": [
+              "无敏感内容"
+            ],
+            "copyright": [
+              "仅供学习使用"
+            ]
+          }
+        }
+      ]
+    },
+    "blueprint": {
+      "id": "v1",
+      "title": "基础认知",
+      "introduction": "了解工作汇报的核心要素和常见误区，建立正确汇报观念。",
+      "learningGoal": "能识别汇报结构，能列举汇报要素",
+      "scope": "汇报的基本概念、核心要素、常见结构类型、常见误区",
+      "estimatedStudyTime": "1-2 小时",
+      "boundaries": {
+        "professional": [
+          "职场通用技能"
+        ],
+        "safety": [
+          "无敏感内容"
+        ],
+        "copyright": [
+          "仅供学习使用"
+        ]
+      }
+    }
+  },
+  "output": {
+    "templateStepId": "plan-context-transfer",
+    "status": "computed",
+    "input": {
+      "seedHistory": {
+        "previousSummaries": [],
+        "history": []
+      },
+      "seedHistorySource": "empty",
+      "outline": {
+        "title": "从零学会制作清晰工作汇报",
+        "description": "本课程面向职场初学者，循序渐进地教授工作汇报的设计与制作。从基础认知开始，依次学习结构搭建、内容填充、视觉优化，最后通过实战演练综合应用。课程注重实践练习与即时反馈，帮助学习者独立制作结构清晰、重点突出的工作汇报。",
+        "teachingNorms": {
+          "languageStyle": "清晰专业，注重实例与练习，鼓励学习者主动尝试",
+          "learningDesign": {
+            "courseMode": "skill-training",
+            "learnerLevel": "beginner",
+            "competencyGoal": "能够独立制作结构清晰、重点突出的工作汇报",
+            "competencyVerbs": [
+              "制作",
+              "组织",
+              "表达",
+              "呈现"
+            ],
+            "progression": [
+              {
+                "stage": "基础认知",
+                "purpose": "理解汇报核心要素与常见误区",
+                "expectedEvidence": [
+                  "能识别汇报结构",
+                  "能列举汇报要素"
+                ]
+              },
+              {
+                "stage": "结构搭建",
+                "purpose": "学习搭建逻辑框架",
+                "expectedEvidence": [
+                  "能列出汇报大纲",
+                  "能划分内容层级"
+                ]
+              },
+              {
+                "stage": "内容填充",
+                "purpose": "学会提炼和组织信息",
+                "expectedEvidence": [
+                  "能撰写汇报初稿",
+                  "能突出重点数据"
+                ]
+              },
+              {
+                "stage": "视觉优化",
+                "purpose": "提升视觉呈现效果",
+                "expectedEvidence": [
+                  "能设计简洁幻灯片",
+                  "能优化图文排版"
+                ]
+              },
+              {
+                "stage": "实战演练",
+                "purpose": "综合应用与反馈迭代",
+                "expectedEvidence": [
+                  "能完成完整汇报",
+                  "能根据反馈修改"
+                ]
+              }
+            ],
+            "learningUnit": {
+              "label": "工作汇报设计",
+              "rationale": "以汇报制作为核心单元，覆盖结构、内容、视觉三维度",
+              "expectedScope": "涵盖结构搭建、信息提炼、视觉设计全流程"
+            },
+            "assessment": {
+              "purpose": "检验汇报制作能力与学习效果",
+              "formats": [
+                "single-choice",
+                "multiple-choice",
+                "short-answer",
+                "self-check"
+              ],
+              "relationshipPattern": "形成性评估",
+              "feedbackMode": "即时反馈"
+            },
+            "contentPolicy": {
+              "requiredSections": [
+                "汇报结构",
+                "核心要素",
+                "案例分析"
+              ],
+              "optionalSections": [
+                "高级技巧",
+                "工具推荐"
+              ],
+              "excludedSections": [
+                "无关内容"
+              ],
+              "loadRules": [
+                {
+                  "metric": "内容长度",
+                  "target": "适中",
+                  "maximum": 5000,
+                  "unit": "字"
+                }
+              ]
+            },
+            "grounding": {
+              "userSources": [
+                "用户输入"
+              ],
+              "authorityBoundary": "职场通用技能",
+              "freshnessRequirement": "无特殊要求"
+            },
+            "interactionPolicy": {
+              "pacing": "循序渐进",
+              "attemptBeforeFeedback": true,
+              "progressionRule": "完成前一阶段后解锁下一阶段"
+            },
+            "masteryPolicy": {
+              "completionEvidence": [
+                "完成所有练习"
+              ],
+              "masteryEvidence": [
+                "能独立制作合格汇报"
+              ],
+              "reviewTrigger": "评估未通过",
+              "promotionRule": "掌握证据达标后晋升"
+            }
+          },
+          "interactionRules": [
+            "学习节奏循序渐进，完成前一阶段后解锁下一阶段",
+            "鼓励先尝试练习，再查看反馈",
+            "每个阶段内容长度适中，不超过5000字",
+            "评估采用形成性评估，提供即时反馈",
+            "评估格式包括单选、多选、简答、自我检查"
+          ],
+          "requiredContentSections": [
+            "汇报结构",
+            "核心要素",
+            "案例分析"
+          ]
+        },
+        "versionBlueprints": [
+          {
+            "id": "v1",
+            "title": "基础认知",
+            "introduction": "了解工作汇报的核心要素和常见误区，建立正确汇报观念。",
+            "learningGoal": "能识别汇报结构，能列举汇报要素",
+            "scope": "汇报的基本概念、核心要素、常见结构类型、常见误区",
+            "estimatedStudyTime": "1-2 小时",
+            "boundaries": {
+              "professional": [
+                "职场通用技能"
+              ],
+              "safety": [
+                "无敏感内容"
+              ],
+              "copyright": [
+                "仅供学习使用"
+              ]
+            }
+          },
+          {
+            "id": "v2",
+            "title": "结构搭建",
+            "introduction": "学习搭建逻辑框架，掌握汇报大纲的构建方法。",
+            "learningGoal": "能列出汇报大纲，能划分内容层级",
+            "scope": "汇报结构设计、大纲构建、内容层级划分",
+            "estimatedStudyTime": "2-3 小时",
+            "boundaries": {
+              "professional": [
+                "职场通用技能"
+              ],
+              "safety": [
+                "无敏感内容"
+              ],
+              "copyright": [
+                "仅供学习使用"
+              ]
+            }
+          },
+          {
+            "id": "v3",
+            "title": "内容填充",
+            "introduction": "学习提炼和组织信息，突出重点数据和成果。",
+            "learningGoal": "能撰写汇报初稿，能突出重点数据",
+            "scope": "信息提炼、初稿撰写、重点突出技巧",
+            "estimatedStudyTime": "2-3 小时",
+            "boundaries": {
+              "professional": [
+                "职场通用技能"
+              ],
+              "safety": [
+                "无敏感内容"
+              ],
+              "copyright": [
+                "仅供学习使用"
+              ]
+            }
+          },
+          {
+            "id": "v4",
+            "title": "视觉优化",
+            "introduction": "提升视觉呈现效果，学习简洁幻灯片设计和图文排版。",
+            "learningGoal": "能设计简洁幻灯片，能优化图文排版",
+            "scope": "幻灯片设计原则、图文排版、视觉优化技巧",
+            "estimatedStudyTime": "2-3 小时",
+            "boundaries": {
+              "professional": [
+                "职场通用技能"
+              ],
+              "safety": [
+                "无敏感内容"
+              ],
+              "copyright": [
+                "仅供学习使用"
+              ]
+            }
+          },
+          {
+            "id": "v5",
+            "title": "实战演练",
+            "introduction": "综合应用所学，完成完整汇报并根据反馈迭代修改。",
+            "learningGoal": "能完成完整汇报，能根据反馈修改",
+            "scope": "综合练习、反馈与修改、完整汇报制作",
+            "estimatedStudyTime": "3-4 小时",
+            "boundaries": {
+              "professional": [
+                "职场通用技能"
+              ],
+              "safety": [
+                "无敏感内容"
+              ],
+              "copyright": [
+                "仅供学习使用"
+              ]
+            }
+          }
+        ]
+      },
+      "blueprint": {
+        "id": "v1",
+        "title": "基础认知",
+        "introduction": "了解工作汇报的核心要素和常见误区，建立正确汇报观念。",
+        "learningGoal": "能识别汇报结构，能列举汇报要素",
+        "scope": "汇报的基本概念、核心要素、常见结构类型、常见误区",
+        "estimatedStudyTime": "1-2 小时",
+        "boundaries": {
+          "professional": [
+            "职场通用技能"
+          ],
+          "safety": [
+            "无敏感内容"
+          ],
+          "copyright": [
+            "仅供学习使用"
+          ]
+        }
+      }
+    },
+    "output": {
+      "previousSummaries": []
+    },
+    "inputHash": "9986f0270d2ec96ec49c3f37cb7996762a5a0a41708a0dc1fd6229e703786fa9",
+    "outputHash": "568eb06e28e757e2e3a11338e14f390bb03b07fd12bbca79c301c4fa6427d884",
+    "changes": [
+      {
+        "target": "previousSummaries",
+        "source": "empty-summaries",
+        "pointer": "",
+        "value": [],
+        "valueHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ],
+    "requiredSources": [],
+    "warnings": [],
+    "context": {
+      "identity": {
+        "courseId": "flow-trial",
+        "syllabusRevisionId": "syl-flowtrial",
+        "blueprintId": "v1",
+        "learnerId": "default"
+      },
+      "contractRevisionId": "ctr-flowtrial",
+      "learningDesign": {
+        "courseMode": "skill-training",
+        "learnerLevel": "beginner",
+        "competencyGoal": "能够独立制作结构清晰、重点突出的工作汇报",
+        "competencyVerbs": [
+          "制作",
+          "组织",
+          "表达",
+          "呈现"
+        ],
+        "progression": [
+          {
+            "stage": "基础认知",
+            "purpose": "理解汇报核心要素与常见误区",
+            "expectedEvidence": [
+              "能识别汇报结构",
+              "能列举汇报要素"
+            ]
+          },
+          {
+            "stage": "结构搭建",
+            "purpose": "学习搭建逻辑框架",
+            "expectedEvidence": [
+              "能列出汇报大纲",
+              "能划分内容层级"
+            ]
+          },
+          {
+            "stage": "内容填充",
+            "purpose": "学会提炼和组织信息",
+            "expectedEvidence": [
+              "能撰写汇报初稿",
+              "能突出重点数据"
+            ]
+          },
+          {
+            "stage": "视觉优化",
+            "purpose": "提升视觉呈现效果",
+            "expectedEvidence": [
+              "能设计简洁幻灯片",
+              "能优化图文排版"
+            ]
+          },
+          {
+            "stage": "实战演练",
+            "purpose": "综合应用与反馈迭代",
+            "expectedEvidence": [
+              "能完成完整汇报",
+              "能根据反馈修改"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "工作汇报设计",
+          "rationale": "以汇报制作为核心单元，覆盖结构、内容、视觉三维度",
+          "expectedScope": "涵盖结构搭建、信息提炼、视觉设计全流程"
+        },
+        "assessment": {
+          "purpose": "检验汇报制作能力与学习效果",
+          "formats": [
+            "single-choice",
+            "multiple-choice",
+            "short-answer",
+            "self-check"
+          ],
+          "relationshipPattern": "形成性评估",
+          "feedbackMode": "即时反馈"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "汇报结构",
+            "核心要素",
+            "案例分析"
+          ],
+          "optionalSections": [
+            "高级技巧",
+            "工具推荐"
+          ],
+          "excludedSections": [
+            "无关内容"
+          ],
+          "loadRules": [
+            {
+              "metric": "内容长度",
+              "target": "适中",
+              "maximum": 5000,
+              "unit": "字"
+            }
+          ]
+        },
+        "grounding": {
+          "userSources": [
+            "用户输入"
+          ],
+          "authorityBoundary": "职场通用技能",
+          "freshnessRequirement": "无特殊要求"
+        },
+        "interactionPolicy": {
+          "pacing": "循序渐进",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "完成前一阶段后解锁下一阶段"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "完成所有练习"
+          ],
+          "masteryEvidence": [
+            "能独立制作合格汇报"
+          ],
+          "reviewTrigger": "评估未通过",
+          "promotionRule": "掌握证据达标后晋升"
+        }
+      },
+      "teachingNorms": {
+        "languageStyle": "清晰专业，注重实例与练习，鼓励学习者主动尝试",
+        "learningDesign": {
+          "courseMode": "skill-training",
+          "learnerLevel": "beginner",
+          "competencyGoal": "能够独立制作结构清晰、重点突出的工作汇报",
+          "competencyVerbs": [
+            "制作",
+            "组织",
+            "表达",
+            "呈现"
+          ],
+          "progression": [
+            {
+              "stage": "基础认知",
+              "purpose": "理解汇报核心要素与常见误区",
+              "expectedEvidence": [
+                "能识别汇报结构",
+                "能列举汇报要素"
+              ]
+            },
+            {
+              "stage": "结构搭建",
+              "purpose": "学习搭建逻辑框架",
+              "expectedEvidence": [
+                "能列出汇报大纲",
+                "能划分内容层级"
+              ]
+            },
+            {
+              "stage": "内容填充",
+              "purpose": "学会提炼和组织信息",
+              "expectedEvidence": [
+                "能撰写汇报初稿",
+                "能突出重点数据"
+              ]
+            },
+            {
+              "stage": "视觉优化",
+              "purpose": "提升视觉呈现效果",
+              "expectedEvidence": [
+                "能设计简洁幻灯片",
+                "能优化图文排版"
+              ]
+            },
+            {
+              "stage": "实战演练",
+              "purpose": "综合应用与反馈迭代",
+              "expectedEvidence": [
+                "能完成完整汇报",
+                "能根据反馈修改"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "工作汇报设计",
+            "rationale": "以汇报制作为核心单元，覆盖结构、内容、视觉三维度",
+            "expectedScope": "涵盖结构搭建、信息提炼、视觉设计全流程"
+          },
+          "assessment": {
+            "purpose": "检验汇报制作能力与学习效果",
+            "formats": [
+              "single-choice",
+              "multiple-choice",
+              "short-answer",
+              "self-check"
+            ],
+            "relationshipPattern": "形成性评估",
+            "feedbackMode": "即时反馈"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "汇报结构",
+              "核心要素",
+              "案例分析"
+            ],
+            "optionalSections": [
+              "高级技巧",
+              "工具推荐"
+            ],
+            "excludedSections": [
+              "无关内容"
+            ],
+            "loadRules": [
+              {
+                "metric": "内容长度",
+                "target": "适中",
+                "maximum": 5000,
+                "unit": "字"
+              }
+            ]
+          },
+          "grounding": {
+            "userSources": [
+              "用户输入"
+            ],
+            "authorityBoundary": "职场通用技能",
+            "freshnessRequirement": "无特殊要求"
+          },
+          "interactionPolicy": {
+            "pacing": "循序渐进",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "完成前一阶段后解锁下一阶段"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "完成所有练习"
+            ],
+            "masteryEvidence": [
+              "能独立制作合格汇报"
+            ],
+            "reviewTrigger": "评估未通过",
+            "promotionRule": "掌握证据达标后晋升"
+          }
+        },
+        "interactionRules": [
+          "学习节奏循序渐进，完成前一阶段后解锁下一阶段",
+          "鼓励先尝试练习，再查看反馈",
+          "每个阶段内容长度适中，不超过5000字",
+          "评估采用形成性评估，提供即时反馈",
+          "评估格式包括单选、多选、简答、自我检查"
+        ],
+        "requiredContentSections": [
+          "汇报结构",
+          "核心要素",
+          "案例分析"
+        ]
+      },
+      "blueprint": {
+        "id": "v1",
+        "title": "基础认知",
+        "introduction": "了解工作汇报的核心要素和常见误区，建立正确汇报观念。",
+        "learningGoal": "能识别汇报结构，能列举汇报要素",
+        "scope": "汇报的基本概念、核心要素、常见结构类型、常见误区",
+        "estimatedStudyTime": "1-2 小时",
+        "boundaries": {
+          "professional": [
+            "职场通用技能"
+          ],
+          "safety": [
+            "无敏感内容"
+          ],
+          "copyright": [
+            "仅供学习使用"
+          ]
+        }
+      },
+      "previousSummaries": []
+    }
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "9986f0270d2ec96ec49c3f37cb7996762a5a0a41708a0dc1fd6229e703786fa9",
+  "outputHash": "c07dba6e89035803efabf95da0ba68d9b71fb41018a3e832745244198db2f123",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

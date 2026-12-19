@@ -1,0 +1,42 @@
+{
+  "inspectedAt": "2026-10-11T19:21:22.144Z",
+  "flowId": "flow-296e7ed7-758f-464c-9767-30c0e45ed00c",
+  "courseId": "wcb98d2e1941a6ddf9",
+  "title": "工作台验收 · CFA TVM渐进检查点",
+  "receiptState": "completed",
+  "receiptHashValid": true,
+  "candidatePayloadHashValid": true,
+  "resultMatchesVerified": true,
+  "verified": {
+    "courseId": "wcb98d2e1941a6ddf9",
+    "syllabusRevisionId": "syl-b98d2e1941a6ddf9",
+    "blueprintId": "v2",
+    "runId": "run-462be1ca59074907",
+    "activitySnapshotId": "act-snap-915d4c081ce6e9d7",
+    "courseUrl": "/learn/courses/wcb98d2e1941a6ddf9"
+  },
+  "presence": [
+    {
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\syllabus\\wcb98d2e1941a6ddf9",
+      "exists": true,
+      "isDirectory": true,
+      "modifiedAt": "2026-10-11T19:14:31.174Z"
+    },
+    {
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\wcb98d2e1941a6ddf9",
+      "exists": true,
+      "isDirectory": true,
+      "modifiedAt": "2026-10-11T19:13:29.481Z"
+    },
+    {
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\prompt-workbench\\candidates\\staging\\b98d2e1941a6ddf9394e1cba245cebd1486cc6803a8fec101a43eb80f23eba29\\syllabus\\wcb98d2e1941a6ddf9",
+      "exists": false
+    },
+    {
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\prompt-workbench\\candidates\\staging\\b98d2e1941a6ddf9394e1cba245cebd1486cc6803a8fec101a43eb80f23eba29\\adaptive\\wcb98d2e1941a6ddf9",
+      "exists": false
+    }
+  ],
+  "receiptBytesUnchangedDuringInspection": true,
+  "action": "read-only receipt + readPublished verification; no publish/resume/recovery/write on runtime"
+}

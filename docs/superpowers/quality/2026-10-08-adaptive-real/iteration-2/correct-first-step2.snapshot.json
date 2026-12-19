@@ -1,0 +1,282 @@
+{
+  "activitySnapshotId": "act-snap-de7cb4df35b14f5e",
+  "identity": {
+    "courseId": "c861919d9a76e1a31",
+    "syllabusRevisionId": "syl-14e68b32660146b6",
+    "blueprintId": "v2",
+    "learnerId": "default"
+  },
+  "runId": "run-90095d2df27841aa",
+  "planId": "plan-a02d471682e3496c",
+  "slotId": "slot-compound",
+  "activity": {
+    "id": "slot-compound",
+    "title": "复利与单利比较",
+    "kind": "teaching",
+    "purpose": "理解复利效应，计算两年复利终值，解释复利与单利差额来源",
+    "contentBlocks": [
+      {
+        "type": "heading",
+        "blockId": "slot-compound-block-title",
+        "level": 1,
+        "text": "复利与单利比较"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-compound-block-intro",
+        "paragraphs": [
+          "想象你手头有 100 元，可以存入银行，年利率 5%。如果存两年，银行给你两种计息方式：一种是复利，每年把上一年的本息一起再计息；另一种是单利，只按原始本金计息。两年后你能拿回多少钱？两者差额来自哪里？"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-compound-block-concept",
+        "level": 2,
+        "text": "概念讲解"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-compound-block-def",
+        "paragraphs": [
+          "复利（Compound Interest）是指每期利息加入本金，下一期的利息基于新的本金计算，俗称“利滚利”。单利（Simple Interest）则始终以原始本金为基数，各期利息不滚入本金。"
+        ]
+      },
+      {
+        "type": "formula",
+        "blockId": "slot-compound-block-formula-compound",
+        "latex": "FV = PV \\times (1 + r)^N"
+      },
+      {
+        "type": "formula",
+        "blockId": "slot-compound-block-formula-simple",
+        "latex": "FV = PV \\times (1 + N \\times r)"
+      },
+      {
+        "type": "table",
+        "blockId": "slot-compound-block-paramtable",
+        "headers": [
+          "符号",
+          "含义",
+          "本例值",
+          "单位"
+        ],
+        "rows": [
+          [
+            "PV",
+            "本金",
+            "100",
+            "元"
+          ],
+          [
+            "r",
+            "年利率",
+            "5%",
+            "无单位"
+          ],
+          [
+            "N",
+            "期数",
+            "2",
+            "年"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-compound-block-example",
+        "level": 2,
+        "text": "示例"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-compound-block-example-steps",
+        "paragraphs": [
+          "我们以 100 元、5%、两年为例，逐步计算。"
+        ]
+      },
+      {
+        "type": "list",
+        "blockId": "slot-compound-block-example-list",
+        "ordered": true,
+        "items": [
+          "第一年：利息 = 100 × 5% = 5 元，年末余额 = 100 + 5 = 105 元。",
+          "第二年（复利）：利息 = 105 × 5% = 5.25 元，年末余额 = 105 + 5.25 = 110.25 元。",
+          "第二年（单利）：利息 = 100 × 5% = 5 元，年末余额 = 100 + 5 + 5 = 110 元。"
+        ]
+      },
+      {
+        "type": "callout",
+        "blockId": "slot-compound-block-diff",
+        "tone": "info",
+        "text": "复利比单利多出的 0.25 元，正是第二年利息 5.25 元与单利利息 5 元之间的差额，它来源于第一年利息 5 元在第二年也产生了利息（5 × 5% = 0.25），即“利息上的利息”。"
+      },
+      {
+        "type": "table",
+        "blockId": "slot-compound-block-steptable",
+        "headers": [
+          "年份",
+          "期初余额",
+          "复利利息",
+          "复利期末",
+          "单利利息",
+          "单利期末"
+        ],
+        "rows": [
+          [
+            "1",
+            "100.00",
+            "5.00",
+            "105.00",
+            "5.00",
+            "105.00"
+          ],
+          [
+            "2",
+            "105.00",
+            "5.25",
+            "110.25",
+            "5.00",
+            "110.00"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-compound-block-experiment",
+        "level": 2,
+        "text": "第三期小实验"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-compound-block-experiment-text",
+        "paragraphs": [
+          "如果存三年，复利终值为 100 × (1.05)^3 = 115.7625 元，单利终值为 100 × (1 + 3 × 0.05) = 115 元，差额扩大到 0.7625 元，说明复利效应随期数增加而放大。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-compound-block-transfer",
+        "level": 2,
+        "text": "迁移练习"
+      },
+      {
+        "type": "callout",
+        "blockId": "slot-compound-block-transfer-prompt",
+        "tone": "tip",
+        "text": "请思考：若本金为 2,000 元，年利率 3%，两年后复利终值是多少？注意，不要参考前面例题的数值，独立计算。"
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-compound-block-summary",
+        "level": 2,
+        "text": "小结"
+      },
+      {
+        "type": "list",
+        "blockId": "slot-compound-block-summary-list",
+        "ordered": false,
+        "items": [
+          "复利每期利息计入本金，单利始终以原始本金为基数。",
+          "两年复利终值 110.25 元，单利 110 元，差额 0.25 元来自利息上的利息。",
+          "复利效应随期数增加而放大，三年差额扩大到 0.7625 元。",
+          "熟练掌握公式，能独立计算不同参数下的终值。"
+        ]
+      }
+    ],
+    "questionBindings": [
+      {
+        "bindingId": "slot-compound-binding-concept",
+        "questionId": "slot-compound-q-concept",
+        "placement": {
+          "anchorBlockId": "slot-compound-block-diff"
+        },
+        "required": true,
+        "order": 0
+      },
+      {
+        "bindingId": "slot-compound-binding-calc",
+        "questionId": "slot-compound-q-calc",
+        "placement": "activity-end",
+        "required": true,
+        "order": 1
+      }
+    ],
+    "completionRule": {
+      "type": "required-questions-correct"
+    }
+  },
+  "questions": [
+    {
+      "type": "single-choice",
+      "id": "slot-compound-q-concept",
+      "prompt": "关于复利与单利两年后的差额来源，以下哪项解释最准确？",
+      "feedback": {
+        "correct": "正确！差额 0.25 元正是利息上的利息，即第一年利息 5 元在第二年按 5% 再计息产生的。",
+        "incorrect": "请回顾复利与单利的计息方式：复利每期利息加入本金，单利始终以原始本金为基数。差额来自利息上的利息。"
+      },
+      "knowledgePointIds": [
+        "compound-interest-difference"
+      ],
+      "reviewable": true,
+      "choices": [
+        {
+          "id": "choice-a",
+          "text": "差额是因为银行对复利账户额外奖励 0.25 元。"
+        },
+        {
+          "id": "choice-b",
+          "text": "差额来源于第二年利息是基于第一年本息和计算的，第一年利息在第二年也产生了利息，即“利息上的利息”。"
+        },
+        {
+          "id": "choice-c",
+          "text": "差额是因为复利公式中有指数，指数让数值变大。"
+        },
+        {
+          "id": "choice-d",
+          "text": "差额是因为单利计算时忽略了利率。"
+        }
+      ],
+      "correctChoiceId": "choice-b"
+    },
+    {
+      "type": "short-answer",
+      "id": "slot-compound-q-calc",
+      "prompt": "投资 2,000 元，年利率 3%，按复利计算，两年后的终值是多少？请保留两位小数，单位为元。",
+      "feedback": {
+        "correct": "正确！计算过程：FV = 2000 × (1 + 0.03)^2 = 2000 × 1.0609 = 2121.80 元。",
+        "incorrect": "请检查计算：先计算 (1+0.03)^2 = 1.0609，再乘以本金 2000。注意利率要转换为小数。"
+      },
+      "knowledgePointIds": [
+        "compound-fv-calc"
+      ],
+      "reviewable": true,
+      "accepted": {
+        "normalize": "trim",
+        "values": [
+          "2121.80",
+          "2121.8",
+          "2121.80元",
+          "2121.8元"
+        ]
+      },
+      "aiEnhanceFeedback": false
+    }
+  ],
+  "coveredGoals": [
+    "能把不同时间点的现金流换算到同一时点，计算单笔现金流现值和未来值，并解释两年复利与单利的差额来源。",
+    "独立用全新数值计算两年FV并选择正确解释单复利差额来源"
+  ],
+  "teachingSummary": "在本活动中，我们学习了复利与单利的区别。以本金 100 元、年利率 5%、两年期为例，计算得到复利终值 110.25 元，单利终值 110 元，差额 0.25 元来源于利息上的利息。通过第三期实验看到复利效应随期数放大。我们强调了复利公式中指数的含义，并通过迁移练习（本金 2000 元、利率 3%）检验独立计算能力。常见误区包括认为差额来自银行奖励或单纯因为公式中有指数。",
+  "provenance": {
+    "jobId": "adapt-job-a21ae050ccf1426d",
+    "inputHash": "a3667eb5c99b24f49d7b310274c9b8e182e86b47c9459f7a0abed5b6d6ddc968",
+    "strategy": "adaptive-injected-v1",
+    "generatedAt": "2026-10-08T11:39:34.342Z",
+    "validation": {
+      "gateVersion": "adaptive-activity-v1",
+      "structural": "passed",
+      "semantic": "not-run",
+      "checkedAt": "2026-10-08T11:39:34.342Z"
+    }
+  }
+}

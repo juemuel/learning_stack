@@ -1,0 +1,69 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - paragraph: Learning Studio
+  - navigation "工作区切换":
+    - link "学习":
+      - /url: /learn/courses
+    - link "制作":
+      - /url: /author/courses
+- navigation "工作区导航":
+  - paragraph: 学习
+  - link "课程":
+    - /url: /learn/courses
+  - paragraph: 制作
+  - link "课程库":
+    - /url: /author/courses
+  - link "用 AI 创建课程":
+    - /url: /author/syllabus/new
+  - link "AI 提示词":
+    - /url: /author/prompts
+- main:
+  - link "返回创作工作台":
+    - /url: /author/prompts?flowId=flow-d06a3e11-de9f-4fdb-beb7-ddf7469418de
+  - link "← 返回课程列表":
+    - /url: /learn/courses
+  - heading "工作台学习预览验收 · 阴阳入门" [level=1]
+  - paragraph:
+    - generic: 共 12 个版本 · 已完成 0 个 · 已生成 1 个
+  - region "版本路线":
+    - heading "版本路线" [level=2]
+    - paragraph: 版本按顺序解锁；逐 Activity 学习在进入版本后生成当前活动，完成检查点后携带作答信息生成下一步。
+    - list:
+      - generic: v1
+      - link "阴阳五行：先看关系，不急背结论":
+        - /url: /learn/courses/wce0997457ad5d66cf/versions/v1
+      - generic: 已生成 · 可学习
+      - generic: v2
+      - generic: 天干地支：时间、方位与符号系统
+      - generic: 完成 v1 后解锁
+      - generic: v3
+      - generic: 四柱八字入门：一张命盘如何组成
+      - generic: 完成 v2 后解锁
+      - generic: v4
+      - generic: 十神、藏干与神煞：关系语言
+      - generic: 完成 v3 后解锁
+      - generic: v5
+      - generic: 日主旺衰与用神：分析框架初成
+      - generic: 完成 v4 后解锁
+      - generic: v6
+      - generic: 格局与案例：从零散信息到命局叙事
+      - generic: 完成 v5 后解锁
+      - generic: v7
+      - generic: 大运流年：时间中的互动
+      - generic: 完成 v6 后解锁
+      - generic: v8
+      - generic: 风水基础：环境、动线与心理感受
+      - generic: 完成 v7 后解锁
+      - generic: v9
+      - generic: 风水流派与现代空间：八宅、玄空与思辨
+      - generic: 完成 v8 后解锁
+      - generic: v10
+      - generic: 八卦与易经占卜入门：象征性决策工具
+      - generic: 完成 v9 后解锁
+      - generic: v11
+      - generic: AI 辅助学习工作流：记忆、排盘、案例库
+      - generic: 完成 v10 后解锁
+      - generic: v12
+      - generic: 综合实战与伦理边界：案例库成型
+      - generic: 完成 v11 后解锁

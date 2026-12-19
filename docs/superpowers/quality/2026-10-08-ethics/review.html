@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>首轮质量对照 · 证据与下一步</title><style>body{font:16px/1.8 "Segoe UI","Microsoft YaHei",sans-serif;color:#203548;background:#f4f6f9;margin:0}main{max-width:950px;margin:32px auto;padding:28px;background:white;border:1px solid #dce4eb;border-radius:12px}h1{font-size:28px}h2{font-size:21px;margin-top:30px}table{width:100%;border-collapse:collapse}td,th{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid #dce4eb}th{background:#edf4f8}a{color:#236487}code{overflow-wrap:anywhere}aside{padding:16px;background:#fff4dd;border-left:4px solid #b9862d}li{margin-bottom:8px}@media(max-width:650px){main{margin:0;padding:18px;border:0;border-radius:0}table{font-size:14px}td,th{padding:7px}}</style></head><body><main>
+<a href="comparison.html">← 打开教学对照预览</a>
+<h1>首轮质量对照：先确认“教会”的标准</h1>
+<p>日期：2026-10-08。范围：CFA 旧课 Step 1「事实—准则—行动」。本轮是独立试验，不修改生产提示词、内容契约、已有快照或学习进度。</p>
+<aside>状态：A 成功（94.0 秒），10 个块 / 2 道题；B 首次 INVALID_RESPONSE，用户授权补采样后成功（142.2 秒），16 个块 / 2 道题。两组当前均通过结构质量门，但人工评审均未达教学质量标准。B 原始响应已保存。</aside>
+<h2>真实结果：能生成，但教学准确性仍未达标</h2>
+<p>A 在固定小节目标和共同参考资料下已经生成框架表、三步示范与新案例题，比历史宽泛目标样本更聚焦。该观察支持进一步检查输入目标与范围的影响，但历史样本的模型条件不同，不能把改进单独归因于粒度。</p>
+<p>A 的示范行动和短答 accepted 都允许“明确标注为未经证实的信息”作为不使用消息的替代。这是本轮的阻断问题：标注传闻不能替代对重大性与公开性的判断。如果信息属于重大非公开信息，不得据此行动或促使他人行动。该条结论依据 <a href="https://www.cfainstitute.org/standards/professionals/code-ethics-standards/standards-of-practice-ii-a">CFA Institute Standard II(A) 官方说明</a>；对这份输出的评审判断是：它遗漏了使用边界，不能作为合格教材。</p>
+<p>A 的第一道选择题能有效区分“听到一段话”与“这段话为真”；自由文本题虽然能检查三步应用，却仍为可选。因此完成必做题只能证明识别事实，不能证明已掌握整个判断过程。short-answer 的 correct 反馈也偏泛化。</p>
+<p>B 补采样的开场更具体，包含完整示范、错误提醒和三步小结；行动边界比 A 更谨慎。但第一道题引用小王和微信群，而题干前的正文练习是小李和社交媒体；小王的完整情境要到第二道题才出现。题目没有自包含，也没有清楚衔接正文练习。</p>
+<p>B 的短答 accepted.values 是“事实”“准则”“行动”“未公开”“信息披露”“合规”六个词。使用真实生产 judgeAnswer 函数逐一验证，这六个单词全部被判 correct，详见 <a href="grading-evidence.json">判题证据</a>。该题要求完整三步分析，单词不能证明目标能力，因此这是阻断问题。服务在 rule 判对时不调用 AI，aiEnhanceFeedback=true 不能弥补它。该题为可选，不能据此宣称单词答案解锁整版。</p>
+<p>B 仍把文字口诀生成 formula 块，未完全遵循增强要求。更长的输出带来了教学展开，也带来了引用和判定载荷问题。当前结论是“局部展开改善，整体未达标”，不能把块数增加当成质量提升。</p>
+<p>B 第一次失败未保存解析前原文，具体原因仍未知；第二次使用相同提示词成功，只证明此次成功，不证明格式稳定。首次失败记录已保存在 <a href="teaching-failure-2026-10-08T01-47-49-706Z.json">独立失败文件</a>，本次原文见 <a href="teaching-response.txt">原始响应</a>。没有静默替换成手写内容。</p>
+<h2>本轮的比较纪律</h2>
+<ul><li>旧 HTML 是整版学习记录摘要；完整的故事、框架和教练反馈在旧 Markdown。不能把二者当成同一份正文。</li><li>旧记录中的学员回答、个人推导和笔记不进入生成输入；仅提取 Step 1 的公开教学文字。</li><li>现有 CFA 二级基础复习样本和旧一级 Step 1 的目标不同，历史对照只用于发现缺陷，不能给模型排名。</li><li>真正的 A/B 使用同一模型、同一固定目标、同一参考资料、同一 JSON 契约。唯一主动改变的变量是系统提示词中的教学要求；模型随机性未受控，每组仅一次采样。</li><li>排版开关只改变实验页面的展示；它不代表已经修改或验收生产学习页。</li></ul>
+<h2>已经确认的证据</h2>
+<table><thead><tr><th>维度</th><th>旧课公开基准</th><th>历史生成样本</th><th>意义</th></tr></thead><tbody>
+<tr><td>问题引入</td><td>小林准备发布研究报告，同事转述财务部消息。</td><td>先概述伦理、专业能力、决策框架和 GIPS，再问未经核实的内部信息怎么办。</td><td>旧课把学习者放在具体决策中；现有案例缺少判断细节。</td></tr>
+<tr><td>可操作框架</td><td>表格给出“事实／准则／行动”的问题与作用。</td><td>首个 Activity 的 5 个块只有 3 个 heading 和 2 个 prose。</td><td>仅把概念压缩进段落，没有把判断步骤展开。</td></tr>
+<tr><td>讲解与练习一致性</td><td>围绕同一个消息识别事实、可能准则和行动。</td><td>案例涉及内部信息，但 3 道绑定题检查专业能力、GIPS、利益冲突。</td><td>完成题目不能证明学习者学会处理该案例。</td></tr>
+<tr><td>反馈</td><td>原记录有针对学习者表达的教练反馈，本轮不复制个人回答。</td><td>预设反馈解释通用结论，没有针对上述内部消息案例的推理反馈。</td><td>模板反馈与实际学习难点分离。</td></tr>
+<tr><td>结构合规</td><td>自由 HTML/Markdown 表达。</td><td>快照 manifest 标记 valid，gateVersion=sb-mvp-1。</td><td>目前质量门可以放行教学闭环不完整的内容。</td></tr>
+</tbody></table>
+<h2>一个需要修正的判断</h2>
+<p>旧公开 Step 1 本身也没有完整的示范推导和新的迁移题，不能给它满分。旧记录里的互动反馈来自学习过程；新课程生成前并没有真实学员回答。因此比较时应分别看预设反馈和实际答题后的 AI 反馈，不把旧互动记录当成一次性生成的能力。</p>
+<h2>待验证的单一假设</h2>
+<p>已补人工目标样稿，用现有块类型展示具体情境、三步推导、误判提醒和迁移练习。该稿不是 AI 输出，不计入 A/B；其结构验收结果单独保存，供讨论教学目标。</p>
+<p>在固定小节目标与材料后，明确要求“具体情境 → 判断框架 → 完整示范 → 常见误判 → 新情境练习 → 有依据的反馈”，可能改善教学闭环。当前 schema 已能用 prose、table、callout、summary 和 question 表达这些内容，首轮无需增加字段。</p>
+<p>两组提示词已保存。B 增加教学要求，A 使用当前生产提示词。两组均已有有效结构输出。B 的情境引入和小结更完整，但题目引用与短答判定没有达标；不能证明所有学科的质量或稳定性。</p>
+<h2>验收标准</h2>
+<ol><li>初学者可以说出三步分别要做什么，而非只复述三个词。</li><li>一个示范案例完整区分事实与推测、匹配可能准则、提出有边界的行动。</li><li>至少一题要求在新情境中应用同一判断过程，正文不提前给答案。</li><li>反馈指出事实依据、推理理由和改进方法。</li><li>框架、示范和练习可快速定位，窄屏可阅读，无横向页面溢出。</li><li>结构质量门通过；教学达标仍需人工检查。不得以篇幅、块数或关键词出现次数替代质量判断。</li></ol>
+<h2>可复核文件</h2>
+<ul><li><a href="legacy-teaching-excerpt.txt">旧课公开教学片段</a></li><li><a href="context.json">固定目标与契约输入</a></li><li><a href="baseline-system.txt">A：生产系统提示词</a> / <a href="baseline-user.txt">A：用户输入</a></li><li><a href="teaching-system.txt">B：实验系统提示词</a> / <a href="teaching-user.txt">B：用户输入</a></li><li><a href="prompt-enhancement.txt">B 的教学要求增量</a></li><li><a href="observed-existing-sample.json">现有快照的首个 Activity 与绑定题</a></li><li><a href="baseline.json">A 请求结果</a> / <a href="teaching.json">B 请求结果</a></li><li><a href="measurements.json">内容清点（不是教学评分）</a></li></ul>
+<p><a href="target-authored.json">人工目标样稿 JSON</a> / <a href="target-validation.json">目标样稿结构验收</a></p>
+<p><a href="manual-review.json">A/B 人工评审逐项结论</a> / <a href="grading-evidence.json">实际判题证据</a> / <a href="teaching-response.txt">B 原始响应</a></p>
+<h2>本轮验证范围</h2><p>总计三次真实模型请求，A 一次、B 两次；两组输入哈希一致，当前输出均通过结构质量门。使用实际判题函数验证了 B 的错误接受答案，未创建课程会话或外呼 AI 裁判。仅针对 A 的信息使用边界查阅官方准则，没有完整核对所有考纲或题目。脚本单独通过 TypeScript 检查；本地 DOM 检查了排版开关、相同 A/B 输入、不同系统提示词、私人成果排除和证据链接。浏览器策略禁止打开本地 file URL，本轮未验证桌面和窄屏的实际视觉布局。</p>
+<h2>下一步</h2><p>先明确 accepted.values 是完整可接受答案而不是关键词，并要求每道题自带完整情境、核对人物与事实引用。保留较好的情境、示范、误判和小结；同题复测时同时验收教学内容和判定载荷。领域使用边界须有依据，不能只靠风格提示词。生产改动与额外模型请求尚未执行。</p>
+<p>复跑（在 <code>apps/learning-studio</code>）：<code>pnpm exec tsx scripts/compare-generation-quality.ts --retry-failed</code>。默认命令复用已有结果，不额外发起请求；删除成功结果才会重新采样。</p>
+</main></body></html>

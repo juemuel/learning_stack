@@ -1,0 +1,150 @@
+{
+  "activity": {
+    "id": "slot-0",
+    "title": "十干与阴阳五行",
+    "kind": "lesson",
+    "purpose": "理解十干的顺序、阴阳属性和五行归属，能对天干符号进行独立分类。",
+    "contentBlocks": [
+      {
+        "type": "heading",
+        "blockId": "slot-0-block-1",
+        "level": 2,
+        "text": "概念讲解"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-0-block-2",
+        "paragraphs": [
+          "小李在学习传统文化符号系统时，接到一个任务：将一组天干符号按阴阳属性和五行归属进行分类，以便后续进行符号编码练习。",
+          "十干包括甲、乙、丙、丁、戊、己、庚、辛、壬、癸，它们按固定顺序循环，每一干都同时具有阴阳属性和五行归属。"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot-0-block-3",
+        "headers": ["天干", "阴阳", "五行"],
+        "rows": [
+          ["甲", "阳", "木"],
+          ["乙", "阴", "木"],
+          ["丙", "阳", "火"],
+          ["丁", "阴", "火"],
+          ["戊", "阳", "土"],
+          ["己", "阴", "土"],
+          ["庚", "阳", "金"],
+          ["辛", "阴", "金"],
+          ["壬", "阳", "水"],
+          ["癸", "阴", "水"]
+        ]
+      },
+      {
+        "type": "list",
+        "blockId": "slot-0-block-4",
+        "ordered": true,
+        "items": [
+          "甲",
+          "乙",
+          "丙",
+          "丁",
+          "戊",
+          "己",
+          "庚",
+          "辛",
+          "壬",
+          "癸"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-0-block-5",
+        "level": 2,
+        "text": "示例"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-0-block-6",
+        "paragraphs": [
+          "例如，戊是第五位天干，查对上表可知其阴阳属性为阳，五行归属为土。通过逐项对照，即可完成分类。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-0-block-7",
+        "level": 2,
+        "text": "小实验"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-0-block-8",
+        "paragraphs": [
+          "初始选择天干丙，其分类为阳火。将其替换为丁，观察分类变化：丁为阴火，阴阳属性由阳转阴，五行仍属火。记录变化与不变之处。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-0-block-9",
+        "level": 2,
+        "text": "小结"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-0-block-10",
+        "paragraphs": [
+          "十干顺序固定，阴阳交替，五行按木、火、土、金、水循环。掌握这些规则后，可独立对任意天干进行阴阳与五行的分类。"
+        ]
+      }
+    ],
+    "questionBindings": [
+      {
+        "bindingId": "slot-0-binding-1",
+        "questionId": "slot-0-question-1",
+        "placement": "activity-end",
+        "required": true,
+        "order": 0
+      }
+    ],
+    "completionRule": {
+      "type": "required-questions-correct"
+    }
+  },
+  "questions": [
+    {
+      "id": "slot-0-question-1",
+      "type": "single-choice",
+      "prompt": "请问‘辛’的阴阳属性和五行归属是什么？",
+      "choices": [
+        {
+          "id": "choice-1",
+          "text": "阴金"
+        },
+        {
+          "id": "choice-2",
+          "text": "阳金"
+        },
+        {
+          "id": "choice-3",
+          "text": "阴水"
+        },
+        {
+          "id": "choice-4",
+          "text": "阳水"
+        }
+      ],
+      "correctChoiceId": "choice-1",
+      "feedback": {
+        "correct": "正确。辛在十干中排第八位，属阴，五行属金。",
+        "incorrect": "不正确。请回顾十干的阴阳五行归属表，注意辛为阴金，而非阳金、阴水或阳水。"
+      },
+      "knowledgePointIds": [
+        "ten_stems",
+        "yin_yang",
+        "five_elements"
+      ],
+      "reviewable": true
+    }
+  ],
+  "coveredGoals": [
+    "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。",
+    "独立符号分类或编码"
+  ],
+  "teachingSummary": "本活动介绍了十干的顺序、阴阳属性和五行归属，通过表格和示例展示了分类方法，并通过小实验观察了符号变化。学习者应能独立对天干进行阴阳与五行的分类。"
+}

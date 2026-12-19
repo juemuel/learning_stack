@@ -1,0 +1,1655 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/web/prompt-flow-canvas.test.tsx (0 test)
+ ❯ tests/web/PromptWorkbenchPage.test.tsx (12 tests | 2 failed) 2788ms
+   × canvas starts without a sidebar; closing and reopening retains edits and returns focus 82ms
+   × refreshing a trial opens its actual node sidebar without generating again 1005ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/web/prompt-flow-canvas.test.tsx [ tests/web/prompt-flow-canvas.test.tsx ]
+Error: Failed to resolve import "../../src/web/components/PromptFlowCanvas.js" from "tests/web/prompt-flow-canvas.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/tests/web/prompt-flow-canvas.test.tsx:5:33
+  3  |  import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+  4  |  import { afterEach, expect, it, vi } from "vitest";
+  5  |  import { PromptFlowCanvas } from "../../src/web/components/PromptFlowCanvas.js";
+     |                                    ^
+  6  |  var _jsxFileName = "C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/tests/web...
+  7  |  import { jsxDEV as _jsxDEV } from "react/jsx-dev-runtime";
+ ❯ TransformPluginContext._formatLog D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/vite@8.2.2_@types+node@26.4.0_esbuild@0.28.2_tsx@4.23.13/node_modules/vite/dist/node/chunks/node.js:31147:39
+ ❯ TransformPluginContext.error D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/vite@8.2.2_@types+node@26.4.0_esbuild@0.28.2_tsx@4.23.13/node_modules/vite/dist/node/chunks/node.js:31144:14
+ ❯ normalizeUrl D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/vite@8.2.2_@types+node@26.4.0_esbuild@0.28.2_tsx@4.23.13/node_modules/vite/dist/node/chunks/node.js:28083:18
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/vite@8.2.2_@types+node@26.4.0_esbuild@0.28.2_tsx@4.23.13/node_modules/vite/dist/node/chunks/node.js:28153:30
+ ❯ TransformPluginContext.transform D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/vite@8.2.2_@types+node@26.4.0_esbuild@0.28.2_tsx@4.23.13/node_modules/vite/dist/node/chunks/node.js:28119:4
+ ❯ EnvironmentPluginContainer.transform D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/vite@8.2.2_@types+node@26.4.0_esbuild@0.28.2_tsx@4.23.13/node_modules/vite/dist/node/chunks/node.js:30932:14
+ ❯ loadAndTransform D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/vite@8.2.2_@types+node@26.4.0_esbuild@0.28.2_tsx@4.23.13/node_modules/vite/dist/node/chunks/node.js:20671:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/web/PromptWorkbenchPage.test.tsx > canvas starts without a sidebar; closing and reopening retains edits and returns focus
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "关闭节点详情"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "AI 提示词工作台":
+  <h1 />
+
+  Name "创作流程":
+  <h2 />
+
+  Name "学习判定辅助":
+  <h2 />
+
+  Name "course-contract":
+  <h2 />
+
+  Name "提示词片段":
+  <h3 />
+
+  Name "输出保护（只读保护段）":
+  <h3 />
+
+  Name "上下文与实际请求":
+  <h3 />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="page-meta"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="muted"
+  />
+
+  Name "":
+  <p
+    class="muted"
+  />
+
+  Name "":
+  <p
+    class="muted"
+  />
+
+  Name "":
+  <p
+    class="muted"
+  />
+
+  Name "":
+  <p
+    class="muted"
+  />
+
+  Name "":
+  <p
+    class="muted"
+  />
+
+  Name "":
+  <p
+    class="muted"
+  />
+
+  Name "":
+  <p
+    class="prompt-edge"
+  />
+
+  Name "":
+  <p
+    class="muted"
+  />
+
+  Name "":
+  <p
+    class="muted"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="muted"
+  />
+
+  Name "":
+  <p
+    class="muted"
+  />
+
+  Name "":
+  <p
+    class="muted"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="muted"
+  />
+
+  --------------------------------------------------
+  region:
+
+  Name "配置状态":
+  <section
+    aria-label="配置状态"
+    class="prompt-config-state"
+  />
+
+  Name "所选节点详情":
+  <section
+    aria-label="所选节点详情"
+    class="prompt-node-detail"
+  />
+
+  --------------------------------------------------
+  code:
+
+  Name "":
+  <code />
+
+  Name "":
+  <code />
+
+  Name "":
+  <code />
+
+  Name "":
+  <code />
+
+  Name "":
+  <code />
+
+  --------------------------------------------------
+  button:
+
+  Name "保存草稿":
+  <button
+    class="button"
+  />
+
+  Name "启用已保存草稿":
+  <button
+    class="button"
+    disabled=""
+  />
+
+  Name "撤销本地修改":
+  <button
+    class="button secondary"
+  />
+
+  Name "重新载入状态":
+  <button
+    class="button secondary"
+  />
+
+  Name "恢复为草稿":
+  <button
+    class="button secondary"
+    disabled=""
+  />
+
+  Name "course-contract":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "learning-design":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "course-outline":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "version-content":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "activity-plan":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "activity-draft":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "activity-editor":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "activity-assessment":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "answer-judge":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "预览实际请求":
+  <button
+    class="button secondary"
+  />
+
+  Name "真实试跑当前节点（1次AI调用）":
+  <button
+    class="button"
+  />
+
+  --------------------------------------------------
+  combobox:
+
+  Name "恢复来源":
+  <select
+    disabled=""
+  />
+
+  --------------------------------------------------
+  option:
+
+  Name "已接受默认 · accepted · 3653eb9b":
+  <option
+    value="builtin-default"
+  />
+
+  --------------------------------------------------
+  navigation:
+
+  Name "固定 AI 流程节点":
+  <nav
+    aria-label="固定 AI 流程节点"
+    class="prompt-flow"
+  />
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "教学指导":
+  <textarea />
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "使用自定义 JSON 上下文":
+  <input
+    type="checkbox"
+  />
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  <details />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="prompt-workbench"
+    >
+      <h1>
+        AI 提示词工作台
+      </h1>
+      <p
+        class="page-meta"
+      >
+        选择真实流程节点，编辑指导片段并查看最终请求。节点顺序、调用条件与评分约束由系统固定。
+      </p>
+      <section
+        aria-label="配置状态"
+        class="prompt-config-state"
+      >
+        <p>
+          当前生效：
+          <code>
+            r1
+          </code>
+           · 来源 
+          accepted
+        </p>
+        <p>
+          已保存草稿：
+          <code>
+            暂无
+          </code>
+           · 
+          有未保存修改
+        </p>
+        <p>
+          编辑内容基线：
+          accepted
+          （只读） · 默认内容 hash：
+          <code>
+            hash1
+          </code>
+        </p>
+        <div
+          class="prompt-actions"
+        >
+          <button
+            class="button"
+          >
+            保存草稿
+          </button>
+          <button
+            class="button"
+            disabled=""
+          >
+            启用已保存草稿
+          </button>
+          <button
+            class="button secondary"
+          >
+            撤销本地修改
+          </button>
+          <button
+            class="button secondary"
+          >
+            重新载入状态
+          </button>
+        </div>
+        <label>
+          恢复来源
+          <select
+            disabled=""
+          >
+            <option
+              value="builtin-default"
+            >
+              已接受默认
+               · 
+              accepted
+               · 
+              3653eb9b
+            </option>
+          </select>
+        </label>
+        <button
+          class="button secondary"
+          disabled=""
+        >
+          恢复为草稿
+        </button>
+        <p
+          class="muted"
+        >
+          启用或恢复前，请先保存草稿或撤销本地修改。
+        </p>
+      </section>
+      <div
+        class="prompt-workbench-layout"
+      >
+        <nav
+          aria-label="固定 AI 流程节点"
+          class="prompt-flow"
+        >
+          <h2>
+            创作流程
+          </h2>
+          <div
+            class="prompt-flow-node"
+          >
+            <button
+              aria-pressed="true"
+              type="button"
+            >
+              course-contract
+            </button>
+            <p
+              class="muted"
+            >
+              固定条件
+            </p>
+          </div>
+          <div
+            class="prompt-flow-node"
+          >
+            <button
+              aria-pressed="false"
+              type="button"
+            >
+              learning-design
+            </button>
+            <p
+              class="muted"
+            >
+              固定条件
+            </p>
+          </div>
+          <div
+            class="prompt-flow-node"
+          >
+            <button
+              aria-pressed="false"
+              type="button"
+            >
+              course-outline
+            </button>
+            <p
+              class="muted"
+            >
+              固定条件
+            </p>
+          </div>
+          <div
+            class="prompt-flow-node"
+          >
+            <button
+              aria-pressed="false"
+              type="button"
+            >
+              version-content
+            </button>
+            <p
+              class="muted"
+            >
+              固定条件
+            </p>
+          </div>
+          <div
+            class="prompt-flow-node"
+          >
+            <button
+              aria-pressed="false"
+              type="button"
+            >
+              activity-plan
+            </button>
+            <p
+              class="muted"
+            >
+              固定条件
+            </p>
+          </div>
+          <div
+            class="prompt-flow-node"
+          >
+            <button
+              aria-pressed="false"
+              type="button"
+            >
+              activity-draft
+            </button>
+            <p
+              class="muted"
+            >
+              固定条件
+            </p>
+            <p
+              class="prompt-edge"
+            >
+              → 
+              activity-editor
+              ：
+              初稿后编辑
+            </p>
+          </div>
+          <div
+            class="prompt-flow-node"
+          >
+            <button
+              aria-pressed="false"
+              type="button"
+            >
+              activity-editor
+            </button>
+            <p
+              class="muted"
+            >
+              固定条件
+            </p>
+          </div>
+          <div
+            class="prompt-flow-node"
+          >
+            <button
+              aria-pressed="false"
+              type="button"
+            >
+              activity-assessment
+            </button>
+            <p
+              class="muted"
+            >
+              固定条件
+            </p>
+          </div>
+          <h2>
+            学习判定辅助
+          </h2>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            answer-judge
+          </button>
+        </nav>
+        <section
+          aria-label="所选节点详情"
+          class="prompt-node-detail"
+        >
+          <h2>
+            course-contract
+          </h2>
+          <p>
+            用途
+          </p>
+          <dl>
+            <dt>
+              触发条件
+            </dt>
+            <dd>
+              固定条件
+            </dd>
+            <dt>
+              输入来源
+            </dt>
+            <dd>
+              真实输入
+            </dd>
+            <dt>
+              输出
+            </dt>
+            <dd>
+              JSON
+            </dd>
+            <dt>
+              重试策略
+            </dt>
+            <dd>
+              既有重试
+            </dd>
+          </dl>
+          <h3>
+            提示词片段
+          </h3>
+          <p
+            class="muted"
+          >
+            仅可编辑指导片段；身份、输出结构、调用条件及评分规则保持代码约束。
+          </p>
+          <section
+            class="prompt-part"
+          >
+            <label>
+              教学指导
+              <textarea>
+                原指导保留
+              </textarea>
+            </label>
+            <p
+              class="muted"
+            >
+              片段：
+              <code>
+                style
+              </code>
+               · 变量：
+              seed
+               · 影响节点：
+              course-contract、activity-editor
+            </p>
+          </section>
+          <section
+            class="prompt-part"
+          >
+            <section
+              class="prompt-text-panel"
+            >
+              <h3>
+                输出保护（只读保护段）
+              </h3>
+              <pre>
+                固定 schema
+              </pre>
+            </section>
+            <p
+              class="muted"
+            >
+              片段：
+              <code>
+                protected
+              </code>
+               · 变量：
+              无
+               · 影响节点：
+              course-contract
+            </p>
+          </section>
+          <h3>
+            上下文与实际请求
+          </h3>
+          <label>
+            <input
+              type="checkbox"
+            />
+            使用自定义 JSON 上下文
+          </label>
+          <p>
+            示例上下文 · 原创固定演示，前置结果来自示例，不代表正式课程。
+          </p>
+          <details>
+            <summary>
+              查看所选节点示例
+            </summary>
+            <pre>
+              {
+  "seed": "示例"
+}
+            </pre>
+          </details>
+          <div
+            class="prompt-actions"
+          >
+            <button
+              class="button secondary"
+            >
+              预览实际请求
+            </button>
+            <button
+              class="button"
+            >
+              真实试跑当前节点（1次AI调用）
+            </button>
+          </div>
+          <p
+            class="muted"
+          >
+            预览仅组装请求，不调用 AI。真实试跑使用
+            model
+            ，独立保存结果，不修改课程；仅节点试跑，未作完整教学验收。
+          </p>
+        </section>
+      </div>
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/web/PromptWorkbenchPage.test.tsx:63:27
+     61|   expect(screen.queryByRole('complementary',{name:'所选节点详情'})).not.toBe…
+     62|   await user.click(button); await user.type(screen.getByLabelText('教学指…
+     63|   await user.click(screen.getByRole('button',{name:'关闭节点详情'}));
+       |                           ^
+     64|   expect(screen.queryByRole('complementary',{name:'所选节点详情'})).not.toBe…
+     65|   expect(button).toHaveFocus(); await user.click(button);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/web/PromptWorkbenchPage.test.tsx > refreshing a trial opens its actual node sidebar without generating again
+TestingLibraryElementError: Unable to find role="complementary" and name "所选节点详情"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="prompt-workbench"
+    >
+      <h1>
+        AI 提示词工作台
+      </h1>
+      <p
+        class="page-meta"
+      >
+        选择真实流程节点，编辑指导片段并查看最终请求。节点顺序、调用条件与评分约束由系统固定。
+      </p>
+      <section
+        aria-label="配置状态"
+        class="prompt-config-state"
+      >
+        <p>
+          当前生效：
+          <code>
+            r1
+          </code>
+           · 来源 
+          accepted
+        </p>
+        <p>
+          已保存草稿：
+          <code>
+            暂无
+          </code>
+           · 
+          无未保存修改
+        </p>
+        <p>
+          编辑内容基线：
+          accepted
+          （只读） · 默认内容 hash：
+          <code>
+            hash1
+          </code>
+        </p>
+        <div
+          class="prompt-actions"
+        >
+          <button
+            class="button"
+            disabled=""
+          >
+            保存草稿
+          </button>
+          <button
+            class="button"
+            disabled=""
+          >
+            启用已保存草稿
+          </button>
+          <button
+            class="button secondary"
+            disabled=""
+          >
+            撤销本地修改
+          </button>
+          <button
+            class="button secondary"
+          >
+            重新载入状态
+          </button>
+        </div>
+        <label>
+          恢复来源
+          <select>
+            <option
+              value="builtin-default"
+            >
+              已接受默认
+               · 
+              accepted
+               · 
+              3653eb9b
+            </option>
+          </select>
+        </label>
+        <button
+          class="button secondary"
+        >
+          恢复为草稿
+        </button>
+      </section>
+      <div
+        class="prompt-workbench-layout"
+      >
+        <nav
+          aria-label="固定 AI 流程节点"
+          class="prompt-flow"
+        >
+          <h2>
+            创作流程
+          </h2>
+          <div
+            class="prompt-flow-node"
+          >
+            <button
+              aria-pressed="true"
+              type="button"
+            >
+              course-contract
+            </button>
+            <p
+              class="muted"
+            >
+              固定条件
+            </p>
+          </div>
+          <div
+            class="prompt-flow-node"
+          >
+            <button
+              aria-pressed="false"
+              type="button"
+            >
+              learning-design
+            </button>
+            <p
+              class="muted"
+            >
+              固定条件
+            </p>
+          </div>
+          <div
+            class="prompt-flow-node"
+          >
+            <button
+              aria-pressed="false"
+              type="button"
+            >
+              course-outline
+            </button>
+            <p
+              class="muted"
+            >
+              固定条件
+            </p>
+          </div>
+          <div
+            class="prompt-flow-node"
+          >
+            <button
+              aria-pressed="false"
+              type="button"
+            >
+              version-content
+            </button>
+            <p
+              class="muted"
+            >
+              固定条件
+            </p>
+          </div>
+          <div
+            class="prompt-flow-node"
+          >
+            <button
+              aria-pressed="false"
+              type="button"
+            >
+              activity-plan
+            </button>
+            <p
+              class="muted"
+            >
+              固定条件
+            </p>
+          </div>
+          <div
+            class="prompt-flow-node"
+          >
+            <button
+              aria-pressed="false"
+              type="button"
+            >
+              activity-draft
+            </button>
+            <p
+              class="muted"
+            >
+              固定条件
+            </p>
+            <p
+              class="prompt-edge"
+            >
+              → 
+              activity-editor
+              ：
+              初稿后编辑
+            </p>
+          </div>
+          <div
+            class="prompt-flow-node"
+          >
+            <button
+              aria-pressed="false"
+              type="button"
+            >
+              activity-editor
+            </button>
+            <p
+              class="muted"
+            >
+              固定条件
+            </p>
+          </div>
+          <div
+            class="prompt-flow-node"
+          >
+            <button
+              aria-pressed="false"
+              type="button"
+            >
+              activity-assessment
+            </button>
+            <p
+              class="muted"
+            >
+              固定条件
+            </p>
+          </div>
+          <h2>
+            学习判定辅助
+          </h2>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            answer-judge
+          </button>
+        </nav>
+        <section
+          aria-label="所选节点详情"
+          class="prompt-node-detail"
+        >
+          <h2>
+            course-contract
+          </h2>
+          <p>
+            用途
+          </p>
+          <dl>
+            <dt>
+              触发条件
+            </dt>
+            <dd>
+              固定条件
+            </dd>
+            <dt>
+              输入来源
+            </dt>
+            <dd>
+              真实输入
+            </dd>
+            <dt>
+              输出
+            </dt>
+            <dd>
+              JSON
+            </dd>
+            <dt>
+              重试策略
+            </dt>
+            <dd>
+              既有重试
+            </dd>
+          </dl>
+          <h3>
+            提示词片段
+          </h3>
+          <p
+            class="muted"
+          >
+            仅可编辑指导片段；身份、输出结构、调用条件及评分规则保持代码约束。
+          </p>
+          <section
+            class="prompt-part"
+          >
+            <label>
+              教学指导
+              <textarea>
+                原指导
+              </textarea>
+            </label>
+            <p
+              class="muted"
+            >
+              片段：
+              <code>
+                style
+              </code>
+               · 变量：
+              seed
+               · 影响节点：
+              course-contract、activity-editor
+            </p>
+          </section>
+          <section
+            class="prompt-part"
+          >
+            <section
+              class="prompt-text-panel"
+            >
+              <h3>
+                输出保护（只读保护段）
+              </h3>
+              <pre>
+                固定 schema
+              </pre>
+            </section>
+            <p
+              class="muted"
+            >
+              片段：
+              <code>
+                protected
+              </code>
+               · 变量：
+              无
+               · 影响节点：
+              course-contract
+            </p>
+          </section>
+          <h3>
+            上下文与实际请求
+          </h3>
+          <label>
+            <input
+              type="checkbox"
+            />
+            使用自定义 JSON 上下文
+          </label>
+          <p>
+            示例上下文 · 原创固定演示，前置结果来自示例，不代表正式课程。
+          </p>
+          <details>
+            <summary>
+              查看所选节点示例
+            </summary>
+            <pre>
+              {
+  "seed": "示例"
+}
+            </pre>
+          </details>
+          <div
+            class="prompt-actions"
+          >
+            <button
+              class="button secondary"
+            >
+              预览实际请求
+            </button>
+            <button
+              class="button"
+            >
+              真实试跑当前节点（1次AI调用）
+            </button>
+          </div>
+          <p
+            class="muted"
+          >
+            预览仅组装请求，不调用 AI。真实试跑使用
+            model
+            ，独立保存结果，不修改课程；仅节点试跑，未作完整教学验收。
+          </p>
+        </section>
+      </div>
+      <section
+        aria-label="节点试跑结果"
+        class="prompt-trial"
+      >
+        <h2>
+          节点试跑结果
+        </h2>
+        <p>
+          节点：
+          activity-editor
+           · 
+          示例上下文
+           · 状态：
+          succeeded
+        </p>
+        <p>
+          模型：
+          model
+           · 耗时：
+          42
+           毫秒
+        </p>
+        <p>
+          trial：
+          <code>
+            trial-1
+          </code>
+        </p>
+        <p>
+          bundle hash：
+          <code>
+            hash1
+          </code>
+        </p>
+        <p>
+          request hash：
+          <code>
+            request-hash
+          </code>
+        </p>
+        <p>
+          response hash：
+          <code>
+            response-hash
+          </code>
+        </p>
+        <p>
+          格式检查：
+          shape-passed
+          。仅节点试跑，未作完整教学验收。
+        </p>
+        <section
+          class="prompt-text-panel"
+        >
+          <h3>
+            AI 原始响应
+          </h3>
+          <pre>
+            {"real":"response"}
+          </pre>
+        </section>
+      </section>
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="prompt-workbench"
+    >
+      <h1>
+        AI 提示词工作台
+      </h1>
+      <p
+        class="page-meta"
+      >
+        选择真实流程节点，编辑指导片段并查看最终请求。节点顺序、调用条件与评分约束由系统固定。
+      </p>
+      <section
+        aria-label="配置状态"
+        class="prompt-config-state"
+      >
+        <p>
+          当前生效：
+          <code>
+            r1
+          </code>
+           · 来源 
+          accepted
+        </p>
+        <p>
+          已保存草稿：
+          <code>
+            暂无
+          </code>
+           · 
+          无未保存修改
+        </p>
+        <p>
+          编辑内容基线：
+          accepted
+          （只读） · 默认内容 hash：
+          <code>
+            hash1
+          </code>
+        </p>
+        <div
+          class="prompt-actions"
+        >
+          <button
+            class="button"
+            disabled=""
+          >
+            保存草稿
+          </button>
+          <button
+            class="button"
+            disabled=""
+          >
+            启用已保存草稿
+          </button>
+          <button
+            class="button secondary"
+            disabled=""
+          >
+            撤销本地修改
+          </button>
+          <button
+            class="button secondary"
+          >
+            重新载入状态
+          </button>
+        </div>
+        <label>
+          恢复来源
+          <select>
+            <option
+              value="builtin-default"
+            >
+              已接受默认
+               · 
+              accepted
+               · 
+              3653eb9b
+            </option>
+          </select>
+        </label>
+        <button
+          class="button secondary"
+        >
+          恢复为草稿
+        </button>
+      </section>
+      <div
+        class="prompt-workbench-layout"
+      >
+        <nav
+          aria-label="固定 AI 流程节点"
+          class="prompt-flow"
+        >
+          <h2>
+            创作流程
+          </h2>
+          <div
+            class="prompt-flow-node"
+          >
+            <button
+              aria-pressed="true"
+              type="button"
+            >
+              course-contract
+            </button>
+            <p
+              class="muted"
+            >
+              固定条件
+            </p>
+          </div>
+          <div
+            class="prompt-flow-node"
+          >
+            <button
+              aria-pressed="false"
+              type="button"
+            >
+              learning-design
+            </button>
+            <p
+              class="muted"
+            >
+              固定条件
+            </p>
+          </div>
+          <div
+            class="prompt-flow-node"
+          >
+            <button
+              aria-pressed="false"
+              type="button"
+            >
+              course-outline
+            </button>
+            <p
+              class="muted"
+            >
+              固定条件
+            </p>
+          </div>
+          <div
+            class="prompt-flow-node"
+          >
+            <button
+              aria-pressed="false"
+              type="button"
+            >
+              version-content
+            </button>
+            <p
+              class="muted"
+            >
+              固定条件
+            </p>
+          </div>
+          <div
+            class="prompt-flow-node"
+          >
+            <button
+              aria-pressed="false"
+              type="button"
+            >
+              activity-plan
+            </button>
+            <p
+              class="muted"
+            >
+              固定条件
+            </p>
+          </div>
+          <div
+            class="prompt-flow-node"
+          >
+            <button
+              aria-pressed="false"
+              type="button"
+            >
+              activity-draft
+            </button>
+            <p
+              class="muted"
+            >
+              固定条件
+            </p>
+            <p
+              class="prompt-edge"
+            >
+              → 
+              activity-editor
+              ：
+              初稿后编辑
+            </p>
+          </div>
+          <div
+            class="prompt-flow-node"
+          >
+            <button
+              aria-pressed="false"
+              type="button"
+            >
+              activity-editor
+            </button>
+            <p
+              class="muted"
+            >
+              固定条件
+            </p>
+          </div>
+          <div
+            class="prompt-flow-node"
+          >
+            <button
+              aria-pressed="false"
+              type="button"
+            >
+              activity-assessment
+            </button>
+            <p
+              class="muted"
+            >
+              固定条件
+            </p>
+          </div>
+          <h2>
+            学习判定辅助
+          </h2>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            answer-judge
+          </button>
+        </nav>
+        <section
+          aria-label="所选节点详情"
+          class="prompt-node-detail"
+        >
+          <h2>
+            course-contract
+          </h2>
+          <p>
+            用途
+          </p>
+          <dl>
+            <dt>
+              触发条件
+            </dt>
+            <dd>
+              固定条件
+            </dd>
+            <dt>
+              输入来源
+            </dt>
+            <dd>
+              真实输入
+            </dd>
+            <dt>
+              输出
+            </dt>
+            <dd>
+              JSON
+            </dd>
+            <dt>
+              重试策略
+            </dt>
+            <dd>
+              既有重试
+            </dd>
+          </dl>
+          <h3>
+            提示词片段
+          </h3>
+          <p
+            class="muted"
+          >
+            仅可编辑指导片段；身份、输出结构、调用条件及评分规则保持代码约束。
+          </p>
+          <section
+            class="prompt-part"
+          >
+            <label>
+              教学指导
+              <textarea>
+                原指导
+              </textarea>
+            </label>
+            <p
+              class="muted"
+            >
+              片段：
+              <code>
+                style
+              </code>
+               · 变量：
+              seed
+               · 影响节点：
+              course-contract、activity-editor
+            </p>
+          </section>
+          <section
+            class="prompt-part"
+          >
+            <section
+              class="prompt-text-panel"
+            >
+              <h3>
+                输出保护（只读保护段）
+              </h3>
+              <pre>
+                固定 schema
+              </pre>
+            </section>
+            <p
+              class="muted"
+            >
+              片段：
+              <code>
+                protected
+              </code>
+               · 变量：
+              无
+               · 影响节点：
+              course-contract
+            </p>
+          </section>
+          <h3>
+            上下文与实际请求
+          </h3>
+          <label>
+            <input
+              type="checkbox"
+            />
+            使用自定义 JSON 上下文
+          </label>
+          <p>
+            示例上下文 · 原创固定演示，前置结果来自示例，不代表正式课程。
+          </p>
+          <details>
+            <summary>
+              查看所选节点示例
+            </summary>
+            <pre>
+              {
+  "seed": "示例"
+}
+            </pre>
+          </details>
+          <div
+            class="prompt-actions"
+          >
+            <button
+              class="button secondary"
+            >
+              预览实际请求
+            </button>
+            <button
+              class="button"
+            >
+              真实试跑当前节点（1次AI调用）
+            </button>
+          </div>
+          <p
+            class="muted"
+          >
+            预览仅组装请求，不调用 AI。真实试跑使用
+            model
+            ，独立保存结果，不修改课程；仅节点试跑，未作完整教学验收。
+          </p>
+        </section>
+      </div>
+      <section
+        aria-label="节点试跑结果"
+        class="prompt-trial"
+      >
+        <h2>
+          节点试跑结果
+        </h2>
+        <p>
+          节点：
+          activity-editor
+           · 
+          示例上下文
+           · 状态：
+          succeeded
+        </p>
+        <p>
+          模型：
+          model
+           · 耗时：
+          42
+           毫秒
+        </p>
+        <p>
+          trial：
+          <code>
+            trial-1
+          </code>
+        </p>
+        <p>
+          bundle hash：
+          <code>
+            hash1
+          </code>
+        </p>
+        <p>
+          request hash：
+          <code>
+            request-hash
+          </code>
+        </p>
+        <p>
+          response hash：
+          <code>
+            response-hash
+          </code>
+        </p>
+        <p>
+          格式检查：
+          shape-passed
+          。仅节点试跑，未作完整教学验收。
+        </p>
+        <section
+          class="prompt-text-panel"
+        >
+          <h3>
+            AI 原始响应
+          </h3>
+          <pre>
+            {"real":"response"}
+          </pre>
+        </section>
+      </section>
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/web/PromptWorkbenchPage.test.tsx:73:16
+     71|   const c=client(); c.getTrial=vi.fn(async()=>({...terminal,nodeId:'ac…
+     72|   mount(c,'/author/prompts?trialId=trial-1');
+     73|   await screen.findByRole('complementary',{name:'所选节点详情'});
+       |                ^
+     74|   expect(screen.getByRole('button',{name:'activity-editor'})).toHaveAt…
+     75|   expect(await screen.findByText(terminal.rawResponse!)).toBeInTheDocu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 10 passed (12)
+   Start at  16:32:38
+   Duration  4.42s (transform 53ms, setup 0ms, import 469ms, tests 2.79s, environment 2.02s)
+

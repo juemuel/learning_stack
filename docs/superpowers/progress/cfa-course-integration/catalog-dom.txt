@@ -1,0 +1,58 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - paragraph: Learning Studio
+  - navigation "工作区切换":
+    - link "学习":
+      - /url: /learn/courses
+    - link "制作":
+      - /url: /author/courses
+- navigation "工作区导航":
+  - paragraph: 学习
+  - link "课程":
+    - /url: /learn/courses
+  - paragraph: 制作
+  - link "课程库":
+    - /url: /author/courses
+  - link "用 AI 创建课程":
+    - /url: /author/syllabus/new
+- main:
+  - heading "课程" [level=1]
+  - paragraph: 来自 data/ 的只读导入 · 扫描时间 2026/10/9 02:47:50
+  - list:
+    - link "从零实现一个渐进式区块链 / 比特币核心概念项目 未开始 当前版本 v1 · 共 10 个版本":
+      - /url: /learn/courses/bitcoin--v1_core_chain
+      - generic: 从零实现一个渐进式区块链 / 比特币核心概念项目
+      - generic: 未开始
+      - generic: 当前版本 v1 · 共 10 个版本
+    - link "CFA Level I 渐进式学习课程 学习中 下一步：v2 · 查看版本总览":
+      - /url: /learn/courses/cfa--level-1
+      - generic: CFA Level I 渐进式学习课程
+      - generic: 学习中
+      - generic: 下一步：v2 · 查看版本总览
+    - link "中华术数渐进式学习课程：命理学 / 八字 / 风水 / 易经占卜 已掌握 当前版本 v1 · 共 12 个版本":
+      - /url: /learn/courses/chinese-metaphysics
+      - generic: 中华术数渐进式学习课程：命理学 / 八字 / 风水 / 易经占卜
+      - generic: 已掌握
+      - generic: 当前版本 v1 · 共 12 个版本
+    - link "JLPT N4 日语渐进式学习课程 学习中 当前版本 v1 · 共 12 个版本":
+      - /url: /learn/courses/languages--japanese--jlpt-n4
+      - generic: JLPT N4 日语渐进式学习课程
+      - generic: 学习中
+      - generic: 当前版本 v1 · 共 12 个版本
+    - link "JLPT N5 日语渐进式学习课程 学习中 当前版本 v2 · 共 20 个版本":
+      - /url: /learn/courses/languages--japanese--jlpt-n5
+      - generic: JLPT N5 日语渐进式学习课程
+      - generic: 学习中
+      - generic: 当前版本 v2 · 共 20 个版本
+    - link "OpenCV 信用卡数字识别 待复习 当前版本 v2 · 共 14 个版本":
+      - /url: /learn/courses/opencv-course
+      - generic: OpenCV 信用卡数字识别
+      - generic: 待复习
+      - generic: 当前版本 v2 · 共 14 个版本
+    - link "Quant 101 学习中 当前版本 v1 · 共 9 个版本":
+      - /url: /learn/courses/quant--quant-101
+      - generic: Quant 101
+      - generic: 学习中
+      - generic: 当前版本 v1 · 共 9 个版本
+  - paragraph: 选择课程查看版本总览；旧 HTML 资料与系统生成的学习内容均可从课程内进入。

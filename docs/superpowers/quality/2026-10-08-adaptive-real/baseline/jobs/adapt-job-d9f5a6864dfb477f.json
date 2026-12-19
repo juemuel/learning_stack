@@ -1,0 +1,20 @@
+{
+  "jobId": "adapt-job-d9f5a6864dfb477f",
+  "identity": {
+    "courseId": "c7c5b76a5291691f3",
+    "syllabusRevisionId": "syl-97f8c5b9f15b41d7",
+    "blueprintId": "v2",
+    "learnerId": "default"
+  },
+  "runId": "run-a78cffb84e9e4f6a",
+  "kind": "activity",
+  "slotId": "slot-tvm",
+  "inputHash": "d52188f9606c6ddfe9cd2ad6a36cc7836711fad3800053bcb5176028e17778c2",
+  "status": "failed",
+  "attemptNo": 1,
+  "candidateSnapshotId": "act-snap-bfa1fb48ce0441a3",
+  "candidatePlanId": null,
+  "errorCode": "QUALITY_GATE_FAILED",
+  "retryKeys": [],
+  "createdAt": "2026-10-08T11:29:25.329Z"
+}

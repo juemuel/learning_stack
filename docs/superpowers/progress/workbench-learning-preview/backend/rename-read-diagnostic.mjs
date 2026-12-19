@@ -1,0 +1,11 @@
+import {mkdtemp,writeFile,rename,readFile,stat} from 'node:fs/promises';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+const root=await mkdtemp(join(tmpdir(),'learning-flow-rename-read-')),file=join(root,'run.json');
+await writeFile(file,JSON.stringify({revision:0}));
+let finished=false,reads=0,writes=0;const readErrors=[],writeErrors=[];
+const writer=(async()=>{try{for(let revision=1;revision<=3000;revision++){const temp=join(root,`run.${revision}.tmp`);await writeFile(temp,JSON.stringify({revision}));for(let attempt=1;;attempt++){try{await rename(temp,file);break;}catch(error){if(!['EPERM','EACCES','EBUSY','ENOTEMPTY'].includes(error.code)||attempt>=5)throw error;await new Promise(resolve=>setTimeout(resolve,150*attempt));}}writes++;}}catch(error){writeErrors.push({code:error.code,message:error.message});}finally{finished=true;}})();
+const readers=Array.from({length:6},async()=>{while(!finished){try{JSON.parse(await readFile(file,'utf8'));reads++;await new Promise(resolve=>setTimeout(resolve,1));}catch(error){const existsNow=await stat(file).then(()=>true,()=>false);readErrors.push({code:error.code,message:error.message,existsNow,writes});}}});
+await Promise.all([writer,...readers]);
+const output={platform:process.platform,reads,writes,readErrors,writeErrors};
+process.stdout.write(JSON.stringify(output,null,2)+'\n');

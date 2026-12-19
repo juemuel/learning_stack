@@ -1,0 +1,201 @@
+```json
+{
+  "activity": {
+    "id": "slot0",
+    "title": "货币时间价值基础：PV与FV",
+    "kind": "generic-course",
+    "purpose": "解释现值(PV)与终值(FV)的含义、单位及适用条件，掌握双向一期代入计算，建立计算器逻辑基础。",
+    "contentBlocks": [
+      {
+        "type": "heading",
+        "blockId": "slot0-block-concept",
+        "level": 1,
+        "text": "概念讲解"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot0-block-prose-concept",
+        "paragraphs": [
+          "现值（Present Value，PV）是指未来某个时点的现金流折算到今天的价值。它体现了货币的时间价值：今天的100元比一年后的100元更值钱，因为今天的钱可以投资产生利息。PV的单位是货币单位，如元。在实际中，PV用于比较不同时间点的现金流，例如评估投资项目：如果未来收益的PV大于今天投入的成本，项目可能盈利。适用PV计算的前提包括：利率和期数的口径必须一致（如年利率对应年期数）；通常假设正利率，这样PV会小于未来名义金额；现金流需要可预测，且风险水平一致。",
+          "终值（Future Value，FV）是当前现金流在未来某个时点的价值。例如，今天存入100元，年利率5%，一年后的FV就是105元。FV的单位同样是货币单位。注意，计算时利率需转换为小数，例如5% = 0.05。"
+        ]
+      },
+      {
+        "type": "formula",
+        "blockId": "slot0-block-formula-fv",
+        "latex": "FV = PV \\times (1 + r)^N"
+      },
+      {
+        "type": "formula",
+        "blockId": "slot0-block-formula-pv",
+        "latex": "PV = \\frac{FV}{(1 + r)^N}"
+      },
+      {
+        "type": "table",
+        "blockId": "slot0-block-table-params",
+        "headers": [
+          "符号",
+          "含义",
+          "本例值",
+          "单位"
+        ],
+        "rows": [
+          [
+            "PV",
+            "现值",
+            "100",
+            "元"
+          ],
+          [
+            "FV",
+            "终值",
+            "105",
+            "元"
+          ],
+          [
+            "r",
+            "年利率",
+            "5%",
+            "%"
+          ],
+          [
+            "N",
+            "计息期数",
+            "1",
+            "期"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot0-block-example",
+        "level": 1,
+        "text": "示例"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot0-block-prose-example",
+        "paragraphs": [
+          "假设小明今天有100元现金，他决定存入银行，年利率为5%，计息期数为1年。我们计算一年后的终值FV。",
+          "使用公式：FV = PV × (1 + r)^N = 100 × (1 + 0.05)^1 = 100 × 1.05 = 105元。所以，一年后小明将有105元。",
+          "反过来，如果小明一年后需要105元，今天应该存多少？即求现值PV。",
+          "使用公式：PV = FV / (1 + r)^N = 105 / (1 + 0.05)^1 = 105 / 1.05 = 100元。所以，今天需要存100元。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot0-block-experiment",
+        "level": 1,
+        "text": "小实验"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot0-block-prose-experiment",
+        "paragraphs": [
+          "现在，我们做一个小实验：保持其他条件不变，只改变年利率。原例子中PV=100元，r=5%，N=1，FV=105元。",
+          "将利率改为10%，即r=10% = 0.10。计算新的FV：FV = 100 × (1 + 0.10)^1 = 100 × 1.10 = 110元。",
+          "观察：当利率从5%增加到10%时，终值从105元增加到110元。这说明利率越高，终值越大，因为利息更多。",
+          "你可以尝试改变期数N，例如N=2，计算FV的变化，但本活动聚焦一期计算。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot0-block-summary",
+        "level": 1,
+        "text": "小结"
+      },
+      {
+        "type": "summary",
+        "blockId": "slot0-block-summary-points",
+        "points": [
+          "现值(PV)是未来现金流在今天的价值，单位是货币单位，适用于比较不同时间点的现金流。",
+          "终值(FV)是当前现金流在未来时点的价值，计算需注意利率和期数口径一致。",
+          "双向一期计算：正向FV = PV × (1 + r)，反向PV = FV / (1 + r)。",
+          "在正利率下，PV小于FV，体现了货币时间价值。",
+          "本计算为教学示例，不构成投资建议。"
+        ]
+      }
+    ],
+    "questionBindings": [
+      {
+        "bindingId": "slot0-binding-1",
+        "questionId": "slot0-q-sc",
+        "placement": "activity-end",
+        "required": true,
+        "order": 0
+      },
+      {
+        "bindingId": "slot0-binding-2",
+        "questionId": "slot0-q-sa",
+        "placement": "activity-end",
+        "required": true,
+        "order": 1
+      }
+    ],
+    "completionRule": {
+      "type": "required-questions-correct"
+    }
+  },
+  "questions": [
+    {
+      "id": "slot0-q-sc",
+      "prompt": "以下关于现值(PV)和终值(FV)的说法，哪项是正确的？",
+      "type": "single-choice",
+      "choices": [
+        {
+          "id": "slot0-choice-a",
+          "text": "PV是未来现金流在今天的价值，在正利率下通常小于未来名义金额"
+        },
+        {
+          "id": "slot0-choice-b",
+          "text": "FV是当前现金流在未来时点的价值，总是大于PV"
+        },
+        {
+          "id": "slot0-choice-c",
+          "text": "计算PV时不需要考虑利率"
+        },
+        {
+          "id": "slot0-choice-d",
+          "text": "PV和FV在单期计算中总是相等"
+        }
+      ],
+      "correctChoiceId": "slot0-choice-a",
+      "feedback": {
+        "correct": "正确。现值(PV)确实是未来现金流折算到今天的价值，在正利率下，由于货币时间价值，PV会小于未来名义金额。这体现了今天的钱更值钱的概念。",
+        "incorrect": "请回顾概念讲解中关于PV定义和利率影响的部分。思考为什么在正利率下PV小于FV。"
+      },
+      "knowledgePointIds": [
+        "slot0-kp-pv-meaning"
+      ],
+      "reviewable": true
+    },
+    {
+      "id": "slot0-q-sa",
+      "prompt": "假设现值(PV)为200元，年利率为4%，计息期数为1期。请计算一年后的终值(FV)。只输入数字，不写单位或千分位，保留整数即可。",
+      "type": "short-answer",
+      "accepted": {
+        "normalize": "trim",
+        "values": [
+          "208",
+          "208.0",
+          "208.00"
+        ]
+      },
+      "feedback": {
+        "correct": "计算正确。终值FV = PV × (1 + r)^N = 200 × (1 + 0.04)^1 = 200 × 1.04 = 208元。这表示在4%利率下，今天的200元一年后变成208元。",
+        "incorrect": "请检查计算步骤：是否将利率4%正确转换为小数0.04？然后计算200乘以1.04。确认期数N=1。"
+      },
+      "knowledgePointIds": [
+        "slot0-kp-fv-calculation"
+      ],
+      "reviewable": true,
+      "aiEnhanceFeedback": false
+    }
+  ],
+  "coveredGoals": [
+    "理解PV与FV的含义、单位与适用条件",
+    "进行双向一期代入计算"
+  ],
+  "teachingSummary": "本活动讲解了现值(PV)和终值(FV)的含义、单位与适用条件，通过示例展示了双向一期代入计算，并进行了参数变化实验。关键点：PV是未来现金流在今天的价值，在正利率下小于FV；FV计算公式为FV=PV×(1+r)^N。实验表明利率增加会提高FV。所有计算为教学示例，不构成投资建议。"
+}
+```

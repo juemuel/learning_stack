@@ -1,0 +1,19 @@
+{
+  "schema": "passed",
+  "referencesAndCompletionRules": "passed",
+  "note": "只验证映射试验的结构与引用，不是 AI 生成质量门或真实学习会话验收",
+  "numericExamples": [
+    {
+      "answer": "220.50",
+      "result": "correct"
+    },
+    {
+      "answer": "220",
+      "result": "incorrect"
+    },
+    {
+      "answer": "复利",
+      "result": "incorrect"
+    }
+  ]
+}

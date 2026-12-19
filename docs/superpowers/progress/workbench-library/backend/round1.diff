@@ -1,0 +1,293 @@
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-before/src/modules/prompts/activity-checkpoint-guidance.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-after/src/modules/prompts/activity-checkpoint-guidance.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-before/src/modules/prompts/defaults/accepted.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-after/src/modules/prompts/defaults/accepted.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-before/src/modules/prompts/defaults/development.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-after/src/modules/prompts/defaults/development.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-before/src/modules/prompts/prompt-flow-store.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-after/src/modules/prompts/prompt-flow-store.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-before/src/modules/prompts/workbench-candidate-publisher.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-after/src/modules/prompts/workbench-candidate-publisher.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-before/src/modules/prompts/workbench-candidate-store.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-after/src/modules/prompts/workbench-candidate-store.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-before/src/modules/prompts/workbench-library-routes.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-after/src/modules/prompts/workbench-library-routes.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-before/src/modules/prompts/workbench-library-service.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-after/src/modules/prompts/workbench-library-service.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-before/src/server/app.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-after/src/server/app.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-before/src/shared/workbench-library-contracts.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-after/src/shared/workbench-library-contracts.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-before/tests/prompts/progressive-checkpoints.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-after/tests/prompts/progressive-checkpoints.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-before/tests/prompts/workbench-library.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-after/tests/prompts/workbench-library.test.ts', LF will be replaced by CRLF the next time Git touches it
+diff --git a/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-before/src/modules/prompts/prompt-flow-store.ts b/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-after/src/modules/prompts/prompt-flow-store.ts
+index 96b873b..450850a 100644
+--- a/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-before/src/modules/prompts/prompt-flow-store.ts
++++ b/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-after/src/modules/prompts/prompt-flow-store.ts
+@@ -1,5 +1,5 @@
+ import { readFile,readdir,mkdir,writeFile,unlink,link } from "node:fs/promises";
+-import { join } from "node:path";
++import { join,resolve } from "node:path";
+ import { randomUUID } from "node:crypto";
+ import type { FlowRun,FlowStepDetail,FlowTransition } from "../../shared/prompt-flow-contracts.js";
+ import { contentHash,createPromptSnapshot } from "./prompt-bundle.js";
+@@ -10,6 +10,17 @@ import type { PreparedFlow } from "./prompt-flow-input.js";
+ const flowPattern=/^flow-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+ export interface FlowSnapshot {payloadHash:string;prepared:PreparedFlow;executionHash:string;}
+ function recovery(message:string):never{throw new PromptWorkbenchError(409,"RECOVERY_REQUIRED",message);}
++
++// Shared across store instances, including the library's independent read-only store.
++// A reader never observes this process's in-flight mutable ledger replacement.
++const ledgerOperations=new Map<string,Promise<void>>();
++async function withLedger<T>(file:string,action:()=>Promise<T>):Promise<T>{
++ const absolute=resolve(file),key=process.platform==="win32"?absolute.toLowerCase():absolute;
++ const previous=ledgerOperations.get(key)??Promise.resolve();
++ const operation=previous.then(action,action),tail=operation.then(()=>{},()=>{});
++ ledgerOperations.set(key,tail);
++ try{return await operation;}finally{if(ledgerOperations.get(key)===tail)ledgerOperations.delete(key);}
++}
+ export class PromptFlowStore {
+  private tail:Promise<unknown>=Promise.resolve();
+  constructor(readonly root:string){}
+@@ -23,11 +34,11 @@ export class PromptFlowStore {
+  await publishImmutableFlowJson(reservationFile,{flowId:run.flowId,payloadHash:snapshot.payloadHash});return {run,created:true};});}
+  async snapshot(id:string):Promise<FlowSnapshot>{const s=await optionalFlowJson<FlowSnapshot>(join(this.dir(id),"snapshot.json"));if(!s)recovery("Missing execution snapshot");
+  try{const p=s.prepared;if(s.executionHash!==contentHash(p)||p.prompt.bundleHash!==createPromptSnapshot(p.prompt.bundle).bundleHash||p.transferHash!==contentHash(validateFlowTransferBundle(p.input.transferBundle)))recovery("Execution snapshot hash mismatch");}catch(e){if(e instanceof PromptWorkbenchError&&e.code==="RECOVERY_REQUIRED")throw e;recovery("Invalid execution snapshot");}return s;}
+- async compact(id:string):Promise<{run:FlowRun;snapshot:FlowSnapshot}>{const stored=await optionalFlowJson<FlowRun & {ledgerHash:string}>(join(this.dir(id),"run.json"));if(!stored)throw new PromptWorkbenchError(404,"FLOW_NOT_FOUND");const {ledgerHash,...run}=stored;if(contentHash(run)!==ledgerHash)recovery("Flow ledger checksum mismatch");const s=await this.snapshot(id);if(run.flowId!==id||run.executionHash!==s.executionHash||run.promptHash!==s.prepared.prompt.bundleHash||run.transferHash!==s.prepared.transferHash||!Array.isArray(run.steps)||!Array.isArray(run.transitions)||!Number.isInteger(run.revision))recovery("Flow ledger identity/hash mismatch");
++ async compact(id:string):Promise<{run:FlowRun;snapshot:FlowSnapshot}>{return withLedger(join(this.dir(id),"run.json"),async()=>{const stored=await optionalFlowJson<FlowRun & {ledgerHash:string}>(join(this.dir(id),"run.json"));if(!stored)throw new PromptWorkbenchError(404,"FLOW_NOT_FOUND");const {ledgerHash,...run}=stored;if(contentHash(run)!==ledgerHash)recovery("Flow ledger checksum mismatch");const s=await this.snapshot(id);if(run.flowId!==id||run.executionHash!==s.executionHash||run.promptHash!==s.prepared.prompt.bundleHash||run.transferHash!==s.prepared.transferHash||!Array.isArray(run.steps)||!Array.isArray(run.transitions)||!Number.isInteger(run.revision))recovery("Flow ledger identity/hash mismatch");
+  if(!["queued","running","succeeded","failed","interrupted"].includes(run.status)||!["adaptive-activity","compat-version"].includes(run.flowKind)||run.startNodeId!==s.prepared.input.startNodeId||run.flowKind!==s.prepared.input.flowKind||!Number.isInteger(run.actualAICalls)||run.actualAICalls<0||(run.startedAt!==null&&(typeof run.startedAt!=="string"||!Number.isFinite(Date.parse(run.startedAt)))))recovery("Invalid compact ledger fields");
+  const stepIds=new Set(run.steps.map(step=>step.stepId));
+  if(stepIds.size!==run.steps.length||run.steps.some(step=>!new RegExp("^"+id+"-step-[0-9]{3}$").test(step.stepId))||run.steps.filter(step=>step.callStarted!==null).length!==run.actualAICalls)recovery("Invalid compact step identity/count");
+- return {run,snapshot:s};}
++ return {run,snapshot:s};});}
+  async listIds():Promise<string[]>{try{return (await readdir(this.root,{withFileTypes:true})).filter(entry=>entry.isDirectory()&&flowPattern.test(entry.name)).map(entry=>entry.name).sort();}catch(e){if((e as NodeJS.ErrnoException).code==="ENOENT")return [];throw e;}}
+  async read(id:string):Promise<FlowRun>{const {run}=await this.compact(id);
+  const ids=new Set(run.steps.map(step=>step.stepId));if(ids.size!==run.steps.length||run.steps.some(step=>!new RegExp("^"+id+"-step-[0-9]{3}$").test(step.stepId)))recovery("Invalid flow step identity");
+@@ -37,7 +48,7 @@ export class PromptFlowStore {
+  if(step.artifactAvailable&&(detail.outputHash!==step.outputHash||detail.inputHash!==step.inputHash||detail.responseHash!==step.responseHash))recovery("Required artifact hash mismatch");
+  }));
+  if(calls!==run.actualAICalls)recovery("Durable callStarted count mismatch");return run;}
+- async write(run:FlowRun):Promise<void>{await atomicPromptWrite(join(this.dir(run.flowId),"run.json"),{...run,ledgerHash:contentHash(run)});}
++ async write(run:FlowRun):Promise<void>{const file=join(this.dir(run.flowId),"run.json");await withLedger(file,()=>atomicPromptWrite(file,{...run,ledgerHash:contentHash(run)}));}
+  async detail(flowId: string, stepId: string): Promise<FlowStepDetail> {
+   const run = await this.read(flowId);
+   const record = run.steps.find(step => step.stepId === stepId);
+diff --git a/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-before/src/modules/prompts/workbench-candidate-publisher.ts b/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-after/src/modules/prompts/workbench-candidate-publisher.ts
+index f1573bb..902cd0c 100644
+--- a/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-before/src/modules/prompts/workbench-candidate-publisher.ts
++++ b/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-after/src/modules/prompts/workbench-candidate-publisher.ts
+@@ -26,6 +26,8 @@ function expectedPlanContext(r:PublishReservation){const c=r.candidate;return {i
+ function expectedProvenance(r:PublishReservation,runId:string){const c=r.candidate;return {flowId:c.flowId,flow:c.provenance,outputHash:c.outputHash,source:c.source,originalIdentity:c.context.identity,identityMapping:{identity:expectedIdentity(r),runId,planId:r.planId},originalContextHash:contentHash(c.context),importRequestHash:r.requestHash};}
+ export class WorkbenchCandidatePublisher {
+  constructor(private readonly root:string,private readonly store:WorkbenchCandidateStore,private readonly lock:CourseLock,private readonly crash?:(point:string)=>void|Promise<void>){}
++ /** Verifies an existing formal publication; never resumes, writes, recovers or calls AI. */
++ readPublished(receipt:PublishReservation):Promise<WorkbenchPublishResult>{return this.verifyPublished(receipt);}
+  async publish(candidate:WorkbenchCandidate,input:WorkbenchPublishInput):Promise<WorkbenchPublishResult>{if(!input.clientRequestId?.trim()||input.clientRequestId.length>255||!input.title?.trim()||input.title.length>200||!/^[0-9a-f]{64}$/.test(input.expectedOutputHash))throw new PromptWorkbenchError(400,"INVALID_PUBLICATION_INPUT");return this.store.locked(async()=>{const keyHash=contentHash(input.clientRequestId),requestHash=contentHash({flowId:candidate.flowId,...input}),existing=await this.store.reservation(keyHash);if(existing){if(existing.requestHash!==requestHash)throw new PromptWorkbenchError(409,"PUBLICATION_KEY_REUSED");if(existing.result)return existing.result;return this.resumeForRequest(existing);}if(candidate.outputHash!==input.expectedOutputHash)throw new PromptWorkbenchError(409,"CANDIDATE_STALE");if(!candidate.publication.eligible||!candidate.course)throw new PromptWorkbenchError(409,"CANDIDATE_NOT_PUBLISHABLE",candidate.publication.reasons.join("；"));const token=keyHash.slice(0,16),r:PublishReservation={keyHash,requestHash,candidate:structuredClone(candidate),title:input.title.trim(),courseId:"wc"+token,contractRevisionId:"ctr-"+token,syllabusRevisionId:"syl-"+token,planJobId:"adapt-job-"+contentHash(keyHash+"planjob").slice(0,16),activityJobId:"adapt-job-"+contentHash(keyHash+"actjob").slice(0,16),planId:"plan-"+contentHash(keyHash+"plan").slice(0,16),activitySnapshotId:"act-snap-"+contentHash(keyHash+"activity").slice(0,16),createdAt:new Date().toISOString(),state:"pending",result:null};if(await exists(join(this.root,"syllabus",r.courseId))||await exists(join(this.root,"adaptive",r.courseId)))invalid("目标课程身份冲突；不会覆盖已有课程");await this.store.saveReservation(r);return this.resumeForRequest(r,true);});}
+  private async resumeForRequest(r:PublishReservation,newReservation=false):Promise<WorkbenchPublishResult>{try{if(newReservation)await this.crash?.("reserved");return await this.resume(r);}catch(e){throw new PromptWorkbenchError(503,"PUBLICATION_STATUS_UNKNOWN",(e as Error).message);}}
+  async startupRecovery():Promise<void>{await this.store.locked(async()=>{for(const r of await this.store.pending())await this.resume(r);});}
+@@ -62,3 +64,4 @@ export class WorkbenchCandidatePublisher {
+   return {courseId:r.courseId,syllabusRevisionId:r.syllabusRevisionId,blueprintId:run.blueprintId,runId:run.runId,activitySnapshotId:r.activitySnapshotId,courseUrl:"/learn/courses/"+r.courseId};
+  }
+ }
++
+diff --git a/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-before/src/modules/prompts/workbench-library-routes.ts b/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-after/src/modules/prompts/workbench-library-routes.ts
+index 3b34413..616922d 100644
+--- a/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-before/src/modules/prompts/workbench-library-routes.ts
++++ b/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-after/src/modules/prompts/workbench-library-routes.ts
+@@ -7,6 +7,6 @@ export async function registerWorkbenchLibraryRoutes(app:FastifyInstance,service
+  const guard=async(reply:FastifyReply,action:()=>Promise<unknown>)=>{try{return await action();}catch(e){if(e instanceof PromptWorkbenchError)return reply.code(e.status).send({code:e.code,message:e.message});return reply.code(409).send({code:'RECOVERY_REQUIRED',message:'记录库不可读取'});}};
+  const prefix='/api/prompt-workbench';
+  app.get(prefix+'/flows',async(request,reply)=>guard(reply,()=>{const parsed=querySchema.safeParse(request.query);if(!parsed.success)throw new PromptWorkbenchError(400,'INVALID_LIBRARY_REQUEST');return service.list(parsed.data);}));
+- app.get(prefix+'/flows/:flowId/publications',async(request,reply)=>guard(reply,async()=>({publications:await service.publications((request.params as {flowId:string}).flowId)})));
++ app.get(prefix+'/flows/:flowId/publications',async(request,reply)=>guard(reply,()=>service.publications((request.params as {flowId:string}).flowId)));
+  app.get(prefix+'/courses/:courseId/origin',async(request,reply)=>guard(reply,async()=>({origin:await service.origin((request.params as {courseId:string}).courseId)})));
+ }
+diff --git a/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-before/src/modules/prompts/workbench-library-service.ts b/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-after/src/modules/prompts/workbench-library-service.ts
+index 494b6f3..7966c9f 100644
+--- a/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-before/src/modules/prompts/workbench-library-service.ts
++++ b/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-after/src/modules/prompts/workbench-library-service.ts
+@@ -2,7 +2,7 @@ import {join} from 'node:path';
+ import {readFile} from 'node:fs/promises';
+ import {z} from 'zod';
+ import {isDeepStrictEqual} from 'node:util';
+-import type {WorkbenchFlowListInput,WorkbenchFlowPage,WorkbenchFlowSummary,WorkbenchPublication,WorkbenchCourseOrigin} from '../../shared/workbench-library-contracts.js';
++import type {WorkbenchFlowListInput,WorkbenchFlowPage,WorkbenchFlowSummary,WorkbenchPublication,WorkbenchCourseOrigin,WorkbenchPublicationsResult} from '../../shared/workbench-library-contracts.js';
+ import {activitySnapshotManifestSchema,versionLearningRunSchema,versionTeachingPlanSchema,adaptiveSessionRecordSchema} from '../../shared/adaptive-contracts.js';
+ import {PromptFlowStore} from './prompt-flow-store.js';
+ import {WorkbenchCandidateStore,type PublishReservation} from './workbench-candidate-store.js';
+@@ -11,6 +11,8 @@ import {contentHash} from './prompt-bundle.js';
+ import {optionalFlowJson} from './prompt-flow-transfer-config.js';
+ import {SyllabusStore} from '../syllabus/syllabus-store.js';
+ import {sha256Hex} from '../authoring/fs-utils.js';
++import {WorkbenchCandidatePublisher} from './workbench-candidate-publisher.js';
++import {CourseLock} from '../authoring/course-lock.js';
+ 
+ const flowIdPattern=/^flow-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+ const date=z.string().refine(s=>Number.isFinite(Date.parse(s)));
+@@ -25,11 +27,12 @@ function before(a:{startedAt:string|null;flowId:string},b:{startedAt:string|null
+ }
+ export interface WorkbenchLibraryServiceOptions {runtimeRoot:string;candidates?:WorkbenchCandidateStore;flows?:PromptFlowStore;}
+ export class WorkbenchLibraryService {
+- private readonly flows:PromptFlowStore;private readonly candidates:WorkbenchCandidateStore;private readonly syllabus:SyllabusStore;
++ private readonly flows:PromptFlowStore;private readonly candidates:WorkbenchCandidateStore;private readonly syllabus:SyllabusStore;private readonly publisher:WorkbenchCandidatePublisher;
+  constructor(private readonly options:WorkbenchLibraryServiceOptions){
+   this.flows=options.flows??new PromptFlowStore(join(options.runtimeRoot,'prompt-workbench','flows'));
+   this.candidates=options.candidates??new WorkbenchCandidateStore(join(options.runtimeRoot,'prompt-workbench','candidates'));
+   this.syllabus=new SyllabusStore(join(options.runtimeRoot,'syllabus'),join(options.runtimeRoot,'versions'));
++  this.publisher=new WorkbenchCandidatePublisher(options.runtimeRoot,this.candidates,new CourseLock());
+  }
+  private async target(r:PublishReservation):Promise<WorkbenchPublication['availability']>{
+   if(r.state==='pending')return 'unknown';
+@@ -50,11 +53,15 @@ export class WorkbenchLibraryService {
+    const activityBase=join(base,'activities',result.activitySnapshotId),[content,questions,planRaw,sessionRaw]=await Promise.all([bytes(join(activityBase,'content.json')),bytes(join(activityBase,'questions.json')),optionalFlowJson(join(base,'plan.json')),optionalFlowJson(join(base,'session.json'))]);
+    if(!content||!questions||!planRaw||!sessionRaw)return 'missing';
+    if(sha256Hex(content)!==snapshot.contentSha256||sha256Hex(questions)!==snapshot.questionsSha256)return 'unknown';
++   if(contentHash({activity:JSON.parse(content.toString('utf8')),questions:JSON.parse(questions.toString('utf8')),coveredGoals:snapshot.coveredGoals,teachingSummary:snapshot.teachingSummary})!==r.candidate.outputHash)return 'unknown';
+    const plan=versionTeachingPlanSchema.parse(planRaw),session=adaptiveSessionRecordSchema.parse(sessionRaw);
+    if(plan.planId!==r.planId||plan.identity.courseId!==result.courseId||plan.identity.syllabusRevisionId!==result.syllabusRevisionId||plan.identity.blueprintId!==result.blueprintId||session.courseId!==result.courseId||session.syllabusRevisionId!==result.syllabusRevisionId||session.blueprintId!==result.blueprintId||session.runId!==result.runId||session.sessionId!==run.sessionId)return 'unknown';
+    const provenance=await optionalFlowJson<any>(join(this.options.runtimeRoot,'syllabus',result.courseId,'workbench-provenance.json'));
+    if(!provenance)return 'missing';
+    if(provenance.flowId!==r.candidate.flowId||provenance.outputHash!==r.candidate.outputHash||provenance.importRequestHash!==r.requestHash||!isDeepStrictEqual(provenance.flow,r.candidate.provenance)||provenance.identityMapping?.identity?.courseId!==result.courseId||provenance.identityMapping?.runId!==result.runId)return 'unknown';
++   // Reuse the existing read-only verifier for full provenance, original plan/ref/job/input
++   // integrity and immutable imported payload, while allowing later learning progress.
++   if(!isDeepStrictEqual(await this.publisher.readPublished(r),result))return 'unknown';
+    return 'available';
+   }catch{return 'unknown';}
+  }
+@@ -91,10 +98,12 @@ export class WorkbenchLibraryService {
+   const page=selected.slice(0,limit),last=page.at(-1);
+   return {records:page,nextCursor:selected.length>limit&&last?Buffer.from(JSON.stringify({v:1,startedAt:last.startedAt,flowId:last.flowId,filterHash})).toString('base64url'):null};
+  }
+- async publications(flowId:string):Promise<WorkbenchPublication[]>{
++ async publications(flowId:string):Promise<WorkbenchPublicationsResult>{
+   await this.flows.compact(flowId);const index=await this.publicationIndex();
+-  if(index.issues.some(issue=>issue.flowId===null||issue.flowId===flowId))throw new PromptWorkbenchError(409,'RECOVERY_REQUIRED','发布凭据校验失败');
+-  return index.byFlow.get(flowId)??[];
++  const issues=index.issues.some(issue=>issue.flowId===null||issue.flowId===flowId)?['发布凭据校验失败；部分关联不可确认']:[];
++  const publications=index.byFlow.get(flowId)??[];
++  if(publications.some(p=>p.state==='completed'&&p.availability==='unknown'))issues.push('部分正式课程校验失败，暂不可跳转');
++  return {publications,issues};
+  }
+  async origin(courseId:string):Promise<WorkbenchCourseOrigin|null>{
+   if(!/^[a-z0-9][a-z0-9-]{0,127}$/.test(courseId))return null;
+diff --git a/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-before/src/shared/workbench-library-contracts.ts b/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-after/src/shared/workbench-library-contracts.ts
+index ab83835..8a88b10 100644
+--- a/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-before/src/shared/workbench-library-contracts.ts
++++ b/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-after/src/shared/workbench-library-contracts.ts
+@@ -14,5 +14,6 @@ export interface WorkbenchFlowSummary {
+  publications:WorkbenchPublication[];issue:string|null;
+ }
+ export interface WorkbenchFlowPage {records:WorkbenchFlowSummary[];nextCursor:string|null;}
++export interface WorkbenchPublicationsResult {publications:WorkbenchPublication[];issues:string[];}
+ export interface WorkbenchFlowListInput {limit?:number;cursor?:string;query?:string;status?:FlowStatus;}
+ export interface WorkbenchCourseOrigin {courseId:string;flowId:string;title:string;}
+diff --git a/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-before/tests/prompts/workbench-library.test.ts b/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-after/tests/prompts/workbench-library.test.ts
+index 30326e8..4bdb4f8 100644
+--- a/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-before/tests/prompts/workbench-library.test.ts
++++ b/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/round1-after/tests/prompts/workbench-library.test.ts
+@@ -7,8 +7,10 @@ import Fastify from 'fastify';
+ import {PromptFlowService} from '../../src/modules/prompts/prompt-flow-service.js';
+ import {PromptFlowStore} from '../../src/modules/prompts/prompt-flow-store.js';
+ import {WorkbenchCandidateService} from '../../src/modules/prompts/workbench-candidate-service.js';
++import {AdaptiveStore} from '../../src/modules/adaptive/adaptive-store.js';
+ import {contentHash} from '../../src/modules/prompts/prompt-bundle.js';
+ import {flowInput,recordingFlowGateway,waitForFlow} from './fixtures/prompt-flow-fixtures.js';
++vi.mock('node:fs/promises',{spy:true});
+ 
+ async function setup(){
+  const root=await mkdtemp(join(tmpdir(),'workbench-library-')),recording=recordingFlowGateway();
+@@ -73,7 +75,7 @@ it('retains multiple completed publications, keeps pending unconfirmed, verifies
+  const pending=new WorkbenchCandidateService({runtimeRoot:f.root,flows:f.flows,crashPoint:()=>{throw Error('pending');}});
+  await expect(pending.publish(run.flowId,{...input,clientRequestId:'pending'})).rejects.toThrow();
+  const before=await tree(f.root),calls=f.recording.nodes.length;
+- const publications=await f.library.publications(run.flowId);
++ const {publications,issues}=await f.library.publications(run.flowId);expect(issues).toEqual([]);
+  expect(publications).toHaveLength(3);
+  expect(publications.filter(p=>p.state==='completed').map(p=>p.availability)).toEqual(['available','available']);
+  expect(publications.find(p=>p.state==='pending')).toMatchObject({result:null,availability:'unknown'});
+@@ -81,19 +83,24 @@ it('retains multiple completed publications, keeps pending unconfirmed, verifies
+  expect(await f.library.origin('external-course')).toBeNull();
+  expect((await f.library.list()).records[0].publications).toHaveLength(3);
+  expect(f.recording.nodes).toHaveLength(calls);expect(await tree(f.root)).toEqual(before);
++ const adaptive=new AdaptiveStore(f.root),formalRun=await adaptive.readRun(one.runId),session=await adaptive.readSession(formalRun!.sessionId);
++ await adaptive.saveSession({...session!,startedAt:new Date().toISOString()});
++ expect((await f.library.publications(run.flowId)).publications.find(p=>p.result?.courseId===one.courseId)?.availability).toBe('available');
++ expect(await f.library.origin(one.courseId)).toEqual({courseId:one.courseId,flowId:run.flowId,title:'分类课程'});
+  await rm(join(f.root,'syllabus',two.courseId),{recursive:true});
+- expect((await f.library.publications(run.flowId)).find(p=>p.result?.courseId===two.courseId)?.availability).toBe('missing');
++ expect((await f.library.publications(run.flowId)).publications.find(p=>p.result?.courseId===two.courseId)?.availability).toBe('missing');
+  expect(await f.library.origin(two.courseId)).toBeNull();
+ });
+ 
+ it('corrupt publication does not hide healthy publications or produce an origin',async()=>{
+  const f=await setup(),run=await full(f),candidate=await f.candidates.candidate(run.flowId);
+  const result=await f.candidates.publish(run.flowId,{clientRequestId:'corrupt',title:'课程',expectedOutputHash:candidate.outputHash});
++ const healthy=await f.candidates.publish(run.flowId,{clientRequestId:'healthy',title:'可用课程',expectedOutputHash:candidate.outputHash});
+  const file=join(f.candidates.store.root,'reservations',contentHash('corrupt')+'.json');
+  const record=JSON.parse(await readFile(file,'utf8'));record.data.title='tampered';await writeFile(file,JSON.stringify(record));
+- const summary=(await f.library.list()).records[0];expect(summary.issue).toContain('发布凭据');expect(summary.publications).toEqual([]);
++ const summary=(await f.library.list()).records[0];expect(summary.issue).toContain('发布凭据');expect(summary.publications).toHaveLength(1);expect(summary.publications[0].result?.courseId).toBe(healthy.courseId);
+  expect(await f.library.origin(result.courseId)).toBeNull();
+- await expect(f.library.publications(run.flowId)).rejects.toMatchObject({code:'RECOVERY_REQUIRED'});
++ const detail=await f.library.publications(run.flowId);expect(detail.issues).toContain('发布凭据校验失败；部分关联不可确认');expect(detail.publications[0].result?.courseId).toBe(healthy.courseId);
+ });
+ 
+ it('GET routes expose only DTOs and reject invalid query/cursor while leaving disk and AI untouched',async()=>{
+@@ -103,7 +110,7 @@ it('GET routes expose only DTOs and reject invalid query/cursor while leaving di
+  const list=await app.inject({url:'/api/prompt-workbench/flows'});expect(list.statusCode).toBe(200);
+  expect(Object.keys(list.json().records[0]).sort()).toEqual(['flowId','title','startedAt','status','flowKind','startNodeId','actualAICalls','source','publications','issue'].sort());
+  expect(list.body).not.toMatch(/rawResponse|generationResponseRaw|clientRequestId|promptBundle|keyHash|requestHash|activityPayload/);
+- expect((await app.inject({url:'/api/prompt-workbench/flows/'+run.flowId+'/publications'})).json()).toEqual({publications:[]});
++ expect((await app.inject({url:'/api/prompt-workbench/flows/'+run.flowId+'/publications'})).json()).toEqual({publications:[],issues:[]});
+  expect((await app.inject({url:'/api/prompt-workbench/courses/external-course/origin?flowId='+run.flowId})).json()).toEqual({origin:null});
+  for(const query of ['limit=0','limit=101','cursor=x','status=unavailable','limit=1.5'])expect((await app.inject({url:'/api/prompt-workbench/flows?'+query})).statusCode).toBe(400);
+  expect((await app.inject({url:'/api/prompt-workbench/flows/flow-invalid/publications'})).statusCode).toBe(404);
+@@ -140,12 +147,12 @@ it('does not offer an available link for missing or corrupted formal content or
+  const activity=join(f.root,'adaptive',result.courseId,result.syllabusRevisionId,result.blueprintId,result.runId,'activities',result.activitySnapshotId);
+  const content=join(activity,'content.json'),original=await readFile(content);
+  await rm(content);
+- expect((await f.library.publications(run.flowId))[0].availability).toBe('missing');expect(await f.library.origin(result.courseId)).toBeNull();
+- await writeFile(content,'{}');expect((await f.library.publications(run.flowId))[0].availability).toBe('unknown');
++ expect((await f.library.publications(run.flowId)).publications[0].availability).toBe('missing');expect(await f.library.origin(result.courseId)).toBeNull();
++ await writeFile(content,'{}');expect((await f.library.publications(run.flowId)).publications[0].availability).toBe('unknown');
+  await writeFile(content,original);
+  const file=join(f.root,'syllabus',result.courseId,'workbench-provenance.json'),provenance=JSON.parse(await readFile(file,'utf8'));
+  provenance.flowId='flow-'+randomUUID();await writeFile(file,JSON.stringify(provenance));
+- expect((await f.library.publications(run.flowId))[0].availability).toBe('unknown');expect(await f.library.origin(result.courseId)).toBeNull();
++ expect((await f.library.publications(run.flowId)).publications[0].availability).toBe('unknown');expect(await f.library.origin(result.courseId)).toBeNull();
+ });
+ 
+ it('unreadable publication JSON is explicit without poisoning other valid list rows',async()=>{
+@@ -154,4 +161,30 @@ it('unreadable publication JSON is explicit without poisoning other valid list r
+  await writeFile(join(f.candidates.store.root,'reservations','f'.repeat(64)+'.json'),'{bad');
+  const row=(await f.library.list()).records[0];expect(row.status).toBe('succeeded');expect(row.issue).toContain('发布凭据');
+  expect(row.publications[0].result?.courseId).toBe(result.courseId);expect(row.publications[0].availability).toBe('available');
++ const response=await f.library.publications(run.flowId);expect(response.publications).toHaveLength(1);expect(response.issues).toContain('发布凭据校验失败；部分关联不可确认');
++});
++
++it('coordinates ledger replacement with compact readers from a separate store instance',async()=>{
++ const f=await setup(),run=await full(f),root=join(f.root,'prompt-workbench','flows'),writer=new PromptFlowStore(root),reader=new PromptFlowStore(root);
++ const latest=await f.flows.get(run.flowId);latest.revision++;
++ const actualFS=await vi.importActual<typeof import('node:fs/promises')>('node:fs/promises'),mockedFS=await import('node:fs/promises');
++ const target=join(root,run.flowId,'run.json');let release!:()=>void,reached!:()=>void;
++ const barrier=new Promise<void>(r=>release=r),started=new Promise<void>(r=>reached=r);
++ vi.mocked(mockedFS.rename).mockImplementation(async(from,to)=>{if(String(to)===target){await actualFS.unlink(target);reached();await barrier;}return actualFS.rename(from,to);});
++ const writing=writer.write(latest);await started;
++ let settled=false;const reading=reader.compact(run.flowId).then(value=>{settled=true;return {value};},error=>{settled=true;return {error};});
++ try{await new Promise(r=>setTimeout(r,10));expect(settled).toBe(false);}finally{release();await writing;}
++ const result=await reading;expect(result).toHaveProperty('value.run.revision',latest.revision);
++});
++
++it('matches the complete published payload and provenance rather than only content checksums',async()=>{
++ const f=await setup(),run=await full(f),candidate=await f.candidates.candidate(run.flowId);
++ const result=await f.candidates.publish(run.flowId,{clientRequestId:'manifest-fields',title:'课程',expectedOutputHash:candidate.outputHash});
++ const activity=join(f.root,'adaptive',result.courseId,result.syllabusRevisionId,result.blueprintId,result.runId,'activities',result.activitySnapshotId),manifestFile=join(activity,'manifest.json');
++ const original=JSON.parse(await readFile(manifestFile,'utf8'));await writeFile(manifestFile,JSON.stringify({...original,teachingSummary:'altered summary'}));
++ expect((await f.library.list()).records[0].publications[0].availability).toBe('unknown');expect(await f.library.origin(result.courseId)).toBeNull();
++ await writeFile(manifestFile,JSON.stringify(original));
++ const provenanceFile=join(f.root,'syllabus',result.courseId,'workbench-provenance.json'),provenance=JSON.parse(await readFile(provenanceFile,'utf8'));
++ provenance.originalContextHash='0'.repeat(64);await writeFile(provenanceFile,JSON.stringify(provenance));
++ expect((await f.library.list()).records[0].publications[0].availability).toBe('unknown');expect(await f.library.origin(result.courseId)).toBeNull();
+ });

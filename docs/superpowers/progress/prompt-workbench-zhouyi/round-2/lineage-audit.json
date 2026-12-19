@@ -1,0 +1,18 @@
+{
+  "parentFlowId": "flow-460b57f6-6683-40e9-aeeb-e19f7d347557",
+  "flowId": "flow-20360610-7b52-47ec-835c-193659c7f09d",
+  "checks": {
+    "startAtEditor": true,
+    "sameActualEditorInput": true,
+    "sameOriginalFrozenRequest": true,
+    "sameActualDraft": true,
+    "upstreamSeededWithoutNewCalls": true,
+    "finalGatePassed": true,
+    "sameFrozenSlot": true,
+    "sameFrozenCoverage": true,
+    "mandatoryQuestionsAreJudged": true,
+    "allCalledAIHaveRaw": true,
+    "noSemanticPassClaim": true
+  },
+  "ok": true
+}

@@ -1,0 +1,32 @@
+{
+  "activitySnapshotId": "act-snap-9be29ca7ecd64b96",
+  "identity": {
+    "courseId": "chinese-metaphysics",
+    "syllabusRevisionId": "syl-850eb684b4c04cf3",
+    "blueprintId": "v2",
+    "learnerId": "default"
+  },
+  "runId": "run-c7a88d143d2e47e3",
+  "planId": "plan-f0084436fe7b438f",
+  "slotId": "slot-0",
+  "coveredGoals": [
+    "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。",
+    "独立符号分类或编码"
+  ],
+  "teachingSummary": "本活动通过虚构人物小李的任务引入十干的顺序、阴阳属性和五行归属，承接旧总结中的阴阳五行背景，强调符号系统的象征性和非绝对化。通过表格和逐步示例展示分类方法，并设计可执行的小实验观察符号变化。学习者应能独立对天干进行阴阳与五行的分类，同时明确符号约定不等于现实因果或命运预测。",
+  "provenance": {
+    "jobId": "adapt-job-2e43023dec3647a2",
+    "inputHash": "f74828a9f658229a9b959f1a0c072205181b06015904e9356376880912b37da1",
+    "strategy": "adaptive-ai-v1",
+    "generatedAt": "2026-10-09T01:42:06.811Z",
+    "validation": {
+      "gateVersion": "adaptive-activity-v1",
+      "structural": "passed",
+      "semantic": "not-run",
+      "checkedAt": "2026-10-09T01:42:06.811Z"
+    }
+  },
+  "schemaVersion": 1,
+  "contentSha256": "bf640884762bf69effb72d1a18a668c16243a14c06b510e02f42cf37feb159af",
+  "questionsSha256": "84fd0b0319e1f8ed28c3383c4eb3d4466b65ef164c5304a6c5876c1307355a00"
+}

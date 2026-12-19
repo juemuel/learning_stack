@@ -1,0 +1,102 @@
+[
+  {
+    "jobId": "adapt-job-100a58f76f324132",
+    "identity": {
+      "courseId": "c7c5b76a5291691f3",
+      "syllabusRevisionId": "syl-992a2fb08a3e4c21",
+      "blueprintId": "v2",
+      "learnerId": "default"
+    },
+    "runId": "run-400ee3a96ccd4fd6",
+    "kind": "plan",
+    "slotId": null,
+    "inputHash": "ddb1adca4e29f907cb12785d3dfb057b87af2060e18b091a05d7cead6dbc5b79",
+    "status": "succeeded",
+    "attemptNo": 1,
+    "candidateSnapshotId": null,
+    "candidatePlanId": "plan-88e3d5822e164271",
+    "errorCode": null,
+    "retryKeys": [],
+    "createdAt": "2026-10-08T11:45:46.750Z"
+  },
+  {
+    "jobId": "adapt-job-298271cbad294168",
+    "identity": {
+      "courseId": "c7c5b76a5291691f3",
+      "syllabusRevisionId": "syl-992a2fb08a3e4c21",
+      "blueprintId": "v2",
+      "learnerId": "default"
+    },
+    "runId": "run-400ee3a96ccd4fd6",
+    "kind": "activity",
+    "slotId": "slot-1-tvm",
+    "inputHash": "a214843a54f6292ab906433873f2d8818cc40b59896f72340130eb3cad51cc3a",
+    "status": "succeeded",
+    "attemptNo": 1,
+    "candidateSnapshotId": "act-snap-f58905d993ac4f81",
+    "candidatePlanId": null,
+    "errorCode": null,
+    "retryKeys": [],
+    "createdAt": "2026-10-08T11:46:31.306Z"
+  },
+  {
+    "jobId": "adapt-job-b1871a17158145ad",
+    "identity": {
+      "courseId": "c7c5b76a5291691f3",
+      "syllabusRevisionId": "syl-992a2fb08a3e4c21",
+      "blueprintId": "v2",
+      "learnerId": "default"
+    },
+    "runId": "run-400ee3a96ccd4fd6",
+    "kind": "activity",
+    "slotId": "slot-2-compound",
+    "inputHash": "7b7c7b9b006d2b64d96b9a495fabdd3420ebed7238a363a072cc96d58e681149",
+    "status": "succeeded",
+    "attemptNo": 1,
+    "candidateSnapshotId": "act-snap-79c86167a88c4c27",
+    "candidatePlanId": null,
+    "errorCode": null,
+    "retryKeys": [],
+    "createdAt": "2026-10-08T11:48:34.957Z"
+  },
+  {
+    "jobId": "adapt-job-d60523816a5c48c5",
+    "identity": {
+      "courseId": "c861919d9a76e1a31",
+      "syllabusRevisionId": "syl-63108664cd714af6",
+      "blueprintId": "v2",
+      "learnerId": "default"
+    },
+    "runId": "run-7d0833ed56ad4fad",
+    "kind": "plan",
+    "slotId": null,
+    "inputHash": "ac9cb4b1025eb280cc22e86d75544bb87719b2922a9e0ebb12287173163202a8",
+    "status": "succeeded",
+    "attemptNo": 1,
+    "candidateSnapshotId": null,
+    "candidatePlanId": "plan-e73cb4e5b0d64828",
+    "errorCode": null,
+    "retryKeys": [],
+    "createdAt": "2026-10-08T11:43:40.442Z"
+  },
+  {
+    "jobId": "adapt-job-13c27ba526f846ff",
+    "identity": {
+      "courseId": "c861919d9a76e1a31",
+      "syllabusRevisionId": "syl-63108664cd714af6",
+      "blueprintId": "v2",
+      "learnerId": "default"
+    },
+    "runId": "run-7d0833ed56ad4fad",
+    "kind": "activity",
+    "slotId": "slot0",
+    "inputHash": "f9f6eb08b51cae33bd3a26b694006ea7fb7932eb897d9bc305ba1754d933dc4b",
+    "status": "failed",
+    "attemptNo": 1,
+    "candidateSnapshotId": "act-snap-490da128870245ed",
+    "candidatePlanId": null,
+    "errorCode": "SCHEMA_FAILED",
+    "retryKeys": [],
+    "createdAt": "2026-10-08T11:44:12.579Z"
+  }
+]

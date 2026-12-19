@@ -1,0 +1,19 @@
+{
+  "scope": "frontend completed-version details",
+  "red": {
+    "command": "pnpm exec vitest run tests/web/completed-version-details-page.test.tsx --maxWorkers=1 --no-file-parallelism",
+    "exitCode": 1,
+    "reason": "Failed to resolve import ../../src/web/pages/CompletedVersionDetailsPage.js; requested page does not yet exist",
+    "recordKind": "observed tool output summary, not a verbatim command transcript"
+  },
+  "green": {
+    "command": "pnpm exec vitest run tests/web/completed-version-details-page.test.tsx tests/web/course-detail-page.test.tsx tests/web/syllabus-course-page.test.tsx tests/web/version-learning-page.test.tsx tests/web/adaptive-learning-page.test.tsx --maxWorkers=1 --no-file-parallelism",
+    "exitCode": 0,
+    "passedFiles": 5,
+    "passedTests": 49,
+    "durationSeconds": 13.22
+  },
+  "typecheck": { "command": "pnpm exec tsc --noEmit", "exitCode": 0 },
+  "constraints": ["No backend, shared contracts, runtime, or source course changes by this agent", "No AI external calls", "No commit created"],
+  "implementation": ["GET-only completed details page", "completed titles link to details including imported completion without snapshot", "completed learning route redirects before predecessor lock and creates no session", "generated teaching body shares TeachingSections", "legacy iframe sandbox empty", "legacy summary remains separately accessible", "metadata-only completion explicitly reports missing saved body", "locked authoring controls stay hidden and review entry stays accessible"]
+}

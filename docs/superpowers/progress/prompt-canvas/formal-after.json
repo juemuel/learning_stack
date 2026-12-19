@@ -1,0 +1,28 @@
+{
+  "active": "a8e58378066564619be3217d7c165c6d22d357e249db4d159b7dff1323bbf0a8",
+  "draft": null,
+  "nodes": 9,
+  "original144Changed": 0,
+  "http": [
+    {
+      "path": "/api/health",
+      "status": 200,
+      "unchanged": true
+    },
+    {
+      "path": "/api/courses/cfa--level-1/versions",
+      "status": 200,
+      "unchanged": true
+    },
+    {
+      "path": "/api/courses/cfa--level-1/versions/v1/details",
+      "status": 200,
+      "unchanged": true
+    },
+    {
+      "path": "/api/courses/chinese-metaphysics/versions/v1/details",
+      "status": 200,
+      "unchanged": true
+    }
+  ]
+}

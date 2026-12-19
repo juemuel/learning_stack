@@ -1,0 +1,10 @@
+$ vitest run "tests/syllabus/legacy-adaptive-import.test.ts" "tests/syllabus/syllabus-service.test.ts" "tests/web/course-catalog-page.test.tsx" "tests/web/course-detail-page.test.tsx" "--maxWorkers=2"
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+
+ Test Files  4 passed (4)
+      Tests  52 passed (52)
+   Start at  02:46:37
+   Duration  3.50s (transform 689ms, setup 0ms, import 1.96s, tests 1.71s, environment 1.96s)
+

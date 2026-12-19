@@ -1,0 +1,181 @@
+{
+  "flowId": "flow-b3e6da6d-0449-48c3-bf8f-de946e371912",
+  "stepId": "flow-b3e6da6d-0449-48c3-bf8f-de946e371912-step-015",
+  "record": {
+    "stepId": "flow-b3e6da6d-0449-48c3-bf8f-de946e371912-step-015",
+    "templateStepId": "decode:activity-draft",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:activity-draft",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T07:21:07.118Z",
+    "finishedAt": "2026-10-11T07:21:07.120Z",
+    "durationMilliseconds": 2,
+    "callStarted": null,
+    "inputHash": "b1449b03805ca75f6084dc63b5eafada33ed54e998efdcc7e103a5cbc7b48fa8",
+    "outputHash": "823cf8caabee2f89c8a1bcaaabe9d8695b3ae31f4d3063916f7bc7be296843de",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\n  \"activity\": {\n    \"id\": \"slot0\",\n    \"title\": \"阴阳爻的识别与解释\",\n    \"kind\": \"teaching\",\n    \"purpose\": \"帮助学习者识别并解释阴阳爻的符号与含义\",\n    \"contentBlocks\": [\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot0-intro-heading\",\n        \"level\": 1,\n        \"text\": \"引入\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot0-intro-story\",\n        \"paragraphs\": [\n          \"虚构教学场景：小明在开始学习《周易》时，对书中由横线组成的符号感到困惑。他看到有些横线是连续的，有些是断开的，不清楚这些符号代表什么。他的任务是先弄懂这些基本符号的含义，以便后续理解更复杂的卦象。\"\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot0-explain-heading\",\n        \"level\": 1,\n        \"text\": \"讲解\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot0-explain-text\",\n        \"paragraphs\": [\n          \"在《周易》中，最基本的符号是爻，分为阳爻和阴爻。阳爻是一条连续的横线“—”，代表阳、刚、动、男、日等积极主动的方面。阴爻是一条断开的横线“- -”，代表阴、柔、静、女、月等消极被动的方面。这两种符号是构成八卦和六十四卦的基础。\"\n        ]\n      },\n      {\n        \"type\": \"table\",\n        \"blockId\": \"slot0-line-table\",\n        \"headers\": [\"符号\", \"名称\", \"基本含义\"],\n        \"rows\": [\n          [\"—\", \"阳爻\", \"代表阳刚、主动、男性等\"],\n          [\"- -\", \"阴爻\", \"代表阴柔、被动、女性等\"]\n        ]\n      }\n    ],\n    \"questionBindings\": [\n      {\n        \"bindingId\": \"slot0-binding1\",\n        \"questionId\": \"slot0-question1\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 0\n      },\n      {\n        \"bindingId\": \"slot0-binding2\",\n        \"questionId\": \"slot0-question2\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 1\n      }\n    ],\n    \"completionRule\": {\n      \"type\": \"required-questions-correct\"\n    }\n  },\n  \"questions\": [\n    {\n      \"id\": \"slot0-question1\",\n      \"prompt\": \"在《周易》中，连续的横线“—”代表什么？\",\n      \"type\": \"single-choice\",\n      \"choices\": [\n        {\n          \"id\": \"a\",\n          \"text\": \"阴爻\"\n        },\n        {\n          \"id\": \"b\",\n          \"text\": \"阳爻\"\n        },\n        {\n          \"id\": \"c\",\n          \"text\": \"爻位\"\n        },\n        {\n          \"id\": \"d\",\n          \"text\": \"卦象\"\n        }\n      ],\n      \"correctChoiceId\": \"b\",\n      \"feedback\": {\n        \"correct\": \"正确！连续的横线是阳爻，代表阳刚之气。\",\n        \"incorrect\": \"不对，连续的横线是阳爻，而不是阴爻或其他概念。请记住阳爻的符号特征。\"\n      },\n      \"knowledgePointIds\": [\"yin-yang-line\"],\n      \"reviewable\": true\n    },\n    {\n      \"id\": \"slot0-question2\",\n      \"prompt\": \"断开的横线“- -”通常被称为？\",\n      \"type\": \"single-choice\",\n      \"choices\": [\n        {\n          \"id\": \"a\",\n          \"text\": \"阳爻\"\n        },\n        {\n          \"id\": \"b\",\n          \"text\": \"阴爻\"\n        },\n        {\n          \"id\": \"c\",\n          \"text\": \"爻\"\n        },\n        {\n          \"id\": \"d\",\n          \"text\": \"卦\"\n        }\n      ],\n      \"correctChoiceId\": \"b\",\n      \"feedback\": {\n        \"correct\": \"正确！断开的横线是阴爻，代表阴柔之气。\",\n        \"incorrect\": \"不对，断开的横线是阴爻，而不是阳爻或其他。请区分阴阳爻的符号。\"\n      },\n      \"knowledgePointIds\": [\"yin-yang-line\"],\n      \"reviewable\": true\n    }\n  ],\n  \"coveredGoals\": [\n    \"能够识别并解释阴阳爻的含义\"\n  ],\n  \"teachingSummary\": \"本活动通过虚构教学场景引入阴阳爻的概念，详细讲解了阳爻（—）和阴爻（- -）的符号、名称及基本含义，并通过表格对比和练习题帮助学习者巩固识别能力。\"\n}"
+  },
+  "output": {
+    "activity": {
+      "id": "slot0",
+      "title": "阴阳爻的识别与解释",
+      "kind": "teaching",
+      "purpose": "帮助学习者识别并解释阴阳爻的符号与含义",
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "blockId": "slot0-intro-heading",
+          "level": 1,
+          "text": "引入"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot0-intro-story",
+          "paragraphs": [
+            "虚构教学场景：小明在开始学习《周易》时，对书中由横线组成的符号感到困惑。他看到有些横线是连续的，有些是断开的，不清楚这些符号代表什么。他的任务是先弄懂这些基本符号的含义，以便后续理解更复杂的卦象。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot0-explain-heading",
+          "level": 1,
+          "text": "讲解"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot0-explain-text",
+          "paragraphs": [
+            "在《周易》中，最基本的符号是爻，分为阳爻和阴爻。阳爻是一条连续的横线“—”，代表阳、刚、动、男、日等积极主动的方面。阴爻是一条断开的横线“- -”，代表阴、柔、静、女、月等消极被动的方面。这两种符号是构成八卦和六十四卦的基础。"
+          ]
+        },
+        {
+          "type": "table",
+          "blockId": "slot0-line-table",
+          "headers": [
+            "符号",
+            "名称",
+            "基本含义"
+          ],
+          "rows": [
+            [
+              "—",
+              "阳爻",
+              "代表阳刚、主动、男性等"
+            ],
+            [
+              "- -",
+              "阴爻",
+              "代表阴柔、被动、女性等"
+            ]
+          ]
+        }
+      ],
+      "questionBindings": [
+        {
+          "bindingId": "slot0-binding1",
+          "questionId": "slot0-question1",
+          "placement": "activity-end",
+          "required": true,
+          "order": 0
+        },
+        {
+          "bindingId": "slot0-binding2",
+          "questionId": "slot0-question2",
+          "placement": "activity-end",
+          "required": true,
+          "order": 1
+        }
+      ],
+      "completionRule": {
+        "type": "required-questions-correct"
+      }
+    },
+    "questions": [
+      {
+        "id": "slot0-question1",
+        "prompt": "在《周易》中，连续的横线“—”代表什么？",
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "a",
+            "text": "阴爻"
+          },
+          {
+            "id": "b",
+            "text": "阳爻"
+          },
+          {
+            "id": "c",
+            "text": "爻位"
+          },
+          {
+            "id": "d",
+            "text": "卦象"
+          }
+        ],
+        "correctChoiceId": "b",
+        "feedback": {
+          "correct": "正确！连续的横线是阳爻，代表阳刚之气。",
+          "incorrect": "不对，连续的横线是阳爻，而不是阴爻或其他概念。请记住阳爻的符号特征。"
+        },
+        "knowledgePointIds": [
+          "yin-yang-line"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot0-question2",
+        "prompt": "断开的横线“- -”通常被称为？",
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "a",
+            "text": "阳爻"
+          },
+          {
+            "id": "b",
+            "text": "阴爻"
+          },
+          {
+            "id": "c",
+            "text": "爻"
+          },
+          {
+            "id": "d",
+            "text": "卦"
+          }
+        ],
+        "correctChoiceId": "b",
+        "feedback": {
+          "correct": "正确！断开的横线是阴爻，代表阴柔之气。",
+          "incorrect": "不对，断开的横线是阴爻，而不是阳爻或其他。请区分阴阳爻的符号。"
+        },
+        "knowledgePointIds": [
+          "yin-yang-line"
+        ],
+        "reviewable": true
+      }
+    ],
+    "coveredGoals": [
+      "能够识别并解释阴阳爻的含义"
+    ],
+    "teachingSummary": "本活动通过虚构教学场景引入阴阳爻的概念，详细讲解了阳爻（—）和阴爻（- -）的符号、名称及基本含义，并通过表格对比和练习题帮助学习者巩固识别能力。"
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "b1449b03805ca75f6084dc63b5eafada33ed54e998efdcc7e103a5cbc7b48fa8",
+  "outputHash": "823cf8caabee2f89c8a1bcaaabe9d8695b3ae31f4d3063916f7bc7be296843de",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

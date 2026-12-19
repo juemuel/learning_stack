@@ -1,0 +1,17 @@
+[
+  {
+    "path": "adaptive-diagnostics\\adapt-job-7b78ea18965144cb\\1.draft.txt",
+    "sha256": "5ec559922772a4a0022f010af9b4701953566d863849860e652c714977540f08",
+    "bytes": 9334
+  },
+  {
+    "path": "adaptive-diagnostics\\adapt-job-7b78ea18965144cb\\1.txt",
+    "sha256": "354ead83b654721304a48ad23dec880383ef1a9b9f46da2d7400ba5069caba44",
+    "bytes": 9322
+  },
+  {
+    "path": "adaptive-diagnostics\\adapt-job-c681dd2beb8140db\\1.txt",
+    "sha256": "36ef2bacf177a18ea61393b4bf5f3b03f51d4e374458ef1b4e2e1e29e3c3369e",
+    "bytes": 3719
+  }
+]

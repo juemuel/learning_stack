@@ -1,0 +1,9 @@
+{
+  "phase": "draft",
+  "stage": "raw-before-compile",
+  "ok": false,
+  "errorCode": "QUALITY_GATE_FAILED",
+  "issues": [
+    "numeric format example reveals accepted answer"
+  ]
+}

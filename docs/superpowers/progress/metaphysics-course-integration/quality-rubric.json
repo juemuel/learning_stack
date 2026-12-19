@@ -1,0 +1,46 @@
+{
+  "officialReference": {
+    "supports": [
+      "十干与十二支顺序",
+      "六十干支循环",
+      "十二时辰对应"
+    ],
+    "doesNotSupport": [
+      "命运预测",
+      "五行人物标签",
+      "现代医学财务建议"
+    ],
+    "url": "https://www.hko.gov.hk/sc/gts/time/stemsandbranches.htm"
+  },
+  "sameContentComparison": false,
+  "targetVersion": "v2",
+  "scale": {
+    "0": "缺失或明显错误",
+    "1": "存在但薄弱/有歧义",
+    "2": "达到原页的教学展开标准"
+  },
+  "baseline": "data/chinese-metaphysics/docs/v1_learn.html",
+  "dimensions": [
+    "旧总结承接与无伪造掌握",
+    "具体情境与概念直觉",
+    "关系结构与可读表格",
+    "完整示例与可执行小实验",
+    "独立迁移检查且无答案泄漏",
+    "符号规则及评分正确、选项唯一",
+    "原课程理性边界与桌面窄屏阅读"
+  ],
+  "numericFormulaRequired": false,
+  "legacyStateConflict": {
+    "staleText": "reviewing",
+    "currentSources": [
+      "course-state.json",
+      "v1_summary.md",
+      "v1_learn.html"
+    ],
+    "newSystemImport": "completion-only, provenance separate",
+    "currentFact": "v1 mastered with completedAt 2026-06-17",
+    "file": "v1_learn.md"
+  },
+  "baselineVersion": "v1",
+  "requiredMinimum": 2
+}

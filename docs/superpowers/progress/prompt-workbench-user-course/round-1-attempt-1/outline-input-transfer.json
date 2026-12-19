@@ -1,0 +1,417 @@
+{
+  "flowId": "flow-63b3e1fd-bb06-4d23-8669-0f6c0f49c8ba",
+  "stepId": "flow-63b3e1fd-bb06-4d23-8669-0f6c0f49c8ba-step-003",
+  "record": {
+    "stepId": "flow-63b3e1fd-bb06-4d23-8669-0f6c0f49c8ba-step-003",
+    "templateStepId": "outline-input-transfer",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "outline-input-transfer",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-10T22:41:25.316Z",
+    "finishedAt": "2026-10-10T22:41:25.322Z",
+    "durationMilliseconds": 6,
+    "callStarted": null,
+    "inputHash": "95304fc91bb330b11730163e92b2b69af0e164bf7e65760121d94c38db94a4ea",
+    "outputHash": "59905efce30de049d574ee5dd9781e613ad20c51411c60c9bc498fabb6ee8548",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "seed": {
+      "userBrief": "我想从零学会做清晰的工作汇报，请循序渐进地教我。",
+      "references": []
+    },
+    "contract": {
+      "courseMode": "workplace-communication-training",
+      "learnerLevel": "beginner",
+      "competencyGoal": "能够独立准备并呈现结构清晰、重点突出的工作汇报",
+      "competencyVerbs": [
+        "准备",
+        "呈现",
+        "组织",
+        "表达"
+      ],
+      "progression": [
+        {
+          "stage": "建立基础认知",
+          "purpose": "理解工作汇报的定义、目的和常见类型",
+          "expectedEvidence": [
+            "完成自检问卷",
+            "能列举三种汇报类型"
+          ]
+        },
+        {
+          "stage": "结构化思维",
+          "purpose": "掌握汇报的通用结构（如背景-问题-方案-结果）",
+          "expectedEvidence": [
+            "完成一份大纲练习"
+          ]
+        },
+        {
+          "stage": "内容撰写",
+          "purpose": "学会撰写简洁、逻辑清晰的汇报正文",
+          "expectedEvidence": [
+            "完成一份短报告草稿"
+          ]
+        },
+        {
+          "stage": "视觉与呈现",
+          "purpose": "学习设计简洁的幻灯片和口头表达技巧",
+          "expectedEvidence": [
+            "完成一份PPT草稿并模拟讲述"
+          ]
+        },
+        {
+          "stage": "综合演练",
+          "purpose": "整合所学，完成一份完整汇报并获取反馈",
+          "expectedEvidence": [
+            "提交最终汇报作品"
+          ]
+        }
+      ],
+      "learningUnit": {
+        "label": "工作汇报基础",
+        "rationale": "建立共同概念，为后续学习打下基础",
+        "expectedScope": "涵盖汇报定义、类型、核心原则"
+      },
+      "assessment": {
+        "purpose": "检验学习成果，确保学员能独立制作清晰的工作汇报",
+        "formats": [
+          "short-answer",
+          "self-check"
+        ],
+        "relationshipPattern": "形成性评估与总结性评估结合，每个模块有自检，最终有综合练习",
+        "feedbackMode": "提供详细评语和改进建议"
+      },
+      "contentPolicy": {
+        "requiredSections": [
+          "汇报基础",
+          "结构设计",
+          "内容撰写",
+          "视觉辅助",
+          "呈现技巧",
+          "综合练习"
+        ],
+        "optionalSections": [
+          "行业案例分析",
+          "高级表达技巧"
+        ],
+        "excludedSections": [
+          "学术论文写作",
+          "公众演讲技巧"
+        ],
+        "loadRules": [
+          {
+            "metric": "单模块阅读材料字数",
+            "target": "1000",
+            "maximum": 2000,
+            "unit": "字"
+          }
+        ]
+      },
+      "grounding": {
+        "userSources": [],
+        "authorityBoundary": "内容基于通用职场沟通实践，非官方标准",
+        "freshnessRequirement": "无特殊时效性要求"
+      },
+      "interactionPolicy": {
+        "pacing": "每周一个模块，包含学习、练习、反馈",
+        "attemptBeforeFeedback": true,
+        "progressionRule": "完成前一模块练习并通过自检后方可进入下一模块"
+      },
+      "masteryPolicy": {
+        "completionEvidence": [
+          "完成所有模块练习",
+          "通过所有自检"
+        ],
+        "masteryEvidence": [
+          "独立完成一份符合标准的汇报作品"
+        ],
+        "reviewTrigger": "当学员在后续模块中遇到相关任务时，提示复习先前内容",
+        "promotionRule": "提交最终汇报作品并达到评分标准（如结构清晰、语言简洁）"
+      }
+    },
+    "seedHistory": {
+      "previousSummaries": [],
+      "history": []
+    },
+    "seedHistorySource": "empty"
+  },
+  "output": {
+    "templateStepId": "outline-input-transfer",
+    "status": "computed",
+    "input": {
+      "seed": {
+        "userBrief": "我想从零学会做清晰的工作汇报，请循序渐进地教我。",
+        "references": []
+      },
+      "contract": {
+        "courseMode": "workplace-communication-training",
+        "learnerLevel": "beginner",
+        "competencyGoal": "能够独立准备并呈现结构清晰、重点突出的工作汇报",
+        "competencyVerbs": [
+          "准备",
+          "呈现",
+          "组织",
+          "表达"
+        ],
+        "progression": [
+          {
+            "stage": "建立基础认知",
+            "purpose": "理解工作汇报的定义、目的和常见类型",
+            "expectedEvidence": [
+              "完成自检问卷",
+              "能列举三种汇报类型"
+            ]
+          },
+          {
+            "stage": "结构化思维",
+            "purpose": "掌握汇报的通用结构（如背景-问题-方案-结果）",
+            "expectedEvidence": [
+              "完成一份大纲练习"
+            ]
+          },
+          {
+            "stage": "内容撰写",
+            "purpose": "学会撰写简洁、逻辑清晰的汇报正文",
+            "expectedEvidence": [
+              "完成一份短报告草稿"
+            ]
+          },
+          {
+            "stage": "视觉与呈现",
+            "purpose": "学习设计简洁的幻灯片和口头表达技巧",
+            "expectedEvidence": [
+              "完成一份PPT草稿并模拟讲述"
+            ]
+          },
+          {
+            "stage": "综合演练",
+            "purpose": "整合所学，完成一份完整汇报并获取反馈",
+            "expectedEvidence": [
+              "提交最终汇报作品"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "工作汇报基础",
+          "rationale": "建立共同概念，为后续学习打下基础",
+          "expectedScope": "涵盖汇报定义、类型、核心原则"
+        },
+        "assessment": {
+          "purpose": "检验学习成果，确保学员能独立制作清晰的工作汇报",
+          "formats": [
+            "short-answer",
+            "self-check"
+          ],
+          "relationshipPattern": "形成性评估与总结性评估结合，每个模块有自检，最终有综合练习",
+          "feedbackMode": "提供详细评语和改进建议"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "汇报基础",
+            "结构设计",
+            "内容撰写",
+            "视觉辅助",
+            "呈现技巧",
+            "综合练习"
+          ],
+          "optionalSections": [
+            "行业案例分析",
+            "高级表达技巧"
+          ],
+          "excludedSections": [
+            "学术论文写作",
+            "公众演讲技巧"
+          ],
+          "loadRules": [
+            {
+              "metric": "单模块阅读材料字数",
+              "target": "1000",
+              "maximum": 2000,
+              "unit": "字"
+            }
+          ]
+        },
+        "grounding": {
+          "userSources": [],
+          "authorityBoundary": "内容基于通用职场沟通实践，非官方标准",
+          "freshnessRequirement": "无特殊时效性要求"
+        },
+        "interactionPolicy": {
+          "pacing": "每周一个模块，包含学习、练习、反馈",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "完成前一模块练习并通过自检后方可进入下一模块"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "完成所有模块练习",
+            "通过所有自检"
+          ],
+          "masteryEvidence": [
+            "独立完成一份符合标准的汇报作品"
+          ],
+          "reviewTrigger": "当学员在后续模块中遇到相关任务时，提示复习先前内容",
+          "promotionRule": "提交最终汇报作品并达到评分标准（如结构清晰、语言简洁）"
+        }
+      },
+      "seedHistory": {
+        "previousSummaries": [],
+        "history": []
+      },
+      "seedHistorySource": "empty"
+    },
+    "output": {
+      "userBrief": "我想从零学会做清晰的工作汇报，请循序渐进地教我。",
+      "references": []
+    },
+    "inputHash": "95304fc91bb330b11730163e92b2b69af0e164bf7e65760121d94c38db94a4ea",
+    "outputHash": "23292b560e7e55f6eec822591a8ca2e80df7082a92b0db065357fcc0feca27b2",
+    "changes": [
+      {
+        "target": "userBrief",
+        "source": "flow.seed",
+        "pointer": "/userBrief",
+        "value": "我想从零学会做清晰的工作汇报，请循序渐进地教我。",
+        "valueHash": "5f4a71a24700a3e665f869e86cea16049801263a2d7e4d979a0da845f5f2476c"
+      },
+      {
+        "target": "references",
+        "source": "flow.seed",
+        "pointer": "/references",
+        "value": [],
+        "valueHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ],
+    "requiredSources": [],
+    "warnings": [],
+    "outlineInput": {
+      "userBrief": "我想从零学会做清晰的工作汇报，请循序渐进地教我。",
+      "references": [],
+      "base": null,
+      "approvedContract": {
+        "courseMode": "workplace-communication-training",
+        "learnerLevel": "beginner",
+        "competencyGoal": "能够独立准备并呈现结构清晰、重点突出的工作汇报",
+        "competencyVerbs": [
+          "准备",
+          "呈现",
+          "组织",
+          "表达"
+        ],
+        "progression": [
+          {
+            "stage": "建立基础认知",
+            "purpose": "理解工作汇报的定义、目的和常见类型",
+            "expectedEvidence": [
+              "完成自检问卷",
+              "能列举三种汇报类型"
+            ]
+          },
+          {
+            "stage": "结构化思维",
+            "purpose": "掌握汇报的通用结构（如背景-问题-方案-结果）",
+            "expectedEvidence": [
+              "完成一份大纲练习"
+            ]
+          },
+          {
+            "stage": "内容撰写",
+            "purpose": "学会撰写简洁、逻辑清晰的汇报正文",
+            "expectedEvidence": [
+              "完成一份短报告草稿"
+            ]
+          },
+          {
+            "stage": "视觉与呈现",
+            "purpose": "学习设计简洁的幻灯片和口头表达技巧",
+            "expectedEvidence": [
+              "完成一份PPT草稿并模拟讲述"
+            ]
+          },
+          {
+            "stage": "综合演练",
+            "purpose": "整合所学，完成一份完整汇报并获取反馈",
+            "expectedEvidence": [
+              "提交最终汇报作品"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "工作汇报基础",
+          "rationale": "建立共同概念，为后续学习打下基础",
+          "expectedScope": "涵盖汇报定义、类型、核心原则"
+        },
+        "assessment": {
+          "purpose": "检验学习成果，确保学员能独立制作清晰的工作汇报",
+          "formats": [
+            "short-answer",
+            "self-check"
+          ],
+          "relationshipPattern": "形成性评估与总结性评估结合，每个模块有自检，最终有综合练习",
+          "feedbackMode": "提供详细评语和改进建议"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "汇报基础",
+            "结构设计",
+            "内容撰写",
+            "视觉辅助",
+            "呈现技巧",
+            "综合练习"
+          ],
+          "optionalSections": [
+            "行业案例分析",
+            "高级表达技巧"
+          ],
+          "excludedSections": [
+            "学术论文写作",
+            "公众演讲技巧"
+          ],
+          "loadRules": [
+            {
+              "metric": "单模块阅读材料字数",
+              "target": "1000",
+              "maximum": 2000,
+              "unit": "字"
+            }
+          ]
+        },
+        "grounding": {
+          "userSources": [],
+          "authorityBoundary": "内容基于通用职场沟通实践，非官方标准",
+          "freshnessRequirement": "无特殊时效性要求"
+        },
+        "interactionPolicy": {
+          "pacing": "每周一个模块，包含学习、练习、反馈",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "完成前一模块练习并通过自检后方可进入下一模块"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "完成所有模块练习",
+            "通过所有自检"
+          ],
+          "masteryEvidence": [
+            "独立完成一份符合标准的汇报作品"
+          ],
+          "reviewTrigger": "当学员在后续模块中遇到相关任务时，提示复习先前内容",
+          "promotionRule": "提交最终汇报作品并达到评分标准（如结构清晰、语言简洁）"
+        }
+      }
+    }
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "95304fc91bb330b11730163e92b2b69af0e164bf7e65760121d94c38db94a4ea",
+  "outputHash": "59905efce30de049d574ee5dd9781e613ad20c51411c60c9bc498fabb6ee8548",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

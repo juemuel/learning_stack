@@ -1,0 +1,10 @@
+$ vitest run "tests/acceptance/adaptive-activity-learning.test.ts" "tests/acceptance/adaptive-activity-recovery.test.ts"
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  03:48:18
+   Duration  4.50s (transform 716ms, setup 0ms, import 1.25s, tests 5.91s, environment 0ms)
+

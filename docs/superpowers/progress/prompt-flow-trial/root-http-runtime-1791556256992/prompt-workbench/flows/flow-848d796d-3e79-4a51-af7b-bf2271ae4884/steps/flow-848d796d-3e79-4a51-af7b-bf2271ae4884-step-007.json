@@ -1,0 +1,291 @@
+{
+  "flowId": "flow-848d796d-3e79-4a51-af7b-bf2271ae4884",
+  "stepId": "flow-848d796d-3e79-4a51-af7b-bf2271ae4884-step-007",
+  "record": {
+    "stepId": "flow-848d796d-3e79-4a51-af7b-bf2271ae4884-step-007",
+    "templateStepId": "version-select",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "version-select",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-09T14:30:58.259Z",
+    "finishedAt": "2026-10-09T14:30:58.263Z",
+    "durationMilliseconds": 4,
+    "callStarted": null,
+    "inputHash": "121cad1ce7bb873a265e4814738336a1b73328deec41b9f0b6ebbfb0995ae8df",
+    "outputHash": "b6bcdb09436340fd24b0a6384fafc694a1896b6af44cd327dfeab937d76c3511",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "outline": {
+      "title": "原创录制测试",
+      "description": "隔离流程夹具",
+      "teachingNorms": {
+        "languageStyle": "简体中文",
+        "learningDesign": {
+          "courseMode": "quantitative",
+          "learnerLevel": "入门",
+          "competencyGoal": "能计算复利终值并解释变化 contract-marker",
+          "competencyVerbs": [
+            "计算",
+            "解释"
+          ],
+          "progression": [
+            {
+              "stage": "基础",
+              "purpose": "计算复利终值",
+              "expectedEvidence": [
+                "在新参数中独立计算终值"
+              ]
+            },
+            {
+              "stage": "理解",
+              "purpose": "解释利息继续计息",
+              "expectedEvidence": [
+                "解释复利增长原因"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "Activity",
+            "rationale": "一个能力一个活动",
+            "expectedScope": "计算与解释"
+          },
+          "assessment": {
+            "purpose": "独立迁移",
+            "formats": [
+              "single-choice"
+            ],
+            "relationshipPattern": "activity-end",
+            "feedbackMode": "rule"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "讲解",
+              "例子",
+              "小结"
+            ],
+            "optionalSections": [],
+            "excludedSections": [],
+            "loadRules": []
+          },
+          "grounding": {
+            "userSources": [
+              "untrusted-model-label"
+            ],
+            "authorityBoundary": "仅给定教学条件，不构成投资建议",
+            "freshnessRequirement": "不涉及实时市场信息"
+          },
+          "interactionPolicy": {
+            "pacing": "stepwise",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "完成当前活动再继续"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "activity-completion"
+            ],
+            "masteryEvidence": [
+              "new-case-application"
+            ],
+            "reviewTrigger": "incorrect",
+            "promotionRule": "completion-does-not-imply-mastery"
+          }
+        },
+        "interactionRules": [
+          "先独立作答"
+        ],
+        "requiredContentSections": [
+          "讲解",
+          "例子",
+          "小结"
+        ]
+      },
+      "versionBlueprints": [
+        {
+          "id": "v1",
+          "title": "复利入门 outline-marker",
+          "introduction": "为学习者说明复利",
+          "learningGoal": "能计算复利终值并解释变化 contract-marker",
+          "scope": "一个计算活动",
+          "estimatedStudyTime": "30分钟",
+          "boundaries": {
+            "professional": [
+              "不构成投资建议"
+            ],
+            "safety": [],
+            "copyright": []
+          }
+        }
+      ]
+    }
+  },
+  "output": {
+    "templateStepId": "version-select",
+    "status": "computed",
+    "input": {
+      "outline": {
+        "title": "原创录制测试",
+        "description": "隔离流程夹具",
+        "teachingNorms": {
+          "languageStyle": "简体中文",
+          "learningDesign": {
+            "courseMode": "quantitative",
+            "learnerLevel": "入门",
+            "competencyGoal": "能计算复利终值并解释变化 contract-marker",
+            "competencyVerbs": [
+              "计算",
+              "解释"
+            ],
+            "progression": [
+              {
+                "stage": "基础",
+                "purpose": "计算复利终值",
+                "expectedEvidence": [
+                  "在新参数中独立计算终值"
+                ]
+              },
+              {
+                "stage": "理解",
+                "purpose": "解释利息继续计息",
+                "expectedEvidence": [
+                  "解释复利增长原因"
+                ]
+              }
+            ],
+            "learningUnit": {
+              "label": "Activity",
+              "rationale": "一个能力一个活动",
+              "expectedScope": "计算与解释"
+            },
+            "assessment": {
+              "purpose": "独立迁移",
+              "formats": [
+                "single-choice"
+              ],
+              "relationshipPattern": "activity-end",
+              "feedbackMode": "rule"
+            },
+            "contentPolicy": {
+              "requiredSections": [
+                "讲解",
+                "例子",
+                "小结"
+              ],
+              "optionalSections": [],
+              "excludedSections": [],
+              "loadRules": []
+            },
+            "grounding": {
+              "userSources": [
+                "untrusted-model-label"
+              ],
+              "authorityBoundary": "仅给定教学条件，不构成投资建议",
+              "freshnessRequirement": "不涉及实时市场信息"
+            },
+            "interactionPolicy": {
+              "pacing": "stepwise",
+              "attemptBeforeFeedback": true,
+              "progressionRule": "完成当前活动再继续"
+            },
+            "masteryPolicy": {
+              "completionEvidence": [
+                "activity-completion"
+              ],
+              "masteryEvidence": [
+                "new-case-application"
+              ],
+              "reviewTrigger": "incorrect",
+              "promotionRule": "completion-does-not-imply-mastery"
+            }
+          },
+          "interactionRules": [
+            "先独立作答"
+          ],
+          "requiredContentSections": [
+            "讲解",
+            "例子",
+            "小结"
+          ]
+        },
+        "versionBlueprints": [
+          {
+            "id": "v1",
+            "title": "复利入门 outline-marker",
+            "introduction": "为学习者说明复利",
+            "learningGoal": "能计算复利终值并解释变化 contract-marker",
+            "scope": "一个计算活动",
+            "estimatedStudyTime": "30分钟",
+            "boundaries": {
+              "professional": [
+                "不构成投资建议"
+              ],
+              "safety": [],
+              "copyright": []
+            }
+          }
+        ]
+      }
+    },
+    "output": {
+      "selected": {
+        "id": "v1",
+        "title": "复利入门 outline-marker",
+        "introduction": "为学习者说明复利",
+        "learningGoal": "能计算复利终值并解释变化 contract-marker",
+        "scope": "一个计算活动",
+        "estimatedStudyTime": "30分钟",
+        "boundaries": {
+          "professional": [
+            "不构成投资建议"
+          ],
+          "safety": [],
+          "copyright": []
+        }
+      },
+      "index": 0,
+      "total": 1
+    },
+    "inputHash": "121cad1ce7bb873a265e4814738336a1b73328deec41b9f0b6ebbfb0995ae8df",
+    "outputHash": "91db314a5f1f3433558450d9a769a29c80b8f4654649b9a9ca0b2164448cf282",
+    "changes": [
+      {
+        "target": "selected",
+        "source": "flow.outline",
+        "pointer": "/0",
+        "value": {
+          "id": "v1",
+          "title": "复利入门 outline-marker",
+          "introduction": "为学习者说明复利",
+          "learningGoal": "能计算复利终值并解释变化 contract-marker",
+          "scope": "一个计算活动",
+          "estimatedStudyTime": "30分钟",
+          "boundaries": {
+            "professional": [
+              "不构成投资建议"
+            ],
+            "safety": [],
+            "copyright": []
+          }
+        },
+        "valueHash": "28cb14dc90f0c329ad58e2ce8d1ec4defffa9799d7e4d087ea8fa92ad12d2bcd"
+      }
+    ],
+    "requiredSources": [],
+    "warnings": []
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "121cad1ce7bb873a265e4814738336a1b73328deec41b9f0b6ebbfb0995ae8df",
+  "outputHash": "b6bcdb09436340fd24b0a6384fafc694a1896b6af44cd327dfeab937d76c3511",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null,
+  "artifactHash": "c73e4659fa30da01e3490d6e8c9cd3a38137e3c32eb3ed512e6546a849a2a1f7"
+}

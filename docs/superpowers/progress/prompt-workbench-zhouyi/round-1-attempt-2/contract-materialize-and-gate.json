@@ -1,0 +1,239 @@
+{
+  "flowId": "flow-36659124-68d7-4150-8934-89de8e7c5820",
+  "stepId": "flow-36659124-68d7-4150-8934-89de8e7c5820-step-002",
+  "record": {
+    "stepId": "flow-36659124-68d7-4150-8934-89de8e7c5820-step-002",
+    "templateStepId": "contract-materialize-and-gate",
+    "kind": "gate",
+    "nodeId": null,
+    "operationId": "contract-materialize-and-gate",
+    "status": "failed",
+    "reason": "AI Contract Draft 输出未通过 Schema 校验：evidence.2.source Invalid option: expected one of \"seed\"|\"reference\"|\"legacy-data\"|\"ai-inferred\"",
+    "startedAt": "2026-10-11T01:09:26.312Z",
+    "finishedAt": "2026-10-11T01:09:26.315Z",
+    "durationMilliseconds": 3,
+    "callStarted": null,
+    "inputHash": "36bd7bf3bdb2ce8636d88b1e2d649c79108bae2c7745b0270af03f80221a25c4",
+    "outputHash": null,
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": false,
+    "issues": [
+      "AI Contract Draft 输出未通过 Schema 校验：evidence.2.source Invalid option: expected one of \"seed\"|\"reference\"|\"legacy-data\"|\"ai-inferred\""
+    ]
+  },
+  "input": {
+    "decoded": {
+      "intent": {
+        "subject": "从零开始系统学习《周易》的哲学思想、卦象体系与解读方法",
+        "inferredGoals": [
+          "建立对《周易》作为群经之首的基本认知，理解其核心概念如阴阳、八卦、六十四卦",
+          "掌握《周易》的文本结构（卦名、卦辞、爻辞、《十翼》）与基本解读规则",
+          "能够独立解读简单卦象的象征意义，并理解其与自然、人事的对应关系",
+          "初步形成以易理观察事物变化的思维方式，为后续深入研读或应用打下基础"
+        ],
+        "inferredLearnerBoundary": [
+          "不涉及命理、风水、占卜等具体应用技术",
+          "不涉及《周易》版本校勘、古文字学等文献学专业内容",
+          "不涉及与道家、儒家等其他学派的深度比较研究",
+          "不涉及《周易》历史源流的学术争议考证"
+        ],
+        "inferredDomainMode": "philosophy-classic"
+      },
+      "contract": {
+        "courseMode": "structured-classic-study",
+        "learnerLevel": "absolute-beginner",
+        "competencyGoal": "能够独立解读《周易》基础卦象的象征意义，理解卦爻辞的核心思想，并能运用阴阳变化观念分析简单问题",
+        "competencyVerbs": [
+          "解读",
+          "理解",
+          "运用"
+        ],
+        "progression": [
+          {
+            "stage": "第一阶段：基础入门与核心概念",
+            "purpose": "建立对《周易》的整体认知，理解阴阳、八卦等最基础的核心符号系统",
+            "expectedEvidence": [
+              "能准确说出《周易》的三大组成部分（经、传、系）",
+              "能默写八卦卦名与基本象征",
+              "能解释“阴阳”、“三才”、“变易”等核心概念"
+            ]
+          },
+          {
+            "stage": "第二阶段：卦象体系与文本结构",
+            "purpose": "掌握六十四卦的构成逻辑与《周易》文本的基本解读方法",
+            "expectedEvidence": [
+              "能说明六十四卦是如何由八卦推演而来",
+              "能识别卦辞、爻辞、《象》传、《文言》传的文本位置",
+              "能运用“当位”、“应位”等基本规则分析卦爻关系"
+            ]
+          },
+          {
+            "stage": "第三阶段：核心卦精读与易理阐释",
+            "purpose": "通过对关键卦的精读，理解《周易》的核心哲学思想",
+            "expectedEvidence": [
+              "能独立解读乾、坤、泰、否、谦、豫等核心卦的卦象与主旨",
+              "能阐述“自强不息”、“厚德载物”、“否极泰来”等易理的现实意义"
+            ]
+          },
+          {
+            "stage": "第四阶段：综合应用与思维提升",
+            "purpose": "将所学易理应用于对现实问题的分析，形成变化的思维视角",
+            "expectedEvidence": [
+              "能运用一两个卦的智慧分析一个简单的生活或工作情境",
+              "能撰写短文，表达对《周易》某核心思想的理解与感悟"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "周易入门与哲学思想",
+          "rationale": "以《周易》的哲学思想为核心，从最基础的符号系统入手，逐步过渡到文本精读与思想应用，符合零基础学习者的认知规律",
+          "expectedScope": "完成从概念认知、符号掌握、文本解读到思想应用的完整学习闭环"
+        },
+        "assessment": {
+          "purpose": "检验学习者对《周易》核心概念、卦象体系与哲学思想的理解与应用能力",
+          "formats": [
+            "single-choice",
+            "multiple-choice",
+            "short-answer",
+            "self-check",
+            "recall-prompt"
+          ],
+          "relationshipPattern": "形成性评估与总结性评估相结合，每阶段后设小结性评估，课程结束时设综合性评估",
+          "feedbackMode": "针对评估结果提供知识点解析与学习路径建议"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "引入",
+            "讲解",
+            "示范",
+            "练习",
+            "小结"
+          ],
+          "optionalSections": [
+            "拓展阅读",
+            "思考讨论"
+          ],
+          "excludedSections": [],
+          "loadRules": [
+            {
+              "metric": "每课时新概念数量",
+              "target": "3-5个",
+              "maximum": 7,
+              "unit": "个"
+            }
+          ]
+        },
+        "interactionPolicy": {
+          "pacing": "渐进式，每阶段包含若干课时，每课时围绕一个核心概念或一组相关卦展开",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "必须通过前一阶段的掌握性评估（正确率不低于70%）方可进入下一阶段"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "完成所有阶段的练习与评估",
+            "能准确复述核心概念与卦象",
+            "能完成指定的分析任务"
+          ],
+          "masteryEvidence": [
+            "在阶段性评估中，关于卦象解读与易理分析的题目正确率达到80%以上",
+            "能独立完成对指定卦的深度解读，并展现出一定的思考迁移能力"
+          ],
+          "reviewTrigger": "当学习者在阶段性评估中对核心概念（如阴阳、八卦）的掌握正确率低于70%时，自动触发复习建议",
+          "promotionRule": "掌握性评估达标且完成所有必做练习，方可获得进入下一阶段学习的资格"
+        },
+        "grounding": {
+          "userSources": [
+            "用户输入：从零学习周易，循序渐进"
+          ],
+          "authorityBoundary": "课程内容以通行本《周易》为蓝本，参考主流学术界公认的研究成果，不涉及任何非学术的玄学阐释",
+          "freshnessRequirement": "无特殊时效性要求，以经典文本的永恒性为依据"
+        }
+      },
+      "assumptions": [
+        {
+          "key": "学习目标侧重",
+          "value": "假设用户的学习目标侧重于《周易》的哲学思想与文化理解，而非实用预测技术",
+          "source": "ai-inferred",
+          "confidence": "high",
+          "userCorrectionImpact": "syllabus-wide"
+        },
+        {
+          "key": "学习时长与节奏",
+          "value": "假设为一个中等强度的长期课程，每周安排固定学习时间，而非短期集训",
+          "source": "ai-inferred",
+          "confidence": "medium",
+          "userCorrectionImpact": "contract-wide"
+        },
+        {
+          "key": "先备知识",
+          "value": "假设学习者具备基本的文言文阅读能力，但无需任何《周易》或中国哲学的先备知识",
+          "source": "ai-inferred",
+          "confidence": "high",
+          "userCorrectionImpact": "local"
+        },
+        {
+          "key": "评估标准",
+          "value": "假设“正确率不低于70%”作为阶段通过的合理标准，80%以上可视为掌握",
+          "source": "project-default",
+          "confidence": "medium",
+          "userCorrectionImpact": "contract-wide"
+        }
+      ],
+      "evidence": [
+        {
+          "rulePath": "contract.progression",
+          "source": "seed",
+          "note": "根据用户‘从零学习’、‘循序渐进’的要求，推导出四个由浅入深的学习阶段"
+        },
+        {
+          "rulePath": "contract.contentPolicy.requiredSections",
+          "source": "ai-inferred",
+          "note": "根据通用教学法，为确保每个知识点都被有效传递，设定了引入、讲解、示范、练习、小结五个核心环节"
+        },
+        {
+          "rulePath": "contract.masteryPolicy.reviewTrigger",
+          "source": "project-default",
+          "note": "根据项目默认的掌握标准，设定了70%的复习触发阈值"
+        }
+      ],
+      "unresolved": [
+        {
+          "key": "学习时长与节奏",
+          "reason": "用户未指定课程的总时长、每周课时数或期望的完成周期，这将影响阶段内课时的具体划分",
+          "severity": "needs-confirmation"
+        },
+        {
+          "key": "评估标准",
+          "reason": "用户未明确对‘掌握’的具体定义，70%与80%的阈值为推导值，需用户确认",
+          "severity": "needs-confirmation"
+        },
+        {
+          "key": "学习目标侧重",
+          "reason": "用户未明确排除命理、占卜等应用方向，当前设计完全聚焦哲学思想，此假设需用户确认",
+          "severity": "blocking"
+        }
+      ]
+    },
+    "context": {
+      "courseId": "workbench-user-course",
+      "draftRevision": 0,
+      "seed": {
+        "seed": "我想从零学习周易，请循序渐进地教我；",
+        "references": [],
+        "source": "user"
+      }
+    },
+    "promptHash": "1fa1741da1b32919d9a39d59adc2a80de19ef1f80d1f16486d7c0c4487279883"
+  },
+  "output": null,
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "36bd7bf3bdb2ce8636d88b1e2d649c79108bae2c7745b0270af03f80221a25c4",
+  "outputHash": null,
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

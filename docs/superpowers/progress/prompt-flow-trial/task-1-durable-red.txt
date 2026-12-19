@@ -1,0 +1,60 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/prompts/prompt-flow-routes.test.ts (0 test)
+ ❯ tests/prompts/prompt-flow-store.test.ts (6 tests | 2 failed) 1352ms
+   × persist-before-call failure prevents provider invocation 43ms
+   × recovers partial durable call/raw before checkpoint as interrupted without provider resume 51ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/prompts/prompt-flow-routes.test.ts [ tests/prompts/prompt-flow-routes.test.ts ]
+Error: Cannot find module '../../src/modules/prompts/prompt-flow-routes.js' imported from C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/tests/prompts/prompt-flow-routes.test.ts
+ ❯ tests/prompts/prompt-flow-routes.test.ts:6:1
+      4| import {join} from "node:path";import {tmpdir} from "node:os";
+      5| import {PromptFlowService} from "../../src/modules/prompts/prompt-flow…
+      6| import {registerPromptFlowRoutes} from "../../src/modules/prompts/prom…
+       | ^
+      7| import {flowInput,recordingFlowGateway,waitForFlow} from "./fixtures/p…
+      8| it("exposes real flow/config/processing HTTP with 202 and strict error…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/prompts/prompt-flow-store.test.ts > persist-before-call failure prevents provider invocation
+Error: Durable callStarted count mismatch
+ ❯ recovery src/modules/prompts/prompt-flow-store.ts:13:47
+     11| const flowPattern=/^flow-[a-f0-9-]{36}$/;
+     12| export interface FlowSnapshot {payloadHash:string;prepared:PreparedFlo…
+     13| function recovery(message:string):never{throw new PromptWorkbenchError…
+       |                                               ^
+     14| export class PromptFlowStore {
+     15|  private tail:Promise<unknown>=Promise.resolve();
+ ❯ PromptFlowStore.read src/modules/prompts/prompt-flow-store.ts:31:31
+ ❯ waitForFlow tests/prompts/fixtures/prompt-flow-fixtures.ts:36:105
+ ❯ tests/prompts/prompt-flow-store.test.ts:22:228
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/prompts/prompt-flow-store.test.ts > recovers partial durable call/raw before checkpoint as interrupted without provider resume
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/prompts/prompt-flow-store.test.ts:35:137
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 4 passed (6)
+   Start at  21:51:33
+   Duration  1.81s (transform 279ms, setup 0ms, import 331ms, tests 1.35s, environment 0ms)
+

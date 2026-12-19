@@ -1,0 +1,20 @@
+[
+  {
+    "request": 1,
+    "phase": "plan",
+    "jobId": "adapt-job-031f8994103f496b",
+    "attempt": 1,
+    "rawHash": "38c87008c92cfe66ef1fa4a4974e334f5d1b2b2db398ebd9d6fc0a7575fd4d29",
+    "privateRawEqual": true,
+    "metadataMode": "legacy raw bytes/truncation metadata; phase/inputHash/requestHash not present; single real call proven by request ledger"
+  },
+  {
+    "request": 6,
+    "phase": "plan",
+    "jobId": "adapt-job-669e4122011d43c0",
+    "attempt": 1,
+    "rawHash": "823e19cb9e6063bbfd6a9c7bfcd8ffdfa8e102fc87dc551575d9ec6a74c66952",
+    "privateRawEqual": true,
+    "metadataMode": "legacy raw bytes/truncation metadata; phase/inputHash/requestHash not present; single real call proven by request ledger"
+  }
+]

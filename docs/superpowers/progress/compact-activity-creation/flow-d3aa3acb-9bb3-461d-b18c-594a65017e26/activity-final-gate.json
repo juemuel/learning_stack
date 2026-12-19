@@ -1,0 +1,1261 @@
+{
+  "flowId": "flow-d3aa3acb-9bb3-461d-b18c-594a65017e26",
+  "stepId": "flow-d3aa3acb-9bb3-461d-b18c-594a65017e26-step-024",
+  "record": {
+    "stepId": "flow-d3aa3acb-9bb3-461d-b18c-594a65017e26-step-024",
+    "templateStepId": "activity-final-gate",
+    "kind": "gate",
+    "nodeId": null,
+    "operationId": "activity-final-gate",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T07:34:38.844Z",
+    "finishedAt": "2026-10-11T07:34:38.849Z",
+    "durationMilliseconds": 5,
+    "callStarted": null,
+    "inputHash": "90cdae189dd6549bdae94341c2dca415545c5118afecb0a3dc244af454571a9e",
+    "outputHash": "640ccbf53e98cb6ca55d5cc23b5e6e7a68e56a7ab87544a6a26ac3b90a5b99ee",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "context": {
+      "identity": {
+        "courseId": "flow-trial",
+        "syllabusRevisionId": "syl-flowtrial",
+        "blueprintId": "v1",
+        "learnerId": "default"
+      },
+      "contractRevisionId": "ctr-flowtrial",
+      "learningDesign": {
+        "courseMode": "classics-study",
+        "learnerLevel": "absolute-beginner",
+        "competencyGoal": "能够独立解读《周易》基本卦象符号，理解卦爻辞核心含义，并能运用基础原理进行简单分析",
+        "competencyVerbs": [
+          "解读",
+          "理解",
+          "运用"
+        ],
+        "progression": [
+          {
+            "stage": "基础符号系统",
+            "purpose": "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+            "expectedEvidence": [
+              "能够默写八卦卦名与基本卦象",
+              "能够识别并解释阴阳爻的含义",
+              "能够描述爻位的基本规则"
+            ]
+          },
+          {
+            "stage": "卦象结构入门",
+            "purpose": "理解六十四卦的构成逻辑与基本分类",
+            "expectedEvidence": [
+              "能够说明卦序的基本编排原则",
+              "能够识别上下卦的组合关系",
+              "能够描述卦变的基本概念"
+            ]
+          },
+          {
+            "stage": "卦爻辞解读",
+            "purpose": "建立卦象符号与卦爻辞文本之间的对应解读能力",
+            "expectedEvidence": [
+              "能够为指定卦象匹配对应的卦辞与爻辞",
+              "能够解释卦爻辞中的核心意象",
+              "能够完成卦象到文意的初步转换"
+            ]
+          },
+          {
+            "stage": "核心思想与应用",
+            "purpose": "理解《周易》的核心哲学思想并进行基础应用",
+            "expectedEvidence": [
+              "能够阐述《周易》的基本宇宙观",
+              "能够运用卦象原理分析简单现实情境",
+              "能够说明《周易》与现代生活的关联点"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "周易基础单元",
+          "rationale": "作为零基础入门课程，以《周易》核心符号系统为首要学习内容，确保学习者先建立基本语言认知，再逐步深入文本与思想层面",
+          "expectedScope": "涵盖阴阳观念、八卦体系、爻位规则、卦序逻辑、卦爻辞基础解读及核心哲学思想"
+        },
+        "assessment": {
+          "purpose": "检验学习者对《周易》符号系统、卦象解读及基础原理的掌握程度",
+          "formats": [
+            "single-choice",
+            "multiple-choice",
+            "short-answer"
+          ],
+          "relationshipPattern": "阶段递进式评估",
+          "feedbackMode": "即时反馈"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "引入",
+            "讲解",
+            "示范",
+            "练习",
+            "小结"
+          ],
+          "optionalSections": [
+            "拓展阅读",
+            "历史背景",
+            "现代应用案例"
+          ],
+          "excludedSections": [],
+          "loadRules": [
+            {
+              "metric": "单次课程新概念数量",
+              "target": "3-5个",
+              "maximum": 7,
+              "unit": "个"
+            },
+            {
+              "metric": "单次课程卦象数量",
+              "target": "2-4卦",
+              "maximum": 6,
+              "unit": "卦"
+            },
+            {
+              "metric": "单次课程练习题量",
+              "target": "5-8题",
+              "maximum": 12,
+              "unit": "题"
+            }
+          ]
+        },
+        "grounding": {
+          "userSources": [],
+          "authorityBoundary": "以通行本《周易》为基准，参考主流学术解读",
+          "freshnessRequirement": "无特殊时效性要求"
+        },
+        "interactionPolicy": {
+          "pacing": "循序渐进式",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "掌握前一阶段核心概念后方可进入下一阶段"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "完成所有阶段练习",
+            "通过各阶段评估",
+            "完成所有课程任务"
+          ],
+          "masteryEvidence": [
+            "能够独立解读指定卦象",
+            "能够默写核心概念",
+            "能够完成基础应用分析"
+          ],
+          "reviewTrigger": "进入新阶段前对前一阶段核心概念进行回顾",
+          "promotionRule": "通过阶段评估且完成复习任务后方可晋升"
+        }
+      },
+      "teachingNorms": {
+        "languageStyle": "使用现代汉语通俗讲解，适当引用古文原文，保持严谨但不失亲切的叙述风格。",
+        "learningDesign": {
+          "courseMode": "classics-study",
+          "learnerLevel": "absolute-beginner",
+          "competencyGoal": "能够独立解读《周易》基本卦象符号，理解卦爻辞核心含义，并能运用基础原理进行简单分析",
+          "competencyVerbs": [
+            "解读",
+            "理解",
+            "运用"
+          ],
+          "progression": [
+            {
+              "stage": "基础符号系统",
+              "purpose": "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+              "expectedEvidence": [
+                "能够默写八卦卦名与基本卦象",
+                "能够识别并解释阴阳爻的含义",
+                "能够描述爻位的基本规则"
+              ]
+            },
+            {
+              "stage": "卦象结构入门",
+              "purpose": "理解六十四卦的构成逻辑与基本分类",
+              "expectedEvidence": [
+                "能够说明卦序的基本编排原则",
+                "能够识别上下卦的组合关系",
+                "能够描述卦变的基本概念"
+              ]
+            },
+            {
+              "stage": "卦爻辞解读",
+              "purpose": "建立卦象符号与卦爻辞文本之间的对应解读能力",
+              "expectedEvidence": [
+                "能够为指定卦象匹配对应的卦辞与爻辞",
+                "能够解释卦爻辞中的核心意象",
+                "能够完成卦象到文意的初步转换"
+              ]
+            },
+            {
+              "stage": "核心思想与应用",
+              "purpose": "理解《周易》的核心哲学思想并进行基础应用",
+              "expectedEvidence": [
+                "能够阐述《周易》的基本宇宙观",
+                "能够运用卦象原理分析简单现实情境",
+                "能够说明《周易》与现代生活的关联点"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "周易基础单元",
+            "rationale": "作为零基础入门课程，以《周易》核心符号系统为首要学习内容，确保学习者先建立基本语言认知，再逐步深入文本与思想层面",
+            "expectedScope": "涵盖阴阳观念、八卦体系、爻位规则、卦序逻辑、卦爻辞基础解读及核心哲学思想"
+          },
+          "assessment": {
+            "purpose": "检验学习者对《周易》符号系统、卦象解读及基础原理的掌握程度",
+            "formats": [
+              "single-choice",
+              "multiple-choice",
+              "short-answer"
+            ],
+            "relationshipPattern": "阶段递进式评估",
+            "feedbackMode": "即时反馈"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "引入",
+              "讲解",
+              "示范",
+              "练习",
+              "小结"
+            ],
+            "optionalSections": [
+              "拓展阅读",
+              "历史背景",
+              "现代应用案例"
+            ],
+            "excludedSections": [],
+            "loadRules": [
+              {
+                "metric": "单次课程新概念数量",
+                "target": "3-5个",
+                "maximum": 7,
+                "unit": "个"
+              },
+              {
+                "metric": "单次课程卦象数量",
+                "target": "2-4卦",
+                "maximum": 6,
+                "unit": "卦"
+              },
+              {
+                "metric": "单次课程练习题量",
+                "target": "5-8题",
+                "maximum": 12,
+                "unit": "题"
+              }
+            ]
+          },
+          "grounding": {
+            "userSources": [],
+            "authorityBoundary": "以通行本《周易》为基准，参考主流学术解读",
+            "freshnessRequirement": "无特殊时效性要求"
+          },
+          "interactionPolicy": {
+            "pacing": "循序渐进式",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "掌握前一阶段核心概念后方可进入下一阶段"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "完成所有阶段练习",
+              "通过各阶段评估",
+              "完成所有课程任务"
+            ],
+            "masteryEvidence": [
+              "能够独立解读指定卦象",
+              "能够默写核心概念",
+              "能够完成基础应用分析"
+            ],
+            "reviewTrigger": "进入新阶段前对前一阶段核心概念进行回顾",
+            "promotionRule": "通过阶段评估且完成复习任务后方可晋升"
+          }
+        },
+        "interactionRules": [
+          "学习节奏循序渐进，按阶段依次推进",
+          "鼓励先尝试后查看反馈",
+          "必须掌握前一阶段核心概念后方可进入下一阶段"
+        ],
+        "requiredContentSections": [
+          "引入",
+          "讲解",
+          "示范",
+          "练习",
+          "小结"
+        ]
+      },
+      "blueprint": {
+        "id": "v1",
+        "title": "基础符号系统：阴阳、八卦与爻位",
+        "introduction": "本版本聚焦《周易》的最基础语言单位，帮助零基础学习者建立对阴阳观念、八卦卦名与卦象、爻的阴阳属性及爻位规则的初步认知。",
+        "learningGoal": "能够默写八卦卦名与基本卦象，识别并解释阴阳爻的含义，描述爻位的基本规则。",
+        "scope": "涵盖阴阳观念、八卦体系（乾、坤、震、巽、坎、离、艮、兑）、爻的阴阳属性、爻位规则（初、二、三、四、五、上）。",
+        "estimatedStudyTime": "3-4 小时",
+        "boundaries": {
+          "professional": [
+            "以通行本《周易》为基准",
+            "参考主流学术解读"
+          ],
+          "safety": [
+            "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+          ],
+          "copyright": [
+            "使用公开版权文本，不复制受版权保护的注释版本"
+          ]
+        }
+      },
+      "previousSummaries": [],
+      "runId": "run-946c7ce5ac04d0d7",
+      "plan": {
+        "planId": "plan-946c7ce5ac04d0d7",
+        "identity": {
+          "courseId": "flow-trial",
+          "syllabusRevisionId": "syl-flowtrial",
+          "blueprintId": "v1",
+          "learnerId": "default"
+        },
+        "slots": [
+          {
+            "slotId": "slot-0",
+            "order": 0,
+            "title": "阴阳观念入门",
+            "goal": "能够识别并解释阴阳爻的含义",
+            "dependsOn": [],
+            "requiredCoverage": [
+              "能够识别并解释阴阳爻的含义"
+            ],
+            "requiredSections": [
+              "引入",
+              "讲解",
+              "示范",
+              "练习",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot-1",
+            "order": 1,
+            "title": "八卦卦名与卦象",
+            "goal": "能够默写八卦卦名与基本卦象",
+            "dependsOn": [
+              "slot-0"
+            ],
+            "requiredCoverage": [
+              "能够默写八卦卦名与基本卦象"
+            ],
+            "requiredSections": [
+              "引入",
+              "讲解",
+              "示范",
+              "练习",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot-2",
+            "order": 2,
+            "title": "爻位规则与综合应用",
+            "goal": "能够默写八卦卦名与基本卦象，识别并解释阴阳爻的含义，描述爻位的基本规则。",
+            "dependsOn": [
+              "slot-1"
+            ],
+            "requiredCoverage": [
+              "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+              "能够描述爻位的基本规则",
+              "能够默写八卦卦名与基本卦象，识别并解释阴阳爻的含义，描述爻位的基本规则。"
+            ],
+            "requiredSections": [
+              "引入",
+              "讲解",
+              "示范",
+              "练习",
+              "小结"
+            ]
+          }
+        ],
+        "requiredCoverage": [
+          "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+          "能够默写八卦卦名与基本卦象",
+          "能够识别并解释阴阳爻的含义",
+          "能够描述爻位的基本规则",
+          "能够默写八卦卦名与基本卦象，识别并解释阴阳爻的含义，描述爻位的基本规则。"
+        ],
+        "inputHash": "31d5eff47ded9b70d15e26d1fcc3f450914f9ab30c97f73aefac43e2ffc45742",
+        "generatedAt": "2026-10-11T07:32:23.024Z"
+      },
+      "slot": {
+        "slotId": "slot-0",
+        "order": 0,
+        "title": "阴阳观念入门",
+        "goal": "能够识别并解释阴阳爻的含义",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "能够识别并解释阴阳爻的含义"
+        ],
+        "requiredSections": [
+          "引入",
+          "讲解",
+          "示范",
+          "练习",
+          "小结"
+        ]
+      },
+      "history": [],
+      "evidence": [],
+      "evidenceState": "unknown",
+      "remainingLoadBudget": {
+        "单次课程新概念数量": 7,
+        "单次课程卦象数量": 6,
+        "单次课程练习题量": 12
+      }
+    },
+    "payload": {
+      "activity": {
+        "id": "slot-0",
+        "title": "阴阳观念入门",
+        "kind": "lesson",
+        "purpose": "帮助学习者识别并解释阴阳爻的含义",
+        "contentBlocks": [
+          {
+            "type": "heading",
+            "blockId": "slot-0-intro",
+            "level": 1,
+            "text": "引入"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-intro-text",
+            "paragraphs": [
+              "小李在帮老师整理一批古代竹简。竹简上刻有许多符号，老师要求他先将这些符号按阴阳分类，以便后续解读。小李拿起第一片竹简，上面刻着“—”，他需要判断这是阳爻还是阴爻。他决定从最基础的符号开始，逐个辨认并记录。今天，他 focuses on 分清阴阳爻，为分类任务打下基础。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot-0-explain",
+            "level": 1,
+            "text": "讲解"
+          },
+          {
+            "type": "table",
+            "blockId": "slot-0-yin-yang-table",
+            "headers": [
+              "符号",
+              "名称",
+              "含义"
+            ],
+            "rows": [
+              [
+                "—",
+                "阳爻",
+                "阳，象征刚健、主动"
+              ],
+              [
+                "- -",
+                "阴爻",
+                "阴，象征柔顺、被动"
+              ]
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-explain-text",
+            "paragraphs": [
+              "在《周易》中，阴阳爻是最基本的符号单位。阳爻由一条连续的横线表示，代表阳性的能量；阴爻由两条断开的横线表示，代表阴性的能量。这些符号是构成更复杂卦象的基础，但今天我们将只关注它们本身。注意：符号的辨认只依赖于线条是否连续，与吉凶、强弱等现实含义无关。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot-0-demo",
+            "level": 1,
+            "text": "示范"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-demo-text",
+            "paragraphs": [
+              "小李看到竹简上的符号“—”，他认出这是阳爻。接着，他看到另一片竹简上刻着“- -”，认出是阴爻。然后，他遇到一个序列“— - - —”，于是逐个辨认：第一个是阳爻，第二个是阴爻，第三个是阴爻，第四个是阳爻。他记录下来：阳、阴、阴、阳。"
+            ]
+          },
+          {
+            "type": "callout",
+            "blockId": "slot-0-experiment",
+            "tone": "tip",
+            "text": "小实验：现在，请你作为小李，对刚才的序列“— - - —”进行改变。只改变第二个符号，将其从阴爻改为阳爻，得到新序列“— — - —”。请你暂停一下，自己辨认新序列中的每个符号：第一个是阳爻，第二个是阳爻（发生了变化），第三个是阴爻，第四个是阳爻。记录变化：第二个符号从阴变为阳，其他符号保持不变。思考：这个改变如何影响了你对序列的辨认？注意，改变一个符号不会影响其他位置符号的辨认，但会改变序列的整体构成。"
+          },
+          {
+            "type": "heading",
+            "blockId": "slot-0-practice",
+            "level": 1,
+            "text": "练习"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-practice-text",
+            "paragraphs": [
+              "请你帮助小李完成以下辨认任务。每个任务都基于今天学到的阴阳爻知识，请独立作答。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot-0-summary",
+            "level": 1,
+            "text": "小结"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-summary-text",
+            "paragraphs": [
+              "今天我们通过小李整理竹简的任务，学习了阴阳爻的符号和基本含义。阳爻是“—”，代表阳，象征刚健主动；阴爻是“- -”，代表阴，象征柔顺被动。通过示范，我们练习了在序列中辨认符号，并通过小实验改变了条件，观察了变化。这些内容帮助建立了《周易》基础符号的认知。请注意，符号的辨认是中性的，不涉及现实中的吉凶或命运预测。"
+            ]
+          }
+        ],
+        "questionBindings": [
+          {
+            "bindingId": "slot-0-bind1",
+            "questionId": "slot-0-q1",
+            "placement": {
+              "anchorBlockId": "slot-0-practice-text"
+            },
+            "required": true,
+            "order": 0
+          },
+          {
+            "bindingId": "slot-0-bind2",
+            "questionId": "slot-0-q2",
+            "placement": {
+              "anchorBlockId": "slot-0-practice-text"
+            },
+            "required": true,
+            "order": 1
+          },
+          {
+            "bindingId": "slot-0-bind3",
+            "questionId": "slot-0-q3",
+            "placement": {
+              "anchorBlockId": "slot-0-practice-text"
+            },
+            "required": true,
+            "order": 2
+          },
+          {
+            "bindingId": "slot-0-bind4",
+            "questionId": "slot-0-q4",
+            "placement": {
+              "anchorBlockId": "slot-0-practice-text"
+            },
+            "required": true,
+            "order": 3
+          },
+          {
+            "bindingId": "slot-0-bind5",
+            "questionId": "slot-0-q5",
+            "placement": {
+              "anchorBlockId": "slot-0-practice-text"
+            },
+            "required": true,
+            "order": 4
+          }
+        ],
+        "completionRule": {
+          "type": "required-questions-correct"
+        }
+      },
+      "questions": [
+        {
+          "id": "slot-0-q1",
+          "type": "single-choice",
+          "prompt": "小李在竹简上看到符号“—”，这是什么爻？",
+          "choices": [
+            {
+              "id": "a",
+              "text": "阳爻"
+            },
+            {
+              "id": "b",
+              "text": "阴爻"
+            }
+          ],
+          "correctChoiceId": "a",
+          "feedback": {
+            "correct": "正确！阳爻是连续的横线“—”。",
+            "incorrect": "请再检查一下符号，阳爻是连续的，不是断开的。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp1"
+          ],
+          "reviewable": true
+        },
+        {
+          "id": "slot-0-q2",
+          "type": "multiple-choice",
+          "prompt": "以下哪些符号是阴爻？",
+          "choices": [
+            {
+              "id": "a",
+              "text": "—"
+            },
+            {
+              "id": "b",
+              "text": "- -"
+            },
+            {
+              "id": "c",
+              "text": "——"
+            }
+          ],
+          "correctChoiceIds": [
+            "b"
+          ],
+          "feedback": {
+            "correct": "正确！阴爻是断开的横线“- -”。",
+            "incorrect": "请记住，阴爻由两条短横线组成，不是连续的。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp1"
+          ],
+          "reviewable": true
+        },
+        {
+          "id": "slot-0-q3",
+          "type": "short-answer",
+          "prompt": "请写出阴爻的符号。",
+          "accepted": {
+            "normalize": "trim",
+            "values": [
+              "- -"
+            ]
+          },
+          "feedback": {
+            "correct": "正确！阴爻的符号是“- -”。",
+            "incorrect": "请确保符号是两条断开的横线，中间有空格。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp1"
+          ],
+          "reviewable": true,
+          "aiEnhanceFeedback": false
+        },
+        {
+          "id": "slot-0-q4",
+          "type": "short-answer",
+          "prompt": "简要解释阳爻的基本含义。",
+          "accepted": {
+            "normalize": "trim-lower",
+            "values": [
+              "阳，象征刚健主动"
+            ]
+          },
+          "feedback": {
+            "correct": "正确！阳爻代表阳，象征刚健和主动的特性。",
+            "incorrect": "请回顾讲解部分，阳爻的含义与阳性和主动相关。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp1"
+          ],
+          "reviewable": true,
+          "aiEnhanceFeedback": false
+        },
+        {
+          "id": "slot-0-q5",
+          "type": "single-choice",
+          "prompt": "在序列“- - — - -”中，第三个符号是什么？",
+          "choices": [
+            {
+              "id": "a",
+              "text": "阳爻"
+            },
+            {
+              "id": "b",
+              "text": "阴爻"
+            }
+          ],
+          "correctChoiceId": "a",
+          "feedback": {
+            "correct": "正确！第三个符号是连续的横线“—”，所以是阳爻。",
+            "incorrect": "请仔细看序列，第三个符号是连续的横线，不是断开的。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp1"
+          ],
+          "reviewable": true
+        }
+      ],
+      "coveredGoals": [
+        "能够识别并解释阴阳爻的含义"
+      ],
+      "teachingSummary": "在本课中，我们通过虚构人物小李整理竹简的具体任务，学习了阴阳爻的符号和基本含义。阳爻是“—”，代表阳，象征刚健主动；阴爻是“- -”，代表阴，象征柔顺被动。通过示范，我们练习了在序列中辨认符号，并通过小实验改变了条件，观察了变化。这些内容帮助建立了《周易》基础符号的认知。请注意，符号的辨认是中性的，不涉及现实中的吉凶或命运预测。"
+    },
+    "published": [],
+    "semanticReviewer": null
+  },
+  "output": {
+    "activity": {
+      "id": "slot-0",
+      "title": "阴阳观念入门",
+      "kind": "lesson",
+      "purpose": "帮助学习者识别并解释阴阳爻的含义",
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "blockId": "slot-0-intro",
+          "level": 1,
+          "text": "引入"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-intro-text",
+          "paragraphs": [
+            "小李在帮老师整理一批古代竹简。竹简上刻有许多符号，老师要求他先将这些符号按阴阳分类，以便后续解读。小李拿起第一片竹简，上面刻着“—”，他需要判断这是阳爻还是阴爻。他决定从最基础的符号开始，逐个辨认并记录。今天，他 focuses on 分清阴阳爻，为分类任务打下基础。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-0-explain",
+          "level": 1,
+          "text": "讲解"
+        },
+        {
+          "type": "table",
+          "blockId": "slot-0-yin-yang-table",
+          "headers": [
+            "符号",
+            "名称",
+            "含义"
+          ],
+          "rows": [
+            [
+              "—",
+              "阳爻",
+              "阳，象征刚健、主动"
+            ],
+            [
+              "- -",
+              "阴爻",
+              "阴，象征柔顺、被动"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-explain-text",
+          "paragraphs": [
+            "在《周易》中，阴阳爻是最基本的符号单位。阳爻由一条连续的横线表示，代表阳性的能量；阴爻由两条断开的横线表示，代表阴性的能量。这些符号是构成更复杂卦象的基础，但今天我们将只关注它们本身。注意：符号的辨认只依赖于线条是否连续，与吉凶、强弱等现实含义无关。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-0-demo",
+          "level": 1,
+          "text": "示范"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-demo-text",
+          "paragraphs": [
+            "小李看到竹简上的符号“—”，他认出这是阳爻。接着，他看到另一片竹简上刻着“- -”，认出是阴爻。然后，他遇到一个序列“— - - —”，于是逐个辨认：第一个是阳爻，第二个是阴爻，第三个是阴爻，第四个是阳爻。他记录下来：阳、阴、阴、阳。"
+          ]
+        },
+        {
+          "type": "callout",
+          "blockId": "slot-0-experiment",
+          "tone": "tip",
+          "text": "小实验：现在，请你作为小李，对刚才的序列“— - - —”进行改变。只改变第二个符号，将其从阴爻改为阳爻，得到新序列“— — - —”。请你暂停一下，自己辨认新序列中的每个符号：第一个是阳爻，第二个是阳爻（发生了变化），第三个是阴爻，第四个是阳爻。记录变化：第二个符号从阴变为阳，其他符号保持不变。思考：这个改变如何影响了你对序列的辨认？注意，改变一个符号不会影响其他位置符号的辨认，但会改变序列的整体构成。"
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-0-practice",
+          "level": 1,
+          "text": "练习"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-practice-text",
+          "paragraphs": [
+            "请你帮助小李完成以下辨认任务。每个任务都基于今天学到的阴阳爻知识，请独立作答。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-0-summary",
+          "level": 1,
+          "text": "小结"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-summary-text",
+          "paragraphs": [
+            "今天我们通过小李整理竹简的任务，学习了阴阳爻的符号和基本含义。阳爻是“—”，代表阳，象征刚健主动；阴爻是“- -”，代表阴，象征柔顺被动。通过示范，我们练习了在序列中辨认符号，并通过小实验改变了条件，观察了变化。这些内容帮助建立了《周易》基础符号的认知。请注意，符号的辨认是中性的，不涉及现实中的吉凶或命运预测。"
+          ]
+        }
+      ],
+      "questionBindings": [
+        {
+          "bindingId": "slot-0-bind1",
+          "questionId": "slot-0-q1",
+          "placement": {
+            "anchorBlockId": "slot-0-practice-text"
+          },
+          "required": true,
+          "order": 0
+        },
+        {
+          "bindingId": "slot-0-bind2",
+          "questionId": "slot-0-q2",
+          "placement": {
+            "anchorBlockId": "slot-0-practice-text"
+          },
+          "required": true,
+          "order": 1
+        },
+        {
+          "bindingId": "slot-0-bind3",
+          "questionId": "slot-0-q3",
+          "placement": {
+            "anchorBlockId": "slot-0-practice-text"
+          },
+          "required": true,
+          "order": 2
+        },
+        {
+          "bindingId": "slot-0-bind4",
+          "questionId": "slot-0-q4",
+          "placement": {
+            "anchorBlockId": "slot-0-practice-text"
+          },
+          "required": true,
+          "order": 3
+        },
+        {
+          "bindingId": "slot-0-bind5",
+          "questionId": "slot-0-q5",
+          "placement": {
+            "anchorBlockId": "slot-0-practice-text"
+          },
+          "required": true,
+          "order": 4
+        }
+      ],
+      "completionRule": {
+        "type": "required-questions-correct"
+      }
+    },
+    "questions": [
+      {
+        "id": "slot-0-q1",
+        "type": "single-choice",
+        "prompt": "小李在竹简上看到符号“—”，这是什么爻？",
+        "choices": [
+          {
+            "id": "a",
+            "text": "阳爻"
+          },
+          {
+            "id": "b",
+            "text": "阴爻"
+          }
+        ],
+        "correctChoiceId": "a",
+        "feedback": {
+          "correct": "正确！阳爻是连续的横线“—”。",
+          "incorrect": "请再检查一下符号，阳爻是连续的，不是断开的。"
+        },
+        "knowledgePointIds": [
+          "slot-0-kp1"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot-0-q2",
+        "type": "multiple-choice",
+        "prompt": "以下哪些符号是阴爻？",
+        "choices": [
+          {
+            "id": "a",
+            "text": "—"
+          },
+          {
+            "id": "b",
+            "text": "- -"
+          },
+          {
+            "id": "c",
+            "text": "——"
+          }
+        ],
+        "correctChoiceIds": [
+          "b"
+        ],
+        "feedback": {
+          "correct": "正确！阴爻是断开的横线“- -”。",
+          "incorrect": "请记住，阴爻由两条短横线组成，不是连续的。"
+        },
+        "knowledgePointIds": [
+          "slot-0-kp1"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot-0-q3",
+        "type": "short-answer",
+        "prompt": "请写出阴爻的符号。",
+        "accepted": {
+          "normalize": "trim",
+          "values": [
+            "- -"
+          ]
+        },
+        "feedback": {
+          "correct": "正确！阴爻的符号是“- -”。",
+          "incorrect": "请确保符号是两条断开的横线，中间有空格。"
+        },
+        "knowledgePointIds": [
+          "slot-0-kp1"
+        ],
+        "reviewable": true,
+        "aiEnhanceFeedback": false
+      },
+      {
+        "id": "slot-0-q4",
+        "type": "short-answer",
+        "prompt": "简要解释阳爻的基本含义。",
+        "accepted": {
+          "normalize": "trim-lower",
+          "values": [
+            "阳，象征刚健主动"
+          ]
+        },
+        "feedback": {
+          "correct": "正确！阳爻代表阳，象征刚健和主动的特性。",
+          "incorrect": "请回顾讲解部分，阳爻的含义与阳性和主动相关。"
+        },
+        "knowledgePointIds": [
+          "slot-0-kp1"
+        ],
+        "reviewable": true,
+        "aiEnhanceFeedback": false
+      },
+      {
+        "id": "slot-0-q5",
+        "type": "single-choice",
+        "prompt": "在序列“- - — - -”中，第三个符号是什么？",
+        "choices": [
+          {
+            "id": "a",
+            "text": "阳爻"
+          },
+          {
+            "id": "b",
+            "text": "阴爻"
+          }
+        ],
+        "correctChoiceId": "a",
+        "feedback": {
+          "correct": "正确！第三个符号是连续的横线“—”，所以是阳爻。",
+          "incorrect": "请仔细看序列，第三个符号是连续的横线，不是断开的。"
+        },
+        "knowledgePointIds": [
+          "slot-0-kp1"
+        ],
+        "reviewable": true
+      }
+    ],
+    "coveredGoals": [
+      "能够识别并解释阴阳爻的含义"
+    ],
+    "teachingSummary": "在本课中，我们通过虚构人物小李整理竹简的具体任务，学习了阴阳爻的符号和基本含义。阳爻是“—”，代表阳，象征刚健主动；阴爻是“- -”，代表阴，象征柔顺被动。通过示范，我们练习了在序列中辨认符号，并通过小实验改变了条件，观察了变化。这些内容帮助建立了《周易》基础符号的认知。请注意，符号的辨认是中性的，不涉及现实中的吉凶或命运预测。"
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "90cdae189dd6549bdae94341c2dca415545c5118afecb0a3dc244af454571a9e",
+  "outputHash": "640ccbf53e98cb6ca55d5cc23b5e6e7a68e56a7ab87544a6a26ac3b90a5b99ee",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": {
+    "ok": true,
+    "value": {
+      "activity": {
+        "id": "slot-0",
+        "title": "阴阳观念入门",
+        "kind": "lesson",
+        "purpose": "帮助学习者识别并解释阴阳爻的含义",
+        "contentBlocks": [
+          {
+            "type": "heading",
+            "blockId": "slot-0-intro",
+            "level": 1,
+            "text": "引入"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-intro-text",
+            "paragraphs": [
+              "小李在帮老师整理一批古代竹简。竹简上刻有许多符号，老师要求他先将这些符号按阴阳分类，以便后续解读。小李拿起第一片竹简，上面刻着“—”，他需要判断这是阳爻还是阴爻。他决定从最基础的符号开始，逐个辨认并记录。今天，他 focuses on 分清阴阳爻，为分类任务打下基础。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot-0-explain",
+            "level": 1,
+            "text": "讲解"
+          },
+          {
+            "type": "table",
+            "blockId": "slot-0-yin-yang-table",
+            "headers": [
+              "符号",
+              "名称",
+              "含义"
+            ],
+            "rows": [
+              [
+                "—",
+                "阳爻",
+                "阳，象征刚健、主动"
+              ],
+              [
+                "- -",
+                "阴爻",
+                "阴，象征柔顺、被动"
+              ]
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-explain-text",
+            "paragraphs": [
+              "在《周易》中，阴阳爻是最基本的符号单位。阳爻由一条连续的横线表示，代表阳性的能量；阴爻由两条断开的横线表示，代表阴性的能量。这些符号是构成更复杂卦象的基础，但今天我们将只关注它们本身。注意：符号的辨认只依赖于线条是否连续，与吉凶、强弱等现实含义无关。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot-0-demo",
+            "level": 1,
+            "text": "示范"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-demo-text",
+            "paragraphs": [
+              "小李看到竹简上的符号“—”，他认出这是阳爻。接着，他看到另一片竹简上刻着“- -”，认出是阴爻。然后，他遇到一个序列“— - - —”，于是逐个辨认：第一个是阳爻，第二个是阴爻，第三个是阴爻，第四个是阳爻。他记录下来：阳、阴、阴、阳。"
+            ]
+          },
+          {
+            "type": "callout",
+            "blockId": "slot-0-experiment",
+            "tone": "tip",
+            "text": "小实验：现在，请你作为小李，对刚才的序列“— - - —”进行改变。只改变第二个符号，将其从阴爻改为阳爻，得到新序列“— — - —”。请你暂停一下，自己辨认新序列中的每个符号：第一个是阳爻，第二个是阳爻（发生了变化），第三个是阴爻，第四个是阳爻。记录变化：第二个符号从阴变为阳，其他符号保持不变。思考：这个改变如何影响了你对序列的辨认？注意，改变一个符号不会影响其他位置符号的辨认，但会改变序列的整体构成。"
+          },
+          {
+            "type": "heading",
+            "blockId": "slot-0-practice",
+            "level": 1,
+            "text": "练习"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-practice-text",
+            "paragraphs": [
+              "请你帮助小李完成以下辨认任务。每个任务都基于今天学到的阴阳爻知识，请独立作答。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot-0-summary",
+            "level": 1,
+            "text": "小结"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-summary-text",
+            "paragraphs": [
+              "今天我们通过小李整理竹简的任务，学习了阴阳爻的符号和基本含义。阳爻是“—”，代表阳，象征刚健主动；阴爻是“- -”，代表阴，象征柔顺被动。通过示范，我们练习了在序列中辨认符号，并通过小实验改变了条件，观察了变化。这些内容帮助建立了《周易》基础符号的认知。请注意，符号的辨认是中性的，不涉及现实中的吉凶或命运预测。"
+            ]
+          }
+        ],
+        "questionBindings": [
+          {
+            "bindingId": "slot-0-bind1",
+            "questionId": "slot-0-q1",
+            "placement": {
+              "anchorBlockId": "slot-0-practice-text"
+            },
+            "required": true,
+            "order": 0
+          },
+          {
+            "bindingId": "slot-0-bind2",
+            "questionId": "slot-0-q2",
+            "placement": {
+              "anchorBlockId": "slot-0-practice-text"
+            },
+            "required": true,
+            "order": 1
+          },
+          {
+            "bindingId": "slot-0-bind3",
+            "questionId": "slot-0-q3",
+            "placement": {
+              "anchorBlockId": "slot-0-practice-text"
+            },
+            "required": true,
+            "order": 2
+          },
+          {
+            "bindingId": "slot-0-bind4",
+            "questionId": "slot-0-q4",
+            "placement": {
+              "anchorBlockId": "slot-0-practice-text"
+            },
+            "required": true,
+            "order": 3
+          },
+          {
+            "bindingId": "slot-0-bind5",
+            "questionId": "slot-0-q5",
+            "placement": {
+              "anchorBlockId": "slot-0-practice-text"
+            },
+            "required": true,
+            "order": 4
+          }
+        ],
+        "completionRule": {
+          "type": "required-questions-correct"
+        }
+      },
+      "questions": [
+        {
+          "type": "single-choice",
+          "id": "slot-0-q1",
+          "prompt": "小李在竹简上看到符号“—”，这是什么爻？",
+          "feedback": {
+            "correct": "正确！阳爻是连续的横线“—”。",
+            "incorrect": "请再检查一下符号，阳爻是连续的，不是断开的。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp1"
+          ],
+          "reviewable": true,
+          "choices": [
+            {
+              "id": "a",
+              "text": "阳爻"
+            },
+            {
+              "id": "b",
+              "text": "阴爻"
+            }
+          ],
+          "correctChoiceId": "a"
+        },
+        {
+          "type": "multiple-choice",
+          "id": "slot-0-q2",
+          "prompt": "以下哪些符号是阴爻？",
+          "feedback": {
+            "correct": "正确！阴爻是断开的横线“- -”。",
+            "incorrect": "请记住，阴爻由两条短横线组成，不是连续的。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp1"
+          ],
+          "reviewable": true,
+          "choices": [
+            {
+              "id": "a",
+              "text": "—"
+            },
+            {
+              "id": "b",
+              "text": "- -"
+            },
+            {
+              "id": "c",
+              "text": "——"
+            }
+          ],
+          "correctChoiceIds": [
+            "b"
+          ]
+        },
+        {
+          "type": "short-answer",
+          "id": "slot-0-q3",
+          "prompt": "请写出阴爻的符号。",
+          "feedback": {
+            "correct": "正确！阴爻的符号是“- -”。",
+            "incorrect": "请确保符号是两条断开的横线，中间有空格。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp1"
+          ],
+          "reviewable": true,
+          "accepted": {
+            "normalize": "trim",
+            "values": [
+              "- -"
+            ]
+          },
+          "aiEnhanceFeedback": false
+        },
+        {
+          "type": "short-answer",
+          "id": "slot-0-q4",
+          "prompt": "简要解释阳爻的基本含义。",
+          "feedback": {
+            "correct": "正确！阳爻代表阳，象征刚健和主动的特性。",
+            "incorrect": "请回顾讲解部分，阳爻的含义与阳性和主动相关。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp1"
+          ],
+          "reviewable": true,
+          "accepted": {
+            "normalize": "trim-lower",
+            "values": [
+              "阳，象征刚健主动"
+            ]
+          },
+          "aiEnhanceFeedback": false
+        },
+        {
+          "type": "single-choice",
+          "id": "slot-0-q5",
+          "prompt": "在序列“- - — - -”中，第三个符号是什么？",
+          "feedback": {
+            "correct": "正确！第三个符号是连续的横线“—”，所以是阳爻。",
+            "incorrect": "请仔细看序列，第三个符号是连续的横线，不是断开的。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp1"
+          ],
+          "reviewable": true,
+          "choices": [
+            {
+              "id": "a",
+              "text": "阳爻"
+            },
+            {
+              "id": "b",
+              "text": "阴爻"
+            }
+          ],
+          "correctChoiceId": "a"
+        }
+      ],
+      "coveredGoals": [
+        "能够识别并解释阴阳爻的含义"
+      ],
+      "teachingSummary": "在本课中，我们通过虚构人物小李整理竹简的具体任务，学习了阴阳爻的符号和基本含义。阳爻是“—”，代表阳，象征刚健主动；阴爻是“- -”，代表阴，象征柔顺被动。通过示范，我们练习了在序列中辨认符号，并通过小实验改变了条件，观察了变化。这些内容帮助建立了《周易》基础符号的认知。请注意，符号的辨认是中性的，不涉及现实中的吉凶或命运预测。"
+    },
+    "gateVersion": "adaptive-activity-v1",
+    "checkedAt": "2026-10-11T07:34:38.849Z",
+    "semantic": "not-run"
+  }
+}

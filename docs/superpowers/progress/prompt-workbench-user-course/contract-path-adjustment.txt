@@ -1,0 +1,2 @@
+
+输出前逐项核对 evidence[].rulePath：路径相对于 contract 内部，第一段必须是 contract 实际顶层字段，不加 contract. 或 learningDesign. 前缀。负载规则位于 contentPolicy.loadRules，引用该规则时写 contentPolicy.loadRules 或其明确子路径，不能只写 loadRules；其它嵌套规则同样保留完整父级路径。只修正引用路径，不删来源证据、不改变规则或已给出的值；不能为通过校验捏造用户依据。

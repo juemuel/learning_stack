@@ -1,0 +1,2 @@
+
+输出前逐一对照 activity.questionBindings 与对应 questions 的 type、completionRule：required:true 的绑定只能引用规则判定题 single-choice、multiple-choice 或 short-answer，不能引用 self-check 或 recall-prompt。自检和回忆题只能 required:false，且不能进入必做完成集合；不能把非判定题强制挂成必做来证明目标。需要必做检测时，在冻结允许题型内改成条件自足、可客观判定的题目并同步绑定、答案、完成规则；若保留自检，只用于补充练习，必须仍真实兑现本槽冻结的检测目标。ID 和引用逐项匹配，返回完整既有 payload，不添加新评分字段或自评证书。

@@ -1,0 +1,23 @@
+{
+  "records": [
+    {
+      "flowId": "flow-a01f3858-dd5e-4f8a-95dc-a23f4aa022f2",
+      "title": "解释各主题概念、计算原创问题并判断应用条件",
+      "startedAt": "2026-10-11T19:00:00.953Z",
+      "status": "failed",
+      "flowKind": "adaptive-activity",
+      "startNodeId": "activity-plan",
+      "actualAICalls": 2,
+      "source": {
+        "courseId": "cfa--level-1",
+        "title": "CFA Level I 渐进式学习课程",
+        "blueprintId": "v2"
+      },
+      "publications": [],
+      "issue": null,
+      "archived": false,
+      "archivedAt": null
+    }
+  ],
+  "nextCursor": null
+}

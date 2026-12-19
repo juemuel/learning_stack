@@ -1,0 +1,76 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/web/prompt-workbench-ux.test.tsx (0 test)
+ ❯ tests/web/PromptWorkbenchPage.test.tsx (33 tests | 3 failed | 30 skipped) 318ms
+   × UX U5: source label describes draft working content instead of accepted baseProfile 152ms
+   × UX U5: source label describes active working content instead of accepted baseProfile 54ms
+   × UX U5: source label describes dirty working content instead of accepted baseProfile 112ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/web/prompt-workbench-ux.test.tsx [ tests/web/prompt-workbench-ux.test.tsx ]
+Error: Transform failed with 1 error:
+
+[PARSE_ERROR] Unexpected token
+    ╭─[ tests/web/prompt-workbench-ux.test.tsx:14:185 ]
+    │
+ 14 │  render(<PromptReadableValue value={{progression:[{title:'真实进阶',unknown:{keep:'未知字段原值'},description:long}], ...Object.fromEntries(Array.from({length:9},(_,i)=>['extra'+i,'第'+i+'项']))}/>);
+    │                                                                                                                                                                                                     ┬  
+    │                                                                                                                                                                                                     ╰── 
+────╯
+
+  Plugin: vite:oxc
+  File: C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/tests/web/prompt-workbench-ux.test.tsx
+ ❯ transformWithOxc D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/vite@8.2.2_@types+node@26.4.0_esbuild@0.28.2_tsx@4.23.13/node_modules/vite/dist/node/chunks/node.js:4103:19
+ ❯ TransformPluginContext.transform D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/vite@8.2.2_@types+node@26.4.0_esbuild@0.28.2_tsx@4.23.13/node_modules/vite/dist/node/chunks/node.js:4174:26
+ ❯ EnvironmentPluginContainer.transform D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/vite@8.2.2_@types+node@26.4.0_esbuild@0.28.2_tsx@4.23.13/node_modules/vite/dist/node/chunks/node.js:30932:51
+ ❯ loadAndTransform D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/vite@8.2.2_@types+node@26.4.0_esbuild@0.28.2_tsx@4.23.13/node_modules/vite/dist/node/chunks/node.js:20671:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/web/PromptWorkbenchPage.test.tsx > UX U5: source label describes draft working content instead of accepted baseProfile
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  已保存未启用草稿
+Received:
+  配置 · accepted · 无未保存修改
+ ❯ tests/web/PromptWorkbenchPage.test.tsx:231:81
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/web/PromptWorkbenchPage.test.tsx > UX U5: source label describes active working content instead of accepted baseProfile
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  当前生效
+Received:
+  配置 · accepted · 无未保存修改
+ ❯ tests/web/PromptWorkbenchPage.test.tsx:231:81
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/web/PromptWorkbenchPage.test.tsx > UX U5: source label describes dirty working content instead of accepted baseProfile
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  未保存编辑
+Received:
+  配置 · accepted · 有未保存修改
+ ❯ tests/web/PromptWorkbenchPage.test.tsx:231:81
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 30 skipped (33)
+   Start at  06:51:47
+   Duration  2.14s (transform 214ms, setup 0ms, import 607ms, tests 318ms, environment 2.13s)
+

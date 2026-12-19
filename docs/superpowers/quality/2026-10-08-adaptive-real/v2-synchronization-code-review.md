@@ -1,0 +1,13 @@
+# V2测试同步及场景拆分独立代码门
+
+范围179a54a4→be999eb17dce3054b33913f8b1ca8a652587f272，四个test文件及两个设计/验证文档。实际未提交diff逐行审阅后核提交；唯一收尾为删除unused original变量，未变行为。**定向代码门 Yes，无Critical/Important；完整工程门由父代理后续全量验证裁定。**
+
+tracker使用模块初始化时捕获的真实executeAttempt，以原this调用并返回真实Promise，不触发额外任务或替代IO。按runtimeRoot隔离、只安装一个透传spy；执行成功/失败均处理派生Promise，提前reject保留至wait时报错。allSettled循环覆盖已注册的嵌套plan→Activity任务，未把provider响应当发布完成。清理恢复spy。三个小seam分别验证nested、wait前已失败、不同root隔离；真实HTTP场景仍最终读发布状态。
+
+仅V2 happyflow opt-in。首个全闭环验收case未改，恢复/过渡/浏览器poll用例未改；每次实际HTTP mutation之后等待再真实GET，并准确断言一/二个Activity。所有原mutation保留且增加状态断言。两branch拆为两个独立it.each场景，每场景独立root/server、真实V1→V2流程和原5s时限；没有beforeAll搬耗时或顺序共享结果。
+
+原跨branch requiredCoverage相等改成每branch实际blueprint.learningGoal及slot.requiredCoverage都等同一独立FakeOutline冻结literal，因此蕴含并加强原same-goal判断。正确路径精确correct证据和继续教学正文，错后对精确incorrect/correct序列与原余额修复正文均断言，未以宽泛长度或标题替代。
+
+采信作者独立聚焦tracker/learning/recovery/web 19pass、typecheck及diffcheck记录；旧失败、无效spy冲突诊断与修正后非受控计时均在verification诚实保留。本审阅未重复full。正确减少轮询不是生产速度保证；拆场景意味着各自deadline，不能声称两branch合计满足原单case5s。无生产源码、公共API、测试deadline或skip调整。父最终全套可maxWorkers=2顺序执行，须报告该实际配置，不宣称历史4worker也通过。
+
+Minor：unused变量已移除；余无本scope新增须处理项。未知未来异步调度不在tracker保证内，empty Set只是该明确happyflow的同步点，不是生产quiescence API。完整工程测试未完成前总体Ready仍Pending。

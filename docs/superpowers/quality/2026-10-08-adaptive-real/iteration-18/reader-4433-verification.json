@@ -1,0 +1,38 @@
+{
+  "readerCodeSha": "179a54a468abd097ec3737ed7439f5f64212df12",
+  "samplingCodeSha": "940e260d4d9c0ffeae96a6edafe07135f1078118",
+  "launchPID": 43744,
+  "base": "http://127.0.0.1:4433",
+  "url": "http://127.0.0.1:4433/learn/courses/c7c5b76a5291691f3/versions/v2",
+  "sessionId": "sess-c3ac903421c446f1",
+  "runtimeRoot": "C:/Users/juemuel/AppData/Local/Temp/adaptive-real-quality-j7WSE2",
+  "providers": {
+    "contractGenerator": null,
+    "outlineGenerator": null,
+    "versionGenerator": null,
+    "adaptiveGenerator": null,
+    "answerJudge": null
+  },
+  "envLoad": false,
+  "additionalAIRequests": 0,
+  "html": {
+    "status": 200,
+    "contentType": "text/html"
+  },
+  "assets": [
+    {
+      "url": "http://127.0.0.1:4433/assets/index-DEevjrmu.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 410023
+    },
+    {
+      "url": "http://127.0.0.1:4433/assets/index-Dx9eTDfc.css",
+      "status": 200,
+      "contentType": "text/css; charset=utf-8",
+      "bytes": 14587
+    }
+  ],
+  "engineeringGate": "parent full regression pending",
+  "contentGate": "independent Yes, dimensions1-6 each2"
+}

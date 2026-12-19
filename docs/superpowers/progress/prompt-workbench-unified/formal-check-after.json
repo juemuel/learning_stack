@@ -1,0 +1,31 @@
+{
+  "files": 154,
+  "beforeFiles": 154,
+  "changed": 0,
+  "missing": 0,
+  "promptHash": "a8e58378066564619be3217d7c165c6d22d357e249db4d159b7dff1323bbf0a8",
+  "draftPresent": false,
+  "nodes": 9,
+  "http": {
+    "/api/health": {
+      "status": 200,
+      "responseHash": "a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288",
+      "matchesBaseline": true
+    },
+    "/api/courses/cfa--level-1/versions": {
+      "status": 200,
+      "responseHash": "775c62da2d7b96dba22127e741bff459938c2b8b947627ff06816991fa54f43c",
+      "matchesBaseline": true
+    },
+    "/api/courses/cfa--level-1/versions/v1/details": {
+      "status": 200,
+      "responseHash": "dffdc33e4ecf93a9837bfe667c13e9f2f42b96871a6927ce664670a24c318eb7",
+      "matchesBaseline": true
+    },
+    "/api/courses/chinese-metaphysics/versions/v1/details": {
+      "status": 200,
+      "responseHash": "be21e8739fa63a40861de4069952605af40b346aae877902cd216301fc8a24f6",
+      "matchesBaseline": true
+    }
+  }
+}

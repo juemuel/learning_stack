@@ -1,0 +1,657 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/prompts/prompt-flow-invariants.test.ts (35 tests | 12 failed) 66862ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+   × compat has three calls and materializes actual frozen source labels before outline 236ms
+   × compat start course-outline executes 2 calls 2662ms
+   × compat start version-content executes 1 calls 2729ms
+   × repairable draft is diagnosed then editor repairs completionRule 5002ms
+   × unrepairable draft null stops before editor 5001ms
+   × unrepairable draft {} stops before editor 5007ms
+   × unrepairable draft undefined stops before editor 5001ms
+   × malformed JSON never recovers nested candidates and raw remains available 5003ms
+   × final gate fails without retries and retains completed upstream output 5002ms
+   × working mapping changes actual downstream request and matches processing-preview output 5002ms
+   × later slots require independent-seed and preserve dependencies without learner evidence 5006ms
+   × custom slot rejects before reservation 312ms
+ FAIL  tests/prompts/prompt-flow-invariants.test.ts > compat has three calls and materializes actual frozen source labels before outline
+AssertionError: expected 'failed' to be 'succeeded' // Object.is equality
+
+Expected: "succeeded"
+Received: "failed"
+
+ ❯ tests/prompts/prompt-flow-invariants.test.ts:20:172
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  tests/prompts/prompt-flow-invariants.test.ts > compat start course-outline executes 2 calls
+ FAIL  tests/prompts/prompt-flow-invariants.test.ts > compat start version-content executes 1 calls
+AssertionError: expected 'failed' to be 'succeeded' // Object.is equality
+
+Expected: "succeeded"
+Received: "failed"
+
+ ❯ tests/prompts/prompt-flow-invariants.test.ts:31:102
+     29| });
+     30| it.each([["course-outline",2],["version-content",1]] as const)("compat…
+     31|  const {finished,rec}=await run({}, {startNodeId,flowKind:"compat-vers…
+       |                                                                                                      ^
+     32| });
+     33| it("repairable draft is diagnosed then editor repairs completionRule",…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  tests/prompts/prompt-flow-invariants.test.ts > repairable draft is diagnosed then editor repairs completionRule
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/prompts/prompt-flow-invariants.test.ts:33:1
+     31|  const {finished,rec}=await run({}, {startNodeId,flowKind:"compat-vers…
+     32| });
+     33| it("repairable draft is diagnosed then editor repairs completionRule",…
+       | ^
+     34|  const {finished,rec,service}=await run({transform:(node,payload)=>{if…
+     35|  expect(finished.status).toBe("succeeded");expect(rec.nodes).toHaveLen…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  tests/prompts/prompt-flow-invariants.test.ts > unrepairable draft null stops before editor
+ FAIL  tests/prompts/prompt-flow-invariants.test.ts > unrepairable draft {} stops before editor
+ FAIL  tests/prompts/prompt-flow-invariants.test.ts > unrepairable draft undefined stops before editor
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/prompts/prompt-flow-invariants.test.ts:38:22
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  tests/prompts/prompt-flow-invariants.test.ts > malformed JSON never recovers nested candidates and raw remains available
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/prompts/prompt-flow-invariants.test.ts:41:1
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  tests/prompts/prompt-flow-invariants.test.ts > final gate fails without retries and retains completed upstream output
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/prompts/prompt-flow-invariants.test.ts:44:1
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  tests/prompts/prompt-flow-invariants.test.ts > working mapping changes actual downstream request and matches processing-preview output
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/prompts/prompt-flow-invariants.test.ts:47:1
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  tests/prompts/prompt-flow-invariants.test.ts > later slots require independent-seed and preserve dependencies without learner evidence
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/prompts/prompt-flow-invariants.test.ts:54:1
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  tests/prompts/prompt-flow-invariants.test.ts > custom slot rejects before reservation
+AssertionError: promise resolved "{ …(22) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "activeEdgeId": null,
++   "activeStepId": null,
++   "actualAICalls": 0,
++   "contextSource": "custom",
++   "durationMilliseconds": null,
++   "error": null,
++   "executionHash": "932577fda1e6fc46a261d92c9c5001580c94ec2cc108caf4f2e717463a610e0f",
++   "finishedAt": null,
++   "flowId": "flow-5668edcb-3cdb-4d48-a2f4-27a54448165d",
++   "flowKind": "adaptive-activity",
++   "maxAICalls": 2,
++   "model": "recorded",
++   "promptHash": "b7e0bf3bc726026325970e34519427affcf6b550c26bb42410abdafa50fdbd1c",
++   "revision": 0,
++   "selections": {
++     "continuationMode": "first-slot-only",
++     "slot": {
++       "id": "demo-slot",
++       "index": 0,
++       "requested": {
++         "kind": "index",
++         "value": 0,
++       },
++       "source": "custom-seed",
++       "total": 1,
++     },
++     "version": {
++       "id": "v1",
++       "index": 0,
++       "requested": {
++         "kind": "index",
++         "value": 0,
++       },
++       "source": "custom-seed",
++       "total": 1,
++     },
++   },
++   "startNodeId": "activity-draft",
++   "startedAt": null,
++   "status": "queued",
++   "steps": [
++     {
++       "artifactAvailable": false,
++       "callStarted": null,
++       "durationMilliseconds": null,
++       "finishedAt": null,
++       "inputHash": null,
++       "issues": [],
++       "kind": "ai",
++       "nodeId": "course-contract",
++       "operationId": null,
++       "outputHash": null,
++       "reason": "前置结构来自显式 custom seed；本次未调用 AI",
++       "requestHash": null,
++       "responseHash": null,
++       "startedAt": null,
++       "status": "seeded",
++       "stepId": "flow-5668edcb-3cdb-4d48-a2f4-27a54448165d-step-000",
++       "templateStepId": "ai:course-contract",
++     },
++     {
++       "artifactAvailable": false,
++       "callStarted": null,
++       "durationMilliseconds": null,
++       "finishedAt": null,
++       "inputHash": null,
++       "issues": [],
++       "kind": "process",
++       "nodeId": null,
++       "operationId": "decode:course-contract",
++       "outputHash": null,
++       "reason": "前置结构来自显式 custom seed；本次未调用 AI",
++       "requestHash": null,
++       "responseHash": null,
++       "startedAt": null,
++       "status": "seeded",
++       "stepId": "flow-5668edcb-3cdb-4d48-a2f4-27a54448165d-step-001",
++       "templateStepId": "decode:course-contract",
++     },
++     {
++       "artifactAvailable": false,
++       "callStarted": null,
++       "durationMilliseconds": null,
++       "finishedAt": null,
++       "inputHash": null,
++       "issues": [],
++       "kind": "gate",
++       "nodeId": null,
++       "operationId": "contract-materialize-and-gate",
++       "outputHash": null,
++       "reason": "前置结构来自显式 custom seed；本次未调用 AI",
++       "requestHash": null,
++       "responseHash": null,
++       "startedAt": null,
++       "status": "seeded",
++       "stepId": "flow-5668edcb-3cdb-4d48-a2f4-27a54448165d-step-002",
++       "templateStepId": "contract-materialize-and-gate",
++     },
++     {
++       "artifactAvailable": false,
++       "callStarted": null,
++       "durationMilliseconds": null,
++       "finishedAt": null,
++       "inputHash": null,
++       "issues": [],
++       "kind": "process",
++       "nodeId": null,
++       "operationId": "outline-input-transfer",
++       "outputHash": null,
++       "reason": "前置结构来自显式 custom seed；本次未调用 AI",
++       "requestHash": null,
++       "responseHash": null,
++       "startedAt": null,
++       "status": "seeded",
++       "stepId": "flow-5668edcb-3cdb-4d48-a2f4-27a54448165d-step-003",
++       "templateStepId": "outline-input-transfer",
++     },
++     {
++       "artifactAvailable": false,
++       "callStarted": null,
++       "durationMilliseconds": null,
++       "finishedAt": null,
++       "inputHash": null,
++       "issues": [],
++       "kind": "ai",
++       "nodeId": "course-outline",
++       "operationId": null,
++       "outputHash": null,
++       "reason": "前置结构来自显式 custom seed；本次未调用 AI",
++       "requestHash": null,
++       "responseHash": null,
++       "startedAt": null,
++       "status": "seeded",
++       "stepId": "flow-5668edcb-3cdb-4d48-a2f4-27a54448165d-step-004",
++       "templateStepId": "ai:course-outline",
++     },
++     {
++       "artifactAvailable": false,
++       "callStarted": null,
++       "durationMilliseconds": null,
++       "finishedAt": null,
++       "inputHash": null,
++       "issues": [],
++       "kind": "process",
++       "nodeId": null,
++       "operationId": "decode:course-outline",
++       "outputHash": null,
++       "reason": "前置结构来自显式 custom seed；本次未调用 AI",
++       "requestHash": null,
++       "responseHash": null,
++       "startedAt": null,
++       "status": "seeded",
++       "stepId": "flow-5668edcb-3cdb-4d48-a2f4-27a54448165d-step-005",
++       "templateStepId": "decode:course-outline",
++     },
++     {
++       "artifactAvailable": false,
++       "callStarted": null,
++       "durationMilliseconds": null,
++       "finishedAt": null,
++       "inputHash": null,
++       "issues": [],
++       "kind": "gate",
++       "nodeId": null,
++       "operationId": "outline-check",
++       "outputHash": null,
++       "reason": "前置结构来自显式 custom seed；本次未调用 AI",
++       "requestHash": null,
++       "responseHash": null,
++       "startedAt": null,
++       "status": "seeded",
++       "stepId": "flow-5668edcb-3cdb-4d48-a2f4-27a54448165d-step-006",
++       "templateStepId": "outline-check",
++     },
++     {
++       "artifactAvailable": false,
++       "callStarted": null,
++       "durationMilliseconds": null,
++       "finishedAt": null,
++       "inputHash": null,
++       "issues": [],
++       "kind": "process",
++       "nodeId": null,
++       "operationId": "version-select",
++       "outputHash": null,
++       "reason": "前置结构来自显式 custom seed；本次未调用 AI",
++       "requestHash": null,
++       "responseHash": null,
++       "startedAt": null,
++       "status": "seeded",
++       "stepId": "flow-5668edcb-3cdb-4d48-a2f4-27a54448165d-step-007",
++       "templateStepId": "version-select",
++     },
++     {
++       "artifactAvailable": false,
++       "callStarted": null,
++       "durationMilliseconds": null,
++       "finishedAt": null,
++       "inputHash": null,
++       "issues": [],
++       "kind": "process",
++       "nodeId": null,
++       "operationId": "plan-context-transfer",
++       "outputHash": null,
++       "reason": "前置结构来自显式 custom seed；本次未调用 AI",
++       "requestHash": null,
++       "responseHash": null,
++       "startedAt": null,
++       "status": "seeded",
++       "stepId": "flow-5668edcb-3cdb-4d48-a2f4-27a54448165d-step-008",
++       "templateStepId": "plan-context-transfer",
++     },
++     {
++       "artifactAvailable": false,
++       "callStarted": null,
++       "durationMilliseconds": null,
++       "finishedAt": null,
++       "inputHash": null,
++       "issues": [],
++       "kind": "ai",
++       "nodeId": "activity-plan",
++       "operationId": null,
++       "outputHash": null,
++       "reason": "前置结构来自显式 custom seed；本次未调用 AI",
++       "requestHash": null,
++       "responseHash": null,
++       "startedAt": null,
++       "status": "seeded",
++       "stepId": "flow-5668edcb-3cdb-4d48-a2f4-27a54448165d-step-009",
++       "templateStepId": "ai:activity-plan",
++     },
++     {
++       "artifactAvailable": false,
++       "callStarted": null,
++       "durationMilliseconds": null,
++       "finishedAt": null,
++       "inputHash": null,
++       "issues": [],
++       "kind": "process",
++       "nodeId": null,
++       "operationId": "decode:activity-plan",
++       "outputHash": null,
++       "reason": "前置结构来自显式 custom seed；本次未调用 AI",
++       "requestHash": null,
++       "responseHash": null,
++       "startedAt": null,
++       "status": "seeded",
++       "stepId": "flow-5668edcb-3cdb-4d48-a2f4-27a54448165d-step-010",
++       "templateStepId": "decode:activity-plan",
++     },
++     {
++       "artifactAvailable": false,
++       "callStarted": null,
++       "durationMilliseconds": null,
++       "finishedAt": null,
++       "inputHash": null,
++       "issues": [],
++       "kind": "gate",
++       "nodeId": null,
++       "operationId": "plan-gate",
++       "outputHash": null,
++       "reason": "前置结构来自显式 custom seed；本次未调用 AI",
++       "requestHash": null,
++       "responseHash": null,
++       "startedAt": null,
++       "status": "seeded",
++       "stepId": "flow-5668edcb-3cdb-4d48-a2f4-27a54448165d-step-011",
++       "templateStepId": "plan-gate",
++     },
++     {
++       "artifactAvailable": false,
++       "callStarted": null,
++       "durationMilliseconds": null,
++       "finishedAt": null,
++       "inputHash": null,
++       "issues": [],
++       "kind": "process",
++       "nodeId": null,
++       "operationId": "slot-select",
++       "outputHash": null,
++       "reason": "前置结构来自显式 custom seed；本次未调用 AI",
++       "requestHash": null,
++       "responseHash": null,
++       "startedAt": null,
++       "status": "seeded",
++       "stepId": "flow-5668edcb-3cdb-4d48-a2f4-27a54448165d-step-012",
++       "templateStepId": "slot-select",
++     },
++     {
++       "artifactAvailable": false,
++       "callStarted": null,
++       "durationMilliseconds": null,
++       "finishedAt": null,
++       "inputHash": null,
++       "issues": [],
++       "kind": "process",
++       "nodeId": null,
++       "operationId": "activity-context-transfer",
++       "outputHash": null,
++       "reason": "前置结构来自显式 custom seed；本次未调用 AI",
++       "requestHash": null,
++       "responseHash": null,
++       "startedAt": null,
++       "status": "seeded",
++       "stepId": "flow-5668edcb-3cdb-4d48-a2f4-27a54448165d-step-013",
++       "templateStepId": "activity-context-transfer",
++     },
++     {
++       "artifactAvailable": false,
++       "callStarted": null,
++       "durationMilliseconds": null,
++       "finishedAt": null,
++       "inputHash": null,
++       "issues": [],
++       "kind": "ai",
++       "nodeId": "activity-draft",
++       "operationId": null,
++       "outputHash": null,
++       "reason": null,
++       "requestHash": null,
++       "responseHash": null,
++       "startedAt": null,
++       "status": "pending",
++       "stepId": "flow-5668edcb-3cdb-4d48-a2f4-27a54448165d-step-014",
++       "templateStepId": "ai:activity-draft",
++     },
++     {
++       "artifactAvailable": false,
++       "callStarted": null,
++       "durationMilliseconds": null,
++       "finishedAt": null,
++       "inputHash": null,
++       "issues": [],
++       "kind": "process",
++       "nodeId": null,
++       "operationId": "decode:activity-draft",
++       "outputHash": null,
++       "reason": null,
++       "requestHash": null,
++       "responseHash": null,
++       "startedAt": null,
++       "status": "pending",
++       "stepId": "flow-5668edcb-3cdb-4d48-a2f4-27a54448165d-step-015",
++       "templateStepId": "decode:activity-draft",
++     },
++     {
++       "artifactAvailable": false,
++       "callStarted": null,
++       "durationMilliseconds": null,
++       "finishedAt": null,
++       "inputHash": null,
++       "issues": [],
++       "kind": "process",
++       "nodeId": null,
++       "operationId": "draft-diagnostics",
++       "outputHash": null,
++       "reason": null,
++       "requestHash": null,
++       "responseHash": null,
++       "startedAt": null,
++       "status": "pending",
++       "stepId": "flow-5668edcb-3cdb-4d48-a2f4-27a54448165d-step-016",
++       "templateStepId": "draft-diagnostics",
++     },
++     {
++       "artifactAvailable": false,
++       "callStarted": null,
++       "durationMilliseconds": null,
++       "finishedAt": null,
++       "inputHash": null,
++       "issues": [],
++       "kind": "ai",
++       "nodeId": "activity-editor",
++       "operationId": null,
++       "outputHash": null,
++       "reason": null,
++       "requestHash": null,
++       "responseHash": null,
++       "startedAt": null,
++       "status": "pending",
++       "stepId": "flow-5668edcb-3cdb-4d48-a2f4-27a54448165d-step-017",
++       "templateStepId": "ai:activity-editor",
++     },
++     {
++       "artifactAvailable": false,
++       "callStarted": null,
++       "durationMilliseconds": null,
++       "finishedAt": null,
++       "inputHash": null,
++       "issues": [],
++       "kind": "process",
++       "nodeId": null,
++       "operationId": "decode:activity-editor",
++       "outputHash": null,
++       "reason": null,
++       "requestHash": null,
++       "responseHash": null,
++       "startedAt": null,
++       "status": "pending",
++       "stepId": "flow-5668edcb-3cdb-4d48-a2f4-27a54448165d-step-018",
++       "templateStepId": "decode:activity-editor",
++     },
++     {
++       "artifactAvailable": false,
++       "callStarted": null,
++       "durationMilliseconds": null,
++       "finishedAt": null,
++       "inputHash": null,
++       "issues": [],
++       "kind": "condition",
++       "nodeId": null,
++       "operationId": "assessment-condition",
++       "outputHash": null,
++       "reason": null,
++       "requestHash": null,
++       "responseHash": null,
++       "startedAt": null,
++       "status": "pending",
++       "stepId": "flow-5668edcb-3cdb-4d48-a2f4-27a54448165d-step-019",
++       "templateStepId": "assessment-condition",
++     },
++     {
++       "artifactAvailable": false,
++       "callStarted": null,
++       "durationMilliseconds": null,
++       "finishedAt": null,
++       "inputHash": null,
++       "issues": [],
++       "kind": "ai",
++       "nodeId": "activity-assessment",
++       "operationId": null,
++       "outputHash": null,
++       "reason": null,
++       "requestHash": null,
++       "responseHash": null,
++       "startedAt": null,
++       "status": "pending",
++       "stepId": "flow-5668edcb-3cdb-4d48-a2f4-27a54448165d-step-020",
++       "templateStepId": "ai:activity-assessment",
++     },
++     {
++       "artifactAvailable": false,
++       "callStarted": null,
++       "durationMilliseconds": null,
++       "finishedAt": null,
++       "inputHash": null,
++       "issues": [],
++       "kind": "process",
++       "nodeId": null,
++       "operationId": "decode:activity-assessment",
++       "outputHash": null,
++       "reason": null,
++       "requestHash": null,
++       "responseHash": null,
++       "startedAt": null,
++       "status": "pending",
++       "stepId": "flow-5668edcb-3cdb-4d48-a2f4-27a54448165d-step-021",
++       "templateStepId": "decode:activity-assessment",
++     },
++     {
++       "artifactAvailable": false,
++       "callStarted": null,
++       "durationMilliseconds": null,
++       "finishedAt": null,
++       "inputHash": null,
++       "issues": [],
++       "kind": "gate",
++       "nodeId": null,
++       "operationId": "assessment-conservation",
++       "outputHash": null,
++       "reason": null,
++       "requestHash": null,
++       "responseHash": null,
++       "startedAt": null,
++       "status": "pending",
++       "stepId": "flow-5668edcb-3cdb-4d48-a2f4-27a54448165d-step-022",
++       "templateStepId": "assessment-conservation",
++     },
++     {
++       "artifactAvailable": false,
++       "callStarted": null,
++       "durationMilliseconds": null,
++       "finishedAt": null,
++       "inputHash": null,
++       "issues": [],
++       "kind": "process",
++       "nodeId": null,
++       "operationId": "activity-normalize",
++       "outputHash": null,
++       "reason": null,
++       "requestHash": null,
++       "responseHash": null,
++       "startedAt": null,
++       "status": "pending",
++       "stepId": "flow-5668edcb-3cdb-4d48-a2f4-27a54448165d-step-023",
++       "templateStepId": "activity-normalize",
++     },
++     {
++       "artifactAvailable": false,
++       "callStarted": null,
++       "durationMilliseconds": null,
++       "finishedAt": null,
++       "inputHash": null,
++       "issues": [],
++       "kind": "gate",
++       "nodeId": null,
++       "operationId": "activity-final-gate",
++       "outputHash": null,
++       "reason": null,
++       "requestHash": null,
++       "responseHash": null,
++       "startedAt": null,
++       "status": "pending",
++       "stepId": "flow-5668edcb-3cdb-4d48-a2f4-27a54448165d-step-024",
++       "templateStepId": "activity-final-gate",
++     },
++   ],
++   "transferHash": "dbd522033ecf9c66779d796f54d5bb9aaa66f1a1ff4a38c89601d7fa0d817c10",
++   "transitions": [],
++   "validation": {
++     "checkedAt": null,
++     "deterministic": "not-run",
++     "gateVersion": null,
++     "issues": [],
++     "scope": "single-activity",
++     "semantic": "not-run",
++     "structural": "not-run",
++   },
+  }
+
+ ❯ tests/prompts/prompt-flow-invariants.test.ts:65:36
+     63|  if(kind==="empty-draft"){startNodeId="activity-editor";context={origi…
+     64|  const input=flowInput({startNodeId,contextSource:"custom",startContex…
+     65|  await expect(service.start(input)).rejects.toMatchObject({status:400}…
+       |                                    ^
+     66| });
+     67| it.each(["unknown-pointer","unknown-op","unknown-target","extra-field"…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  12 failed | 23 passed (35)
+   Start at  21:54:45
+   Duration  67.39s (transform 206ms, setup 0ms, import 327ms, tests 66.86s, environment 0ms)
+

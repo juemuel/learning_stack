@@ -1,0 +1,57 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/adaptive/adaptive-teaching-contract.test.ts (6 tests | 1 failed) 339ms
+   × editor ends with critical symbolic repair priorities even when draft omitted structure and transfer 54ms
+ ❯ tests/adaptive/adaptive-symbolic-quality.test.ts (22 tests | 1 failed) 1043ms
+   × frozen explicit per-step structure-table requirement rejects absent table and accepts actual table 46ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/adaptive/adaptive-symbolic-quality.test.ts > frozen explicit per-step structure-table requirement rejects absent table and accepts actual table
+AssertionError: expected { ok: true, value: { …(4) }, …(3) } to match object { ok: false, …(1) }
+(8 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "issues": ArrayContaining [
+-     "frozen interaction rule requires a structure table",
+-   ],
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ tests/adaptive/adaptive-symbolic-quality.test.ts:65:66
+     63| it("frozen explicit per-step structure-table requirement rejects absen…
+     64|   const interactionRules = ["每步以虚构故事或实际问题引入，包含结构关系表、逐步例子、小实验、独立检查点、小结和…
+     65|   expect(await candidate("写出分类", ["类别X"], { interactionRules })).toMat…
+       |                                                                  ^
+     66|   expect((await candidate("写出分类", ["类别X"], { interactionRules, table: …
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/adaptive/adaptive-teaching-contract.test.ts > editor ends with critical symbolic repair priorities even when draft omitted structure and transfer
+AssertionError: expected 'draft' to be 'repairPriorities' // Object.is equality
+
+Expected: "repairPriorities"
+Received: "draft"
+
+ ❯ tests/adaptive/adaptive-teaching-contract.test.ts:117:37
+    115|   const editor = buildActivityEditorRequest(ctx, draft, request);
+    116|   const input = JSON.parse(editor.user);
+    117|   expect(Object.keys(input).at(-1)).toBe("repairPriorities");
+       |                                     ^
+    118|   expect(input.draft).toEqual(draft);
+    119|   expect(input.context).toEqual(JSON.parse(request.user));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 26 passed (28)
+   Start at  04:20:01
+   Duration  1.41s (transform 264ms, setup 0ms, import 470ms, tests 1.38s, environment 0ms)
+

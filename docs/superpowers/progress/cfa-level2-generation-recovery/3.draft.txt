@@ -1,0 +1,199 @@
+```json
+{
+  "activity": {
+    "id": "slot_0",
+    "title": "伦理与职业标准复习",
+    "kind": "review",
+    "purpose": "回顾 CFA 伦理与职业标准的核心概念，通过案例分析提升职业判断能力",
+    "contentBlocks": [
+      {
+        "type": "heading",
+        "blockId": "slot_0-ethics-heading",
+        "level": 1,
+        "text": "伦理与职业标准"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot_0-ethics-intro",
+        "paragraphs": [
+          "在 CFA 体系中，伦理与职业标准（Ethics and Professional Standards）是所有投资决策的基石。想象一下，你是一名刚刚获得 CFA 候选人资格的股票分析师，正在为一个机构客户撰写关于某上市公司的深度研究报告。此时，你面临一个直接的利益冲突：你的表弟在这家公司担任中层管理人员，且你尚未公开这一关联关系。这个情境的直觉告诉我们，即使报告内容客观，未披露的利益关联也会损害报告的可信度和投资者的信任。在这一活动中，我们将回顾 CFA 协会道德准则与职业行为准则（Code of Ethics and Standards of Professional Conduct）的核心概念，学习如何在复杂的职业场景中识别、解释并应用这些标准。"
+        ]
+      },
+      {
+        "type": "list",
+        "blockId": "slot_0-ethics-principles",
+        "ordered": true,
+        "items": [
+          "核心原则：诚信（Integrity）、客观与独立（Objectivity and Independence）、对客户的信托责任（Fiduciary Duty）、公平交易（Fair Dealing）以及对资本市场的整体信任。",
+          "必要假设：所有投资专业人士都必须以客户的利益为最高优先级，并且在提供专业建议时必须保持完全的独立与客观，避免任何可能影响判断的利益冲突。"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot_0-ethics-table",
+        "headers": ["标准条款 (Standard)", "核心要求 (Core Requirement)", "典型应用场景 (Typical Scenario)"],
+        "rows": [
+          ["I. 专业精神 (Professionalism)", "遵守法律、法规，维护职业声誉，保持专业能力", "是否具备胜任能力，是否遵守当地法律法规"],
+          ["II. 资本市场诚信 (Integrity of Capital Markets)", "不得滥用非公开重大信息 (MNPI)，保持市场诚信", "在并购消息公布前交易股票，或泄露内幕消息"],
+          ["III. 对客户的职责 (Duties to Clients)", "将客户利益置于首位，确保交易公平，保护客户资产", "利益冲突披露，客户资产的妥善保管与隔离"],
+          ["IV. 对雇主的职责 (Duties to Employers)", "平衡雇主与客户利益，避免利益冲突，保护雇主资产", "离职时带走客户名单，或利用雇主资源谋取私利"],
+          ["V. 投资分析、建议与行动 (Investment Analysis, Recommendations, and Actions)", "确保分析客观，建议有合理依据，披露限制条件", "研究报告中的利益冲突声明，分析方法的局限性"],
+          ["VI. 利益冲突 (Conflicts of Interest)", "全面、及时地披露利益冲突，并确保客户同意", "接受第三方佣金，或存在双重代理"],
+          ["VII. 职业行为 (Professional Conduct)", "合理依据，公平交易，不得进行虚假或误导性陈述", "向客户推荐不合适的金融产品，或夸大投资回报"]
+        ]
+      },
+      {
+        "type": "callout",
+        "blockId": "slot_0-ethics-callout",
+        "tone": "tip",
+        "text": "CFA 伦理考试的核心不是死记硬背条款，而是考察在具体情境下，哪种行为最符合‘将客户利益置于首位’和‘维护市场诚信’的最高原则。当法律、法规与伦理准则发生冲突时， Always choose the higher standard（始终选择更高的标准）。"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot_0-ethics-case",
+        "paragraphs": [
+          "【案例分析：礼物与利益冲突】",
+          "假设你是一名基金经理，管理着一个大型养老基金。一家证券经纪公司（Broker）为了感谢你过去一年带来的高额交易佣金，在年底向你赠送了一张价值 5,000 美元的度假机票。此时，你应该如何处理？",
+          "直觉与规则解析：",
+          "1. 识别问题：接受高价值礼物可能构成利益冲突，因为它可能暗示未来的交易佣金流向会受到该礼物的影响，从而损害养老基金（客户）的利益。",
+          "2. 适用标准：这主要涉及标准 I (Professionalism) 和 VI (Conflicts of Interest)。根据 CFA 协会的规定，会员或候选人不得接受任何可能影响其客观独立性的礼物、报酬或利益。",
+          "3. 正确行为：你必须拒绝这份礼物。如果礼物的价值微不足道（如普通商务午餐），且不影响专业判断，则通常可以接受。但对于 5,000 美元的高价值机票，必须无条件拒绝，并应向雇主和客户披露该情况。这一行为的经济学与职业意义在于，它维护了信托关系的纯洁性，确保了投资决策完全基于资产本身的 merits（内在价值），而非基于私人利益的输送。"
+        ]
+      },
+      {
+        "type": "summary",
+        "blockId": "slot_0-ethics-summary",
+        "points": [
+          "伦理准则是 CFA 职业生涯的底线与上限，核心是信托责任与市场诚信。",
+          "识别利益冲突是伦理判断的关键第一步，全面披露并寻求客户同意是标准 VI 的核心要求。",
+          "在面临情境选择时，始终以‘客户利益最大化’和‘最高标准的职业行为’为标尺。"
+        ]
+      }
+    ],
+    "questionBindings": [
+      {
+        "bindingId": "slot_0-b1",
+        "questionId": "slot_0-q1",
+        "placement": "activity-end",
+        "required": true,
+        "order": 0
+      },
+      {
+        "bindingId": "slot_0-b2",
+        "questionId": "slot_0-q2",
+        "placement": "activity-end",
+        "required": true,
+        "order": 1
+      },
+      {
+        "bindingId": "slot_0-b3",
+        "questionId": "slot_0-q3",
+        "placement": "activity-end",
+        "required": true,
+        "order": 2
+      }
+    ],
+    "completionRule": {
+      "type": "required-questions-correct"
+    }
+  },
+  "questions": [
+    {
+      "id": "slot_0-q1",
+      "prompt": "一名分析师在参加某上市公司董事会会议时，得知了尚未公开的重大并购消息（MNPI）。在消息公开前，他下列哪项行为是符合 CFA 伦理标准的？",
+      "type": "single-choice",
+      "choices": [
+        {
+          "id": "slot_0-q1-c1",
+          "text": "建议其亲友立即买入该公司的股票，因为这属于个人行为，不涉及客户账户。"
+        },
+        {
+          "id": "slot_0-q1-c2",
+          "text": "在研究报告中上调该公司的评级，但不提及并购消息，等待消息公开。"
+        },
+        {
+          "id": "slot_0-q1-c3",
+          "text": "在消息公开前，不进行任何交易，也不向任何人推荐或暗示买入该股票，并确保客户账户不受影响。"
+        },
+        {
+          "id": "slot_0-q1-c4",
+          "text": "将此消息分享给其他部门的同事，以便共同研究其影响，但要求他们保密。"
+        }
+      ],
+      "correctChoiceId": "slot_0-q1-c3",
+      "feedback": {
+        "correct": "正确！根据标准 II.A (Material Nonpublic Information)，分析师在掌握非公开重大信息时，绝对禁止进行交易，或促使他人交易，直至该信息在公开市场上完全释放。保持沉默并保护客户账户是唯一合规的选择。",
+        "incorrect": "错误。利用非公开重大信息（MNPI）进行个人交易、暗示他人交易或在公开前调整评级，都严重违反了标准 II (Integrity of Capital Markets)。即使是保密分享给同事也属于泄露内幕信息。"
+      },
+      "knowledgePointIds": ["slot_0-kp1"],
+      "reviewable": true
+    },
+    {
+      "id": "slot_0-q2",
+      "prompt": "CFA 协会的道德准则（Code of Ethics）要求投资专业人士在执业中必须遵循以下哪些核心原则？（多选）",
+      "type": "multiple-choice",
+      "choices": [
+        {
+          "id": "slot_0-q2-c1",
+          "text": "将客户的利益置于个人和雇主的利益之上（Fiduciary Duty）。"
+        },
+        {
+          "id": "slot_0-q2-c2",
+          "text": "保持独立性与客观性，避免任何利益冲突（Objectivity and Independence）。"
+        },
+        {
+          "id": "slot_0-q2-c3",
+          "text": "只要能带来高回报，可以适度隐瞒对产品的负面信息。"
+        },
+        {
+          "id": "slot_0-q2-c4",
+          "text": "维护资本市场的诚信，不参与任何欺诈或操纵行为（Integrity of Capital Markets）。"
+        }
+      ],
+      "correctChoiceIds": ["slot_0-q2-c1", "slot_0-q2-c2", "slot_0-q2-c4"],
+      "feedback": {
+        "correct": "正确！信托责任、独立客观以及维护市场诚信是 CFA 道德准则的三大支柱，构成了专业行为的基石。",
+        "incorrect": "错误。隐瞒负面信息以获取高回报严重违反了诚信（Integrity）和对客户的信托责任。投资专业人士必须向客户提供全面、公平的信息。"
+      },
+      "knowledgePointIds": ["slot_0-kp2"],
+      "reviewable": true
+    },
+    {
+      "id": "slot_0-q3",
+      "prompt": "一名投资顾问在推荐一款高风险的衍生品给一位保守型退休客户时，明知该产品不符合客户的风险承受能力和投资目标，但因为该产品能带来极高的佣金，他仍然进行了推荐。该行为主要违反了哪项标准？",
+      "type": "single-choice",
+      "choices": [
+        {
+          "id": "slot_0-q3-c1",
+          "text": "Standard V (Investment Analysis) - 缺乏合理依据。"
+        },
+        {
+          "id": "slot_0-q3-c2",
+          "text": "Standard III.C (Suitability) - 未能确保推荐适合客户的投资目标和风险承受能力，违反了对客户的信托责任。"
+        },
+        {
+          "id": "slot_0-q3-c3",
+          "text": "Standard II (Integrity) - 误导客户。"
+        },
+        {
+          "id": "slot_0-q3-c4",
+          "text": "Standard I (Professionalism) - 缺乏专业能力。"
+        }
+      ],
+      "correctChoiceId": "slot_0-q3-c2",
+      "feedback": {
+        "correct": "正确！标准 III.C (Suitability) 明确规定，投资推荐必须与客户的投资目标、风险承受能力及特定情况相匹配。向保守型退休客户推荐高风险衍生品以赚取高额佣金，严重违反了适当性要求和信托责任。",
+        "incorrect": "错误。虽然该行为也涉及利益冲突和专业性问题，但其最核心、最直接的违规点在于推荐了完全不适合客户风险偏好和投资目标的金融产品，这直接触犯了标准 III.C。"
+      },
+      "knowledgePointIds": ["slot_0-kp3"],
+      "reviewable": true
+    }
+  ],
+  "coveredGoals": [
+    "回顾关键概念",
+    "完成复习测验",
+    "能够识别并解释伦理与职业标准的核心概念"
+  ],
+  "teachingSummary": "在本活动中，我们回顾了 CFA 伦理与职业标准的核心框架，包括从专业精神到职业行为的七大标准。通过“基金经理接受高价值礼物”的具体案例，我们深入探讨了利益冲突的识别、适用标准（Standard I & VI）以及合规处理方式（拒绝与披露）。我们明确了在面临职业抉择时，必须始终以客户利益最大化和维护市场诚信为最高准则。后续学习中，我们将把这些伦理原则应用到量化、经济、财务报表等具体科目的估值与分析中，确保投资决策的客观与合规。"
+}
+```

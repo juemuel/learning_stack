@@ -1,0 +1,738 @@
+{
+  "flowId": "flow-848d796d-3e79-4a51-af7b-bf2271ae4884",
+  "stepId": "flow-848d796d-3e79-4a51-af7b-bf2271ae4884-step-013",
+  "record": {
+    "stepId": "flow-848d796d-3e79-4a51-af7b-bf2271ae4884-step-013",
+    "templateStepId": "activity-context-transfer",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "activity-context-transfer",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-09T14:30:58.360Z",
+    "finishedAt": "2026-10-09T14:30:58.365Z",
+    "durationMilliseconds": 5,
+    "callStarted": null,
+    "inputHash": "00d590f68b8d4e11d1cecf4edaf49b10af193266d7fe0db810eb7355be3d7e4f",
+    "outputHash": "5752f9fc586c9000827c4eae8dc880ccec252bc01e46d1406c4f455a155d0cfe",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "seedHistory": {
+      "previousSummaries": [],
+      "history": []
+    },
+    "seedHistorySource": "empty",
+    "context": {
+      "identity": {
+        "courseId": "flow-trial",
+        "syllabusRevisionId": "syl-flowtrial",
+        "blueprintId": "v1",
+        "learnerId": "default"
+      },
+      "contractRevisionId": "ctr-flowtrial",
+      "learningDesign": {
+        "courseMode": "quantitative",
+        "learnerLevel": "入门",
+        "competencyGoal": "能计算复利终值并解释变化 contract-marker",
+        "competencyVerbs": [
+          "计算",
+          "解释"
+        ],
+        "progression": [
+          {
+            "stage": "基础",
+            "purpose": "计算复利终值",
+            "expectedEvidence": [
+              "在新参数中独立计算终值"
+            ]
+          },
+          {
+            "stage": "理解",
+            "purpose": "解释利息继续计息",
+            "expectedEvidence": [
+              "解释复利增长原因"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "Activity",
+          "rationale": "一个能力一个活动",
+          "expectedScope": "计算与解释"
+        },
+        "assessment": {
+          "purpose": "独立迁移",
+          "formats": [
+            "single-choice"
+          ],
+          "relationshipPattern": "activity-end",
+          "feedbackMode": "rule"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "讲解",
+            "例子",
+            "小结"
+          ],
+          "optionalSections": [],
+          "excludedSections": [],
+          "loadRules": []
+        },
+        "grounding": {
+          "userSources": [
+            "untrusted-model-label"
+          ],
+          "authorityBoundary": "仅给定教学条件，不构成投资建议",
+          "freshnessRequirement": "不涉及实时市场信息"
+        },
+        "interactionPolicy": {
+          "pacing": "stepwise",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "完成当前活动再继续"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "activity-completion"
+          ],
+          "masteryEvidence": [
+            "new-case-application"
+          ],
+          "reviewTrigger": "incorrect",
+          "promotionRule": "completion-does-not-imply-mastery"
+        }
+      },
+      "teachingNorms": {
+        "languageStyle": "简体中文",
+        "learningDesign": {
+          "courseMode": "quantitative",
+          "learnerLevel": "入门",
+          "competencyGoal": "能计算复利终值并解释变化 contract-marker",
+          "competencyVerbs": [
+            "计算",
+            "解释"
+          ],
+          "progression": [
+            {
+              "stage": "基础",
+              "purpose": "计算复利终值",
+              "expectedEvidence": [
+                "在新参数中独立计算终值"
+              ]
+            },
+            {
+              "stage": "理解",
+              "purpose": "解释利息继续计息",
+              "expectedEvidence": [
+                "解释复利增长原因"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "Activity",
+            "rationale": "一个能力一个活动",
+            "expectedScope": "计算与解释"
+          },
+          "assessment": {
+            "purpose": "独立迁移",
+            "formats": [
+              "single-choice"
+            ],
+            "relationshipPattern": "activity-end",
+            "feedbackMode": "rule"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "讲解",
+              "例子",
+              "小结"
+            ],
+            "optionalSections": [],
+            "excludedSections": [],
+            "loadRules": []
+          },
+          "grounding": {
+            "userSources": [
+              "untrusted-model-label"
+            ],
+            "authorityBoundary": "仅给定教学条件，不构成投资建议",
+            "freshnessRequirement": "不涉及实时市场信息"
+          },
+          "interactionPolicy": {
+            "pacing": "stepwise",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "完成当前活动再继续"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "activity-completion"
+            ],
+            "masteryEvidence": [
+              "new-case-application"
+            ],
+            "reviewTrigger": "incorrect",
+            "promotionRule": "completion-does-not-imply-mastery"
+          }
+        },
+        "interactionRules": [
+          "先独立作答"
+        ],
+        "requiredContentSections": [
+          "讲解",
+          "例子",
+          "小结"
+        ]
+      },
+      "blueprint": {
+        "id": "v1",
+        "title": "复利入门 outline-marker",
+        "introduction": "为学习者说明复利",
+        "learningGoal": "能计算复利终值并解释变化 contract-marker",
+        "scope": "一个计算活动",
+        "estimatedStudyTime": "30分钟",
+        "boundaries": {
+          "professional": [
+            "不构成投资建议"
+          ],
+          "safety": [],
+          "copyright": []
+        }
+      },
+      "previousSummaries": []
+    },
+    "plan": {
+      "planId": "plan-d2d5b18593349efe",
+      "identity": {
+        "courseId": "flow-trial",
+        "syllabusRevisionId": "syl-flowtrial",
+        "blueprintId": "v1",
+        "learnerId": "default"
+      },
+      "slots": [
+        {
+          "slotId": "fixture-slot",
+          "order": 0,
+          "title": "plan-marker",
+          "goal": "能计算复利终值并解释变化 contract-marker",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "能计算复利终值并解释变化 contract-marker"
+          ],
+          "requiredSections": [
+            "讲解",
+            "例子",
+            "小结"
+          ]
+        }
+      ],
+      "requiredCoverage": [
+        "能计算复利终值并解释变化 contract-marker"
+      ],
+      "inputHash": "45afebda7860050404f7532cf68a8b1cf1bfe701f8702eb0c3c7799c9827c5a1",
+      "generatedAt": "2026-10-09T14:30:58.337Z"
+    },
+    "slot": {
+      "slotId": "fixture-slot",
+      "order": 0,
+      "title": "plan-marker",
+      "goal": "能计算复利终值并解释变化 contract-marker",
+      "dependsOn": [],
+      "requiredCoverage": [
+        "能计算复利终值并解释变化 contract-marker"
+      ],
+      "requiredSections": [
+        "讲解",
+        "例子",
+        "小结"
+      ]
+    }
+  },
+  "output": {
+    "templateStepId": "activity-context-transfer",
+    "status": "computed",
+    "input": {
+      "seedHistory": {
+        "previousSummaries": [],
+        "history": []
+      },
+      "seedHistorySource": "empty",
+      "context": {
+        "identity": {
+          "courseId": "flow-trial",
+          "syllabusRevisionId": "syl-flowtrial",
+          "blueprintId": "v1",
+          "learnerId": "default"
+        },
+        "contractRevisionId": "ctr-flowtrial",
+        "learningDesign": {
+          "courseMode": "quantitative",
+          "learnerLevel": "入门",
+          "competencyGoal": "能计算复利终值并解释变化 contract-marker",
+          "competencyVerbs": [
+            "计算",
+            "解释"
+          ],
+          "progression": [
+            {
+              "stage": "基础",
+              "purpose": "计算复利终值",
+              "expectedEvidence": [
+                "在新参数中独立计算终值"
+              ]
+            },
+            {
+              "stage": "理解",
+              "purpose": "解释利息继续计息",
+              "expectedEvidence": [
+                "解释复利增长原因"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "Activity",
+            "rationale": "一个能力一个活动",
+            "expectedScope": "计算与解释"
+          },
+          "assessment": {
+            "purpose": "独立迁移",
+            "formats": [
+              "single-choice"
+            ],
+            "relationshipPattern": "activity-end",
+            "feedbackMode": "rule"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "讲解",
+              "例子",
+              "小结"
+            ],
+            "optionalSections": [],
+            "excludedSections": [],
+            "loadRules": []
+          },
+          "grounding": {
+            "userSources": [
+              "untrusted-model-label"
+            ],
+            "authorityBoundary": "仅给定教学条件，不构成投资建议",
+            "freshnessRequirement": "不涉及实时市场信息"
+          },
+          "interactionPolicy": {
+            "pacing": "stepwise",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "完成当前活动再继续"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "activity-completion"
+            ],
+            "masteryEvidence": [
+              "new-case-application"
+            ],
+            "reviewTrigger": "incorrect",
+            "promotionRule": "completion-does-not-imply-mastery"
+          }
+        },
+        "teachingNorms": {
+          "languageStyle": "简体中文",
+          "learningDesign": {
+            "courseMode": "quantitative",
+            "learnerLevel": "入门",
+            "competencyGoal": "能计算复利终值并解释变化 contract-marker",
+            "competencyVerbs": [
+              "计算",
+              "解释"
+            ],
+            "progression": [
+              {
+                "stage": "基础",
+                "purpose": "计算复利终值",
+                "expectedEvidence": [
+                  "在新参数中独立计算终值"
+                ]
+              },
+              {
+                "stage": "理解",
+                "purpose": "解释利息继续计息",
+                "expectedEvidence": [
+                  "解释复利增长原因"
+                ]
+              }
+            ],
+            "learningUnit": {
+              "label": "Activity",
+              "rationale": "一个能力一个活动",
+              "expectedScope": "计算与解释"
+            },
+            "assessment": {
+              "purpose": "独立迁移",
+              "formats": [
+                "single-choice"
+              ],
+              "relationshipPattern": "activity-end",
+              "feedbackMode": "rule"
+            },
+            "contentPolicy": {
+              "requiredSections": [
+                "讲解",
+                "例子",
+                "小结"
+              ],
+              "optionalSections": [],
+              "excludedSections": [],
+              "loadRules": []
+            },
+            "grounding": {
+              "userSources": [
+                "untrusted-model-label"
+              ],
+              "authorityBoundary": "仅给定教学条件，不构成投资建议",
+              "freshnessRequirement": "不涉及实时市场信息"
+            },
+            "interactionPolicy": {
+              "pacing": "stepwise",
+              "attemptBeforeFeedback": true,
+              "progressionRule": "完成当前活动再继续"
+            },
+            "masteryPolicy": {
+              "completionEvidence": [
+                "activity-completion"
+              ],
+              "masteryEvidence": [
+                "new-case-application"
+              ],
+              "reviewTrigger": "incorrect",
+              "promotionRule": "completion-does-not-imply-mastery"
+            }
+          },
+          "interactionRules": [
+            "先独立作答"
+          ],
+          "requiredContentSections": [
+            "讲解",
+            "例子",
+            "小结"
+          ]
+        },
+        "blueprint": {
+          "id": "v1",
+          "title": "复利入门 outline-marker",
+          "introduction": "为学习者说明复利",
+          "learningGoal": "能计算复利终值并解释变化 contract-marker",
+          "scope": "一个计算活动",
+          "estimatedStudyTime": "30分钟",
+          "boundaries": {
+            "professional": [
+              "不构成投资建议"
+            ],
+            "safety": [],
+            "copyright": []
+          }
+        },
+        "previousSummaries": []
+      },
+      "plan": {
+        "planId": "plan-d2d5b18593349efe",
+        "identity": {
+          "courseId": "flow-trial",
+          "syllabusRevisionId": "syl-flowtrial",
+          "blueprintId": "v1",
+          "learnerId": "default"
+        },
+        "slots": [
+          {
+            "slotId": "fixture-slot",
+            "order": 0,
+            "title": "plan-marker",
+            "goal": "能计算复利终值并解释变化 contract-marker",
+            "dependsOn": [],
+            "requiredCoverage": [
+              "能计算复利终值并解释变化 contract-marker"
+            ],
+            "requiredSections": [
+              "讲解",
+              "例子",
+              "小结"
+            ]
+          }
+        ],
+        "requiredCoverage": [
+          "能计算复利终值并解释变化 contract-marker"
+        ],
+        "inputHash": "45afebda7860050404f7532cf68a8b1cf1bfe701f8702eb0c3c7799c9827c5a1",
+        "generatedAt": "2026-10-09T14:30:58.337Z"
+      },
+      "slot": {
+        "slotId": "fixture-slot",
+        "order": 0,
+        "title": "plan-marker",
+        "goal": "能计算复利终值并解释变化 contract-marker",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "能计算复利终值并解释变化 contract-marker"
+        ],
+        "requiredSections": [
+          "讲解",
+          "例子",
+          "小结"
+        ]
+      }
+    },
+    "output": {
+      "history": []
+    },
+    "inputHash": "00d590f68b8d4e11d1cecf4edaf49b10af193266d7fe0db810eb7355be3d7e4f",
+    "outputHash": "adeb1d788c20fe0b851633ab4462cd3cb93563ba03374c2301104f8fc27d0714",
+    "changes": [
+      {
+        "target": "history",
+        "source": "empty-history",
+        "pointer": "",
+        "value": [],
+        "valueHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ],
+    "requiredSources": [],
+    "warnings": [],
+    "context": {
+      "identity": {
+        "courseId": "flow-trial",
+        "syllabusRevisionId": "syl-flowtrial",
+        "blueprintId": "v1",
+        "learnerId": "default"
+      },
+      "contractRevisionId": "ctr-flowtrial",
+      "learningDesign": {
+        "courseMode": "quantitative",
+        "learnerLevel": "入门",
+        "competencyGoal": "能计算复利终值并解释变化 contract-marker",
+        "competencyVerbs": [
+          "计算",
+          "解释"
+        ],
+        "progression": [
+          {
+            "stage": "基础",
+            "purpose": "计算复利终值",
+            "expectedEvidence": [
+              "在新参数中独立计算终值"
+            ]
+          },
+          {
+            "stage": "理解",
+            "purpose": "解释利息继续计息",
+            "expectedEvidence": [
+              "解释复利增长原因"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "Activity",
+          "rationale": "一个能力一个活动",
+          "expectedScope": "计算与解释"
+        },
+        "assessment": {
+          "purpose": "独立迁移",
+          "formats": [
+            "single-choice"
+          ],
+          "relationshipPattern": "activity-end",
+          "feedbackMode": "rule"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "讲解",
+            "例子",
+            "小结"
+          ],
+          "optionalSections": [],
+          "excludedSections": [],
+          "loadRules": []
+        },
+        "grounding": {
+          "userSources": [
+            "untrusted-model-label"
+          ],
+          "authorityBoundary": "仅给定教学条件，不构成投资建议",
+          "freshnessRequirement": "不涉及实时市场信息"
+        },
+        "interactionPolicy": {
+          "pacing": "stepwise",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "完成当前活动再继续"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "activity-completion"
+          ],
+          "masteryEvidence": [
+            "new-case-application"
+          ],
+          "reviewTrigger": "incorrect",
+          "promotionRule": "completion-does-not-imply-mastery"
+        }
+      },
+      "teachingNorms": {
+        "languageStyle": "简体中文",
+        "learningDesign": {
+          "courseMode": "quantitative",
+          "learnerLevel": "入门",
+          "competencyGoal": "能计算复利终值并解释变化 contract-marker",
+          "competencyVerbs": [
+            "计算",
+            "解释"
+          ],
+          "progression": [
+            {
+              "stage": "基础",
+              "purpose": "计算复利终值",
+              "expectedEvidence": [
+                "在新参数中独立计算终值"
+              ]
+            },
+            {
+              "stage": "理解",
+              "purpose": "解释利息继续计息",
+              "expectedEvidence": [
+                "解释复利增长原因"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "Activity",
+            "rationale": "一个能力一个活动",
+            "expectedScope": "计算与解释"
+          },
+          "assessment": {
+            "purpose": "独立迁移",
+            "formats": [
+              "single-choice"
+            ],
+            "relationshipPattern": "activity-end",
+            "feedbackMode": "rule"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "讲解",
+              "例子",
+              "小结"
+            ],
+            "optionalSections": [],
+            "excludedSections": [],
+            "loadRules": []
+          },
+          "grounding": {
+            "userSources": [
+              "untrusted-model-label"
+            ],
+            "authorityBoundary": "仅给定教学条件，不构成投资建议",
+            "freshnessRequirement": "不涉及实时市场信息"
+          },
+          "interactionPolicy": {
+            "pacing": "stepwise",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "完成当前活动再继续"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "activity-completion"
+            ],
+            "masteryEvidence": [
+              "new-case-application"
+            ],
+            "reviewTrigger": "incorrect",
+            "promotionRule": "completion-does-not-imply-mastery"
+          }
+        },
+        "interactionRules": [
+          "先独立作答"
+        ],
+        "requiredContentSections": [
+          "讲解",
+          "例子",
+          "小结"
+        ]
+      },
+      "blueprint": {
+        "id": "v1",
+        "title": "复利入门 outline-marker",
+        "introduction": "为学习者说明复利",
+        "learningGoal": "能计算复利终值并解释变化 contract-marker",
+        "scope": "一个计算活动",
+        "estimatedStudyTime": "30分钟",
+        "boundaries": {
+          "professional": [
+            "不构成投资建议"
+          ],
+          "safety": [],
+          "copyright": []
+        }
+      },
+      "previousSummaries": [],
+      "runId": "run-d2d5b18593349efe",
+      "plan": {
+        "planId": "plan-d2d5b18593349efe",
+        "identity": {
+          "courseId": "flow-trial",
+          "syllabusRevisionId": "syl-flowtrial",
+          "blueprintId": "v1",
+          "learnerId": "default"
+        },
+        "slots": [
+          {
+            "slotId": "fixture-slot",
+            "order": 0,
+            "title": "plan-marker",
+            "goal": "能计算复利终值并解释变化 contract-marker",
+            "dependsOn": [],
+            "requiredCoverage": [
+              "能计算复利终值并解释变化 contract-marker"
+            ],
+            "requiredSections": [
+              "讲解",
+              "例子",
+              "小结"
+            ]
+          }
+        ],
+        "requiredCoverage": [
+          "能计算复利终值并解释变化 contract-marker"
+        ],
+        "inputHash": "45afebda7860050404f7532cf68a8b1cf1bfe701f8702eb0c3c7799c9827c5a1",
+        "generatedAt": "2026-10-09T14:30:58.337Z"
+      },
+      "slot": {
+        "slotId": "fixture-slot",
+        "order": 0,
+        "title": "plan-marker",
+        "goal": "能计算复利终值并解释变化 contract-marker",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "能计算复利终值并解释变化 contract-marker"
+        ],
+        "requiredSections": [
+          "讲解",
+          "例子",
+          "小结"
+        ]
+      },
+      "history": [],
+      "evidence": [],
+      "evidenceState": "unknown",
+      "remainingLoadBudget": {}
+    }
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "00d590f68b8d4e11d1cecf4edaf49b10af193266d7fe0db810eb7355be3d7e4f",
+  "outputHash": "5752f9fc586c9000827c4eae8dc880ccec252bc01e46d1406c4f455a155d0cfe",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null,
+  "artifactHash": "c252506c3001d7aa7536f709acabc29b9989bdd45b87a54e811a734a469ccb2a"
+}

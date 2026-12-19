@@ -1,0 +1,243 @@
+{
+  "activitySnapshotId": "act-snap-3430cf727b8043f1",
+  "identity": {
+    "courseId": "c861919d9a76e1a31",
+    "syllabusRevisionId": "syl-8e1fe8bf9ada4aff",
+    "blueprintId": "v2",
+    "learnerId": "default"
+  },
+  "runId": "run-001501da788c49fa",
+  "planId": "plan-81b6009435d841c0",
+  "slotId": "slot_0",
+  "activity": {
+    "id": "slot_0",
+    "title": "Step 1：货币时间价值",
+    "kind": "lesson",
+    "purpose": "理解货币时间价值基本概念，掌握PV、FV、r、N定义及一期折现与终值互逆",
+    "contentBlocks": [
+      {
+        "type": "heading",
+        "blockId": "b1",
+        "level": 1,
+        "text": "概念讲解"
+      },
+      {
+        "type": "prose",
+        "blockId": "b2",
+        "paragraphs": [
+          "想象你面临一个选择：今天收到100元，还是一年后收到105元？在年利率5%的情况下，两者其实等值，因为100元今天投资，一年后变成105元。这就是货币时间价值（Time Value of Money, TVM）的核心：不同时间点的现金流不能直接比较，必须换算到同一时点。",
+          "我们引入四个基本变量：现值（PV）、未来值（FV）、利率（r）和期数（N）。现值是未来现金流在今天的等值金额；未来值是现值按利率投资后的结果；利率是每期的收益率；期数是计息的期数。利率与期数的单位必须一致，例如年利率对应年期数。"
+        ]
+      },
+      {
+        "type": "formula",
+        "blockId": "b3",
+        "latex": "FV = PV \\times (1 + r)"
+      },
+      {
+        "type": "formula",
+        "blockId": "b4",
+        "latex": "PV = \\frac{FV}{1 + r}"
+      },
+      {
+        "type": "table",
+        "blockId": "b5",
+        "headers": [
+          "符号",
+          "含义",
+          "数值",
+          "单位"
+        ],
+        "rows": [
+          [
+            "PV",
+            "现值",
+            "100",
+            "元"
+          ],
+          [
+            "FV",
+            "未来值",
+            "105",
+            "元"
+          ],
+          [
+            "r",
+            "年利率",
+            "0.05",
+            "无单位"
+          ],
+          [
+            "N",
+            "期数",
+            "1",
+            "年"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "b6",
+        "level": 1,
+        "text": "示例"
+      },
+      {
+        "type": "prose",
+        "blockId": "b7",
+        "paragraphs": [
+          "例题：计算一年后105元在年利率5%下的现值，并解释折现过程。"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "b8",
+        "headers": [
+          "步骤",
+          "运算",
+          "结果",
+          "经济含义"
+        ],
+        "rows": [
+          [
+            "1",
+            "确定公式",
+            "PV = FV / (1 + r)",
+            "现值等于未来值除以折现因子"
+          ],
+          [
+            "2",
+            "代入数值",
+            "PV = 105 / (1 + 0.05)",
+            "将已知量代入"
+          ],
+          [
+            "3",
+            "计算",
+            "105 / 1.05 = 100",
+            "现值为100元"
+          ],
+          [
+            "4",
+            "解释",
+            "—",
+            "折现是将未来金额按利率换算为现值，因为货币具有时间价值，今天的100元与一年后的105元等值"
+          ]
+        ]
+      },
+      {
+        "type": "callout",
+        "blockId": "b9",
+        "tone": "tip",
+        "text": "注意：折现与求终值是互逆运算。若已知现值求终值，用 FV = PV × (1 + r)。"
+      },
+      {
+        "type": "heading",
+        "blockId": "b10",
+        "level": 1,
+        "text": "小结"
+      },
+      {
+        "type": "summary",
+        "blockId": "b11",
+        "points": [
+          "货币时间价值要求将不同时间点的现金流换算到同一时点才能比较。",
+          "现值 PV 和未来值 FV 通过利率 r 和期数 N 相互转换，公式为 FV = PV(1+r)，PV = FV/(1+r)。",
+          "折现是把未来现金流按利率换算为现值的过程，与求终值互逆。",
+          "计算时必须保持利率与期数的单位一致。"
+        ]
+      }
+    ],
+    "questionBindings": [
+      {
+        "bindingId": "bind1",
+        "questionId": "q1",
+        "placement": "activity-end",
+        "required": true,
+        "order": 0
+      },
+      {
+        "bindingId": "bind2",
+        "questionId": "q2",
+        "placement": "activity-end",
+        "required": true,
+        "order": 1
+      }
+    ],
+    "completionRule": {
+      "type": "required-questions-correct"
+    }
+  },
+  "questions": [
+    {
+      "type": "single-choice",
+      "id": "q1",
+      "prompt": "一年后105元在年利率5%下的现值是多少？",
+      "feedback": {
+        "correct": "正确。现值 = 105 / (1 + 0.05) = 100元，折现使未来金额小于名义金额。",
+        "incorrect": "请重新计算现值，注意折现公式 PV = FV / (1 + r)。"
+      },
+      "knowledgePointIds": [
+        "tvm_pv"
+      ],
+      "reviewable": true,
+      "choices": [
+        {
+          "id": "a",
+          "text": "100元"
+        },
+        {
+          "id": "b",
+          "text": "105元"
+        },
+        {
+          "id": "c",
+          "text": "99.75元"
+        },
+        {
+          "id": "d",
+          "text": "110.25元"
+        }
+      ],
+      "correctChoiceId": "a"
+    },
+    {
+      "type": "short-answer",
+      "id": "q2",
+      "prompt": "请用一句话解释什么是折现（discounting）。",
+      "feedback": {
+        "correct": "正确，折现就是把未来金额按利率换算成今天的等值金额。",
+        "incorrect": "请回顾折现的定义：它关注的是时间价值，将未来现金流转换为现值。"
+      },
+      "knowledgePointIds": [
+        "tvm_discount"
+      ],
+      "reviewable": true,
+      "accepted": {
+        "normalize": "trim",
+        "values": [
+          "折现是将未来现金流按利率换算为现值的过程。",
+          "折现是把未来的钱按利率折算到现在价值的过程。"
+        ]
+      },
+      "aiEnhanceFeedback": false
+    }
+  ],
+  "coveredGoals": [
+    "货币时间价值概念",
+    "现值与未来值计算",
+    "折现解释"
+  ],
+  "teachingSummary": "本活动介绍了货币时间价值的基本概念，给出了现值与未来值的计算公式，通过具体例题演示了折现过程，并强调了利率与期数单位一致的重要性。",
+  "provenance": {
+    "jobId": "adapt-job-b6b1253f14ce4d88",
+    "inputHash": "418ea94a23d723cb9619590fe8f73f30141be110a8ad3fc32f5292d7ae5d366c",
+    "strategy": "adaptive-injected-v1",
+    "generatedAt": "2026-10-08T11:33:06.207Z",
+    "validation": {
+      "gateVersion": "adaptive-activity-v1",
+      "structural": "passed",
+      "semantic": "not-run",
+      "checkedAt": "2026-10-08T11:33:06.207Z"
+    }
+  }
+}

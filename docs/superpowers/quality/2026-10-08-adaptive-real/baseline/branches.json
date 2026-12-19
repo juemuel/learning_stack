@@ -1,0 +1,12 @@
+[
+  {
+    "name": "correct-first",
+    "status": "failed",
+    "reason": "Generation {\"status\":\"failed\",\"jobId\":\"adapt-job-e0d1ca5588f24079\",\"errorCode\":\"QUALITY_GATE_FAILED\"}"
+  },
+  {
+    "name": "wrong-then-correct",
+    "status": "failed",
+    "reason": "Generation {\"status\":\"failed\",\"jobId\":\"adapt-job-d9f5a6864dfb477f\",\"slotId\":\"slot-tvm\",\"errorCode\":\"QUALITY_GATE_FAILED\"}"
+  }
+]

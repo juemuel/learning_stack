@@ -1,0 +1,30 @@
+{
+  "desktop": {
+    "viewport": 1280,
+    "documentWidth": 1265,
+    "tableRows": 11,
+    "tableWidth": 357.625,
+    "submitEnabled": true,
+    "checkedAnswers": 0
+  },
+  "mobile": {
+    "checkedAnswers": 0,
+    "checkpointButtons": [
+      {
+        "disabled": false,
+        "left": 56.984375,
+        "right": 162.984375,
+        "text": "提交答案"
+      }
+    ],
+    "documentWidth": 375,
+    "tables": [
+      {
+        "rows": 11,
+        "width": 288.625
+      }
+    ],
+    "viewport": 390
+  },
+  "scope": "DOM and actual screenshots; no answer selection or submission"
+}

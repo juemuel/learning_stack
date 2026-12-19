@@ -1,0 +1,9 @@
+# Web最后检查题同步独立代码门
+
+范围be999eb1→8002b0cae3613b810d062764f621b876258173a5。三个test文件与两个设计/验证报告，已读实际diff与最终commit一致。**本scope代码门Yes，无Critical/Important；整体工程门仍Pending。**
+
+仅第一个真实React流程通过既有client prop使用观测的createLearningClient。helper不发请求或返回假响应，submitAttempt/getLearningView以原this、全部参数调用并返回原Promise，其他真实client方法透传不变。只指定step-2-binding的POST解析后activityCompleted=true才arm其session；false明确拒绝。GET以调用开始时状态匹配，因此此前inflight GET或其他session不满足门。匹配GET的真实解析body结算后完成；提前POST/GET rejection已handled并保留给等待者。
+
+四个受控Promise测试覆盖原Promise/参数、提前GET及错误session排除、真实目标GET仍pending时不能完成、早POST拒绝、非完成结果、GET失败。页面仅在原最后click之后act等待这一个真实操作，然后保留原findByRole完成按钮及默认1秒。原15秒总时限、后续判题/归档/复习/新tab/陈旧绑定断言以及其他故障/轮询测试未改。当前源明确submit await之后同步调用onRefresh，helper以此为局部流程假设，不宣称通用事务observer。
+
+原full失败位置与透明单测时序留证；作者四文件最终19pass/1failed的唯一失败是未改的首个learning验收用例5秒及cleanup10秒，Web4、observer4、recovery及两V2路径通过。typecheck/diffcheck通过，未延长deadline、跳过失败或将全部关联套件称绿。本审阅不重复full。父需继续消解独立learning失败并完成最终全量门；教学/UI已通过不抵消工程Pending。

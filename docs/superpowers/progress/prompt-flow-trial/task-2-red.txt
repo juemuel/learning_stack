@@ -1,0 +1,295 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/web/prompt-flow-client.test.ts (5 tests | 5 failed) 20ms
+   × rejects a malformed successful workspace instead of casting it 5ms
+   × rejects omitted validated startContext even when transfer results exist 1ms
+   × validates workspace and preview without discarding complete seed 10ms
+   × restored flow and step use encoded GET routes only 0ms
+   × config CAS errors retain code and status 3ms
+ ❯ tests/web/prompt-flow-execution-canvas.test.tsx (3 tests | 3 failed) 74ms
+   × only actual running step and server edge animate; read interruption stops both 18ms
+   × fast completed processing nodes remain selectable with their execution identity 53ms
+   × keyboard pan and anchored zoom work on the flow graph 2ms
+ ❯ tests/web/prompt-flow-run-panel.test.tsx (8 tests | 8 failed) 8042ms
+   × previews unknown counts and copies the complete validated example into editable custom JSON 1016ms
+   × POST becomes submitting immediately, freezes working bundles and blocks a duplicate click 1004ms
+   × unknown POST keeps original key/body across edits and only explicit confirmation resubmits 1003ms
+   × reload flowId only GETs and read failure halts animation until explicit GET refresh 1003ms
+   × transfer edits use registry paths; preview reflects them; CAS conflict keeps edits 1004ms
+   × invalid custom/history JSON never submits or substitutes an example 1003ms
+   × obsolete step detail is rejected by both run and step identity 1002ms
+   × step details expose real nested transfer output, hashes and diagnostics warnings 1005ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/web/prompt-flow-client.test.ts > rejects a malformed successful workspace instead of casting it
+AssertionError: expected [Function] to throw error matching /无效/ but got 'Flow frontend not implemented'
+
+- Expected:
+/无效/
+
++ Received:
+"Flow frontend not implemented"
+
+ ❯ tests/web/prompt-flow-client.test.ts:5:196
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+
+ FAIL  tests/web/prompt-flow-client.test.ts > rejects omitted validated startContext even when transfer results exist
+AssertionError: expected [Function] to throw error matching /无效/ but got 'Flow frontend not implemented'
+
+- Expected:
+/无效/
+
++ Received:
+"Flow frontend not implemented"
+
+ ❯ tests/web/prompt-flow-client.test.ts:6:257
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+
+ FAIL  tests/web/prompt-flow-client.test.ts > validates workspace and preview without discarding complete seed
+Error: Flow frontend not implemented
+ ❯ Proxy.<anonymous> src/web/api/prompt-flow-client.ts:1:101
+      1| export function createPromptFlowClient(): any { return new Proxy({}, {…
+       |                                                                                                     ^
+ ❯ tests/web/prompt-flow-client.test.ts:7:265
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+
+ FAIL  tests/web/prompt-flow-client.test.ts > restored flow and step use encoded GET routes only
+Error: Flow frontend not implemented
+ ❯ Proxy.<anonymous> src/web/api/prompt-flow-client.ts:1:101
+      1| export function createPromptFlowClient(): any { return new Proxy({}, {…
+       |                                                                                                     ^
+ ❯ tests/web/prompt-flow-client.test.ts:8:202
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯
+
+ FAIL  tests/web/prompt-flow-client.test.ts > config CAS errors retain code and status
+AssertionError: expected Error: Flow frontend not implemented to match object { status: 409, …(1) }
+
+- Expected
++ Received
+
+- {
+-   "code": "FLOW_CONFIG_CONFLICT",
+-   "status": 409,
++ Error {
++   "message": "Flow frontend not implemented",
+  }
+
+ ❯ tests/web/prompt-flow-client.test.ts:9:300
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/16]⎯
+
+ FAIL  tests/web/prompt-flow-execution-canvas.test.tsx > only actual running step and server edge animate; read interruption stops both
+AssertionError: expected  to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/web/prompt-flow-execution-canvas.test.tsx:8:367
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/16]⎯
+
+ FAIL  tests/web/prompt-flow-execution-canvas.test.tsx > fast completed processing nodes remain selectable with their execution identity
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name `/outline-input-transfer/`
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ Object.getElementError D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/web/prompt-flow-execution-canvas.test.tsx:9:270
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/16]⎯
+
+ FAIL  tests/web/prompt-flow-execution-canvas.test.tsx > keyboard pan and anchored zoom work on the flow graph
+TestingLibraryElementError: Unable to find an element by: [data-testid="flow-canvas-layer"]
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ Object.getElementError D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/web/prompt-flow-execution-canvas.test.tsx:10:218
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/16]⎯
+
+ FAIL  tests/web/prompt-flow-run-panel.test.tsx > previews unknown counts and copies the complete validated example into editable custom JSON
+TestingLibraryElementError: Unable to find role="button" and name "预览流程范围（0 AI）"
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ waitForWrapper D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/web/prompt-flow-run-panel.test.tsx:12:165
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/16]⎯
+
+ FAIL  tests/web/prompt-flow-run-panel.test.tsx > POST becomes submitting immediately, freezes working bundles and blocks a duplicate click
+TestingLibraryElementError: Unable to find role="button" and name "运行流程试跑"
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ waitForWrapper D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/web/prompt-flow-run-panel.test.tsx:13:293
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/16]⎯
+
+ FAIL  tests/web/prompt-flow-run-panel.test.tsx > unknown POST keeps original key/body across edits and only explicit confirmation resubmits
+TestingLibraryElementError: Unable to find role="button" and name "运行流程试跑"
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ waitForWrapper D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/web/prompt-flow-run-panel.test.tsx:14:271
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/16]⎯
+
+ FAIL  tests/web/prompt-flow-run-panel.test.tsx > reload flowId only GETs and read failure halts animation until explicit GET refresh
+TestingLibraryElementError: Unable to find an element with the text: /流程状态读取中断/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ waitForWrapper D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/web/prompt-flow-run-panel.test.tsx:15:304
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/16]⎯
+
+ FAIL  tests/web/prompt-flow-run-panel.test.tsx > transfer edits use registry paths; preview reflects them; CAS conflict keeps edits
+TestingLibraryElementError: Unable to find role="button" and name `/outline-input-transfer/`
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ waitForWrapper D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/web/prompt-flow-run-panel.test.tsx:16:250
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/16]⎯
+
+ FAIL  tests/web/prompt-flow-run-panel.test.tsx > invalid custom/history JSON never submits or substitutes an example
+TestingLibraryElementError: Unable to find a label with the text of: 流程输入来源
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ waitForWrapper D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/web/prompt-flow-run-panel.test.tsx:17:142
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/16]⎯
+
+ FAIL  tests/web/prompt-flow-run-panel.test.tsx > obsolete step detail is rejected by both run and step identity
+TestingLibraryElementError: Unable to find an element with the text: /new detail/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ waitForWrapper D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/web/prompt-flow-run-panel.test.tsx:18:526
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/16]⎯
+
+ FAIL  tests/web/prompt-flow-run-panel.test.tsx > step details expose real nested transfer output, hashes and diagnostics warnings
+TestingLibraryElementError: Unable to find an element with the text: /发现问题，交编辑器修复/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ waitForWrapper D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/web/prompt-flow-run-panel.test.tsx:19:325
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/16]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  16 failed (16)
+   Start at  22:35:43
+   Duration  10.02s (transform 191ms, setup 0ms, import 1.04s, tests 8.14s, environment 2.14s)
+

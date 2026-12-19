@@ -1,0 +1,358 @@
+{
+  "flowId": "flow-296e7ed7-758f-464c-9767-30c0e45ed00c",
+  "stepId": "flow-296e7ed7-758f-464c-9767-30c0e45ed00c-step-012",
+  "record": {
+    "stepId": "flow-296e7ed7-758f-464c-9767-30c0e45ed00c-step-012",
+    "templateStepId": "slot-select",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "slot-select",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T19:05:27.438Z",
+    "finishedAt": "2026-10-11T19:05:27.443Z",
+    "durationMilliseconds": 5,
+    "callStarted": null,
+    "inputHash": "b92aec93d162f24ac631240acd2e1a3d3fe0a62b91ff7040f398543ca646409d",
+    "outputHash": "eb35d54174e9bde0dfdf1991f7997bc69ad89d885758f1fff96ac8cdadc4a4ac",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "plan": {
+      "planId": "plan-21ecc99367aacb48",
+      "identity": {
+        "courseId": "cfa--level-1",
+        "syllabusRevisionId": "syl-00b188c8058340e3",
+        "blueprintId": "v2",
+        "learnerId": "default"
+      },
+      "slots": [
+        {
+          "slotId": "slot-0",
+          "order": 0,
+          "title": "单期货币时间价值与计算器逻辑",
+          "goal": "理解现值和终值的含义、单位与计算条件，掌握手机普通计算器的基本操作，能进行双向一期代入计算。",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "解释PV和FV的含义",
+            "确定PV和FV的单位",
+            "理解单期计算的条件",
+            "使用计算器进行PV和FV的双向代入计算"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot-1",
+          "order": 1,
+          "title": "复利计算与单利比较",
+          "goal": "理解复利的逐期基数、前期利息再生息和指数重复因子，掌握多期复利计算，能进行单利与复利的公平比较及可观察参数实验。",
+          "dependsOn": [
+            "slot-0"
+          ],
+          "requiredCoverage": [
+            "理解复利的逐期基数",
+            "理解前期利息再生息",
+            "掌握指数重复因子",
+            "进行单利与复利的公平比较",
+            "进行可观察参数实验"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot-2",
+          "order": 2,
+          "title": "收益率",
+          "goal": "理解收益率的概念和计算，能应用货币时间价值知识解决收益率问题。",
+          "dependsOn": [
+            "slot-1"
+          ],
+          "requiredCoverage": [
+            "解释收益率的概念和计算",
+            "应用货币时间价值知识解决收益率问题"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot-3",
+          "order": 3,
+          "title": "基础统计与概率",
+          "goal": "掌握基础统计描述（均值、标准差等），理解基础概率概念。",
+          "dependsOn": [
+            "slot-2"
+          ],
+          "requiredCoverage": [
+            "掌握基础统计描述（均值、标准差等）",
+            "理解基础概率概念"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot-4",
+          "order": 4,
+          "title": "综合应用",
+          "goal": "综合应用货币时间价值、收益率、统计和概率知识，进行独立迁移练习和唯一原因判断，完成各版本目标。",
+          "dependsOn": [
+            "slot-3"
+          ],
+          "requiredCoverage": [
+            "打牢计算器逻辑、货币时间价值和基础统计。",
+            "完成各版本目标并根据真实作答调整下一活动",
+            "独立迁移练习",
+            "唯一原因判断与实际作答反馈"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        }
+      ],
+      "requiredCoverage": [
+        "解释PV和FV的含义",
+        "确定PV和FV的单位",
+        "理解单期计算的条件",
+        "使用计算器进行PV和FV的双向代入计算",
+        "理解复利的逐期基数",
+        "理解前期利息再生息",
+        "掌握指数重复因子",
+        "进行单利与复利的公平比较",
+        "进行可观察参数实验",
+        "解释收益率的概念和计算",
+        "应用货币时间价值知识解决收益率问题",
+        "掌握基础统计描述（均值、标准差等）",
+        "理解基础概率概念",
+        "打牢计算器逻辑、货币时间价值和基础统计。",
+        "完成各版本目标并根据真实作答调整下一活动",
+        "独立迁移练习",
+        "唯一原因判断与实际作答反馈"
+      ],
+      "inputHash": "eb68d865c86fc619702ea25b55c6865313f77b042dabd0cf0f46316ab2d604d0",
+      "generatedAt": "2026-10-11T19:05:27.416Z"
+    }
+  },
+  "output": {
+    "templateStepId": "slot-select",
+    "status": "computed",
+    "input": {
+      "plan": {
+        "planId": "plan-21ecc99367aacb48",
+        "identity": {
+          "courseId": "cfa--level-1",
+          "syllabusRevisionId": "syl-00b188c8058340e3",
+          "blueprintId": "v2",
+          "learnerId": "default"
+        },
+        "slots": [
+          {
+            "slotId": "slot-0",
+            "order": 0,
+            "title": "单期货币时间价值与计算器逻辑",
+            "goal": "理解现值和终值的含义、单位与计算条件，掌握手机普通计算器的基本操作，能进行双向一期代入计算。",
+            "dependsOn": [],
+            "requiredCoverage": [
+              "解释PV和FV的含义",
+              "确定PV和FV的单位",
+              "理解单期计算的条件",
+              "使用计算器进行PV和FV的双向代入计算"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot-1",
+            "order": 1,
+            "title": "复利计算与单利比较",
+            "goal": "理解复利的逐期基数、前期利息再生息和指数重复因子，掌握多期复利计算，能进行单利与复利的公平比较及可观察参数实验。",
+            "dependsOn": [
+              "slot-0"
+            ],
+            "requiredCoverage": [
+              "理解复利的逐期基数",
+              "理解前期利息再生息",
+              "掌握指数重复因子",
+              "进行单利与复利的公平比较",
+              "进行可观察参数实验"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot-2",
+            "order": 2,
+            "title": "收益率",
+            "goal": "理解收益率的概念和计算，能应用货币时间价值知识解决收益率问题。",
+            "dependsOn": [
+              "slot-1"
+            ],
+            "requiredCoverage": [
+              "解释收益率的概念和计算",
+              "应用货币时间价值知识解决收益率问题"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot-3",
+            "order": 3,
+            "title": "基础统计与概率",
+            "goal": "掌握基础统计描述（均值、标准差等），理解基础概率概念。",
+            "dependsOn": [
+              "slot-2"
+            ],
+            "requiredCoverage": [
+              "掌握基础统计描述（均值、标准差等）",
+              "理解基础概率概念"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot-4",
+            "order": 4,
+            "title": "综合应用",
+            "goal": "综合应用货币时间价值、收益率、统计和概率知识，进行独立迁移练习和唯一原因判断，完成各版本目标。",
+            "dependsOn": [
+              "slot-3"
+            ],
+            "requiredCoverage": [
+              "打牢计算器逻辑、货币时间价值和基础统计。",
+              "完成各版本目标并根据真实作答调整下一活动",
+              "独立迁移练习",
+              "唯一原因判断与实际作答反馈"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          }
+        ],
+        "requiredCoverage": [
+          "解释PV和FV的含义",
+          "确定PV和FV的单位",
+          "理解单期计算的条件",
+          "使用计算器进行PV和FV的双向代入计算",
+          "理解复利的逐期基数",
+          "理解前期利息再生息",
+          "掌握指数重复因子",
+          "进行单利与复利的公平比较",
+          "进行可观察参数实验",
+          "解释收益率的概念和计算",
+          "应用货币时间价值知识解决收益率问题",
+          "掌握基础统计描述（均值、标准差等）",
+          "理解基础概率概念",
+          "打牢计算器逻辑、货币时间价值和基础统计。",
+          "完成各版本目标并根据真实作答调整下一活动",
+          "独立迁移练习",
+          "唯一原因判断与实际作答反馈"
+        ],
+        "inputHash": "eb68d865c86fc619702ea25b55c6865313f77b042dabd0cf0f46316ab2d604d0",
+        "generatedAt": "2026-10-11T19:05:27.416Z"
+      }
+    },
+    "output": {
+      "selected": {
+        "slotId": "slot-0",
+        "order": 0,
+        "title": "单期货币时间价值与计算器逻辑",
+        "goal": "理解现值和终值的含义、单位与计算条件，掌握手机普通计算器的基本操作，能进行双向一期代入计算。",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "解释PV和FV的含义",
+          "确定PV和FV的单位",
+          "理解单期计算的条件",
+          "使用计算器进行PV和FV的双向代入计算"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      },
+      "index": 0,
+      "total": 5
+    },
+    "inputHash": "b92aec93d162f24ac631240acd2e1a3d3fe0a62b91ff7040f398543ca646409d",
+    "outputHash": "1097673b8311801ed90751bc7222e67f0fac1f271b8e1f96049a5f07eb6bf726",
+    "changes": [
+      {
+        "target": "selected",
+        "source": "flow.plan",
+        "pointer": "/0",
+        "value": {
+          "slotId": "slot-0",
+          "order": 0,
+          "title": "单期货币时间价值与计算器逻辑",
+          "goal": "理解现值和终值的含义、单位与计算条件，掌握手机普通计算器的基本操作，能进行双向一期代入计算。",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "解释PV和FV的含义",
+            "确定PV和FV的单位",
+            "理解单期计算的条件",
+            "使用计算器进行PV和FV的双向代入计算"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        "valueHash": "0d9a239907f88deb0ed612e7ac89d136045995be09687c18aea0b39e818c6d4f"
+      }
+    ],
+    "requiredSources": [],
+    "warnings": []
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "b92aec93d162f24ac631240acd2e1a3d3fe0a62b91ff7040f398543ca646409d",
+  "outputHash": "eb35d54174e9bde0dfdf1991f7997bc69ad89d885758f1fff96ac8cdadc4a4ac",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

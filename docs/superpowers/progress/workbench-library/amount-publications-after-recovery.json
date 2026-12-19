@@ -1,0 +1,21 @@
+{
+  "publications": [
+    {
+      "flowId": "flow-296e7ed7-758f-464c-9767-30c0e45ed00c",
+      "outputHash": "642fc48df9e48b767e906109d627c83da5532d4b57536eaba4bcb57ff9012634",
+      "title": "工作台验收 · CFA TVM渐进检查点",
+      "createdAt": "2026-10-11T19:13:29.444Z",
+      "state": "completed",
+      "result": {
+        "courseId": "wcb98d2e1941a6ddf9",
+        "syllabusRevisionId": "syl-b98d2e1941a6ddf9",
+        "blueprintId": "v2",
+        "runId": "run-462be1ca59074907",
+        "activitySnapshotId": "act-snap-915d4c081ce6e9d7",
+        "courseUrl": "/learn/courses/wcb98d2e1941a6ddf9"
+      },
+      "availability": "available"
+    }
+  ],
+  "issues": []
+}

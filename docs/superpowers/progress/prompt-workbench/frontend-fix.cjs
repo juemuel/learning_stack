@@ -1,0 +1,4 @@
+const fs=require('node:fs');const edit=(p,f)=>fs.writeFileSync(p,f(fs.readFileSync(p,'utf8')));
+edit('tests/web/PromptWorkbenchPage.test.tsx',s=>s.replace("contextSource:'example',warnings:[]","contextSource:'example' as const,warnings:[]").replace("status:'queued',rawResponse:null","status:'queued' as const,rawResponse:null").replace("expect(screen.getByText(/未作完整教学验收/)).toBeInTheDocument();","expect(screen.getAllByText(/未作完整教学验收/).length).toBeGreaterThan(0);"));
+edit('src/web/pages/PromptWorkbenchPage.tsx',s=>s.replace('              setTrial(result); setSearch(', '              lastTrialIntent.current = null;\n              setTrial(result); setSearch('));
+edit('src/web/api/prompt-client.ts',s=>s.replace('exampleContext: z.unknown() })),','exampleContext: z.unknown() })).length(PROMPT_NODE_IDS.length),'));

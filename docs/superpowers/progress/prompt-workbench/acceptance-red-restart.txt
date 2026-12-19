@@ -1,0 +1,93 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/acceptance/prompt-workbench.test.ts (4 tests | 4 failed) 176ms
+   × real HTTP exposes all nine actual nodes and previews without AI or course changes 137ms
+   × real HTTP persists draft separately, detects concurrent saves and activates only the saved revision 14ms
+   × explicit isolated trial sends the previewed request exactly once and preserves actual response bytes 12ms
+   × real HTTP retains the active configuration across a server restart without regenerating anything 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/acceptance/prompt-workbench.test.ts > real HTTP exposes all nine actual nodes and previews without AI or course changes
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/acceptance/prompt-workbench.test.ts:61:26
+     59|   const before = await courseHashes(h.root);
+     60|   const initial = await h.http();
+     61|   expect(initial.status).toBe(200);
+       |                          ^
+     62|   const workspace = initial.body;
+     63|   expect(workspace.active.bundle.baseProfile).toBe("accepted");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/acceptance/prompt-workbench.test.ts > real HTTP persists draft separately, detects concurrent saves and activates only the saved revision
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/acceptance/prompt-workbench.test.ts:83:26
+     81|   const before = await courseHashes(h.root);
+     82|   const initial = await h.http();
+     83|   expect(initial.status).toBe(200);
+       |                          ^
+     84|   const workspace = initial.body;
+     85|   const part = workspace.parts.find((value: any) => value.editable && …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/acceptance/prompt-workbench.test.ts > explicit isolated trial sends the previewed request exactly once and preserves actual response bytes
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/acceptance/prompt-workbench.test.ts:112:26
+    110|   const before = await courseHashes(h.root);
+    111|   const initial = await h.http();
+    112|   expect(initial.status).toBe(200);
+       |                          ^
+    113|   const workspace = initial.body;
+    114|   const part = workspace.parts.find((value: any) => value.editable && …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/acceptance/prompt-workbench.test.ts > real HTTP retains the active configuration across a server restart without regenerating anything
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/acceptance/prompt-workbench.test.ts:152:26
+    150|   const before = await courseHashes(h.root);
+    151|   const initial = await h.http();
+    152|   expect(initial.status).toBe(200);
+       |                          ^
+    153|   const workspace = initial.body;
+    154|   const part = workspace.parts.find((value: any) => value.editable && …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  15:01:12
+   Duration  932ms (transform 359ms, setup 0ms, import 616ms, tests 176ms, environment 0ms)
+

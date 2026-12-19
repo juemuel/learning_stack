@@ -1,0 +1,23 @@
+{
+  "courseId": "chinese-metaphysics",
+  "completedBlueprintId": "v1",
+  "detailsUrl": "http://127.0.0.1:4450/learn/courses/chinese-metaphysics/versions/v1/details",
+  "observed": {
+    "completedTitleClickable": true,
+    "legacyLessonRendered": true,
+    "legacySandbox": "",
+    "summaryLinkPresent": true,
+    "mainLearningButtons": 0,
+    "oldLearningUrlRedirects": true,
+    "v2LearningLinkPreserved": true,
+    "v3StillLocked": true,
+    "desktopWidth": 1280,
+    "desktopScrollWidth": 1265,
+    "mobileWidth": 390,
+    "mobileScrollWidth": 375,
+    "mobileFrameWidth": 347
+  },
+  "runtimeVerification": { "baselineFiles": 144, "differences": 0 },
+  "recordKind": "observed browser DOM and screenshot summary, not an invented network transcript",
+  "generatedCompletedSourcesVerifiedWith": "isolated real HTTP integration tests; no formal course completion was fabricated"
+}

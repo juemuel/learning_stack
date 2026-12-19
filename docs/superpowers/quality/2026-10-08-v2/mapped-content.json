@@ -1,0 +1,392 @@
+{
+  "provenance": "旧 V2 公开教学正文的确定性映射，非 AI 输出；数值题规范化与解释选择题为人工评审设计",
+  "scope": "仅现有 Step 1–2，不是旧 V2 的完整 VersionSnapshot",
+  "content": {
+    "activities": [
+      {
+        "id": "v2-act-1",
+        "title": "Step 1 · 时间价值：把钱换算到同一时点",
+        "kind": "concept",
+        "purpose": "理解现值、未来值、每期利率与期数的对应关系。",
+        "contentBlocks": [
+          {
+            "type": "heading",
+            "blockId": "v2-block-2",
+            "level": 2,
+            "text": "今天的钱和未来的钱不是同一种钱"
+          },
+          {
+            "type": "prose",
+            "blockId": "v2-block-3",
+            "paragraphs": [
+              "故事：你有两个选择，今天拿到 100 元，或者一年后拿到 105 元。如果市场上相对稳妥的年化机会成本是 5%，这两个选择在经济意义上几乎等价。"
+            ]
+          },
+          {
+            "type": "table",
+            "blockId": "v2-block-4",
+            "headers": [
+              "选择",
+              "内容"
+            ],
+            "rows": [
+              [
+                "A",
+                "今天拿到 100 元"
+              ],
+              [
+                "B",
+                "一年后拿到 105 元"
+              ]
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "v2-block-5",
+            "paragraphs": [
+              "钱的价值 = 金额 + 时间 + 利率"
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "v2-block-6",
+            "paragraphs": [
+              "CFA Quant 的 TVM 不是在问“100 和 105 谁大”，而是在问：不同时间点的钱，如何换算到同一个时间点比较？"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "v2-block-7",
+            "level": 2,
+            "text": "未来值 Future Value"
+          },
+          {
+            "type": "prose",
+            "blockId": "v2-block-8",
+            "paragraphs": [
+              "如果今天有一笔钱 PV，每期收益率是 r，经过 N 期后，它的未来值是："
+            ]
+          },
+          {
+            "type": "formula",
+            "blockId": "v2-block-9",
+            "latex": "FV = PV \\times (1 + r)^{N}"
+          },
+          {
+            "type": "table",
+            "blockId": "v2-block-10",
+            "headers": [
+              "参数",
+              "含义",
+              "本例"
+            ],
+            "rows": [
+              [
+                "PV",
+                "Present Value，现在的钱",
+                "100"
+              ],
+              [
+                "r",
+                "每期利率或收益率",
+                "5% = 0.05"
+              ],
+              [
+                "N",
+                "期数",
+                "1"
+              ],
+              [
+                "FV",
+                "Future Value，未来的钱",
+                "105"
+              ]
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "v2-block-11",
+            "paragraphs": [
+              "FV = 100 * (1 + 0.05)^1 = 105"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "v2-block-12",
+            "level": 2,
+            "text": "现值 Present Value"
+          },
+          {
+            "type": "prose",
+            "blockId": "v2-block-13",
+            "paragraphs": [
+              "如果一年后会收到 105 元，现在它值多少钱？"
+            ]
+          },
+          {
+            "type": "formula",
+            "blockId": "v2-block-14",
+            "latex": "PV = FV / (1 + r)^{N}"
+          },
+          {
+            "type": "prose",
+            "blockId": "v2-block-15",
+            "paragraphs": [
+              "PV = 105 / (1 + 0.05)^1 = 100"
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "v2-block-16",
+            "paragraphs": [
+              "这就是折现：把未来的钱拉回今天。"
+            ]
+          }
+        ],
+        "questionBindings": [],
+        "completionRule": {
+          "type": "content-read"
+        }
+      },
+      {
+        "id": "v2-act-2",
+        "title": "Step 2 · 复利：利息也会生利息",
+        "kind": "concept",
+        "purpose": "计算两年复利，解释它与单利的差异。",
+        "contentBlocks": [
+          {
+            "type": "heading",
+            "blockId": "v2-block-18",
+            "level": 2,
+            "text": "复利：利息也会生利息"
+          },
+          {
+            "type": "prose",
+            "blockId": "v2-block-19",
+            "paragraphs": [
+              "故事：你把 100 元放进一个年化 5% 的账户，不取出来。第一年结束时是 105 元；第二年不是再加 5 元，而是对 105 元继续赚 5%。"
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "v2-block-20",
+            "paragraphs": [
+              "第 1 年：100 * 1.05 = 105\n第 2 年：105 * 1.05 = 110.25"
+            ]
+          },
+          {
+            "type": "callout",
+            "blockId": "v2-block-21",
+            "tone": "tip",
+            "text": "多出来的 0.25，就是第一年利息在第二年继续赚到的利息。复利的核心不是“利率变了”，而是“计息的本金变大了”。"
+          },
+          {
+            "type": "prose",
+            "blockId": "v2-block-22",
+            "paragraphs": [
+              "两年期未来值仍然用同一个公式："
+            ]
+          },
+          {
+            "type": "formula",
+            "blockId": "v2-block-23",
+            "latex": "FV = PV \\times (1 + r)^{N}"
+          },
+          {
+            "type": "table",
+            "blockId": "v2-block-24",
+            "headers": [
+              "参数",
+              "数值",
+              "含义"
+            ],
+            "rows": [
+              [
+                "PV",
+                "100",
+                "今天投入的钱"
+              ],
+              [
+                "r",
+                "5% = 0.05",
+                "每年收益率"
+              ],
+              [
+                "N",
+                "2",
+                "投资 2 年"
+              ],
+              [
+                "FV",
+                "110.25",
+                "两年后的钱"
+              ]
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "v2-block-25",
+            "paragraphs": [
+              "FV = 100 * (1 + 0.05)^2\nFV = 100 * 1.1025\nFV = 110.25"
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "v2-block-26",
+            "paragraphs": [
+              "^2 的意思不是乘以 2，而是连续滚两次：100 -> 105 -> 110.25。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "v2-block-27",
+            "level": 2,
+            "text": "单利 vs 复利"
+          },
+          {
+            "type": "table",
+            "blockId": "v2-block-28",
+            "headers": [
+              "方法",
+              "两年后金额",
+              "差异来源"
+            ],
+            "rows": [
+              [
+                "单利",
+                "110.00",
+                "只让原始本金赚利息"
+              ],
+              [
+                "复利",
+                "110.25",
+                "第二年让本金和第一年利息一起赚利息"
+              ]
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "v2-block-29",
+            "paragraphs": [
+              "CFA 题目默认更常见的是复利思维，除非题目明确说 simple interest。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "v2-block-30",
+            "level": 2,
+            "text": "小实验"
+          },
+          {
+            "type": "prose",
+            "blockId": "v2-block-31",
+            "paragraphs": [
+              "把期数改成 3 年，观察复利如何一层层滚动。"
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "v2-block-32",
+            "paragraphs": [
+              "PV = 100\nN = 3\nr = 5%\nFV = ?"
+            ]
+          },
+          {
+            "type": "table",
+            "blockId": "v2-block-33",
+            "headers": [
+              "年份",
+              "金额"
+            ],
+            "rows": [
+              [
+                "第 1 年",
+                "105.00"
+              ],
+              [
+                "第 2 年",
+                "110.25"
+              ],
+              [
+                "第 3 年",
+                "115.76"
+              ]
+            ]
+          }
+        ],
+        "questionBindings": [
+          {
+            "bindingId": "v2-check-amount",
+            "questionId": "v2-q-amount",
+            "placement": "activity-end",
+            "required": true,
+            "order": 0
+          },
+          {
+            "bindingId": "v2-check-reason",
+            "questionId": "v2-q-reason",
+            "placement": "activity-end",
+            "required": true,
+            "order": 1
+          }
+        ],
+        "completionRule": {
+          "type": "required-questions-correct"
+        }
+      }
+    ]
+  },
+  "questions": {
+    "questions": [
+      {
+        "type": "short-answer",
+        "id": "v2-q-amount",
+        "prompt": "PV=200，年利率 r=5%，N=2，两年后的 FV 是多少？请只填写数值，保留两位小数。",
+        "feedback": {
+          "correct": "200 × 1.05² = 220.50。第二年计息本金是 210。",
+          "incorrect": "先算第一年：200 × 1.05 = 210；第二年应对 210 再乘 1.05。"
+        },
+        "knowledgePointIds": [
+          "compound-interest"
+        ],
+        "reviewable": true,
+        "accepted": {
+          "normalize": "trim",
+          "values": [
+            "220.50",
+            "220.5"
+          ]
+        },
+        "aiEnhanceFeedback": false
+      },
+      {
+        "type": "single-choice",
+        "id": "v2-q-reason",
+        "prompt": "同一案例中，为什么两年复利结果比单利计算 200 + 200 × 5% × 2 更大？",
+        "feedback": {
+          "correct": "10 × 5% = 0.50。利率不变，变化的是第二年计息的本金。",
+          "incorrect": "本例利率一直是 5%，也没有额外存款；比较第二年计息的本金：单利只算 200，复利算 210。"
+        },
+        "knowledgePointIds": [
+          "compound-interest"
+        ],
+        "reviewable": true,
+        "choices": [
+          {
+            "id": "interest-on-interest",
+            "text": "第一年利息 10 元，在第二年继续赚取 5% 的利息。"
+          },
+          {
+            "id": "rate-change",
+            "text": "第二年的年利率比第一年提高。"
+          },
+          {
+            "id": "extra-deposit",
+            "text": "账户第二年额外存入了本金。"
+          }
+        ],
+        "correctChoiceId": "interest-on-interest"
+      }
+    ]
+  }
+}

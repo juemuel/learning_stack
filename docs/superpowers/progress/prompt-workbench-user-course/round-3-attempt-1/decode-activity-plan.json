@@ -1,0 +1,91 @@
+{
+  "flowId": "flow-94d94e1b-ed0c-4813-8db9-cab0c4c96863",
+  "stepId": "flow-94d94e1b-ed0c-4813-8db9-cab0c4c96863-step-010",
+  "record": {
+    "stepId": "flow-94d94e1b-ed0c-4813-8db9-cab0c4c96863-step-010",
+    "templateStepId": "decode:activity-plan",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:activity-plan",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-10T23:37:51.664Z",
+    "finishedAt": "2026-10-10T23:37:51.669Z",
+    "durationMilliseconds": 5,
+    "callStarted": null,
+    "inputHash": "0d012a9bd8bf5514a43651b7a5592f163f3f004603f934be82d7470c4e120968",
+    "outputHash": "e06e5367e4b0112157b7ac12aa9b841f40ff27f0b50a9b3341c6e527931f750a",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\n  \"slots\": [\n    {\n      \"slotId\": \"slot0\",\n      \"order\": 0,\n      \"title\": \"理解工作汇报的概念与作用\",\n      \"goal\": \"建立对工作汇报的基本概念和作用的认识\",\n      \"dependsOn\": [],\n      \"requiredCoverage\": [\n        \"建立对工作汇报概念、类型和基本要素的认识\"\n      ],\n      \"requiredSections\": [\n        \"问题引入\",\n        \"概念讲解\"\n      ]\n    },\n    {\n      \"slotId\": \"slot1\",\n      \"order\": 1,\n      \"title\": \"工作汇报的类型与组成部分\",\n      \"goal\": \"掌握工作汇报的常见类型和基本组成部分\",\n      \"dependsOn\": [\n        \"slot0\"\n      ],\n      \"requiredCoverage\": [\n        \"能列出工作汇报的基本组成部分\",\n        \"能区分不同类型的汇报场景\"\n      ],\n      \"requiredSections\": [\n        \"示范展示\"\n      ]\n    },\n    {\n      \"slotId\": \"slot2\",\n      \"order\": 2,\n      \"title\": \"场景分析与实践练习\",\n      \"goal\": \"能够分析不同场景的汇报需求并实践制作汇报\",\n      \"dependsOn\": [\n        \"slot1\"\n      ],\n      \"requiredCoverage\": [\n        \"能列出工作汇报的基本组成部分，能区分不同类型的汇报场景。\"\n      ],\n      \"requiredSections\": [\n        \"实践练习\",\n        \"反馈与小结\"\n      ]\n    }\n  ],\n  \"requiredCoverage\": [\n    \"建立对工作汇报概念、类型和基本要素的认识\",\n    \"能列出工作汇报的基本组成部分\",\n    \"能区分不同类型的汇报场景\",\n    \"能列出工作汇报的基本组成部分，能区分不同类型的汇报场景。\"\n  ]\n}"
+  },
+  "output": {
+    "slots": [
+      {
+        "slotId": "slot0",
+        "order": 0,
+        "title": "理解工作汇报的概念与作用",
+        "goal": "建立对工作汇报的基本概念和作用的认识",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "建立对工作汇报概念、类型和基本要素的认识"
+        ],
+        "requiredSections": [
+          "问题引入",
+          "概念讲解"
+        ]
+      },
+      {
+        "slotId": "slot1",
+        "order": 1,
+        "title": "工作汇报的类型与组成部分",
+        "goal": "掌握工作汇报的常见类型和基本组成部分",
+        "dependsOn": [
+          "slot0"
+        ],
+        "requiredCoverage": [
+          "能列出工作汇报的基本组成部分",
+          "能区分不同类型的汇报场景"
+        ],
+        "requiredSections": [
+          "示范展示"
+        ]
+      },
+      {
+        "slotId": "slot2",
+        "order": 2,
+        "title": "场景分析与实践练习",
+        "goal": "能够分析不同场景的汇报需求并实践制作汇报",
+        "dependsOn": [
+          "slot1"
+        ],
+        "requiredCoverage": [
+          "能列出工作汇报的基本组成部分，能区分不同类型的汇报场景。"
+        ],
+        "requiredSections": [
+          "实践练习",
+          "反馈与小结"
+        ]
+      }
+    ],
+    "requiredCoverage": [
+      "建立对工作汇报概念、类型和基本要素的认识",
+      "能列出工作汇报的基本组成部分",
+      "能区分不同类型的汇报场景",
+      "能列出工作汇报的基本组成部分，能区分不同类型的汇报场景。"
+    ]
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "0d012a9bd8bf5514a43651b7a5592f163f3f004603f934be82d7470c4e120968",
+  "outputHash": "e06e5367e4b0112157b7ac12aa9b841f40ff27f0b50a9b3341c6e527931f750a",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

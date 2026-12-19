@@ -1,0 +1,10 @@
+import {spawnSync} from 'node:child_process';
+import {readFile,writeFile,readdir} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+const cwd='C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio',out='D:/proj/learning_stack/docs/superpowers/progress/workbench-library/frontend';
+const commands=[['node_modules/typescript/bin/tsc','--noEmit'],['node_modules/typescript/bin/tsc','-p','tsconfig.server.json','--noEmit']];
+const checks=commands.map(args=>{const result=spawnSync('D:/Dev/runtimes/node/current/node.exe',args,{cwd,encoding:'utf8'});return {executable:'D:/Dev/runtimes/node/current/node.exe',args,cwd,status:result.status,stdout:result.stdout,stderr:result.stderr};});
+await writeFile(out+'/typechecks.json',JSON.stringify(checks,null,2));
+const files=[];async function walk(dir,prefix=''){for(const item of await readdir(dir,{withFileTypes:true})){const rel=prefix+item.name;if(item.isDirectory())await walk(dir+'/'+item.name,rel+'/');else files.push(rel);}}await walk(out+'/after');
+const manifest=[];for(const file of files){const actual=await readFile(cwd+'/'+file);const after=await readFile(out+'/after/'+file);let before=null;try{before=createHash('sha256').update(await readFile(out+'/before/'+file)).digest('hex');}catch{}manifest.push({file,before,after:createHash('sha256').update(after).digest('hex'),actual:createHash('sha256').update(actual).digest('hex'),matches:actual.equals(after)});}await writeFile(out+'/source-manifest.json',JSON.stringify(manifest,null,2));
+if(checks.some(c=>c.status!==0)||manifest.some(m=>!m.matches))process.exitCode=1;

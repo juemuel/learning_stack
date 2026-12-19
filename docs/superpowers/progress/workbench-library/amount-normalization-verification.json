@@ -1,0 +1,33 @@
+{
+  "flowId": "flow-296e7ed7-758f-464c-9767-30c0e45ed00c",
+  "status": "succeeded",
+  "durationMilliseconds": 474337,
+  "calls": 3,
+  "rawEqualsDecoded": true,
+  "onlyExactLabelChanges": true,
+  "normalization": [
+    {
+      "path": "questions[0].knowledgePointIds[1]",
+      "from": "概念",
+      "to": "kp-utf8-e6a682e5bfb5"
+    },
+    {
+      "path": "questions[3].knowledgePointIds[2]",
+      "from": "应用",
+      "to": "kp-utf8-e5ba94e794a8"
+    }
+  ],
+  "questionCount": 4,
+  "publicationEligible": true,
+  "source": {
+    "courseId": "cfa--level-1",
+    "title": "CFA Level I 渐进式学习课程",
+    "syllabusRevisionId": "syl-00b188c8058340e3",
+    "contractRevisionId": "ctr-30d7fd8dbe6e4e10",
+    "blueprintId": "v2",
+    "excludedVersionIds": [
+      "v1"
+    ]
+  },
+  "outputHash": "642fc48df9e48b767e906109d627c83da5532d4b57536eaba4bcb57ff9012634"
+}

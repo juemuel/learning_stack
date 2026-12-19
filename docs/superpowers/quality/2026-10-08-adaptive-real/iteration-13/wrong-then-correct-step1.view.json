@@ -1,0 +1,291 @@
+{
+  "runtimeMode": "adaptive-activity",
+  "completion": {
+    "status": "not-started"
+  },
+  "session": {
+    "sessionId": "sess-1575cb4b0d48425a",
+    "runId": "run-24632caa6e8e43e8",
+    "lastActivityId": "slot1",
+    "endedAt": null,
+    "activityProgress": [
+      {
+        "activityId": "slot1",
+        "state": "not-started"
+      },
+      {
+        "activityId": "slot2",
+        "state": "not-started"
+      },
+      {
+        "activityId": "slot3",
+        "state": "not-started"
+      }
+    ],
+    "attempts": []
+  },
+  "activities": [
+    {
+      "id": "slot1",
+      "title": "Step 1：货币时间价值",
+      "kind": "teaching",
+      "purpose": "理解货币时间价值基本概念，掌握一期现值与未来值的互逆计算",
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "blockId": "slot1-block-1",
+          "level": 2,
+          "text": "概念讲解"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot1-block-2",
+          "paragraphs": [
+            "想象一下，你面临一个选择：今天拿到 100 元，或者一年后拿到 105 元。你会怎么选？",
+            "直观上看，一年后的 105 元似乎比今天的 100 元更多。但在金融中，我们不能直接比较不同时间点的钱。因为今天的 100 元可以立刻用于投资或存入银行，并在一年后增值。为了做出正确的决策，我们必须把这两个金额换算到同一个时间点（例如，都换算到今天，或者都换算到一年后）。这就是货币时间价值（Time Value of Money, TVM）的核心思想。"
+          ]
+        },
+        {
+          "type": "callout",
+          "blockId": "slot1-block-3",
+          "tone": "info",
+          "text": "在进行换算时，我们假设资金可以在相同风险水平下以利率 r 自由借贷或投资，且不考虑通货膨胀的单独影响（或将其包含在利率中）。"
+        },
+        {
+          "type": "vocabulary-grid",
+          "blockId": "slot1-block-4",
+          "entries": [
+            {
+              "term": "PV (Present Value)",
+              "meaning": "现值，资金在现在的价值。"
+            },
+            {
+              "term": "FV (Future Value)",
+              "meaning": "未来值，资金在未来的价值。"
+            },
+            {
+              "term": "r (Interest Rate)",
+              "meaning": "利率，每期的利息率。计算时需将百分比转换为小数（如 5% = 0.05）。"
+            },
+            {
+              "term": "N (Number of Periods)",
+              "meaning": "期数，计息的期间数量。利率和期数的单位必须一致（如年利率对应年数）。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot1-block-5",
+          "level": 2,
+          "text": "参数表"
+        },
+        {
+          "type": "table",
+          "blockId": "slot1-block-6",
+          "headers": [
+            "符号",
+            "含义",
+            "本例取值",
+            "单位"
+          ],
+          "rows": [
+            [
+              "PV",
+              "现值",
+              "100",
+              "元"
+            ],
+            [
+              "FV",
+              "未来值",
+              "105",
+              "元"
+            ],
+            [
+              "r",
+              "年利率",
+              "5% (即 0.05)",
+              "无单位（或%）"
+            ],
+            [
+              "N",
+              "期数",
+              "1",
+              "年"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "blockId": "slot1-block-7",
+          "latex": "FV = PV \\times (1 + r)^N"
+        },
+        {
+          "type": "formula",
+          "blockId": "slot1-block-8",
+          "latex": "PV = \\frac{FV}{(1 + r)^N}"
+        },
+        {
+          "type": "heading",
+          "blockId": "slot1-block-9",
+          "level": 2,
+          "text": "示例"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot1-block-10",
+          "paragraphs": [
+            "让我们通过具体的数值代入来理解这两个公式。假设今天有 100 元（PV = 100），年利率为 5%（r = 5% = 0.05），期数为 1 年（N = 1）。",
+            "正向计算（求未来值 FV）：",
+            "将 PV = 100，r = 0.05，N = 1 代入公式，得到：",
+            "FV = 100 * (1 + 0.05)^1 = 100 * 1.05 = 105 元。",
+            "经济含义：今天的 100 元，在年利率为 5% 的情况下，一年后会变成 105 元。这 5 元的差额就是资金在这一年中产生的利息。其中指数 N = 1 表示将 (1 + r) 连续相乘 1 次，即只乘一次。",
+            "反向计算（求现值 PV）：",
+            "如果我们一年后会收到 105 元（FV = 105），在同样的利率 r = 0.05 和期数 N = 1 下，我们想知道它今天值多少钱。代入公式，得到：",
+            "PV = 105 / (1 + 0.05)^1 = 105 / 1.05 = 100 元。",
+            "经济含义：一年后的 105 元折算到今天只值 100 元。这个将未来值折算为现值的过程叫做折现（Discounting）。折现是因为今天的钱可以用来投资并赚取利息，所以未来的钱在今天看来是“缩水”的（在正利率下）。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot1-block-11",
+          "level": 2,
+          "text": "迁移练习"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot1-block-12",
+          "paragraphs": [
+            "现在，请你独立完成一个类似的计算，并思考背后的原理。请根据提示进行作答，系统会根据你的回答给出反馈。"
+          ]
+        }
+      ],
+      "questionBindings": [
+        {
+          "bindingId": "slot1-bind-1",
+          "questionId": "slot1-q1",
+          "placement": "activity-end",
+          "required": true,
+          "order": 0
+        },
+        {
+          "bindingId": "slot1-bind-2",
+          "questionId": "slot1-q2",
+          "placement": "activity-end",
+          "required": true,
+          "order": 1
+        },
+        {
+          "bindingId": "slot1-bind-3",
+          "questionId": "slot1-q3",
+          "placement": "activity-end",
+          "required": true,
+          "order": 2
+        }
+      ],
+      "completionRule": {
+        "type": "required-questions-correct"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "slot1-q1",
+      "type": "single-choice",
+      "prompt": "如果你今天将 300 元存入银行，年利率为 6%，存期为 1 年。请问 1 年后的未来值（FV）是多少元？",
+      "knowledgePointIds": [
+        "slot1-tvm-calc"
+      ],
+      "reviewable": true,
+      "choices": [
+        {
+          "id": "q1-c1",
+          "text": "318 元"
+        },
+        {
+          "id": "q1-c2",
+          "text": "306 元"
+        },
+        {
+          "id": "q1-c3",
+          "text": "300 元"
+        },
+        {
+          "id": "q1-c4",
+          "text": "288 元"
+        }
+      ]
+    },
+    {
+      "id": "slot1-q2",
+      "type": "single-choice",
+      "prompt": "关于折现（Discounting）的含义，以下哪项表述最准确？",
+      "knowledgePointIds": [
+        "slot1-tvm-concept"
+      ],
+      "reviewable": true,
+      "choices": [
+        {
+          "id": "q2-c1",
+          "text": "折现是因为未来的钱会因为通货膨胀而必然贬值，所以其现值总是小于名义金额。"
+        },
+        {
+          "id": "q2-c2",
+          "text": "折现反映了货币的时间价值，因为在正利率下，今天的资金可以用于投资并产生利息，所以未来的现金流在今天看来价值较低。"
+        },
+        {
+          "id": "q2-c3",
+          "text": "折现是银行为了收取手续费而对未来的存款进行的价值扣除。"
+        },
+        {
+          "id": "q2-c4",
+          "text": "折现意味着未来的钱在物理上或法律上变得不值钱了。"
+        }
+      ]
+    },
+    {
+      "id": "slot1-q3",
+      "type": "short-answer",
+      "prompt": "一年后你会收到 540 元。如果年利率是 8%，这笔钱今天的现值（PV）是多少？（提示：只输入数字，不写单位或千分位，保留两位小数）",
+      "knowledgePointIds": [
+        "slot1-tvm-calc"
+      ],
+      "reviewable": true
+    }
+  ],
+  "activitySources": [
+    {
+      "activityId": "slot1",
+      "source": {
+        "kind": "activity-snapshot",
+        "runId": "run-24632caa6e8e43e8",
+        "activitySnapshotId": "act-snap-59429a78a1114dc8"
+      }
+    }
+  ],
+  "slots": [
+    {
+      "slotId": "slot1",
+      "title": "Step 1：货币时间价值",
+      "state": "not-started",
+      "ready": true
+    },
+    {
+      "slotId": "slot2",
+      "title": "Step 2：复利",
+      "state": "not-started",
+      "ready": false
+    },
+    {
+      "slotId": "slot3",
+      "title": "整合与总结",
+      "state": "not-started",
+      "ready": false
+    }
+  ],
+  "generation": {
+    "status": "succeeded",
+    "jobId": "adapt-job-59edd06d34e344dd",
+    "slotId": "slot1"
+  }
+}

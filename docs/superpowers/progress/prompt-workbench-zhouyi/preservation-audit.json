@@ -1,0 +1,29 @@
+{
+  "capturedAt": "2026-10-11T01:23:13.315Z",
+  "results": [
+    {
+      "label": "catalog",
+      "baselineCount": 54,
+      "changed": [],
+      "missing": [],
+      "expectedChanged": [],
+      "unexpectedChanged": []
+    },
+    {
+      "label": "runtime",
+      "baselineCount": 672,
+      "changed": [
+        "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\prompt-config\\pointer.json"
+      ],
+      "missing": [],
+      "expectedChanged": [
+        "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\prompt-config\\pointer.json"
+      ],
+      "unexpectedChanged": []
+    }
+  ],
+  "activeUnchanged": true,
+  "savedDraftMatchesReviewedRevision": true,
+  "savedPointerMatchesReviewedDraft": true,
+  "note": "显式保存草稿更新已有pointer.json指针，并增加草稿历史与新流程记录；保留全部真实变更记录，检查除此之外的旧文件。"
+}

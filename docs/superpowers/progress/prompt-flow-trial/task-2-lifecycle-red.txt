@@ -1,0 +1,448 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/web/PromptWorkbenchPage.test.tsx (23 tests | 1 failed) 4958ms
+   × flow working edits and an unknown original submission survive returning to prompt editing 1273ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/web/PromptWorkbenchPage.test.tsx > flow working edits and an unknown original submission survive returning to prompt editing
+TestingLibraryElementError: Unable to find a label with the text of: userBrief 来源
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="prompt-workbench prompt-canvas-page"
+    >
+      <h1>
+        AI 提示词工作台
+      </h1>
+      <p
+        class="page-meta"
+      >
+        在画布中平移缩放，点击节点打开侧栏。执行关系固定，编辑不改变调用顺序。
+      </p>
+      <section
+        aria-label="配置状态"
+        class="prompt-config-state"
+      >
+        <p
+          class="prompt-current-revision"
+        >
+          当前生效：
+          <code>
+            r1
+          </code>
+           · 来源 
+          accepted
+        </p>
+        <p
+          class="prompt-draft-revision"
+        >
+          已保存草稿：
+          <code>
+            暂无
+          </code>
+           · 
+          无未保存修改
+        </p>
+        <div
+          class="prompt-actions"
+        >
+          <button
+            class="button"
+            disabled=""
+          >
+            保存草稿
+          </button>
+          <button
+            class="button"
+            disabled=""
+          >
+            启用已保存草稿
+          </button>
+          <button
+            class="button secondary"
+            disabled=""
+          >
+            撤销本地修改
+          </button>
+          <button
+            class="button secondary"
+          >
+            重新载入状态
+          </button>
+        </div>
+        <details
+          class="prompt-history"
+        >
+          <summary>
+            配置来源与历史恢复
+          </summary>
+          <p>
+            编辑内容基线：
+            accepted
+            （只读） · 默认内容 hash：
+            <code>
+              hash1
+            </code>
+          </p>
+          <label>
+            恢复来源
+            <select>
+              <option
+                value="builtin-default"
+              >
+                已接受默认
+                 · 
+                accepted
+                 · 
+                3653eb9b
+              </option>
+            </select>
+          </label>
+          <button
+            class="button secondary"
+          >
+            恢复为草稿
+          </button>
+        </details>
+      </section>
+      <div
+        aria-label="工作台画布模式"
+        class="prompt-graph-modes"
+        role="group"
+      >
+        <button
+          aria-pressed="false"
+          class="button secondary"
+          type="button"
+        >
+          提示词编辑
+        </button>
+        <button
+          aria-pressed="true"
+          class="button secondary"
+          type="button"
+        >
+          流程试跑
+        </button>
+      </div>
+      <section
+        aria-label="流程试跑工作区"
+        class="flow-run-panel"
+      >
+        <details
+          class="flow-controls"
+          open=""
+        >
+          <summary>
+            流程控制 · 
+            单 Activity
+          </summary>
+          <div
+            class="flow-control-fields"
+          >
+            <label>
+              流程分支
+              <select>
+                <option
+                  value="adaptive-activity"
+                >
+                  逐 Activity（单 Activity 局部门）
+                </option>
+                <option
+                  value="compat-version"
+                >
+                  兼容整版生成
+                </option>
+              </select>
+            </label>
+            <label>
+              流程起点
+              <select>
+                <option
+                  value="course-contract"
+                >
+                  course-contract
+                </option>
+                <option
+                  value="course-outline"
+                >
+                  course-outline
+                </option>
+                <option
+                  value="activity-plan"
+                >
+                  activity-plan
+                </option>
+                <option
+                  value="activity-draft"
+                >
+                  activity-draft
+                </option>
+                <option
+                  value="activity-editor"
+                >
+                  activity-editor
+                </option>
+                <option
+                  value="activity-assessment"
+                >
+                  activity-assessment
+                </option>
+              </select>
+            </label>
+            <label>
+              流程输入来源
+              <select>
+                <option
+                  value="example"
+                >
+                  原创流程示例
+                </option>
+                <option
+                  value="custom"
+                >
+                  完整自定义 JSON
+                </option>
+              </select>
+            </label>
+            <label>
+              后续槽策略
+              <select>
+                <option
+                  value="first-slot-only"
+                >
+                  仅首槽
+                </option>
+      ...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="prompt-workbench prompt-canvas-page"
+    >
+      <h1>
+        AI 提示词工作台
+      </h1>
+      <p
+        class="page-meta"
+      >
+        在画布中平移缩放，点击节点打开侧栏。执行关系固定，编辑不改变调用顺序。
+      </p>
+      <section
+        aria-label="配置状态"
+        class="prompt-config-state"
+      >
+        <p
+          class="prompt-current-revision"
+        >
+          当前生效：
+          <code>
+            r1
+          </code>
+           · 来源 
+          accepted
+        </p>
+        <p
+          class="prompt-draft-revision"
+        >
+          已保存草稿：
+          <code>
+            暂无
+          </code>
+           · 
+          无未保存修改
+        </p>
+        <div
+          class="prompt-actions"
+        >
+          <button
+            class="button"
+            disabled=""
+          >
+            保存草稿
+          </button>
+          <button
+            class="button"
+            disabled=""
+          >
+            启用已保存草稿
+          </button>
+          <button
+            class="button secondary"
+            disabled=""
+          >
+            撤销本地修改
+          </button>
+          <button
+            class="button secondary"
+          >
+            重新载入状态
+          </button>
+        </div>
+        <details
+          class="prompt-history"
+        >
+          <summary>
+            配置来源与历史恢复
+          </summary>
+          <p>
+            编辑内容基线：
+            accepted
+            （只读） · 默认内容 hash：
+            <code>
+              hash1
+            </code>
+          </p>
+          <label>
+            恢复来源
+            <select>
+              <option
+                value="builtin-default"
+              >
+                已接受默认
+                 · 
+                accepted
+                 · 
+                3653eb9b
+              </option>
+            </select>
+          </label>
+          <button
+            class="button secondary"
+          >
+            恢复为草稿
+          </button>
+        </details>
+      </section>
+      <div
+        aria-label="工作台画布模式"
+        class="prompt-graph-modes"
+        role="group"
+      >
+        <button
+          aria-pressed="false"
+          class="button secondary"
+          type="button"
+        >
+          提示词编辑
+        </button>
+        <button
+          aria-pressed="true"
+          class="button secondary"
+          type="button"
+        >
+          流程试跑
+        </button>
+      </div>
+      <section
+        aria-label="流程试跑工作区"
+        class="flow-run-panel"
+      >
+        <details
+          class="flow-controls"
+          open=""
+        >
+          <summary>
+            流程控制 · 
+            单 Activity
+          </summary>
+          <div
+            class="flow-control-fields"
+          >
+            <label>
+              流程分支
+              <select>
+                <option
+                  value="adaptive-activity"
+                >
+                  逐 Activity（单 Activity 局部门）
+                </option>
+                <option
+                  value="compat-version"
+                >
+                  兼容整版生成
+                </option>
+              </select>
+            </label>
+            <label>
+              流程起点
+              <select>
+                <option
+                  value="course-contract"
+                >
+                  course-contract
+                </option>
+                <option
+                  value="course-outline"
+                >
+                  course-outline
+                </option>
+                <option
+                  value="activity-plan"
+                >
+                  activity-plan
+                </option>
+                <option
+                  value="activity-draft"
+                >
+                  activity-draft
+                </option>
+                <option
+                  value="activity-editor"
+                >
+                  activity-editor
+                </option>
+                <option
+                  value="activity-assessment"
+                >
+                  activity-assessment
+                </option>
+              </select>
+            </label>
+            <label>
+              流程输入来源
+              <select>
+                <option
+                  value="example"
+                >
+                  原创流程示例
+                </option>
+                <option
+                  value="custom"
+                >
+                  完整自定义 JSON
+                </option>
+              </select>
+            </label>
+            <label>
+              后续槽策略
+              <select>
+                <option
+                  value="first-slot-only"
+                >
+                  仅首槽
+                </option>
+      ...
+ ❯ waitForWrapper D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/web/PromptWorkbenchPage.test.tsx:202:23
+    200|   fireEvent.click(screen.getByRole('button', { name: '运行流程试跑' })); awa…
+    201|   fireEvent.click(screen.getByRole('button', { name: '提示词编辑' })); fire…
+    202|   expect(await screen.findByLabelText('userBrief 来源')).toHaveValue('1'…
+       |                       ^
+    203|   fireEvent.click(screen.getByRole('button', { name: '确认本次流程提交（同 key 原…
+    204|   const calls = vi.mocked(flowClient.start).mock.calls; expect(calls[1…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 32 passed (33)
+   Start at  22:46:10
+   Duration  6.80s (transform 245ms, setup 0ms, import 1.13s, tests 5.67s, environment 2.22s)
+

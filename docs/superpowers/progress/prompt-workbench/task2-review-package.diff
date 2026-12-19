@@ -1,0 +1,370 @@
+# Task 2 review; source base bc72c560; independent UI commit 52e603c3 unchanged
+ apps/learning-studio/src/server/app.ts | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
+diff --git a/apps/learning-studio/src/server/app.ts b/apps/learning-studio/src/server/app.ts
+index 717d1f85..e17b9e71 100644
+--- a/apps/learning-studio/src/server/app.ts
++++ b/apps/learning-studio/src/server/app.ts
+@@ -1,10 +1,13 @@
++import { PromptWorkbenchService } from "../modules/prompts/prompt-workbench-service.js";
++import { registerPromptRoutes } from "../modules/prompts/prompt-routes.js";
++import { HttpAIGateway, aiGatewayConfigFromEnv, type AIGateway } from "../modules/ai/ai-gateway.js";
+ import { recoverAdaptiveRuntime } from "../modules/adaptive/adaptive-recovery.js";
+ import { ReviewSourceResolver } from "../modules/review/source-resolver.js";
+ import { AdaptiveLearningService } from "../modules/adaptive/adaptive-learning-service.js";
+ import { AdaptiveStore } from "../modules/adaptive/adaptive-store.js";
+ import { AdaptiveGenerationService } from "../modules/adaptive/adaptive-generation-service.js";
+ import { createAdaptiveGeneratorFromEnv } from "../modules/adaptive/ai-adaptive-generator.js";
+ import type { AdaptiveGenerationStrategy } from "../modules/adaptive/adaptive-generator.js";
+ import { existsSync, readFileSync } from "node:fs";
+ import { join } from "node:path";
+ import fastifyStatic from "@fastify/static";
+@@ -51,33 +54,39 @@ export interface BuildServerOptions {
+   runtimeRoot?: string;
+   logger?: boolean;
+   webRoot?: string;
+   /** 显式注入大纲生成器（测试/开发）；缺省按环境装配（LEARNING_STUDIO_AI_* / LEARNING_STUDIO_OUTLINE_GENERATOR=fake），未配置 → null（AI_UNAVAILABLE）。 */
+   outlineGenerator?: OutlineGenerator | null;
+   /** 显式注入 Contract 生成器（测试/开发）；缺省按环境装配，未配置 → null（AI_UNAVAILABLE）。 */
+   contractGenerator?: ContractGenerator | null;
+   /** 显式注入 Version 生成器（测试/开发）；缺省按环境装配（LEARNING_STUDIO_AI_* / LEARNING_STUDIO_VERSION_GENERATOR=fake），未配置 → null（AI_UNAVAILABLE）。 */
+   versionGenerator?: VersionGenerationStrategy | null;
+   adaptiveGenerator?: AdaptiveGenerationStrategy | null;
++  promptTrialGateway?: AIGateway | null;
++  promptTrialModel?: string;
+   /** 显式注入简答题 AI 判定（测试/开发）；缺省按环境装配；null/未配置 AI → 静默降级 rule 判定（design §6.4，非 503）。 */
+   answerJudge?: AnswerJudge | null;
+ }
+ 
+ export async function buildServer(options: BuildServerOptions): Promise<FastifyInstance> {
+   const app = Fastify({ logger: options.logger ?? false });
+   app.get("/api/health", async () => ({ status: "ok" as const }));
+ 
+   const registry = options.runtimeRoot ? new CourseRegistry(options.catalog, options.runtimeRoot) : undefined;
+   await registerCatalogRoutes(app, { catalog: options.catalog, registry });
+   await registerLegacyRoutes(app, { catalog: options.catalog });
+ 
+   if (options.runtimeRoot) {
++    const trialConfig = aiGatewayConfigFromEnv(process.env);
++    const trialGateway = options.promptTrialGateway !== undefined ? options.promptTrialGateway : trialConfig === null ? null : new HttpAIGateway(trialConfig);
++    const prompts = await PromptWorkbenchService.open({ root: join(options.runtimeRoot,"prompt-config"), trialsRoot: join(options.runtimeRoot,"prompt-workbench","trials"), gateway: trialGateway, model: trialGateway === null ? null : options.promptTrialModel ?? trialConfig?.model ?? null });
++    await registerPromptRoutes(app,prompts);
+     const published = new PublishedStore(join(options.runtimeRoot, "published"));
+     // S-A：AuthoringService 与 SyllabusService 共享同一 EventLog / CourseLock（架构决定 #5），
+     // 使未来 S-B 的版本生成与大纲激活在同一把锁上串行化。启动依次跑各自 recovery（各对账自己的 action）。
+     const events = new EventLog(join(options.runtimeRoot, "authoring", "events.jsonl"));
+     const lock = new CourseLock();
+     const authoring = new AuthoringService({
+       catalog: options.catalog,
+       drafts: new DraftStore(join(options.runtimeRoot, "drafts")),
+       published,
+       events,
+@@ -87,55 +96,55 @@ export async function buildServer(options: BuildServerOptions): Promise<FastifyI
+     const syllabusStore = new SyllabusStore(join(options.runtimeRoot, "syllabus"), join(options.runtimeRoot, "versions"));
+     // Contract 独立存储与大纲共享同一 syllabus 根（course 目录下 contract/ 子目录）
+     const contractStore = new ContractStore(join(options.runtimeRoot, "syllabus"));
+     // 部分显式注入原则：显式注入 outlineGenerator（测试/开发）而未注入 contractGenerator 时，
+     // 后者取 null 而非环境装配——避免环境里的真实 provider 经 §13.5 shim 劫持旧大纲链路
+     // （隐藏网络调用/超时）。生产（全环境装配）与两者都显式注入的场景不受影响。
+     const contractGenerator =
+       options.contractGenerator !== undefined
+         ? options.contractGenerator
+         : options.outlineGenerator === undefined
+-          ? createContractGeneratorFromEnv(process.env)
++          ? createContractGeneratorFromEnv(process.env,prompts)
+           : null;
+     const generation = new GenerationService({
+       syllabus: syllabusStore,
+       contractStore,
+       versions: new VersionStore(join(options.runtimeRoot, "versions"), join(options.runtimeRoot, "quarantine")),
+       jobs: new GenerationJobStore(join(options.runtimeRoot, "authoring", "jobs.jsonl")),
+       events,
+       lock,
+       // 同 outline：正常运行 = 环境装配；未配置 = null；Fake 仅显式注入（测试/开发）。
+-      generator: options.versionGenerator !== undefined ? options.versionGenerator : createVersionGeneratorFromEnv(process.env),
++      generator: options.versionGenerator !== undefined ? options.versionGenerator : createVersionGeneratorFromEnv(process.env,prompts),
+       strategyName: options.versionGenerator === undefined ? "one-shot-v1" : "fake-v1"
+     });
+     // 2026-09-24 预生成调度器（Task 2 装配遗漏修复）：SyllabusService 激活后 v1 预生成
+     // 经此实例调度（persist-then-fail；Task 3 将把同一实例注入 LearningService 的完成后调度）。
+     const versionPrefetch = new GenerationBackedPrefetchScheduler(generation);
+     const versionStore = new VersionStore(join(options.runtimeRoot, "versions"), join(options.runtimeRoot, "quarantine"));
+     const learningStore = new LearningStore(join(options.runtimeRoot, "learning", "sessions"), join(options.runtimeRoot, "learning", "progress"));
+     const reviewStore = new ReviewStore(join(options.runtimeRoot, "review"));
+     const adaptiveStore = new AdaptiveStore(options.runtimeRoot);
+     const injectedLegacySeam = options.outlineGenerator !== undefined || options.contractGenerator !== undefined || options.versionGenerator !== undefined;
+     const adaptiveGenerator = options.adaptiveGenerator !== undefined
+       ? options.adaptiveGenerator
+-      : injectedLegacySeam ? null : createAdaptiveGeneratorFromEnv(process.env);
++      : injectedLegacySeam ? null : createAdaptiveGeneratorFromEnv(process.env,prompts);
+     const adaptiveGeneration = new AdaptiveGenerationService({
+       store: adaptiveStore, syllabus: syllabusStore, contractStore, learning: learningStore, lock,
+       generator: adaptiveGenerator, strategyName: options.adaptiveGenerator === undefined ? "adaptive-ai-v1" : "adaptive-injected-v1"
+     });
+     const syllabus = new SyllabusService({
+       store: syllabusStore,
+       contractStore,
+       // 正常运行 = 环境装配的真实 provider；未配置 = null（503 AI_UNAVAILABLE，不回落模板）。
+       // Fake 只能经本参数显式注入（测试/开发）——v2 BLOCKER 1 修订。
+       contractGenerator,
+-      generator: options.outlineGenerator !== undefined ? options.outlineGenerator : createOutlineGeneratorFromEnv(process.env),
++      generator: options.outlineGenerator !== undefined ? options.outlineGenerator : createOutlineGeneratorFromEnv(process.env,prompts),
+       events,
+       lock,
+       quarantineRoot: join(options.runtimeRoot, "quarantine"),
+       versionPrefetch,
+       adaptiveActivation: {
+         prepareLocked: identity => adaptiveGeneration.prepareLocked(identity),
+         afterCommitted: identity => adaptiveGeneration.afterCommitted(identity)
+       }
+     });
+     await authoring.startupRecovery();
+@@ -146,21 +155,21 @@ export async function buildServer(options: BuildServerOptions): Promise<FastifyI
+     const reviewNow = (): Date => new Date();
+     const reviewResolver = new ReviewSourceResolver({ versions: versionStore, adaptive: adaptiveStore });
+     const adaptiveLearning = new AdaptiveLearningService({ store: adaptiveStore, syllabus: syllabusStore, learning: learningStore, lock, generation: adaptiveGeneration, review: reviewStore, resolver: reviewResolver });
+     const learning = new LearningService({
+       adaptive: adaptiveLearning,
+       syllabus: syllabusStore,
+       versions: versionStore,
+       learning: learningStore,
+       lock,
+       // 学习判定 AI：未配置 provider → null → rule 判定（与生成链 503 语义故意不同，design §6.4）
+-      answerJudge: options.answerJudge !== undefined ? options.answerJudge : createAnswerJudgeFromEnv(process.env),
++      answerJudge: options.answerJudge !== undefined ? options.answerJudge : createAnswerJudgeFromEnv(process.env,prompts),
+       onVersionCompleted: (courseId, session) =>
+         createReviewItemsFromSession({ review: reviewStore, versions: versionStore, resolver: reviewResolver, now: reviewNow }, courseId, session),
+       // Task 4：版本列表携带逐版本生成状态（scheduler 的状态查询）
+       generationStatusFor: (courseId, syllabusRevisionId, blueprintId) =>
+         versionPrefetch.generationStatusForVersion(courseId, syllabusRevisionId, blueprintId),
+       // Task 3：完成后锁外预生成紧邻下一版（同一调度器实例；reason 仅日志）
+       afterVersionCompleted: async (input) => {
+         if (input.nextBlueprintId === null) return;
+         await versionPrefetch.schedule({
+           courseId: input.courseId,
+diff --git a/apps/learning-studio/src/modules/prompts/prompt-store.ts b/apps/learning-studio/src/modules/prompts/prompt-store.ts
+new file mode 100644
+--- /dev/null
++++ b/apps/learning-studio/src/modules/prompts/prompt-store.ts
+@@ -0,0 +1,61 @@
++import { mkdir, readFile, writeFile, readdir, unlink, link } from "node:fs/promises";
++import { join, dirname } from "node:path";
++import { randomUUID, createHash } from "node:crypto";
++import { renameWithRetry } from "../authoring/fs-utils.js";
++import type { AIGatewayRequest } from "../ai/ai-gateway.js";
++import type { PromptNodeId, PromptRevisionSummary, PromptTrial } from "../../shared/prompt-contracts.js";
++import { createPromptSnapshot, ACCEPTED_PROMPTS, DEVELOPMENT_PROMPTS, type PromptSnapshot } from "./prompt-bundle.js";
++export class PromptWorkbenchError extends Error { constructor(readonly status:number,readonly code:string,message=code){super(message);} }
++export interface PromptPointer { schemaVersion:1; activeRevisionId:string|null; draftRevisionId:string|null; }
++interface StoredRevision extends PromptSnapshot { createdAt:string; }
++export interface StoredTrial { trial:PromptTrial; bundle:PromptSnapshot; request:AIGatewayRequest; clientRequestId:string; payloadHash:string; }
++export interface TrialReservation { trialId:string; payloadHash:string; }
++export const requestHash=(request:AIGatewayRequest)=>createHash("sha256").update(JSON.stringify(request)).digest("hex");
++export const rawHash=(raw:string)=>createHash("sha256").update(raw).digest("hex");
++const revisionIdPattern=/^[a-f0-9]{64}$/;
++const trialIdPattern=/^trial-[a-f0-9-]{36}$/;
++async function optionalJson<T>(file:string):Promise<T|null>{try{return JSON.parse(await readFile(file,"utf8")) as T;}catch(error){if((error as NodeJS.ErrnoException).code==="ENOENT")return null;throw new PromptWorkbenchError(409,"PROMPT_RECOVERY_REQUIRED","Unreadable prompt state");}}
++export async function atomicPromptWrite(file:string,value:unknown):Promise<void>{await mkdir(dirname(file),{recursive:true});const temp=file+"."+randomUUID()+".tmp";try{await writeFile(temp,JSON.stringify(value,null,2)+"\n","utf8");await renameWithRetry(temp,file);}catch(error){await unlink(temp).catch(()=>{});throw error;}}
++/** Fixed server-owned paths; API inputs never supply filenames. */
++export class PromptStore {
++ private tail:Promise<unknown>=Promise.resolve();
++ constructor(readonly root:string,readonly trialsRoot:string){}
++ async locked<T>(action:()=>Promise<T>):Promise<T>{const next=this.tail.then(action,action);this.tail=next.then(()=>{},()=>{});return next;}
++ async readPointer():Promise<PromptPointer>{const raw=await optionalJson<PromptPointer>(join(this.root,"pointer.json"));if(raw===null)return {schemaVersion:1,activeRevisionId:null,draftRevisionId:null};if(raw.schemaVersion!==1 || Object.keys(raw).sort().join(",")!=="activeRevisionId,draftRevisionId,schemaVersion" || [raw.activeRevisionId,raw.draftRevisionId].some(id=>id!==null&&(typeof id!=="string"||!revisionIdPattern.test(id))))throw new PromptWorkbenchError(409,"PROMPT_RECOVERY_REQUIRED");return raw;}
++ async writePointer(pointer:PromptPointer):Promise<void>{await atomicPromptWrite(join(this.root,"pointer.json"),pointer);}
++ async readRevision(id:string):Promise<PromptSnapshot>{
++  if(id==="builtin-default")return createPromptSnapshot(ACCEPTED_PROMPTS);
++  if(id==="builtin-development")return createPromptSnapshot(DEVELOPMENT_PROMPTS);
++  if(!revisionIdPattern.test(id))throw new PromptWorkbenchError(404,"PROMPT_REVISION_NOT_FOUND");
++  const raw=await optionalJson<StoredRevision>(join(this.root,"revisions",id+".json"));
++  if(raw===null){for(const bundle of [ACCEPTED_PROMPTS,DEVELOPMENT_PROMPTS]){const builtin=createPromptSnapshot(bundle);if(builtin.revisionId===id)return builtin;}throw new PromptWorkbenchError(404,"PROMPT_REVISION_NOT_FOUND");}
++  const snapshot=createPromptSnapshot(raw.bundle);if(raw.revisionId!==id||raw.bundleHash!==snapshot.bundleHash||id!==snapshot.revisionId||typeof raw.createdAt!=="string")throw new PromptWorkbenchError(409,"PROMPT_RECOVERY_REQUIRED","Prompt revision hash mismatch");return snapshot;
++ }
++ async writeRevision(snapshot:PromptSnapshot):Promise<void>{
++  await mkdir(join(this.root,"revisions"),{recursive:true});
++  const file=join(this.root,"revisions",snapshot.revisionId+".json");
++  const temp=file+"."+randomUUID()+".tmp";
++  try {
++   await writeFile(temp,JSON.stringify({...snapshot,createdAt:new Date().toISOString()},null,2)+"\n",{encoding:"utf8",flag:"wx"});
++   // Same-directory hard link atomically publishes complete bytes exclusively;
++   // unlike rename-overwrite it preserves an existing immutable revision's timestamp.
++   try { await link(temp,file); }
++   catch(error){if((error as NodeJS.ErrnoException).code!=="EEXIST")throw error;await this.readRevision(snapshot.revisionId);}
++  } finally { await unlink(temp).catch(()=>{}); }
++ }
++ async history():Promise<PromptRevisionSummary[]>{const builtin:PromptRevisionSummary[]=[{...createPromptSnapshot(ACCEPTED_PROMPTS),revisionId:"builtin-default",title:"正式默认（已接受基线）",sourceCommit:"3653eb9b",createdAt:null,baseProfile:"accepted" as const,builtin:true},{...createPromptSnapshot(DEVELOPMENT_PROMPTS),revisionId:"builtin-development",title:"开发实验基线（未作教学验收）",sourceCommit:"0f432042",createdAt:null,baseProfile:"development" as const,builtin:true}].map(({revisionId,bundleHash,title,sourceCommit,createdAt,baseProfile,builtin})=>({revisionId,bundleHash,title,sourceCommit,createdAt,baseProfile,builtin}));
++  let files:string[];try{files=await readdir(join(this.root,"revisions"));}catch(e){if((e as NodeJS.ErrnoException).code==="ENOENT")return builtin;throw e;}
++  for(const file of files.filter(f=>/^[a-f0-9]{64}\.json$/.test(f))){const id=file.slice(0,-5);const revision=await this.readRevision(id);const stored=await optionalJson<StoredRevision>(join(this.root,"revisions",file));builtin.push({revisionId:id,bundleHash:revision.bundleHash,title:"配置版本 "+id.slice(0,10),sourceCommit:null,createdAt:stored!.createdAt,baseProfile:revision.bundle.baseProfile,builtin:false});}
++  return builtin;
++ }
++ async recordUse(snapshot:PromptSnapshot,nodeId:PromptNodeId,request:AIGatewayRequest,operationId?:string):Promise<void>{await this.writeRevision(snapshot);await atomicPromptWrite(join(this.root,"uses",randomUUID()+".json"),{schemaVersion:1,bundleHash:snapshot.bundleHash,revisionId:snapshot.revisionId,nodeId,requestHash:requestHash(request),operationId:operationId??null,recordedAt:new Date().toISOString()});}
++ private trialDir(id:string):string{if(!trialIdPattern.test(id))throw new PromptWorkbenchError(404,"PROMPT_TRIAL_NOT_FOUND");return join(this.trialsRoot,id);}
++ async readTrial(id:string):Promise<StoredTrial>{const dir=this.trialDir(id);const record=await optionalJson<StoredTrial>(join(dir,"record.json"));if(record===null)throw new PromptWorkbenchError(404,"PROMPT_TRIAL_NOT_FOUND");if(record.trial.trialId!==id||!record.request||!record.bundle||typeof record.payloadHash!=="string")throw new PromptWorkbenchError(409,"PROMPT_RECOVERY_REQUIRED");return record;}
++ async writeTrial(record:StoredTrial):Promise<void>{await atomicPromptWrite(join(this.trialDir(record.trial.trialId),"record.json"),record);}
++ private reservationFile(key:string):string{return join(this.trialsRoot,"reservations",rawHash(key)+".json");}
++ async reserveAvailable(record:StoredTrial,providerAvailable:boolean):Promise<{record:StoredTrial;created:boolean}>{return this.locked(async()=>{const found=await optionalJson<TrialReservation>(this.reservationFile(record.clientRequestId));if(found){if(found.payloadHash!==record.payloadHash)throw new PromptWorkbenchError(409,"PROMPT_TRIAL_KEY_REUSED");return {record:await this.readTrial(found.trialId),created:false};}
++  if(!providerAvailable)throw new PromptWorkbenchError(503,"AI_UNAVAILABLE","No AI provider configured");
++  const dir=this.trialDir(record.trial.trialId);await mkdir(dir,{recursive:true});await atomicPromptWrite(join(dir,"bundle.json"),record.bundle);await atomicPromptWrite(join(dir,"request.json"),record.request);await this.writeTrial(record);await atomicPromptWrite(this.reservationFile(record.clientRequestId),{trialId:record.trial.trialId,payloadHash:record.payloadHash});return {record,created:true};});}
++ async saveRaw(id:string,raw:string):Promise<void>{await writeFile(join(this.trialDir(id),"raw-response.txt"),raw,{encoding:"utf8",flag:"wx"});}
++ async recoverInterruptedTrials():Promise<void>{let entries:string[];try{entries=await readdir(this.trialsRoot);}catch(e){if((e as NodeJS.ErrnoException).code==="ENOENT")return;throw e;}for(const id of entries.filter(id=>trialIdPattern.test(id))){const record=await this.readTrial(id);if(record.trial.status==="queued"||record.trial.status==="running"){let raw:string|null=null;try{raw=await readFile(join(this.trialDir(id),"raw-response.txt"),"utf8");}catch(e){if((e as NodeJS.ErrnoException).code!=="ENOENT")throw e;}record.trial={...record.trial,status:"failed",finishedAt:new Date().toISOString(),rawResponse:raw,responseHash:raw===null?null:rawHash(raw),error:"Trial interrupted; no automatic retry",validation:{status:"not-run",issues:["Process ended before trial completed"]}};await this.writeTrial(record);}}}
++}
+diff --git a/apps/learning-studio/src/modules/prompts/prompt-workbench-service.ts b/apps/learning-studio/src/modules/prompts/prompt-workbench-service.ts
+new file mode 100644
+--- /dev/null
++++ b/apps/learning-studio/src/modules/prompts/prompt-workbench-service.ts
+@@ -0,0 +1,45 @@
++import { randomUUID } from "node:crypto";
++import { join } from "node:path";
++import { z } from "zod";
++import type { AIGateway, AIGatewayRequest } from "../ai/ai-gateway.js";
++import { extractJson } from "../ai/extract-json.js";
++import { contractGeneratorEnvelopeSchema, outlineDraftSchema } from "../syllabus/syllabus-schema.js";
++import { learningDesignContractSchema } from "../syllabus/teaching-norms.js";
++import { activitySchema, questionSchema } from "../../shared/version-contracts.js";
++import { slotSchema } from "../../shared/adaptive-contracts.js";
++import { PROMPT_NODE_IDS, type PromptNodeId, type PromptWorkspace, type PromptSaveDraftInput, type PromptActivateInput, type PromptRestoreInput, type PromptPreviewInput, type PromptTrialInput, type PromptPreview, type PromptTrial } from "../../shared/prompt-contracts.js";
++import { createPromptSnapshot, ACCEPTED_PROMPTS, contentHash, type PromptSnapshot, type PromptSource } from "./prompt-bundle.js";
++import { compilePromptRequest } from "./prompt-compiler.js";
++import { examplePromptContext } from "./prompt-examples.js";
++import { promptNodes, promptParts, PROMPT_EDGES } from "./prompt-catalog.js";
++import { PromptStore, PromptWorkbenchError, requestHash, rawHash, type StoredTrial } from "./prompt-store.js";
++interface OpenOptions { root:string; trialsRoot?:string; gateway:AIGateway|null; model:string|null; }
++const activityOutputSchema=z.object({activity:activitySchema,questions:z.array(questionSchema).max(500),coveredGoals:z.array(z.string().min(1)),teachingSummary:z.string().trim().min(1).max(20000)}).strict();
++const planOutputSchema=z.object({slots:z.array(slotSchema).min(1).max(100),requiredCoverage:z.array(z.string().min(1)).min(1)}).strict();
++const versionOutputSchema=z.object({activities:z.array(activitySchema),questions:z.array(questionSchema),summaryForNextVersion:z.string().trim().min(1)}).strict();
++const judgeOutputSchema=z.object({verdict:z.enum(["correct","incorrect"]),feedback:z.string().trim().min(1).max(2000)}).strict();
++function validateShape(nodeId:PromptNodeId,raw:string):{parsed:unknown;validation:PromptTrial["validation"]}{
++ let parsed:unknown;try{const normalized=raw.replace(/^\uFEFF/,"").trim();parsed=nodeId.startsWith("activity-")?JSON.parse(/^```(?:json)?\s*([\s\S]*?)\s*```$/i.exec(normalized)?.[1]??normalized):extractJson(normalized);}catch{return {parsed:null,validation:{status:"shape-failed",issues:["Provider response is not valid JSON"]}};}
++ const schema=nodeId==="course-contract"?contractGeneratorEnvelopeSchema:nodeId==="learning-design"?learningDesignContractSchema:nodeId==="course-outline"?outlineDraftSchema:nodeId==="version-content"?versionOutputSchema:nodeId==="activity-plan"?planOutputSchema:nodeId==="answer-judge"?judgeOutputSchema:activityOutputSchema;
++ const result=schema.safeParse(parsed);return {parsed,validation:result.success?{status:"shape-passed",issues:[]}:{status:"shape-failed",issues:result.error.issues.map(i=>i.path.join(".")+": "+i.message)}};
++}
++/** One manager is both the workbench and every ambient production generator's PromptSource. */
++export class PromptWorkbenchService implements PromptSource {
++ private constructor(private readonly store:PromptStore,private readonly gateway:AIGateway|null,private readonly model:string|null,private active:PromptSnapshot){}
++ static async open(options:OpenOptions):Promise<PromptWorkbenchService>{const store=new PromptStore(options.root,options.trialsRoot??join(options.root,"trials"));const pointer=await store.readPointer();const active=pointer.activeRevisionId===null?createPromptSnapshot(ACCEPTED_PROMPTS):await store.readRevision(pointer.activeRevisionId);if(pointer.draftRevisionId!==null)await store.readRevision(pointer.draftRevisionId);await store.recoverInterruptedTrials();return new PromptWorkbenchService(store,options.gateway,options.model,active);}
++ capture():PromptSnapshot{return this.active;}
++ recordUse(snapshot:PromptSnapshot,nodeId:PromptNodeId,request:AIGatewayRequest,operationId?:string):Promise<void>{return this.store.recordUse(snapshot,nodeId,request,operationId);}
++ async workspace():Promise<PromptWorkspace>{const pointer=await this.store.readPointer();const draft=pointer.draftRevisionId===null?null:await this.store.readRevision(pointer.draftRevisionId);const editing=draft??this.active;return {nodes:promptNodes(editing),edges:PROMPT_EDGES,parts:promptParts(editing.bundle),defaults:createPromptSnapshot(ACCEPTED_PROMPTS),active:this.active,draft,history:await this.store.history(),provider:{configured:this.gateway!==null,model:this.model}};}
++ async saveDraft(input:PromptSaveDraftInput):Promise<PromptWorkspace>{const next=this.checkedSnapshot(input.bundle);await this.store.locked(async()=>{const pointer=await this.store.readPointer();if(pointer.draftRevisionId!==input.expectedDraftRevisionId)throw new PromptWorkbenchError(409,"PROMPT_DRAFT_CONFLICT");const current=pointer.draftRevisionId===null?this.active:await this.store.readRevision(pointer.draftRevisionId);if(next.bundle.baseProfile!==current.bundle.baseProfile)throw new PromptWorkbenchError(400,"INVALID_PROMPT_BUNDLE","Restore a known baseline to change readonly profile");await this.store.writeRevision(next);await this.store.writePointer({...pointer,draftRevisionId:next.revisionId});});return this.workspace();}
++ async activate(input:PromptActivateInput):Promise<PromptWorkspace>{await this.store.locked(async()=>{const pointer=await this.store.readPointer();if(pointer.draftRevisionId===null||pointer.draftRevisionId!==input.expectedDraftRevisionId||this.active.revisionId!==input.expectedActiveRevisionId)throw new PromptWorkbenchError(409,"PROMPT_ACTIVATION_CONFLICT");const next=await this.store.readRevision(pointer.draftRevisionId);await this.store.writePointer({...pointer,activeRevisionId:next.revisionId});this.active=next;});return this.workspace();}
++ async restore(input:PromptRestoreInput):Promise<PromptWorkspace>{await this.store.locked(async()=>{const pointer=await this.store.readPointer();if(pointer.draftRevisionId!==input.expectedDraftRevisionId)throw new PromptWorkbenchError(409,"PROMPT_DRAFT_CONFLICT");const snapshot=await this.store.readRevision(input.revisionId);await this.store.writeRevision(snapshot);await this.store.writePointer({...pointer,draftRevisionId:snapshot.revisionId});});return this.workspace();}
++ private checkedSnapshot(bundle:unknown):PromptSnapshot{try{return createPromptSnapshot(bundle as PromptSnapshot["bundle"]);}catch(e){throw new PromptWorkbenchError(400,"INVALID_PROMPT_BUNDLE",(e as Error).message);}}
++ async preview(input:PromptPreviewInput):Promise<PromptPreview>{const snapshot=this.checkedSnapshot(input.bundle);if(!PROMPT_NODE_IDS.includes(input.nodeId))throw new PromptWorkbenchError(400,"INVALID_PROMPT_NODE");const custom=Object.hasOwn(input,"context");const context=custom?structuredClone(input.context):examplePromptContext(input.nodeId,snapshot);let request:AIGatewayRequest;try{request=compilePromptRequest(input.nodeId,context,snapshot);}catch(e){throw new PromptWorkbenchError(400,"INVALID_PROMPT_CONTEXT",(e as Error).message);}return {nodeId:input.nodeId,bundleHash:snapshot.bundleHash,request,contextSource:custom?"custom":"example",warnings:input.nodeId==="activity-editor"||input.nodeId==="activity-assessment"?["Prerequisite content is explicitly supplied or an example; this single-node trial is not full-pipeline teaching acceptance"]:[]};}
++ async startTrial(input:PromptTrialInput):Promise<PromptTrial>{if(typeof input.clientRequestId!=="string"||!input.clientRequestId.trim()||input.clientRequestId.length>255)throw new PromptWorkbenchError(400,"INVALID_TRIAL_REQUEST_ID");const copied=structuredClone(input);const preview=await this.preview(copied);const bundle=this.checkedSnapshot(copied.bundle);const payloadHash=contentHash(copied);const trialId="trial-"+randomUUID();const initial:StoredTrial={bundle,request:preview.request,clientRequestId:copied.clientRequestId,payloadHash,trial:{trialId,nodeId:copied.nodeId,bundleHash:bundle.bundleHash,requestHash:requestHash(preview.request),model:this.model,contextSource:preview.contextSource,status:"queued",startedAt:null,finishedAt:null,durationMilliseconds:null,rawResponse:null,responseHash:null,parsedOutput:null,validation:{status:"not-run",issues:[]},error:null}};
++ // Resolve an existing reservation even when provider is now off; never retry it.
++ const outcome=await this.store.reserveAvailable(initial,this.gateway!==null);
++ if(outcome.created)queueMicrotask(()=>{void this.executeTrial(outcome.record).catch(()=>{});});return outcome.record.trial;
++ }
++ getTrial(id:string):Promise<PromptTrial>{return this.store.readTrial(id).then(r=>r.trial);}
++ private async executeTrial(record:StoredTrial):Promise<void>{const began=Date.now();try{record.trial={...record.trial,status:"running",startedAt:new Date(began).toISOString()};await this.store.writeTrial(record);const raw=await this.gateway!.complete(record.request);await this.store.saveRaw(record.trial.trialId,raw);const result=validateShape(record.trial.nodeId,raw);record.trial={...record.trial,status:"succeeded",finishedAt:new Date().toISOString(),durationMilliseconds:Date.now()-began,rawResponse:raw,responseHash:rawHash(raw),parsedOutput:result.parsed,validation:result.validation};await this.store.writeTrial(record);}catch(error){record.trial={...record.trial,status:"failed",finishedAt:new Date().toISOString(),durationMilliseconds:Date.now()-began,error:(error as Error).message};await this.store.writeTrial(record);}}
++}
+diff --git a/apps/learning-studio/src/modules/prompts/prompt-routes.ts b/apps/learning-studio/src/modules/prompts/prompt-routes.ts
+new file mode 100644
+--- /dev/null
++++ b/apps/learning-studio/src/modules/prompts/prompt-routes.ts
+@@ -0,0 +1,23 @@
++import type { FastifyInstance } from "fastify";
++import { z } from "zod";
++import { PROMPT_NODE_IDS } from "../../shared/prompt-contracts.js";
++import type { PromptWorkbenchService } from "./prompt-workbench-service.js";
++import { PromptWorkbenchError } from "./prompt-store.js";
++const revision=z.string().min(1).max(128);
++const bundle=z.unknown();
++const preview=z.object({nodeId:z.enum(PROMPT_NODE_IDS),bundle,context:z.unknown().optional()}).strict();
++const draft=z.object({expectedDraftRevisionId:revision.nullable(),bundle}).strict();
++const activate=z.object({expectedDraftRevisionId:revision,expectedActiveRevisionId:revision}).strict();
++const restore=z.object({expectedDraftRevisionId:revision.nullable(),revisionId:revision}).strict();
++const trial=preview.extend({clientRequestId:z.string().min(1).max(255)}).strict();
++function parse<T>(schema:z.ZodType<T>,input:unknown):T{const result=schema.safeParse(input);if(!result.success)throw new PromptWorkbenchError(400,"INVALID_PROMPT_REQUEST",result.error.issues.map(i=>i.path.join(".")+": "+i.message).join("; "));return result.data;}
++export async function registerPromptRoutes(app:FastifyInstance,service:PromptWorkbenchService):Promise<void>{
++ const guard=async(reply:any,fn:()=>Promise<unknown>)=>{try{return await fn();}catch(error){if(error instanceof PromptWorkbenchError)return reply.code(error.status).send({code:error.code,message:error.message});throw error;}};
++ app.get("/api/prompt-workbench",async(_r,reply)=>guard(reply,()=>service.workspace()));
++ app.put("/api/prompt-workbench/draft",async(r,reply)=>guard(reply,()=>service.saveDraft(parse(draft,r.body) as Parameters<typeof service.saveDraft>[0])));
++ app.post("/api/prompt-workbench/activate",async(r,reply)=>guard(reply,()=>service.activate(parse(activate,r.body))));
++ app.post("/api/prompt-workbench/restore",async(r,reply)=>guard(reply,()=>service.restore(parse(restore,r.body))));
++ app.post("/api/prompt-workbench/preview",async(r,reply)=>guard(reply,()=>service.preview(parse(preview,r.body) as Parameters<typeof service.preview>[0])));
++ app.post("/api/prompt-workbench/trials",async(r,reply)=>guard(reply,async()=>{const result=await service.startTrial(parse(trial,r.body) as Parameters<typeof service.startTrial>[0]);return reply.code(202).send(result);}));
++ app.get("/api/prompt-workbench/trials/:trialId",async(r,reply)=>guard(reply,()=>service.getTrial((r.params as {trialId:string}).trialId)));
++}
+diff --git a/apps/learning-studio/tests/prompts/prompt-store.test.ts b/apps/learning-studio/tests/prompts/prompt-store.test.ts
+new file mode 100644
+--- /dev/null
++++ b/apps/learning-studio/tests/prompts/prompt-store.test.ts
+@@ -0,0 +1,52 @@
++import { afterEach, expect, it, vi } from "vitest";
++import { mkdtemp, readdir, readFile, writeFile, mkdir, rm } from "node:fs/promises";
++import { tmpdir } from "node:os";
++import { join } from "node:path";
++import { PromptWorkbenchService } from "../../src/modules/prompts/prompt-workbench-service.js";
++import { PromptStore } from "../../src/modules/prompts/prompt-store.js";
++import { ACCEPTED_PROMPTS, DEVELOPMENT_PROMPTS, createPromptSnapshot } from "../../src/modules/prompts/prompt-bundle.js";
++import { AiAnswerJudge } from "../../src/modules/learning/answer-judge.js";
++const roots:string[]=[];afterEach(async()=>{vi.restoreAllMocks();await Promise.all(roots.splice(0).map(root=>rm(root,{recursive:true,force:true,maxRetries:10})));});
++async function service(gateway:any=null){const root=await mkdtemp(join(tmpdir(),"prompt-config-tests-"));roots.push(root);const source=await PromptWorkbenchService.open({root:join(root,"prompt-config"),trialsRoot:join(root,"trials"),gateway,model:gateway?"test-model":null});return {root,source};}
++it("empty workspace uses accepted defaults with no files or AI writes",async()=>{const {root,source}=await service();const ws=await source.workspace();expect(ws.active.bundle).toEqual(ACCEPTED_PROMPTS);expect(ws.draft).toBeNull();expect(ws.nodes).toHaveLength(9);expect(await readdir(root)).toEqual([]);});
++it("draft concurrent optimistic updates allow one winner and activation persists separately",async()=>{
++ const {root,source}=await service();const before=await source.workspace();const bundle=structuredClone(before.active.bundle);bundle.texts["answer-judge.system.guidance"]+=" changed";
++ const results=await Promise.allSettled([source.saveDraft({expectedDraftRevisionId:null,bundle}),source.saveDraft({expectedDraftRevisionId:null,bundle})]);expect(results.filter(r=>r.status==="fulfilled")).toHaveLength(1);
++ const ws=await source.workspace();expect(ws.active).toEqual(before.active);expect(ws.draft!.bundle).toEqual(bundle);
++ await expect(source.activate({expectedDraftRevisionId:before.active.revisionId,expectedActiveRevisionId:before.active.revisionId})).rejects.toMatchObject({status:409});
++ const enabled=await source.activate({expectedDraftRevisionId:ws.draft!.revisionId,expectedActiveRevisionId:ws.active.revisionId});expect(source.capture()).toEqual(enabled.active);
++ const reopened=await PromptWorkbenchService.open({root:join(root,"prompt-config"),trialsRoot:join(root,"trials"),gateway:null,model:null});expect((await reopened.workspace()).active).toEqual(enabled.active);
++});
++it("restore known builtins and history creates draft without activating and guards readonly profile",async()=>{
++ const {source}=await service();let ws=await source.restore({expectedDraftRevisionId:null,revisionId:"builtin-development"});expect(ws.draft!.bundle).toEqual(DEVELOPMENT_PROMPTS);expect(ws.active.bundle).toEqual(ACCEPTED_PROMPTS);expect(ws.parts.some(p=>p.key==="shared.teaching-style.guidance")).toBe(true);
++ await expect(source.saveDraft({expectedDraftRevisionId:ws.draft!.revisionId,bundle:ACCEPTED_PROMPTS})).rejects.toMatchObject({status:400});
++ ws=await source.restore({expectedDraftRevisionId:ws.draft!.revisionId,revisionId:"builtin-default"});expect(ws.draft!.bundle).toEqual(ACCEPTED_PROMPTS);await expect(source.restore({expectedDraftRevisionId:ws.draft!.revisionId,revisionId:"../../escape"})).rejects.toMatchObject({status:404});
++});
++it("failed atomic pointer persistence leaves synchronous active cache and saved pointer intact",async()=>{
++ const {source}=await service();const old=source.capture();const bundle=structuredClone(old.bundle);bundle.texts["answer-judge.system.guidance"]+=" draft";const ws=await source.saveDraft({expectedDraftRevisionId:null,bundle});
++ vi.spyOn(PromptStore.prototype,"writePointer").mockRejectedValue(new Error("disk failed"));await expect(source.activate({expectedDraftRevisionId:ws.draft!.revisionId,expectedActiveRevisionId:old.revisionId})).rejects.toThrow("disk failed");expect(source.capture()).toEqual(old);
++});
++it("provenance is durable before gateway and judge record contains only hashes/identity",async()=>{
++ const {root,source}=await service();let calls=0;const judge=new AiAnswerJudge({complete:async()=>{calls++;const files=await readdir(join(root,"prompt-config","uses"));expect(files).toHaveLength(1);const text=await readFile(join(root,"prompt-config","uses",files[0]!),"utf8");expect(text).not.toContain("SECRET-STUDENT");expect(text).not.toContain("SECRET-ANSWER");expect(text).toContain("answer-judge");return '{"verdict":"correct","feedback":"ok"}';}},source);
++ await judge.judge({prompt:"SECRET-QUESTION",answer:"SECRET-STUDENT",acceptedValues:["SECRET-ANSWER"]});expect(calls).toBe(1);
++ vi.spyOn(PromptStore.prototype,"recordUse").mockRejectedValue(new Error("record fault"));await expect(judge.judge({prompt:"p",answer:"a",acceptedValues:["a"]})).rejects.toThrow("record fault");expect(calls).toBe(1);
++});
++it("tampered immutable revision is rejected on reopen instead of silently falling back",async()=>{
++ const {root,source}=await service();const ws=await source.saveDraft({expectedDraftRevisionId:null,bundle:ACCEPTED_PROMPTS});const file=join(root,"prompt-config","revisions",ws.draft!.revisionId+".json");const stored=JSON.parse(await readFile(file,"utf8"));stored.bundle.texts["answer-judge.system.guidance"]+=" corrupt";await writeFile(file,JSON.stringify(stored));await expect(PromptWorkbenchService.open({root:join(root,"prompt-config"),trialsRoot:join(root,"trials"),gateway:null,model:null})).rejects.toThrow();
++});
++import * as fsPromises from "node:fs/promises";
++vi.mock("node:fs/promises",async()=>{const actual=await vi.importActual<typeof import("node:fs/promises")>("node:fs/promises");return {...actual,writeFile:vi.fn(actual.writeFile)};});
++it("partial immutable revision failure never exposes a final file and can retry the same bundle",async()=>{
++ const {root,source}=await service();const snapshot=createPromptSnapshot(ACCEPTED_PROMPTS);const actual=await vi.importActual<typeof import("node:fs/promises")>("node:fs/promises");
++ vi.spyOn(fsPromises,"writeFile").mockImplementationOnce(async(file:any)=>{await actual.writeFile(file,"{","utf8");throw new Error("partial write fault");});
++ await expect(source.saveDraft({expectedDraftRevisionId:null,bundle:ACCEPTED_PROMPTS})).rejects.toThrow("partial write fault");expect(await readdir(join(root,"prompt-config","revisions"))).not.toContain(snapshot.revisionId+".json");
++ expect((await source.saveDraft({expectedDraftRevisionId:null,bundle:ACCEPTED_PROMPTS})).draft!.bundle).toEqual(ACCEPTED_PROMPTS);
++});
++it("workspace/history cannot observe partial revision during a concurrent save",async()=>{
++ const {source}=await service();const actual=await vi.importActual<typeof import("node:fs/promises")>("node:fs/promises");let ready:()=>void=()=>{};let release:()=>void=()=>{};const started=new Promise<void>(r=>ready=r);const blocked=new Promise<void>(r=>release=r);
++ vi.spyOn(fsPromises,"writeFile").mockImplementationOnce(async(file:any,data:any)=>{await actual.writeFile(file,"{","utf8");ready();await blocked;await actual.writeFile(file,data,"utf8");});
++ const saving=source.saveDraft({expectedDraftRevisionId:null,bundle:ACCEPTED_PROMPTS});await started;let error:unknown;try{await source.workspace();}catch(e){error=e;}finally{release();}await saving;expect(error).toBeUndefined();
++});
++it("immutable revision concurrent publishes retain complete first committed bytes and timestamp",async()=>{
++ const {root,source}=await service();const snapshot=source.capture();const store=new PromptStore(join(root,"prompt-config"),join(root,"trials"));await store.writeRevision(snapshot);const file=join(root,"prompt-config","revisions",snapshot.revisionId+".json");const before=await readFile(file,"utf8");await Promise.all(Array.from({length:6},()=>store.writeRevision(snapshot)));expect(await readFile(file,"utf8")).toBe(before);expect(JSON.parse(before).createdAt).toEqual(expect.any(String));
++});
+diff --git a/apps/learning-studio/tests/prompts/prompt-routes.test.ts b/apps/learning-studio/tests/prompts/prompt-routes.test.ts
+new file mode 100644
+--- /dev/null
++++ b/apps/learning-studio/tests/prompts/prompt-routes.test.ts
+@@ -0,0 +1,20 @@
++import { afterEach, expect, it } from "vitest";
++import { mkdtemp, rm, readFile, readdir, writeFile } from "node:fs/promises";
++import { tmpdir } from "node:os";import { join } from "node:path";
++import Fastify from "fastify";
++import { PromptWorkbenchService } from "../../src/modules/prompts/prompt-workbench-service.js";
++import { registerPromptRoutes } from "../../src/modules/prompts/prompt-routes.js";
++import { compilePromptRequest } from "../../src/modules/prompts/prompt-compiler.js";
++import { createPromptSnapshot, ACCEPTED_PROMPTS } from "../../src/modules/prompts/prompt-bundle.js";
++const cleanup:Array<()=>Promise<void>>=[];afterEach(async()=>{for(const fn of cleanup.splice(0).reverse())await fn();});
++async function fixture(raw='{"verdict":"correct","feedback":"ok"}'){const root=await mkdtemp(join(tmpdir(),"prompt-route-tests-"));cleanup.push(()=>rm(root,{recursive:true,force:true,maxRetries:10}));const requests:any[]=[];let release:()=>void=()=>{};const gate=new Promise<void>(resolve=>release=resolve);const gateway={complete:async(r:any)=>{requests.push(r);await gate;return raw;}};const service=await PromptWorkbenchService.open({root:join(root,"config"),trialsRoot:join(root,"trials"),gateway,model:"recording"});const app=Fastify();await registerPromptRoutes(app,service);cleanup.push(()=>app.close());return {root,service,app,requests,release};}
++async function terminal(f:Awaited<ReturnType<typeof fixture>>,id:string){for(let i=0;i<200;i++){const t=await f.service.getTrial(id);if(t.status==="succeeded"||t.status==="failed")return t;await new Promise(r=>setTimeout(r,5));}throw new Error("trial timeout");}
++it("preview is exact production compiler with zero AI and strict context/body protection",async()=>{const f=await fixture();const ws=await f.service.workspace();for(const node of ws.nodes){const response=await f.app.inject({method:"POST",url:"/api/prompt-workbench/preview",payload:{nodeId:node.id,bundle:ws.active.bundle}});expect(response.statusCode).toBe(200);expect(response.json().request).toEqual(compilePromptRequest(node.id,node.exampleContext,createPromptSnapshot(ws.active.bundle)));}expect(f.requests).toEqual([]);
++ for(const payload of [{nodeId:"answer-judge",bundle:ACCEPTED_PROMPTS,context:{}},{nodeId:"answer-judge",bundle:ACCEPTED_PROMPTS,filePath:"/secret"},{nodeId:"unknown",bundle:ACCEPTED_PROMPTS}])expect((await f.app.inject({method:"POST",url:"/api/prompt-workbench/preview",payload})).statusCode).toBe(400);
++});
++it("concurrent same-key reservation permits exactly one selected-node call and retains raw bytes",async()=>{const f=await fixture('\uFEFF{"verdict":"correct","feedback":"ok"}\n');const payload={clientRequestId:"same-key",nodeId:"answer-judge",bundle:ACCEPTED_PROMPTS};const responses=await Promise.all([f.app.inject({method:"POST",url:"/api/prompt-workbench/trials",payload}),f.app.inject({method:"POST",url:"/api/prompt-workbench/trials",payload})]);expect(responses.map(r=>r.statusCode)).toEqual([202,202]);const id=responses[0]!.json().trialId;expect(responses[1]!.json().trialId).toBe(id);expect((await f.app.inject({method:"POST",url:"/api/prompt-workbench/trials",payload:{...payload,nodeId:"course-contract"}})).statusCode).toBe(409);f.release();const result=await terminal(f,id);expect(f.requests).toHaveLength(1);expect(result.rawResponse).toBe('\uFEFF{"verdict":"correct","feedback":"ok"}\n');expect(result.validation.status).toBe("shape-passed");expect(result.durationMilliseconds).toBeGreaterThanOrEqual(0);expect(result.model).toBe("recording");expect(result.requestHash).toMatch(/^[a-f0-9]{64}$/);});
++it("restart marks running reservation interrupted and never repeats gateway automatically",async()=>{const f=await fixture();const trial=await f.service.startTrial({clientRequestId:"interrupted",nodeId:"answer-judge",bundle:ACCEPTED_PROMPTS});await new Promise(r=>setTimeout(r,20));const calls=f.requests.length;const reopened=await PromptWorkbenchService.open({root:join(f.root,"config"),trialsRoot:join(f.root,"trials"),gateway:{complete:async()=>{throw new Error("MUST NOT CALL");}},model:"new"});expect((await reopened.getTrial(trial.trialId)).status).toBe("failed");expect((await reopened.startTrial({clientRequestId:"interrupted",nodeId:"answer-judge",bundle:ACCEPTED_PROMPTS})).trialId).toBe(trial.trialId);expect(f.requests).toHaveLength(calls);f.release();});
++it("provider absent is 503 and malformed raw is saved with shape failure, not fake output",async()=>{const f=await fixture('not-json');const source=await PromptWorkbenchService.open({root:join(f.root,"off"),trialsRoot:join(f.root,"off-trials"),gateway:null,model:null});await expect(source.startTrial({clientRequestId:"off",nodeId:"answer-judge",bundle:ACCEPTED_PROMPTS})).rejects.toMatchObject({status:503});const trial=await f.service.startTrial({clientRequestId:"bad-shape",nodeId:"answer-judge",bundle:ACCEPTED_PROMPTS});f.release();const done=await terminal(f,trial.trialId);expect(done.rawResponse).toBe('not-json');expect(done.validation.status).toBe("shape-failed");expect(done.parsedOutput).toBeNull();expect(f.requests).toHaveLength(1);});
++it("HTTP conflicts keep typed error code and invalid protected config is rejected",async()=>{const f=await fixture();const conflict=await f.app.inject({method:"POST",url:"/api/prompt-workbench/activate",payload:{expectedDraftRevisionId:"absent",expectedActiveRevisionId:"absent"}});expect(conflict.statusCode).toBe(409);expect(conflict.json().code).toBe("PROMPT_ACTIVATION_CONFLICT");const corrupt=structuredClone(ACCEPTED_PROMPTS);corrupt.texts["shared.payload.schema"]="changed";const bad=await f.app.inject({method:"PUT",url:"/api/prompt-workbench/draft",payload:{expectedDraftRevisionId:null,bundle:corrupt}});expect(bad.statusCode).toBe(400);expect(bad.json().code).toBe("INVALID_PROMPT_BUNDLE");expect(f.requests).toEqual([]);});
++it("gateway failure preserves an honest failed record with no invented response",async()=>{const f=await fixture();const failing=await PromptWorkbenchService.open({root:join(f.root,"failed-config"),trialsRoot:join(f.root,"failed-trials"),gateway:{complete:async()=>{throw new Error("provider offline");}},model:"fault-model"});const trial=await failing.startTrial({clientRequestId:"provider-fail",nodeId:"answer-judge",bundle:ACCEPTED_PROMPTS});let result=trial;for(let i=0;i<200&&result.status!=="failed";i++){await new Promise(r=>setTimeout(r,5));result=await failing.getTrial(trial.trialId);}expect(result.status).toBe("failed");expect(result.error).toContain("provider offline");expect(result.rawResponse).toBeNull();expect(result.responseHash).toBeNull();expect(result.validation.status).toBe("not-run");});
++it("trial reservation, exact bundle and request are durable before the selected gateway sees them",async()=>{const f=await fixture();let calls=0;const source=await PromptWorkbenchService.open({root:join(f.root,"durable-config"),trialsRoot:join(f.root,"durable-trials"),gateway:{complete:async(request)=>{calls++;const reservations=await readdir(join(f.root,"durable-trials","reservations"));expect(reservations).toHaveLength(1);const reserved=JSON.parse(await readFile(join(f.root,"durable-trials","reservations",reservations[0]!),"utf8"));const saved=JSON.parse(await readFile(join(f.root,"durable-trials",reserved.trialId,"request.json"),"utf8"));const bundle=JSON.parse(await readFile(join(f.root,"durable-trials",reserved.trialId,"bundle.json"),"utf8"));expect(saved).toEqual(request);expect(bundle.bundle).toEqual(ACCEPTED_PROMPTS);return '{"verdict":"correct","feedback":"ok"}';}},model:"durable"});const trial=await source.startTrial({clientRequestId:"durable",nodeId:"answer-judge",bundle:ACCEPTED_PROMPTS});let done=trial;for(let i=0;i<200&&done.status!=="succeeded";i++){await new Promise(r=>setTimeout(r,5));done=await source.getTrial(trial.trialId);}expect(done.status).toBe("succeeded");expect(calls).toBe(1);});

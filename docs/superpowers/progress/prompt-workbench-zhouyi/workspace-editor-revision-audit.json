@@ -1,0 +1,10 @@
+{
+  "activeUnchanged": true,
+  "draftHash": "698729089e8018b5860d070cd78cd452df54b65435b4e3d4252a6f8e9a66d279",
+  "changedKeys": [
+    "course-contract.system.guidance",
+    "activity-editor.system.guidance"
+  ],
+  "exactContract": true,
+  "exactEditor": true
+}

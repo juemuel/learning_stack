@@ -1,0 +1,166 @@
+{
+  "flowId": "flow-624c3d78-5fe3-4018-bb43-e5f150a688ac",
+  "stepId": "flow-624c3d78-5fe3-4018-bb43-e5f150a688ac-step-012",
+  "record": {
+    "stepId": "flow-624c3d78-5fe3-4018-bb43-e5f150a688ac-step-012",
+    "templateStepId": "slot-select",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "slot-select",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-10T22:47:16.527Z",
+    "finishedAt": "2026-10-10T22:47:16.532Z",
+    "durationMilliseconds": 5,
+    "callStarted": null,
+    "inputHash": "696ceb3aaa3a3e0f6fd789b5c1c59fb0ed794229e87f6e55d6cf5c9d3b8db0ac",
+    "outputHash": "914d00efc80eba723db36160fe994d8df224410e2e614a342606b83c998110d3",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "plan": {
+      "planId": "plan-120e2ce1de0e1d75",
+      "identity": {
+        "courseId": "flow-trial",
+        "syllabusRevisionId": "syl-flowtrial",
+        "blueprintId": "v1",
+        "learnerId": "default"
+      },
+      "slots": [
+        {
+          "slotId": "slot0",
+          "order": 0,
+          "title": "基础认知",
+          "goal": "能识别汇报结构，能列举汇报要素",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "理解汇报核心要素与常见误区",
+            "能识别汇报结构",
+            "能列举汇报要素",
+            "能识别汇报结构，能列举汇报要素"
+          ],
+          "requiredSections": [
+            "汇报结构",
+            "核心要素",
+            "案例分析"
+          ]
+        }
+      ],
+      "requiredCoverage": [
+        "理解汇报核心要素与常见误区",
+        "能识别汇报结构",
+        "能列举汇报要素",
+        "能识别汇报结构，能列举汇报要素"
+      ],
+      "inputHash": "518b99c1424521eccaa8acf1f1c70fc44cd5fbaff6fca5fbd66b9aeb2ededcfd",
+      "generatedAt": "2026-10-10T22:47:16.493Z"
+    }
+  },
+  "output": {
+    "templateStepId": "slot-select",
+    "status": "computed",
+    "input": {
+      "plan": {
+        "planId": "plan-120e2ce1de0e1d75",
+        "identity": {
+          "courseId": "flow-trial",
+          "syllabusRevisionId": "syl-flowtrial",
+          "blueprintId": "v1",
+          "learnerId": "default"
+        },
+        "slots": [
+          {
+            "slotId": "slot0",
+            "order": 0,
+            "title": "基础认知",
+            "goal": "能识别汇报结构，能列举汇报要素",
+            "dependsOn": [],
+            "requiredCoverage": [
+              "理解汇报核心要素与常见误区",
+              "能识别汇报结构",
+              "能列举汇报要素",
+              "能识别汇报结构，能列举汇报要素"
+            ],
+            "requiredSections": [
+              "汇报结构",
+              "核心要素",
+              "案例分析"
+            ]
+          }
+        ],
+        "requiredCoverage": [
+          "理解汇报核心要素与常见误区",
+          "能识别汇报结构",
+          "能列举汇报要素",
+          "能识别汇报结构，能列举汇报要素"
+        ],
+        "inputHash": "518b99c1424521eccaa8acf1f1c70fc44cd5fbaff6fca5fbd66b9aeb2ededcfd",
+        "generatedAt": "2026-10-10T22:47:16.493Z"
+      }
+    },
+    "output": {
+      "selected": {
+        "slotId": "slot0",
+        "order": 0,
+        "title": "基础认知",
+        "goal": "能识别汇报结构，能列举汇报要素",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "理解汇报核心要素与常见误区",
+          "能识别汇报结构",
+          "能列举汇报要素",
+          "能识别汇报结构，能列举汇报要素"
+        ],
+        "requiredSections": [
+          "汇报结构",
+          "核心要素",
+          "案例分析"
+        ]
+      },
+      "index": 0,
+      "total": 1
+    },
+    "inputHash": "696ceb3aaa3a3e0f6fd789b5c1c59fb0ed794229e87f6e55d6cf5c9d3b8db0ac",
+    "outputHash": "2574c01d7381e4c103591a383c091ff5cf875b254ea5dfe9090b3d5a3a009fb5",
+    "changes": [
+      {
+        "target": "selected",
+        "source": "flow.plan",
+        "pointer": "/0",
+        "value": {
+          "slotId": "slot0",
+          "order": 0,
+          "title": "基础认知",
+          "goal": "能识别汇报结构，能列举汇报要素",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "理解汇报核心要素与常见误区",
+            "能识别汇报结构",
+            "能列举汇报要素",
+            "能识别汇报结构，能列举汇报要素"
+          ],
+          "requiredSections": [
+            "汇报结构",
+            "核心要素",
+            "案例分析"
+          ]
+        },
+        "valueHash": "85116910772d30f7b6834a54a065288772610d1d011fcced5841ab6941c1781d"
+      }
+    ],
+    "requiredSources": [],
+    "warnings": []
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "696ceb3aaa3a3e0f6fd789b5c1c59fb0ed794229e87f6e55d6cf5c9d3b8db0ac",
+  "outputHash": "914d00efc80eba723db36160fe994d8df224410e2e614a342606b83c998110d3",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

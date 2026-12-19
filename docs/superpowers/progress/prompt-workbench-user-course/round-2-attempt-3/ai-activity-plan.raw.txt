@@ -1,0 +1,44 @@
+{
+  "slots": [
+    {
+      "slotId": "slot0",
+      "order": 0,
+      "title": "汇报的定义与重要性",
+      "goal": "理解汇报的定义和重要性",
+      "dependsOn": [],
+      "requiredCoverage": ["理解汇报的基本概念"],
+      "requiredSections": ["汇报概念与类型"]
+    },
+    {
+      "slotId": "slot1",
+      "order": 1,
+      "title": "常见汇报类型",
+      "goal": "能区分常见的汇报类型",
+      "dependsOn": ["slot0"],
+      "requiredCoverage": ["识别周报、月报等常见类型"],
+      "requiredSections": ["汇报概念与类型"]
+    },
+    {
+      "slotId": "slot2",
+      "order": 2,
+      "title": "汇报的核心要素与综合理解",
+      "goal": "能列出汇报的关键要素，能区分汇报类型",
+      "dependsOn": ["slot1"],
+      "requiredCoverage": [
+        "理解工作汇报的核心要素与价值",
+        "能列出汇报的关键要素",
+        "能区分汇报类型",
+        "能列出汇报的关键要素，能区分汇报类型。"
+      ],
+      "requiredSections": ["汇报概念与类型"]
+    }
+  ],
+  "requiredCoverage": [
+    "理解汇报的基本概念",
+    "识别周报、月报等常见类型",
+    "理解工作汇报的核心要素与价值",
+    "能列出汇报的关键要素",
+    "能区分汇报类型",
+    "能列出汇报的关键要素，能区分汇报类型。"
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "source": "all final raw05 explicit numeric expressions, table totals and feedback; independent recomputation",
+  "calculations": [
+    {
+      "expression": "200/1.04",
+      "actual": 192.3076923076923,
+      "stated": 192.31,
+      "comparison": "rounded to cents",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100*1.05",
+      "actual": 105,
+      "stated": 105,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "105*0.05",
+      "actual": 5.25,
+      "stated": 5.25,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "105+5.25",
+      "actual": 110.25,
+      "stated": 110.25,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100*0.05",
+      "actual": 5,
+      "stated": 5,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100+5*2",
+      "actual": 110,
+      "stated": 110,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "5*0.05",
+      "actual": 0.25,
+      "stated": 0.25,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "1.05**2",
+      "actual": 1.1025,
+      "stated": 1.1025,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100*1.1025",
+      "actual": 110.25,
+      "stated": 110.25,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100*(1+0.05*2)",
+      "actual": 110.00000000000001,
+      "stated": 110,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "110.25-110",
+      "actual": 0.25,
+      "stated": 0.25,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "110.25/1.1025",
+      "actual": 100,
+      "stated": 100,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100*0.06",
+      "actual": 6,
+      "stated": 6,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100+6",
+      "actual": 106,
+      "stated": 106,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "106*0.06",
+      "actual": 6.359999999999999,
+      "stated": 6.36,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "106+6.36",
+      "actual": 112.36,
+      "stated": 112.36,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "112.36*0.06",
+      "actual": 6.7416,
+      "stated": 6.7416,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "112.36+6.7416",
+      "actual": 119.1016,
+      "stated": 119.1016,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100+100*0.06*3",
+      "actual": 118,
+      "stated": 118,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "119.1016-118",
+      "actual": 1.1016000000000048,
+      "stated": 1.1016,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "1.04**2",
+      "actual": 1.0816000000000001,
+      "stated": 1.0816,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "200*1.0816",
+      "actual": 216.32,
+      "stated": 216.32,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "1.08**2",
+      "actual": 1.1664,
+      "stated": 1.1664,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "350/1.1664",
+      "actual": 300.0685871056241,
+      "stated": 300.07,
+      "comparison": "rounded to cents",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "N1compound100*1.05",
+      "actual": 105,
+      "stated": 105,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "N1simple100*(1+0.05)",
+      "actual": 105,
+      "stated": 105,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    }
+  ],
+  "arithmeticAllAgree": true,
+  "interestPeriodSource": "Correct: first-year 5 produces .25 in second year; Year2 interest5.25. Third-year experiment6% correctly uses previous balance112.36.",
+  "causePremiseConcern": "Step2 q2 unrestricted compound faster than simple; missing positive-rate/multiple-period/same rate comparison in prompt. N1 example equals both105.",
+  "overallAcceptance": "No: independent first-step gate already rejected; Step2 independent review pending",
+  "contentModified": false
+}

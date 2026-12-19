@@ -1,0 +1,3 @@
+tests/web/PromptWorkbenchPage.test.tsx(162,2): error TS2322: Type 'Mock<() => Promise<unknown>>' is not assignable to type '(input: PromptPreviewInput) => Promise<PromptPreview>'.
+  Type 'Promise<unknown>' is not assignable to type 'Promise<PromptPreview>'.
+    Type 'unknown' is not assignable to type 'PromptPreview'.

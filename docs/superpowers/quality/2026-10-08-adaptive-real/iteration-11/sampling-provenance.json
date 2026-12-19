@@ -1,0 +1,20 @@
+{
+  "codeSha": "1051b1ea1830f2ed080f8ae24f21f11e5d952fee",
+  "pipelineVersion": "adaptive-ai-editor-v1",
+  "providerModel": "dots3-note-prev",
+  "route": "wrong-only",
+  "purpose": "controlled sample after independently reviewed generic current-slot expectedEvidence coverage prompt fix",
+  "maxExpectedCalls": 5,
+  "scriptGlobalCap": 12,
+  "actualConfiguredTimeoutMs": 240000,
+  "bootstrapWaitMs": 750000,
+  "subsequentWaitMs": 510000,
+  "timeoutConfiguration": "existing process env entry; no source/envfile modifications",
+  "priorGenerationRequests": 61,
+  "priorRawResponses": 58,
+  "priorTimeouts": 3,
+  "modelsReadOnlyRequests": 1,
+  "normalizationEventsBefore": 0,
+  "inputBoundary": "manual public CFA contract/outline; generated draft; synthetic answers; empty catalog/fresh temporary runtime",
+  "createdAt": "2026-10-08T13:59:17.6318171Z"
+}

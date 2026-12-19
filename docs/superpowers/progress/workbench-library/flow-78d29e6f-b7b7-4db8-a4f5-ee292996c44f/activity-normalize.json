@@ -1,0 +1,608 @@
+{
+  "flowId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f",
+  "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-023",
+  "record": {
+    "stepId": "flow-78d29e6f-b7b7-4db8-a4f5-ee292996c44f-step-023",
+    "templateStepId": "activity-normalize",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "activity-normalize",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T18:33:30.153Z",
+    "finishedAt": "2026-10-11T18:33:30.159Z",
+    "durationMilliseconds": 6,
+    "callStarted": null,
+    "inputHash": "4c22fcdbaefc0d763634a16004e4ce589994de050d054101eb4d4bbe39e2c007",
+    "outputHash": "05af37b583f90c478161dd59bb8fa18302335f694cff97a4de78c23df5de34a8",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "payload": {
+      "activity": {
+        "id": "slot-0",
+        "title": "货币时间价值与计算器基础",
+        "kind": "lesson",
+        "purpose": "理解货币时间价值的基本概念，掌握计算器操作，能够进行PV/FV的双向一期代入计算",
+        "contentBlocks": [
+          {
+            "type": "prose",
+            "blockId": "slot-0-intro",
+            "paragraphs": [
+              "欢迎来到今天的数学小课堂！我们有一个虚构的教学场景：小明最近攒了100元零花钱。他看中了一个110元的篮球，但现在钱不够。他决定把这100元存入银行，一年后利率是10%。一年后，他能买到篮球吗？让我们一起帮小明算一算，学习货币时间价值的基本概念。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot-0-concept-h",
+            "level": 1,
+            "text": "概念讲解"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-concept-p1",
+            "paragraphs": [
+              "在帮小明之前，我们先来了解两个基本概念：现值（Present Value, PV）和终值（Future Value, FV）。简单说，PV是现在的钱值多少，FV是未来的钱值多少。因为钱可以存起来赚利息，所以未来的钱通常比现在的钱多。我们计算时，需要用到利率（r）和期数（n）。这里我们先只考虑一期（n=1），也就是存一年。"
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-concept-p2",
+            "paragraphs": [
+              "公式很简单：FV = PV × (1 + r)。反过来，如果知道未来的钱，求现在的钱，就是 PV = FV ÷ (1 + r)。我们可以用下面的公式块来展示："
+            ]
+          },
+          {
+            "type": "formula",
+            "blockId": "slot-0-fv-formula",
+            "latex": "FV = PV \\times (1 + r)"
+          },
+          {
+            "type": "formula",
+            "blockId": "slot-0-pv-formula",
+            "latex": "PV = \\frac{FV}{1 + r}"
+          },
+          {
+            "type": "heading",
+            "blockId": "slot-0-example-h",
+            "level": 1,
+            "text": "示例"
+          },
+          {
+            "type": "table",
+            "blockId": "slot-0-example-table",
+            "headers": [
+              "符号",
+              "含义",
+              "本例值"
+            ],
+            "rows": [
+              [
+                "PV",
+                "现值（现在的钱）",
+                "100元"
+              ],
+              [
+                "FV",
+                "终值（未来的钱）",
+                "110元"
+              ],
+              [
+                "r",
+                "每期利率",
+                "10% (0.10)"
+              ],
+              [
+                "n",
+                "期数",
+                "1期"
+              ]
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-example-p1",
+            "paragraphs": [
+              "现在我们帮小明计算FV。他现在有100元（PV=100），利率10%（r=0.10），存一期。代入公式：FV = 100 × (1 + 0.10) = 100 × 1.10 = 110元。所以一年后，小明会有110元，刚好够买篮球！"
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-example-p2",
+            "paragraphs": [
+              "如果是反过来呢？假设小明一年后一定要有110元买篮球，现在需要存多少？那就是求PV：PV = 110 ÷ (1 + 0.10) = 110 ÷ 1.10 = 100元。所以现在需要存100元。"
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-example-p3",
+            "paragraphs": [
+              "在计算器上怎么操作呢？我们以常用的TI BA II Plus为例（其他计算器逻辑类似）。计算FV时，先输入PV值100，按【PV】；输入利率10，按【I/Y】；输入期数1，按【N】；然后按【CPT】【FV】，屏幕就会显示110。计算PV时，类似：输入FV值110，按【FV】；输入I/Y 10；输入N 1；按【CPT】【PV】，得到-100（负号表示现金流出，现在只需关注绝对值）。"
+            ]
+          },
+          {
+            "type": "code",
+            "blockId": "slot-0-example-code",
+            "language": "text",
+            "code": "计算FV按键顺序：\n1. 输入 100\n2. 按 PV\n3. 输入 10\n4. 按 I/Y\n5. 输入 1\n6. 按 N\n7. 按 CPT\n8. 按 FV\n屏幕显示：110\n\n计算PV按键顺序：\n1. 输入 110\n2. 按 FV\n3. 输入 10\n4. 按 I/Y\n5. 输入 1\n6. 按 N\n7. 按 CPT\n8. 按 PV\n屏幕显示：-100"
+          },
+          {
+            "type": "heading",
+            "blockId": "slot-0-experiment-h",
+            "level": 1,
+            "text": "小实验"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-experiment-p1",
+            "paragraphs": [
+              "现在我们做一个小实验，看看只改变利率会怎样。原条件是：PV=100元，利率r=10%，一期后FV=110元；若目标FV=110元，则现在需要PV=100元。这次我们只改变利率，把利率从10%提高到20%，其他条件（PV=100，或目标FV=110）保持不变。请你用计算器或公式亲自算一算。"
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-experiment-p2",
+            "paragraphs": [
+              "先看正向求FV：FV = 100 × (1 + 0.20) = 120元。对照原结果110元，多了10元。说明在本金相同时，利率越高，到期得到的未来值越大。"
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-experiment-p3",
+            "paragraphs": [
+              "再看逆向求PV：若一年后仍需110元，利率变为20%，则 PV = 110 ÷ (1 + 0.20) ≈ 91.67元。对照原来需要的100元，现在只需存约91.67元，少了约8.33元。说明在目标未来值相同时，利率越高，现在需要存的钱就越少。"
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-experiment-p4",
+            "paragraphs": [
+              "通过这个实验，我们观察到：在正利率下，只提高利率，会使同样的现值产生更大的终值，也会使达到同样终值所需的现值变小。这就是货币时间价值的基本规律。注意，这个规律只在利率为正时成立；如果利率为零或负，结论会不同，但本节课我们只关注正利率的常见情况。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot-0-summary-h",
+            "level": 1,
+            "text": "小结"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-summary-p1",
+            "paragraphs": [
+              "今天我们通过小明存钱买篮球的虚构教学场景，学会了现值（PV）和终值（FV）的概念，以及公式 FV = PV × (1 + r) 和 PV = FV ÷ (1 + r)。我们演示了使用计算器进行一期代入计算的基本操作，并通过只改变利率的小实验，观察到利率越高FV越大、PV越小的规律。记住，本课程内容仅用于概念训练，不构成投资建议。"
+            ]
+          }
+        ],
+        "questionBindings": [
+          {
+            "bindingId": "slot-0-bind-1",
+            "questionId": "slot-0-q1",
+            "placement": "activity-end",
+            "required": true,
+            "order": 0
+          },
+          {
+            "bindingId": "slot-0-bind-2",
+            "questionId": "slot-0-q2",
+            "placement": "activity-end",
+            "required": true,
+            "order": 1
+          },
+          {
+            "bindingId": "slot-0-bind-3",
+            "questionId": "slot-0-q3",
+            "placement": "activity-end",
+            "required": true,
+            "order": 2
+          }
+        ],
+        "completionRule": {
+          "type": "required-questions-correct"
+        }
+      },
+      "questions": [
+        {
+          "id": "slot-0-q1",
+          "prompt": "小红现在有500元，她把它存入银行，一年后她取出了525元。这里的500元和525元分别是什么？",
+          "type": "single-choice",
+          "choices": [
+            {
+              "id": "slot-0-q1-a",
+              "text": "500是PV，525是FV"
+            },
+            {
+              "id": "slot-0-q1-b",
+              "text": "500是FV，525是PV"
+            },
+            {
+              "id": "slot-0-q1-c",
+              "text": "两者都是PV"
+            },
+            {
+              "id": "slot-0-q1-d",
+              "text": "两者都是FV"
+            }
+          ],
+          "correctChoiceId": "slot-0-q1-a",
+          "feedback": {
+            "correct": "正确！500元是现在的钱，所以是现值（PV）；525元是未来的钱，所以是终值（FV）。",
+            "incorrect": "再仔细读题，分清哪个是现在的钱，哪个是未来的钱。"
+          },
+          "knowledgePointIds": [
+            "slot-0-pv-fv-concept"
+          ],
+          "reviewable": true
+        },
+        {
+          "id": "slot-0-q2",
+          "prompt": "小刚现在有200元，他决定存入银行一年，利率是4%。一年后他能取出多少钱？",
+          "type": "single-choice",
+          "choices": [
+            {
+              "id": "slot-0-q2-a",
+              "text": "200元"
+            },
+            {
+              "id": "slot-0-q2-b",
+              "text": "204元"
+            },
+            {
+              "id": "slot-0-q2-c",
+              "text": "208元"
+            },
+            {
+              "id": "slot-0-q2-d",
+              "text": "216元"
+            }
+          ],
+          "correctChoiceId": "slot-0-q2-c",
+          "feedback": {
+            "correct": "正确！用公式FV = PV × (1 + r)，200 × (1 + 0.04) = 208元。",
+            "incorrect": "检查一下是否用对了公式，以及利率是否转换成了小数（4% = 0.04）。"
+          },
+          "knowledgePointIds": [
+            "slot-0-fv-calc"
+          ],
+          "reviewable": true
+        },
+        {
+          "id": "slot-0-q3",
+          "prompt": "小丽一年后计划买一个2000元的手机。她现在有一笔钱，可以存入银行，一年后取出。如果银行的利率是5%，她现在需要存多少元？",
+          "type": "single-choice",
+          "choices": [
+            {
+              "id": "slot-0-q3-a",
+              "text": "1900元"
+            },
+            {
+              "id": "slot-0-q3-b",
+              "text": "1904.76元"
+            },
+            {
+              "id": "slot-0-q3-c",
+              "text": "2000元"
+            },
+            {
+              "id": "slot-0-q3-d",
+              "text": "2100元"
+            }
+          ],
+          "correctChoiceId": "slot-0-q3-b",
+          "feedback": {
+            "correct": "正确！这是求现值PV，用公式PV = FV ÷ (1 + r)，2000 ÷ (1 + 0.05) ≈ 1904.76元。",
+            "incorrect": "注意这是求现在的钱，要用除法而不是乘法。再检查一下利率是否转换成了小数。"
+          },
+          "knowledgePointIds": [
+            "slot-0-pv-calc"
+          ],
+          "reviewable": true
+        }
+      ],
+      "coveredGoals": [
+        "理解PV/FV含义、单位、条件与双向一期代入",
+        "掌握计算器基本操作"
+      ],
+      "teachingSummary": "本节课通过小明存钱买篮球的虚构教学场景，引入了现值（PV）和终值（FV）的概念，讲解了公式FV = PV × (1 + r)和PV = FV ÷ (1 + r)，并演示了使用计算器进行一期代入计算的基本操作。通过只改变利率的小实验，观察到利率越高FV越大、PV越小的规律。最后通过三道检查题巩固了概念识别、FV计算和PV计算的应用。"
+    }
+  },
+  "output": {
+    "activity": {
+      "id": "slot-0",
+      "title": "货币时间价值与计算器基础",
+      "kind": "lesson",
+      "purpose": "理解货币时间价值的基本概念，掌握计算器操作，能够进行PV/FV的双向一期代入计算",
+      "contentBlocks": [
+        {
+          "type": "prose",
+          "blockId": "slot-0-intro",
+          "paragraphs": [
+            "欢迎来到今天的数学小课堂！我们有一个虚构的教学场景：小明最近攒了100元零花钱。他看中了一个110元的篮球，但现在钱不够。他决定把这100元存入银行，一年后利率是10%。一年后，他能买到篮球吗？让我们一起帮小明算一算，学习货币时间价值的基本概念。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-0-concept-h",
+          "level": 1,
+          "text": "概念讲解"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-concept-p1",
+          "paragraphs": [
+            "在帮小明之前，我们先来了解两个基本概念：现值（Present Value, PV）和终值（Future Value, FV）。简单说，PV是现在的钱值多少，FV是未来的钱值多少。因为钱可以存起来赚利息，所以未来的钱通常比现在的钱多。我们计算时，需要用到利率（r）和期数（n）。这里我们先只考虑一期（n=1），也就是存一年。"
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-concept-p2",
+          "paragraphs": [
+            "公式很简单：FV = PV × (1 + r)。反过来，如果知道未来的钱，求现在的钱，就是 PV = FV ÷ (1 + r)。我们可以用下面的公式块来展示："
+          ]
+        },
+        {
+          "type": "formula",
+          "blockId": "slot-0-fv-formula",
+          "latex": "FV = PV \\times (1 + r)"
+        },
+        {
+          "type": "formula",
+          "blockId": "slot-0-pv-formula",
+          "latex": "PV = \\frac{FV}{1 + r}"
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-0-example-h",
+          "level": 1,
+          "text": "示例"
+        },
+        {
+          "type": "table",
+          "blockId": "slot-0-example-table",
+          "headers": [
+            "符号",
+            "含义",
+            "本例值"
+          ],
+          "rows": [
+            [
+              "PV",
+              "现值（现在的钱）",
+              "100元"
+            ],
+            [
+              "FV",
+              "终值（未来的钱）",
+              "110元"
+            ],
+            [
+              "r",
+              "每期利率",
+              "10% (0.10)"
+            ],
+            [
+              "n",
+              "期数",
+              "1期"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-example-p1",
+          "paragraphs": [
+            "现在我们帮小明计算FV。他现在有100元（PV=100），利率10%（r=0.10），存一期。代入公式：FV = 100 × (1 + 0.10) = 100 × 1.10 = 110元。所以一年后，小明会有110元，刚好够买篮球！"
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-example-p2",
+          "paragraphs": [
+            "如果是反过来呢？假设小明一年后一定要有110元买篮球，现在需要存多少？那就是求PV：PV = 110 ÷ (1 + 0.10) = 110 ÷ 1.10 = 100元。所以现在需要存100元。"
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-example-p3",
+          "paragraphs": [
+            "在计算器上怎么操作呢？我们以常用的TI BA II Plus为例（其他计算器逻辑类似）。计算FV时，先输入PV值100，按【PV】；输入利率10，按【I/Y】；输入期数1，按【N】；然后按【CPT】【FV】，屏幕就会显示110。计算PV时，类似：输入FV值110，按【FV】；输入I/Y 10；输入N 1；按【CPT】【PV】，得到-100（负号表示现金流出，现在只需关注绝对值）。"
+          ]
+        },
+        {
+          "type": "code",
+          "blockId": "slot-0-example-code",
+          "language": "text",
+          "code": "计算FV按键顺序：\n1. 输入 100\n2. 按 PV\n3. 输入 10\n4. 按 I/Y\n5. 输入 1\n6. 按 N\n7. 按 CPT\n8. 按 FV\n屏幕显示：110\n\n计算PV按键顺序：\n1. 输入 110\n2. 按 FV\n3. 输入 10\n4. 按 I/Y\n5. 输入 1\n6. 按 N\n7. 按 CPT\n8. 按 PV\n屏幕显示：-100"
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-0-experiment-h",
+          "level": 1,
+          "text": "小实验"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-experiment-p1",
+          "paragraphs": [
+            "现在我们做一个小实验，看看只改变利率会怎样。原条件是：PV=100元，利率r=10%，一期后FV=110元；若目标FV=110元，则现在需要PV=100元。这次我们只改变利率，把利率从10%提高到20%，其他条件（PV=100，或目标FV=110）保持不变。请你用计算器或公式亲自算一算。"
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-experiment-p2",
+          "paragraphs": [
+            "先看正向求FV：FV = 100 × (1 + 0.20) = 120元。对照原结果110元，多了10元。说明在本金相同时，利率越高，到期得到的未来值越大。"
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-experiment-p3",
+          "paragraphs": [
+            "再看逆向求PV：若一年后仍需110元，利率变为20%，则 PV = 110 ÷ (1 + 0.20) ≈ 91.67元。对照原来需要的100元，现在只需存约91.67元，少了约8.33元。说明在目标未来值相同时，利率越高，现在需要存的钱就越少。"
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-experiment-p4",
+          "paragraphs": [
+            "通过这个实验，我们观察到：在正利率下，只提高利率，会使同样的现值产生更大的终值，也会使达到同样终值所需的现值变小。这就是货币时间价值的基本规律。注意，这个规律只在利率为正时成立；如果利率为零或负，结论会不同，但本节课我们只关注正利率的常见情况。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-0-summary-h",
+          "level": 1,
+          "text": "小结"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-summary-p1",
+          "paragraphs": [
+            "今天我们通过小明存钱买篮球的虚构教学场景，学会了现值（PV）和终值（FV）的概念，以及公式 FV = PV × (1 + r) 和 PV = FV ÷ (1 + r)。我们演示了使用计算器进行一期代入计算的基本操作，并通过只改变利率的小实验，观察到利率越高FV越大、PV越小的规律。记住，本课程内容仅用于概念训练，不构成投资建议。"
+          ]
+        }
+      ],
+      "questionBindings": [
+        {
+          "bindingId": "slot-0-bind-1",
+          "questionId": "slot-0-q1",
+          "placement": "activity-end",
+          "required": true,
+          "order": 0
+        },
+        {
+          "bindingId": "slot-0-bind-2",
+          "questionId": "slot-0-q2",
+          "placement": "activity-end",
+          "required": true,
+          "order": 1
+        },
+        {
+          "bindingId": "slot-0-bind-3",
+          "questionId": "slot-0-q3",
+          "placement": "activity-end",
+          "required": true,
+          "order": 2
+        }
+      ],
+      "completionRule": {
+        "type": "required-questions-correct"
+      }
+    },
+    "questions": [
+      {
+        "id": "slot-0-q1",
+        "prompt": "小红现在有500元，她把它存入银行，一年后她取出了525元。这里的500元和525元分别是什么？",
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "slot-0-q1-a",
+            "text": "500是PV，525是FV"
+          },
+          {
+            "id": "slot-0-q1-b",
+            "text": "500是FV，525是PV"
+          },
+          {
+            "id": "slot-0-q1-c",
+            "text": "两者都是PV"
+          },
+          {
+            "id": "slot-0-q1-d",
+            "text": "两者都是FV"
+          }
+        ],
+        "correctChoiceId": "slot-0-q1-a",
+        "feedback": {
+          "correct": "正确！500元是现在的钱，所以是现值（PV）；525元是未来的钱，所以是终值（FV）。",
+          "incorrect": "再仔细读题，分清哪个是现在的钱，哪个是未来的钱。"
+        },
+        "knowledgePointIds": [
+          "slot-0-pv-fv-concept"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot-0-q2",
+        "prompt": "小刚现在有200元，他决定存入银行一年，利率是4%。一年后他能取出多少钱？",
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "slot-0-q2-a",
+            "text": "200元"
+          },
+          {
+            "id": "slot-0-q2-b",
+            "text": "204元"
+          },
+          {
+            "id": "slot-0-q2-c",
+            "text": "208元"
+          },
+          {
+            "id": "slot-0-q2-d",
+            "text": "216元"
+          }
+        ],
+        "correctChoiceId": "slot-0-q2-c",
+        "feedback": {
+          "correct": "正确！用公式FV = PV × (1 + r)，200 × (1 + 0.04) = 208元。",
+          "incorrect": "检查一下是否用对了公式，以及利率是否转换成了小数（4% = 0.04）。"
+        },
+        "knowledgePointIds": [
+          "slot-0-fv-calc"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot-0-q3",
+        "prompt": "小丽一年后计划买一个2000元的手机。她现在有一笔钱，可以存入银行，一年后取出。如果银行的利率是5%，她现在需要存多少元？",
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "slot-0-q3-a",
+            "text": "1900元"
+          },
+          {
+            "id": "slot-0-q3-b",
+            "text": "1904.76元"
+          },
+          {
+            "id": "slot-0-q3-c",
+            "text": "2000元"
+          },
+          {
+            "id": "slot-0-q3-d",
+            "text": "2100元"
+          }
+        ],
+        "correctChoiceId": "slot-0-q3-b",
+        "feedback": {
+          "correct": "正确！这是求现值PV，用公式PV = FV ÷ (1 + r)，2000 ÷ (1 + 0.05) ≈ 1904.76元。",
+          "incorrect": "注意这是求现在的钱，要用除法而不是乘法。再检查一下利率是否转换成了小数。"
+        },
+        "knowledgePointIds": [
+          "slot-0-pv-calc"
+        ],
+        "reviewable": true
+      }
+    ],
+    "coveredGoals": [
+      "理解PV/FV含义、单位、条件与双向一期代入",
+      "掌握计算器基本操作"
+    ],
+    "teachingSummary": "本节课通过小明存钱买篮球的虚构教学场景，引入了现值（PV）和终值（FV）的概念，讲解了公式FV = PV × (1 + r)和PV = FV ÷ (1 + r)，并演示了使用计算器进行一期代入计算的基本操作。通过只改变利率的小实验，观察到利率越高FV越大、PV越小的规律。最后通过三道检查题巩固了概念识别、FV计算和PV计算的应用。"
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "4c22fcdbaefc0d763634a16004e4ce589994de050d054101eb4d4bbe39e2c007",
+  "outputHash": "05af37b583f90c478161dd59bb8fa18302335f694cff97a4de78c23df5de34a8",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

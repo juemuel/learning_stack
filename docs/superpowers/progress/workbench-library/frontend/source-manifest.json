@@ -1,0 +1,121 @@
+[
+  {
+    "file": "src/web/api/workbench-library-client.ts",
+    "before": null,
+    "after": "a25944cdebf38e4ddc31e80be49d4f09849c15404552f9e90e99e243c1dcc23d",
+    "actual": "a25944cdebf38e4ddc31e80be49d4f09849c15404552f9e90e99e243c1dcc23d",
+    "matches": true
+  },
+  {
+    "file": "src/web/components/PromptFlowRunPanel.tsx",
+    "before": "07d37a23c9b2f2815e369735c9f82734b93738a6b1823f4a27b5b73980d18594",
+    "after": "2e98a986e80099d2a39e3f11ca1137d661c0b77a4b4083fc3ca74174c7249bc7",
+    "actual": "2e98a986e80099d2a39e3f11ca1137d661c0b77a4b4083fc3ca74174c7249bc7",
+    "matches": true
+  },
+  {
+    "file": "src/web/components/WorkbenchCourseReturn.tsx",
+    "before": null,
+    "after": "13c77c799feb5f992b0275b6efc120dcd57a49147f7f3066ecd67c591a003b59",
+    "actual": "13c77c799feb5f992b0275b6efc120dcd57a49147f7f3066ecd67c591a003b59",
+    "matches": true
+  },
+  {
+    "file": "src/web/components/WorkbenchCourseSourcePicker.tsx",
+    "before": "4f1ff4c478aa4dd29328fba06278fc67fd1424a56a155640d2f2e7e0b23de2fe",
+    "after": "c8e3ff2bccb1f027950b155b0123dccb6ca80aa13b6817d6dcd9c76b41129cb0",
+    "actual": "c8e3ff2bccb1f027950b155b0123dccb6ca80aa13b6817d6dcd9c76b41129cb0",
+    "matches": true
+  },
+  {
+    "file": "src/web/components/WorkbenchLibrary.tsx",
+    "before": null,
+    "after": "cee8afdc67efcbb8239416c9d740fe2a0df48bd97f4f5b5d0aee5d8e5834c7bb",
+    "actual": "cee8afdc67efcbb8239416c9d740fe2a0df48bd97f4f5b5d0aee5d8e5834c7bb",
+    "matches": true
+  },
+  {
+    "file": "src/web/components/WorkbenchPublications.tsx",
+    "before": null,
+    "after": "f59f3ab35df2e4cedb560bcbf5c77d98e770c0033607829ed0807a9c584d1ee4",
+    "actual": "f59f3ab35df2e4cedb560bcbf5c77d98e770c0033607829ed0807a9c584d1ee4",
+    "matches": true
+  },
+  {
+    "file": "src/web/pages/CourseDetailPage.tsx",
+    "before": "e1891639bae7ee75aa846c0b189e28ddc64e5293b78470226db6b99bf0215b4f",
+    "after": "32c638b9a17d339f07942991daf92bd8edb3d2565bb66b2b6e46a48a1200b0be",
+    "actual": "32c638b9a17d339f07942991daf92bd8edb3d2565bb66b2b6e46a48a1200b0be",
+    "matches": true
+  },
+  {
+    "file": "src/web/pages/PromptWorkbenchPage.tsx",
+    "before": "6c4b835869a1fafcf1bcb5d4b099841b7845ab4767732c921c5fa2724c5f03d5",
+    "after": "d632fa65683ceb5f76d3dd356ca28a80c6d0323253e532ea7e0a752b20d9738a",
+    "actual": "d632fa65683ceb5f76d3dd356ca28a80c6d0323253e532ea7e0a752b20d9738a",
+    "matches": true
+  },
+  {
+    "file": "src/web/pages/VersionLearningPage.tsx",
+    "before": "b910036f2a47db238c4e4c8bd38b1bbe4be455f0bb4d56f06dfdb02116d0a2b8",
+    "after": "b1cb1373719d1cd5f86268b44109ec536710a37e60926c8a3cbaeacfa2821f7c",
+    "actual": "b1cb1373719d1cd5f86268b44109ec536710a37e60926c8a3cbaeacfa2821f7c",
+    "matches": true
+  },
+  {
+    "file": "src/web/pages/WorkbenchLearningPreviewPage.tsx",
+    "before": "3866173f094841b24bc09bbaf7b0f29debe8bbe7685a941a8f288d99f078fb64",
+    "after": "098ab51b946c695a760ed9c759c94bf2f0ce89de5370d06d7813073a5dd1d00b",
+    "actual": "098ab51b946c695a760ed9c759c94bf2f0ce89de5370d06d7813073a5dd1d00b",
+    "matches": true
+  },
+  {
+    "file": "src/web/styles.css",
+    "before": "c280603721e93be7d2185eab054acc7f4adca451b2b080fa93a476229dd83dd8",
+    "after": "668da044594b9080ce3d26ff896bfbdbb0f77bb250724b71246cf8ad0353e72b",
+    "actual": "668da044594b9080ce3d26ff896bfbdbb0f77bb250724b71246cf8ad0353e72b",
+    "matches": true
+  },
+  {
+    "file": "tests/web/prompt-workbench-unified.test.tsx",
+    "before": "cf7b98f9e0464f5c1de43a0d968079c3ffa856be926d2d8c81583fa586f8011f",
+    "after": "5a2a49a085b2993308d5a0dfee4511f475eaf030c90feeef323b67fd6a9cb694",
+    "actual": "5a2a49a085b2993308d5a0dfee4511f475eaf030c90feeef323b67fd6a9cb694",
+    "matches": true
+  },
+  {
+    "file": "tests/web/PromptWorkbenchPage.test.tsx",
+    "before": "2628dd55d95558e11a29525f6d43bcb3581b5ee13e13c3c1bd1ba90ec97b9793",
+    "after": "5004d55a63eae2f0d8f59eda17a134045a5e28199092923390c2081a3f2f8de3",
+    "actual": "5004d55a63eae2f0d8f59eda17a134045a5e28199092923390c2081a3f2f8de3",
+    "matches": true
+  },
+  {
+    "file": "tests/web/workbench-learning-preview.test.tsx",
+    "before": "aafb9f9f37958ae61304b74510436bd2085702a4f6e7a1194e203765105b3a37",
+    "after": "c020a6d5300e1b6f43fd45f90db3f3d245338072c7552794d1adb1465ab3554a",
+    "actual": "c020a6d5300e1b6f43fd45f90db3f3d245338072c7552794d1adb1465ab3554a",
+    "matches": true
+  },
+  {
+    "file": "tests/web/workbench-library-client.test.ts",
+    "before": null,
+    "after": "dec62175a0f563c761203c57a8c7f75636ea10452c94454c2be36e7f653bb8be",
+    "actual": "dec62175a0f563c761203c57a8c7f75636ea10452c94454c2be36e7f653bb8be",
+    "matches": true
+  },
+  {
+    "file": "tests/web/workbench-library.test.tsx",
+    "before": "6eb8dd52acb187b99aee2ee0ed801fdd6c1a6578ab5e12cc9a13d3a0416cb3fb",
+    "after": "3693e7263730d0f274f33626a723624b473abd0d60291b75e1e58fc2a6e3584a",
+    "actual": "3693e7263730d0f274f33626a723624b473abd0d60291b75e1e58fc2a6e3584a",
+    "matches": true
+  },
+  {
+    "file": "tests/web/workbench-navigation.test.tsx",
+    "before": "62b316b3c745497073d19369b2e33e4b7644d0a319093cbaeef77d23c0324a0b",
+    "after": "d3b0f50175cc73f9767ccacece8df4b723898a66e82e740fd8d53294624e3f09",
+    "actual": "d3b0f50175cc73f9767ccacece8df4b723898a66e82e740fd8d53294624e3f09",
+    "matches": true
+  }
+]

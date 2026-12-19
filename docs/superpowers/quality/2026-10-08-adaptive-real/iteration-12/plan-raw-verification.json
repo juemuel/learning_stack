@@ -1,0 +1,9 @@
+[
+  {
+    "request": 1,
+    "jobId": "adapt-job-f16529ba715e465a",
+    "rawHash": "dfb15baa6bbc094cbe67b812a4ba5546d070c4f6208360e8ff0c0fb3bed7dba5",
+    "privateRawEqual": true,
+    "metadataMode": "legacy bytes/truncation; not new phase fields"
+  }
+]

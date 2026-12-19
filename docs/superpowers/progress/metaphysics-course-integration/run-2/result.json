@@ -1,0 +1,11 @@
+{
+  "codeRevision": "a553f4ed",
+  "runId": "run-1eb7452d9fb94884",
+  "jobId": "adapt-job-6cf65b0295424ba2",
+  "attemptNo": 1,
+  "published": true,
+  "independentQuality": "failed",
+  "reason": "No structure table and two full-mnemonic recall questions rather than new classification transfer",
+  "actualProviderResponses": 3,
+  "userAttempts": 0
+}

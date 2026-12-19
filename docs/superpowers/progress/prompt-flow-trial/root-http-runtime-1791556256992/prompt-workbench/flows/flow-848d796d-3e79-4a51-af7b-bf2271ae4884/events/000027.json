@@ -1,0 +1,10 @@
+{
+  "eventId": "2aba8bb2-586e-46ba-bec6-54c96bd57502",
+  "seq": 27,
+  "edgeId": "activity-context-transfer->ai:activity-draft",
+  "fromStepId": "flow-848d796d-3e79-4a51-af7b-bf2271ae4884-step-013",
+  "toStepId": "flow-848d796d-3e79-4a51-af7b-bf2271ae4884-step-014",
+  "status": "entered",
+  "at": "2026-10-09T14:30:58.372Z",
+  "reason": null
+}

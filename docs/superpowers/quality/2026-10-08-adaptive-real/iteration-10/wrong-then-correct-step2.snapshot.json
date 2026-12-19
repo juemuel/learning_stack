@@ -1,0 +1,273 @@
+{
+  "activitySnapshotId": "act-snap-a6a3cd765840490c",
+  "identity": {
+    "courseId": "c7c5b76a5291691f3",
+    "syllabusRevisionId": "syl-c70285c801b54228",
+    "blueprintId": "v2",
+    "learnerId": "default"
+  },
+  "runId": "run-a64ca3e3b5554868",
+  "planId": "plan-b1873055d33845b5",
+  "slotId": "slot-compound",
+  "activity": {
+    "id": "slot-compound",
+    "title": "Step 2：复利与单利比较",
+    "kind": "teaching",
+    "purpose": "掌握两年复利计算，理解利息上的利息，解释复利与单利差额来源",
+    "contentBlocks": [
+      {
+        "type": "heading",
+        "blockId": "slot-compound-b1",
+        "level": 1,
+        "text": "承接与复习"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-compound-b2",
+        "paragraphs": [
+          "在上一步中，你对于“假设你今天有 200 元，年利率为 7%，一年后的未来值是多少？”一题，曾误选“207元”。系统反馈提醒你利率是百分比，需要转换为小数。正确的计算是 200 × (1 + 0.07) = 200 × 1.07 = 214 元。对于折现题“以下关于折现的说法，哪一项是正确的？”，你曾误选“折现是将未来金额乘以 (1+r) 得到今天的价值”，这混淆了终值与现值的计算方向。反馈指出折现是除法操作。正确的理解是：折现是将未来金额除以 (1+r)，例如一年后 105 元在 5% 利率下的现值是 105 / 1.05 = 100 元，它反映了资金的时间价值。现在，我们将这些概念扩展到多年复利，探究利息如何产生利息。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-compound-b3",
+        "level": 1,
+        "text": "概念讲解"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-compound-b4",
+        "paragraphs": [
+          "复利（Compound Interest）是指不仅本金要计息，前期利息在下一期也作为本金继续计息，即“利息上的利息”。单利（Simple Interest）则只对原始本金计息，每期利息不滚入本金。想象你将一笔钱存入银行，复利意味着你的利息在下一年也会赚取利息，而单利则不会。在比较不同时间的现金流时，我们假设所有现金流具有相同的风险并且可以兑现，同时利率为正。对于多期投资，复利的计算公式为："
+        ]
+      },
+      {
+        "type": "formula",
+        "blockId": "slot-compound-b5",
+        "latex": "FV = PV \\times (1 + r)^N"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-compound-b6",
+        "paragraphs": [
+          "其中，指数 N 表示将 (1+r) 连续乘 N 次，对应 N 个计息期。利率 r 必须与期数 N 的单位一致（例如年利率对应年数）。"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot-compound-b7",
+        "headers": [
+          "符号",
+          "含义",
+          "本例值",
+          "单位"
+        ],
+        "rows": [
+          [
+            "PV",
+            "现值（今天投入的本金）",
+            "100",
+            "元"
+          ],
+          [
+            "r",
+            "年利率（需转换为小数）",
+            "0.05",
+            ""
+          ],
+          [
+            "N",
+            "计息期数",
+            "2",
+            "年"
+          ],
+          [
+            "FV",
+            "未来值（第N期末的价值）",
+            "110.25",
+            "元"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-compound-b8",
+        "level": 1,
+        "text": "示例"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-compound-b9",
+        "paragraphs": [
+          "假设你将 100 元存入账户，年利率为 5%，按复利计算两年后的未来值。逐年过程如下："
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot-compound-b10",
+        "headers": [
+          "期数",
+          "期初值（元）",
+          "利息（元）",
+          "期末值（元）"
+        ],
+        "rows": [
+          [
+            "第1年",
+            "100",
+            "100 × 0.05 = 5",
+            "105"
+          ],
+          [
+            "第2年",
+            "105",
+            "105 × 0.05 = 5.25",
+            "110.25"
+          ]
+        ]
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-compound-b11",
+        "paragraphs": [
+          "两年后，你将获得 110.25 元。其中，本金 100 元，总利息为 10.25 元。如果按单利计算，两年总利息为 100 × 0.05 × 2 = 10 元，两年后总额为 110 元。复利比单利多出的 0.25 元，正是第一年利息 5 元在第二年产生的利息（5 × 0.05 = 0.25），这就是“利息上的利息”。",
+          "反向折现：如果你希望两年后拥有 110.25 元，在 5% 利率下，今天需要存入的现值为：110.25 / (1.05)^2 = 110.25 / 1.1025 = 100 元。这验证了现值与未来值的互逆关系，体现了将不同时间现金流换算到同一时点的思想。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-compound-b12",
+        "level": 1,
+        "text": "小实验"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-compound-b13",
+        "paragraphs": [
+          "将年利率提高到 10%，其他条件不变（本金 100 元，两年）。复利计算：第一年期末值 = 100 × 1.10 = 110 元；第二年：110 × 1.10 = 121 元。单利计算：100 × (1 + 2 × 0.10) = 120 元。差额为 121 - 120 = 1 元，这 1 元同样是利息的利息：第一年利息 10 元在第二年产生的利息（10 × 0.10 = 1 元）。对比 5% 利率下的差额 0.25 元，可见利率越高，复利效应越显著。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-compound-b14",
+        "level": 1,
+        "text": "小结"
+      },
+      {
+        "type": "summary",
+        "blockId": "slot-compound-b15",
+        "points": [
+          "复利公式：FV = PV × (1 + r)^N，指数 N 表示连续乘同一因子 N 次，不是乘以 N。",
+          "利息上的利息：前期利息在下一期作为本金继续计息，是复利与单利差额的来源。",
+          "单利只对本金计息，每期利息不滚入本金；差额随期数和利率增加而扩大。",
+          "折现是除法：PV = FV / (1 + r)^N，与终值计算互逆，用于将未来现金流换算到同一时点。",
+          "利率和期数单位必须一致，利率百分比需转换为小数计算；现值小于未来值的结论仅在正利率下成立。"
+        ]
+      }
+    ],
+    "questionBindings": [
+      {
+        "bindingId": "slot-compound-binding1",
+        "questionId": "slot-compound-q1",
+        "placement": "activity-end",
+        "required": true,
+        "order": 0
+      },
+      {
+        "bindingId": "slot-compound-binding2",
+        "questionId": "slot-compound-q2",
+        "placement": "activity-end",
+        "required": true,
+        "order": 1
+      }
+    ],
+    "completionRule": {
+      "type": "required-questions-correct"
+    }
+  },
+  "questions": [
+    {
+      "type": "single-choice",
+      "id": "slot-compound-q1",
+      "prompt": "假设你今天有 100 元，年利率为 20%，按复利计算，两年后的未来值是多少？",
+      "feedback": {
+        "correct": "正确！100 × (1.20)^2 = 100 × 1.44 = 144元。复利计算需要连续乘两次 (1+r)，指数2表示乘两次。",
+        "incorrect": "请检查你的计算。复利公式是 FV = PV × (1+r)^N，注意指数N表示连续乘N次，而不是乘以N。常见错误：未将利率百分比转换为小数、误用单利公式、或只计算了一期。"
+      },
+      "knowledgePointIds": [
+        "compound-fv-calc"
+      ],
+      "reviewable": true,
+      "choices": [
+        {
+          "id": "a",
+          "text": "144元"
+        },
+        {
+          "id": "b",
+          "text": "140元"
+        },
+        {
+          "id": "c",
+          "text": "120元"
+        },
+        {
+          "id": "d",
+          "text": "100元"
+        }
+      ],
+      "correctChoiceId": "a"
+    },
+    {
+      "type": "single-choice",
+      "id": "slot-compound-q2",
+      "prompt": "关于复利与单利的差额，以下哪项解释是正确的？",
+      "feedback": {
+        "correct": "正确！复利与单利的差额来源于利息的利息：复利下，每期利息会加入本金继续计息，而单利只对原始本金计息。",
+        "incorrect": "请复习复利与单利的区别。单利只对本金计息，每期利息不滚入本金；复利则利滚利。差额的大小取决于利率和期数。"
+      },
+      "knowledgePointIds": [
+        "compound-vs-simple-interest"
+      ],
+      "reviewable": true,
+      "choices": [
+        {
+          "id": "a",
+          "text": "复利是利息的利息，单利只对本金计息"
+        },
+        {
+          "id": "b",
+          "text": "复利计算更复杂，所以结果更大"
+        },
+        {
+          "id": "c",
+          "text": "单利是复利的一种特殊形式"
+        },
+        {
+          "id": "d",
+          "text": "复利只适用于长期投资"
+        }
+      ],
+      "correctChoiceId": "a"
+    }
+  ],
+  "coveredGoals": [
+    "掌握两年复利计算",
+    "理解利息上的利息",
+    "解释复利与单利差额来源",
+    "能把不同时间点的现金流换算到同一时点，计算单笔现金流现值和未来值，并解释两年复利与单利的差额来源。"
+  ],
+  "teachingSummary": "本活动承接Step 1的错误，明确引用了“207元”和“折现是将未来金额乘以(1+r)”两个误选项，结合系统反馈复习了利率百分比转小数和折现的除法本质。随后进入复利主题，以100元5%两年为例，通过逐年计算表展示复利过程（105→110.25），与单利结果110对比，得出差额0.25即利息的利息。反向折现验证了现值与未来值的互逆关系。小实验将利率改为10%，复利121元、单利120元，差额1元，说明利率越高复利效应越明显。检查点使用全新参数（100元20%两年）检测计算能力，并通过原因选择题理解差额来源。常见误区包括将指数当乘数、忽略利率转换、混淆单复利。",
+  "provenance": {
+    "jobId": "adapt-job-03d3d6e4db3246f0",
+    "inputHash": "ff9344d1994173a6a4fbd2d0da8be0a5f4601c3c9ae7a30f454bcd41725fc41b",
+    "strategy": "adaptive-injected-v1",
+    "generatedAt": "2026-10-08T13:56:17.297Z",
+    "validation": {
+      "gateVersion": "adaptive-activity-v1",
+      "structural": "passed",
+      "semantic": "not-run",
+      "checkedAt": "2026-10-08T13:56:17.297Z"
+    }
+  }
+}

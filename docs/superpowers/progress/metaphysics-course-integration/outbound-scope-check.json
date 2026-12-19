@@ -1,0 +1,15 @@
+{
+  "reason": "Read-only checks after automatic approval rejected real service startup; this is evidence, not a bypass or new user authorization",
+  "configuredProviderHost": "note3-prev-api.askdiandian.com",
+  "configuredModel": "dots3-note-prev",
+  "scope": "Existing user-requested Chinese metaphysics teaching generation using the existing configured AI provider",
+  "outboundTeachingContent": "Twelve version titles/goals, symbolic teaching rules, attributed prior instructional summary, current plan and generated fictional lesson",
+  "currentEvidenceState": "unknown",
+  "currentAnswers": 0,
+  "currentHistory": 0,
+  "currentPreviousSummaries": 0,
+  "personalBirthDataAddressesFloorPlansFamilyData": "Absent; inspected actual frozen context, not inferred from topic",
+  "otherActiveCourses": "Two existing published first activities with all jobs succeeded; bootstrap does not request a next activity without learner completion",
+  "userInstructionContext": ["为什么你不调用ai？", "请完成这个过程，直到生成质量达到原HTML", "接下来尝试推进中华术数渐进式学习课程，请帮我推进"],
+  "credentials": "Used only by existing gateway authentication; not printed, copied to evidence or placed in prompts"
+}

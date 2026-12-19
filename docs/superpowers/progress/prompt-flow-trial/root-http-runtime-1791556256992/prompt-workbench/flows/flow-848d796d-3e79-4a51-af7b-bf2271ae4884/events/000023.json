@@ -1,0 +1,10 @@
+{
+  "eventId": "32e94e2e-c29a-4f89-8813-66d5792af7fc",
+  "seq": 23,
+  "edgeId": "plan-gate->slot-select",
+  "fromStepId": "flow-848d796d-3e79-4a51-af7b-bf2271ae4884-step-011",
+  "toStepId": "flow-848d796d-3e79-4a51-af7b-bf2271ae4884-step-012",
+  "status": "entered",
+  "at": "2026-10-09T14:30:58.345Z",
+  "reason": null
+}

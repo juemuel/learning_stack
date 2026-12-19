@@ -1,0 +1,48 @@
+{
+  "sourceHead": "17c74e51234640799b26c274b186c045f066cf93",
+  "checks": {
+    "build": 0,
+    "red": "5 failed",
+    "green": "3 files, 76 passed",
+    "typecheck": 0,
+    "diffcheck": 0
+  },
+  "isolatedOutput": "D:/proj/learning_stack/docs/superpowers/progress/prompt-workbench-user-course/web-u1",
+  "source": [
+    {
+      "path": "src/web/components/PromptFlowRunPanel.tsx",
+      "sha256": "e38eb49420703e2e963e95952182f6bd6efea1d87c0bfda01fdf9c36ad020905"
+    },
+    {
+      "path": "src/web/styles.css",
+      "sha256": "c4b335e315459eebc38fd642caf49743476c0ea45e466a6420dc87320870236d"
+    },
+    {
+      "path": "tests/web/prompt-flow-run-panel.test.tsx",
+      "sha256": "4c9e0923bd690b83dcb5d35d0e200687cc2a80f4fea0794079865345f8124e40"
+    },
+    {
+      "path": "tests/web/PromptWorkbenchPage.test.tsx",
+      "sha256": "2ae8f5fe394d2127bd7d7fc4d8230a46ce6abc83faf3307d62fba99225dfe0b4"
+    },
+    {
+      "path": "tests/web/prompt-workbench-unified.test.tsx",
+      "sha256": "181b641d9425d74a51e317b8120245431afaa35d196dcfd31941df77a144f870"
+    }
+  ],
+  "status": "ALL SOURCE STOP",
+  "assets": [
+    {
+      "path": "index.html",
+      "sha256": "bb6c0f75ae6e0ae164f1986902398145e5d59d5f2a5a843a5c381d3c78aa7876"
+    },
+    {
+      "path": "assets/index-BkKfYWSZ.js",
+      "sha256": "8533a9fa73a7097e7982fe863ce805c96de1cb745ff655e20265800b75a7f2f5"
+    },
+    {
+      "path": "assets/index-D9mVp-Ak.css",
+      "sha256": "4cde7360895e7ef8baf48057eca1b19ca73635292584daa552228bda6c7643d8"
+    }
+  ]
+}

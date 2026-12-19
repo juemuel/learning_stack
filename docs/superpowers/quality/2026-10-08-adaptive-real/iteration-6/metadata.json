@@ -1,0 +1,8 @@
+{
+  "source": "real AIAdaptiveGenerator / HttpAIGateway; manual contract and outline inputs; simulated answers clearly labeled",
+  "model": "dots3-note-prev",
+  "timeoutMs": 180000,
+  "runtimeRoot": "C:\\Users\\juemuel\\AppData\\Local\\Temp\\adaptive-real-quality-msUAYn",
+  "base": "http://127.0.0.1:4427",
+  "createdAt": "2026-10-08T12:28:43.351Z"
+}

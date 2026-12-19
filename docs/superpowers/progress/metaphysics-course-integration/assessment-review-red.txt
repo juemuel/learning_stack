@@ -1,0 +1,337 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/adaptive/adaptive-store.test.ts (15 tests | 1 failed) 130ms
+   × v2 diagnostics preserve three separate immutable phase records and final-only normalization 3ms
+ ❯ tests/adaptive/adaptive-assessment-review.test.ts (21 tests | 18 failed) 918ms
+   × symbolic assessment uses draft/editor/final v2 and a compact frozen third request 66ms
+   × trigger and third target use original serialization despite await-time caller mutation (true) 44ms
+   × coverage alone can trigger symbolic review and object key order is irrelevant 42ms
+   × final fails closed for changed root extra field 42ms
+   × final fails closed for changed body 42ms
+   × final fails closed for changed binding 44ms
+   × final fails closed for changed identity 43ms
+   × final fails closed for changed coverage 44ms
+   × final fails closed for changed coverage order 42ms
+   × final fails closed for changed question ID 43ms
+   × final fails closed for changed question order 42ms
+   × final fails closed for changed question count 42ms
+   × final fails closed for changed missing questions 40ms
+   × final fails closed for changed missing summary 40ms
+   × final fails closed for changed missing activity 40ms
+   × third failure never falls back to editor: malformed 42ms
+   × third failure never falls back to editor: Error: third transport failed 42ms
+   × editor remains raw; normalization happens only after conserved final 42ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 19 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > symbolic assessment uses draft/editor/final v2 and a compact frozen third request
+AssertionError: expected { …(4) } to deeply equal { …(4) }
+
+- Expected
++ Received
+
+@@ -67,12 +67,12 @@
+          "correct": "依据分类规则",
+          "incorrect": "回看条件",
+        },
+        "id": "q2",
+        "knowledgePointIds": [],
+-       "prompt": "比较新组合的指定有向边，判断其关系",
++       "prompt": "按给定规则分类",
+        "reviewable": true,
+        "type": "short-answer",
+      },
+    ],
+-   "teachingSummary": "实际分类与关系检查摘要",
++   "teachingSummary": "Concept, terminology, example and derivation retained.",
+  }
+
+ ❯ tests/adaptive/adaptive-assessment-review.test.ts:39:51
+     37|   final.teachingSummary = "实际分类与关系检查摘要";
+     38|   const p = pipeline([edited, edited, final]);
+     39|   expect(await p.generator.generateActivity(ctx)).toEqual(final);
+       |                                                   ^
+     40|   expect(p.requests).toHaveLength(3);
+     41|   expect(p.captures.map(x => x.metadata?.phase)).toEqual(["draft", "ed…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/19]⎯
+
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > trigger and third target use original serialization despite await-time caller mutation (true)
+AssertionError: expected [ { …(2) }, { …(3) } ] to have a length of 3 but got 2
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ tests/adaptive/adaptive-assessment-review.test.ts:70:22
+     68|   });
+     69|   await p.generator.generateActivity(ctx);
+     70|   expect(p.requests).toHaveLength(initial ? 3 : 2);
+       |                      ^
+     71|   if (initial) expect(JSON.parse(p.requests[2]!.user)).toMatchObject({…
+     72| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/19]⎯
+
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > coverage alone can trigger symbolic review and object key order is irrelevant
+AssertionError: expected [ { …(2) }, { …(3) } ] to have a length of 3 but got 2
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ tests/adaptive/adaptive-assessment-review.test.ts:80:22
+     78|   const p = pipeline([edited, edited, final]);
+     79|   expect(await p.generator.generateActivity(ctx)).toEqual(edited);
+     80|   expect(p.requests).toHaveLength(3);
+       |                      ^
+     81| });
+     82|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/19]⎯
+
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > final fails closed for changed root extra field
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > final fails closed for changed body
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > final fails closed for changed binding
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > final fails closed for changed identity
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > final fails closed for changed coverage
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > final fails closed for changed coverage order
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > final fails closed for changed question ID
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > final fails closed for changed question order
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > final fails closed for changed question count
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > final fails closed for changed missing questions
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > final fails closed for changed missing summary
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > final fails closed for changed missing activity
+AssertionError: promise resolved "{ …(4) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "activity": {
++     "completionRule": {
++       "type": "required-questions-correct",
++     },
++     "contentBlocks": [
++       {
++         "blockId": "slot-0-body",
++         "paragraphs": [
++           "在新符号组合中分类并编码",
++         ],
++         "type": "prose",
++       },
++     ],
++     "id": "slot-0",
++     "kind": "reading",
++     "purpose": "在新符号组合中分类并编码",
++     "questionBindings": [
++       {
++         "bindingId": "b0",
++         "order": 0,
++         "placement": "activity-end",
++         "questionId": "q1",
++         "required": true,
++       },
++       {
++         "bindingId": "b1",
++         "order": 1,
++         "placement": "activity-end",
++         "questionId": "q2",
++         "required": true,
++       },
++     ],
++     "title": "Classify",
++   },
++   "coveredGoals": [
++     "first",
++     "second",
++   ],
++   "questions": [
++     {
++       "accepted": {
++         "normalize": "trim",
++         "values": [
++           "类别",
++         ],
++       },
++       "aiEnhanceFeedback": false,
++       "feedback": {
++         "correct": "依据分类规则",
++         "incorrect": "回看条件",
++       },
++       "id": "q1",
++       "knowledgePointIds": [],
++       "prompt": "按给定规则分类",
++       "reviewable": true,
++       "type": "short-answer",
++     },
++     {
++       "accepted": {
++         "normalize": "trim",
++         "values": [
++           "类别",
++         ],
++       },
++       "aiEnhanceFeedback": false,
++       "feedback": {
++         "correct": "依据分类规则",
++         "incorrect": "回看条件",
++       },
++       "id": "q2",
++       "knowledgePointIds": [],
++       "prompt": "按给定规则分类",
++       "reviewable": true,
++       "type": "short-answer",
++     },
++   ],
++   "teachingSummary": "Concept, terminology, example and derivation retained.",
+  }
+
+ ❯ tests/adaptive/adaptive-assessment-review.test.ts:102:50
+    100|   const final = structuredClone(edited); mutate(final);
+    101|   const p = pipeline([edited, edited, final]);
+    102|   await expect(p.generator.generateActivity(ctx)).rejects.toMatchObjec…
+       |                                                  ^
+    103|   expect(p.normalizations).toEqual([]);
+    104|   expect(p.captures).toHaveLength(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/19]⎯
+
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > third failure never falls back to editor: malformed
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > third failure never falls back to editor: Error: third transport failed
+AssertionError: promise resolved "{ …(4) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "activity": {
++     "completionRule": {
++       "type": "required-questions-correct",
++     },
++     "contentBlocks": [
++       {
++         "blockId": "slot-0-body",
++         "paragraphs": [
++           "在新符号组合中分类并编码",
++         ],
++         "type": "prose",
++       },
++     ],
++     "id": "slot-0",
++     "kind": "reading",
++     "purpose": "在新符号组合中分类并编码",
++     "questionBindings": [
++       {
++         "bindingId": "b0",
++         "order": 0,
++         "placement": "activity-end",
++         "questionId": "q1",
++         "required": true,
++       },
++       {
++         "bindingId": "b1",
++         "order": 1,
++         "placement": "activity-end",
++         "questionId": "q2",
++         "required": true,
++       },
++     ],
++     "title": "Classify",
++   },
++   "coveredGoals": [
++     "在新符号组合中分类并编码",
++   ],
++   "questions": [
++     {
++       "accepted": {
++         "normalize": "trim",
++         "values": [
++           "类别",
++         ],
++       },
++       "aiEnhanceFeedback": false,
++       "feedback": {
++         "correct": "依据分类规则",
++         "incorrect": "回看条件",
++       },
++       "id": "q1",
++       "knowledgePointIds": [],
++       "prompt": "按给定规则分类",
++       "reviewable": true,
++       "type": "short-answer",
++     },
++     {
++       "accepted": {
++         "normalize": "trim",
++         "values": [
++           "类别",
++         ],
++       },
++       "aiEnhanceFeedback": false,
++       "feedback": {
++         "correct": "依据分类规则",
++         "incorrect": "回看条件",
++       },
++       "id": "q2",
++       "knowledgePointIds": [],
++       "prompt": "按给定规则分类",
++       "reviewable": true,
++       "type": "short-answer",
++     },
++   ],
++   "teachingSummary": "Concept, terminology, example and derivation retained.",
+  }
+
+ ❯ tests/adaptive/adaptive-assessment-review.test.ts:110:50
+    108|   const { ctx, edited } = await fixture();
+    109|   const p = pipeline([edited, edited, failure]);
+    110|   await expect(p.generator.generateActivity(ctx)).rejects.toThrow();
+       |                                                  ^
+    111|   expect(p.requests).toHaveLength(3);
+    112| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/19]⎯
+
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > editor remains raw; normalization happens only after conserved final
+AssertionError: expected [ { …(2) }, { …(3) } ] to have a length of 3 but got 2
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ tests/adaptive/adaptive-assessment-review.test.ts:119:22
+    117|   const p = pipeline([edited, edited, edited]);
+    118|   const result = await p.generator.generateActivity(ctx);
+    119|   expect(p.requests).toHaveLength(3);
+       |                      ^
+    120|   expect(JSON.parse(p.requests[2]!.user).edited.questions[0]).not.toHa…
+    121|   expect(result.questions[0]).toHaveProperty("aiEnhanceFeedback", fals…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/19]⎯
+
+ FAIL  tests/adaptive/adaptive-store.test.ts > v2 diagnostics preserve three separate immutable phase records and final-only normalization
+Error: invalid diagnostic metadata
+ ❯ AdaptiveStore.captureRaw src/modules/adaptive/adaptive-store.ts:266:190
+
+ ❯ tests/adaptive/adaptive-store.test.ts:122:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/19]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  19 failed | 17 passed (36)
+   Start at  04:52:43
+   Duration  1.64s (transform 151ms, setup 0ms, import 338ms, tests 1.05s, environment 0ms)
+

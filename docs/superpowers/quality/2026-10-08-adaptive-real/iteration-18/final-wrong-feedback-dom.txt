@@ -1,0 +1,169 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - paragraph: Learning Studio
+  - navigation "工作区切换":
+    - link "学习":
+      - /url: /learn/courses
+    - link "制作":
+      - /url: /author/courses
+- navigation "工作区导航":
+  - paragraph: 学习
+  - link "课程":
+    - /url: /learn/courses
+  - paragraph: 制作
+  - link "课程库":
+    - /url: /author/courses
+  - link "用 AI 创建课程":
+    - /url: /author/syllabus/new
+- main:
+  - link "← 返回课程总览":
+    - /url: /learn/courses/c7c5b76a5291691f3
+  - heading "v2 · 学习中" [level=1]
+  - paragraph: 进度：1/2 个活动已完成
+  - navigation:
+    - list "学习步骤":
+      - button "✓ Step 1：货币时间价值"
+      - generic: 当前 · Step 2：复利
+  - heading "Step 1：货币时间价值 slot0 · 已完成 展开回看" [level=2]:
+    - text: Step 1：货币时间价值
+    - generic: slot0 · 已完成
+    - button "展开回看"
+  - heading "Step 2：复利 slot1" [level=2]
+  - paragraph: 承接Step 1逐年余额；100元5%两年105到110.25；单利110对比；利息上的利息0.25；指数含义；另用新参数进行迁移，不提前解答迁移检查点；第三期小实验逐期展开
+  - paragraph: 在进入复利学习前，我们先回顾上一步的两个关键点。你曾选择折现选项A（错误）然后修正为B（正确），这说明你理解了折现的核心是货币的时间价值：今天的钱可以投资增值，所以未来需要更多的钱才能等价。在计算题中，你最初选择了515元（未折现），后来修正为500元，掌握了PV = FV / (1 + r)。现在，我们将把这些概念扩展到多个期间，学习复利效应。
+  - heading "概念讲解" [level=4]
+  - paragraph: 在相同的风险且可兑现的前提下，我们比较不同计息方式的效果。复利（compound interest）是指每个计息期的利息不仅来自本金，还来自之前累积的利息，即“利滚利”。与之相对，单利（simple interest）只对原始本金计息，前期利息不再产生利息。
+  - paragraph: 复利的计算公式为：
+  - region "教学公式":
+    - math "FV = PV \\times (1 + r)^N":
+      - generic: FV
+      - generic: =
+      - generic: PV
+      - generic: ×
+      - generic: (
+      - generic: "1"
+      - generic: +
+      - generic: r
+      - generic: )
+      - generic: "N"
+  - paragraph: 其中 N 为计息期数。公式中的指数表示将 (1 + r) 连续乘 N 次，而不是乘以 N。
+  - region "教学表格":
+    - table:
+      - rowgroup:
+        - row "符号 含义 本例值 单位":
+          - columnheader "符号"
+          - columnheader "含义"
+          - columnheader "本例值"
+          - columnheader "单位"
+      - rowgroup:
+        - row "PV 本金（现值） 100 元":
+          - cell "PV"
+          - cell "本金（现值）"
+          - cell "100"
+          - cell "元"
+        - row "r 年利率 5%（0.05） 无单位":
+          - cell "r"
+          - cell "年利率"
+          - cell "5%（0.05）"
+          - cell "无单位"
+        - row "N 计息期数 2 年":
+          - cell "N"
+          - cell "计息期数"
+          - cell "2"
+          - cell "年"
+  - heading "示例" [level=4]
+  - paragraph: 以本金100元、年利率5%、投资2年为例，我们逐年计算余额。
+  - region "教学表格":
+    - table:
+      - rowgroup:
+        - row "年份 期初余额 利息（复利） 期末余额（复利） 期末余额（单利）":
+          - columnheader "年份"
+          - columnheader "期初余额"
+          - columnheader "利息（复利）"
+          - columnheader "期末余额（复利）"
+          - columnheader "期末余额（单利）"
+      - rowgroup:
+        - row "0 100 — 100 100":
+          - cell "0"
+          - cell "100"
+          - cell "—"
+          - cell "100"
+          - cell "100"
+        - row "1 100 5 105 105":
+          - cell "1"
+          - cell "100"
+          - cell "5"
+          - cell "105"
+          - cell "105"
+        - row "2 105 5.25 110.25 110":
+          - cell "2"
+          - cell "105"
+          - cell "5.25"
+          - cell "110.25"
+          - cell "110"
+  - note: 注意：复利第二年的利息为5.25元，比单利的5元多出0.25元。这0.25元正是第一年利息5元在第二年产生的利息（5 × 5% = 0.25），即“利息上的利息”。
+  - heading "小实验" [level=4]
+  - paragraph: 现在将年利率从5%提高到6%，本金保持100元，投资期延长到3年。下表展示了逐期计算过程：
+  - region "教学表格":
+    - table:
+      - rowgroup:
+        - row "年份 期初余额 利息 期末余额":
+          - columnheader "年份"
+          - columnheader "期初余额"
+          - columnheader "利息"
+          - columnheader "期末余额"
+      - rowgroup:
+        - row "0 100 — 100":
+          - cell "0"
+          - cell "100"
+          - cell "—"
+          - cell "100"
+        - row "1 100 6 106":
+          - cell "1"
+          - cell "100"
+          - cell "6"
+          - cell "106"
+        - row "2 106 6.36 112.36":
+          - cell "2"
+          - cell "106"
+          - cell "6.36"
+          - cell "112.36"
+        - row "3 112.36 6.7416 119.1016":
+          - cell "3"
+          - cell "112.36"
+          - cell "6.7416"
+          - cell "119.1016"
+  - paragraph: 若用单利计算，三年后为100 + 100 × 0.06 × 3 = 118元，与复利119.1016元的差额为1.1016元。随着期数增加，复利与单利的差距会进一步扩大，这是因为利息上的利息会不断累积。
+  - heading "小结" [level=4]
+  - list:
+    - listitem: 复利公式 FV = PV × (1 + r)^N，指数表示连续乘因子
+    - listitem: 单利公式 FV = PV + PV × r × N，利息始终基于原始本金
+    - listitem: 两年复利与单利的差额来自利息上的利息
+    - listitem: 利率越高、期数越长，复利效应越显著
+  - complementary "活动检查点":
+    - heading "检查点" [level=3]
+    - paragraph: 完成本活动要求的作答后继续。
+    - paragraph:
+      - strong: 如果年利率为 4%，本金为 200 元，那么两年后的未来值是多少？
+    - radio "216.32"
+    - text: "216.32"
+    - radio "216" [checked]
+    - text: "216"
+    - radio "208"
+    - text: "208"
+    - radio "224.97"
+    - text: "224.97"
+    - button "提交答案"
+    - status: ✗ 请再计算一遍。复利下，第二年的利息基于第一年结束时的余额，因此需要乘以 (1 + r) 两次。注意单利结果是 216 元，不要混淆。
+    - paragraph:
+      - strong: 关于复利与单利差额的来源，以下说法正确的是？
+    - radio "复利下，第二年的利息是基于第一年结束时的余额（包括第一年利息）计算的，而单利下利息始终基于原始本金。"
+    - text: 复利下，第二年的利息是基于第一年结束时的余额（包括第一年利息）计算的，而单利下利息始终基于原始本金。
+    - radio "复利下，利息始终基于原始本金计算，而单利下利息基于累计余额。"
+    - text: 复利下，利息始终基于原始本金计算，而单利下利息基于累计余额。
+    - radio "复利与单利的差额完全由通货膨胀引起。"
+    - text: 复利与单利的差额完全由通货膨胀引起。
+    - radio "复利下，每年的利息金额相同，而单利下利息逐年增加。"
+    - text: 复利下，每年的利息金额相同，而单利下利息逐年增加。
+    - button "提交答案"

@@ -1,0 +1,24 @@
+[
+  {
+    "profile": "accepted",
+    "changed": [
+      "activity-draft.system.guidance",
+      "activity-editor.system.guidance",
+      "activity-assessment.system.01.guidance"
+    ],
+    "protectedSchemasUnchanged": true,
+    "requestLayoutUnchanged": true,
+    "idempotent": true
+  },
+  {
+    "profile": "development",
+    "changed": [
+      "activity-draft.system.guidance",
+      "activity-editor.system.guidance",
+      "activity-assessment.system.01.guidance"
+    ],
+    "protectedSchemasUnchanged": true,
+    "requestLayoutUnchanged": true,
+    "idempotent": true
+  }
+]

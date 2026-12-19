@@ -1,0 +1,85 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - paragraph: Learning Studio
+  - navigation "工作区切换":
+    - link "学习":
+      - /url: /learn/courses
+    - link "制作":
+      - /url: /author/courses
+- navigation "工作区导航":
+  - paragraph: 学习
+  - link "课程":
+    - /url: /learn/courses
+  - paragraph: 制作
+  - link "课程库":
+    - /url: /author/courses
+  - link "用 AI 创建课程":
+    - /url: /author/syllabus/new
+  - link "AI 提示词":
+    - /url: /author/prompts
+- main:
+  - link "← 返回课程列表":
+    - /url: /learn/courses
+  - heading "CFA Level I 渐进式学习课程" [level=1]
+  - paragraph:
+    - generic: 共 10 个版本 · 已完成 1 个 · 已生成 1 个
+  - region "版本路线":
+    - heading "版本路线" [level=2]
+    - group "版本记录筛选":
+      - button "已完成"
+      - button "全部" [active] [pressed]
+    - paragraph: 版本按顺序解锁；逐 Activity 学习在进入版本后生成当前活动，完成检查点后携带作答信息生成下一步。
+    - list:
+      - generic: v1
+      - link "Ethics：准则识别与案例判断":
+        - /url: /learn/courses/cfa--level-1/versions/v1/details
+      - generic: 已完成
+      - generic: v2
+      - link "Quantitative Methods：TVM、收益率、统计描述":
+        - /url: /learn/courses/cfa--level-1/versions/v2
+      - generic: 已生成 · 可学习
+      - generic: v3
+      - generic: Financial Statement Analysis：三表与比率
+      - generic: 完成 v2 后解锁
+      - generic: v4
+      - generic: Economics：微观、宏观、国际经济
+      - generic: 完成 v3 后解锁
+      - generic: v5
+      - generic: Corporate Issuers：企业财务与治理
+      - generic: 完成 v4 后解锁
+      - generic: v6
+      - generic: Equity Investments：市场、行业与估值
+      - generic: 完成 v5 后解锁
+      - generic: v7
+      - generic: Fixed Income：债券定价与风险
+      - generic: 完成 v6 后解锁
+      - generic: v8
+      - generic: Derivatives：基础合约与风险管理
+      - generic: 完成 v7 后解锁
+      - generic: v9
+      - generic: Alternative Investments：另类资产
+      - generic: 完成 v8 后解锁
+      - generic: v10
+      - generic: Portfolio Management：组合与风险
+      - generic: 完成 v9 后解锁
+  - region "原 HTML 学习与总结":
+    - heading "原 HTML 学习与总结" [level=2]
+    - paragraph:
+      - link "打开旧版进度页：CFA Level I 渐进式学习课程 · 学习进度":
+        - /url: /learn/courses/cfa--level-1/legacy/UVLi5ZLKWWvyo72gWZ921f
+    - list:
+      - generic: v1
+      - generic: Ethics：准则识别与案例判断
+      - generic: 待复习
+      - link "打开旧版学习页：CFA Level I 渐进式学习课程 · v1 Ethics：准则识别与案例判断 学习页":
+        - /url: /learn/courses/cfa--level-1/legacy/1SQ8FTAPr2czydnMqC4RYF
+      - link "打开旧版总结页：CFA Level I 渐进式学习课程 · v1 Ethics：准则识别与案例判断 总结页":
+        - /url: /learn/courses/cfa--level-1/legacy/Abd1fWMdh7Fbd9_i2ENn6p
+      - generic: v2
+      - generic: Quantitative Methods：TVM、收益率、统计描述
+      - generic: 学习中
+      - link "打开旧版学习页：CFA Level I 渐进式学习课程 · v2 Quantitative Methods：TVM、收益率、统计描述 学习页":
+        - /url: /learn/courses/cfa--level-1/legacy/00Z2F_PRqEy8fm7pzZV790
+  - button "另有 8 个版本尚未生成课程页面"
+  - paragraph: 旧版 HTML 以只读沙箱 iframe 打开；Slice 1 不记录学习进度或答题数据。

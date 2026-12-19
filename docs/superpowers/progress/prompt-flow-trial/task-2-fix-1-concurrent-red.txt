@@ -1,0 +1,28 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/web/PromptWorkbenchPage.test.tsx (27 tests | 1 failed | 26 skipped) 271ms
+   × review R1: concurrent independent POST completions preserve both identities and the latest mode 270ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/web/PromptWorkbenchPage.test.tsx > review R1: concurrent independent POST completions preserve both identities and the latest mode
+AssertionError: expected null to be 'trial-1' // Object.is equality
+
+- Expected:
+"trial-1"
+
++ Received:
+null
+
+ ❯ tests/web/PromptWorkbenchPage.test.tsx:255:33
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 26 skipped (27)
+   Start at  23:07:26
+   Duration  2.12s (transform 193ms, setup 0ms, import 651ms, tests 271ms, environment 1.05s)
+

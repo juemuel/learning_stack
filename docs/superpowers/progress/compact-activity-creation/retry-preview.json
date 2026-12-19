@@ -1,0 +1,1461 @@
+{
+  "flowKind": "adaptive-activity",
+  "startNodeId": "activity-plan",
+  "promptHash": "19ced2b1c2455cf5a933eda4e1bb8b10f75deee1856ff580a01786556915feb4",
+  "transferHash": "dbd522033ecf9c66779d796f54d5bb9aaa66f1a1ff4a38c89601d7fa0d817c10",
+  "contextSource": "custom",
+  "steps": [
+    {
+      "templateStepId": "ai:course-contract",
+      "kind": "ai",
+      "nodeId": "course-contract",
+      "operationId": null,
+      "label": "course-contract",
+      "readonly": true,
+      "inputDescription": "冻结生产上下文与同一 compiler 的 request",
+      "outputDescription": "provider 原始原文"
+    },
+    {
+      "templateStepId": "decode:course-contract",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "decode:course-contract",
+      "label": "decode:course-contract",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "contract-materialize-and-gate",
+      "kind": "gate",
+      "nodeId": null,
+      "operationId": "contract-materialize-and-gate",
+      "label": "contract-materialize-and-gate",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "outline-input-transfer",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "outline-input-transfer",
+      "label": "outline-input-transfer",
+      "readonly": false,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "ai:course-outline",
+      "kind": "ai",
+      "nodeId": "course-outline",
+      "operationId": null,
+      "label": "course-outline",
+      "readonly": true,
+      "inputDescription": "冻结生产上下文与同一 compiler 的 request",
+      "outputDescription": "provider 原始原文"
+    },
+    {
+      "templateStepId": "decode:course-outline",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "decode:course-outline",
+      "label": "decode:course-outline",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "outline-check",
+      "kind": "gate",
+      "nodeId": null,
+      "operationId": "outline-check",
+      "label": "outline-check",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "version-select",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "version-select",
+      "label": "version-select",
+      "readonly": false,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "plan-context-transfer",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "plan-context-transfer",
+      "label": "plan-context-transfer",
+      "readonly": false,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "ai:activity-plan",
+      "kind": "ai",
+      "nodeId": "activity-plan",
+      "operationId": null,
+      "label": "activity-plan",
+      "readonly": true,
+      "inputDescription": "冻结生产上下文与同一 compiler 的 request",
+      "outputDescription": "provider 原始原文"
+    },
+    {
+      "templateStepId": "decode:activity-plan",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "decode:activity-plan",
+      "label": "decode:activity-plan",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "plan-gate",
+      "kind": "gate",
+      "nodeId": null,
+      "operationId": "plan-gate",
+      "label": "plan-gate",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "slot-select",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "slot-select",
+      "label": "slot-select",
+      "readonly": false,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "activity-context-transfer",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "activity-context-transfer",
+      "label": "activity-context-transfer",
+      "readonly": false,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "ai:activity-draft",
+      "kind": "ai",
+      "nodeId": "activity-draft",
+      "operationId": null,
+      "label": "activity-draft",
+      "readonly": true,
+      "inputDescription": "冻结生产上下文与同一 compiler 的 request",
+      "outputDescription": "provider 原始原文"
+    },
+    {
+      "templateStepId": "decode:activity-draft",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "decode:activity-draft",
+      "label": "decode:activity-draft",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "draft-diagnostics",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "draft-diagnostics",
+      "label": "draft-diagnostics",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "ai:activity-editor",
+      "kind": "ai",
+      "nodeId": "activity-editor",
+      "operationId": null,
+      "label": "activity-editor",
+      "readonly": true,
+      "inputDescription": "冻结生产上下文与同一 compiler 的 request",
+      "outputDescription": "provider 原始原文"
+    },
+    {
+      "templateStepId": "decode:activity-editor",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "decode:activity-editor",
+      "label": "decode:activity-editor",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "assessment-condition",
+      "kind": "condition",
+      "nodeId": null,
+      "operationId": "assessment-condition",
+      "label": "assessment-condition",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "ai:activity-assessment",
+      "kind": "ai",
+      "nodeId": "activity-assessment",
+      "operationId": null,
+      "label": "activity-assessment",
+      "readonly": true,
+      "inputDescription": "冻结生产上下文与同一 compiler 的 request",
+      "outputDescription": "provider 原始原文"
+    },
+    {
+      "templateStepId": "decode:activity-assessment",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "decode:activity-assessment",
+      "label": "decode:activity-assessment",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "assessment-conservation",
+      "kind": "gate",
+      "nodeId": null,
+      "operationId": "assessment-conservation",
+      "label": "assessment-conservation",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "activity-normalize",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "activity-normalize",
+      "label": "activity-normalize",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "activity-final-gate",
+      "kind": "gate",
+      "nodeId": null,
+      "operationId": "activity-final-gate",
+      "label": "activity-final-gate",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    }
+  ],
+  "edges": [
+    {
+      "edgeId": "ai:course-contract->decode:course-contract",
+      "fromTemplateStepId": "ai:course-contract",
+      "toTemplateStepId": "decode:course-contract"
+    },
+    {
+      "edgeId": "decode:course-contract->contract-materialize-and-gate",
+      "fromTemplateStepId": "decode:course-contract",
+      "toTemplateStepId": "contract-materialize-and-gate"
+    },
+    {
+      "edgeId": "contract-materialize-and-gate->outline-input-transfer",
+      "fromTemplateStepId": "contract-materialize-and-gate",
+      "toTemplateStepId": "outline-input-transfer"
+    },
+    {
+      "edgeId": "outline-input-transfer->ai:course-outline",
+      "fromTemplateStepId": "outline-input-transfer",
+      "toTemplateStepId": "ai:course-outline"
+    },
+    {
+      "edgeId": "ai:course-outline->decode:course-outline",
+      "fromTemplateStepId": "ai:course-outline",
+      "toTemplateStepId": "decode:course-outline"
+    },
+    {
+      "edgeId": "decode:course-outline->outline-check",
+      "fromTemplateStepId": "decode:course-outline",
+      "toTemplateStepId": "outline-check"
+    },
+    {
+      "edgeId": "outline-check->version-select",
+      "fromTemplateStepId": "outline-check",
+      "toTemplateStepId": "version-select"
+    },
+    {
+      "edgeId": "version-select->plan-context-transfer",
+      "fromTemplateStepId": "version-select",
+      "toTemplateStepId": "plan-context-transfer"
+    },
+    {
+      "edgeId": "plan-context-transfer->ai:activity-plan",
+      "fromTemplateStepId": "plan-context-transfer",
+      "toTemplateStepId": "ai:activity-plan"
+    },
+    {
+      "edgeId": "ai:activity-plan->decode:activity-plan",
+      "fromTemplateStepId": "ai:activity-plan",
+      "toTemplateStepId": "decode:activity-plan"
+    },
+    {
+      "edgeId": "decode:activity-plan->plan-gate",
+      "fromTemplateStepId": "decode:activity-plan",
+      "toTemplateStepId": "plan-gate"
+    },
+    {
+      "edgeId": "plan-gate->slot-select",
+      "fromTemplateStepId": "plan-gate",
+      "toTemplateStepId": "slot-select"
+    },
+    {
+      "edgeId": "slot-select->activity-context-transfer",
+      "fromTemplateStepId": "slot-select",
+      "toTemplateStepId": "activity-context-transfer"
+    },
+    {
+      "edgeId": "activity-context-transfer->ai:activity-draft",
+      "fromTemplateStepId": "activity-context-transfer",
+      "toTemplateStepId": "ai:activity-draft"
+    },
+    {
+      "edgeId": "ai:activity-draft->decode:activity-draft",
+      "fromTemplateStepId": "ai:activity-draft",
+      "toTemplateStepId": "decode:activity-draft"
+    },
+    {
+      "edgeId": "decode:activity-draft->draft-diagnostics",
+      "fromTemplateStepId": "decode:activity-draft",
+      "toTemplateStepId": "draft-diagnostics"
+    },
+    {
+      "edgeId": "draft-diagnostics->ai:activity-editor",
+      "fromTemplateStepId": "draft-diagnostics",
+      "toTemplateStepId": "ai:activity-editor"
+    },
+    {
+      "edgeId": "ai:activity-editor->decode:activity-editor",
+      "fromTemplateStepId": "ai:activity-editor",
+      "toTemplateStepId": "decode:activity-editor"
+    },
+    {
+      "edgeId": "decode:activity-editor->assessment-condition",
+      "fromTemplateStepId": "decode:activity-editor",
+      "toTemplateStepId": "assessment-condition"
+    },
+    {
+      "edgeId": "assessment-condition->ai:activity-assessment",
+      "fromTemplateStepId": "assessment-condition",
+      "toTemplateStepId": "ai:activity-assessment"
+    },
+    {
+      "edgeId": "ai:activity-assessment->decode:activity-assessment",
+      "fromTemplateStepId": "ai:activity-assessment",
+      "toTemplateStepId": "decode:activity-assessment"
+    },
+    {
+      "edgeId": "decode:activity-assessment->assessment-conservation",
+      "fromTemplateStepId": "decode:activity-assessment",
+      "toTemplateStepId": "assessment-conservation"
+    },
+    {
+      "edgeId": "assessment-conservation->activity-normalize",
+      "fromTemplateStepId": "assessment-conservation",
+      "toTemplateStepId": "activity-normalize"
+    },
+    {
+      "edgeId": "activity-normalize->activity-final-gate",
+      "fromTemplateStepId": "activity-normalize",
+      "toTemplateStepId": "activity-final-gate"
+    }
+  ],
+  "maxAICalls": 4,
+  "minAICalls": 3,
+  "versionCount": 1,
+  "slotCount": null,
+  "selections": {
+    "version": {
+      "requested": {
+        "kind": "index",
+        "value": 0
+      },
+      "id": "v1",
+      "index": 0,
+      "total": 1,
+      "source": "custom-seed"
+    },
+    "slot": {
+      "requested": {
+        "kind": "index",
+        "value": 0
+      },
+      "id": null,
+      "index": null,
+      "total": null,
+      "source": "custom-seed"
+    },
+    "continuationMode": "first-slot-only"
+  },
+  "startContext": {
+    "identity": {
+      "courseId": "flow-trial",
+      "syllabusRevisionId": "syl-flowtrial",
+      "blueprintId": "v1",
+      "learnerId": "default"
+    },
+    "contractRevisionId": "ctr-flowtrial",
+    "learningDesign": {
+      "courseMode": "classics-study",
+      "learnerLevel": "absolute-beginner",
+      "competencyGoal": "能够独立解读《周易》基本卦象符号，理解卦爻辞核心含义，并能运用基础原理进行简单分析",
+      "competencyVerbs": [
+        "解读",
+        "理解",
+        "运用"
+      ],
+      "progression": [
+        {
+          "stage": "基础符号系统",
+          "purpose": "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+          "expectedEvidence": [
+            "能够默写八卦卦名与基本卦象",
+            "能够识别并解释阴阳爻的含义",
+            "能够描述爻位的基本规则"
+          ]
+        },
+        {
+          "stage": "卦象结构入门",
+          "purpose": "理解六十四卦的构成逻辑与基本分类",
+          "expectedEvidence": [
+            "能够说明卦序的基本编排原则",
+            "能够识别上下卦的组合关系",
+            "能够描述卦变的基本概念"
+          ]
+        },
+        {
+          "stage": "卦爻辞解读",
+          "purpose": "建立卦象符号与卦爻辞文本之间的对应解读能力",
+          "expectedEvidence": [
+            "能够为指定卦象匹配对应的卦辞与爻辞",
+            "能够解释卦爻辞中的核心意象",
+            "能够完成卦象到文意的初步转换"
+          ]
+        },
+        {
+          "stage": "核心思想与应用",
+          "purpose": "理解《周易》的核心哲学思想并进行基础应用",
+          "expectedEvidence": [
+            "能够阐述《周易》的基本宇宙观",
+            "能够运用卦象原理分析简单现实情境",
+            "能够说明《周易》与现代生活的关联点"
+          ]
+        }
+      ],
+      "learningUnit": {
+        "label": "周易基础单元",
+        "rationale": "作为零基础入门课程，以《周易》核心符号系统为首要学习内容，确保学习者先建立基本语言认知，再逐步深入文本与思想层面",
+        "expectedScope": "涵盖阴阳观念、八卦体系、爻位规则、卦序逻辑、卦爻辞基础解读及核心哲学思想"
+      },
+      "assessment": {
+        "purpose": "检验学习者对《周易》符号系统、卦象解读及基础原理的掌握程度",
+        "formats": [
+          "single-choice",
+          "multiple-choice",
+          "short-answer"
+        ],
+        "relationshipPattern": "阶段递进式评估",
+        "feedbackMode": "即时反馈"
+      },
+      "contentPolicy": {
+        "requiredSections": [
+          "引入",
+          "讲解",
+          "示范",
+          "练习",
+          "小结"
+        ],
+        "optionalSections": [
+          "拓展阅读",
+          "历史背景",
+          "现代应用案例"
+        ],
+        "excludedSections": [],
+        "loadRules": [
+          {
+            "metric": "单次课程新概念数量",
+            "target": "3-5个",
+            "maximum": 7,
+            "unit": "个"
+          },
+          {
+            "metric": "单次课程卦象数量",
+            "target": "2-4卦",
+            "maximum": 6,
+            "unit": "卦"
+          },
+          {
+            "metric": "单次课程练习题量",
+            "target": "5-8题",
+            "maximum": 12,
+            "unit": "题"
+          }
+        ]
+      },
+      "grounding": {
+        "userSources": [],
+        "authorityBoundary": "以通行本《周易》为基准，参考主流学术解读",
+        "freshnessRequirement": "无特殊时效性要求"
+      },
+      "interactionPolicy": {
+        "pacing": "循序渐进式",
+        "attemptBeforeFeedback": true,
+        "progressionRule": "掌握前一阶段核心概念后方可进入下一阶段"
+      },
+      "masteryPolicy": {
+        "completionEvidence": [
+          "完成所有阶段练习",
+          "通过各阶段评估",
+          "完成所有课程任务"
+        ],
+        "masteryEvidence": [
+          "能够独立解读指定卦象",
+          "能够默写核心概念",
+          "能够完成基础应用分析"
+        ],
+        "reviewTrigger": "进入新阶段前对前一阶段核心概念进行回顾",
+        "promotionRule": "通过阶段评估且完成复习任务后方可晋升"
+      }
+    },
+    "teachingNorms": {
+      "languageStyle": "使用现代汉语通俗讲解，适当引用古文原文，保持严谨但不失亲切的叙述风格。",
+      "learningDesign": {
+        "courseMode": "classics-study",
+        "learnerLevel": "absolute-beginner",
+        "competencyGoal": "能够独立解读《周易》基本卦象符号，理解卦爻辞核心含义，并能运用基础原理进行简单分析",
+        "competencyVerbs": [
+          "解读",
+          "理解",
+          "运用"
+        ],
+        "progression": [
+          {
+            "stage": "基础符号系统",
+            "purpose": "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+            "expectedEvidence": [
+              "能够默写八卦卦名与基本卦象",
+              "能够识别并解释阴阳爻的含义",
+              "能够描述爻位的基本规则"
+            ]
+          },
+          {
+            "stage": "卦象结构入门",
+            "purpose": "理解六十四卦的构成逻辑与基本分类",
+            "expectedEvidence": [
+              "能够说明卦序的基本编排原则",
+              "能够识别上下卦的组合关系",
+              "能够描述卦变的基本概念"
+            ]
+          },
+          {
+            "stage": "卦爻辞解读",
+            "purpose": "建立卦象符号与卦爻辞文本之间的对应解读能力",
+            "expectedEvidence": [
+              "能够为指定卦象匹配对应的卦辞与爻辞",
+              "能够解释卦爻辞中的核心意象",
+              "能够完成卦象到文意的初步转换"
+            ]
+          },
+          {
+            "stage": "核心思想与应用",
+            "purpose": "理解《周易》的核心哲学思想并进行基础应用",
+            "expectedEvidence": [
+              "能够阐述《周易》的基本宇宙观",
+              "能够运用卦象原理分析简单现实情境",
+              "能够说明《周易》与现代生活的关联点"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "周易基础单元",
+          "rationale": "作为零基础入门课程，以《周易》核心符号系统为首要学习内容，确保学习者先建立基本语言认知，再逐步深入文本与思想层面",
+          "expectedScope": "涵盖阴阳观念、八卦体系、爻位规则、卦序逻辑、卦爻辞基础解读及核心哲学思想"
+        },
+        "assessment": {
+          "purpose": "检验学习者对《周易》符号系统、卦象解读及基础原理的掌握程度",
+          "formats": [
+            "single-choice",
+            "multiple-choice",
+            "short-answer"
+          ],
+          "relationshipPattern": "阶段递进式评估",
+          "feedbackMode": "即时反馈"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "引入",
+            "讲解",
+            "示范",
+            "练习",
+            "小结"
+          ],
+          "optionalSections": [
+            "拓展阅读",
+            "历史背景",
+            "现代应用案例"
+          ],
+          "excludedSections": [],
+          "loadRules": [
+            {
+              "metric": "单次课程新概念数量",
+              "target": "3-5个",
+              "maximum": 7,
+              "unit": "个"
+            },
+            {
+              "metric": "单次课程卦象数量",
+              "target": "2-4卦",
+              "maximum": 6,
+              "unit": "卦"
+            },
+            {
+              "metric": "单次课程练习题量",
+              "target": "5-8题",
+              "maximum": 12,
+              "unit": "题"
+            }
+          ]
+        },
+        "grounding": {
+          "userSources": [],
+          "authorityBoundary": "以通行本《周易》为基准，参考主流学术解读",
+          "freshnessRequirement": "无特殊时效性要求"
+        },
+        "interactionPolicy": {
+          "pacing": "循序渐进式",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "掌握前一阶段核心概念后方可进入下一阶段"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "完成所有阶段练习",
+            "通过各阶段评估",
+            "完成所有课程任务"
+          ],
+          "masteryEvidence": [
+            "能够独立解读指定卦象",
+            "能够默写核心概念",
+            "能够完成基础应用分析"
+          ],
+          "reviewTrigger": "进入新阶段前对前一阶段核心概念进行回顾",
+          "promotionRule": "通过阶段评估且完成复习任务后方可晋升"
+        }
+      },
+      "interactionRules": [
+        "学习节奏循序渐进，按阶段依次推进",
+        "鼓励先尝试后查看反馈",
+        "必须掌握前一阶段核心概念后方可进入下一阶段"
+      ],
+      "requiredContentSections": [
+        "引入",
+        "讲解",
+        "示范",
+        "练习",
+        "小结"
+      ]
+    },
+    "blueprint": {
+      "id": "v1",
+      "title": "基础符号系统：阴阳、八卦与爻位",
+      "introduction": "本版本聚焦《周易》的最基础语言单位，帮助零基础学习者建立对阴阳观念、八卦卦名与卦象、爻的阴阳属性及爻位规则的初步认知。",
+      "learningGoal": "能够默写八卦卦名与基本卦象，识别并解释阴阳爻的含义，描述爻位的基本规则。",
+      "scope": "涵盖阴阳观念、八卦体系（乾、坤、震、巽、坎、离、艮、兑）、爻的阴阳属性、爻位规则（初、二、三、四、五、上）。",
+      "estimatedStudyTime": "3-4 小时",
+      "boundaries": {
+        "professional": [
+          "以通行本《周易》为基准",
+          "参考主流学术解读"
+        ],
+        "safety": [
+          "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+        ],
+        "copyright": [
+          "使用公开版权文本，不复制受版权保护的注释版本"
+        ]
+      }
+    },
+    "previousSummaries": []
+  },
+  "processedSeed": [
+    {
+      "templateStepId": "outline-input-transfer",
+      "status": "computed",
+      "input": {
+        "seed": {
+          "userBrief": "能够独立解读《周易》基本卦象符号，理解卦爻辞核心含义，并能运用基础原理进行简单分析",
+          "references": []
+        },
+        "seedHistory": {
+          "previousSummaries": [],
+          "history": []
+        },
+        "seedHistorySource": "empty",
+        "contract": {
+          "courseMode": "classics-study",
+          "learnerLevel": "absolute-beginner",
+          "competencyGoal": "能够独立解读《周易》基本卦象符号，理解卦爻辞核心含义，并能运用基础原理进行简单分析",
+          "competencyVerbs": [
+            "解读",
+            "理解",
+            "运用"
+          ],
+          "progression": [
+            {
+              "stage": "基础符号系统",
+              "purpose": "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+              "expectedEvidence": [
+                "能够默写八卦卦名与基本卦象",
+                "能够识别并解释阴阳爻的含义",
+                "能够描述爻位的基本规则"
+              ]
+            },
+            {
+              "stage": "卦象结构入门",
+              "purpose": "理解六十四卦的构成逻辑与基本分类",
+              "expectedEvidence": [
+                "能够说明卦序的基本编排原则",
+                "能够识别上下卦的组合关系",
+                "能够描述卦变的基本概念"
+              ]
+            },
+            {
+              "stage": "卦爻辞解读",
+              "purpose": "建立卦象符号与卦爻辞文本之间的对应解读能力",
+              "expectedEvidence": [
+                "能够为指定卦象匹配对应的卦辞与爻辞",
+                "能够解释卦爻辞中的核心意象",
+                "能够完成卦象到文意的初步转换"
+              ]
+            },
+            {
+              "stage": "核心思想与应用",
+              "purpose": "理解《周易》的核心哲学思想并进行基础应用",
+              "expectedEvidence": [
+                "能够阐述《周易》的基本宇宙观",
+                "能够运用卦象原理分析简单现实情境",
+                "能够说明《周易》与现代生活的关联点"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "周易基础单元",
+            "rationale": "作为零基础入门课程，以《周易》核心符号系统为首要学习内容，确保学习者先建立基本语言认知，再逐步深入文本与思想层面",
+            "expectedScope": "涵盖阴阳观念、八卦体系、爻位规则、卦序逻辑、卦爻辞基础解读及核心哲学思想"
+          },
+          "assessment": {
+            "purpose": "检验学习者对《周易》符号系统、卦象解读及基础原理的掌握程度",
+            "formats": [
+              "single-choice",
+              "multiple-choice",
+              "short-answer"
+            ],
+            "relationshipPattern": "阶段递进式评估",
+            "feedbackMode": "即时反馈"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "引入",
+              "讲解",
+              "示范",
+              "练习",
+              "小结"
+            ],
+            "optionalSections": [
+              "拓展阅读",
+              "历史背景",
+              "现代应用案例"
+            ],
+            "excludedSections": [],
+            "loadRules": [
+              {
+                "metric": "单次课程新概念数量",
+                "target": "3-5个",
+                "maximum": 7,
+                "unit": "个"
+              },
+              {
+                "metric": "单次课程卦象数量",
+                "target": "2-4卦",
+                "maximum": 6,
+                "unit": "卦"
+              },
+              {
+                "metric": "单次课程练习题量",
+                "target": "5-8题",
+                "maximum": 12,
+                "unit": "题"
+              }
+            ]
+          },
+          "grounding": {
+            "userSources": [],
+            "authorityBoundary": "以通行本《周易》为基准，参考主流学术解读",
+            "freshnessRequirement": "无特殊时效性要求"
+          },
+          "interactionPolicy": {
+            "pacing": "循序渐进式",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "掌握前一阶段核心概念后方可进入下一阶段"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "完成所有阶段练习",
+              "通过各阶段评估",
+              "完成所有课程任务"
+            ],
+            "masteryEvidence": [
+              "能够独立解读指定卦象",
+              "能够默写核心概念",
+              "能够完成基础应用分析"
+            ],
+            "reviewTrigger": "进入新阶段前对前一阶段核心概念进行回顾",
+            "promotionRule": "通过阶段评估且完成复习任务后方可晋升"
+          }
+        }
+      },
+      "output": {
+        "userBrief": "能够独立解读《周易》基本卦象符号，理解卦爻辞核心含义，并能运用基础原理进行简单分析",
+        "references": []
+      },
+      "inputHash": "f17e476589d73d7242ef45ff9e35801cab4d71d137418936b39c1aa1bd78c566",
+      "outputHash": "578a480969ab42d0dab09e5dcbadc8522a5382d2187ee568dd17d765d2443e10",
+      "changes": [
+        {
+          "target": "userBrief",
+          "source": "flow.seed",
+          "pointer": "/userBrief",
+          "value": "能够独立解读《周易》基本卦象符号，理解卦爻辞核心含义，并能运用基础原理进行简单分析",
+          "valueHash": "6527fd2f0c650758330f587e1f29aead2b0083c09197a6c5db4e6a5123e1e3a6"
+        },
+        {
+          "target": "references",
+          "source": "flow.seed",
+          "pointer": "/references",
+          "value": [],
+          "valueHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "requiredSources": [],
+      "warnings": []
+    },
+    {
+      "templateStepId": "version-select",
+      "status": "deferred",
+      "input": {
+        "seed": {
+          "userBrief": "能够独立解读《周易》基本卦象符号，理解卦爻辞核心含义，并能运用基础原理进行简单分析",
+          "references": []
+        },
+        "seedHistory": {
+          "previousSummaries": [],
+          "history": []
+        },
+        "seedHistorySource": "empty",
+        "contract": {
+          "courseMode": "classics-study",
+          "learnerLevel": "absolute-beginner",
+          "competencyGoal": "能够独立解读《周易》基本卦象符号，理解卦爻辞核心含义，并能运用基础原理进行简单分析",
+          "competencyVerbs": [
+            "解读",
+            "理解",
+            "运用"
+          ],
+          "progression": [
+            {
+              "stage": "基础符号系统",
+              "purpose": "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+              "expectedEvidence": [
+                "能够默写八卦卦名与基本卦象",
+                "能够识别并解释阴阳爻的含义",
+                "能够描述爻位的基本规则"
+              ]
+            },
+            {
+              "stage": "卦象结构入门",
+              "purpose": "理解六十四卦的构成逻辑与基本分类",
+              "expectedEvidence": [
+                "能够说明卦序的基本编排原则",
+                "能够识别上下卦的组合关系",
+                "能够描述卦变的基本概念"
+              ]
+            },
+            {
+              "stage": "卦爻辞解读",
+              "purpose": "建立卦象符号与卦爻辞文本之间的对应解读能力",
+              "expectedEvidence": [
+                "能够为指定卦象匹配对应的卦辞与爻辞",
+                "能够解释卦爻辞中的核心意象",
+                "能够完成卦象到文意的初步转换"
+              ]
+            },
+            {
+              "stage": "核心思想与应用",
+              "purpose": "理解《周易》的核心哲学思想并进行基础应用",
+              "expectedEvidence": [
+                "能够阐述《周易》的基本宇宙观",
+                "能够运用卦象原理分析简单现实情境",
+                "能够说明《周易》与现代生活的关联点"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "周易基础单元",
+            "rationale": "作为零基础入门课程，以《周易》核心符号系统为首要学习内容，确保学习者先建立基本语言认知，再逐步深入文本与思想层面",
+            "expectedScope": "涵盖阴阳观念、八卦体系、爻位规则、卦序逻辑、卦爻辞基础解读及核心哲学思想"
+          },
+          "assessment": {
+            "purpose": "检验学习者对《周易》符号系统、卦象解读及基础原理的掌握程度",
+            "formats": [
+              "single-choice",
+              "multiple-choice",
+              "short-answer"
+            ],
+            "relationshipPattern": "阶段递进式评估",
+            "feedbackMode": "即时反馈"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "引入",
+              "讲解",
+              "示范",
+              "练习",
+              "小结"
+            ],
+            "optionalSections": [
+              "拓展阅读",
+              "历史背景",
+              "现代应用案例"
+            ],
+            "excludedSections": [],
+            "loadRules": [
+              {
+                "metric": "单次课程新概念数量",
+                "target": "3-5个",
+                "maximum": 7,
+                "unit": "个"
+              },
+              {
+                "metric": "单次课程卦象数量",
+                "target": "2-4卦",
+                "maximum": 6,
+                "unit": "卦"
+              },
+              {
+                "metric": "单次课程练习题量",
+                "target": "5-8题",
+                "maximum": 12,
+                "unit": "题"
+              }
+            ]
+          },
+          "grounding": {
+            "userSources": [],
+            "authorityBoundary": "以通行本《周易》为基准，参考主流学术解读",
+            "freshnessRequirement": "无特殊时效性要求"
+          },
+          "interactionPolicy": {
+            "pacing": "循序渐进式",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "掌握前一阶段核心概念后方可进入下一阶段"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "完成所有阶段练习",
+              "通过各阶段评估",
+              "完成所有课程任务"
+            ],
+            "masteryEvidence": [
+              "能够独立解读指定卦象",
+              "能够默写核心概念",
+              "能够完成基础应用分析"
+            ],
+            "reviewTrigger": "进入新阶段前对前一阶段核心概念进行回顾",
+            "promotionRule": "通过阶段评估且完成复习任务后方可晋升"
+          }
+        }
+      },
+      "output": null,
+      "inputHash": "f17e476589d73d7242ef45ff9e35801cab4d71d137418936b39c1aa1bd78c566",
+      "outputHash": null,
+      "changes": [],
+      "requiredSources": [
+        "flow.outline.versionBlueprints"
+      ],
+      "warnings": []
+    },
+    {
+      "templateStepId": "plan-context-transfer",
+      "status": "computed",
+      "input": {
+        "seed": {
+          "userBrief": "能够独立解读《周易》基本卦象符号，理解卦爻辞核心含义，并能运用基础原理进行简单分析",
+          "references": []
+        },
+        "seedHistory": {
+          "previousSummaries": [],
+          "history": []
+        },
+        "seedHistorySource": "empty",
+        "contract": {
+          "courseMode": "classics-study",
+          "learnerLevel": "absolute-beginner",
+          "competencyGoal": "能够独立解读《周易》基本卦象符号，理解卦爻辞核心含义，并能运用基础原理进行简单分析",
+          "competencyVerbs": [
+            "解读",
+            "理解",
+            "运用"
+          ],
+          "progression": [
+            {
+              "stage": "基础符号系统",
+              "purpose": "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+              "expectedEvidence": [
+                "能够默写八卦卦名与基本卦象",
+                "能够识别并解释阴阳爻的含义",
+                "能够描述爻位的基本规则"
+              ]
+            },
+            {
+              "stage": "卦象结构入门",
+              "purpose": "理解六十四卦的构成逻辑与基本分类",
+              "expectedEvidence": [
+                "能够说明卦序的基本编排原则",
+                "能够识别上下卦的组合关系",
+                "能够描述卦变的基本概念"
+              ]
+            },
+            {
+              "stage": "卦爻辞解读",
+              "purpose": "建立卦象符号与卦爻辞文本之间的对应解读能力",
+              "expectedEvidence": [
+                "能够为指定卦象匹配对应的卦辞与爻辞",
+                "能够解释卦爻辞中的核心意象",
+                "能够完成卦象到文意的初步转换"
+              ]
+            },
+            {
+              "stage": "核心思想与应用",
+              "purpose": "理解《周易》的核心哲学思想并进行基础应用",
+              "expectedEvidence": [
+                "能够阐述《周易》的基本宇宙观",
+                "能够运用卦象原理分析简单现实情境",
+                "能够说明《周易》与现代生活的关联点"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "周易基础单元",
+            "rationale": "作为零基础入门课程，以《周易》核心符号系统为首要学习内容，确保学习者先建立基本语言认知，再逐步深入文本与思想层面",
+            "expectedScope": "涵盖阴阳观念、八卦体系、爻位规则、卦序逻辑、卦爻辞基础解读及核心哲学思想"
+          },
+          "assessment": {
+            "purpose": "检验学习者对《周易》符号系统、卦象解读及基础原理的掌握程度",
+            "formats": [
+              "single-choice",
+              "multiple-choice",
+              "short-answer"
+            ],
+            "relationshipPattern": "阶段递进式评估",
+            "feedbackMode": "即时反馈"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "引入",
+              "讲解",
+              "示范",
+              "练习",
+              "小结"
+            ],
+            "optionalSections": [
+              "拓展阅读",
+              "历史背景",
+              "现代应用案例"
+            ],
+            "excludedSections": [],
+            "loadRules": [
+              {
+                "metric": "单次课程新概念数量",
+                "target": "3-5个",
+                "maximum": 7,
+                "unit": "个"
+              },
+              {
+                "metric": "单次课程卦象数量",
+                "target": "2-4卦",
+                "maximum": 6,
+                "unit": "卦"
+              },
+              {
+                "metric": "单次课程练习题量",
+                "target": "5-8题",
+                "maximum": 12,
+                "unit": "题"
+              }
+            ]
+          },
+          "grounding": {
+            "userSources": [],
+            "authorityBoundary": "以通行本《周易》为基准，参考主流学术解读",
+            "freshnessRequirement": "无特殊时效性要求"
+          },
+          "interactionPolicy": {
+            "pacing": "循序渐进式",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "掌握前一阶段核心概念后方可进入下一阶段"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "完成所有阶段练习",
+              "通过各阶段评估",
+              "完成所有课程任务"
+            ],
+            "masteryEvidence": [
+              "能够独立解读指定卦象",
+              "能够默写核心概念",
+              "能够完成基础应用分析"
+            ],
+            "reviewTrigger": "进入新阶段前对前一阶段核心概念进行回顾",
+            "promotionRule": "通过阶段评估且完成复习任务后方可晋升"
+          }
+        }
+      },
+      "output": {
+        "previousSummaries": []
+      },
+      "inputHash": "f17e476589d73d7242ef45ff9e35801cab4d71d137418936b39c1aa1bd78c566",
+      "outputHash": "568eb06e28e757e2e3a11338e14f390bb03b07fd12bbca79c301c4fa6427d884",
+      "changes": [
+        {
+          "target": "previousSummaries",
+          "source": "empty-summaries",
+          "pointer": "",
+          "value": [],
+          "valueHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "requiredSources": [],
+      "warnings": []
+    },
+    {
+      "templateStepId": "slot-select",
+      "status": "deferred",
+      "input": {
+        "seed": {
+          "userBrief": "能够独立解读《周易》基本卦象符号，理解卦爻辞核心含义，并能运用基础原理进行简单分析",
+          "references": []
+        },
+        "seedHistory": {
+          "previousSummaries": [],
+          "history": []
+        },
+        "seedHistorySource": "empty",
+        "contract": {
+          "courseMode": "classics-study",
+          "learnerLevel": "absolute-beginner",
+          "competencyGoal": "能够独立解读《周易》基本卦象符号，理解卦爻辞核心含义，并能运用基础原理进行简单分析",
+          "competencyVerbs": [
+            "解读",
+            "理解",
+            "运用"
+          ],
+          "progression": [
+            {
+              "stage": "基础符号系统",
+              "purpose": "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+              "expectedEvidence": [
+                "能够默写八卦卦名与基本卦象",
+                "能够识别并解释阴阳爻的含义",
+                "能够描述爻位的基本规则"
+              ]
+            },
+            {
+              "stage": "卦象结构入门",
+              "purpose": "理解六十四卦的构成逻辑与基本分类",
+              "expectedEvidence": [
+                "能够说明卦序的基本编排原则",
+                "能够识别上下卦的组合关系",
+                "能够描述卦变的基本概念"
+              ]
+            },
+            {
+              "stage": "卦爻辞解读",
+              "purpose": "建立卦象符号与卦爻辞文本之间的对应解读能力",
+              "expectedEvidence": [
+                "能够为指定卦象匹配对应的卦辞与爻辞",
+                "能够解释卦爻辞中的核心意象",
+                "能够完成卦象到文意的初步转换"
+              ]
+            },
+            {
+              "stage": "核心思想与应用",
+              "purpose": "理解《周易》的核心哲学思想并进行基础应用",
+              "expectedEvidence": [
+                "能够阐述《周易》的基本宇宙观",
+                "能够运用卦象原理分析简单现实情境",
+                "能够说明《周易》与现代生活的关联点"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "周易基础单元",
+            "rationale": "作为零基础入门课程，以《周易》核心符号系统为首要学习内容，确保学习者先建立基本语言认知，再逐步深入文本与思想层面",
+            "expectedScope": "涵盖阴阳观念、八卦体系、爻位规则、卦序逻辑、卦爻辞基础解读及核心哲学思想"
+          },
+          "assessment": {
+            "purpose": "检验学习者对《周易》符号系统、卦象解读及基础原理的掌握程度",
+            "formats": [
+              "single-choice",
+              "multiple-choice",
+              "short-answer"
+            ],
+            "relationshipPattern": "阶段递进式评估",
+            "feedbackMode": "即时反馈"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "引入",
+              "讲解",
+              "示范",
+              "练习",
+              "小结"
+            ],
+            "optionalSections": [
+              "拓展阅读",
+              "历史背景",
+              "现代应用案例"
+            ],
+            "excludedSections": [],
+            "loadRules": [
+              {
+                "metric": "单次课程新概念数量",
+                "target": "3-5个",
+                "maximum": 7,
+                "unit": "个"
+              },
+              {
+                "metric": "单次课程卦象数量",
+                "target": "2-4卦",
+                "maximum": 6,
+                "unit": "卦"
+              },
+              {
+                "metric": "单次课程练习题量",
+                "target": "5-8题",
+                "maximum": 12,
+                "unit": "题"
+              }
+            ]
+          },
+          "grounding": {
+            "userSources": [],
+            "authorityBoundary": "以通行本《周易》为基准，参考主流学术解读",
+            "freshnessRequirement": "无特殊时效性要求"
+          },
+          "interactionPolicy": {
+            "pacing": "循序渐进式",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "掌握前一阶段核心概念后方可进入下一阶段"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "完成所有阶段练习",
+              "通过各阶段评估",
+              "完成所有课程任务"
+            ],
+            "masteryEvidence": [
+              "能够独立解读指定卦象",
+              "能够默写核心概念",
+              "能够完成基础应用分析"
+            ],
+            "reviewTrigger": "进入新阶段前对前一阶段核心概念进行回顾",
+            "promotionRule": "通过阶段评估且完成复习任务后方可晋升"
+          }
+        }
+      },
+      "output": null,
+      "inputHash": "f17e476589d73d7242ef45ff9e35801cab4d71d137418936b39c1aa1bd78c566",
+      "outputHash": null,
+      "changes": [],
+      "requiredSources": [
+        "flow.plan.slots"
+      ],
+      "warnings": []
+    },
+    {
+      "templateStepId": "activity-context-transfer",
+      "status": "computed",
+      "input": {
+        "seed": {
+          "userBrief": "能够独立解读《周易》基本卦象符号，理解卦爻辞核心含义，并能运用基础原理进行简单分析",
+          "references": []
+        },
+        "seedHistory": {
+          "previousSummaries": [],
+          "history": []
+        },
+        "seedHistorySource": "empty",
+        "contract": {
+          "courseMode": "classics-study",
+          "learnerLevel": "absolute-beginner",
+          "competencyGoal": "能够独立解读《周易》基本卦象符号，理解卦爻辞核心含义，并能运用基础原理进行简单分析",
+          "competencyVerbs": [
+            "解读",
+            "理解",
+            "运用"
+          ],
+          "progression": [
+            {
+              "stage": "基础符号系统",
+              "purpose": "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+              "expectedEvidence": [
+                "能够默写八卦卦名与基本卦象",
+                "能够识别并解释阴阳爻的含义",
+                "能够描述爻位的基本规则"
+              ]
+            },
+            {
+              "stage": "卦象结构入门",
+              "purpose": "理解六十四卦的构成逻辑与基本分类",
+              "expectedEvidence": [
+                "能够说明卦序的基本编排原则",
+                "能够识别上下卦的组合关系",
+                "能够描述卦变的基本概念"
+              ]
+            },
+            {
+              "stage": "卦爻辞解读",
+              "purpose": "建立卦象符号与卦爻辞文本之间的对应解读能力",
+              "expectedEvidence": [
+                "能够为指定卦象匹配对应的卦辞与爻辞",
+                "能够解释卦爻辞中的核心意象",
+                "能够完成卦象到文意的初步转换"
+              ]
+            },
+            {
+              "stage": "核心思想与应用",
+              "purpose": "理解《周易》的核心哲学思想并进行基础应用",
+              "expectedEvidence": [
+                "能够阐述《周易》的基本宇宙观",
+                "能够运用卦象原理分析简单现实情境",
+                "能够说明《周易》与现代生活的关联点"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "周易基础单元",
+            "rationale": "作为零基础入门课程，以《周易》核心符号系统为首要学习内容，确保学习者先建立基本语言认知，再逐步深入文本与思想层面",
+            "expectedScope": "涵盖阴阳观念、八卦体系、爻位规则、卦序逻辑、卦爻辞基础解读及核心哲学思想"
+          },
+          "assessment": {
+            "purpose": "检验学习者对《周易》符号系统、卦象解读及基础原理的掌握程度",
+            "formats": [
+              "single-choice",
+              "multiple-choice",
+              "short-answer"
+            ],
+            "relationshipPattern": "阶段递进式评估",
+            "feedbackMode": "即时反馈"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "引入",
+              "讲解",
+              "示范",
+              "练习",
+              "小结"
+            ],
+            "optionalSections": [
+              "拓展阅读",
+              "历史背景",
+              "现代应用案例"
+            ],
+            "excludedSections": [],
+            "loadRules": [
+              {
+                "metric": "单次课程新概念数量",
+                "target": "3-5个",
+                "maximum": 7,
+                "unit": "个"
+              },
+              {
+                "metric": "单次课程卦象数量",
+                "target": "2-4卦",
+                "maximum": 6,
+                "unit": "卦"
+              },
+              {
+                "metric": "单次课程练习题量",
+                "target": "5-8题",
+                "maximum": 12,
+                "unit": "题"
+              }
+            ]
+          },
+          "grounding": {
+            "userSources": [],
+            "authorityBoundary": "以通行本《周易》为基准，参考主流学术解读",
+            "freshnessRequirement": "无特殊时效性要求"
+          },
+          "interactionPolicy": {
+            "pacing": "循序渐进式",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "掌握前一阶段核心概念后方可进入下一阶段"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "完成所有阶段练习",
+              "通过各阶段评估",
+              "完成所有课程任务"
+            ],
+            "masteryEvidence": [
+              "能够独立解读指定卦象",
+              "能够默写核心概念",
+              "能够完成基础应用分析"
+            ],
+            "reviewTrigger": "进入新阶段前对前一阶段核心概念进行回顾",
+            "promotionRule": "通过阶段评估且完成复习任务后方可晋升"
+          }
+        }
+      },
+      "output": {
+        "history": []
+      },
+      "inputHash": "f17e476589d73d7242ef45ff9e35801cab4d71d137418936b39c1aa1bd78c566",
+      "outputHash": "adeb1d788c20fe0b851633ab4462cd3cb93563ba03374c2301104f8fc27d0714",
+      "changes": [
+        {
+          "target": "history",
+          "source": "empty-history",
+          "pointer": "",
+          "value": [],
+          "valueHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "requiredSources": [],
+      "warnings": []
+    }
+  ],
+  "warnings": [
+    "证据未知；未读取正式学员历史；semantic not-run",
+    "局部门范围：单 Activity，未核验已发布历史",
+    "前置结构来自显式用户 seed，不是本次 AI 上游结果"
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "activity": {
+    "id": "slot-1-tvm",
+    "title": "Step 1：货币时间价值",
+    "kind": "teaching",
+    "purpose": "理解货币时间价值的基本概念，掌握单期现值和未来值的计算及互逆关系",
+    "contentBlocks": [
+      {
+        "type": "heading",
+        "blockId": "slot-1-tvm-block-concept",
+        "level": 2,
+        "text": "概念讲解"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-1-tvm-block-prose-intro",
+        "paragraphs": [
+          "货币时间价值（Time Value of Money, TVM）的核心思想是：同一金额在不同时间点的价值不同。今天手中的100元，与一年后收到的105元，在特定利率下可能等价。",
+          "通过折现（discounting）或终值（future value）计算，我们可以把不同时间的现金流换算到同一时点进行比较。"
+        ]
+      },
+      {
+        "type": "callout",
+        "blockId": "slot-1-tvm-block-assumptions",
+        "tone": "info",
+        "text": "假设：年利率为正，无风险，现金流可兑现，不考虑税收与通货膨胀。"
+      },
+      {
+        "type": "formula",
+        "blockId": "slot-1-tvm-block-formula-fv",
+        "latex": "FV = PV \\times (1 + r)^N"
+      },
+      {
+        "type": "formula",
+        "blockId": "slot-1-tvm-block-formula-pv",
+        "latex": "PV = \\frac{FV}{(1 + r)^N}"
+      },
+      {
+        "type": "table",
+        "blockId": "slot-1-tvm-block-param-table",
+        "headers": ["符号", "含义", "本例值", "单位"],
+        "rows": [
+          ["PV", "现值", "100", "元"],
+          ["FV", "未来值", "105", "元"],
+          ["r", "年利率", "5%（0.05）", "无单位"],
+          ["N", "计息期数", "1", "期"]
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-1-tvm-block-example-heading",
+        "level": 2,
+        "text": "示例"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-1-tvm-block-example-text",
+        "paragraphs": [
+          "例：你今天有100元，年利率5%，一年后的终值是多少？"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot-1-tvm-block-step-table",
+        "headers": ["步骤", "期初余额", "利息（5%）", "期末余额"],
+        "rows": [
+          ["第1年", "100", "5", "105"]
+        ]
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-1-tvm-block-interpretation",
+        "paragraphs": [
+          "因此，100元在一年后变为105元，相当于5%的利息。反过来，若一年后要收到105元，其现值就是105 ÷ 1.05 = 100元。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-1-tvm-block-experiment-heading",
+        "level": 2,
+        "text": "小实验"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-1-tvm-block-experiment-text",
+        "paragraphs": [
+          "将年利率改为6%，其他条件不变，重新计算一年后的终值。"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot-1-tvm-block-experiment-table",
+        "headers": ["参数", "原值", "新值"],
+        "rows": [
+          ["年利率", "5%", "6%"],
+          ["终值", "105", "106"]
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-1-tvm-block-summary-heading",
+        "level": 2,
+        "text": "小结"
+      },
+      {
+        "type": "summary",
+        "blockId": "slot-1-tvm-block-summary",
+        "points": [
+          "同一金额在不同时间点的价值不同，需折算到同一时点比较",
+          "PV、FV、r、N 是 TVM 的四个基本参数",
+          "一期终值公式：FV = PV × (1 + r)",
+          "一期现值公式：PV = FV ÷ (1 + r)",
+          "利率与期数单位必须一致",
+          "通过改变参数可以观察终值的变化"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-1-tvm-block-transfer-heading",
+        "level": 2,
+        "text": "迁移练习"
+      }
+    ],
+    "questionBindings": [
+      {
+        "bindingId": "slot-1-tvm-bind1",
+        "questionId": "slot-1-tvm-q1",
+        "placement": "activity-end",
+        "required": true,
+        "order": 0
+      },
+      {
+        "bindingId": "slot-1-tvm-bind2",
+        "questionId": "slot-1-tvm-q2",
+        "placement": "activity-end",
+        "required": true,
+        "order": 1
+      }
+    ],
+    "completionRule": {
+      "type": "required-questions-correct"
+    }
+  },
+  "questions": [
+    {
+      "id": "slot-1-tvm-q1",
+      "type": "single-choice",
+      "prompt": "下列哪项最准确地解释了为什么现值小于未来值？",
+      "choices": [
+        {
+          "id": "c1",
+          "text": "因为未来值包含了利息，而利息是时间价值的体现。"
+        },
+        {
+          "id": "c2",
+          "text": "因为未来的钱总是比今天少。"
+        },
+        {
+          "id": "c3",
+          "text": "因为通货膨胀使货币贬值。"
+        },
+        {
+          "id": "c4",
+          "text": "因为银行收取手续费。"
+        }
+      ],
+      "correctChoiceId": "c1",
+      "feedback": {
+        "correct": "正确。现值是未来值折现后的结果，折现反映了资金的时间价值，因此现值通常小于未来值（当利率为正时）。",
+        "incorrect": "请重新思考：现值与未来值的差异来源于利息，而不是通胀或手续费等外部因素。"
+      },
+      "knowledgePointIds": ["tvm-concept"],
+      "reviewable": true
+    },
+    {
+      "id": "slot-1-tvm-q2",
+      "type": "short-answer",
+      "prompt": "计算一年后110元在年利率5%下的现值。只输入数字，不写单位或千分位，保留两位小数。",
+      "accepted": {
+        "normalize": "trim",
+        "values": ["104.76"]
+      },
+      "aiEnhanceFeedback": false,
+      "feedback": {
+        "correct": "正确。现值 = 110 ÷ (1 + 0.05) = 104.76（保留两位小数）。",
+        "incorrect": "请检查你的计算：现值等于未来值除以（1 + 利率）。确保你用的是小数形式的利率，并正确四舍五入到两位小数。"
+      },
+      "knowledgePointIds": ["pv-calc"],
+      "reviewable": true
+    }
+  ],
+  "coveredGoals": [
+    "理解今天100元与一年后105元的同一时点比较",
+    "掌握PV、FV、r、N的定义",
+    "掌握一期FV和PV互逆计算",
+    "理解利率与期数单位一致"
+  ],
+  "teachingSummary": "本活动讲解了货币时间价值的基本概念，使用100元与105元的例子演示了一期终值和现值的互逆计算，介绍了PV、FV、r、N的定义，并通过将利率改为6%展示终值变化。强调了利率与期数单位一致的重要性，并指出了常见误区如认为未来值总是更小或忽略利息来源。"
+}

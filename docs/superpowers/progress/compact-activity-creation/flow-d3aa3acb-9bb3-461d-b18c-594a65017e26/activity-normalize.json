@@ -1,0 +1,586 @@
+{
+  "flowId": "flow-d3aa3acb-9bb3-461d-b18c-594a65017e26",
+  "stepId": "flow-d3aa3acb-9bb3-461d-b18c-594a65017e26-step-023",
+  "record": {
+    "stepId": "flow-d3aa3acb-9bb3-461d-b18c-594a65017e26-step-023",
+    "templateStepId": "activity-normalize",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "activity-normalize",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T07:34:38.833Z",
+    "finishedAt": "2026-10-11T07:34:38.836Z",
+    "durationMilliseconds": 3,
+    "callStarted": null,
+    "inputHash": "bfc318a03fbcfe3161c1f519d035e389fe26af604052a4f8ec4990e2c40120c8",
+    "outputHash": "640ccbf53e98cb6ca55d5cc23b5e6e7a68e56a7ab87544a6a26ac3b90a5b99ee",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "payload": {
+      "activity": {
+        "id": "slot-0",
+        "title": "阴阳观念入门",
+        "kind": "lesson",
+        "purpose": "帮助学习者识别并解释阴阳爻的含义",
+        "contentBlocks": [
+          {
+            "type": "heading",
+            "blockId": "slot-0-intro",
+            "level": 1,
+            "text": "引入"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-intro-text",
+            "paragraphs": [
+              "小李在帮老师整理一批古代竹简。竹简上刻有许多符号，老师要求他先将这些符号按阴阳分类，以便后续解读。小李拿起第一片竹简，上面刻着“—”，他需要判断这是阳爻还是阴爻。他决定从最基础的符号开始，逐个辨认并记录。今天，他 focuses on 分清阴阳爻，为分类任务打下基础。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot-0-explain",
+            "level": 1,
+            "text": "讲解"
+          },
+          {
+            "type": "table",
+            "blockId": "slot-0-yin-yang-table",
+            "headers": [
+              "符号",
+              "名称",
+              "含义"
+            ],
+            "rows": [
+              [
+                "—",
+                "阳爻",
+                "阳，象征刚健、主动"
+              ],
+              [
+                "- -",
+                "阴爻",
+                "阴，象征柔顺、被动"
+              ]
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-explain-text",
+            "paragraphs": [
+              "在《周易》中，阴阳爻是最基本的符号单位。阳爻由一条连续的横线表示，代表阳性的能量；阴爻由两条断开的横线表示，代表阴性的能量。这些符号是构成更复杂卦象的基础，但今天我们将只关注它们本身。注意：符号的辨认只依赖于线条是否连续，与吉凶、强弱等现实含义无关。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot-0-demo",
+            "level": 1,
+            "text": "示范"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-demo-text",
+            "paragraphs": [
+              "小李看到竹简上的符号“—”，他认出这是阳爻。接着，他看到另一片竹简上刻着“- -”，认出是阴爻。然后，他遇到一个序列“— - - —”，于是逐个辨认：第一个是阳爻，第二个是阴爻，第三个是阴爻，第四个是阳爻。他记录下来：阳、阴、阴、阳。"
+            ]
+          },
+          {
+            "type": "callout",
+            "blockId": "slot-0-experiment",
+            "tone": "tip",
+            "text": "小实验：现在，请你作为小李，对刚才的序列“— - - —”进行改变。只改变第二个符号，将其从阴爻改为阳爻，得到新序列“— — - —”。请你暂停一下，自己辨认新序列中的每个符号：第一个是阳爻，第二个是阳爻（发生了变化），第三个是阴爻，第四个是阳爻。记录变化：第二个符号从阴变为阳，其他符号保持不变。思考：这个改变如何影响了你对序列的辨认？注意，改变一个符号不会影响其他位置符号的辨认，但会改变序列的整体构成。"
+          },
+          {
+            "type": "heading",
+            "blockId": "slot-0-practice",
+            "level": 1,
+            "text": "练习"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-practice-text",
+            "paragraphs": [
+              "请你帮助小李完成以下辨认任务。每个任务都基于今天学到的阴阳爻知识，请独立作答。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot-0-summary",
+            "level": 1,
+            "text": "小结"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-summary-text",
+            "paragraphs": [
+              "今天我们通过小李整理竹简的任务，学习了阴阳爻的符号和基本含义。阳爻是“—”，代表阳，象征刚健主动；阴爻是“- -”，代表阴，象征柔顺被动。通过示范，我们练习了在序列中辨认符号，并通过小实验改变了条件，观察了变化。这些内容帮助建立了《周易》基础符号的认知。请注意，符号的辨认是中性的，不涉及现实中的吉凶或命运预测。"
+            ]
+          }
+        ],
+        "questionBindings": [
+          {
+            "bindingId": "slot-0-bind1",
+            "questionId": "slot-0-q1",
+            "placement": {
+              "anchorBlockId": "slot-0-practice-text"
+            },
+            "required": true,
+            "order": 0
+          },
+          {
+            "bindingId": "slot-0-bind2",
+            "questionId": "slot-0-q2",
+            "placement": {
+              "anchorBlockId": "slot-0-practice-text"
+            },
+            "required": true,
+            "order": 1
+          },
+          {
+            "bindingId": "slot-0-bind3",
+            "questionId": "slot-0-q3",
+            "placement": {
+              "anchorBlockId": "slot-0-practice-text"
+            },
+            "required": true,
+            "order": 2
+          },
+          {
+            "bindingId": "slot-0-bind4",
+            "questionId": "slot-0-q4",
+            "placement": {
+              "anchorBlockId": "slot-0-practice-text"
+            },
+            "required": true,
+            "order": 3
+          },
+          {
+            "bindingId": "slot-0-bind5",
+            "questionId": "slot-0-q5",
+            "placement": {
+              "anchorBlockId": "slot-0-practice-text"
+            },
+            "required": true,
+            "order": 4
+          }
+        ],
+        "completionRule": {
+          "type": "required-questions-correct"
+        }
+      },
+      "questions": [
+        {
+          "id": "slot-0-q1",
+          "type": "single-choice",
+          "prompt": "小李在竹简上看到符号“—”，这是什么爻？",
+          "choices": [
+            {
+              "id": "a",
+              "text": "阳爻"
+            },
+            {
+              "id": "b",
+              "text": "阴爻"
+            }
+          ],
+          "correctChoiceId": "a",
+          "feedback": {
+            "correct": "正确！阳爻是连续的横线“—”。",
+            "incorrect": "请再检查一下符号，阳爻是连续的，不是断开的。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp1"
+          ],
+          "reviewable": true
+        },
+        {
+          "id": "slot-0-q2",
+          "type": "multiple-choice",
+          "prompt": "以下哪些符号是阴爻？",
+          "choices": [
+            {
+              "id": "a",
+              "text": "—"
+            },
+            {
+              "id": "b",
+              "text": "- -"
+            },
+            {
+              "id": "c",
+              "text": "——"
+            }
+          ],
+          "correctChoiceIds": [
+            "b"
+          ],
+          "feedback": {
+            "correct": "正确！阴爻是断开的横线“- -”。",
+            "incorrect": "请记住，阴爻由两条短横线组成，不是连续的。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp1"
+          ],
+          "reviewable": true
+        },
+        {
+          "id": "slot-0-q3",
+          "type": "short-answer",
+          "prompt": "请写出阴爻的符号。",
+          "accepted": {
+            "normalize": "trim",
+            "values": [
+              "- -"
+            ]
+          },
+          "feedback": {
+            "correct": "正确！阴爻的符号是“- -”。",
+            "incorrect": "请确保符号是两条断开的横线，中间有空格。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp1"
+          ],
+          "reviewable": true,
+          "aiEnhanceFeedback": false
+        },
+        {
+          "id": "slot-0-q4",
+          "type": "short-answer",
+          "prompt": "简要解释阳爻的基本含义。",
+          "accepted": {
+            "normalize": "trim-lower",
+            "values": [
+              "阳，象征刚健主动"
+            ]
+          },
+          "feedback": {
+            "correct": "正确！阳爻代表阳，象征刚健和主动的特性。",
+            "incorrect": "请回顾讲解部分，阳爻的含义与阳性和主动相关。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp1"
+          ],
+          "reviewable": true,
+          "aiEnhanceFeedback": false
+        },
+        {
+          "id": "slot-0-q5",
+          "type": "single-choice",
+          "prompt": "在序列“- - — - -”中，第三个符号是什么？",
+          "choices": [
+            {
+              "id": "a",
+              "text": "阳爻"
+            },
+            {
+              "id": "b",
+              "text": "阴爻"
+            }
+          ],
+          "correctChoiceId": "a",
+          "feedback": {
+            "correct": "正确！第三个符号是连续的横线“—”，所以是阳爻。",
+            "incorrect": "请仔细看序列，第三个符号是连续的横线，不是断开的。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp1"
+          ],
+          "reviewable": true
+        }
+      ],
+      "coveredGoals": [
+        "能够识别并解释阴阳爻的含义"
+      ],
+      "teachingSummary": "在本课中，我们通过虚构人物小李整理竹简的具体任务，学习了阴阳爻的符号和基本含义。阳爻是“—”，代表阳，象征刚健主动；阴爻是“- -”，代表阴，象征柔顺被动。通过示范，我们练习了在序列中辨认符号，并通过小实验改变了条件，观察了变化。这些内容帮助建立了《周易》基础符号的认知。请注意，符号的辨认是中性的，不涉及现实中的吉凶或命运预测。"
+    }
+  },
+  "output": {
+    "activity": {
+      "id": "slot-0",
+      "title": "阴阳观念入门",
+      "kind": "lesson",
+      "purpose": "帮助学习者识别并解释阴阳爻的含义",
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "blockId": "slot-0-intro",
+          "level": 1,
+          "text": "引入"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-intro-text",
+          "paragraphs": [
+            "小李在帮老师整理一批古代竹简。竹简上刻有许多符号，老师要求他先将这些符号按阴阳分类，以便后续解读。小李拿起第一片竹简，上面刻着“—”，他需要判断这是阳爻还是阴爻。他决定从最基础的符号开始，逐个辨认并记录。今天，他 focuses on 分清阴阳爻，为分类任务打下基础。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-0-explain",
+          "level": 1,
+          "text": "讲解"
+        },
+        {
+          "type": "table",
+          "blockId": "slot-0-yin-yang-table",
+          "headers": [
+            "符号",
+            "名称",
+            "含义"
+          ],
+          "rows": [
+            [
+              "—",
+              "阳爻",
+              "阳，象征刚健、主动"
+            ],
+            [
+              "- -",
+              "阴爻",
+              "阴，象征柔顺、被动"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-explain-text",
+          "paragraphs": [
+            "在《周易》中，阴阳爻是最基本的符号单位。阳爻由一条连续的横线表示，代表阳性的能量；阴爻由两条断开的横线表示，代表阴性的能量。这些符号是构成更复杂卦象的基础，但今天我们将只关注它们本身。注意：符号的辨认只依赖于线条是否连续，与吉凶、强弱等现实含义无关。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-0-demo",
+          "level": 1,
+          "text": "示范"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-demo-text",
+          "paragraphs": [
+            "小李看到竹简上的符号“—”，他认出这是阳爻。接着，他看到另一片竹简上刻着“- -”，认出是阴爻。然后，他遇到一个序列“— - - —”，于是逐个辨认：第一个是阳爻，第二个是阴爻，第三个是阴爻，第四个是阳爻。他记录下来：阳、阴、阴、阳。"
+          ]
+        },
+        {
+          "type": "callout",
+          "blockId": "slot-0-experiment",
+          "tone": "tip",
+          "text": "小实验：现在，请你作为小李，对刚才的序列“— - - —”进行改变。只改变第二个符号，将其从阴爻改为阳爻，得到新序列“— — - —”。请你暂停一下，自己辨认新序列中的每个符号：第一个是阳爻，第二个是阳爻（发生了变化），第三个是阴爻，第四个是阳爻。记录变化：第二个符号从阴变为阳，其他符号保持不变。思考：这个改变如何影响了你对序列的辨认？注意，改变一个符号不会影响其他位置符号的辨认，但会改变序列的整体构成。"
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-0-practice",
+          "level": 1,
+          "text": "练习"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-practice-text",
+          "paragraphs": [
+            "请你帮助小李完成以下辨认任务。每个任务都基于今天学到的阴阳爻知识，请独立作答。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-0-summary",
+          "level": 1,
+          "text": "小结"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-summary-text",
+          "paragraphs": [
+            "今天我们通过小李整理竹简的任务，学习了阴阳爻的符号和基本含义。阳爻是“—”，代表阳，象征刚健主动；阴爻是“- -”，代表阴，象征柔顺被动。通过示范，我们练习了在序列中辨认符号，并通过小实验改变了条件，观察了变化。这些内容帮助建立了《周易》基础符号的认知。请注意，符号的辨认是中性的，不涉及现实中的吉凶或命运预测。"
+          ]
+        }
+      ],
+      "questionBindings": [
+        {
+          "bindingId": "slot-0-bind1",
+          "questionId": "slot-0-q1",
+          "placement": {
+            "anchorBlockId": "slot-0-practice-text"
+          },
+          "required": true,
+          "order": 0
+        },
+        {
+          "bindingId": "slot-0-bind2",
+          "questionId": "slot-0-q2",
+          "placement": {
+            "anchorBlockId": "slot-0-practice-text"
+          },
+          "required": true,
+          "order": 1
+        },
+        {
+          "bindingId": "slot-0-bind3",
+          "questionId": "slot-0-q3",
+          "placement": {
+            "anchorBlockId": "slot-0-practice-text"
+          },
+          "required": true,
+          "order": 2
+        },
+        {
+          "bindingId": "slot-0-bind4",
+          "questionId": "slot-0-q4",
+          "placement": {
+            "anchorBlockId": "slot-0-practice-text"
+          },
+          "required": true,
+          "order": 3
+        },
+        {
+          "bindingId": "slot-0-bind5",
+          "questionId": "slot-0-q5",
+          "placement": {
+            "anchorBlockId": "slot-0-practice-text"
+          },
+          "required": true,
+          "order": 4
+        }
+      ],
+      "completionRule": {
+        "type": "required-questions-correct"
+      }
+    },
+    "questions": [
+      {
+        "id": "slot-0-q1",
+        "type": "single-choice",
+        "prompt": "小李在竹简上看到符号“—”，这是什么爻？",
+        "choices": [
+          {
+            "id": "a",
+            "text": "阳爻"
+          },
+          {
+            "id": "b",
+            "text": "阴爻"
+          }
+        ],
+        "correctChoiceId": "a",
+        "feedback": {
+          "correct": "正确！阳爻是连续的横线“—”。",
+          "incorrect": "请再检查一下符号，阳爻是连续的，不是断开的。"
+        },
+        "knowledgePointIds": [
+          "slot-0-kp1"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot-0-q2",
+        "type": "multiple-choice",
+        "prompt": "以下哪些符号是阴爻？",
+        "choices": [
+          {
+            "id": "a",
+            "text": "—"
+          },
+          {
+            "id": "b",
+            "text": "- -"
+          },
+          {
+            "id": "c",
+            "text": "——"
+          }
+        ],
+        "correctChoiceIds": [
+          "b"
+        ],
+        "feedback": {
+          "correct": "正确！阴爻是断开的横线“- -”。",
+          "incorrect": "请记住，阴爻由两条短横线组成，不是连续的。"
+        },
+        "knowledgePointIds": [
+          "slot-0-kp1"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot-0-q3",
+        "type": "short-answer",
+        "prompt": "请写出阴爻的符号。",
+        "accepted": {
+          "normalize": "trim",
+          "values": [
+            "- -"
+          ]
+        },
+        "feedback": {
+          "correct": "正确！阴爻的符号是“- -”。",
+          "incorrect": "请确保符号是两条断开的横线，中间有空格。"
+        },
+        "knowledgePointIds": [
+          "slot-0-kp1"
+        ],
+        "reviewable": true,
+        "aiEnhanceFeedback": false
+      },
+      {
+        "id": "slot-0-q4",
+        "type": "short-answer",
+        "prompt": "简要解释阳爻的基本含义。",
+        "accepted": {
+          "normalize": "trim-lower",
+          "values": [
+            "阳，象征刚健主动"
+          ]
+        },
+        "feedback": {
+          "correct": "正确！阳爻代表阳，象征刚健和主动的特性。",
+          "incorrect": "请回顾讲解部分，阳爻的含义与阳性和主动相关。"
+        },
+        "knowledgePointIds": [
+          "slot-0-kp1"
+        ],
+        "reviewable": true,
+        "aiEnhanceFeedback": false
+      },
+      {
+        "id": "slot-0-q5",
+        "type": "single-choice",
+        "prompt": "在序列“- - — - -”中，第三个符号是什么？",
+        "choices": [
+          {
+            "id": "a",
+            "text": "阳爻"
+          },
+          {
+            "id": "b",
+            "text": "阴爻"
+          }
+        ],
+        "correctChoiceId": "a",
+        "feedback": {
+          "correct": "正确！第三个符号是连续的横线“—”，所以是阳爻。",
+          "incorrect": "请仔细看序列，第三个符号是连续的横线，不是断开的。"
+        },
+        "knowledgePointIds": [
+          "slot-0-kp1"
+        ],
+        "reviewable": true
+      }
+    ],
+    "coveredGoals": [
+      "能够识别并解释阴阳爻的含义"
+    ],
+    "teachingSummary": "在本课中，我们通过虚构人物小李整理竹简的具体任务，学习了阴阳爻的符号和基本含义。阳爻是“—”，代表阳，象征刚健主动；阴爻是“- -”，代表阴，象征柔顺被动。通过示范，我们练习了在序列中辨认符号，并通过小实验改变了条件，观察了变化。这些内容帮助建立了《周易》基础符号的认知。请注意，符号的辨认是中性的，不涉及现实中的吉凶或命运预测。"
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "bfc318a03fbcfe3161c1f519d035e389fe26af604052a4f8ec4990e2c40120c8",
+  "outputHash": "640ccbf53e98cb6ca55d5cc23b5e6e7a68e56a7ab87544a6a26ac3b90a5b99ee",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

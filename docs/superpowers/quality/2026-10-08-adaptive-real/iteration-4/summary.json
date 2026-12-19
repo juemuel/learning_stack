@@ -1,0 +1,17 @@
+{
+  "realRequests": 5,
+  "model": "dots3-note-prev",
+  "branches": [
+    {
+      "name": "correct-first",
+      "status": "failed",
+      "reason": "Generation {\"status\":\"failed\",\"jobId\":\"adapt-job-56d3856d6b304178\",\"slotId\":\"slot-2-compound\",\"errorCode\":\"QUALITY_GATE_FAILED\"}"
+    },
+    {
+      "name": "wrong-then-correct",
+      "status": "failed",
+      "reason": "Generation {\"status\":\"failed\",\"jobId\":\"adapt-job-861a31fdcb8d4eb2\",\"slotId\":\"step1\",\"errorCode\":\"QUALITY_GATE_FAILED\"}"
+    }
+  ],
+  "updatedAt": "2026-10-08T12:12:00.785Z"
+}

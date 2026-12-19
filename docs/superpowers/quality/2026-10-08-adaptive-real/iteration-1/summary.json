@@ -1,0 +1,22 @@
+{
+  "realRequests": 6,
+  "branches": [
+    {
+      "name": "correct-first",
+      "status": "failed",
+      "reason": "Generation {\"status\":\"failed\",\"jobId\":\"adapt-job-c910d43d8754427e\",\"slotId\":\"slot_1\",\"errorCode\":\"QUALITY_GATE_FAILED\"}"
+    },
+    {
+      "name": "wrong-then-correct",
+      "courseId": "c7c5b76a5291691f3",
+      "sessionId": "sess-3844d6ae6dbe4147",
+      "runId": "run-7ce91f79b3d94391",
+      "url": "http://127.0.0.1:4420/learn/courses/c7c5b76a5291691f3/versions/v2",
+      "status": "generated",
+      "planned": 2
+    }
+  ],
+  "model": "dots3-note-prev",
+  "updatedAt": "2026-10-08T11:38:16.6641836Z",
+  "note": "Historical audit summary; raw model outputs retained unchanged"
+}

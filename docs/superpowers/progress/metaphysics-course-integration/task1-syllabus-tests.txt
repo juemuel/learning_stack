@@ -1,0 +1,10 @@
+$ vitest run "tests/syllabus"
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+
+ Test Files  16 passed (16)
+      Tests  183 passed (183)
+   Start at  03:49:33
+   Duration  2.06s (transform 2.92s, setup 0ms, import 6.57s, tests 5.27s, environment 1ms)
+

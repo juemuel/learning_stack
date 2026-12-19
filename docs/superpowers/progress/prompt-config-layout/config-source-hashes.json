@@ -1,0 +1,30 @@
+[
+  {
+    "path": "src/web/pages/PromptWorkbenchPage.tsx",
+    "sha256": "FDEA81664B515959F234046B0CBFB92A4220CF277F6156CD29B18B9C5C133758"
+  },
+  {
+    "path": "src/web/components/PromptConfigPreviewDialog.tsx",
+    "sha256": "00054FBFE2388A761BF190ADE9F71EA42FFC04658E813969F4573EFBCE81AC88"
+  },
+  {
+    "path": "src/web/components/PromptFlowRunPanel.tsx",
+    "sha256": "183217DF899BAF1502C1B11CFDEECEC90B9EE55ADC8B7BB9CE310D2CB0599259"
+  },
+  {
+    "path": "src/web/styles.css",
+    "sha256": "52A24F940C4E41CD261DAD3309E1F0911964AEBB595F9D0A6C3D2D38D8A583CC"
+  },
+  {
+    "path": "tests/web/PromptWorkbenchPage.test.tsx",
+    "sha256": "2385B693D95B5CAC3EB39DBC72AA8CC05CE30BC3D42B5029E047485B1C6B1D00"
+  },
+  {
+    "path": "tests/web/PromptConfigPreviewDialog.test.tsx",
+    "sha256": "8F5427DF272233845B01D38D981AA057BAB815478A1A71A9C518C4E82039E60A"
+  },
+  {
+    "path": "tests/web/dialog-test-shim.ts",
+    "sha256": "175590487660F5280CC401E2D569B8965885ABABD7C982E1F266F085AB9E9CF2"
+  }
+]

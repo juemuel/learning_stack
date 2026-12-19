@@ -1,0 +1,65 @@
+{
+  "phase": "after-refresh",
+  "realAI": 0,
+  "count": 7,
+  "nodes": [
+    "activity-editor",
+    "activity-editor",
+    "course-contract",
+    "course-outline",
+    "activity-plan",
+    "activity-draft",
+    "activity-editor"
+  ],
+  "requests": [
+    {
+      "index": 0,
+      "node": "activity-editor",
+      "systemHash": "ea2bfcefcb8c967addc81ecd5fffbdaeb0b3e7f7a2f575cb44b6a94424e67cf4",
+      "userHash": "944706b545903cb26a57370ef8a2ee16357ebb5a0d5438b7d5caa34d618a6942",
+      "fixtureVariant": false
+    },
+    {
+      "index": 1,
+      "node": "activity-editor",
+      "systemHash": "bbb7f88881c6949f6341a1392a635d50503356772625fc61a22e1f5e4de79bb5",
+      "userHash": "944706b545903cb26a57370ef8a2ee16357ebb5a0d5438b7d5caa34d618a6942",
+      "fixtureVariant": true
+    },
+    {
+      "index": 2,
+      "node": "course-contract",
+      "systemHash": "3928d638b02edf14680779c33d4f6c1a6ff936d53cf8886202016ea87689b7ea",
+      "userHash": "acaaf92377d54c7e1f556015c6a26041f85b1e72c2a547a0266e99f64f35d175",
+      "fixtureVariant": false
+    },
+    {
+      "index": 3,
+      "node": "course-outline",
+      "systemHash": "e7409eb2e4bd022e2121fc7ee865ef16fc9e83eab0e7b73b75cc13ddd5ea861b",
+      "userHash": "9f13f40241b4b448ab071433429844ef255c7d604e82d3a5c45fa899e0e99e20",
+      "fixtureVariant": false
+    },
+    {
+      "index": 4,
+      "node": "activity-plan",
+      "systemHash": "3b38d08fb811b37950adaa3d1ba33e5a4740ee1cfcb45cc076ddf539eddb49fa",
+      "userHash": "529af78f03af4f9628567decc3177f9c8d33bda6d6fbdc6c8f3ba7c3206cb595",
+      "fixtureVariant": false
+    },
+    {
+      "index": 5,
+      "node": "activity-draft",
+      "systemHash": "7000998e0cea7730e33e0e611024df0ece358d4d940b714f562ca463a3cba88c",
+      "userHash": "f9d6cfecc11be93029ea820568c35bf1426008aa1a0b71726f5f9bae891916d1",
+      "fixtureVariant": false
+    },
+    {
+      "index": 6,
+      "node": "activity-editor",
+      "systemHash": "ea2bfcefcb8c967addc81ecd5fffbdaeb0b3e7f7a2f575cb44b6a94424e67cf4",
+      "userHash": "60980ce2e2285570425cb5fda91a9e9ce35721839992bf26deac699ab2a19c1f",
+      "fixtureVariant": false
+    }
+  ]
+}

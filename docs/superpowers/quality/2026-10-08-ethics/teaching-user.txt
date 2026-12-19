@@ -1,0 +1,198 @@
+blueprint（本版目标，只生成本版内容）：{
+  "id": "v1",
+  "title": "事实—准则—行动",
+  "introduction": "把模糊伦理故事拆成可解释的判断",
+  "learningGoal": "在一个新的研究报告案例中，独立区分已知事实与推测，匹配可能涉及的伦理准则，提出有边界的合规行动。",
+  "scope": "一个 Activity，约 8 分钟；事实—准则—行动框架、一个示范案例和一个新案例；两道课后检查题",
+  "estimatedStudyTime": "8分钟",
+  "boundaries": {
+    "professional": [
+      "仅教学示例，不给投资建议"
+    ],
+    "safety": [],
+    "copyright": [
+      "原创案例，不复制官方题库"
+    ]
+  }
+}
+
+learningDesign（学习设计契约，内容形态的唯一权威，必须满足）：{
+  "courseMode": "exam-prep",
+  "learnerLevel": "beginner",
+  "competencyGoal": "在一个新的研究报告案例中，独立区分已知事实与推测，匹配可能涉及的伦理准则，提出有边界的合规行动。",
+  "competencyVerbs": [
+    "区分",
+    "匹配",
+    "解释",
+    "应用"
+  ],
+  "progression": [
+    {
+      "stage": "事实—准则—行动",
+      "purpose": "学会拆解一个案例，而非背诵准则名单",
+      "expectedEvidence": [
+        "对一个未见案例写出事实、可能准则与下一步行动，并解释原因"
+      ]
+    }
+  ],
+  "learningUnit": {
+    "label": "案例判断小步",
+    "rationale": "保持与旧课 Step 1 相同的能力目标",
+    "expectedScope": "只教事实—准则—行动框架；信息公开性与重大性仅作为示例，不展开完整伦理课程"
+  },
+  "assessment": {
+    "purpose": "检验迁移应用",
+    "formats": [
+      "single-choice",
+      "short-answer"
+    ],
+    "relationshipPattern": "activity-end",
+    "feedbackMode": "先尝试再显示反馈；解释依据与改进方法"
+  },
+  "contentPolicy": {
+    "requiredSections": [
+      "概念讲解",
+      "案例练习",
+      "课后测试"
+    ],
+    "optionalSections": [
+      "易错提醒",
+      "小结"
+    ],
+    "excludedSections": [
+      "投资推荐"
+    ],
+    "loadRules": []
+  },
+  "grounding": {
+    "userSources": [
+      "data/cfa/level-1/docs/v1_learn.md#Step-1（已剔除学员回答）"
+    ],
+    "authorityBoundary": "仅依据提供的旧教学片段设计教学；不宣称核对当前官方考纲，不引用官方原题",
+    "freshnessRequirement": "用于教学质量比较，不评估最新考试政策"
+  },
+  "interactionPolicy": {
+    "pacing": "一个小节",
+    "attemptBeforeFeedback": true,
+    "progressionRule": "完成本小节必做题后推进"
+  },
+  "masteryPolicy": {
+    "completionEvidence": [
+      "完成必做题"
+    ],
+    "masteryEvidence": [
+      "在新案例中解释三步判断"
+    ],
+    "reviewTrigger": "判断错误时复习",
+    "promotionRule": "本次实验不写学习进度"
+  }
+}
+
+teachingNorms（教学规范，必须满足）：{
+  "languageStyle": "简体中文，清晰、具体、像耐心教练",
+  "learningDesign": {
+    "courseMode": "exam-prep",
+    "learnerLevel": "beginner",
+    "competencyGoal": "在一个新的研究报告案例中，独立区分已知事实与推测，匹配可能涉及的伦理准则，提出有边界的合规行动。",
+    "competencyVerbs": [
+      "区分",
+      "匹配",
+      "解释",
+      "应用"
+    ],
+    "progression": [
+      {
+        "stage": "事实—准则—行动",
+        "purpose": "学会拆解一个案例，而非背诵准则名单",
+        "expectedEvidence": [
+          "对一个未见案例写出事实、可能准则与下一步行动，并解释原因"
+        ]
+      }
+    ],
+    "learningUnit": {
+      "label": "案例判断小步",
+      "rationale": "保持与旧课 Step 1 相同的能力目标",
+      "expectedScope": "只教事实—准则—行动框架；信息公开性与重大性仅作为示例，不展开完整伦理课程"
+    },
+    "assessment": {
+      "purpose": "检验迁移应用",
+      "formats": [
+        "single-choice",
+        "short-answer"
+      ],
+      "relationshipPattern": "activity-end",
+      "feedbackMode": "先尝试再显示反馈；解释依据与改进方法"
+    },
+    "contentPolicy": {
+      "requiredSections": [
+        "概念讲解",
+        "案例练习",
+        "课后测试"
+      ],
+      "optionalSections": [
+        "易错提醒",
+        "小结"
+      ],
+      "excludedSections": [
+        "投资推荐"
+      ],
+      "loadRules": []
+    },
+    "grounding": {
+      "userSources": [
+        "data/cfa/level-1/docs/v1_learn.md#Step-1（已剔除学员回答）"
+      ],
+      "authorityBoundary": "仅依据提供的旧教学片段设计教学；不宣称核对当前官方考纲，不引用官方原题",
+      "freshnessRequirement": "用于教学质量比较，不评估最新考试政策"
+    },
+    "interactionPolicy": {
+      "pacing": "一个小节",
+      "attemptBeforeFeedback": true,
+      "progressionRule": "完成本小节必做题后推进"
+    },
+    "masteryPolicy": {
+      "completionEvidence": [
+        "完成必做题"
+      ],
+      "masteryEvidence": [
+        "在新案例中解释三步判断"
+      ],
+      "reviewTrigger": "判断错误时复习",
+      "promotionRule": "本次实验不写学习进度"
+    }
+  },
+  "interactionRules": [
+    "只生成一个 Activity",
+    "先尝试再反馈",
+    "生成两道题，其中一道为可选 short-answer 迁移检查"
+  ],
+  "requiredContentSections": [
+    "概念讲解",
+    "案例练习",
+    "课后测试"
+  ]
+}
+
+硬性规则：禁止使用 Unit/Lesson/Chapter/Module 等旧术语；内容不得携带布局/CSS 决定；
+正确答案必须落在 choices 集合内；全部内容使用学习者的语言风格（teachingNorms.languageStyle）。
+
+共同参考资料（仅教学文字，非学员记录）：
+<reference>
+事实-准则-行动框架
+
+故事：研究员小林准备发布研究报告，同事转述“财务部朋友说下季度利润会超预期”。
+
+核心框架：
+
+| 步骤 | 问题 | 作用 |
+|---|---|---|
+| 事实 | 发生了什么？信息来自哪里？谁受影响？ | 把故事拆成证据 |
+| 准则 | 可能触发哪类职业行为准则？ | 找考试考点 |
+| 行动 | 合规做法是什么？需要拒绝、披露、记录、隔离还是升级？ | 选最稳答案 |
+
+公式：
+
+```text
+伦理判断 = 事实识别 + 准则匹配 + 合规行动
+```
+</reference>

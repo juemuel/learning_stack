@@ -1,0 +1,9 @@
+# Iteration15 因果归期、比较前提与错误表达式描述：定向提示修订
+
+真实15语义RED经独立审阅确认。只读draft04/editor05一致存在：block10及teachingSummary把两期差额源量写为第二年利息5在第二年产额外量，但正文08及表09明确首期5、次期5.25；等式5×0.05=.25正确却来源期错误。指数段称把指数当乘数，但实际示例只把内部一项乘期数，文字与表达式作用范围不符。原因题及总结仅给正利率同本金同期限就作严格大于预设，没有排除本活动已出现的一期相等边界；只检正确选项机制不足以核实题干前提。
+
+review_final已scope Yes且parent同意，限定三项generic修订：每因果量同一时间轴核明产生期→进入后续输入期→结果期，在正文/callout/逐期表/summary/teachingSummary交叉一致；利用本Activity实际出现的边界或相等案例反查题干预设/总结/反馈的严格比较必要条件；已有必要错误方法须给实际替换后的完整表达式，术语与语法作用范围一致，不混称单项相乘和整体括号相乘。未要求新增额外错法例，正确完整内容保留规则继续有效。
+
+仅改已有prompt句，无生产本例数字硬码、程序数学判定器、新字段/schema/call、draft fallback或semantic伪证；保持真实editor第二响应最终来源，未改任何raw/published。没有新runtime行为，使用真实15独立拒收作为语义RED，按现有meaningful81回归验证流程，真实模型语义达标仍待后续受控采样独立审阅。
+
+验证：五个聚焦文件81 tests通过（--maxWorkers=4，2.63秒）；项目typecheck、三个实验脚本strict TypeScript及diffcheck通过。未外呼；提交后由parent安排独立codegate，未经门不采样。

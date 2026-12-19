@@ -1,0 +1,176 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - paragraph: Learning Studio
+  - navigation "工作区切换":
+    - link "学习":
+      - /url: /learn/courses
+    - link "制作":
+      - /url: /author/courses
+- main:
+  - link "← 返回课程":
+    - /url: /learn/courses/cfa--level-1
+  - heading "CFA Level I 渐进式学习课程 · v2 Quantitative Methods：TVM、收益率、统计描述 学习页" [level=1]
+  - paragraph: 旧课程 HTML · 只读沙箱预览：页面脚本被禁用，不会写入学习进度（待迁移内容）。
+  - iframe:
+    - banner:
+      - paragraph: CFA Level I / @cfa-level-1 / V2 Learning Record
+      - heading "V2 Quantitative Methods：TVM、收益率、统计描述" [level=1]
+      - generic "Course command help": "? 课程指令"
+      - paragraph: 当前状态：Step 2 已开始，等待学员完成复利检查点后进入 Step 3。
+      - paragraph: 边界：本课程仅用于考试学习，不构成投资建议；讲解与练习为原创材料。
+    - main:
+      - article:
+        - generic: Step 1
+        - heading "今天的钱和未来的钱不是同一种钱" [level=2]
+        - paragraph: 故事：你有两个选择，今天拿到 100 元，或者一年后拿到 105 元。如果市场上相对稳妥的年化机会成本是 5%，这两个选择在经济意义上几乎等价。
+        - table:
+          - rowgroup:
+            - row "选择 内容":
+              - columnheader "选择"
+              - columnheader "内容"
+          - rowgroup:
+            - row "A 今天拿到 100 元":
+              - cell "A"
+              - cell "今天拿到 100 元"
+            - row "B 一年后拿到 105 元":
+              - cell "B"
+              - cell "一年后拿到 105 元"
+        - generic: 钱的价值 = 金额 + 时间 + 利率
+        - paragraph: CFA Quant 的 TVM 不是在问“100 和 105 谁大”，而是在问：不同时间点的钱，如何换算到同一个时间点比较？
+      - article:
+        - heading "未来值 Future Value" [level=2]
+        - paragraph:
+          - text: 如果今天有一笔钱
+          - code: PV
+          - text: ，每期收益率是
+          - code: r
+          - text: ，经过
+          - code: "N"
+          - text: 期后，它的未来值是：
+        - generic: FV = PV * (1 + r)^N
+        - table:
+          - rowgroup:
+            - row "参数 含义 本例":
+              - columnheader "参数"
+              - columnheader "含义"
+              - columnheader "本例"
+          - rowgroup:
+            - row "PV Present Value，现在的钱 100":
+              - cell "PV"
+              - cell "Present Value，现在的钱"
+              - cell "100"
+            - row "r 每期利率或收益率 5% = 0.05":
+              - cell "r"
+              - cell "每期利率或收益率"
+              - cell "5% = 0.05"
+            - row "N 期数 1":
+              - cell "N"
+              - cell "期数"
+              - cell "1"
+            - row "FV Future Value，未来的钱 105":
+              - cell "FV"
+              - cell "Future Value，未来的钱"
+              - cell "105"
+        - generic: FV = 100 * (1 + 0.05)^1 = 105
+      - article:
+        - heading "现值 Present Value" [level=2]
+        - paragraph: 如果一年后会收到 105 元，现在它值多少钱？
+        - generic: PV = FV / (1 + r)^N
+        - generic: PV = 105 / (1 + 0.05)^1 = 100
+        - paragraph: 这就是折现：把未来的钱拉回今天。
+      - article:
+        - generic: Step 2
+        - heading "复利：利息也会生利息" [level=2]
+        - paragraph: 故事：你把 100 元放进一个年化 5% 的账户，不取出来。第一年结束时是 105 元；第二年不是再加 5 元，而是对 105 元继续赚 5%。
+        - generic: 第 1 年：100 * 1.05 = 105 第 2 年：105 * 1.05 = 110.25
+        - paragraph: 多出来的 0.25，就是第一年利息在第二年继续赚到的利息。复利的核心不是“利率变了”，而是“计息的本金变大了”。
+        - paragraph: 两年期未来值仍然用同一个公式：
+        - generic: FV = PV * (1 + r)^N
+        - table:
+          - rowgroup:
+            - row "参数 数值 含义":
+              - columnheader "参数"
+              - columnheader "数值"
+              - columnheader "含义"
+          - rowgroup:
+            - row "PV 100 今天投入的钱":
+              - cell "PV"
+              - cell "100"
+              - cell "今天投入的钱"
+            - row "r 5% = 0.05 每年收益率":
+              - cell "r"
+              - cell "5% = 0.05"
+              - cell "每年收益率"
+            - row "N 2 投资 2 年":
+              - cell "N"
+              - cell "2"
+              - cell "投资 2 年"
+            - row "FV 110.25 两年后的钱":
+              - cell "FV"
+              - cell "110.25"
+              - cell "两年后的钱"
+        - generic: FV = 100 * (1 + 0.05)^2 FV = 100 * 1.1025 FV = 110.25
+        - paragraph:
+          - code: ^2
+          - text: 的意思不是乘以 2，而是连续滚两次：
+          - code: 100 -> 105 -> 110.25
+          - text: 。
+      - article:
+        - heading "单利 vs 复利" [level=2]
+        - table:
+          - rowgroup:
+            - row "方法 两年后金额 差异来源":
+              - columnheader "方法"
+              - columnheader "两年后金额"
+              - columnheader "差异来源"
+          - rowgroup:
+            - row "单利 110.00 只让原始本金赚利息":
+              - cell "单利"
+              - cell "110.00"
+              - cell "只让原始本金赚利息"
+            - row "复利 110.25 第二年让本金和第一年利息一起赚利息":
+              - cell "复利"
+              - cell "110.25"
+              - cell "第二年让本金和第一年利息一起赚利息"
+        - paragraph:
+          - text: CFA 题目默认更常见的是复利思维，除非题目明确说
+          - code: simple interest
+          - text: 。
+      - complementary:
+        - heading "官方基线提醒" [level=2]
+        - paragraph: 2026-10-08 重新查看官方 Level I 页面：2026 与 2027 权重并列展示。原课程采用 2026 基线，Quant 为 6-9%；2027 基线中 Quant 为 11-14%。
+        - paragraph: 本步先学习 TVM 基础。若按 2027 考试准备，后续应重新校准复习时间。
+        - heading "小实验" [level=2]
+        - paragraph: 把期数改成 3 年，观察复利如何一层层滚动。
+        - generic: PV = 100 N = 3 r = 5% FV = ?
+        - table:
+          - rowgroup:
+            - row "年份 金额":
+              - columnheader "年份"
+              - columnheader "金额"
+          - rowgroup:
+            - row "第 1 年 105.00":
+              - cell "第 1 年"
+              - cell "105.00"
+            - row "第 2 年 110.25":
+              - cell "第 2 年"
+              - cell "110.25"
+            - row "第 3 年 115.76":
+              - cell "第 3 年"
+              - cell "115.76"
+        - heading "检查点" [level=2]
+        - list:
+          - text: 如果
+          - code: PV=200
+          - text: ，
+          - code: r=5%
+          - text: ，
+          - code: N=2
+          - text: ，两年后的
+          - code: FV
+          - text: 是多少？
+          - text: 为什么两年复利不是简单的
+          - code: 200 + 200 * 5% * 2 = 220
+          - text: ？多出来的部分来自哪里？
+        - paragraph: 回答后再继续到 Step 3。

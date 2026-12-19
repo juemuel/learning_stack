@@ -1,0 +1,285 @@
+{
+  "flowId": "flow-f363e8a0-3b8f-43b0-8254-004e60339439",
+  "stepId": "flow-f363e8a0-3b8f-43b0-8254-004e60339439-step-005",
+  "record": {
+    "stepId": "flow-f363e8a0-3b8f-43b0-8254-004e60339439-step-005",
+    "templateStepId": "decode:course-outline",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:course-outline",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-10T23:22:57.077Z",
+    "finishedAt": "2026-10-10T23:22:57.082Z",
+    "durationMilliseconds": 5,
+    "callStarted": null,
+    "inputHash": "881d848bdb991664eb11a173318f8f5249e59d3d2ac31623116a11cbf409de7e",
+    "outputHash": "3ef4f470cac0e900dbe5b4b0c7be0371424205205bbfceb9e51d5bf6a2b3f1b5",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\n  \"title\": \"工作汇报技能训练营\",\n  \"description\": \"本课程旨在帮助零基础学习者系统掌握工作汇报的制作、呈现与评估能力。通过基础认知、结构设计、内容撰写、视觉化呈现、表达演练及综合实践六个循序渐进的阶段，最终能独立完成结构清晰、内容准确的工作汇报。\",\n  \"teachingNorms\": {\n    \"languageStyle\": \"专业清晰，鼓励实践\",\n    \"learningDesign\": {\n      \"courseMode\": \"training\",\n      \"learnerLevel\": \"beginner\",\n      \"competencyGoal\": \"能够独立制作、呈现并评估一份结构清晰、内容准确的工作汇报\",\n      \"competencyVerbs\": [\n        \"制作\",\n        \"呈现\",\n        \"评估\"\n      ],\n      \"progression\": [\n        {\n          \"stage\": \"基础认知\",\n          \"purpose\": \"理解工作汇报的目的、受众和基本要素\",\n          \"expectedEvidence\": [\n            \"能列举汇报的关键组成部分\"\n          ]\n        },\n        {\n          \"stage\": \"结构设计\",\n          \"purpose\": \"学会搭建清晰的汇报逻辑框架\",\n          \"expectedEvidence\": [\n            \"能绘制汇报结构图\"\n          ]\n        },\n        {\n          \"stage\": \"内容撰写\",\n          \"purpose\": \"掌握如何组织数据和文字以支持论点\",\n          \"expectedEvidence\": [\n            \"能撰写汇报大纲\"\n          ]\n        },\n        {\n          \"stage\": \"视觉化呈现\",\n          \"purpose\": \"学习使用图表和排版增强可读性\",\n          \"expectedEvidence\": [\n            \"能制作幻灯片草稿\"\n          ]\n        },\n        {\n          \"stage\": \"表达与演练\",\n          \"purpose\": \"练习口头汇报，提升表达流畅度\",\n          \"expectedEvidence\": [\n            \"能进行模拟汇报\"\n          ]\n        },\n        {\n          \"stage\": \"综合实践\",\n          \"purpose\": \"独立完成一份完整的工作汇报\",\n          \"expectedEvidence\": [\n            \"提交一份完整汇报作品\"\n          ]\n        }\n      ],\n      \"learningUnit\": {\n        \"label\": \"工作汇报技能\",\n        \"rationale\": \"通过系统化训练，从零构建汇报能力\",\n        \"expectedScope\": \"涵盖书面与口头汇报的基本全流程\"\n      },\n      \"assessment\": {\n        \"purpose\": \"检验学习成果，提供反馈以促进改进\",\n        \"formats\": [\n          \"single-choice\",\n          \"short-answer\",\n          \"self-check\"\n        ],\n        \"relationshipPattern\": \"形成性评估与总结性评估结合\",\n        \"feedbackMode\": \"即时反馈与延迟反馈结合\"\n      },\n      \"contentPolicy\": {\n        \"requiredSections\": [\n          \"引入\",\n          \"概念讲解\",\n          \"示范\",\n          \"练习\",\n          \"总结\"\n        ],\n        \"optionalSections\": [\n          \"案例分析\",\n          \"拓展阅读\"\n        ],\n        \"excludedSections\": [\n          \"高级演讲技巧\"\n        ],\n        \"loadRules\": [\n          {\n            \"metric\": \"每周练习时间\",\n            \"target\": \"2小时\",\n            \"maximum\": 5,\n            \"unit\": \"小时\"\n          }\n        ]\n      },\n      \"grounding\": {\n        \"userSources\": [],\n        \"authorityBoundary\": \"无官方大纲，基于通用教学原则推导\",\n        \"freshnessRequirement\": \"无\"\n      },\n      \"interactionPolicy\": {\n        \"pacing\": \"循序渐进，每周一个主题\",\n        \"attemptBeforeFeedback\": true,\n        \"progressionRule\": \"完成前一阶段练习并通过后进入下一阶段\"\n      },\n      \"masteryPolicy\": {\n        \"completionEvidence\": [\n          \"完成所有练习题目\"\n        ],\n        \"masteryEvidence\": [\n          \"独立完成一份汇报作品并达到评分标准\"\n        ],\n        \"reviewTrigger\": \"当测试成绩低于阈值时触发复习\",\n        \"promotionRule\": \"通过综合评估后视为掌握\"\n      }\n    },\n    \"interactionRules\": [\n      \"遵循循序渐进原则，每周一个主题\",\n      \"学习者需完成前一阶段练习并通过后方可进入下一阶段\",\n      \"提供即时反馈与延迟反馈相结合\",\n      \"形成性评估与总结性评估相结合\",\n      \"每周练习时间建议2小时，不超过5小时\"\n    ],\n    \"requiredContentSections\": [\n      \"引入\",\n      \"概念讲解\",\n      \"示范\",\n      \"练习\",\n      \"总结\"\n    ]\n  },\n  \"versionBlueprints\": [\n    {\n      \"id\": \"v1\",\n      \"title\": \"基础认知\",\n      \"introduction\": \"了解工作汇报的目的、受众和基本要素，建立初步认知。\",\n      \"learningGoal\": \"能列举汇报的关键组成部分\",\n      \"scope\": \"涵盖工作汇报的目的、受众、基本要素及关键组成部分\",\n      \"estimatedStudyTime\": \"2小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"适用于一般职场环境\"\n        ],\n        \"safety\": [\n          \"内容为学习与象征性分析，不构成专业建议\"\n        ],\n        \"copyright\": [\n          \"使用公开数据或自有数据\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v2\",\n      \"title\": \"结构设计\",\n      \"introduction\": \"学习搭建清晰的汇报逻辑框架。\",\n      \"learningGoal\": \"能绘制汇报结构图\",\n      \"scope\": \"包括汇报的逻辑结构、大纲设计、结构图绘制方法\",\n      \"estimatedStudyTime\": \"3小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"适用于一般职场环境\"\n        ],\n        \"safety\": [\n          \"内容为学习与象征性分析，不构成专业建议\"\n        ],\n        \"copyright\": [\n          \"使用公开数据或自有数据\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v3\",\n      \"title\": \"内容撰写\",\n      \"introduction\": \"掌握如何组织数据和文字以支持论点。\",\n      \"learningGoal\": \"能撰写汇报大纲\",\n      \"scope\": \"涵盖数据收集与整理、文字组织、论点支持、大纲撰写\",\n      \"estimatedStudyTime\": \"3小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"适用于一般职场环境\"\n        ],\n        \"safety\": [\n          \"内容为学习与象征性分析，不构成专业建议\"\n        ],\n        \"copyright\": [\n          \"使用公开数据或自有数据\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v4\",\n      \"title\": \"视觉化呈现\",\n      \"introduction\": \"学习使用图表和排版增强可读性。\",\n      \"learningGoal\": \"能制作幻灯片草稿\",\n      \"scope\": \"包括图表选择与设计、排版原则、幻灯片草稿制作\",\n      \"estimatedStudyTime\": \"3小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"适用于一般职场环境\"\n        ],\n        \"safety\": [\n          \"内容为学习与象征性分析，不构成专业建议\"\n        ],\n        \"copyright\": [\n          \"使用公开数据或自有数据\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v5\",\n      \"title\": \"表达与演练\",\n      \"introduction\": \"练习口头汇报，提升表达流畅度。\",\n      \"learningGoal\": \"能进行模拟汇报\",\n      \"scope\": \"涵盖口头表达技巧、演练方法、模拟汇报组织\",\n      \"estimatedStudyTime\": \"3小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"适用于一般职场环境\"\n        ],\n        \"safety\": [\n          \"内容为学习与象征性分析，不构成专业建议\"\n        ],\n        \"copyright\": [\n          \"使用公开数据或自有数据\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v6\",\n      \"title\": \"综合实践\",\n      \"introduction\": \"独立完成一份完整的工作汇报。\",\n      \"learningGoal\": \"提交一份完整汇报作品\",\n      \"scope\": \"综合运用所学，完成一份包含结构、内容、视觉和表达的完整汇报\",\n      \"estimatedStudyTime\": \"4小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"适用于一般职场环境\"\n        ],\n        \"safety\": [\n          \"内容为学习与象征性分析，不构成专业建议\"\n        ],\n        \"copyright\": [\n          \"使用公开数据或自有数据\"\n        ]\n      }\n    }\n  ]\n}"
+  },
+  "output": {
+    "title": "工作汇报技能训练营",
+    "description": "本课程旨在帮助零基础学习者系统掌握工作汇报的制作、呈现与评估能力。通过基础认知、结构设计、内容撰写、视觉化呈现、表达演练及综合实践六个循序渐进的阶段，最终能独立完成结构清晰、内容准确的工作汇报。",
+    "teachingNorms": {
+      "languageStyle": "专业清晰，鼓励实践",
+      "learningDesign": {
+        "courseMode": "training",
+        "learnerLevel": "beginner",
+        "competencyGoal": "能够独立制作、呈现并评估一份结构清晰、内容准确的工作汇报",
+        "competencyVerbs": [
+          "制作",
+          "呈现",
+          "评估"
+        ],
+        "progression": [
+          {
+            "stage": "基础认知",
+            "purpose": "理解工作汇报的目的、受众和基本要素",
+            "expectedEvidence": [
+              "能列举汇报的关键组成部分"
+            ]
+          },
+          {
+            "stage": "结构设计",
+            "purpose": "学会搭建清晰的汇报逻辑框架",
+            "expectedEvidence": [
+              "能绘制汇报结构图"
+            ]
+          },
+          {
+            "stage": "内容撰写",
+            "purpose": "掌握如何组织数据和文字以支持论点",
+            "expectedEvidence": [
+              "能撰写汇报大纲"
+            ]
+          },
+          {
+            "stage": "视觉化呈现",
+            "purpose": "学习使用图表和排版增强可读性",
+            "expectedEvidence": [
+              "能制作幻灯片草稿"
+            ]
+          },
+          {
+            "stage": "表达与演练",
+            "purpose": "练习口头汇报，提升表达流畅度",
+            "expectedEvidence": [
+              "能进行模拟汇报"
+            ]
+          },
+          {
+            "stage": "综合实践",
+            "purpose": "独立完成一份完整的工作汇报",
+            "expectedEvidence": [
+              "提交一份完整汇报作品"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "工作汇报技能",
+          "rationale": "通过系统化训练，从零构建汇报能力",
+          "expectedScope": "涵盖书面与口头汇报的基本全流程"
+        },
+        "assessment": {
+          "purpose": "检验学习成果，提供反馈以促进改进",
+          "formats": [
+            "single-choice",
+            "short-answer",
+            "self-check"
+          ],
+          "relationshipPattern": "形成性评估与总结性评估结合",
+          "feedbackMode": "即时反馈与延迟反馈结合"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "引入",
+            "概念讲解",
+            "示范",
+            "练习",
+            "总结"
+          ],
+          "optionalSections": [
+            "案例分析",
+            "拓展阅读"
+          ],
+          "excludedSections": [
+            "高级演讲技巧"
+          ],
+          "loadRules": [
+            {
+              "metric": "每周练习时间",
+              "target": "2小时",
+              "maximum": 5,
+              "unit": "小时"
+            }
+          ]
+        },
+        "grounding": {
+          "userSources": [],
+          "authorityBoundary": "无官方大纲，基于通用教学原则推导",
+          "freshnessRequirement": "无"
+        },
+        "interactionPolicy": {
+          "pacing": "循序渐进，每周一个主题",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "完成前一阶段练习并通过后进入下一阶段"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "完成所有练习题目"
+          ],
+          "masteryEvidence": [
+            "独立完成一份汇报作品并达到评分标准"
+          ],
+          "reviewTrigger": "当测试成绩低于阈值时触发复习",
+          "promotionRule": "通过综合评估后视为掌握"
+        }
+      },
+      "interactionRules": [
+        "遵循循序渐进原则，每周一个主题",
+        "学习者需完成前一阶段练习并通过后方可进入下一阶段",
+        "提供即时反馈与延迟反馈相结合",
+        "形成性评估与总结性评估相结合",
+        "每周练习时间建议2小时，不超过5小时"
+      ],
+      "requiredContentSections": [
+        "引入",
+        "概念讲解",
+        "示范",
+        "练习",
+        "总结"
+      ]
+    },
+    "versionBlueprints": [
+      {
+        "id": "v1",
+        "title": "基础认知",
+        "introduction": "了解工作汇报的目的、受众和基本要素，建立初步认知。",
+        "learningGoal": "能列举汇报的关键组成部分",
+        "scope": "涵盖工作汇报的目的、受众、基本要素及关键组成部分",
+        "estimatedStudyTime": "2小时",
+        "boundaries": {
+          "professional": [
+            "适用于一般职场环境"
+          ],
+          "safety": [
+            "内容为学习与象征性分析，不构成专业建议"
+          ],
+          "copyright": [
+            "使用公开数据或自有数据"
+          ]
+        }
+      },
+      {
+        "id": "v2",
+        "title": "结构设计",
+        "introduction": "学习搭建清晰的汇报逻辑框架。",
+        "learningGoal": "能绘制汇报结构图",
+        "scope": "包括汇报的逻辑结构、大纲设计、结构图绘制方法",
+        "estimatedStudyTime": "3小时",
+        "boundaries": {
+          "professional": [
+            "适用于一般职场环境"
+          ],
+          "safety": [
+            "内容为学习与象征性分析，不构成专业建议"
+          ],
+          "copyright": [
+            "使用公开数据或自有数据"
+          ]
+        }
+      },
+      {
+        "id": "v3",
+        "title": "内容撰写",
+        "introduction": "掌握如何组织数据和文字以支持论点。",
+        "learningGoal": "能撰写汇报大纲",
+        "scope": "涵盖数据收集与整理、文字组织、论点支持、大纲撰写",
+        "estimatedStudyTime": "3小时",
+        "boundaries": {
+          "professional": [
+            "适用于一般职场环境"
+          ],
+          "safety": [
+            "内容为学习与象征性分析，不构成专业建议"
+          ],
+          "copyright": [
+            "使用公开数据或自有数据"
+          ]
+        }
+      },
+      {
+        "id": "v4",
+        "title": "视觉化呈现",
+        "introduction": "学习使用图表和排版增强可读性。",
+        "learningGoal": "能制作幻灯片草稿",
+        "scope": "包括图表选择与设计、排版原则、幻灯片草稿制作",
+        "estimatedStudyTime": "3小时",
+        "boundaries": {
+          "professional": [
+            "适用于一般职场环境"
+          ],
+          "safety": [
+            "内容为学习与象征性分析，不构成专业建议"
+          ],
+          "copyright": [
+            "使用公开数据或自有数据"
+          ]
+        }
+      },
+      {
+        "id": "v5",
+        "title": "表达与演练",
+        "introduction": "练习口头汇报，提升表达流畅度。",
+        "learningGoal": "能进行模拟汇报",
+        "scope": "涵盖口头表达技巧、演练方法、模拟汇报组织",
+        "estimatedStudyTime": "3小时",
+        "boundaries": {
+          "professional": [
+            "适用于一般职场环境"
+          ],
+          "safety": [
+            "内容为学习与象征性分析，不构成专业建议"
+          ],
+          "copyright": [
+            "使用公开数据或自有数据"
+          ]
+        }
+      },
+      {
+        "id": "v6",
+        "title": "综合实践",
+        "introduction": "独立完成一份完整的工作汇报。",
+        "learningGoal": "提交一份完整汇报作品",
+        "scope": "综合运用所学，完成一份包含结构、内容、视觉和表达的完整汇报",
+        "estimatedStudyTime": "4小时",
+        "boundaries": {
+          "professional": [
+            "适用于一般职场环境"
+          ],
+          "safety": [
+            "内容为学习与象征性分析，不构成专业建议"
+          ],
+          "copyright": [
+            "使用公开数据或自有数据"
+          ]
+        }
+      }
+    ]
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "881d848bdb991664eb11a173318f8f5249e59d3d2ac31623116a11cbf409de7e",
+  "outputHash": "3ef4f470cac0e900dbe5b4b0c7be0371424205205bbfceb9e51d5bf6a2b3f1b5",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

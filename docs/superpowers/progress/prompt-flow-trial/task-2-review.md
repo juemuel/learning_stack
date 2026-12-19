@@ -1,0 +1,53 @@
+# Task 2 independent source review
+
+**Spec: FAIL. Quality: FAIL.** Two blocking findings require focused fixes and re-review before the Task 2 source gate passes.
+
+Reviewed the stopped frontend snapshot based on `d5fa277e`, the staged `task-2-review-package.txt`, complete relevant product/test source, the governing design and implementation plan, the locked Task 1 DTO/report and original/re-review findings, and Task 2 implementation/evidence reports. Source root: `C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio`. A fresh SHA256 comparison matched all 12 files in `task-2-source-hashes.json`; no source changes occurred during this review. Applied the Vercel React best-practices checklist to effects, cleanup, async ownership, state derivation, accessibility and component boundaries.
+
+## Blocking findings
+
+### R1 — [P2] Preserve flow identity and the user's selected mode when a single-node POST completes
+
+Location: `src/web/pages/PromptWorkbenchPage.tsx:197`, in the integration introduced by lines 51–53 and 154–158. Related flow behavior: `src/web/components/PromptFlowRunPanel.tsx:64`, `:89`, `:149` and `:153`.
+
+The single-node success handler still calls `setSearch({ trialId: result.trialId })`, replacing the entire query. In the new two-mode page this deletes the independent `flowId` and explicit `mode`. The flow panel intentionally stays mounted, so its old run survives. However, its poll effect returns immediately without a URL `flowId`, while `visibleRun` deliberately accepts the retained run when that parameter is absent. This creates a stale running display with no poller or GET refresh button.
+
+Concrete trigger: restore/start a flow and receive a running snapshot; switch to prompt mode; run the independent current-node trial; let its POST succeed; return to flow mode. The old running flow remains visible, its active node/edge and timer can resume, but no GET can observe its eventual terminal state because the flow identity was removed. The running-state guard also keeps the flow run button disabled. A delayed single-node response that arrives after the user has already switched to flow mode additionally resets the selected mode to prompt. This violates spec §8's independent identities, explicit mode ownership and real current execution display.
+
+Minimum fix: update only the trial query parameter with a functional URL merge, preserving `flowId`, the latest explicit `mode` and unrelated parameters. A late trial response must update only its own result, with appropriate obsolete/unmount guards, and must not choose the current graph mode. Ensure a retained flow's polling/read identity remains available whenever that run is displayed as active; either retain that identity independently or stop presenting an active run if its identity is deliberately cleared. Do not start either endpoint automatically while restoring either identity.
+
+Required regressions: (1) running flow → prompt → successful single trial → flow, retaining the flow ID and observing a subsequent GET terminal result; (2) deferred single POST → switch to flow → resolve POST, preserving flow mode/identity and keeping only the mode-appropriate poller; (3) refresh the resulting URL and verify GET-only restoration. Existing integration tests exercise mode switching and unknown-flow intent preservation, but never complete an independent trial between those switches.
+
+### R2 — [P2] Do not discard transfer edits made while a configuration write is pending
+
+Location: `src/web/components/PromptFlowRunPanel.tsx:105`, called at `:162`, `:163` and `:166`; unguarded editable inputs in `src/web/components/PromptFlowTransferEditor.tsx:21`, `:27` and `:30`.
+
+Saving, activating or restoring sets the panel's `busy` flag, but the transfer editor receives no disabled/write-pending state and keeps its label, mappings and selectors editable. Each successful response calls `adopt`, which unconditionally replaces `working` with the server's saved/active bundle. The response corresponds to the earlier request, so it silently overwrites edits made during the await. This is distinct from the tested 409 case, where the catch path correctly preserves edits. The original prompt editor disables its editable textareas while its own configuration operations are busy; the new transfer editor lacks equivalent protection.
+
+Concrete trigger: change a transfer label to A, click Save, keep the save promise pending, change the label or mapping to B, then resolve the request with the correctly saved A revision. `adopt` replaces B with A and the UI reports a clean saved state. The same issue occurs when editing during activation or history restoration. This loses user configuration and violates the task's preservation/async-risk requirement.
+
+Minimum fix: distinguish the request's submitted working generation/signature from current working state. Always adopt returned revision metadata, but replace the working bundle only if it is still the submitted generation; otherwise keep the later edits dirty against the newly saved baseline. Alternatively disable transfer editing specifically while an operation that replaces working is pending. Do not disable legitimate working edits merely because a flow is running: those edits must remain available for the next frozen submission.
+
+Required regressions: deferred save followed by a newer label/mapping edit; deferred activate/restore followed by a newer working edit (or assertions that the relevant controls are disabled during those writes). Resolve each response and assert either preserved later edits plus correct dirty state, or prevented edits; retain the existing CAS-conflict and running-snapshot freeze assertions.
+
+## Checked behavior and evidence
+
+- The primary canvas uses the server registry's separate execution templates, with actual `stepId` records; no fake PromptNodeId or client timer advances execution. Node/edge animation requires server active IDs and stops on read interruption/hidden mode. Complete fast-step history stays selectable. The R1 integration gap can prevent fresh truth from ever being read, despite the canvas itself correctly consuming its props.
+- Branch starts come from `allowedStarts`; call bounds and null counts come from preview. Complete validated `startContext` is copied for custom editing, separately from `processedSeed`. Invalid custom/history JSON stops before any request. Example/custom/unknown-evidence and semantic-not-run labels avoid claiming actual learning completion or HTML teaching quality.
+- Both bundles are cloned for submission. Unknown POST keeps the original key and body, and confirmation is explicit. A fresh terminal-run submission creates a fresh key. Workspace/provider state does not trigger POST/activation, and initial flowId restoration reads only GET.
+- Typed client schemas match the locked shared fields, including required complete `startContext`, callStarted, selection provenance, validation scope/version/time and detail artifacts. Non-success responses retain HTTP status, code and message; successful malformed responses are rejected. GET run/step responses additionally check identity.
+- Step details use cancellation, AbortController, request generation and flow/step identity checks, including `record.stepId`; prior details are hidden immediately when identity differs. Flow and processing preview results are guarded against changed form/configuration signatures. Actual nested transfer output, provenance/changes/hash, raw response, normalization and gate fields are exposed. `ok:false` diagnostics show the repair warning.
+- Transfer editing uses registry source/pointer allowlists and typed index/id operations. Preview/save/activate/restore send the actual working bundle or CAS IDs through their dedicated endpoints. No arbitrary script/path editor or operation reordering is exposed. Dirty-state CAS rejection and explicit metadata re-read preserve working state; R2 concerns successful responses while edits continue.
+- Flow polling aborts and clears timeouts on identity/mode/unmount changes, schedules again only after a valid running response, and stops on GET failure until explicit read. Elapsed intervals, native wheel listeners, window resize listeners and ResizeObserver have cleanup. State is retained across ordinary mode switches, including unknown flow intent. No new shared mutable React module state or cross-component fake progress authority was introduced.
+- Source contains keyboard pan/zoom/fit controls, a reused drag/keyboard resize handle, close/Escape focus return, mobile size clamps, bounded artifact scrolling and reduced-motion overrides. The stage live region is separate from the non-live elapsed timer. These are source checks, **not actual browser validation**; pointer capture, 390px overflow, focus behavior, layout and reduced-motion visuals remain root's isolated-browser acceptance gate.
+- Inspected recorded `task-2-green.txt`: 7 files / 61 tests passed. Inspected typecheck and isolated Vite build output; implementation report records exit 0, 153 modules and the isolated asset names. The focused tests assert rendered state, request bodies/IDs and delayed responses rather than only repeating implementation expressions, but they omit R1/R2 interleavings.
+- Root separately reported the stopped pre-fix full-suite result: 137 passed / 1 skipped files and 1257 passed / 5 skipped tests, exit 0. That belongs to this **pre-fix** snapshot and must not be relabeled as a post-fix full-suite result. The reviewer did not rerun the suite or start services.
+
+## Minor suggestions (not source-gate blockers)
+
+- `PromptFlowRunPanel.tsx:140` builds both selector shortcuts from the global allowlist. In compat mode the graph has no `slot-select`, so “编辑槽选择器” sets a selection that resolves to no sidebar. Filter these shortcuts to steps in the applicable graph, or make the absence explicit.
+- The new sidebar declares tab roles but does not associate a tabpanel with `aria-controls`/`aria-labelledby` or implement tab arrow-key navigation. Plain buttons remain operable, but complete the declared tab pattern during accessibility polishing.
+
+## Re-review boundary
+
+Re-review R1/R2 fixes with focused deferred-response regressions, existing affected web tests and typecheck; retain the stopped-source hash/report discipline. No product/test edits, services, browser launches, real/provider calls, new agents, broad test runs, builds or commits were performed by this reviewer. Only this review report was created. Source PASS would still leave root's separate whole-review, isolated browser and safe 4450 delivery gates outstanding.

@@ -1,0 +1,218 @@
+[
+  {
+    "path": "D:\\proj\\learning_stack\\data\\README.md",
+    "hash": "487122E7AF8A76A72651D76B12F28710DF32199C7FC65C7884B75B81767A2D9D"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\bitcoin\\.gitkeep",
+    "hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\bitcoin\\v1_core_chain\\block.py",
+    "hash": "E992C0B603DAB290C261BDBE265428AB6780C6D55E1777C68D997FF08F9F6D30"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\bitcoin\\v1_core_chain\\blockchain.py",
+    "hash": "3AABEA996D927FB9F3B62E10FA0CB5AC32922F8D5B2F1AC19596D53564360128"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\bitcoin\\v1_core_chain\\main.py",
+    "hash": "276EDDCDC90D45BFDBE307E054A6A816EA5D8DEF8026F1109DC5D6004070C2B0"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\bitcoin\\v1_core_chain\\README.md",
+    "hash": "F646F107B41E5FE450CB565BCC8960EA91BEB104DD58E43A2C4481B095A6592C"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\bitcoin\\v1_core_chain\\docs\\course-state.json",
+    "hash": "AF66ECC8B6DE26C0206E1097D7B05AA53BB3456215575AF21134E323DE8A38B4"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\bitcoin\\v1_core_chain\\docs\\progress.html",
+    "hash": "53E0F5670670DC1431B7FEF51C765C00F4145DD61A670DF844EB030D2052008B"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\bitcoin\\v1_core_chain\\__pycache__\\block.cpython-314.pyc",
+    "hash": "BA4D5A338305CBAE864B0A53B7F1BFB1E399226AB5A4CD6AE2D8A653F139D394"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\bitcoin\\v1_core_chain\\__pycache__\\blockchain.cpython-314.pyc",
+    "hash": "4828571CD6B68BD55DA017D919DC070615F4E46B444B9AE1E7E907C3DD949D85"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\cfa\\level-1\\README.md",
+    "hash": "BEC12F62A6E7180E14868C343662E46CA12940D4E088C0F48F4221481906283F"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\cfa\\level-1\\docs\\course-state.json",
+    "hash": "CE1261F16E185A2838E25E90916C2568D87A114E654303D2A9EB4A0D2AFBD667"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\cfa\\level-1\\docs\\progress.html",
+    "hash": "B43E52397EA1140EF86F568D170BE49E4AE5E116838B400E7967C4FD03E81B09"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\cfa\\level-1\\docs\\v1_learn.html",
+    "hash": "62D768BAACE0186F5A0190CC46E10E709459BF235F89A32F235F2E432EF7F5B7"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\cfa\\level-1\\docs\\v1_learn.md",
+    "hash": "FFECC6C951293E11AC1F37029E0F2CDA621439BDD7C5068C5E526D996493DD80"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\cfa\\level-1\\docs\\v1_summary.html",
+    "hash": "1243EACC6FB71DFFFD61071761CD9AE4BC4C8DDE27F1A7FF3553A76748E01158"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\cfa\\level-1\\docs\\v1_summary.md",
+    "hash": "988EDE85D22B195EDFD7F2FD033E0353D5D181531AEA57AB645D7958212339B9"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\cfa\\level-1\\docs\\v2_learn.html",
+    "hash": "57FF44762F16DFF0D9F924A0195E1A7F32D2A782090A6FF7BB1B1920AB34BE50"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\cfa\\level-1\\docs\\v2_learn.md",
+    "hash": "913F9BFB0C3B82D40F6B762B25C307DF9729A193C219798F3635F3E2031205AF"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\chinese-metaphysics\\README.md",
+    "hash": "D8B1D1E4946DC3C59F7C610FB6F14E8FBF3E4E1E41E71DED2824FDF6FBBC52C2"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\chinese-metaphysics\\docs\\course-state.json",
+    "hash": "ED664F318EA76B3DEE90C9EBB14F68D2525A5993BADE6A4D7D9261F4710E21A8"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\chinese-metaphysics\\docs\\progress.html",
+    "hash": "42F34E968B7B8937B48AD904793828724D4BC6493EA891CF41BCD18A3F77F892"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\chinese-metaphysics\\docs\\v1_learn.html",
+    "hash": "B154EC19E4FAD5F3E4CB3589A9CC71FDE61B0E17EA2C666A4FD577FFEF256C25"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\chinese-metaphysics\\docs\\v1_learn.md",
+    "hash": "BA03E1DE6C8063168C626B3F7EA14B9EE783557D6A6AAAEF56B1607B6B145604"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\chinese-metaphysics\\docs\\v1_summary.html",
+    "hash": "1F62FE60EA52738C696F9378D09EF914042669C99D4ED072DAA89B50BF806F75"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\chinese-metaphysics\\docs\\v1_summary.md",
+    "hash": "2648D3C3507A0D226ACC3E749046FF8A61647B859B926CF245CAE94294451AFC"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\languages\\japanese\\jlpt-n4\\README.md",
+    "hash": "51BF4CB981E0771EF386A911DD06CFB21228C712BAC6CF4435AF456E8257BE63"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\languages\\japanese\\jlpt-n4\\docs\\course-state.json",
+    "hash": "6788A5385AA4064E7A43F6A36310DFA66144D53114CCEE815EE86CF14B0D26E6"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\languages\\japanese\\jlpt-n4\\docs\\progress.html",
+    "hash": "20CE4C9AC776C0FF342A784093ED9FAA57E8235FDBBA9C68700BCB1B28E55DBD"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\languages\\japanese\\jlpt-n5\\README.md",
+    "hash": "0C39259D97C7C4735AF98BFF0BED12CE37F8D45EC8A5B8C062893B8047B99FAA"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\languages\\japanese\\jlpt-n5\\docs\\course-state.json",
+    "hash": "F44EA3DAC7F69C7DB510705DB75C93E27D54B16D22119DEB0D651161E2F6DA5B"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\languages\\japanese\\jlpt-n5\\docs\\progress.html",
+    "hash": "2EA695789D5F375AE534AD51103F251C4F484DA7A6642C4997A351801F7F5854"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\languages\\japanese\\jlpt-n5\\docs\\v1_learn.html",
+    "hash": "DF8763D87682F787ED8BC749FCC05EA03AFE5FF181EA485AA4C0F12585A70367"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\languages\\japanese\\jlpt-n5\\docs\\v1_learn.md",
+    "hash": "615DCD5D7263A3309432442ACB56EE9443F9BC031EF64AB8C744F965689FD502"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\languages\\japanese\\jlpt-n5\\docs\\v1_summary.html",
+    "hash": "929D3E9B8BFD8954090F0D676812D5027E8F1C0B7B366C8EF30EFB581293CFFB"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\languages\\japanese\\jlpt-n5\\docs\\v1_summary.md",
+    "hash": "CADDB777D35EA96E71294B6DEF8EC4D1533435B83B878BA228A5A412A3DE346B"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\languages\\japanese\\jlpt-n5\\docs\\v2_learn.html",
+    "hash": "BEB01E47C0C9EC612566CADB3F559E87E7F5E3E373D310B9A836FE16A9591308"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\languages\\japanese\\jlpt-n5\\docs\\v2_learn.md",
+    "hash": "CE5D8ED06E8D17566233D65AB8835C9DB987D61DFE139E0CE237B0B2323E85E5"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\machine-learning\\.gitkeep",
+    "hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\opencv-course\\docs\\course-state.json",
+    "hash": "1FB6E6BF1B20D0ED50171E6AB35C1A08DC30EAED368EC949E3D10582ED6F7276"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\opencv-course\\docs\\progress.html",
+    "hash": "D4235D2D42BD96E4BBF2F0E19411524A6453D378BBC58D7C25E88E3C4B26AECF"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\opencv-course\\docs\\v2_learn.html",
+    "hash": "4F76013CFE17B27BD657BDCDFD5BC59C9315A27E3107DDC7C978332C22B73AE7"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\opencv-course\\docs\\v2_learn.md",
+    "hash": "CA6127D2042EC680A2414613EEB962C642A4DE1B43C1F9D809B66BE9BFC227D6"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\opencv-course\\docs\\v2_summary.html",
+    "hash": "1176B98A89BE788B23595A4F334E406508D3E26E6E46CB3A56C02EE8F15804AF"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\opencv-course\\docs\\v2_summary.md",
+    "hash": "0594C610474B1DA10AC827E4891A52C877450F152D401E51766B3A61AA86BB98"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\opencv-course\\v1_machine-vision-intro\\lecture-record.md",
+    "hash": "AEA6958B2D11C7EE6CE6DC7CC1F4464D0E5F7E60AAE9F4EAF1FEE21AAD4E08AE"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\opencv-course\\v1_machine-vision-intro\\summary.md",
+    "hash": "4104A6DFB2CCA5999994C2F27D806C9FF772154AA4AD6CA292358EE9C8676FE5"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\quant\\README.md",
+    "hash": "300AE352F97238A197ADDB3FFAC4DA39FDD6F629892FA6ECA2DC10090A1B0ED8"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\quant\\futures\\README.md",
+    "hash": "DA1868677DC537079E5101B7CD8C0F429A1614DC43810EE72343641DA95D5190"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\quant\\futures\\v1-contract-basics\\lecture-record.md",
+    "hash": "8462F56ECCC175C85E0EC2A254C882592EB210500AA6D1DAB766ACFF9CC0B133"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\quant\\quant-101\\README.md",
+    "hash": "C7DCECC65C394E4BAD6619B2D1D2D04F0B394CEA5AD70DD94F05016864A9AA48"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\quant\\quant-101\\docs\\course-state.json",
+    "hash": "32EFBBABB1A553C6F860DCA184C8A9E1A14863C962CE95EAA8B320D54AAADEA5"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\quant\\quant-101\\docs\\progress.html",
+    "hash": "2D941DFD370D81BD492806021DDF8780F177C64DF4DF0800D8BAAD73C7F2C5EA"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\quant\\quant-101\\v1-market-data\\lecture-record.md",
+    "hash": "6392D23D893E176A5CE6709837620D94EF2E267CA697B57B5B4B56F1E9B4EB1E"
+  }
+]

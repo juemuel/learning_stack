@@ -1,0 +1,895 @@
+{
+  "flowId": "flow-460b57f6-6683-40e9-aeeb-e19f7d347557",
+  "stepId": "flow-460b57f6-6683-40e9-aeeb-e19f7d347557-step-016",
+  "record": {
+    "stepId": "flow-460b57f6-6683-40e9-aeeb-e19f7d347557-step-016",
+    "templateStepId": "draft-diagnostics",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "draft-diagnostics",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T01:15:34.727Z",
+    "finishedAt": "2026-10-11T01:15:34.730Z",
+    "durationMilliseconds": 3,
+    "callStarted": null,
+    "inputHash": "2892fca6ef7216f57bad81dd19e5fdd6d49f2ded1402cb36f3204405ed0f4c02",
+    "outputHash": "7d5894449d450ab5ca533b7ef035519667c155cde071ad607ea43bbd985505da",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "context": {
+      "identity": {
+        "courseId": "flow-trial",
+        "syllabusRevisionId": "syl-flowtrial",
+        "blueprintId": "v1",
+        "learnerId": "default"
+      },
+      "contractRevisionId": "ctr-flowtrial",
+      "learningDesign": {
+        "courseMode": "structured-tutorial",
+        "learnerLevel": "absolute-beginner",
+        "competencyGoal": "能够独立解读简单卦象，并运用周易基本原理分析生活情境",
+        "competencyVerbs": [
+          "解读",
+          "分析",
+          "运用",
+          "解释"
+        ],
+        "progression": [
+          {
+            "stage": "周易入门",
+            "purpose": "建立对周易整体框架和基本概念的认识",
+            "expectedEvidence": [
+              "能列举阴阳、八卦、六十四卦的基本含义",
+              "能说明周易的结构：卦、爻、卦辞、爻辞"
+            ]
+          },
+          {
+            "stage": "卦象与卦辞",
+            "purpose": "学习卦象、卦辞和爻辞的解读",
+            "expectedEvidence": [
+              "能识别常见卦象并解释其象征",
+              "能背诵部分卦辞和爻辞"
+            ]
+          },
+          {
+            "stage": "易理与哲学",
+            "purpose": "理解周易的核心思想与变化原理",
+            "expectedEvidence": [
+              "能阐述阴阳、五行、变易等概念",
+              "能运用易理解释简单现象"
+            ]
+          },
+          {
+            "stage": "基础占卜",
+            "purpose": "学会起卦和初步断卦",
+            "expectedEvidence": [
+              "能演示起卦过程",
+              "能根据卦象和爻辞进行简单判断"
+            ]
+          },
+          {
+            "stage": "应用与实践",
+            "purpose": "将周易应用于实际生活决策",
+            "expectedEvidence": [
+              "能结合具体问题分析卦象",
+              "能撰写简短的应用心得"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "周易基础单元",
+          "rationale": "帮助学习者从零建立系统认知",
+          "expectedScope": "涵盖周易基本概念、卦象、易理、占卜与应用"
+        },
+        "assessment": {
+          "purpose": "检验学习效果，巩固知识，提供反馈",
+          "formats": [
+            "single-choice",
+            "short-answer",
+            "self-check"
+          ],
+          "relationshipPattern": "形成性评估与总结性评估结合，每阶段有小测验，课程结束有综合测试",
+          "feedbackMode": "即时反馈与延迟反馈结合，提供解析与学习建议"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "概念讲解",
+            "案例示范",
+            "课堂练习",
+            "总结回顾"
+          ],
+          "optionalSections": [
+            "拓展阅读",
+            "历史背景",
+            "名家解读"
+          ],
+          "excludedSections": [
+            "深奥象数推演",
+            "学术考据"
+          ],
+          "loadRules": [
+            {
+              "metric": "每课时长",
+              "target": "45分钟",
+              "maximum": 60,
+              "unit": "分钟"
+            },
+            {
+              "metric": "每阶段练习题量",
+              "target": "10题",
+              "maximum": 15,
+              "unit": "题"
+            }
+          ]
+        },
+        "grounding": {
+          "userSources": [
+            "用户输入：从零学习周易，循序渐进"
+          ],
+          "authorityBoundary": "以通行本《周易》为基准，参考主流注释本",
+          "freshnessRequirement": "使用最新印刷版教材，避免过时解读"
+        },
+        "interactionPolicy": {
+          "pacing": "循序渐进，每阶段预留复习时间",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "完成前一阶段评估且正确率达70%以上方可进入下一阶段"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "完成所有阶段练习",
+            "通过每阶段测验"
+          ],
+          "masteryEvidence": [
+            "能独立解读陌生卦象",
+            "能应用周易分析实际问题"
+          ],
+          "reviewTrigger": "当阶段测验正确率低于70%时，触发复习",
+          "promotionRule": "完成本阶段所有学习任务且测验达标，可晋升下一阶段"
+        }
+      },
+      "teachingNorms": {
+        "languageStyle": "中文，通俗易懂，注重概念解析与实例结合",
+        "learningDesign": {
+          "courseMode": "structured-tutorial",
+          "learnerLevel": "absolute-beginner",
+          "competencyGoal": "能够独立解读简单卦象，并运用周易基本原理分析生活情境",
+          "competencyVerbs": [
+            "解读",
+            "分析",
+            "运用",
+            "解释"
+          ],
+          "progression": [
+            {
+              "stage": "周易入门",
+              "purpose": "建立对周易整体框架和基本概念的认识",
+              "expectedEvidence": [
+                "能列举阴阳、八卦、六十四卦的基本含义",
+                "能说明周易的结构：卦、爻、卦辞、爻辞"
+              ]
+            },
+            {
+              "stage": "卦象与卦辞",
+              "purpose": "学习卦象、卦辞和爻辞的解读",
+              "expectedEvidence": [
+                "能识别常见卦象并解释其象征",
+                "能背诵部分卦辞和爻辞"
+              ]
+            },
+            {
+              "stage": "易理与哲学",
+              "purpose": "理解周易的核心思想与变化原理",
+              "expectedEvidence": [
+                "能阐述阴阳、五行、变易等概念",
+                "能运用易理解释简单现象"
+              ]
+            },
+            {
+              "stage": "基础占卜",
+              "purpose": "学会起卦和初步断卦",
+              "expectedEvidence": [
+                "能演示起卦过程",
+                "能根据卦象和爻辞进行简单判断"
+              ]
+            },
+            {
+              "stage": "应用与实践",
+              "purpose": "将周易应用于实际生活决策",
+              "expectedEvidence": [
+                "能结合具体问题分析卦象",
+                "能撰写简短的应用心得"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "周易基础单元",
+            "rationale": "帮助学习者从零建立系统认知",
+            "expectedScope": "涵盖周易基本概念、卦象、易理、占卜与应用"
+          },
+          "assessment": {
+            "purpose": "检验学习效果，巩固知识，提供反馈",
+            "formats": [
+              "single-choice",
+              "short-answer",
+              "self-check"
+            ],
+            "relationshipPattern": "形成性评估与总结性评估结合，每阶段有小测验，课程结束有综合测试",
+            "feedbackMode": "即时反馈与延迟反馈结合，提供解析与学习建议"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "概念讲解",
+              "案例示范",
+              "课堂练习",
+              "总结回顾"
+            ],
+            "optionalSections": [
+              "拓展阅读",
+              "历史背景",
+              "名家解读"
+            ],
+            "excludedSections": [
+              "深奥象数推演",
+              "学术考据"
+            ],
+            "loadRules": [
+              {
+                "metric": "每课时长",
+                "target": "45分钟",
+                "maximum": 60,
+                "unit": "分钟"
+              },
+              {
+                "metric": "每阶段练习题量",
+                "target": "10题",
+                "maximum": 15,
+                "unit": "题"
+              }
+            ]
+          },
+          "grounding": {
+            "userSources": [
+              "用户输入：从零学习周易，循序渐进"
+            ],
+            "authorityBoundary": "以通行本《周易》为基准，参考主流注释本",
+            "freshnessRequirement": "使用最新印刷版教材，避免过时解读"
+          },
+          "interactionPolicy": {
+            "pacing": "循序渐进，每阶段预留复习时间",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "完成前一阶段评估且正确率达70%以上方可进入下一阶段"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "完成所有阶段练习",
+              "通过每阶段测验"
+            ],
+            "masteryEvidence": [
+              "能独立解读陌生卦象",
+              "能应用周易分析实际问题"
+            ],
+            "reviewTrigger": "当阶段测验正确率低于70%时，触发复习",
+            "promotionRule": "完成本阶段所有学习任务且测验达标，可晋升下一阶段"
+          }
+        },
+        "interactionRules": [
+          "每阶段包含概念讲解、案例示范、课堂练习、总结回顾",
+          "形成性评估与总结性评估结合，每阶段有小测验，课程结束有综合测试",
+          "即时反馈与延迟反馈结合，提供解析与学习建议",
+          "完成前一阶段评估且正确率达70%以上方可进入下一阶段",
+          "当阶段测验正确率低于70%时，触发复习",
+          "每课时长45分钟，最多60分钟",
+          "每阶段练习题量10题，最多15题"
+        ],
+        "requiredContentSections": [
+          "概念讲解",
+          "案例示范",
+          "课堂练习",
+          "总结回顾"
+        ]
+      },
+      "blueprint": {
+        "id": "v1",
+        "title": "周易入门",
+        "introduction": "建立对周易整体框架和基本概念的认识",
+        "learningGoal": "能列举阴阳、八卦、六十四卦的基本含义，能说明周易的结构：卦、爻、卦辞、爻辞",
+        "scope": "学习阴阳、八卦、六十四卦的基本概念，了解周易的结构：卦、爻、卦辞、爻辞",
+        "estimatedStudyTime": "3-4 小时",
+        "boundaries": {
+          "professional": [
+            "以通行本《周易》为基准，参考主流注释本"
+          ],
+          "safety": [
+            "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+          ],
+          "copyright": [
+            "使用最新印刷版教材，避免过时解读"
+          ]
+        }
+      },
+      "previousSummaries": [],
+      "runId": "run-ed6b2848609a28ac",
+      "plan": {
+        "planId": "plan-ed6b2848609a28ac",
+        "identity": {
+          "courseId": "flow-trial",
+          "syllabusRevisionId": "syl-flowtrial",
+          "blueprintId": "v1",
+          "learnerId": "default"
+        },
+        "slots": [
+          {
+            "slotId": "slot_0",
+            "order": 0,
+            "title": "周易基本概念讲解",
+            "goal": "能列举阴阳、八卦、六十四卦的基本含义",
+            "dependsOn": [],
+            "requiredCoverage": [
+              "建立对周易整体框架和基本概念的认识",
+              "能列举阴阳、八卦、六十四卦的基本含义"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "案例示范"
+            ]
+          },
+          {
+            "slotId": "slot_1",
+            "order": 1,
+            "title": "周易结构解析与综合总结",
+            "goal": "能列举阴阳、八卦、六十四卦的基本含义，能说明周易的结构：卦、爻、卦辞、爻辞",
+            "dependsOn": [
+              "slot_0"
+            ],
+            "requiredCoverage": [
+              "能说明周易的结构：卦、爻、卦辞、爻辞",
+              "能列举阴阳、八卦、六十四卦的基本含义，能说明周易的结构：卦、爻、卦辞、爻辞"
+            ],
+            "requiredSections": [
+              "课堂练习",
+              "总结回顾"
+            ]
+          }
+        ],
+        "requiredCoverage": [
+          "建立对周易整体框架和基本概念的认识",
+          "能列举阴阳、八卦、六十四卦的基本含义",
+          "能说明周易的结构：卦、爻、卦辞、爻辞",
+          "能列举阴阳、八卦、六十四卦的基本含义，能说明周易的结构：卦、爻、卦辞、爻辞"
+        ],
+        "inputHash": "3d9e728819458ec1ede5ee60382e6539cf156938fee76ae551f940df3ae1c174",
+        "generatedAt": "2026-10-11T01:13:35.758Z"
+      },
+      "slot": {
+        "slotId": "slot_0",
+        "order": 0,
+        "title": "周易基本概念讲解",
+        "goal": "能列举阴阳、八卦、六十四卦的基本含义",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "建立对周易整体框架和基本概念的认识",
+          "能列举阴阳、八卦、六十四卦的基本含义"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "案例示范"
+        ]
+      },
+      "history": [],
+      "evidence": [],
+      "evidenceState": "unknown",
+      "remainingLoadBudget": {
+        "每课时长": 60,
+        "每阶段练习题量": 15
+      }
+    },
+    "draft": {
+      "activity": {
+        "id": "slot_0",
+        "title": "周易基本概念讲解",
+        "kind": "teaching",
+        "purpose": "建立对周易整体框架和基本概念的认识，能列举阴阳、八卦、六十四卦的基本含义",
+        "contentBlocks": [
+          {
+            "type": "heading",
+            "blockId": "slot_0-heading-concept",
+            "level": 1,
+            "text": "概念讲解"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot_0-prose-intro",
+            "paragraphs": [
+              "周易，又称《易经》，是中国古代的一部哲学经典，被誉为“群经之首”。它由卦象、卦辞、爻辞组成，用以揭示事物变化的规律。"
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "slot_0-prose-yinyang",
+            "paragraphs": [
+              "阴阳是周易的核心概念。阳用一条连续的实线“——”表示，代表刚健、明亮、主动；阴用一条断开的双线“- -”表示，代表柔顺、暗淡、被动。"
+            ]
+          },
+          {
+            "type": "table",
+            "blockId": "slot_0-table-bagua",
+            "headers": [
+              "卦名",
+              "符号",
+              "含义"
+            ],
+            "rows": [
+              [
+                "乾",
+                "☰",
+                "天"
+              ],
+              [
+                "坤",
+                "☷",
+                "地"
+              ],
+              [
+                "震",
+                "☳",
+                "雷"
+              ],
+              [
+                "坎",
+                "☵",
+                "水"
+              ],
+              [
+                "艮",
+                "☶",
+                "山"
+              ],
+              [
+                "巽",
+                "☴",
+                "风"
+              ],
+              [
+                "离",
+                "☲",
+                "火"
+              ],
+              [
+                "兑",
+                "☱",
+                "泽"
+              ]
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "slot_0-prose-hexagram",
+            "paragraphs": [
+              "八卦是由三个爻（yáo）上下叠加而成的符号。每个卦由三条线组成，从下往上读。例如，乾卦三条都是实线，坤卦三条都是断线。",
+              "六十四卦则是由两个八卦上下组合而成，共有六条线。这样就形成了64种不同的组合，每种组合都有其特定的含义。"
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "slot_0-prose-steps",
+            "paragraphs": [
+              "要识读一个卦象，可以先看它的下三爻（内卦）和上三爻（外卦），分别对应一个八卦。例如，卦象“☲”下卦为离，上卦也为离，组合成“离”卦（六十四卦中的离卦）。"
+            ]
+          },
+          {
+            "type": "callout",
+            "blockId": "slot_0-callout-experiment",
+            "tone": "tip",
+            "text": "小实验：请将乾卦（☰）最下面的一条实线改为断线，得到的新卦是什么？观察变化后，它的内卦变成了哪个八卦？"
+          },
+          {
+            "type": "heading",
+            "blockId": "slot_0-heading-case",
+            "level": 1,
+            "text": "案例示范"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot_0-prose-story",
+            "paragraphs": [
+              "小明是一位对古代符号感兴趣的学生。一天，他收到了一张画有六个横线的图，有些是连续的，有些是断开的。他需要解读这些符号的含义。",
+              "他想起刚学的阴阳和八卦知识，于是开始逐爻分析。他先看下面三爻，发现是“离”卦的符号，代表火；再看上面三爻，也是“离”卦。于是他判断整个卦象是“离”卦，象征光明与热情。"
+            ]
+          },
+          {
+            "type": "summary",
+            "blockId": "slot_0-summary",
+            "points": [
+              "周易由卦象、卦辞、爻辞组成。",
+              "阴阳由实线和断线表示。",
+              "八卦有八种，各有含义。",
+              "六十四卦由两个八卦组合而成。",
+              "通过内外卦的识别可以解读卦象。"
+            ]
+          }
+        ],
+        "questionBindings": [
+          {
+            "bindingId": "slot_0-bind-1",
+            "questionId": "slot_0-q1",
+            "placement": "activity-end",
+            "required": true,
+            "order": 0
+          },
+          {
+            "bindingId": "slot_0-bind-2",
+            "questionId": "slot_0-q2",
+            "placement": "activity-end",
+            "required": true,
+            "order": 1
+          },
+          {
+            "bindingId": "slot_0-bind-3",
+            "questionId": "slot_0-q3",
+            "placement": "activity-end",
+            "required": true,
+            "order": 2
+          }
+        ],
+        "completionRule": {
+          "type": "required-questions-correct"
+        }
+      },
+      "questions": [
+        {
+          "id": "slot_0-q1",
+          "prompt": "下列哪个卦的含义是“火”？",
+          "type": "single-choice",
+          "choices": [
+            {
+              "id": "A",
+              "text": "离 (☲)"
+            },
+            {
+              "id": "B",
+              "text": "坎 (☵)"
+            },
+            {
+              "id": "C",
+              "text": "震 (☳)"
+            },
+            {
+              "id": "D",
+              "text": "巽 (☴)"
+            }
+          ],
+          "correctChoiceId": "A",
+          "feedback": {
+            "correct": "正确！离卦象征火，代表光明、热情。",
+            "incorrect": "再想想，离卦对应火，坎卦对应水。"
+          },
+          "knowledgePointIds": [
+            "trigrams"
+          ],
+          "reviewable": true
+        },
+        {
+          "id": "slot_0-q2",
+          "prompt": "请写出卦象“☵”的名称（只需写卦名，如“坎”）。",
+          "type": "short-answer",
+          "accepted": {
+            "normalize": "trim",
+            "values": [
+              "坎",
+              "坎卦"
+            ]
+          },
+          "aiEnhanceFeedback": false,
+          "feedback": {
+            "correct": "正确，坎卦代表水。",
+            "incorrect": "坎卦的符号是☵，代表水。"
+          },
+          "knowledgePointIds": [
+            "trigrams"
+          ],
+          "reviewable": true
+        },
+        {
+          "id": "slot_0-q3",
+          "prompt": "六十四卦是由多少个八卦组合而成的？",
+          "type": "single-choice",
+          "choices": [
+            {
+              "id": "A",
+              "text": "2"
+            },
+            {
+              "id": "B",
+              "text": "4"
+            },
+            {
+              "id": "C",
+              "text": "8"
+            },
+            {
+              "id": "D",
+              "text": "16"
+            }
+          ],
+          "correctChoiceId": "A",
+          "feedback": {
+            "correct": "正确，六十四卦由两个八卦上下组合而成。",
+            "incorrect": "六十四卦是上下两个八卦的组合，所以是2个。"
+          },
+          "knowledgePointIds": [
+            "hexagrams"
+          ],
+          "reviewable": true
+        }
+      ],
+      "coveredGoals": [
+        "建立对周易整体框架和基本概念的认识",
+        "能列举阴阳、八卦、六十四卦的基本含义"
+      ],
+      "teachingSummary": "本节课介绍了周易的基本框架，讲解了阴阳、八卦、六十四卦的概念，通过表格列出了八种卦象及其含义，并通过案例示范展示了如何解读卦象。通过练习，学习者能够列举阴阳、八卦、六十四卦的基本含义。"
+    }
+  },
+  "output": {
+    "draft": {
+      "activity": {
+        "id": "slot_0",
+        "title": "周易基本概念讲解",
+        "kind": "teaching",
+        "purpose": "建立对周易整体框架和基本概念的认识，能列举阴阳、八卦、六十四卦的基本含义",
+        "contentBlocks": [
+          {
+            "type": "heading",
+            "blockId": "slot_0-heading-concept",
+            "level": 1,
+            "text": "概念讲解"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot_0-prose-intro",
+            "paragraphs": [
+              "周易，又称《易经》，是中国古代的一部哲学经典，被誉为“群经之首”。它由卦象、卦辞、爻辞组成，用以揭示事物变化的规律。"
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "slot_0-prose-yinyang",
+            "paragraphs": [
+              "阴阳是周易的核心概念。阳用一条连续的实线“——”表示，代表刚健、明亮、主动；阴用一条断开的双线“- -”表示，代表柔顺、暗淡、被动。"
+            ]
+          },
+          {
+            "type": "table",
+            "blockId": "slot_0-table-bagua",
+            "headers": [
+              "卦名",
+              "符号",
+              "含义"
+            ],
+            "rows": [
+              [
+                "乾",
+                "☰",
+                "天"
+              ],
+              [
+                "坤",
+                "☷",
+                "地"
+              ],
+              [
+                "震",
+                "☳",
+                "雷"
+              ],
+              [
+                "坎",
+                "☵",
+                "水"
+              ],
+              [
+                "艮",
+                "☶",
+                "山"
+              ],
+              [
+                "巽",
+                "☴",
+                "风"
+              ],
+              [
+                "离",
+                "☲",
+                "火"
+              ],
+              [
+                "兑",
+                "☱",
+                "泽"
+              ]
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "slot_0-prose-hexagram",
+            "paragraphs": [
+              "八卦是由三个爻（yáo）上下叠加而成的符号。每个卦由三条线组成，从下往上读。例如，乾卦三条都是实线，坤卦三条都是断线。",
+              "六十四卦则是由两个八卦上下组合而成，共有六条线。这样就形成了64种不同的组合，每种组合都有其特定的含义。"
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "slot_0-prose-steps",
+            "paragraphs": [
+              "要识读一个卦象，可以先看它的下三爻（内卦）和上三爻（外卦），分别对应一个八卦。例如，卦象“☲”下卦为离，上卦也为离，组合成“离”卦（六十四卦中的离卦）。"
+            ]
+          },
+          {
+            "type": "callout",
+            "blockId": "slot_0-callout-experiment",
+            "tone": "tip",
+            "text": "小实验：请将乾卦（☰）最下面的一条实线改为断线，得到的新卦是什么？观察变化后，它的内卦变成了哪个八卦？"
+          },
+          {
+            "type": "heading",
+            "blockId": "slot_0-heading-case",
+            "level": 1,
+            "text": "案例示范"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot_0-prose-story",
+            "paragraphs": [
+              "小明是一位对古代符号感兴趣的学生。一天，他收到了一张画有六个横线的图，有些是连续的，有些是断开的。他需要解读这些符号的含义。",
+              "他想起刚学的阴阳和八卦知识，于是开始逐爻分析。他先看下面三爻，发现是“离”卦的符号，代表火；再看上面三爻，也是“离”卦。于是他判断整个卦象是“离”卦，象征光明与热情。"
+            ]
+          },
+          {
+            "type": "summary",
+            "blockId": "slot_0-summary",
+            "points": [
+              "周易由卦象、卦辞、爻辞组成。",
+              "阴阳由实线和断线表示。",
+              "八卦有八种，各有含义。",
+              "六十四卦由两个八卦组合而成。",
+              "通过内外卦的识别可以解读卦象。"
+            ]
+          }
+        ],
+        "questionBindings": [
+          {
+            "bindingId": "slot_0-bind-1",
+            "questionId": "slot_0-q1",
+            "placement": "activity-end",
+            "required": true,
+            "order": 0
+          },
+          {
+            "bindingId": "slot_0-bind-2",
+            "questionId": "slot_0-q2",
+            "placement": "activity-end",
+            "required": true,
+            "order": 1
+          },
+          {
+            "bindingId": "slot_0-bind-3",
+            "questionId": "slot_0-q3",
+            "placement": "activity-end",
+            "required": true,
+            "order": 2
+          }
+        ],
+        "completionRule": {
+          "type": "required-questions-correct"
+        }
+      },
+      "questions": [
+        {
+          "id": "slot_0-q1",
+          "prompt": "下列哪个卦的含义是“火”？",
+          "type": "single-choice",
+          "choices": [
+            {
+              "id": "A",
+              "text": "离 (☲)"
+            },
+            {
+              "id": "B",
+              "text": "坎 (☵)"
+            },
+            {
+              "id": "C",
+              "text": "震 (☳)"
+            },
+            {
+              "id": "D",
+              "text": "巽 (☴)"
+            }
+          ],
+          "correctChoiceId": "A",
+          "feedback": {
+            "correct": "正确！离卦象征火，代表光明、热情。",
+            "incorrect": "再想想，离卦对应火，坎卦对应水。"
+          },
+          "knowledgePointIds": [
+            "trigrams"
+          ],
+          "reviewable": true
+        },
+        {
+          "id": "slot_0-q2",
+          "prompt": "请写出卦象“☵”的名称（只需写卦名，如“坎”）。",
+          "type": "short-answer",
+          "accepted": {
+            "normalize": "trim",
+            "values": [
+              "坎",
+              "坎卦"
+            ]
+          },
+          "aiEnhanceFeedback": false,
+          "feedback": {
+            "correct": "正确，坎卦代表水。",
+            "incorrect": "坎卦的符号是☵，代表水。"
+          },
+          "knowledgePointIds": [
+            "trigrams"
+          ],
+          "reviewable": true
+        },
+        {
+          "id": "slot_0-q3",
+          "prompt": "六十四卦是由多少个八卦组合而成的？",
+          "type": "single-choice",
+          "choices": [
+            {
+              "id": "A",
+              "text": "2"
+            },
+            {
+              "id": "B",
+              "text": "4"
+            },
+            {
+              "id": "C",
+              "text": "8"
+            },
+            {
+              "id": "D",
+              "text": "16"
+            }
+          ],
+          "correctChoiceId": "A",
+          "feedback": {
+            "correct": "正确，六十四卦由两个八卦上下组合而成。",
+            "incorrect": "六十四卦是上下两个八卦的组合，所以是2个。"
+          },
+          "knowledgePointIds": [
+            "hexagrams"
+          ],
+          "reviewable": true
+        }
+      ],
+      "coveredGoals": [
+        "建立对周易整体框架和基本概念的认识",
+        "能列举阴阳、八卦、六十四卦的基本含义"
+      ],
+      "teachingSummary": "本节课介绍了周易的基本框架，讲解了阴阳、八卦、六十四卦的概念，通过表格列出了八种卦象及其含义，并通过案例示范展示了如何解读卦象。通过练习，学习者能够列举阴阳、八卦、六十四卦的基本含义。"
+    },
+    "diagnostics": null,
+    "warning": null
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "2892fca6ef7216f57bad81dd19e5fdd6d49f2ded1402cb36f3204405ed0f4c02",
+  "outputHash": "7d5894449d450ab5ca533b7ef035519667c155cde071ad607ea43bbd985505da",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

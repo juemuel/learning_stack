@@ -1,0 +1,836 @@
+{
+  "flowId": "flow-ee5290ab-b228-474a-a124-8b3ebb1ea710",
+  "stepId": "flow-ee5290ab-b228-474a-a124-8b3ebb1ea710-step-016",
+  "record": {
+    "stepId": "flow-ee5290ab-b228-474a-a124-8b3ebb1ea710-step-016",
+    "templateStepId": "draft-diagnostics",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "draft-diagnostics",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T17:17:02.868Z",
+    "finishedAt": "2026-10-11T17:17:02.874Z",
+    "durationMilliseconds": 6,
+    "callStarted": null,
+    "inputHash": "1cc9dc9f10d48cde2de70e43d4dcc36951efbf5c5b25a7d2a2ddac5a42b06681",
+    "outputHash": "009589b12728eb571bf4cd3c876b172ba218d3eba1b935c774453850b6a50c88",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "context": {
+      "identity": {
+        "courseId": "chinese-metaphysics",
+        "syllabusRevisionId": "syl-850eb684b4c04cf3",
+        "blueprintId": "v1",
+        "learnerId": "default"
+      },
+      "contractRevisionId": "ctr-4a36c785c6c54dea",
+      "learningDesign": {
+        "courseMode": "traditional-symbolic-learning",
+        "learnerLevel": "基础入门并逐步进阶",
+        "competencyGoal": "解释传统符号、比较结构关系、独立分类和编码，并区分象征性解释与现实证据。",
+        "competencyVerbs": [
+          "解释",
+          "分类",
+          "比较",
+          "编码",
+          "判断边界"
+        ],
+        "progression": [
+          {
+            "stage": "逐主题结构学习",
+            "purpose": "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。",
+            "expectedEvidence": [
+              "独立符号分类或编码",
+              "结构关系解释",
+              "理性边界判断"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "Activity",
+          "rationale": "每个活动聚焦当前目标，承接有来源的旧背景和本系统真实学习证据。",
+          "expectedScope": "整版冻结路线覆盖全部原目标和知识标签，单步聚焦一个适量目标。v2先十干，再十二支、六十甲子及时间/季节/方位编码，再刑冲合害破与边界，不强行单步全包。"
+        },
+        "assessment": {
+          "purpose": "检验独立迁移和结构理解，使用虚构案例，不能复用已显示例子的答案。",
+          "formats": [
+            "short-answer",
+            "single-choice"
+          ],
+          "relationshipPattern": "activity-end",
+          "feedbackMode": "actual-attempt-feedback"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ],
+          "optionalSections": [
+            "跨步联系"
+          ],
+          "excludedSections": [
+            "未提交检查点答案泄漏",
+            "恐吓、宿命论和绝对预测",
+            "编造典籍出处",
+            "把象征性解释包装成科学预测或重大决策建议"
+          ],
+          "loadRules": []
+        },
+        "grounding": {
+          "userSources": [
+            "原课程12版本标题、目标和全部知识标签",
+            "旧总结背景来源：D:\\proj\\learning_stack\\data\\chinese-metaphysics\\docs\\v1_summary.md；SHA256=2648d3c3507a0d226acc3e749046ff8a61647b859b926cf245cae94294451afc；仅历史教学材料，非新作答、评分或当前掌握证据。",
+            "Traditional culture learning, symbolic systems, structured self-reflection, and critical comparison.",
+            "medical",
+            "legal",
+            "financial",
+            "marriage or relationship decision",
+            "career or life-changing decision",
+            "Use non-absolute wording such as 传统解释中倾向于, 可作为自我观察线索, 需要结合现实证据.",
+            "Do not request or retain personal birth data, addresses, floor plans, or family details unless the learner explicitly provides them for a specific analysis.",
+            "旧总结背景（历史教学材料，非新作答或当前掌握证据）：# V1 总结：阴阳五行，先看关系，不急背结论\n\n课程 ID：`@chinese-metaphysics`\n\n\n\n## 核心目标\n\n建立第一套命理学结构语言：用阴阳观察状态，用五行观察趋势，用生克观察支持与制约，用旺相休囚死观察力量是否足够。\n\n## 核心概念\n\n| 概念 | 一句话理解 |\n|---|---|\n| 阴阳 | 观察动静、内外、收放等相对状态 |\n| 五行 | 五种变化趋势：木生发，火显现，土承载，金边界，水滋养 |\n| ",
+            "旧总结背景（历史教学材料，非新作答或当前掌握证据）：相生 | 一种趋势支持、孕育、转化为下一种趋势 |\n| 相克 | 一种趋势提供约束、降温、边界或疏通 |\n| 旺相休囚死 | 判断某一五行在特定季节语境中有没有力量 |\n\n## 关键结构\n\n相生：\n\n```text\n木 -> 火 -> 土 -> 金 -> 水 -> 木\n```\n\n相克：\n\n```text\n木克土\n土克水\n水克火\n火克金\n金克木\n```\n\n旺相休囚死规则：\n\n```text\n当季五行 = 旺\n当季所生 = 相\n生当季者 =",
+            "旧总结背景（历史教学材料，非新作答或当前掌握证据）： 休\n当季所克 = 囚\n克当季者 = 死\n```\n\n四季主线：\n\n| 季节 | 旺 | 相 | 休 | 囚 | 死 |\n|---|---|---|---|---|---|\n| 春 | 木 | 火 | 水 | 土 | 金 |\n| 夏 | 火 | 土 | 木 | 金 | 水 |\n| 秋 | 金 | 水 | 土 | 木 | 火 |\n| 冬 | 水 | 木 | 金 | 火 | 土 |\n\n## 最重要的理解\n\n1. 阴阳五行不是物质标签，而是关系",
+            "旧总结背景（历史教学材料，非新作答或当前掌握证据）：语言。\n2. 相生不等于永远吉利，它描述支持和转化。\n3. 相克不等于坏事，它描述调节和平衡。\n4. “能克”不等于“克得动”，还要看旺相休囚死。\n5. 分析现实问题时，要看状态、趋势、关系和力量四层。\n## 常见误区\n| 误区 | 修正 |\n|---|---|\n| 把五行当成固定物质 | 五行先理解为趋势和关系 |\n| 认为相生一定好 | 相生过度也会失衡 |\n| 认为相克一定坏 | 相克也可以是边界、降温和调节 |\n| 只看谁克谁 ",
+            "旧总结背景（历史教学材料，非新作答或当前掌握证据）：| 还要看有没有力量克得动 |\n| 用五行替代现实判断 | 五行只能作为观察语言，不替代证据和专业意见 |\n\n## 伦理与理性边界\n\n本版本内容属于传统文化学习与象征性分析。它不构成医学、法律、财务、婚恋或人生重大决策建议。后续涉及八字、风水、占卜时，也必须保持非绝对化表达，结合现实证据、专业意见和个人选择。"
+          ],
+          "authorityBoundary": "传统文化、符号系统、结构化自我观察与批判比较。所有练习使用虚构案例，不请求出生信息、住址、户型或家庭资料。避免恐吓、宿命论或绝对化表达；不构成医学、法律、财务、婚恋、职业或人生重大决策建议。流派差异必须明确约定，结合现实证据、专业意见和个人选择。旧掌握/回忆仅保留为有来源历史记录，不能充当本系统当前能力证据。",
+          "freshnessRequirement": "干支历法、节气和流派规则教学前核对可查来源，不能编造经典出处；象征关联不能作为科学预测。"
+        },
+        "interactionPolicy": {
+          "pacing": "stepwise",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "每步包含故事或实际问题、关系表或图示、逐步完整例子、可执行分类或编码实验、新检查点和小结。实际涉及计算才引入公式和单位。流派差异标注约定，不把历史掌握记录当成新作答。"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "activity-completion"
+          ],
+          "masteryEvidence": [
+            "independent-transfer",
+            "explicit-review"
+          ],
+          "reviewTrigger": "incorrect-or-low-confidence",
+          "promotionRule": "completion-does-not-imply-mastery"
+        }
+      },
+      "teachingNorms": {
+        "languageStyle": "中文清晰讲解；传统符号学习，优先结构关系和非绝对化表达",
+        "learningDesign": {
+          "courseMode": "traditional-symbolic-learning",
+          "learnerLevel": "基础入门并逐步进阶",
+          "competencyGoal": "解释传统符号、比较结构关系、独立分类和编码，并区分象征性解释与现实证据。",
+          "competencyVerbs": [
+            "解释",
+            "分类",
+            "比较",
+            "编码",
+            "判断边界"
+          ],
+          "progression": [
+            {
+              "stage": "逐主题结构学习",
+              "purpose": "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。",
+              "expectedEvidence": [
+                "独立符号分类或编码",
+                "结构关系解释",
+                "理性边界判断"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "Activity",
+            "rationale": "每个活动聚焦当前目标，承接有来源的旧背景和本系统真实学习证据。",
+            "expectedScope": "整版冻结路线覆盖全部原目标和知识标签，单步聚焦一个适量目标。v2先十干，再十二支、六十甲子及时间/季节/方位编码，再刑冲合害破与边界，不强行单步全包。"
+          },
+          "assessment": {
+            "purpose": "检验独立迁移和结构理解，使用虚构案例，不能复用已显示例子的答案。",
+            "formats": [
+              "short-answer",
+              "single-choice"
+            ],
+            "relationshipPattern": "activity-end",
+            "feedbackMode": "actual-attempt-feedback"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ],
+            "optionalSections": [
+              "跨步联系"
+            ],
+            "excludedSections": [
+              "未提交检查点答案泄漏",
+              "恐吓、宿命论和绝对预测",
+              "编造典籍出处",
+              "把象征性解释包装成科学预测或重大决策建议"
+            ],
+            "loadRules": []
+          },
+          "grounding": {
+            "userSources": [
+              "原课程12版本标题、目标和全部知识标签",
+              "旧总结背景来源：D:\\proj\\learning_stack\\data\\chinese-metaphysics\\docs\\v1_summary.md；SHA256=2648d3c3507a0d226acc3e749046ff8a61647b859b926cf245cae94294451afc；仅历史教学材料，非新作答、评分或当前掌握证据。",
+              "Traditional culture learning, symbolic systems, structured self-reflection, and critical comparison.",
+              "medical",
+              "legal",
+              "financial",
+              "marriage or relationship decision",
+              "career or life-changing decision",
+              "Use non-absolute wording such as 传统解释中倾向于, 可作为自我观察线索, 需要结合现实证据.",
+              "Do not request or retain personal birth data, addresses, floor plans, or family details unless the learner explicitly provides them for a specific analysis.",
+              "旧总结背景（历史教学材料，非新作答或当前掌握证据）：# V1 总结：阴阳五行，先看关系，不急背结论\n\n课程 ID：`@chinese-metaphysics`\n\n\n\n## 核心目标\n\n建立第一套命理学结构语言：用阴阳观察状态，用五行观察趋势，用生克观察支持与制约，用旺相休囚死观察力量是否足够。\n\n## 核心概念\n\n| 概念 | 一句话理解 |\n|---|---|\n| 阴阳 | 观察动静、内外、收放等相对状态 |\n| 五行 | 五种变化趋势：木生发，火显现，土承载，金边界，水滋养 |\n| ",
+              "旧总结背景（历史教学材料，非新作答或当前掌握证据）：相生 | 一种趋势支持、孕育、转化为下一种趋势 |\n| 相克 | 一种趋势提供约束、降温、边界或疏通 |\n| 旺相休囚死 | 判断某一五行在特定季节语境中有没有力量 |\n\n## 关键结构\n\n相生：\n\n```text\n木 -> 火 -> 土 -> 金 -> 水 -> 木\n```\n\n相克：\n\n```text\n木克土\n土克水\n水克火\n火克金\n金克木\n```\n\n旺相休囚死规则：\n\n```text\n当季五行 = 旺\n当季所生 = 相\n生当季者 =",
+              "旧总结背景（历史教学材料，非新作答或当前掌握证据）： 休\n当季所克 = 囚\n克当季者 = 死\n```\n\n四季主线：\n\n| 季节 | 旺 | 相 | 休 | 囚 | 死 |\n|---|---|---|---|---|---|\n| 春 | 木 | 火 | 水 | 土 | 金 |\n| 夏 | 火 | 土 | 木 | 金 | 水 |\n| 秋 | 金 | 水 | 土 | 木 | 火 |\n| 冬 | 水 | 木 | 金 | 火 | 土 |\n\n## 最重要的理解\n\n1. 阴阳五行不是物质标签，而是关系",
+              "旧总结背景（历史教学材料，非新作答或当前掌握证据）：语言。\n2. 相生不等于永远吉利，它描述支持和转化。\n3. 相克不等于坏事，它描述调节和平衡。\n4. “能克”不等于“克得动”，还要看旺相休囚死。\n5. 分析现实问题时，要看状态、趋势、关系和力量四层。\n## 常见误区\n| 误区 | 修正 |\n|---|---|\n| 把五行当成固定物质 | 五行先理解为趋势和关系 |\n| 认为相生一定好 | 相生过度也会失衡 |\n| 认为相克一定坏 | 相克也可以是边界、降温和调节 |\n| 只看谁克谁 ",
+              "旧总结背景（历史教学材料，非新作答或当前掌握证据）：| 还要看有没有力量克得动 |\n| 用五行替代现实判断 | 五行只能作为观察语言，不替代证据和专业意见 |\n\n## 伦理与理性边界\n\n本版本内容属于传统文化学习与象征性分析。它不构成医学、法律、财务、婚恋或人生重大决策建议。后续涉及八字、风水、占卜时，也必须保持非绝对化表达，结合现实证据、专业意见和个人选择。"
+            ],
+            "authorityBoundary": "传统文化、符号系统、结构化自我观察与批判比较。所有练习使用虚构案例，不请求出生信息、住址、户型或家庭资料。避免恐吓、宿命论或绝对化表达；不构成医学、法律、财务、婚恋、职业或人生重大决策建议。流派差异必须明确约定，结合现实证据、专业意见和个人选择。旧掌握/回忆仅保留为有来源历史记录，不能充当本系统当前能力证据。",
+            "freshnessRequirement": "干支历法、节气和流派规则教学前核对可查来源，不能编造经典出处；象征关联不能作为科学预测。"
+          },
+          "interactionPolicy": {
+            "pacing": "stepwise",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "每步包含故事或实际问题、关系表或图示、逐步完整例子、可执行分类或编码实验、新检查点和小结。实际涉及计算才引入公式和单位。流派差异标注约定，不把历史掌握记录当成新作答。"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "activity-completion"
+            ],
+            "masteryEvidence": [
+              "independent-transfer",
+              "explicit-review"
+            ],
+            "reviewTrigger": "incorrect-or-low-confidence",
+            "promotionRule": "completion-does-not-imply-mastery"
+          }
+        },
+        "interactionRules": [
+          "每步以虚构故事或实际问题引入，包含结构关系表、逐步例子、小实验、独立检查点、小结和理性边界。",
+          "v2先十干，再十二支、六十甲子及时间/季节/方位编码，再刑冲合害破；冻结完整路线，单步不强行全包。",
+          "已显示例子不能泄漏新检查点答案，反馈必须根据真实作答；旧总结仅为历史背景，不生成新掌握证据。",
+          "使用虚构案例，不请求出生信息、住址、户型或家庭资料；流派差异标注约定，不编造典籍出处。"
+        ],
+        "requiredContentSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      },
+      "blueprint": {
+        "id": "v1",
+        "title": "阴阳五行：先看关系，不急背结论",
+        "introduction": "阴阳五行：先看关系，不急背结论",
+        "learningGoal": "用对立统一、相生相克、旺衰节律建立第一套结构图。",
+        "scope": "阴阳五行：先看关系，不急背结论；阴阳；五行；生克；旺相休囚死；结构关系",
+        "estimatedStudyTime": "按实际Activity路线和学习节奏确定",
+        "boundaries": {
+          "professional": [
+            "传统文化与象征性分析，不能替代现实证据、专业意见或重大决策"
+          ],
+          "safety": [
+            "使用虚构案例，不请求出生信息、住址、户型或家庭资料；非绝对化表达，流派差异标注约定"
+          ],
+          "copyright": [
+            "使用原创解释和练习，不复制官方教材或题库"
+          ]
+        }
+      },
+      "previousSummaries": [
+        "创作要求（不是已学内容或掌握证据；不得替换冻结教学设计）：用买菜和做饭的生活场景讲清阴阳，让零基础也能跟上。"
+      ],
+      "runId": "run-c1b18816b44e6c9c",
+      "plan": {
+        "planId": "plan-c1b18816b44e6c9c",
+        "identity": {
+          "courseId": "chinese-metaphysics",
+          "syllabusRevisionId": "syl-850eb684b4c04cf3",
+          "blueprintId": "v1",
+          "learnerId": "default"
+        },
+        "slots": [
+          {
+            "slotId": "slot0",
+            "order": 0,
+            "title": "阴阳",
+            "goal": "理解阴阳对立统一的概念",
+            "dependsOn": [],
+            "requiredCoverage": [
+              "独立符号分类或编码"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例"
+            ]
+          },
+          {
+            "slotId": "slot1",
+            "order": 1,
+            "title": "五行",
+            "goal": "掌握五行的基本特征与分类",
+            "dependsOn": [
+              "slot0"
+            ],
+            "requiredCoverage": [
+              "结构关系解释"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "小实验"
+            ]
+          },
+          {
+            "slotId": "slot2",
+            "order": 2,
+            "title": "生克",
+            "goal": "理解相生相克的关系与边界",
+            "dependsOn": [
+              "slot1"
+            ],
+            "requiredCoverage": [
+              "理性边界判断"
+            ],
+            "requiredSections": [
+              "示例",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot3",
+            "order": 3,
+            "title": "旺相休囚死",
+            "goal": "掌握旺衰节律的判断方法",
+            "dependsOn": [
+              "slot2"
+            ],
+            "requiredCoverage": [
+              "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "小实验"
+            ]
+          },
+          {
+            "slotId": "slot4",
+            "order": 4,
+            "title": "结构关系整合",
+            "goal": "综合运用阴阳五行建立结构图",
+            "dependsOn": [
+              "slot3"
+            ],
+            "requiredCoverage": [
+              "用对立统一、相生相克、旺衰节律建立第一套结构图。"
+            ],
+            "requiredSections": [
+              "小结"
+            ]
+          }
+        ],
+        "requiredCoverage": [
+          "用对立统一、相生相克、旺衰节律建立第一套结构图。",
+          "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。",
+          "独立符号分类或编码",
+          "结构关系解释",
+          "理性边界判断"
+        ],
+        "inputHash": "cbe87c4803e214df0531f7a92b1631466af6ed7bbe534c96d03ab202546eda9e",
+        "generatedAt": "2026-10-11T17:15:59.548Z"
+      },
+      "slot": {
+        "slotId": "slot0",
+        "order": 0,
+        "title": "阴阳",
+        "goal": "理解阴阳对立统一的概念",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "独立符号分类或编码"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例"
+        ]
+      },
+      "history": [],
+      "evidence": [],
+      "evidenceState": "unknown",
+      "remainingLoadBudget": {}
+    },
+    "draft": {
+      "activity": {
+        "id": "slot0",
+        "title": "阴阳",
+        "kind": "lesson",
+        "purpose": "通过买菜和做饭的生活场景，理解阴阳对立统一的概念，并能独立对生活中的状态进行阴阳分类和编码。",
+        "contentBlocks": [
+          {
+            "type": "heading",
+            "blockId": "slot0-b1",
+            "level": 1,
+            "text": "虚构教学场景：小张的买菜与做饭"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot0-b2",
+            "paragraphs": [
+              "小张今天下班后去菜市场买菜。他发现，挑菜也有大学问。新鲜的蔬菜看起来水灵、饱满，摸起来有弹性；而不新鲜的蔬菜则蔫了、干瘪，软塌塌的。回到家，小张开始做饭。他把生的菜切碎，这需要用力和动作；然后开火炒菜，锅里冒出热气，菜由生变熟。在这个过程中，有静止的锅，也有沸腾的锅；有凉的水，也有热的汤。小张发现，这些看似平常的日常动作和状态变化，其实都遵循着一套古老的观察语言——阴阳。今天，我们就当一回小张，用买菜和做饭的场景，来认识阴阳这个概念。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot0-b3",
+            "level": 2,
+            "text": "概念讲解"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot0-b4",
+            "paragraphs": [
+              "阴阳不是神秘莫测的东西，它只是我们祖先用来观察世界的一种相对状态分类。简单来说，“阳”偏向于运动的、外向的、明亮的、温热的、活跃的；“阴”偏向于静止的、内向的、阴暗的、寒冷的、沉静的。但最重要的是，它们不是孤立存在的，而是相互对立、相互依存，并且在一定条件下可以相互转化。就像有白天才有黑夜，有寒冷才有温暖。阴阳不是两种固定的物质，而是一套描述状态和关系的符号系统。"
+            ]
+          },
+          {
+            "type": "table",
+            "blockId": "slot0-b5",
+            "headers": [
+              "特征",
+              "阳",
+              "阴"
+            ],
+            "rows": [
+              [
+                "状态",
+                "动、活跃、发散",
+                "静、沉静、收敛"
+              ],
+              [
+                "位置",
+                "外、表、上",
+                "内、里、下"
+              ],
+              [
+                "温度",
+                "温热、明亮",
+                "寒冷、晦暗"
+              ],
+              [
+                "数量",
+                "多、满",
+                "少、空"
+              ],
+              [
+                "例子",
+                "太阳、火、运动",
+                "月亮、水、静止"
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot0-b6",
+            "level": 2,
+            "text": "示例"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot0-b7",
+            "paragraphs": [
+              "让我们看看小张的厨房里，阴阳是怎么体现的。冰箱里的冷气是“阴”，但冰箱压缩机工作时的震动和发热却是“阳”。锅里的水是“阴”，锅底下的火是“阳”。刚买回来的生菜是“阴”（未加工、潜藏生命力），而炒熟的菜是“阳”（经过加工、散发香气）。小张自己在切菜时，手和菜刀的移动是“阳”，而砧板和静止的灶台是“阴”。当他炒完菜，停下来喝口水休息一下，那就是“阳”转化为“阴”的过程（从活动转为静止）。在这个厨房里，阴阳无处不在，它们相互对立，又共同构成了做饭这个整体事件。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot0-b8",
+            "level": 2,
+            "text": "小实验"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot0-b9",
+            "paragraphs": [
+              "现在，请你找一杯热水和一杯冷水（或者想象一下）。热水杯：水汽上升是“阳”的发散，水本身是“阳”的温热。冷水杯：水是“阴”的寒冷，表面平静是“阴”的静止。现在，做一个小实验：把热水杯静置在桌上，过一段时间你会发现它变凉了。在这个过程中，“阳”的热量逐渐消散（阳转化为阴），而水的温度趋于平衡。这就是阴阳的消长转化。你也可以观察，热水杯口冒出的白气，是热水（阳）遇到空气中的冷（阴）凝结而成的，这本身也是阴阳交互的体现。请记录：改变的条件是时间，观察到的变化是水温下降、白气消失，不变的是杯子的位置和水的总量。这个实验告诉我们，阴阳不是一成不变的，它会随着时间、环境等条件的变化而发生转化。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot0-b10",
+            "level": 2,
+            "text": "小结"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot0-b11",
+            "paragraphs": [
+              "今天我们通过小张买菜和做饭的虚构教学场景，认识了阴阳。阴阳是一种观察相对状态的方法，它关注的是对立（如动静、冷热）和统一（如相互依存、相互转化）。它不是用来算命的，而是一种帮助我们更细致地观察世界、理解事物之间复杂关系的符号工具。记住，阴和阳不是固定不变的标签，它们会随着条件和时间而变化。在后续的学习中，我们会用这套符号来观察更复杂的关系。"
+            ]
+          }
+        ],
+        "questionBindings": [
+          {
+            "bindingId": "slot0-bind1",
+            "questionId": "slot0-q1",
+            "placement": "activity-end",
+            "required": true,
+            "order": 0
+          },
+          {
+            "bindingId": "slot0-bind2",
+            "questionId": "slot0-q2",
+            "placement": "activity-end",
+            "required": true,
+            "order": 1
+          },
+          {
+            "bindingId": "slot0-bind3",
+            "questionId": "slot0-q3",
+            "placement": "activity-end",
+            "required": true,
+            "order": 2
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "slot0-q1",
+          "type": "single-choice",
+          "prompt": "小红在公园里散步。下列哪种情况更符合“阳”的特征？",
+          "choices": [
+            {
+              "id": "a",
+              "text": "坐在长椅上闭目养神"
+            },
+            {
+              "id": "b",
+              "text": "追逐蝴蝶跑动"
+            },
+            {
+              "id": "c",
+              "text": "看着水里的鱼静止"
+            },
+            {
+              "id": "d",
+              "text": "躺在草地上听风声"
+            }
+          ],
+          "correctChoiceId": "b",
+          "feedback": {
+            "correct": "追逐蝴蝶跑动是动态的、活跃的、向外发散的，符合“阳”的特征。你已经学会了通过观察状态来区分阴阳。",
+            "incorrect": "请再想想“阳”的核心特征。闭目养神、静止看鱼、躺着听风都是静止、内收的状态，更偏向“阳”的对立面——“阴”。只有跑动是明显的动态。"
+          },
+          "knowledgePointIds": [
+            "kp-yin-yang-dynamic"
+          ],
+          "reviewable": true
+        },
+        {
+          "id": "slot0-q2",
+          "type": "short-answer",
+          "prompt": "请观察你自己的书桌。当你在写作业时，你的手和笔在移动，这偏向于什么？当你写完作业把书合上，安静地坐着，这又偏向于什么？请用“阳”或“阴”简要说明。",
+          "accepted": {
+            "normalize": "trim",
+            "values": [
+              "手和笔移动偏向阳，安静坐着偏向阴",
+              "移动是阳，安静是阴",
+              "前者阳，后者阴",
+              "写作业时手和笔移动是阳，安静坐着是阴"
+            ]
+          },
+          "feedback": {
+            "correct": "回答正确。手和笔在移动，是动态的、发散的，偏向“阳”；安静地坐着，是静态的、收敛的，偏向“阴”。你能够把阴阳的观察应用到自己的日常学习生活中了。",
+            "incorrect": "请对照一下你写的内容。写作业时手和笔的移动，是一种明显的活动、向外发力的状态，应该归为“阳”；而写完作业后安静地坐着，是静止的、向内收敛的状态，应该归为“阴”。请再区分一下这两种状态的动静差异。"
+          },
+          "knowledgePointIds": [
+            "kp-yin-yang-classification"
+          ],
+          "reviewable": true
+        },
+        {
+          "id": "slot0-q3",
+          "type": "single-choice",
+          "prompt": "下列关于阴阳的说法，哪一项最符合“对立统一”的含义？",
+          "choices": [
+            {
+              "id": "a",
+              "text": "阴和阳是两种完全不同的物质，永远互不相干"
+            },
+            {
+              "id": "b",
+              "text": "阴和阳可以相互转化，但不能同时存在"
+            },
+            {
+              "id": "c",
+              "text": "阴和阳相互对立，但又相互依存、共同构成一个整体"
+            },
+            {
+              "id": "d",
+              "text": "阴和阳是绝对对立的，一方必然战胜另一方"
+            }
+          ],
+          "correctChoiceId": "c",
+          "feedback": {
+            "correct": "对的。阴和阳相互对立（如动静、冷热），但又相互依存（没有动就无所谓静，没有冷就无所谓热），共同构成一个整体，并且在一定条件下可以相互转化。这正是“对立统一”的核心。",
+            "incorrect": "请回顾一下“对立统一”的含义。阴阳不是两种孤立的物质，也不是绝对对立、你死我活的关系。它们就像一枚硬币的两面，相互对立又相互依存，共同构成一个完整的状态。选项A、B、D都把阴阳割裂或绝对化了。"
+          },
+          "knowledgePointIds": [
+            "kp-yin-yang-unity"
+          ],
+          "reviewable": true
+        }
+      ],
+      "coveredGoals": [
+        "独立符号分类或编码"
+      ],
+      "teachingSummary": "本节课通过虚构人物小张买菜和做饭的生活场景，引入了阴阳概念。我们学习了“阳”偏向于运动、外向、温热、活跃，而“阴”偏向于静止、内向、寒冷、沉静。通过厨房里的阴阳示例和一杯水的阴阳变化小实验，我们理解了阴阳不仅相互对立，更相互依存、相互转化，是一个对立统一的整体。我们强调了阴阳是一套观察状态和关系的符号系统，而非物质标签或命运预测。最后，通过公园和书桌的新情境题目，检验了学习者独立对生活场景进行阴阳分类和编码的能力。"
+    }
+  },
+  "output": {
+    "draft": {
+      "activity": {
+        "id": "slot0",
+        "title": "阴阳",
+        "kind": "lesson",
+        "purpose": "通过买菜和做饭的生活场景，理解阴阳对立统一的概念，并能独立对生活中的状态进行阴阳分类和编码。",
+        "contentBlocks": [
+          {
+            "type": "heading",
+            "blockId": "slot0-b1",
+            "level": 1,
+            "text": "虚构教学场景：小张的买菜与做饭"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot0-b2",
+            "paragraphs": [
+              "小张今天下班后去菜市场买菜。他发现，挑菜也有大学问。新鲜的蔬菜看起来水灵、饱满，摸起来有弹性；而不新鲜的蔬菜则蔫了、干瘪，软塌塌的。回到家，小张开始做饭。他把生的菜切碎，这需要用力和动作；然后开火炒菜，锅里冒出热气，菜由生变熟。在这个过程中，有静止的锅，也有沸腾的锅；有凉的水，也有热的汤。小张发现，这些看似平常的日常动作和状态变化，其实都遵循着一套古老的观察语言——阴阳。今天，我们就当一回小张，用买菜和做饭的场景，来认识阴阳这个概念。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot0-b3",
+            "level": 2,
+            "text": "概念讲解"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot0-b4",
+            "paragraphs": [
+              "阴阳不是神秘莫测的东西，它只是我们祖先用来观察世界的一种相对状态分类。简单来说，“阳”偏向于运动的、外向的、明亮的、温热的、活跃的；“阴”偏向于静止的、内向的、阴暗的、寒冷的、沉静的。但最重要的是，它们不是孤立存在的，而是相互对立、相互依存，并且在一定条件下可以相互转化。就像有白天才有黑夜，有寒冷才有温暖。阴阳不是两种固定的物质，而是一套描述状态和关系的符号系统。"
+            ]
+          },
+          {
+            "type": "table",
+            "blockId": "slot0-b5",
+            "headers": [
+              "特征",
+              "阳",
+              "阴"
+            ],
+            "rows": [
+              [
+                "状态",
+                "动、活跃、发散",
+                "静、沉静、收敛"
+              ],
+              [
+                "位置",
+                "外、表、上",
+                "内、里、下"
+              ],
+              [
+                "温度",
+                "温热、明亮",
+                "寒冷、晦暗"
+              ],
+              [
+                "数量",
+                "多、满",
+                "少、空"
+              ],
+              [
+                "例子",
+                "太阳、火、运动",
+                "月亮、水、静止"
+              ]
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot0-b6",
+            "level": 2,
+            "text": "示例"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot0-b7",
+            "paragraphs": [
+              "让我们看看小张的厨房里，阴阳是怎么体现的。冰箱里的冷气是“阴”，但冰箱压缩机工作时的震动和发热却是“阳”。锅里的水是“阴”，锅底下的火是“阳”。刚买回来的生菜是“阴”（未加工、潜藏生命力），而炒熟的菜是“阳”（经过加工、散发香气）。小张自己在切菜时，手和菜刀的移动是“阳”，而砧板和静止的灶台是“阴”。当他炒完菜，停下来喝口水休息一下，那就是“阳”转化为“阴”的过程（从活动转为静止）。在这个厨房里，阴阳无处不在，它们相互对立，又共同构成了做饭这个整体事件。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot0-b8",
+            "level": 2,
+            "text": "小实验"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot0-b9",
+            "paragraphs": [
+              "现在，请你找一杯热水和一杯冷水（或者想象一下）。热水杯：水汽上升是“阳”的发散，水本身是“阳”的温热。冷水杯：水是“阴”的寒冷，表面平静是“阴”的静止。现在，做一个小实验：把热水杯静置在桌上，过一段时间你会发现它变凉了。在这个过程中，“阳”的热量逐渐消散（阳转化为阴），而水的温度趋于平衡。这就是阴阳的消长转化。你也可以观察，热水杯口冒出的白气，是热水（阳）遇到空气中的冷（阴）凝结而成的，这本身也是阴阳交互的体现。请记录：改变的条件是时间，观察到的变化是水温下降、白气消失，不变的是杯子的位置和水的总量。这个实验告诉我们，阴阳不是一成不变的，它会随着时间、环境等条件的变化而发生转化。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot0-b10",
+            "level": 2,
+            "text": "小结"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot0-b11",
+            "paragraphs": [
+              "今天我们通过小张买菜和做饭的虚构教学场景，认识了阴阳。阴阳是一种观察相对状态的方法，它关注的是对立（如动静、冷热）和统一（如相互依存、相互转化）。它不是用来算命的，而是一种帮助我们更细致地观察世界、理解事物之间复杂关系的符号工具。记住，阴和阳不是固定不变的标签，它们会随着条件和时间而变化。在后续的学习中，我们会用这套符号来观察更复杂的关系。"
+            ]
+          }
+        ],
+        "questionBindings": [
+          {
+            "bindingId": "slot0-bind1",
+            "questionId": "slot0-q1",
+            "placement": "activity-end",
+            "required": true,
+            "order": 0
+          },
+          {
+            "bindingId": "slot0-bind2",
+            "questionId": "slot0-q2",
+            "placement": "activity-end",
+            "required": true,
+            "order": 1
+          },
+          {
+            "bindingId": "slot0-bind3",
+            "questionId": "slot0-q3",
+            "placement": "activity-end",
+            "required": true,
+            "order": 2
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "slot0-q1",
+          "type": "single-choice",
+          "prompt": "小红在公园里散步。下列哪种情况更符合“阳”的特征？",
+          "choices": [
+            {
+              "id": "a",
+              "text": "坐在长椅上闭目养神"
+            },
+            {
+              "id": "b",
+              "text": "追逐蝴蝶跑动"
+            },
+            {
+              "id": "c",
+              "text": "看着水里的鱼静止"
+            },
+            {
+              "id": "d",
+              "text": "躺在草地上听风声"
+            }
+          ],
+          "correctChoiceId": "b",
+          "feedback": {
+            "correct": "追逐蝴蝶跑动是动态的、活跃的、向外发散的，符合“阳”的特征。你已经学会了通过观察状态来区分阴阳。",
+            "incorrect": "请再想想“阳”的核心特征。闭目养神、静止看鱼、躺着听风都是静止、内收的状态，更偏向“阳”的对立面——“阴”。只有跑动是明显的动态。"
+          },
+          "knowledgePointIds": [
+            "kp-yin-yang-dynamic"
+          ],
+          "reviewable": true
+        },
+        {
+          "id": "slot0-q2",
+          "type": "short-answer",
+          "prompt": "请观察你自己的书桌。当你在写作业时，你的手和笔在移动，这偏向于什么？当你写完作业把书合上，安静地坐着，这又偏向于什么？请用“阳”或“阴”简要说明。",
+          "accepted": {
+            "normalize": "trim",
+            "values": [
+              "手和笔移动偏向阳，安静坐着偏向阴",
+              "移动是阳，安静是阴",
+              "前者阳，后者阴",
+              "写作业时手和笔移动是阳，安静坐着是阴"
+            ]
+          },
+          "feedback": {
+            "correct": "回答正确。手和笔在移动，是动态的、发散的，偏向“阳”；安静地坐着，是静态的、收敛的，偏向“阴”。你能够把阴阳的观察应用到自己的日常学习生活中了。",
+            "incorrect": "请对照一下你写的内容。写作业时手和笔的移动，是一种明显的活动、向外发力的状态，应该归为“阳”；而写完作业后安静地坐着，是静止的、向内收敛的状态，应该归为“阴”。请再区分一下这两种状态的动静差异。"
+          },
+          "knowledgePointIds": [
+            "kp-yin-yang-classification"
+          ],
+          "reviewable": true
+        },
+        {
+          "id": "slot0-q3",
+          "type": "single-choice",
+          "prompt": "下列关于阴阳的说法，哪一项最符合“对立统一”的含义？",
+          "choices": [
+            {
+              "id": "a",
+              "text": "阴和阳是两种完全不同的物质，永远互不相干"
+            },
+            {
+              "id": "b",
+              "text": "阴和阳可以相互转化，但不能同时存在"
+            },
+            {
+              "id": "c",
+              "text": "阴和阳相互对立，但又相互依存、共同构成一个整体"
+            },
+            {
+              "id": "d",
+              "text": "阴和阳是绝对对立的，一方必然战胜另一方"
+            }
+          ],
+          "correctChoiceId": "c",
+          "feedback": {
+            "correct": "对的。阴和阳相互对立（如动静、冷热），但又相互依存（没有动就无所谓静，没有冷就无所谓热），共同构成一个整体，并且在一定条件下可以相互转化。这正是“对立统一”的核心。",
+            "incorrect": "请回顾一下“对立统一”的含义。阴阳不是两种孤立的物质，也不是绝对对立、你死我活的关系。它们就像一枚硬币的两面，相互对立又相互依存，共同构成一个完整的状态。选项A、B、D都把阴阳割裂或绝对化了。"
+          },
+          "knowledgePointIds": [
+            "kp-yin-yang-unity"
+          ],
+          "reviewable": true
+        }
+      ],
+      "coveredGoals": [
+        "独立符号分类或编码"
+      ],
+      "teachingSummary": "本节课通过虚构人物小张买菜和做饭的生活场景，引入了阴阳概念。我们学习了“阳”偏向于运动、外向、温热、活跃，而“阴”偏向于静止、内向、寒冷、沉静。通过厨房里的阴阳示例和一杯水的阴阳变化小实验，我们理解了阴阳不仅相互对立，更相互依存、相互转化，是一个对立统一的整体。我们强调了阴阳是一套观察状态和关系的符号系统，而非物质标签或命运预测。最后，通过公园和书桌的新情境题目，检验了学习者独立对生活场景进行阴阳分类和编码的能力。"
+    },
+    "diagnostics": null,
+    "warning": null
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "1cc9dc9f10d48cde2de70e43d4dcc36951efbf5c5b25a7d2a2ddac5a42b06681",
+  "outputHash": "009589b12728eb571bf4cd3c876b172ba218d3eba1b935c774453850b6a50c88",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

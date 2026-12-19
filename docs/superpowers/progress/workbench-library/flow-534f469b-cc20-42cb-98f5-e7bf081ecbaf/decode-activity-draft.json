@@ -1,0 +1,282 @@
+{
+  "flowId": "flow-534f469b-cc20-42cb-98f5-e7bf081ecbaf",
+  "stepId": "flow-534f469b-cc20-42cb-98f5-e7bf081ecbaf-step-015",
+  "record": {
+    "stepId": "flow-534f469b-cc20-42cb-98f5-e7bf081ecbaf-step-015",
+    "templateStepId": "decode:activity-draft",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:activity-draft",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T17:53:26.435Z",
+    "finishedAt": "2026-10-11T17:53:26.441Z",
+    "durationMilliseconds": 6,
+    "callStarted": null,
+    "inputHash": "ee62b4c662fbd42e0be3138db3592de79680206fe499740bcea8ecb1080128e6",
+    "outputHash": "8a1eb37813ef561cabace96c0022c500eeebc4c3be0d74568a5cea622a8b2e89",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\n  \"activity\": {\n    \"id\": \"slot_0\",\n    \"title\": \"阴阳：观察相对状态\",\n    \"kind\": \"lesson\",\n    \"purpose\": \"理解阴阳作为对立统一的关系，能识别并解释阴阳的相对状态。\",\n    \"contentBlocks\": [\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot_0-h-concept\",\n        \"level\": 2,\n        \"text\": \"概念讲解\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot_0-p-concept\",\n        \"paragraphs\": [\n          \"阴阳是中国传统哲学中用来描述事物相对状态的一对概念。它不是指某种具体的物质，而是指两种相互对立又相互依存的趋势。阳通常与活动、温暖、上升、外向等状态联系，阴则与静止、寒冷、下降、内向等状态相对。重要的是，阴阳是相对的：比如与“热”相比，“温”是阳；但与“热”相比，“温”又是阴。同一事物在不同参照系下可以改变阴阳属性。\"\n        ]\n      },\n      {\n        \"type\": \"list\",\n        \"blockId\": \"slot_0-l-character\",\n        \"ordered\": false,\n        \"items\": [\n          \"阳：动、热、外、升、显\",\n          \"阴：静、冷、内、降、隐\"\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot_0-h-example\",\n        \"level\": 2,\n        \"text\": \"示例\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot_0-p-example\",\n        \"paragraphs\": [\n          \"小明今天要去菜市场买菜，准备做一顿晚饭。他需要根据食材的阴阳属性来搭配，让菜口味平衡。我们来看看他选了哪些食材，以及是怎样判断的。\"\n        ]\n      },\n      {\n        \"type\": \"table\",\n        \"blockId\": \"slot_0-t-ingredient\",\n        \"headers\": [\n          \"食材\",\n          \"阴阳属性\",\n          \"简要理由\"\n        ],\n        \"rows\": [\n          [\n            \"辣椒\",\n            \"阳\",\n            \"性热、发散\"\n          ],\n          [\n            \"黄瓜\",\n            \"阴\",\n            \"性凉、多汁\"\n          ],\n          [\n            \"鸡蛋\",\n            \"阳\",\n            \"活动、营养\"\n          ],\n          [\n            \"豆腐\",\n            \"阴\",\n            \"清淡、内敛\"\n          ],\n          [\n            \"冬瓜\",\n            \"阴\",\n            \"性凉、利水\"\n          ]\n        ]\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot_0-p-demonstrate\",\n        \"paragraphs\": [\n          \"小明先挑了辣椒，认为它阳；又选了黄瓜，认为它阴。他在心里把两者看作一对阴阳：辣椒提供热量和刺激（阳），黄瓜提供清凉和水分（阴）。这样搭配，菜的口味就平衡了。\"\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot_0-h-experiment\",\n        \"level\": 2,\n        \"text\": \"小实验\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot_0-p-experiment\",\n        \"paragraphs\": [\n          \"现在我们做一个小实验：小明原本的菜谱里有辣椒（阳）和黄瓜（阴）。如果他把黄瓜换成冬瓜（也是阴），会发生什么？请按下面步骤观察和记录：\",\n          \"1. 初始状态：阳 1 份（辣椒），阴 1 份（黄瓜），整体大致平衡。\",\n          \"2. 改变条件：只把黄瓜换成冬瓜，其他不变。\",\n          \"3. 改变后：阳仍为 1 份，阴变为 2 份（冬瓜+原有认知中的阴性）。\",\n          \"4. 观察结果：阴的比例上升，整体倾向偏阴。如果继续加阴性食材，菜会越来越凉；反之多加阳性食材则会越来越热。\",\n          \"请你把这一变化记在心里，后续题目会用到。\"\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot_0-h-summary\",\n        \"level\": 2,\n        \"text\": \"小结\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot_0-p-summary\",\n        \"paragraphs\": [\n          \"今天我们通过买菜和做饭的生活场景，认识了阴阳的基本含义：阴阳不是固定标签，而是相对状态，描述事物的对立与统一。通过食材属性表，我们学会了判断阴阳倾向；通过小实验，我们看到改变一个条件会如何影响整体的阴阳平衡。记住，阴阳总是成对出现，且在不同参照系下可以相互转化。\"\n        ]\n      }\n    ],\n    \"questionBindings\": [\n      {\n        \"bindingId\": \"slot_0-bind1\",\n        \"questionId\": \"slot_0-q1\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 0\n      },\n      {\n        \"bindingId\": \"slot_0-bind2\",\n        \"questionId\": \"slot_0-q2\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 1\n      },\n      {\n        \"bindingId\": \"slot_0-bind3\",\n        \"questionId\": \"slot_0-q3\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 2\n      }\n    ],\n    \"completionRule\": {\n      \"type\": \"required-questions-correct\"\n    }\n  },\n  \"questions\": [\n    {\n      \"id\": \"slot_0-q1\",\n      \"type\": \"single-choice\",\n      \"prompt\": \"在小明买的食材中，下列哪种食材最可能被归为阳？\",\n      \"choices\": [\n        {\n          \"id\": \"a\",\n          \"text\": \"黄瓜\"\n        },\n        {\n          \"id\": \"b\",\n          \"text\": \"辣椒\"\n        },\n        {\n          \"id\": \"c\",\n          \"text\": \"豆腐\"\n        },\n        {\n          \"id\": \"d\",\n          \"text\": \"冬瓜\"\n        }\n      ],\n      \"correctChoiceId\": \"b\",\n      \"feedback\": {\n        \"correct\": \"正确！辣椒性热、发散，符合阳的特征。\",\n        \"incorrect\": \"请再想想，阳通常与温暖、活动相关，辣椒具有这些特点。\"\n      },\n      \"knowledgePointIds\": [\n        \"阴阳关系\"\n      ],\n      \"reviewable\": true\n    },\n    {\n      \"id\": \"slot_0-q2\",\n      \"type\": \"single-choice\",\n      \"prompt\": \"如果小明把黄瓜（阴）换成冬瓜（阴），整体菜的属性会怎样变化？\",\n      \"choices\": [\n        {\n          \"id\": \"a\",\n          \"text\": \"阳气增强\"\n        },\n        {\n          \"id\": \"b\",\n          \"text\": \"阴气增强\"\n        },\n        {\n          \"id\": \"c\",\n          \"text\": \"保持平衡\"\n        },\n        {\n          \"id\": \"d\",\n          \"text\": \"无法判断\"\n        }\n      ],\n      \"correctChoiceId\": \"b\",\n      \"feedback\": {\n        \"correct\": \"正确，阴性食材增加，整体偏阴。\",\n        \"incorrect\": \"注意，两种食材都是阴，替换后阴的比例增加。\"\n      },\n      \"knowledgePointIds\": [\n        \"阴阳关系\"\n      ],\n      \"reviewable\": true\n    },\n    {\n      \"id\": \"slot_0-q3\",\n      \"type\": \"single-choice\",\n      \"prompt\": \"下列哪种活动最符合阳的特征？\",\n      \"choices\": [\n        {\n          \"id\": \"a\",\n          \"text\": \"睡觉\"\n        },\n        {\n          \"id\": \"b\",\n          \"text\": \"跑步\"\n        },\n        {\n          \"id\": \"c\",\n          \"text\": \"静坐\"\n        },\n        {\n          \"id\": \"d\",\n          \"text\": \"思考\"\n        }\n      ],\n      \"correctChoiceId\": \"b\",\n      \"feedback\": {\n        \"correct\": \"正确，跑步是活动、上升的，符合阳。\",\n        \"incorrect\": \"阳与活动、上升相关，跑步比静止状态更阳。\"\n      },\n      \"knowledgePointIds\": [\n        \"阴阳关系\"\n      ],\n      \"reviewable\": true\n    }\n  ],\n  \"coveredGoals\": [\n    \"结构关系解释\"\n  ],\n  \"teachingSummary\": \"本节课通过买菜做饭的生活场景，讲解了阴阳作为相对状态的概念，给出了食材阴阳属性表，并演示了如何判断。小实验展示了改变单一条件后整体阴阳比例的变化。通过三道选择题，分别检测了对阳的识别、对阴性增加后果的判断，以及在全新情境（日常活动）中对阳的迁移应用。\"\n}"
+  },
+  "output": {
+    "activity": {
+      "id": "slot_0",
+      "title": "阴阳：观察相对状态",
+      "kind": "lesson",
+      "purpose": "理解阴阳作为对立统一的关系，能识别并解释阴阳的相对状态。",
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "blockId": "slot_0-h-concept",
+          "level": 2,
+          "text": "概念讲解"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-p-concept",
+          "paragraphs": [
+            "阴阳是中国传统哲学中用来描述事物相对状态的一对概念。它不是指某种具体的物质，而是指两种相互对立又相互依存的趋势。阳通常与活动、温暖、上升、外向等状态联系，阴则与静止、寒冷、下降、内向等状态相对。重要的是，阴阳是相对的：比如与“热”相比，“温”是阳；但与“热”相比，“温”又是阴。同一事物在不同参照系下可以改变阴阳属性。"
+          ]
+        },
+        {
+          "type": "list",
+          "blockId": "slot_0-l-character",
+          "ordered": false,
+          "items": [
+            "阳：动、热、外、升、显",
+            "阴：静、冷、内、降、隐"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot_0-h-example",
+          "level": 2,
+          "text": "示例"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-p-example",
+          "paragraphs": [
+            "小明今天要去菜市场买菜，准备做一顿晚饭。他需要根据食材的阴阳属性来搭配，让菜口味平衡。我们来看看他选了哪些食材，以及是怎样判断的。"
+          ]
+        },
+        {
+          "type": "table",
+          "blockId": "slot_0-t-ingredient",
+          "headers": [
+            "食材",
+            "阴阳属性",
+            "简要理由"
+          ],
+          "rows": [
+            [
+              "辣椒",
+              "阳",
+              "性热、发散"
+            ],
+            [
+              "黄瓜",
+              "阴",
+              "性凉、多汁"
+            ],
+            [
+              "鸡蛋",
+              "阳",
+              "活动、营养"
+            ],
+            [
+              "豆腐",
+              "阴",
+              "清淡、内敛"
+            ],
+            [
+              "冬瓜",
+              "阴",
+              "性凉、利水"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-p-demonstrate",
+          "paragraphs": [
+            "小明先挑了辣椒，认为它阳；又选了黄瓜，认为它阴。他在心里把两者看作一对阴阳：辣椒提供热量和刺激（阳），黄瓜提供清凉和水分（阴）。这样搭配，菜的口味就平衡了。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot_0-h-experiment",
+          "level": 2,
+          "text": "小实验"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-p-experiment",
+          "paragraphs": [
+            "现在我们做一个小实验：小明原本的菜谱里有辣椒（阳）和黄瓜（阴）。如果他把黄瓜换成冬瓜（也是阴），会发生什么？请按下面步骤观察和记录：",
+            "1. 初始状态：阳 1 份（辣椒），阴 1 份（黄瓜），整体大致平衡。",
+            "2. 改变条件：只把黄瓜换成冬瓜，其他不变。",
+            "3. 改变后：阳仍为 1 份，阴变为 2 份（冬瓜+原有认知中的阴性）。",
+            "4. 观察结果：阴的比例上升，整体倾向偏阴。如果继续加阴性食材，菜会越来越凉；反之多加阳性食材则会越来越热。",
+            "请你把这一变化记在心里，后续题目会用到。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot_0-h-summary",
+          "level": 2,
+          "text": "小结"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-p-summary",
+          "paragraphs": [
+            "今天我们通过买菜和做饭的生活场景，认识了阴阳的基本含义：阴阳不是固定标签，而是相对状态，描述事物的对立与统一。通过食材属性表，我们学会了判断阴阳倾向；通过小实验，我们看到改变一个条件会如何影响整体的阴阳平衡。记住，阴阳总是成对出现，且在不同参照系下可以相互转化。"
+          ]
+        }
+      ],
+      "questionBindings": [
+        {
+          "bindingId": "slot_0-bind1",
+          "questionId": "slot_0-q1",
+          "placement": "activity-end",
+          "required": true,
+          "order": 0
+        },
+        {
+          "bindingId": "slot_0-bind2",
+          "questionId": "slot_0-q2",
+          "placement": "activity-end",
+          "required": true,
+          "order": 1
+        },
+        {
+          "bindingId": "slot_0-bind3",
+          "questionId": "slot_0-q3",
+          "placement": "activity-end",
+          "required": true,
+          "order": 2
+        }
+      ],
+      "completionRule": {
+        "type": "required-questions-correct"
+      }
+    },
+    "questions": [
+      {
+        "id": "slot_0-q1",
+        "type": "single-choice",
+        "prompt": "在小明买的食材中，下列哪种食材最可能被归为阳？",
+        "choices": [
+          {
+            "id": "a",
+            "text": "黄瓜"
+          },
+          {
+            "id": "b",
+            "text": "辣椒"
+          },
+          {
+            "id": "c",
+            "text": "豆腐"
+          },
+          {
+            "id": "d",
+            "text": "冬瓜"
+          }
+        ],
+        "correctChoiceId": "b",
+        "feedback": {
+          "correct": "正确！辣椒性热、发散，符合阳的特征。",
+          "incorrect": "请再想想，阳通常与温暖、活动相关，辣椒具有这些特点。"
+        },
+        "knowledgePointIds": [
+          "阴阳关系"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot_0-q2",
+        "type": "single-choice",
+        "prompt": "如果小明把黄瓜（阴）换成冬瓜（阴），整体菜的属性会怎样变化？",
+        "choices": [
+          {
+            "id": "a",
+            "text": "阳气增强"
+          },
+          {
+            "id": "b",
+            "text": "阴气增强"
+          },
+          {
+            "id": "c",
+            "text": "保持平衡"
+          },
+          {
+            "id": "d",
+            "text": "无法判断"
+          }
+        ],
+        "correctChoiceId": "b",
+        "feedback": {
+          "correct": "正确，阴性食材增加，整体偏阴。",
+          "incorrect": "注意，两种食材都是阴，替换后阴的比例增加。"
+        },
+        "knowledgePointIds": [
+          "阴阳关系"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot_0-q3",
+        "type": "single-choice",
+        "prompt": "下列哪种活动最符合阳的特征？",
+        "choices": [
+          {
+            "id": "a",
+            "text": "睡觉"
+          },
+          {
+            "id": "b",
+            "text": "跑步"
+          },
+          {
+            "id": "c",
+            "text": "静坐"
+          },
+          {
+            "id": "d",
+            "text": "思考"
+          }
+        ],
+        "correctChoiceId": "b",
+        "feedback": {
+          "correct": "正确，跑步是活动、上升的，符合阳。",
+          "incorrect": "阳与活动、上升相关，跑步比静止状态更阳。"
+        },
+        "knowledgePointIds": [
+          "阴阳关系"
+        ],
+        "reviewable": true
+      }
+    ],
+    "coveredGoals": [
+      "结构关系解释"
+    ],
+    "teachingSummary": "本节课通过买菜做饭的生活场景，讲解了阴阳作为相对状态的概念，给出了食材阴阳属性表，并演示了如何判断。小实验展示了改变单一条件后整体阴阳比例的变化。通过三道选择题，分别检测了对阳的识别、对阴性增加后果的判断，以及在全新情境（日常活动）中对阳的迁移应用。"
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "ee62b4c662fbd42e0be3138db3592de79680206fe499740bcea8ecb1080128e6",
+  "outputHash": "8a1eb37813ef561cabace96c0022c500eeebc4c3be0d74568a5cea622a8b2e89",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

@@ -1,0 +1,570 @@
+{
+  "flowKind": "adaptive-activity",
+  "startNodeId": "course-contract",
+  "promptHash": "1cff32a8f5bdf3722711817c96f8ea3d0bcbe2d2c4169e2d547d7b87fa350a47",
+  "transferHash": "dbd522033ecf9c66779d796f54d5bb9aaa66f1a1ff4a38c89601d7fa0d817c10",
+  "contextSource": "custom",
+  "steps": [
+    {
+      "templateStepId": "ai:course-contract",
+      "kind": "ai",
+      "nodeId": "course-contract",
+      "operationId": null,
+      "label": "course-contract",
+      "readonly": true,
+      "inputDescription": "冻结生产上下文与同一 compiler 的 request",
+      "outputDescription": "provider 原始原文"
+    },
+    {
+      "templateStepId": "decode:course-contract",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "decode:course-contract",
+      "label": "decode:course-contract",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "contract-materialize-and-gate",
+      "kind": "gate",
+      "nodeId": null,
+      "operationId": "contract-materialize-and-gate",
+      "label": "contract-materialize-and-gate",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "outline-input-transfer",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "outline-input-transfer",
+      "label": "outline-input-transfer",
+      "readonly": false,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "ai:course-outline",
+      "kind": "ai",
+      "nodeId": "course-outline",
+      "operationId": null,
+      "label": "course-outline",
+      "readonly": true,
+      "inputDescription": "冻结生产上下文与同一 compiler 的 request",
+      "outputDescription": "provider 原始原文"
+    },
+    {
+      "templateStepId": "decode:course-outline",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "decode:course-outline",
+      "label": "decode:course-outline",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "outline-check",
+      "kind": "gate",
+      "nodeId": null,
+      "operationId": "outline-check",
+      "label": "outline-check",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "version-select",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "version-select",
+      "label": "version-select",
+      "readonly": false,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "plan-context-transfer",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "plan-context-transfer",
+      "label": "plan-context-transfer",
+      "readonly": false,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "ai:activity-plan",
+      "kind": "ai",
+      "nodeId": "activity-plan",
+      "operationId": null,
+      "label": "activity-plan",
+      "readonly": true,
+      "inputDescription": "冻结生产上下文与同一 compiler 的 request",
+      "outputDescription": "provider 原始原文"
+    },
+    {
+      "templateStepId": "decode:activity-plan",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "decode:activity-plan",
+      "label": "decode:activity-plan",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "plan-gate",
+      "kind": "gate",
+      "nodeId": null,
+      "operationId": "plan-gate",
+      "label": "plan-gate",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "slot-select",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "slot-select",
+      "label": "slot-select",
+      "readonly": false,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "activity-context-transfer",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "activity-context-transfer",
+      "label": "activity-context-transfer",
+      "readonly": false,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "ai:activity-draft",
+      "kind": "ai",
+      "nodeId": "activity-draft",
+      "operationId": null,
+      "label": "activity-draft",
+      "readonly": true,
+      "inputDescription": "冻结生产上下文与同一 compiler 的 request",
+      "outputDescription": "provider 原始原文"
+    },
+    {
+      "templateStepId": "decode:activity-draft",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "decode:activity-draft",
+      "label": "decode:activity-draft",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "draft-diagnostics",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "draft-diagnostics",
+      "label": "draft-diagnostics",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "ai:activity-editor",
+      "kind": "ai",
+      "nodeId": "activity-editor",
+      "operationId": null,
+      "label": "activity-editor",
+      "readonly": true,
+      "inputDescription": "冻结生产上下文与同一 compiler 的 request",
+      "outputDescription": "provider 原始原文"
+    },
+    {
+      "templateStepId": "decode:activity-editor",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "decode:activity-editor",
+      "label": "decode:activity-editor",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "assessment-condition",
+      "kind": "condition",
+      "nodeId": null,
+      "operationId": "assessment-condition",
+      "label": "assessment-condition",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "ai:activity-assessment",
+      "kind": "ai",
+      "nodeId": "activity-assessment",
+      "operationId": null,
+      "label": "activity-assessment",
+      "readonly": true,
+      "inputDescription": "冻结生产上下文与同一 compiler 的 request",
+      "outputDescription": "provider 原始原文"
+    },
+    {
+      "templateStepId": "decode:activity-assessment",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "decode:activity-assessment",
+      "label": "decode:activity-assessment",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "assessment-conservation",
+      "kind": "gate",
+      "nodeId": null,
+      "operationId": "assessment-conservation",
+      "label": "assessment-conservation",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "activity-normalize",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "activity-normalize",
+      "label": "activity-normalize",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "activity-final-gate",
+      "kind": "gate",
+      "nodeId": null,
+      "operationId": "activity-final-gate",
+      "label": "activity-final-gate",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    }
+  ],
+  "edges": [
+    {
+      "edgeId": "ai:course-contract->decode:course-contract",
+      "fromTemplateStepId": "ai:course-contract",
+      "toTemplateStepId": "decode:course-contract"
+    },
+    {
+      "edgeId": "decode:course-contract->contract-materialize-and-gate",
+      "fromTemplateStepId": "decode:course-contract",
+      "toTemplateStepId": "contract-materialize-and-gate"
+    },
+    {
+      "edgeId": "contract-materialize-and-gate->outline-input-transfer",
+      "fromTemplateStepId": "contract-materialize-and-gate",
+      "toTemplateStepId": "outline-input-transfer"
+    },
+    {
+      "edgeId": "outline-input-transfer->ai:course-outline",
+      "fromTemplateStepId": "outline-input-transfer",
+      "toTemplateStepId": "ai:course-outline"
+    },
+    {
+      "edgeId": "ai:course-outline->decode:course-outline",
+      "fromTemplateStepId": "ai:course-outline",
+      "toTemplateStepId": "decode:course-outline"
+    },
+    {
+      "edgeId": "decode:course-outline->outline-check",
+      "fromTemplateStepId": "decode:course-outline",
+      "toTemplateStepId": "outline-check"
+    },
+    {
+      "edgeId": "outline-check->version-select",
+      "fromTemplateStepId": "outline-check",
+      "toTemplateStepId": "version-select"
+    },
+    {
+      "edgeId": "version-select->plan-context-transfer",
+      "fromTemplateStepId": "version-select",
+      "toTemplateStepId": "plan-context-transfer"
+    },
+    {
+      "edgeId": "plan-context-transfer->ai:activity-plan",
+      "fromTemplateStepId": "plan-context-transfer",
+      "toTemplateStepId": "ai:activity-plan"
+    },
+    {
+      "edgeId": "ai:activity-plan->decode:activity-plan",
+      "fromTemplateStepId": "ai:activity-plan",
+      "toTemplateStepId": "decode:activity-plan"
+    },
+    {
+      "edgeId": "decode:activity-plan->plan-gate",
+      "fromTemplateStepId": "decode:activity-plan",
+      "toTemplateStepId": "plan-gate"
+    },
+    {
+      "edgeId": "plan-gate->slot-select",
+      "fromTemplateStepId": "plan-gate",
+      "toTemplateStepId": "slot-select"
+    },
+    {
+      "edgeId": "slot-select->activity-context-transfer",
+      "fromTemplateStepId": "slot-select",
+      "toTemplateStepId": "activity-context-transfer"
+    },
+    {
+      "edgeId": "activity-context-transfer->ai:activity-draft",
+      "fromTemplateStepId": "activity-context-transfer",
+      "toTemplateStepId": "ai:activity-draft"
+    },
+    {
+      "edgeId": "ai:activity-draft->decode:activity-draft",
+      "fromTemplateStepId": "ai:activity-draft",
+      "toTemplateStepId": "decode:activity-draft"
+    },
+    {
+      "edgeId": "decode:activity-draft->draft-diagnostics",
+      "fromTemplateStepId": "decode:activity-draft",
+      "toTemplateStepId": "draft-diagnostics"
+    },
+    {
+      "edgeId": "draft-diagnostics->ai:activity-editor",
+      "fromTemplateStepId": "draft-diagnostics",
+      "toTemplateStepId": "ai:activity-editor"
+    },
+    {
+      "edgeId": "ai:activity-editor->decode:activity-editor",
+      "fromTemplateStepId": "ai:activity-editor",
+      "toTemplateStepId": "decode:activity-editor"
+    },
+    {
+      "edgeId": "decode:activity-editor->assessment-condition",
+      "fromTemplateStepId": "decode:activity-editor",
+      "toTemplateStepId": "assessment-condition"
+    },
+    {
+      "edgeId": "assessment-condition->ai:activity-assessment",
+      "fromTemplateStepId": "assessment-condition",
+      "toTemplateStepId": "ai:activity-assessment"
+    },
+    {
+      "edgeId": "ai:activity-assessment->decode:activity-assessment",
+      "fromTemplateStepId": "ai:activity-assessment",
+      "toTemplateStepId": "decode:activity-assessment"
+    },
+    {
+      "edgeId": "decode:activity-assessment->assessment-conservation",
+      "fromTemplateStepId": "decode:activity-assessment",
+      "toTemplateStepId": "assessment-conservation"
+    },
+    {
+      "edgeId": "assessment-conservation->activity-normalize",
+      "fromTemplateStepId": "assessment-conservation",
+      "toTemplateStepId": "activity-normalize"
+    },
+    {
+      "edgeId": "activity-normalize->activity-final-gate",
+      "fromTemplateStepId": "activity-normalize",
+      "toTemplateStepId": "activity-final-gate"
+    }
+  ],
+  "maxAICalls": 6,
+  "minAICalls": 5,
+  "versionCount": null,
+  "slotCount": null,
+  "selections": {
+    "version": {
+      "requested": {
+        "kind": "index",
+        "value": 0
+      },
+      "id": null,
+      "index": null,
+      "total": null,
+      "source": "custom-seed"
+    },
+    "slot": {
+      "requested": {
+        "kind": "index",
+        "value": 0
+      },
+      "id": null,
+      "index": null,
+      "total": null,
+      "source": "custom-seed"
+    },
+    "continuationMode": "first-slot-only"
+  },
+  "startContext": {
+    "courseId": "workbench-user-course",
+    "draftRevision": 0,
+    "seed": {
+      "seed": "我想从零学习期货知识，请循序渐进的教导我",
+      "references": [],
+      "source": "user"
+    }
+  },
+  "processedSeed": [
+    {
+      "templateStepId": "outline-input-transfer",
+      "status": "computed",
+      "input": {
+        "seed": {
+          "userBrief": "我想从零学习期货知识，请循序渐进的教导我",
+          "references": []
+        },
+        "seedHistory": {
+          "previousSummaries": [],
+          "history": []
+        },
+        "seedHistorySource": "empty"
+      },
+      "output": {
+        "userBrief": "我想从零学习期货知识，请循序渐进的教导我",
+        "references": []
+      },
+      "inputHash": "e5f09cee21d609e5f0b2a31eeefff32145c783edb4bb14d70d3a0deaeb823825",
+      "outputHash": "5a8a5ed4824414d96ea5911913234579cd5ec902326b391e6859b5e461a8ecb0",
+      "changes": [
+        {
+          "target": "userBrief",
+          "source": "flow.seed",
+          "pointer": "/userBrief",
+          "value": "我想从零学习期货知识，请循序渐进的教导我",
+          "valueHash": "536f9d7e288575cf4aeaf530b18a90e2d275f40840d4cd2857a521f466760380"
+        },
+        {
+          "target": "references",
+          "source": "flow.seed",
+          "pointer": "/references",
+          "value": [],
+          "valueHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "requiredSources": [],
+      "warnings": []
+    },
+    {
+      "templateStepId": "version-select",
+      "status": "deferred",
+      "input": {
+        "seed": {
+          "userBrief": "我想从零学习期货知识，请循序渐进的教导我",
+          "references": []
+        },
+        "seedHistory": {
+          "previousSummaries": [],
+          "history": []
+        },
+        "seedHistorySource": "empty"
+      },
+      "output": null,
+      "inputHash": "e5f09cee21d609e5f0b2a31eeefff32145c783edb4bb14d70d3a0deaeb823825",
+      "outputHash": null,
+      "changes": [],
+      "requiredSources": [
+        "flow.outline.versionBlueprints"
+      ],
+      "warnings": []
+    },
+    {
+      "templateStepId": "plan-context-transfer",
+      "status": "computed",
+      "input": {
+        "seed": {
+          "userBrief": "我想从零学习期货知识，请循序渐进的教导我",
+          "references": []
+        },
+        "seedHistory": {
+          "previousSummaries": [],
+          "history": []
+        },
+        "seedHistorySource": "empty"
+      },
+      "output": {
+        "previousSummaries": []
+      },
+      "inputHash": "e5f09cee21d609e5f0b2a31eeefff32145c783edb4bb14d70d3a0deaeb823825",
+      "outputHash": "568eb06e28e757e2e3a11338e14f390bb03b07fd12bbca79c301c4fa6427d884",
+      "changes": [
+        {
+          "target": "previousSummaries",
+          "source": "empty-summaries",
+          "pointer": "",
+          "value": [],
+          "valueHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "requiredSources": [],
+      "warnings": []
+    },
+    {
+      "templateStepId": "slot-select",
+      "status": "deferred",
+      "input": {
+        "seed": {
+          "userBrief": "我想从零学习期货知识，请循序渐进的教导我",
+          "references": []
+        },
+        "seedHistory": {
+          "previousSummaries": [],
+          "history": []
+        },
+        "seedHistorySource": "empty"
+      },
+      "output": null,
+      "inputHash": "e5f09cee21d609e5f0b2a31eeefff32145c783edb4bb14d70d3a0deaeb823825",
+      "outputHash": null,
+      "changes": [],
+      "requiredSources": [
+        "flow.plan.slots"
+      ],
+      "warnings": []
+    },
+    {
+      "templateStepId": "activity-context-transfer",
+      "status": "computed",
+      "input": {
+        "seed": {
+          "userBrief": "我想从零学习期货知识，请循序渐进的教导我",
+          "references": []
+        },
+        "seedHistory": {
+          "previousSummaries": [],
+          "history": []
+        },
+        "seedHistorySource": "empty"
+      },
+      "output": {
+        "history": []
+      },
+      "inputHash": "e5f09cee21d609e5f0b2a31eeefff32145c783edb4bb14d70d3a0deaeb823825",
+      "outputHash": "adeb1d788c20fe0b851633ab4462cd3cb93563ba03374c2301104f8fc27d0714",
+      "changes": [
+        {
+          "target": "history",
+          "source": "empty-history",
+          "pointer": "",
+          "value": [],
+          "valueHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "requiredSources": [],
+      "warnings": []
+    }
+  ],
+  "warnings": [
+    "证据未知；未读取正式学员历史；semantic not-run",
+    "局部门范围：单 Activity，未核验已发布历史"
+  ]
+}

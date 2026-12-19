@@ -1,0 +1,17 @@
+{
+  "flowId": "flow-b22c6677-bc63-404e-8072-a69a090cc90f",
+  "status": "failed",
+  "calls": 4,
+  "failedStep": "decode:activity-draft",
+  "artifactAvailable": false,
+  "detailEndpointReadable": true,
+  "actualFailedInput": {
+    "raw": "这是明确的隔离错误原文，不是 JSON。"
+  },
+  "editorCalled": 0,
+  "error": {
+    "code": "FLOW_EXECUTION_FAILED",
+    "stepId": "flow-b22c6677-bc63-404e-8072-a69a090cc90f-step-015",
+    "message": "Unexpected token '这', \"这是明确的隔离错误原文，不是 JSON。\" is not valid JSON"
+  }
+}

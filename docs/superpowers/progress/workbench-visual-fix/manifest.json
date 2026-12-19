@@ -1,0 +1,30 @@
+[
+  {
+    "root": "C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio",
+    "file": "src/web/styles.css",
+    "beforeHash": "8aca2d1bb31dfd01b0311d9363c57c1d37cb012e1442f1e3cb6a456f0911a702",
+    "afterHash": "48848085d584a56fbf69a3efd9fe449c4edfcfad6d78aa5750acbeb75a62995a",
+    "applied": true
+  },
+  {
+    "root": "C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio",
+    "file": "src/web/pages/CourseDetailPage.tsx",
+    "beforeHash": "32c638b9a17d339f07942991daf92bd8edb3d2565bb66b2b6e46a48a1200b0be",
+    "afterHash": "c99891cdc30517e196a9681e6d917ec12363567af0adccaac1f03c8e041e80b7",
+    "applied": true
+  },
+  {
+    "root": "D:/proj/learning_stack/apps/learning-studio",
+    "file": "src/web/styles.css",
+    "beforeHash": "401d0380011faa8d38c84b2a29f820b5fee78bb909db2b8ec60d4c2eac1eb9f2",
+    "afterHash": "35be278ac16a9819be03fa2b2bce8798e8a93ca402e4c59e432f3a76bd861684",
+    "applied": true
+  },
+  {
+    "root": "D:/proj/learning_stack/apps/learning-studio",
+    "file": "src/web/pages/CourseDetailPage.tsx",
+    "beforeHash": "fe83730106e03a8794de15cd55931409bb28770476a281dabf923dca05dc9f98",
+    "afterHash": "0426293740339709d34b798beac205e4a15cf18579fce5faee72eafc36695cca",
+    "applied": true
+  }
+]

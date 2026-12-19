@@ -1,0 +1,82 @@
+{
+  "codeSha": "057ba8133cba75d97fd1fff716273736e67e5f5d",
+  "currentRound": {
+    "round": "iteration-12",
+    "calls": 3,
+    "rawFiles": 2,
+    "received": 2,
+    "failed": 1,
+    "normalizationEvents": 0,
+    "phaseCounts": {
+      "plan": 1,
+      "draft": 1,
+      "editor": 1
+    },
+    "requestLedger": [
+      {
+        "n": 1,
+        "phase": "plan",
+        "model": "dots3-note-prev",
+        "hash": "fa9eeeea4c2a55ff2fcb728de3e196910dc653f4080b2d42ae81f9affacbf17d",
+        "milliseconds": 28133,
+        "status": "received",
+        "bytes": 2495,
+        "requestHash": "fa9eeeea4c2a55ff2fcb728de3e196910dc653f4080b2d42ae81f9affacbf17d",
+        "rawHash": "dfb15baa6bbc094cbe67b812a4ba5546d070c4f6208360e8ff0c0fb3bed7dba5",
+        "rawPresent": true,
+        "privateBindings": []
+      },
+      {
+        "n": 2,
+        "phase": "draft",
+        "model": "dots3-note-prev",
+        "hash": "c43262183c131716cc94c92da88790b7301a6630c148631de8e1bcf029b9878c",
+        "milliseconds": 48542,
+        "status": "received",
+        "bytes": 6120,
+        "requestHash": "c43262183c131716cc94c92da88790b7301a6630c148631de8e1bcf029b9878c",
+        "rawHash": "9d769d5694bc491647682b85876f3ed58da28632a15262cfe3a4cd7dba76333e",
+        "rawPresent": true,
+        "privateBindings": [
+          {
+            "path": "C:\\Users\\juemuel\\AppData\\Local\\Temp\\adaptive-real-quality-sV65mN\\adaptive-diagnostics\\adapt-job-46ba03b5ad454b72\\1.draft.json",
+            "truncated": false,
+            "originalBytes": 6120,
+            "savedBytes": 6120,
+            "jobId": "adapt-job-46ba03b5ad454b72",
+            "attemptNo": 1,
+            "phase": "draft",
+            "inputHash": "5776fb31e3d8cafd0e2c46e42d9c32c32d3a008776577cc8f6b4a62043a409ee",
+            "requestHash": "c43262183c131716cc94c92da88790b7301a6630c148631de8e1bcf029b9878c",
+            "rawHash": "9d769d5694bc491647682b85876f3ed58da28632a15262cfe3a4cd7dba76333e",
+            "pipelineVersion": "adaptive-ai-editor-v1"
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "phase": "editor",
+        "model": "dots3-note-prev",
+        "hash": "4d26ff94527524fd0f16de3f4775601baf69f2368add925cfdeb21f9a76ce7a0",
+        "milliseconds": 240004,
+        "status": "failed",
+        "reason": "AIGatewayError: AI 请求失败：AI 请求超时（240000ms）",
+        "requestHash": "4d26ff94527524fd0f16de3f4775601baf69f2368add925cfdeb21f9a76ce7a0",
+        "rawHash": null,
+        "rawPresent": false,
+        "privateBindings": []
+      }
+    ]
+  },
+  "equalityChecks": [],
+  "reason": "No final model response or published activity; no equality claim made",
+  "privatePlanMetadataCompatibility": [
+    {
+      "path": "C:\\Users\\juemuel\\AppData\\Local\\Temp\\adaptive-real-quality-sV65mN\\adaptive-diagnostics\\adapt-job-f16529ba715e465a\\1.json",
+      "truncated": false,
+      "originalBytes": 2495,
+      "savedBytes": 2495
+    }
+  ],
+  "normalizations": []
+}

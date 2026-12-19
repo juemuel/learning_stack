@@ -1,0 +1,390 @@
+{
+  "flowId": "flow-9ea2fab7-74cf-43fc-9079-9cee28a12ba2",
+  "stepId": "flow-9ea2fab7-74cf-43fc-9079-9cee28a12ba2-step-011",
+  "record": {
+    "stepId": "flow-9ea2fab7-74cf-43fc-9079-9cee28a12ba2-step-011",
+    "templateStepId": "compat-payload-and-gate",
+    "kind": "gate",
+    "nodeId": null,
+    "operationId": "compat-payload-and-gate",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-09T14:17:14.459Z",
+    "finishedAt": "2026-10-09T14:17:14.467Z",
+    "durationMilliseconds": 8,
+    "callStarted": null,
+    "inputHash": "040ef14418cb3053a27c79ddce5676d0dce93f79c0f6bbef5a66315b7dc66164",
+    "outputHash": "5e1382d8fdbf35bb2f496e3a4828cd79b70d5c15096b4e1f6f3addb4cc6f5a9b",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "context": {
+      "contractRevisionId": "ctr-flowexample",
+      "learningDesign": {
+        "courseMode": "quantitative",
+        "learnerLevel": "入门",
+        "competencyGoal": "能计算复利终值并解释变化，独立冲突契约",
+        "competencyVerbs": [
+          "计算",
+          "解释"
+        ],
+        "progression": [
+          {
+            "stage": "基础",
+            "purpose": "计算复利终值",
+            "expectedEvidence": [
+              "在新参数中独立计算终值"
+            ]
+          },
+          {
+            "stage": "理解",
+            "purpose": "解释利息继续计息",
+            "expectedEvidence": [
+              "解释复利增长原因"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "Activity",
+          "rationale": "一个能力一个活动",
+          "expectedScope": "计算与解释"
+        },
+        "assessment": {
+          "purpose": "独立迁移",
+          "formats": [
+            "single-choice"
+          ],
+          "relationshipPattern": "activity-end",
+          "feedbackMode": "rule"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "讲解",
+            "例子",
+            "小结"
+          ],
+          "optionalSections": [],
+          "excludedSections": [],
+          "loadRules": []
+        },
+        "interactionPolicy": {
+          "pacing": "stepwise",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "完成当前活动再继续"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "activity-completion"
+          ],
+          "masteryEvidence": [
+            "new-case-application"
+          ],
+          "reviewTrigger": "incorrect",
+          "promotionRule": "completion-does-not-imply-mastery"
+        },
+        "grounding": {
+          "userSources": [],
+          "authorityBoundary": "仅给定教学条件，不构成投资建议",
+          "freshnessRequirement": "不涉及实时市场信息"
+        }
+      },
+      "teachingNorms": {
+        "languageStyle": "简体中文，像老师面对面讲解",
+        "learningDesign": {
+          "courseMode": "quantitative",
+          "learnerLevel": "入门",
+          "competencyGoal": "能计算复利终值并解释变化",
+          "competencyVerbs": [
+            "计算",
+            "解释"
+          ],
+          "progression": [
+            {
+              "stage": "基础",
+              "purpose": "计算复利终值",
+              "expectedEvidence": [
+                "在新参数中独立计算终值"
+              ]
+            },
+            {
+              "stage": "理解",
+              "purpose": "解释利息继续计息",
+              "expectedEvidence": [
+                "解释复利增长原因"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "Activity",
+            "rationale": "一个能力一个活动",
+            "expectedScope": "计算与解释"
+          },
+          "assessment": {
+            "purpose": "独立迁移",
+            "formats": [
+              "single-choice"
+            ],
+            "relationshipPattern": "activity-end",
+            "feedbackMode": "rule"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "讲解",
+              "例子",
+              "小结"
+            ],
+            "optionalSections": [],
+            "excludedSections": [],
+            "loadRules": []
+          },
+          "interactionPolicy": {
+            "pacing": "stepwise",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "完成当前活动再继续"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "activity-completion"
+            ],
+            "masteryEvidence": [
+              "new-case-application"
+            ],
+            "reviewTrigger": "incorrect",
+            "promotionRule": "completion-does-not-imply-mastery"
+          },
+          "grounding": {
+            "userSources": [],
+            "authorityBoundary": "仅给定教学条件，不构成投资建议",
+            "freshnessRequirement": "不涉及实时市场信息"
+          }
+        },
+        "interactionRules": [
+          "先独立作答"
+        ],
+        "requiredContentSections": [
+          "讲解",
+          "例子",
+          "小结"
+        ]
+      },
+      "blueprint": {
+        "id": "v1",
+        "title": "复利入门",
+        "introduction": "为学习者说明复利",
+        "learningGoal": "计算复利终值并解释变化",
+        "scope": "一个计算活动",
+        "estimatedStudyTime": "30分钟",
+        "boundaries": {
+          "professional": [
+            "不构成投资建议"
+          ],
+          "safety": [],
+          "copyright": []
+        }
+      },
+      "previousSummaries": []
+    },
+    "decoded": {
+      "activities": [
+        {
+          "id": "demo-slot",
+          "title": "复利计算",
+          "kind": "reading",
+          "purpose": "计算复利终值并解释变化",
+          "contentBlocks": [
+            {
+              "type": "prose",
+              "blockId": "demo-slot-body",
+              "paragraphs": [
+                "version-marker",
+                "讲解",
+                "例子",
+                "小结",
+                "计算复利终值并解释变化"
+              ]
+            }
+          ],
+          "questionBindings": [
+            {
+              "bindingId": "fixture-binding",
+              "questionId": "fixture-question",
+              "placement": "activity-end",
+              "required": true,
+              "order": 0
+            }
+          ],
+          "completionRule": {
+            "type": "required-questions-correct"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "fixture-question",
+          "type": "single-choice",
+          "prompt": "请选择测试中给定的教学步骤。",
+          "feedback": {
+            "correct": "按给定步骤完成。",
+            "incorrect": "回顾给定步骤。"
+          },
+          "knowledgePointIds": [],
+          "reviewable": false,
+          "choices": [
+            {
+              "id": "a",
+              "text": "先解释再练习"
+            },
+            {
+              "id": "b",
+              "text": "跳过讲解"
+            }
+          ],
+          "correctChoiceId": "a"
+        }
+      ],
+      "summaryForNextVersion": "version-marker"
+    }
+  },
+  "output": {
+    "content": {
+      "activities": [
+        {
+          "id": "demo-slot",
+          "title": "复利计算",
+          "kind": "reading",
+          "purpose": "计算复利终值并解释变化",
+          "contentBlocks": [
+            {
+              "type": "prose",
+              "blockId": "demo-slot-body",
+              "paragraphs": [
+                "version-marker",
+                "讲解",
+                "例子",
+                "小结",
+                "计算复利终值并解释变化"
+              ]
+            }
+          ],
+          "questionBindings": [
+            {
+              "bindingId": "fixture-binding",
+              "questionId": "fixture-question",
+              "placement": "activity-end",
+              "required": true,
+              "order": 0
+            }
+          ],
+          "completionRule": {
+            "type": "required-questions-correct"
+          }
+        }
+      ]
+    },
+    "questions": {
+      "questions": [
+        {
+          "id": "fixture-question",
+          "type": "single-choice",
+          "prompt": "请选择测试中给定的教学步骤。",
+          "feedback": {
+            "correct": "按给定步骤完成。",
+            "incorrect": "回顾给定步骤。"
+          },
+          "knowledgePointIds": [],
+          "reviewable": false,
+          "choices": [
+            {
+              "id": "a",
+              "text": "先解释再练习"
+            },
+            {
+              "id": "b",
+              "text": "跳过讲解"
+            }
+          ],
+          "correctChoiceId": "a"
+        }
+      ]
+    },
+    "summaryForNextVersion": "version-marker"
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "040ef14418cb3053a27c79ddce5676d0dce93f79c0f6bbef5a66315b7dc66164",
+  "outputHash": "5e1382d8fdbf35bb2f496e3a4828cd79b70d5c15096b4e1f6f3addb4cc6f5a9b",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": {
+    "ok": true,
+    "gateVersion": "sb-mvp-1",
+    "checkedAt": "2026-10-09T14:17:14.465Z",
+    "content": {
+      "activities": [
+        {
+          "id": "demo-slot",
+          "title": "复利计算",
+          "kind": "reading",
+          "purpose": "计算复利终值并解释变化",
+          "contentBlocks": [
+            {
+              "type": "prose",
+              "blockId": "demo-slot-body",
+              "paragraphs": [
+                "version-marker",
+                "讲解",
+                "例子",
+                "小结",
+                "计算复利终值并解释变化"
+              ]
+            }
+          ],
+          "questionBindings": [
+            {
+              "bindingId": "fixture-binding",
+              "questionId": "fixture-question",
+              "placement": "activity-end",
+              "required": true,
+              "order": 0
+            }
+          ],
+          "completionRule": {
+            "type": "required-questions-correct"
+          }
+        }
+      ]
+    },
+    "questions": {
+      "questions": [
+        {
+          "type": "single-choice",
+          "id": "fixture-question",
+          "prompt": "请选择测试中给定的教学步骤。",
+          "feedback": {
+            "correct": "按给定步骤完成。",
+            "incorrect": "回顾给定步骤。"
+          },
+          "knowledgePointIds": [],
+          "reviewable": false,
+          "choices": [
+            {
+              "id": "a",
+              "text": "先解释再练习"
+            },
+            {
+              "id": "b",
+              "text": "跳过讲解"
+            }
+          ],
+          "correctChoiceId": "a"
+        }
+      ]
+    }
+  },
+  "artifactHash": "086c3d8b3e6e42ebfedc240ad9aeaf879329a8e94fd2818530183e4d87f340d4"
+}

@@ -1,0 +1,1604 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/web/prompt-flow-run-panel.test.tsx (24 tests | 2 failed) 3570ms
+   × step details expose the real nested draft diagnostics warning and hashes 1007ms
+   × B1: start and preview actions stay outside collapsed advanced input controls 48ms
+ ❯ tests/web/prompt-flow-execution-canvas.test.tsx (4 tests | 1 failed) 538ms
+   × B1: locating a later active step moves only the camera at readable zoom 230ms
+ ❯ tests/web/prompt-flow-step-details.test.tsx (12 tests | 9 failed) 9075ms
+   × W1: running-input detail is inspectable before completed-output artifactAvailable 1020ms
+   × W1: delayed-ai detail is inspectable before completed-output artifactAvailable 1005ms
+   × W1: gateway-failed detail is inspectable before completed-output artifactAvailable 1008ms
+   × W1: decode-failed detail is inspectable before completed-output artifactAvailable 1003ms
+   × W1: recovered-interrupted detail is inspectable before completed-output artifactAvailable 1006ms
+   × W1: selected running input checkpoint refreshes when request/call/raw are committed and status fails 1004ms
+   × W1: executed detail read errors remain actionable with explicit GET retry 1004ms
+   × W2: actual nested draft diagnostics warn about repair rather than final approval 1006ms
+   × W2: final gate failure never claims it is being sent to the editor 1005ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/web/prompt-flow-execution-canvas.test.tsx > B1: locating a later active step moves only the camera at readable zoom
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "定位当前步骤"
+
+Here are the accessible roles:
+
+  toolbar:
+
+  Name "流程画布视角工具":
+  <div
+    aria-label="流程画布视角工具"
+    class="prompt-canvas-toolbar"
+    role="toolbar"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "放大流程画布":
+  <button
+    aria-label="放大流程画布"
+    type="button"
+  />
+
+  Name "缩小流程画布":
+  <button
+    aria-label="缩小流程画布"
+    type="button"
+  />
+
+  Name "适应流程全图":
+  <button
+    type="button"
+  />
+
+  Name "居中流程画布":
+  <button
+    type="button"
+  />
+
+  Name "AI · course-contract":
+  <button
+    aria-label="AI · course-contract"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-ai "
+    data-flow-step="flow-current-0"
+    data-flow-template="ai:course-contract"
+    data-step-status="running"
+    style="left: 45px; top: 40px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "结构处理 · decode:course-contract":
+  <button
+    aria-label="结构处理 · decode:course-contract"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-process "
+    data-flow-step="flow-current-1"
+    data-flow-template="decode:course-contract"
+    data-step-status="succeeded"
+    style="left: 395px; top: 40px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "质量门 · contract-materialize-and-gate":
+  <button
+    aria-label="质量门 · contract-materialize-and-gate"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-gate "
+    data-flow-step="flow-current-2"
+    data-flow-template="contract-materialize-and-gate"
+    data-step-status="succeeded"
+    style="left: 745px; top: 40px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "结构处理 · outline-input-transfer":
+  <button
+    aria-label="结构处理 · outline-input-transfer"
+    aria-pressed="true"
+    class="prompt-canvas-node flow-canvas-node flow-kind-process "
+    data-flow-step="flow-current-3"
+    data-flow-template="outline-input-transfer"
+    data-step-status="succeeded"
+    style="left: 1095px; top: 40px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "AI · course-outline":
+  <button
+    aria-label="AI · course-outline"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-ai "
+    data-flow-step="flow-current-4"
+    data-flow-template="ai:course-outline"
+    data-step-status="succeeded"
+    style="left: 1095px; top: 210px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "结构处理 · decode:course-outline":
+  <button
+    aria-label="结构处理 · decode:course-outline"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-process "
+    data-flow-step="flow-current-5"
+    data-flow-template="decode:course-outline"
+    data-step-status="succeeded"
+    style="left: 745px; top: 210px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "质量门 · outline-check":
+  <button
+    aria-label="质量门 · outline-check"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-gate "
+    data-flow-step="flow-current-6"
+    data-flow-template="outline-check"
+    data-step-status="succeeded"
+    style="left: 395px; top: 210px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "结构处理 · version-select":
+  <button
+    aria-label="结构处理 · version-select"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-process "
+    data-flow-step="flow-current-7"
+    data-flow-template="version-select"
+    data-step-status="succeeded"
+    style="left: 45px; top: 210px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "结构处理 · plan-context-transfer":
+  <button
+    aria-label="结构处理 · plan-context-transfer"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-process "
+    data-flow-step="flow-current-8"
+    data-flow-template="plan-context-transfer"
+    data-step-status="succeeded"
+    style="left: 45px; top: 380px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "AI · activity-plan":
+  <button
+    aria-label="AI · activity-plan"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-ai "
+    data-flow-step="flow-current-9"
+    data-flow-template="ai:activity-plan"
+    data-step-status="succeeded"
+    style="left: 395px; top: 380px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "结构处理 · decode:activity-plan":
+  <button
+    aria-label="结构处理 · decode:activity-plan"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-process "
+    data-flow-step="flow-current-10"
+    data-flow-template="decode:activity-plan"
+    data-step-status="succeeded"
+    style="left: 745px; top: 380px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "质量门 · plan-gate":
+  <button
+    aria-label="质量门 · plan-gate"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-gate "
+    data-flow-step="flow-current-11"
+    data-flow-template="plan-gate"
+    data-step-status="succeeded"
+    style="left: 1095px; top: 380px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "结构处理 · slot-select":
+  <button
+    aria-label="结构处理 · slot-select"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-process "
+    data-flow-step="flow-current-12"
+    data-flow-template="slot-select"
+    data-step-status="succeeded"
+    style="left: 1095px; top: 550px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "结构处理 · activity-context-transfer":
+  <button
+    aria-label="结构处理 · activity-context-transfer"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-process "
+    data-flow-step="flow-current-13"
+    data-flow-template="activity-context-transfer"
+    data-step-status="succeeded"
+    style="left: 745px; top: 550px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "AI · activity-draft":
+  <button
+    aria-label="AI · activity-draft"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-ai flow-node-active"
+    data-flow-step="flow-current-14"
+    data-flow-template="ai:activity-draft"
+    data-step-status="succeeded"
+    style="left: 395px; top: 550px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "结构处理 · decode:activity-draft":
+  <button
+    aria-label="结构处理 · decode:activity-draft"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-process "
+    data-flow-step="flow-current-15"
+    data-flow-template="decode:activity-draft"
+    data-step-status="succeeded"
+    style="left: 45px; top: 550px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "结构处理 · draft-diagnostics":
+  <button
+    aria-label="结构处理 · draft-diagnostics"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-process "
+    data-flow-step="flow-current-16"
+    data-flow-template="draft-diagnostics"
+    data-step-status="succeeded"
+    style="left: 45px; top: 720px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "AI · activity-editor":
+  <button
+    aria-label="AI · activity-editor"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-ai "
+    data-flow-step="flow-current-17"
+    data-flow-template="ai:activity-editor"
+    data-step-status="succeeded"
+    style="left: 395px; top: 720px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "结构处理 · decode:activity-editor":
+  <button
+    aria-label="结构处理 · decode:activity-editor"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-process "
+    data-flow-step="flow-current-18"
+    data-flow-template="decode:activity-editor"
+    data-step-status="succeeded"
+    style="left: 745px; top: 720px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "条件 · assessment-condition":
+  <button
+    aria-label="条件 · assessment-condition"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-condition "
+    data-flow-step="flow-current-19"
+    data-flow-template="assessment-condition"
+    data-step-status="succeeded"
+    style="left: 1095px; top: 720px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "AI · activity-assessment":
+  <button
+    aria-label="AI · activity-assessment"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-ai "
+    data-flow-step="flow-current-20"
+    data-flow-template="ai:activity-assessment"
+    data-step-status="skipped"
+    style="left: 1095px; top: 890px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "结构处理 · decode:activity-assessment":
+  <button
+    aria-label="结构处理 · decode:activity-assessment"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-process "
+    data-flow-step="flow-current-21"
+    data-flow-template="decode:activity-assessment"
+    data-step-status="skipped"
+    style="left: 745px; top: 890px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "质量门 · assessment-conservation":
+  <button
+    aria-label="质量门 · assessment-conservation"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-gate "
+    data-flow-step="flow-current-22"
+    data-flow-template="assessment-conservation"
+    data-step-status="skipped"
+    style="left: 395px; top: 890px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "结构处理 · activity-normalize":
+  <button
+    aria-label="结构处理 · activity-normalize"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-process "
+    data-flow-step="flow-current-23"
+    data-flow-template="activity-normalize"
+    data-step-status="succeeded"
+    style="left: 45px; top: 890px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "质量门 · activity-final-gate":
+  <button
+    aria-label="质量门 · activity-final-gate"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-gate "
+    data-flow-step="flow-current-24"
+    data-flow-template="activity-final-gate"
+    data-step-status="succeeded"
+    style="left: 45px; top: 1060px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  --------------------------------------------------
+  status:
+
+  Name "流程画布缩放比例":
+  <output
+    aria-label="流程画布缩放比例"
+  />
+
+  --------------------------------------------------
+  region:
+
+  Name "流程执行无限画布":
+  <div
+    aria-label="流程执行无限画布"
+    class="prompt-canvas-viewport"
+    role="region"
+    tabindex="0"
+  />
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="prompt-canvas-hint"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="prompt-canvas-shell flow-execution-canvas"
+    >
+      <div
+        aria-label="流程画布视角工具"
+        class="prompt-canvas-toolbar"
+        role="toolbar"
+      >
+        <button
+          aria-label="放大流程画布"
+          type="button"
+        >
+          +
+        </button>
+        <button
+          aria-label="缩小流程画布"
+          type="button"
+        >
+          −
+        </button>
+        <output
+          aria-label="流程画布缩放比例"
+        >
+          44
+          %
+        </output>
+        <button
+          type="button"
+        >
+          适应流程全图
+        </button>
+        <button
+          type="button"
+        >
+          居中流程画布
+        </button>
+      </div>
+      <div
+        aria-label="流程执行无限画布"
+        class="prompt-canvas-viewport"
+        role="region"
+        tabindex="0"
+      >
+        <div
+          class="prompt-canvas-layer flow-canvas-layer"
+          data-pan-x="132.51968503937007"
+          data-pan-y="20"
+          data-testid="flow-canvas-layer"
+          data-zoom="0.4409448818897638"
+          style="width: 1440px; height: 1270px; transform: translate(132.51968503937007px, 20px) scale(0.4409448818897638);"
+        >
+          <svg
+            aria-label="固定流程执行关系"
+            class="prompt-canvas-edges flow-canvas-edges"
+            height="1270"
+            width="1440"
+          >
+            <defs>
+              <marker
+                id="_r_3_"
+                markerHeight="8"
+                markerWidth="8"
+                orient="auto"
+                refX="7"
+                refY="4"
+              >
+                <path
+                  d="M0,0 L8,4 L0,8 Z"
+                  fill="currentColor"
+                />
+              </marker>
+            </defs>
+            <path
+              class=" "
+              d="M325,95 C360,95 360,95 395,95"
+              data-flow-edge="ai:course-contract->decode:course-contract"
+              marker-end="url(#_r_3_)"
+            />
+            <path
+              class=" "
+              d="M675,95 C710,95 710,95 745,95"
+              data-flow-edge="decode:course-contract->contract-materialize-and-gate"
+              marker-end="url(#_r_3_)"
+            />
+            <path
+              class=" "
+              d="M1025,95 C1060,95 1060,95 1095,95"
+              data-flow-edge="contract-materialize-and-gate->outline-input-transfer"
+              marker-end="url(#_r_3_)"
+            />
+            <path
+              class=" "
+              d="M1235,150 L1235,210"
+              data-flow-edge="outline-input-transfer->ai:course-outline"
+              marker-end="url(#_r_3_)"
+            />
+            <path
+              class=" "
+              d="M1095,265 C1060,265 1060,265 1025,265"
+              data-flow-edge="ai:course-outline->decode:course-outline"
+              marker-end="url(#_r_3_)"
+            />
+            <path
+              class=" "
+              d="M745,265 C710,265 710,265 675,265"
+              data-flow-edge="decode:course-outline->outline-check"
+              marker-end="url(#_r_3_)"
+            />
+            <path
+              class=" "
+              d="M395,265 C360,265 360,265 325,265"
+              data-flow-edge="outline-check->version-select"
+              marker-end="url(#_r_3_)"
+            />
+            <path
+              class=" "
+              d="M185,320 L185,380"
+              data-flow-edge="version-select->plan-context-transfer"
+              marker-end="url(#_r_3_)"
+            />
+            <path
+              class=" "
+              d="M325,435 C360,435 360,435 395,435"
+              data-flow-edge="plan-context-transfer->ai:activity-plan"
+              marker-end="url(#_r_3_)"
+            />
+            <path
+              class=" "
+              d="M675,435 C710,435 710,435 745,435"
+              data-flow-edge="ai:activity-plan->decode:activity-plan"
+              marker-end="url(#_r_3_)"
+            />
+            <path
+              class=" "
+              d="M1025,435 C1060,435 1060,435 1095,435"
+              data-flow-edge="decode:activity-plan->plan-gate"
+              marker-end="url(#_r_3_)"
+            />
+            <path
+              class=" "
+              d="M1235,490 L1235,550"
+              data-flow-edge="plan-gate->slot-select"
+              marker-end="url(#_r_3_)"
+            />
+            <path
+              class=" "
+              d="M1095,605 C1060,605 1060,605 1025,605"
+              data-flow-edge="slot-select->activity-context-transfer"
+              marker-end="url(#_r_3_)"
+            />
+            <path
+              class="flow-edge-active "
+        ...
+ ❯ Object.getElementError D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/web/prompt-flow-execution-canvas.test.tsx:15:26
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  tests/web/prompt-flow-run-panel.test.tsx > step details expose the real nested draft diagnostics warning and hashes
+Error: expect(received).toHaveTextContent()
+
+received value must be a Node.
+Received has type:  Null
+Received has value: null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="实际流程步骤详情"
+      >
+        <p>
+          结构处理
+           · 
+          已执行
+           · 
+          10 ms
+        </p>
+        <p>
+          <code>
+            flow-1-16
+          </code>
+        </p>
+        <button
+          class="button secondary"
+          type="button"
+        >
+          重新读取步骤（GET）
+        </button>
+        <dl
+          class="flow-hashes"
+        >
+          <dt>
+            input hash
+          </dt>
+          <dd>
+            <code>
+              input-hash
+            </code>
+          </dd>
+          <dt>
+            output hash
+          </dt>
+          <dd>
+            <code>
+              output-hash
+            </code>
+          </dd>
+          <dt>
+            request hash
+          </dt>
+          <dd>
+            <code>
+              无 AI 请求
+            </code>
+          </dd>
+          <dt>
+            response hash
+          </dt>
+          <dd>
+            <code>
+              无原始响应
+            </code>
+          </dd>
+        </dl>
+        <details
+          class="flow-json"
+        >
+          <summary>
+            实际处理输入
+          </summary>
+          <pre>
+            {
+  "actual": "input marker"
+}
+          </pre>
+        </details>
+        <details
+          class="flow-json"
+        >
+          <summary>
+            实际步骤完整输出
+          </summary>
+          <pre>
+            {
+  "draft": {
+    "activity": {
+      "id": "repairable"
+    }
+  },
+  "diagnostics": {
+    "ok": false,
+    "issues": [
+      "missing completionRule"
+    ],
+    "scope": "local-structure-only",
+    "semantic": "not-run",
+    "publishedSnapshotsChecked": 0
+  },
+  "warning": "发现问题，交编辑器修复；教材尚未合格"
+}
+          </pre>
+        </details>
+        <details
+          class="flow-json"
+        >
+          <summary>
+            实际 normalization 改动
+          </summary>
+          <pre>
+            []
+          </pre>
+        </details>
+        <details
+          class="flow-json"
+        >
+          <summary>
+            实际 gate 结果
+          </summary>
+          <pre>
+            {
+  "ok": false,
+  "issues": [
+    "missing completionRule"
+  ]
+}
+          </pre>
+        </details>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ tests/web/prompt-flow-run-panel.test.tsx:19:627
+
+ ❯ runWithExpensiveErrorDiagnosticsDisabled D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  tests/web/prompt-flow-run-panel.test.tsx > B1: start and preview actions stay outside collapsed advanced input controls
+AssertionError: expected <details …(2)>…(6)</details> to be null
+
+- Expected:
+null
+
++ Received:
+<details
+  class="flow-controls"
+  open=""
+>
+  <summary>
+    流程控制 · 
+    单 Activity
+  </summary>
+  <div
+    class="flow-control-fields"
+  >
+    <label>
+      流程分支
+      <select>
+        <option
+          value="adaptive-activity"
+        >
+          逐 Activity（单 Activity 局部门）
+        </option>
+        <option
+          value="compat-version"
+        >
+          兼容整版生成
+        </option>
+      </select>
+    </label>
+    <label>
+      流程起点
+      <select>
+        <option
+          value="course-contract"
+        >
+          course-contract
+        </option>
+        <option
+          value="course-outline"
+        >
+          course-outline
+        </option>
+        <option
+          value="activity-plan"
+        >
+          activity-plan
+        </option>
+        <option
+          value="activity-draft"
+        >
+          activity-draft
+        </option>
+        <option
+          value="activity-editor"
+        >
+          activity-editor
+        </option>
+        <option
+          value="activity-assessment"
+        >
+          activity-assessment
+        </option>
+      </select>
+    </label>
+    <label>
+      流程输入来源
+      <select>
+        <option
+          value="example"
+        >
+          原创流程示例
+        </option>
+        <option
+          value="custom"
+        >
+          完整自定义 JSON
+        </option>
+      </select>
+    </label>
+    <label>
+      后续槽策略
+      <select>
+        <option
+          value="first-slot-only"
+        >
+          仅首槽
+        </option>
+        <option
+          value="independent-seed"
+        >
+          孤立生成后槽；前置学习未发生
+        </option>
+      </select>
+    </label>
+  </div>
+  <p
+    class="muted"
+  >
+    前置结构来自示例，不是本次 AI 上游结果。
+     学习证据未知；没有读取正式作答历史。
+  </p>
+  <details>
+    <summary>
+      可选显式教学摘要 / 历史
+    </summary>
+    <label>
+      <input
+        type="checkbox"
+      />
+      使用用户明确提供的摘要（不表示完成或掌握）
+    </label>
+  </details>
+  <details>
+    <summary>
+      版本 / 槽选择器（实际处理配置）
+    </summary>
+    <p>
+      索引默认 0；ID 与数量以实际上游产物为准，越界由服务端真实失败。
+    </p>
+    <button
+      class="button secondary"
+      type="button"
+    >
+      编辑 
+      版本
+      选择器
+    </button>
+    <button
+      class="button secondary"
+      type="button"
+    >
+      编辑 
+      槽
+      选择器
+    </button>
+  </details>
+  <div
+    class="prompt-actions"
+  >
+    <button
+      class="button secondary"
+      type="button"
+    >
+      预览流程范围（0 AI）
+    </button>
+    <button
+      class="button"
+      type="button"
+    >
+      运行流程试跑
+    </button>
+  </div>
+</details>
+
+ ❯ tests/web/prompt-flow-run-panel.test.tsx:115:37
+    113| it('B1: start and preview actions stay outside collapsed advanced inpu…
+    114|   mount(); const button = await screen.findByRole('button', { name: '运…
+    115|   expect(button.closest('details')).toBeNull(); expect(screen.getByRol…
+       |                                     ^
+    116|   expect(screen.getByLabelText('流程起点')).toBeInTheDocument(); expect(sc…
+    117| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  tests/web/prompt-flow-step-details.test.tsx > W1: running-input detail is inspectable before completed-output artifactAvailable
+ FAIL  tests/web/prompt-flow-step-details.test.tsx > W1: delayed-ai detail is inspectable before completed-output artifactAvailable
+ FAIL  tests/web/prompt-flow-step-details.test.tsx > W1: recovered-interrupted detail is inspectable before completed-output artifactAvailable
+TestingLibraryElementError: Unable to find an element with the text: persisted-input-hash. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="实际流程步骤详情"
+    >
+      <p>
+        AI
+         · 
+        执行中
+         · 
+        10 ms
+      </p>
+      <p>
+        <code>
+          flow-checkpoint-0
+        </code>
+      </p>
+      <p>
+        此步骤尚无实际产物。
+      </p>
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="实际流程步骤详情"
+    >
+      <p>
+        AI
+         · 
+        执行中
+         · 
+        10 ms
+      </p>
+      <p>
+        <code>
+          flow-checkpoint-0
+        </code>
+      </p>
+      <p>
+        此步骤尚无实际产物。
+      </p>
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/web/prompt-flow-step-details.test.tsx:23:23
+     21|   const c = client(), d = checkpoint(kind); c.step = vi.fn(async () =>…
+     22|   render(<PromptFlowStepDetails client={c} flowId={d.flowId} step={d.r…
+     23|   expect(await screen.findByText('persisted-input-hash')).toBeInTheDoc…
+       |                       ^
+     24|   expect(screen.getByRole('button', { name: '重新读取步骤（GET）' })).toBeInTh…
+     25|   if (d.request) expect(screen.getByText(/frozen compiled system/)).to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  tests/web/prompt-flow-step-details.test.tsx > W1: gateway-failed detail is inspectable before completed-output artifactAvailable
+TestingLibraryElementError: Unable to find an element with the text: persisted-input-hash. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="实际流程步骤详情"
+    >
+      <p>
+        AI
+         · 
+        失败
+         · 
+        10 ms
+      </p>
+      <p>
+        <code>
+          flow-checkpoint-0
+        </code>
+      </p>
+      <p>
+        producer failure
+      </p>
+      <p
+        role="note"
+      >
+        producer failure
+      </p>
+      <p>
+        此步骤尚无实际产物。
+      </p>
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="实际流程步骤详情"
+    >
+      <p>
+        AI
+         · 
+        失败
+         · 
+        10 ms
+      </p>
+      <p>
+        <code>
+          flow-checkpoint-0
+        </code>
+      </p>
+      <p>
+        producer failure
+      </p>
+      <p
+        role="note"
+      >
+        producer failure
+      </p>
+      <p>
+        此步骤尚无实际产物。
+      </p>
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/web/prompt-flow-step-details.test.tsx:23:23
+     21|   const c = client(), d = checkpoint(kind); c.step = vi.fn(async () =>…
+     22|   render(<PromptFlowStepDetails client={c} flowId={d.flowId} step={d.r…
+     23|   expect(await screen.findByText('persisted-input-hash')).toBeInTheDoc…
+       |                       ^
+     24|   expect(screen.getByRole('button', { name: '重新读取步骤（GET）' })).toBeInTh…
+     25|   if (d.request) expect(screen.getByText(/frozen compiled system/)).to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  tests/web/prompt-flow-step-details.test.tsx > W1: decode-failed detail is inspectable before completed-output artifactAvailable
+TestingLibraryElementError: Unable to find an element with the text: persisted-input-hash. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="实际流程步骤详情"
+    >
+      <p>
+        结构处理
+         · 
+        失败
+         · 
+        10 ms
+      </p>
+      <p>
+        <code>
+          flow-checkpoint-1
+        </code>
+      </p>
+      <p>
+        producer failure
+      </p>
+      <p
+        role="note"
+      >
+        producer failure
+      </p>
+      <p>
+        此步骤尚无实际产物。
+      </p>
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="实际流程步骤详情"
+    >
+      <p>
+        结构处理
+         · 
+        失败
+         · 
+        10 ms
+      </p>
+      <p>
+        <code>
+          flow-checkpoint-1
+        </code>
+      </p>
+      <p>
+        producer failure
+      </p>
+      <p
+        role="note"
+      >
+        producer failure
+      </p>
+      <p>
+        此步骤尚无实际产物。
+      </p>
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/web/prompt-flow-step-details.test.tsx:23:23
+     21|   const c = client(), d = checkpoint(kind); c.step = vi.fn(async () =>…
+     22|   render(<PromptFlowStepDetails client={c} flowId={d.flowId} step={d.r…
+     23|   expect(await screen.findByText('persisted-input-hash')).toBeInTheDoc…
+       |                       ^
+     24|   expect(screen.getByRole('button', { name: '重新读取步骤（GET）' })).toBeInTh…
+     25|   if (d.request) expect(screen.getByText(/frozen compiled system/)).to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  tests/web/prompt-flow-step-details.test.tsx > W1: selected running input checkpoint refreshes when request/call/raw are committed and status fails
+TestingLibraryElementError: Unable to find an element with the text: persisted-input-hash. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="实际流程步骤详情"
+    >
+      <p>
+        AI
+         · 
+        执行中
+         · 
+        10 ms
+      </p>
+      <p>
+        <code>
+          flow-checkpoint-0
+        </code>
+      </p>
+      <p>
+        此步骤尚无实际产物。
+      </p>
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="实际流程步骤详情"
+    >
+      <p>
+        AI
+         · 
+        执行中
+         · 
+        10 ms
+      </p>
+      <p>
+        <code>
+          flow-checkpoint-0
+        </code>
+      </p>
+      <p>
+        此步骤尚无实际产物。
+      </p>
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/web/prompt-flow-step-details.test.tsx:34:16
+     32|   c.step = vi.fn().mockResolvedValueOnce(input).mockResolvedValueOnce(…
+     33|   const v = render(<PromptFlowStepDetails client={c} flowId={input.flo…
+     34|   await screen.findByText('persisted-input-hash');
+       |                ^
+     35|   v.rerender(<PromptFlowStepDetails client={c} flowId={input.flowId} s…
+     36|   v.rerender(<PromptFlowStepDetails client={c} flowId={input.flowId} s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  tests/web/prompt-flow-step-details.test.tsx > W1: executed detail read errors remain actionable with explicit GET retry
+TestingLibraryElementError: Unable to find an element with the text: required artifact checksum mismatch. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="实际流程步骤详情"
+    >
+      <p>
+        AI
+         · 
+        失败
+         · 
+        10 ms
+      </p>
+      <p>
+        <code>
+          flow-checkpoint-0
+        </code>
+      </p>
+      <p>
+        producer failure
+      </p>
+      <p
+        role="note"
+      >
+        producer failure
+      </p>
+      <p>
+        此步骤尚无实际产物。
+      </p>
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="实际流程步骤详情"
+    >
+      <p>
+        AI
+         · 
+        失败
+         · 
+        10 ms
+      </p>
+      <p>
+        <code>
+          flow-checkpoint-0
+        </code>
+      </p>
+      <p>
+        producer failure
+      </p>
+      <p
+        role="note"
+      >
+        producer failure
+      </p>
+      <p>
+        此步骤尚无实际产物。
+      </p>
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/web/prompt-flow-step-details.test.tsx:47:95
+     45| it('W1: executed detail read errors remain actionable with explicit GE…
+     46|   const c = client(), d = checkpoint('gateway-failed'); c.step = vi.fn…
+     47|   render(<PromptFlowStepDetails client={c} flowId={d.flowId} step={d.r…
+       |                                                                                               ^
+     48|   fireEvent.click(screen.getByRole('button', { name: '重新读取步骤（GET）' }))…
+     49| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  tests/web/prompt-flow-step-details.test.tsx > W2: actual nested draft diagnostics warn about repair rather than final approval
+Error: expect(received).toHaveTextContent()
+
+received value must be a Node.
+Received has type:  Null
+Received has value: null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="实际流程步骤详情"
+      >
+        <p>
+          结构处理
+           · 
+          已执行
+           · 
+          10 ms
+        </p>
+        <p>
+          <code>
+            flow-diagnostics-16
+          </code>
+        </p>
+        <button
+          class="button secondary"
+          type="button"
+        >
+          重新读取步骤（GET）
+        </button>
+        <dl
+          class="flow-hashes"
+        >
+          <dt>
+            input hash
+          </dt>
+          <dd>
+            <code>
+              input-hash
+            </code>
+          </dd>
+          <dt>
+            output hash
+          </dt>
+          <dd>
+            <code>
+              output-hash
+            </code>
+          </dd>
+          <dt>
+            request hash
+          </dt>
+          <dd>
+            <code>
+              无 AI 请求
+            </code>
+          </dd>
+          <dt>
+            response hash
+          </dt>
+          <dd>
+            <code>
+              无原始响应
+            </code>
+          </dd>
+        </dl>
+        <details
+          class="flow-json"
+        >
+          <summary>
+            实际处理输入
+          </summary>
+          <pre>
+            {
+  "context": {},
+  "draft": {
+    "activity": {
+      "id": "repairable"
+    }
+  }
+}
+          </pre>
+        </details>
+        <details
+          class="flow-json"
+        >
+          <summary>
+            实际步骤完整输出
+          </summary>
+          <pre>
+            {
+  "draft": {
+    "activity": {
+      "id": "repairable"
+    }
+  },
+  "diagnostics": {
+    "scope": "local-structure-only",
+    "semantic": "not-run",
+    "publishedSnapshotsChecked": 0,
+    "ok": false,
+    "errorCode": "SCHEMA_FAILED",
+    "issues": [
+      "missing completionRule"
+    ]
+  },
+  "warning": "发现问题，交编辑器修复；教材尚未合格"
+}
+          </pre>
+        </details>
+        <details
+          class="flow-json"
+        >
+          <summary>
+            实际 normalization 改动
+          </summary>
+          <pre>
+            []
+          </pre>
+        </details>
+        <details
+          class="flow-json"
+        >
+          <summary>
+            实际 gate 结果
+          </summary>
+          <pre>
+            {
+  "ok": false,
+  "errorCode": "SCHEMA_FAILED",
+  "issues": [
+    "missing completionRule"
+  ]
+}
+          </pre>
+        </details>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ tests/web/prompt-flow-step-details.test.tsx:54:74
+
+ ❯ runWithExpensiveErrorDiagnosticsDisabled D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  tests/web/prompt-flow-step-details.test.tsx > W2: final gate failure never claims it is being sent to the editor
+Error: expect(received).toHaveTextContent()
+
+received value must be a Node.
+Received has type:  Null
+Received has value: null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="实际流程步骤详情"
+      >
+        <p>
+          质量门
+           · 
+          已执行
+           · 
+          10 ms
+        </p>
+        <p>
+          <code>
+            flow-final-24
+          </code>
+        </p>
+        <button
+          class="button secondary"
+          type="button"
+        >
+          重新读取步骤（GET）
+        </button>
+        <dl
+          class="flow-hashes"
+        >
+          <dt>
+            input hash
+          </dt>
+          <dd>
+            <code>
+              input-hash
+            </code>
+          </dd>
+          <dt>
+            output hash
+          </dt>
+          <dd>
+            <code>
+              output-hash
+            </code>
+          </dd>
+          <dt>
+            request hash
+          </dt>
+          <dd>
+            <code>
+              无 AI 请求
+            </code>
+          </dd>
+          <dt>
+            response hash
+          </dt>
+          <dd>
+            <code>
+              无原始响应
+            </code>
+          </dd>
+        </dl>
+        <details
+          class="flow-json"
+        >
+          <summary>
+            实际处理输入
+          </summary>
+          <pre>
+            {
+  "actual": "input marker"
+}
+          </pre>
+        </details>
+        <details
+          class="flow-json"
+        >
+          <summary>
+            实际步骤完整输出
+          </summary>
+          <pre>
+            {
+  "activity": {
+    "id": "invalid-final"
+  }
+}
+          </pre>
+        </details>
+        <details
+          class="flow-json"
+        >
+          <summary>
+            实际 normalization 改动
+          </summary>
+          <pre>
+            []
+          </pre>
+        </details>
+        <details
+          class="flow-json"
+        >
+          <summary>
+            实际 gate 结果
+          </summary>
+          <pre>
+            {
+  "ok": false,
+  "errorCode": "SCHEMA_FAILED",
+  "issues": [
+    "still missing completionRule"
+  ]
+}
+          </pre>
+        </details>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ tests/web/prompt-flow-step-details.test.tsx:59:74
+
+ ❯ runWithExpensiveErrorDiagnosticsDisabled D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  12 failed | 28 passed (40)
+   Start at  23:37:05
+   Duration  10.88s (transform 255ms, setup 0ms, import 1.72s, tests 13.18s, environment 4.09s)
+

@@ -1,0 +1,259 @@
+{
+  "sourceFiles": [
+    {
+      "sha256": "D8B1D1E4946DC3C59F7C610FB6F14E8FBF3E4E1E41E71DED2824FDF6FBBC52C2",
+      "path": "D:\\proj\\learning_stack\\data\\chinese-metaphysics\\README.md"
+    },
+    {
+      "sha256": "ED664F318EA76B3DEE90C9EBB14F68D2525A5993BADE6A4D7D9261F4710E21A8",
+      "path": "D:\\proj\\learning_stack\\data\\chinese-metaphysics\\docs\\course-state.json"
+    },
+    {
+      "sha256": "42F34E968B7B8937B48AD904793828724D4BC6493EA891CF41BCD18A3F77F892",
+      "path": "D:\\proj\\learning_stack\\data\\chinese-metaphysics\\docs\\progress.html"
+    },
+    {
+      "sha256": "B154EC19E4FAD5F3E4CB3589A9CC71FDE61B0E17EA2C666A4FD577FFEF256C25",
+      "path": "D:\\proj\\learning_stack\\data\\chinese-metaphysics\\docs\\v1_learn.html"
+    },
+    {
+      "sha256": "BA03E1DE6C8063168C626B3F7EA14B9EE783557D6A6AAAEF56B1607B6B145604",
+      "path": "D:\\proj\\learning_stack\\data\\chinese-metaphysics\\docs\\v1_learn.md"
+    },
+    {
+      "sha256": "1F62FE60EA52738C696F9378D09EF914042669C99D4ED072DAA89B50BF806F75",
+      "path": "D:\\proj\\learning_stack\\data\\chinese-metaphysics\\docs\\v1_summary.html"
+    },
+    {
+      "sha256": "2648D3C3507A0D226ACC3E749046FF8A61647B859B926CF245CAE94294451AFC",
+      "path": "D:\\proj\\learning_stack\\data\\chinese-metaphysics\\docs\\v1_summary.md"
+    }
+  ],
+  "capturedAt": "2026-10-09T03:40:57.9073819+08:00",
+  "existingRuntimeFiles": [
+    {
+      "sha256": "68C154A21DE8AB329E599A07B977E340915E876849CA3E4873F0EB1FA49F92C2",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\legacy-adaptive-import.json"
+    },
+    {
+      "sha256": "3B1613E56F9CEBFA92F6E5471282D800EC8A801CDE4D98456F4FBD0864DBC865",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\cc77b8e8a893c08d8\\syl-8d9edb550aff494a\\v1\\run-59ecdabea99e451a\\plan.json"
+    },
+    {
+      "sha256": "6895866609F1C0201FE11174C9B4A445D0E95CB6E66CB87DA92F07C036F4E773",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\cc77b8e8a893c08d8\\syl-8d9edb550aff494a\\v1\\run-59ecdabea99e451a\\run.json"
+    },
+    {
+      "sha256": "BCECB6F426CB26064DBF51DA28A2F756DCBC2DCDEBD9144B350B9476CD0CE466",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\cc77b8e8a893c08d8\\syl-8d9edb550aff494a\\v1\\run-59ecdabea99e451a\\session.json"
+    },
+    {
+      "sha256": "840D48C5F5FBD8F8095BA28849C021EEB41E3947DBDDD589DA43F4163D79F039",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\cc77b8e8a893c08d8\\syl-8d9edb550aff494a\\v1\\run-59ecdabea99e451a\\activities\\act-snap-e9e9442cb30b4343\\content.json"
+    },
+    {
+      "sha256": "636CBD64EFC92D98236B081CFD3186F20187833FAF8392F568E87AFC2521A466",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\cc77b8e8a893c08d8\\syl-8d9edb550aff494a\\v1\\run-59ecdabea99e451a\\activities\\act-snap-e9e9442cb30b4343\\manifest.json"
+    },
+    {
+      "sha256": "EF8C7287742EA84DDAE32712A82D312CDB7530F0173BEDDBD41D809E4EF3921C",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\cc77b8e8a893c08d8\\syl-8d9edb550aff494a\\v1\\run-59ecdabea99e451a\\activities\\act-snap-e9e9442cb30b4343\\questions.json"
+    },
+    {
+      "sha256": "0801390CFD3D00F1CE19717748B82038AAC10446BDA872180C66F1ED0C6640F0",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\cc77b8e8a893c08d8\\syl-8d9edb550aff494a\\v1\\run-59ecdabea99e451a\\inputs\\adapt-job-7a31597c08a64e87.json"
+    },
+    {
+      "sha256": "69934A031C1F3F10B915CAAD40B29B793E38DD4840E6B4B637458B15BC032A60",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\cc77b8e8a893c08d8\\syl-8d9edb550aff494a\\v1\\run-59ecdabea99e451a\\inputs\\adapt-job-be5c871380654f43.json"
+    },
+    {
+      "sha256": "9D33463EDED59E3076C46A23E867AA20231C302E3EAE923F719986448D93671F",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\cc77b8e8a893c08d8\\syl-8d9edb550aff494a\\v1\\run-59ecdabea99e451a\\jobs\\adapt-job-7a31597c08a64e87.json"
+    },
+    {
+      "sha256": "DD1CD08732103DB93076CC59071C2687D555F3ECAE682F4A4B2999C74538FAA1",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\cc77b8e8a893c08d8\\syl-8d9edb550aff494a\\v1\\run-59ecdabea99e451a\\jobs\\adapt-job-be5c871380654f43.json"
+    },
+    {
+      "sha256": "D7EC6DE9488147F9A8A1444D585F95C36BCCD8D39223ECC221BA61E22B40E64D",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\cfa--level-1\\syl-00b188c8058340e3\\v2\\run-afce7e7ad2ee4728\\plan.json"
+    },
+    {
+      "sha256": "F707C6BC852FB1FB9E3CC5251CDED73FDBA319DA5B08D2E7CB0718D412FBE70D",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\cfa--level-1\\syl-00b188c8058340e3\\v2\\run-afce7e7ad2ee4728\\run.json"
+    },
+    {
+      "sha256": "AA1B5D4720EE0C819946D4A5CAD80830EC44623AA633BCEBF30FF13C2EA2DF89",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\cfa--level-1\\syl-00b188c8058340e3\\v2\\run-afce7e7ad2ee4728\\session.json"
+    },
+    {
+      "sha256": "9561515E3616BFC9A3DB54A5A931B8A4A90AE5D09E15D319F832936AFC6C3373",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\cfa--level-1\\syl-00b188c8058340e3\\v2\\run-afce7e7ad2ee4728\\activities\\act-snap-f2453ed4f4464aa5\\content.json"
+    },
+    {
+      "sha256": "D9A7819C9A48CC3BDA56876AAB97A140C0CFB76C7DE693D12EC5E91B09CBB41F",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\cfa--level-1\\syl-00b188c8058340e3\\v2\\run-afce7e7ad2ee4728\\activities\\act-snap-f2453ed4f4464aa5\\manifest.json"
+    },
+    {
+      "sha256": "97F6AB502EA2BAD0016E2000360A3D3E0E547764951EB31EEF828C2E75EE501F",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\cfa--level-1\\syl-00b188c8058340e3\\v2\\run-afce7e7ad2ee4728\\activities\\act-snap-f2453ed4f4464aa5\\questions.json"
+    },
+    {
+      "sha256": "45431012EAD40D282A8C1363E5A32984CCD971934177A1E38CC9FE76B551BF28",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\cfa--level-1\\syl-00b188c8058340e3\\v2\\run-afce7e7ad2ee4728\\inputs\\adapt-job-7b78ea18965144cb.json"
+    },
+    {
+      "sha256": "2CFC6E022B4A5EE2FEDCE7A08A3875838706C6FF32980B2505CAAEBDEA338427",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\cfa--level-1\\syl-00b188c8058340e3\\v2\\run-afce7e7ad2ee4728\\inputs\\adapt-job-c681dd2beb8140db.json"
+    },
+    {
+      "sha256": "C2B3B07D7B4E9D27C30BF1D16154A56E61F0B354CAE08757DBFA764A788BEC93",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\cfa--level-1\\syl-00b188c8058340e3\\v2\\run-afce7e7ad2ee4728\\jobs\\adapt-job-7b78ea18965144cb.json"
+    },
+    {
+      "sha256": "FEE9CB1921CDA871B47FB554524E915A33D7CA2099E7E8A1177BE66F773FC03F",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\cfa--level-1\\syl-00b188c8058340e3\\v2\\run-afce7e7ad2ee4728\\jobs\\adapt-job-c681dd2beb8140db.json"
+    },
+    {
+      "sha256": "F9BEF045A010A8B5CB7F750DE9E9E443C2C95C20268392E7CA8321D2FA79CBBE",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive-diagnostics\\adapt-job-7a31597c08a64e87\\2.draft.json"
+    },
+    {
+      "sha256": "7642CA4753046194AEABA3241BB84073CF74C0AC738EF8A8D738A4F8B61B482B",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive-diagnostics\\adapt-job-7a31597c08a64e87\\2.draft.txt"
+    },
+    {
+      "sha256": "C14C6E1FBA0D66FA67CCCD3460887FBE6E1935B8A5E2DD21828FC928F16A872C",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive-diagnostics\\adapt-job-7a31597c08a64e87\\2.json"
+    },
+    {
+      "sha256": "8E072A228892FD7D9FE422FF8A9D333503CCD0062DF7F4A43FE0E0AA390B781B",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive-diagnostics\\adapt-job-7a31597c08a64e87\\2.txt"
+    },
+    {
+      "sha256": "94F4D1A26C4ED4EEFF10BACD6E227C540A5EA331A77D039B625B6F6A7303FE3B",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive-diagnostics\\adapt-job-7a31597c08a64e87\\3.draft.json"
+    },
+    {
+      "sha256": "C39E69C53912118FBF1F0EE8A00D14328258C1F499D9D43FC1341C317A2287B4",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive-diagnostics\\adapt-job-7a31597c08a64e87\\3.draft.txt"
+    },
+    {
+      "sha256": "06898A1F480654213DC3DEF64093ABB2213BBD6C53706E06F149B4F695794F87",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive-diagnostics\\adapt-job-7a31597c08a64e87\\4.draft.json"
+    },
+    {
+      "sha256": "F39E3C7C62FD116BC442D8BD4EFCC4F31ADC9EC627C634AB2A0EA55974341F04",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive-diagnostics\\adapt-job-7a31597c08a64e87\\4.draft.txt"
+    },
+    {
+      "sha256": "ECA00D196087F84B6FA6484B0014CBD3903D00EB73AB4B5C3E2B63ECDB0A8CEA",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive-diagnostics\\adapt-job-7a31597c08a64e87\\4.json"
+    },
+    {
+      "sha256": "BA1BAC6BE61A771DB352D6D6E2783C2A8FC9D6F543B3A19CD49370DC0681B652",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive-diagnostics\\adapt-job-7a31597c08a64e87\\4.txt"
+    },
+    {
+      "sha256": "8F54AB769A01152F7F40E91F32D0CA97B48353B1B74800EF7C40511EC0193616",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive-diagnostics\\adapt-job-7b78ea18965144cb\\1.draft.json"
+    },
+    {
+      "sha256": "5EC559922772A4A0022F010AF9B4701953566D863849860E652C714977540F08",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive-diagnostics\\adapt-job-7b78ea18965144cb\\1.draft.txt"
+    },
+    {
+      "sha256": "E8A06547A103418969E01E9694D8E113E7D90A7D7F6BE0934616916951C74CA7",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive-diagnostics\\adapt-job-7b78ea18965144cb\\1.json"
+    },
+    {
+      "sha256": "354EAD83B654721304A48AD23DEC880383EF1A9B9F46DA2D7400BA5069CABA44",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive-diagnostics\\adapt-job-7b78ea18965144cb\\1.txt"
+    },
+    {
+      "sha256": "443145E79B60F2A9BE5A013A54F6DCDF7D918D5F502D91E89F54981C86385BE5",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive-diagnostics\\adapt-job-be5c871380654f43\\1.json"
+    },
+    {
+      "sha256": "86D3B3C3551DEECD46C46D81E60BD589DB34076A8D8005CBCA33D4701B45DF13",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive-diagnostics\\adapt-job-be5c871380654f43\\1.txt"
+    },
+    {
+      "sha256": "D85D65CD96B592DD274C14ECFCB24D74E0B756011ED66FDD1B2C010B5965CFA1",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive-diagnostics\\adapt-job-c681dd2beb8140db\\1.json"
+    },
+    {
+      "sha256": "36EF2BACF177A18EA61393B4BF5F3B03F51D4E374458EF1B4E2E1E29E3C3369E",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive-diagnostics\\adapt-job-c681dd2beb8140db\\1.txt"
+    },
+    {
+      "sha256": "DE31166A31EB4DDC420D8C8EDD360C6C31FC46D33FD8EB946C16AC6FFF17AEDD",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\learning\\progress\\cfa--level-1.json"
+    },
+    {
+      "sha256": "5988FE979C92FD1C90981910A6A90F6822623729603BAFE36AD75D86DFCD3064",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\syllabus\\cc77b8e8a893c08d8\\course.json"
+    },
+    {
+      "sha256": "11269616DCB30AC96C7018E28512769F0153012F3E64267B520FBBD776FE1C45",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\syllabus\\cc77b8e8a893c08d8\\current.json"
+    },
+    {
+      "sha256": "FE677DD7C76BC269DDB13222B063C6F56B7B33460D04E198BC3B125715E02070",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\syllabus\\cc77b8e8a893c08d8\\contract\\approve.json"
+    },
+    {
+      "sha256": "48C0604CDE89FB3BD0F4BCC3E8447CF8667A44D20FA0E965CBF8E941EA136887",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\syllabus\\cc77b8e8a893c08d8\\contract\\current.json"
+    },
+    {
+      "sha256": "04F668948EB513E839FDF150847DC706EB7B659D2B96D96B122055F07D9320B3",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\syllabus\\cc77b8e8a893c08d8\\contract\\rev-1\\content.json"
+    },
+    {
+      "sha256": "F255392A608A24F6987BBFA694390E4099AF16D17EABA225A85A7659E6712942",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\syllabus\\cc77b8e8a893c08d8\\contract\\rev-1\\manifest.json"
+    },
+    {
+      "sha256": "A4F0AB41647CA770C2303F1BC6C8CA60D009F504D0D804ABE322204786B518C8",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\syllabus\\cc77b8e8a893c08d8\\rev-1\\content.json"
+    },
+    {
+      "sha256": "F9CCD5BA97B573819FFEB73515FAFADB267B3C22C56AFDD2ED01DDA7BFE4BD4B",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\syllabus\\cc77b8e8a893c08d8\\rev-1\\manifest.json"
+    },
+    {
+      "sha256": "4F02C31D99E1CC8CD30160BB62F0C482440D0AC37D5C0FC15A687F33BEDA83C5",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\syllabus\\cfa--level-1\\course.json"
+    },
+    {
+      "sha256": "4111EF8B9FDF93539D24194F5D6356603532F808615604AEC747E3F9D8FA8B95",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\syllabus\\cfa--level-1\\current.json"
+    },
+    {
+      "sha256": "AA5B0739AF300C1868F4F99BB8904F7AD499EA4A18C590623518478D80643D25",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\syllabus\\cfa--level-1\\contract\\approve.json"
+    },
+    {
+      "sha256": "00EAB73CABA7F71B9679A5453456B96E5ECB99CBA2EDEE8EE770B68C3B4842FA",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\syllabus\\cfa--level-1\\contract\\current.json"
+    },
+    {
+      "sha256": "EEE5995C1BBF0FA592DDEA642D6BC70294FD69C2235760AFC9D645A3FB8017D2",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\syllabus\\cfa--level-1\\contract\\rev-1\\content.json"
+    },
+    {
+      "sha256": "329269164AD151E023485C23E9C9E2B25675B7536660EB54F68A33FF1A6FDE07",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\syllabus\\cfa--level-1\\contract\\rev-1\\manifest.json"
+    },
+    {
+      "sha256": "A0213B0BE5D5ACEA0C583DCAB4C5CFC3BF1CAC6C63D105A9E1007C8C0B075F2B",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\syllabus\\cfa--level-1\\rev-1\\content.json"
+    },
+    {
+      "sha256": "1973212B3C4A5892258DB35B5482BD5B702A174E781C9DED81C52925B6D8D344",
+      "path": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\syllabus\\cfa--level-1\\rev-1\\manifest.json"
+    }
+  ]
+}

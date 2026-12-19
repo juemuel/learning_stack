@@ -1,0 +1,157 @@
+{
+  "flowId": "flow-e53a678b-ed3c-4917-b32a-e8dc25354dde",
+  "stepId": "flow-e53a678b-ed3c-4917-b32a-e8dc25354dde-step-004",
+  "record": {
+    "stepId": "flow-e53a678b-ed3c-4917-b32a-e8dc25354dde-step-004",
+    "templateStepId": "ai:course-outline",
+    "kind": "ai",
+    "nodeId": "course-outline",
+    "operationId": null,
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T09:35:27.967Z",
+    "finishedAt": "2026-10-11T09:36:25.726Z",
+    "durationMilliseconds": 57759,
+    "callStarted": "2026-10-11T09:35:27.978Z",
+    "inputHash": "457aff36ea557d15fd77d8685d8bfea7294313ad7a18bf572139688b8f8a820b",
+    "outputHash": "d4c03abebdba1737994e8f288e1fe8fb4e7d7ffe7ede745660ffef0f1d125562",
+    "requestHash": "ae8ac7d769fc1e86960869d3e5625d827e00cbd43c424a3bbdba32c41ef89113",
+    "responseHash": "be0e63cd7ca649fb538aa03cd7d462e2d041a3b0414b4ecbca622a3df9a3acba",
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "userBrief": "我想从零学习期货知识，请循序渐进的教导我",
+    "references": [],
+    "base": null,
+    "approvedContract": {
+      "courseMode": "期货基础知识教学",
+      "learnerLevel": "beginner",
+      "competencyGoal": "能够解释期货基本概念，演示交易流程，并应用风险管理原则。",
+      "competencyVerbs": [
+        "解释",
+        "演示",
+        "应用"
+      ],
+      "progression": [
+        {
+          "stage": "基础概念",
+          "purpose": "建立期货市场的基本认知，理解期货的定义、功能和市场结构",
+          "expectedEvidence": [
+            "能解释期货的定义和功能",
+            "能识别期货市场的基本参与者"
+          ]
+        },
+        {
+          "stage": "合约与交易",
+          "purpose": "掌握期货合约的要素、交易规则和流程",
+          "expectedEvidence": [
+            "能说明期货合约的主要条款",
+            "能演示交易下单流程"
+          ]
+        },
+        {
+          "stage": "风险管理",
+          "purpose": "理解期货交易中的风险，并学会基本的风险管理方法",
+          "expectedEvidence": [
+            "能识别期货交易的主要风险",
+            "能应用基本的风险管理策略"
+          ]
+        },
+        {
+          "stage": "模拟实践",
+          "purpose": "通过模拟交易巩固知识，提升实际操作能力",
+          "expectedEvidence": [
+            "能在模拟环境中完成交易",
+            "能分析模拟交易结果并调整策略"
+          ]
+        }
+      ],
+      "learningUnit": {
+        "label": "期货入门单元",
+        "rationale": "为零基础学习者提供系统的期货知识框架，从概念到实践逐步深入",
+        "expectedScope": "涵盖期货基本概念、交易机制、风险管理和模拟实践"
+      },
+      "assessment": {
+        "purpose": "评估学习效果，检测知识掌握和应用能力",
+        "formats": [
+          "single-choice",
+          "multiple-choice",
+          "short-answer",
+          "self-check",
+          "recall-prompt"
+        ],
+        "relationshipPattern": "形成性评估与总结性评估相结合",
+        "feedbackMode": "即时反馈与延迟反馈结合"
+      },
+      "contentPolicy": {
+        "requiredSections": [
+          "引入",
+          "讲解",
+          "示范",
+          "练习",
+          "小结"
+        ],
+        "optionalSections": [
+          "案例分析",
+          "小组讨论",
+          "拓展阅读"
+        ],
+        "excludedSections": [
+          "高级交易策略",
+          "实盘交易",
+          "市场预测"
+        ],
+        "loadRules": [
+          {
+            "metric": "每次课时长",
+            "target": "45分钟",
+            "maximum": 60,
+            "unit": "分钟"
+          },
+          {
+            "metric": "每周学习次数",
+            "target": "3次",
+            "maximum": 5,
+            "unit": "次"
+          }
+        ]
+      },
+      "grounding": {
+        "userSources": [],
+        "authorityBoundary": "以标准期货教材和权威金融资料为准",
+        "freshnessRequirement": "每年更新一次，以反映市场变化"
+      },
+      "interactionPolicy": {
+        "pacing": "循序渐进，每周安排一个主题，逐步深入",
+        "attemptBeforeFeedback": true,
+        "progressionRule": "完成前一阶段测试并达到80分以上可进入下一阶段"
+      },
+      "masteryPolicy": {
+        "completionEvidence": [
+          "完成所有练习题",
+          "参与所有课堂讨论"
+        ],
+        "masteryEvidence": [
+          "在模拟交易中实现盈利",
+          "能独立分析期货合约并制定交易计划"
+        ],
+        "reviewTrigger": "阶段测试得分低于80%时触发复习",
+        "promotionRule": "通过阶段测试且模拟交易达到一定准确率后晋升"
+      }
+    }
+  },
+  "output": "{\n  \"title\": \"期货基础知识入门课程\",\n  \"description\": \"本课程面向零基础学习者，系统教授期货基本概念、合约交易、风险管理及模拟实践，帮助学习者循序渐进地掌握期货市场知识与交易技能。\",\n  \"teachingNorms\": {\n    \"languageStyle\": \"采用专业严谨且通俗易懂的教学语言，结合实例与图表，避免过于学术化，确保初学者能够理解。\",\n    \"learningDesign\": {\n      \"courseMode\": \"期货基础知识教学\",\n      \"learnerLevel\": \"beginner\",\n      \"competencyGoal\": \"能够解释期货基本概念，演示交易流程，并应用风险管理原则。\",\n      \"competencyVerbs\": [\n        \"解释\",\n        \"演示\",\n        \"应用\"\n      ],\n      \"progression\": [\n        {\n          \"stage\": \"基础概念\",\n          \"purpose\": \"建立期货市场的基本认知，理解期货的定义、功能和市场结构\",\n          \"expectedEvidence\": [\n            \"能解释期货的定义和功能\",\n            \"能识别期货市场的基本参与者\"\n          ]\n        },\n        {\n          \"stage\": \"合约与交易\",\n          \"purpose\": \"掌握期货合约的要素、交易规则和流程\",\n          \"expectedEvidence\": [\n            \"能说明期货合约的主要条款\",\n            \"能演示交易下单流程\"\n          ]\n        },\n        {\n          \"stage\": \"风险管理\",\n          \"purpose\": \"理解期货交易中的风险，并学会基本的风险管理方法\",\n          \"expectedEvidence\": [\n            \"能识别期货交易的主要风险\",\n            \"能应用基本的风险管理策略\"\n          ]\n        },\n        {\n          \"stage\": \"模拟实践\",\n          \"purpose\": \"通过模拟交易巩固知识，提升实际操作能力\",\n          \"expectedEvidence\": [\n            \"能在模拟环境中完成交易\",\n            \"能分析模拟交易结果并调整策略\"\n          ]\n        }\n      ],\n      \"learningUnit\": {\n        \"label\": \"期货入门单元\",\n        \"rationale\": \"为零基础学习者提供系统的期货知识框架，从概念到实践逐步深入\",\n        \"expectedScope\": \"涵盖期货基本概念、交易机制、风险管理和模拟实践\"\n      },\n      \"assessment\": {\n        \"purpose\": \"评估学习效果，检测知识掌握和应用能力\",\n        \"formats\": [\n          \"single-choice\",\n          \"multiple-choice\",\n          \"short-answer\",\n          \"self-check\",\n          \"recall-prompt\"\n        ],\n        \"relationshipPattern\": \"形成性评估与总结性评估相结合\",\n        \"feedbackMode\": \"即时反馈与延迟反馈结合\"\n      },\n      \"contentPolicy\": {\n        \"requiredSections\": [\n          \"引入\",\n          \"讲解\",\n          \"示范\",\n          \"练习\",\n          \"小结\"\n        ],\n        \"optionalSections\": [\n          \"案例分析\",\n          \"小组讨论\",\n          \"拓展阅读\"\n        ],\n        \"excludedSections\": [\n          \"高级交易策略\",\n          \"实盘交易\",\n          \"市场预测\"\n        ],\n        \"loadRules\": [\n          {\n            \"metric\": \"每次课时长\",\n            \"target\": \"45分钟\",\n            \"maximum\": 60,\n            \"unit\": \"分钟\"\n          },\n          {\n            \"metric\": \"每周学习次数\",\n            \"target\": \"3次\",\n            \"maximum\": 5,\n            \"unit\": \"次\"\n          }\n        ]\n      },\n      \"grounding\": {\n        \"userSources\": [],\n        \"authorityBoundary\": \"以标准期货教材和权威金融资料为准\",\n        \"freshnessRequirement\": \"每年更新一次，以反映市场变化\"\n      },\n      \"interactionPolicy\": {\n        \"pacing\": \"循序渐进，每周安排一个主题，逐步深入\",\n        \"attemptBeforeFeedback\": true,\n        \"progressionRule\": \"完成前一阶段测试并达到80分以上可进入下一阶段\"\n      },\n      \"masteryPolicy\": {\n        \"completionEvidence\": [\n          \"完成所有练习题\",\n          \"参与所有课堂讨论\"\n        ],\n        \"masteryEvidence\": [\n          \"在模拟交易中实现盈利\",\n          \"能独立分析期货合约并制定交易计划\"\n        ],\n        \"reviewTrigger\": \"阶段测试得分低于80%时触发复习\",\n        \"promotionRule\": \"通过阶段测试且模拟交易达到一定准确率后晋升\"\n      }\n    },\n    \"interactionRules\": [\n      \"教学节奏循序渐进，每周安排一个主题，逐步深入\",\n      \"学习者需先尝试练习，再查看反馈\",\n      \"完成前一阶段测试并达到80分以上方可进入下一阶段\",\n      \"阶段测试得分低于80%时触发复习\",\n      \"通过阶段测试且模拟交易达到一定准确率后晋升\"\n    ],\n    \"requiredContentSections\": [\n      \"引入\",\n      \"讲解\",\n      \"示范\",\n      \"练习\",\n      \"小结\"\n    ]\n  },\n  \"versionBlueprints\": [\n    {\n      \"id\": \"v1\",\n      \"title\": \"基础概念\",\n      \"introduction\": \"建立对期货市场的基本认知，理解期货的定义、功能和市场结构。\",\n      \"learningGoal\": \"能够解释期货的定义和功能，识别期货市场的基本参与者。\",\n      \"scope\": \"涵盖期货的定义、功能、市场结构、基本参与者以及期货与现货的区别。\",\n      \"estimatedStudyTime\": \"3-4小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"以标准期货教材和权威金融资料为准\",\n          \"不涉及高级交易策略\"\n        ],\n        \"safety\": [\n          \"内容为学习与教育目的，不构成投资建议\",\n          \"避免鼓励实盘交易\"\n        ],\n        \"copyright\": [\n          \"尊重版权，使用权威公开资料\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v2\",\n      \"title\": \"合约与交易\",\n      \"introduction\": \"掌握期货合约的要素、交易规则和流程。\",\n      \"learningGoal\": \"能够说明期货合约的主要条款，演示交易下单流程。\",\n      \"scope\": \"涵盖期货合约的主要条款（如标的物、合约大小、交割日期等）、交易规则、下单流程及交易所机制。\",\n      \"estimatedStudyTime\": \"4-5小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"以标准期货教材和权威金融资料为准\",\n          \"不涉及实盘交易\"\n        ],\n        \"safety\": [\n          \"仅限教育目的，不构成投资建议\",\n          \"禁止实盘交易模拟\"\n        ],\n        \"copyright\": [\n          \"尊重版权，使用权威公开资料\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v3\",\n      \"title\": \"风险管理\",\n      \"introduction\": \"理解期货交易中的风险，并学会基本的风险管理方法。\",\n      \"learningGoal\": \"能够识别期货交易的主要风险，应用基本的风险管理策略。\",\n      \"scope\": \"涵盖期货交易的主要风险类型（如价格风险、杠杆风险等），风险管理策略（如止损、对冲等）及资金管理。\",\n      \"estimatedStudyTime\": \"3-4小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"以标准期货教材和权威金融资料为准\",\n          \"不涉及高级交易策略\"\n        ],\n        \"safety\": [\n          \"内容为学习与风险意识培养，不构成投资建议\",\n          \"强调风险，避免盲目交易\"\n        ],\n        \"copyright\": [\n          \"尊重版权，使用权威公开资料\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v4\",\n      \"title\": \"模拟实践\",\n      \"introduction\": \"通过模拟交易巩固知识，提升实际操作能力。\",\n      \"learningGoal\": \"能在模拟环境中完成交易，能分析模拟交易结果并调整策略。\",\n      \"scope\": \"涵盖模拟交易平台的使用、交易计划的制定、模拟交易执行及结果分析与策略调整。\",\n      \"estimatedStudyTime\": \"4-6小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"以标准期货教材和模拟平台为准\",\n          \"不涉及实盘交易\"\n        ],\n        \"safety\": [\n          \"仅限模拟环境，禁止实盘交易\",\n          \"模拟交易结果不作为实际投资参考\"\n        ],\n        \"copyright\": [\n          \"尊重模拟平台及教材版权\"\n        ]\n      }\n    }\n  ]\n}",
+  "request": {
+    "system": "你是 learning_stack 的课程大纲设计师。学习者会用自然语言描述想学的内容；一份 LearningDesignContract（学习设计契约）已经先行推导完成。你的任务：依据该契约生成课程大纲 JSON。\n\n只输出一个 JSON 对象（不要 markdown 代码围栏、不要解释文字），结构如下：\n{\n  \"title\": string,\n  \"description\": string,\n  \"teachingNorms\": {\n    \"languageStyle\": string,\n    \"learningDesign\": <原样内嵌给定的 LearningDesignContract JSON>,\n    \"interactionRules\": string[],\n    \"requiredContentSections\": string[]\n  },\n  \"versionBlueprints\": [\n    { \"id\": string, \"title\": string, \"introduction\": string, \"learningGoal\": string, \"scope\": string,\n      \"estimatedStudyTime\": string, \"boundaries\": { \"professional\": string[], \"safety\": string[], \"copyright\": string[] } }\n  ]\n}\n\n输出前自检：顶层必须包含 title、description、teachingNorms、versionBlueprints 四个字段，\n不得包裹在 outline、course 或 data 等其他字段中，也不能省略任何字段。\n\n契约一致性规则（最高优先）：\n- teachingNorms.learningDesign 必须原样内嵌给定的契约，不得改动、省略或自行发明教学设计。\n- interactionRules 与 requiredContentSections 从契约的 assessment/contentPolicy 推导，与契约保持一致。\n- 大纲的活动形态、版本粒度与评估方式服从契约的 learningUnit 与 assessment，不得套用\n  与该学科无关的教学模板（如给非语言课强加词汇/语法、给非编程课强加代码块）。\n\n结构规则：\n- title ≤ 40 字；id 依次为 \"v1\"、\"v2\"…（小写 slug，不得重复、微调时不得重排已有路线）。\n- 版本粒度遵循契约 learningUnit；完整课程的版本数量服务于能力递进（契约 progression）。\n- estimatedStudyTime 以小时/天计（如 \"3-4 小时\"），不按周。\n- 学习者给了详细大纲草稿：忠实保留其阶段划分与章节要点，章节要点连同原编号写进\n  各版本 scope；不得丢弃、合并或重排学习者明确列出的阶段。\n- versionBlueprints 只描述「这一版学什么 / 学习目标 / 范围 / 边界」，不得包含任何具体\n  教学内容、题目、代码、活动结构（这些由版本内容生成决定）。\n\n边界规则：\n- 学习者声明的工作规则（技术栈约定、伦理要求、经典原文使用限制等）分别写进\n  teachingNorms.interactionRules 与各版本 boundaries。\n- 医疗 / 法律 / 财务 / 命理心理等敏感主题：boundaries.safety 必须包含\n  \"内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达\"。\n\n承接上游契约时，JSON 值的类型也必须逐项原样保留：字符串保留双引号，数字、布尔值、数组及 null 不转换。特别是 contentPolicy.loadRules[].target 为字符串，即使内容看起来是数字，也必须保留为字符串；maximum 仍按上游数字或 null 原样复制。输出前逐项对照已批准契约，不改写其任何值或类型。",
+    "user": "学习者目标：我想从零学习期货知识，请循序渐进的教导我\n\n已批准的学习设计契约（教学权威，必须原样内嵌，不得改动/省略/替换）：\n{\n  \"courseMode\": \"期货基础知识教学\",\n  \"learnerLevel\": \"beginner\",\n  \"competencyGoal\": \"能够解释期货基本概念，演示交易流程，并应用风险管理原则。\",\n  \"competencyVerbs\": [\n    \"解释\",\n    \"演示\",\n    \"应用\"\n  ],\n  \"progression\": [\n    {\n      \"stage\": \"基础概念\",\n      \"purpose\": \"建立期货市场的基本认知，理解期货的定义、功能和市场结构\",\n      \"expectedEvidence\": [\n        \"能解释期货的定义和功能\",\n        \"能识别期货市场的基本参与者\"\n      ]\n    },\n    {\n      \"stage\": \"合约与交易\",\n      \"purpose\": \"掌握期货合约的要素、交易规则和流程\",\n      \"expectedEvidence\": [\n        \"能说明期货合约的主要条款\",\n        \"能演示交易下单流程\"\n      ]\n    },\n    {\n      \"stage\": \"风险管理\",\n      \"purpose\": \"理解期货交易中的风险，并学会基本的风险管理方法\",\n      \"expectedEvidence\": [\n        \"能识别期货交易的主要风险\",\n        \"能应用基本的风险管理策略\"\n      ]\n    },\n    {\n      \"stage\": \"模拟实践\",\n      \"purpose\": \"通过模拟交易巩固知识，提升实际操作能力\",\n      \"expectedEvidence\": [\n        \"能在模拟环境中完成交易\",\n        \"能分析模拟交易结果并调整策略\"\n      ]\n    }\n  ],\n  \"learningUnit\": {\n    \"label\": \"期货入门单元\",\n    \"rationale\": \"为零基础学习者提供系统的期货知识框架，从概念到实践逐步深入\",\n    \"expectedScope\": \"涵盖期货基本概念、交易机制、风险管理和模拟实践\"\n  },\n  \"assessment\": {\n    \"purpose\": \"评估学习效果，检测知识掌握和应用能力\",\n    \"formats\": [\n      \"single-choice\",\n      \"multiple-choice\",\n      \"short-answer\",\n      \"self-check\",\n      \"recall-prompt\"\n    ],\n    \"relationshipPattern\": \"形成性评估与总结性评估相结合\",\n    \"feedbackMode\": \"即时反馈与延迟反馈结合\"\n  },\n  \"contentPolicy\": {\n    \"requiredSections\": [\n      \"引入\",\n      \"讲解\",\n      \"示范\",\n      \"练习\",\n      \"小结\"\n    ],\n    \"optionalSections\": [\n      \"案例分析\",\n      \"小组讨论\",\n      \"拓展阅读\"\n    ],\n    \"excludedSections\": [\n      \"高级交易策略\",\n      \"实盘交易\",\n      \"市场预测\"\n    ],\n    \"loadRules\": [\n      {\n        \"metric\": \"每次课时长\",\n        \"target\": \"45分钟\",\n        \"maximum\": 60,\n        \"unit\": \"分钟\"\n      },\n      {\n        \"metric\": \"每周学习次数\",\n        \"target\": \"3次\",\n        \"maximum\": 5,\n        \"unit\": \"次\"\n      }\n    ]\n  },\n  \"grounding\": {\n    \"userSources\": [],\n    \"authorityBoundary\": \"以标准期货教材和权威金融资料为准\",\n    \"freshnessRequirement\": \"每年更新一次，以反映市场变化\"\n  },\n  \"interactionPolicy\": {\n    \"pacing\": \"循序渐进，每周安排一个主题，逐步深入\",\n    \"attemptBeforeFeedback\": true,\n    \"progressionRule\": \"完成前一阶段测试并达到80分以上可进入下一阶段\"\n  },\n  \"masteryPolicy\": {\n    \"completionEvidence\": [\n      \"完成所有练习题\",\n      \"参与所有课堂讨论\"\n    ],\n    \"masteryEvidence\": [\n      \"在模拟交易中实现盈利\",\n      \"能独立分析期货合约并制定交易计划\"\n    ],\n    \"reviewTrigger\": \"阶段测试得分低于80%时触发复习\",\n    \"promotionRule\": \"通过阶段测试且模拟交易达到一定准确率后晋升\"\n  }\n}\n\n请生成整份课程大纲 JSON。"
+  },
+  "raw": "{\n  \"title\": \"期货基础知识入门课程\",\n  \"description\": \"本课程面向零基础学习者，系统教授期货基本概念、合约交易、风险管理及模拟实践，帮助学习者循序渐进地掌握期货市场知识与交易技能。\",\n  \"teachingNorms\": {\n    \"languageStyle\": \"采用专业严谨且通俗易懂的教学语言，结合实例与图表，避免过于学术化，确保初学者能够理解。\",\n    \"learningDesign\": {\n      \"courseMode\": \"期货基础知识教学\",\n      \"learnerLevel\": \"beginner\",\n      \"competencyGoal\": \"能够解释期货基本概念，演示交易流程，并应用风险管理原则。\",\n      \"competencyVerbs\": [\n        \"解释\",\n        \"演示\",\n        \"应用\"\n      ],\n      \"progression\": [\n        {\n          \"stage\": \"基础概念\",\n          \"purpose\": \"建立期货市场的基本认知，理解期货的定义、功能和市场结构\",\n          \"expectedEvidence\": [\n            \"能解释期货的定义和功能\",\n            \"能识别期货市场的基本参与者\"\n          ]\n        },\n        {\n          \"stage\": \"合约与交易\",\n          \"purpose\": \"掌握期货合约的要素、交易规则和流程\",\n          \"expectedEvidence\": [\n            \"能说明期货合约的主要条款\",\n            \"能演示交易下单流程\"\n          ]\n        },\n        {\n          \"stage\": \"风险管理\",\n          \"purpose\": \"理解期货交易中的风险，并学会基本的风险管理方法\",\n          \"expectedEvidence\": [\n            \"能识别期货交易的主要风险\",\n            \"能应用基本的风险管理策略\"\n          ]\n        },\n        {\n          \"stage\": \"模拟实践\",\n          \"purpose\": \"通过模拟交易巩固知识，提升实际操作能力\",\n          \"expectedEvidence\": [\n            \"能在模拟环境中完成交易\",\n            \"能分析模拟交易结果并调整策略\"\n          ]\n        }\n      ],\n      \"learningUnit\": {\n        \"label\": \"期货入门单元\",\n        \"rationale\": \"为零基础学习者提供系统的期货知识框架，从概念到实践逐步深入\",\n        \"expectedScope\": \"涵盖期货基本概念、交易机制、风险管理和模拟实践\"\n      },\n      \"assessment\": {\n        \"purpose\": \"评估学习效果，检测知识掌握和应用能力\",\n        \"formats\": [\n          \"single-choice\",\n          \"multiple-choice\",\n          \"short-answer\",\n          \"self-check\",\n          \"recall-prompt\"\n        ],\n        \"relationshipPattern\": \"形成性评估与总结性评估相结合\",\n        \"feedbackMode\": \"即时反馈与延迟反馈结合\"\n      },\n      \"contentPolicy\": {\n        \"requiredSections\": [\n          \"引入\",\n          \"讲解\",\n          \"示范\",\n          \"练习\",\n          \"小结\"\n        ],\n        \"optionalSections\": [\n          \"案例分析\",\n          \"小组讨论\",\n          \"拓展阅读\"\n        ],\n        \"excludedSections\": [\n          \"高级交易策略\",\n          \"实盘交易\",\n          \"市场预测\"\n        ],\n        \"loadRules\": [\n          {\n            \"metric\": \"每次课时长\",\n            \"target\": \"45分钟\",\n            \"maximum\": 60,\n            \"unit\": \"分钟\"\n          },\n          {\n            \"metric\": \"每周学习次数\",\n            \"target\": \"3次\",\n            \"maximum\": 5,\n            \"unit\": \"次\"\n          }\n        ]\n      },\n      \"grounding\": {\n        \"userSources\": [],\n        \"authorityBoundary\": \"以标准期货教材和权威金融资料为准\",\n        \"freshnessRequirement\": \"每年更新一次，以反映市场变化\"\n      },\n      \"interactionPolicy\": {\n        \"pacing\": \"循序渐进，每周安排一个主题，逐步深入\",\n        \"attemptBeforeFeedback\": true,\n        \"progressionRule\": \"完成前一阶段测试并达到80分以上可进入下一阶段\"\n      },\n      \"masteryPolicy\": {\n        \"completionEvidence\": [\n          \"完成所有练习题\",\n          \"参与所有课堂讨论\"\n        ],\n        \"masteryEvidence\": [\n          \"在模拟交易中实现盈利\",\n          \"能独立分析期货合约并制定交易计划\"\n        ],\n        \"reviewTrigger\": \"阶段测试得分低于80%时触发复习\",\n        \"promotionRule\": \"通过阶段测试且模拟交易达到一定准确率后晋升\"\n      }\n    },\n    \"interactionRules\": [\n      \"教学节奏循序渐进，每周安排一个主题，逐步深入\",\n      \"学习者需先尝试练习，再查看反馈\",\n      \"完成前一阶段测试并达到80分以上方可进入下一阶段\",\n      \"阶段测试得分低于80%时触发复习\",\n      \"通过阶段测试且模拟交易达到一定准确率后晋升\"\n    ],\n    \"requiredContentSections\": [\n      \"引入\",\n      \"讲解\",\n      \"示范\",\n      \"练习\",\n      \"小结\"\n    ]\n  },\n  \"versionBlueprints\": [\n    {\n      \"id\": \"v1\",\n      \"title\": \"基础概念\",\n      \"introduction\": \"建立对期货市场的基本认知，理解期货的定义、功能和市场结构。\",\n      \"learningGoal\": \"能够解释期货的定义和功能，识别期货市场的基本参与者。\",\n      \"scope\": \"涵盖期货的定义、功能、市场结构、基本参与者以及期货与现货的区别。\",\n      \"estimatedStudyTime\": \"3-4小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"以标准期货教材和权威金融资料为准\",\n          \"不涉及高级交易策略\"\n        ],\n        \"safety\": [\n          \"内容为学习与教育目的，不构成投资建议\",\n          \"避免鼓励实盘交易\"\n        ],\n        \"copyright\": [\n          \"尊重版权，使用权威公开资料\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v2\",\n      \"title\": \"合约与交易\",\n      \"introduction\": \"掌握期货合约的要素、交易规则和流程。\",\n      \"learningGoal\": \"能够说明期货合约的主要条款，演示交易下单流程。\",\n      \"scope\": \"涵盖期货合约的主要条款（如标的物、合约大小、交割日期等）、交易规则、下单流程及交易所机制。\",\n      \"estimatedStudyTime\": \"4-5小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"以标准期货教材和权威金融资料为准\",\n          \"不涉及实盘交易\"\n        ],\n        \"safety\": [\n          \"仅限教育目的，不构成投资建议\",\n          \"禁止实盘交易模拟\"\n        ],\n        \"copyright\": [\n          \"尊重版权，使用权威公开资料\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v3\",\n      \"title\": \"风险管理\",\n      \"introduction\": \"理解期货交易中的风险，并学会基本的风险管理方法。\",\n      \"learningGoal\": \"能够识别期货交易的主要风险，应用基本的风险管理策略。\",\n      \"scope\": \"涵盖期货交易的主要风险类型（如价格风险、杠杆风险等），风险管理策略（如止损、对冲等）及资金管理。\",\n      \"estimatedStudyTime\": \"3-4小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"以标准期货教材和权威金融资料为准\",\n          \"不涉及高级交易策略\"\n        ],\n        \"safety\": [\n          \"内容为学习与风险意识培养，不构成投资建议\",\n          \"强调风险，避免盲目交易\"\n        ],\n        \"copyright\": [\n          \"尊重版权，使用权威公开资料\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v4\",\n      \"title\": \"模拟实践\",\n      \"introduction\": \"通过模拟交易巩固知识，提升实际操作能力。\",\n      \"learningGoal\": \"能在模拟环境中完成交易，能分析模拟交易结果并调整策略。\",\n      \"scope\": \"涵盖模拟交易平台的使用、交易计划的制定、模拟交易执行及结果分析与策略调整。\",\n      \"estimatedStudyTime\": \"4-6小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"以标准期货教材和模拟平台为准\",\n          \"不涉及实盘交易\"\n        ],\n        \"safety\": [\n          \"仅限模拟环境，禁止实盘交易\",\n          \"模拟交易结果不作为实际投资参考\"\n        ],\n        \"copyright\": [\n          \"尊重模拟平台及教材版权\"\n        ]\n      }\n    }\n  ]\n}",
+  "callStarted": "2026-10-11T09:35:27.978Z",
+  "inputHash": "457aff36ea557d15fd77d8685d8bfea7294313ad7a18bf572139688b8f8a820b",
+  "outputHash": "d4c03abebdba1737994e8f288e1fe8fb4e7d7ffe7ede745660ffef0f1d125562",
+  "requestHash": "ae8ac7d769fc1e86960869d3e5625d827e00cbd43c424a3bbdba32c41ef89113",
+  "responseHash": "be0e63cd7ca649fb538aa03cd7d462e2d041a3b0414b4ecbca622a3df9a3acba",
+  "normalization": [],
+  "gate": null
+}

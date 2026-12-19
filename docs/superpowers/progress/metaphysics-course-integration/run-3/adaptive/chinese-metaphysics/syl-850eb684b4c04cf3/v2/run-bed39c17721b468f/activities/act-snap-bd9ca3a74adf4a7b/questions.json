@@ -1,0 +1,66 @@
+[
+  {
+    "type": "single-choice",
+    "id": "slot-0-q1",
+    "prompt": "下列天干中，哪一个同时属于阴干且五行属水？",
+    "feedback": {
+      "correct": "正确。癸为阴干，五行属水，符合题意。",
+      "incorrect": "请回顾天干的阴阳与五行对应表，注意区分阴干与阳干，以及五行属性。"
+    },
+    "knowledgePointIds": [
+      "slot-0-kp1"
+    ],
+    "reviewable": true,
+    "choices": [
+      {
+        "id": "slot-0-q1-a",
+        "text": "壬"
+      },
+      {
+        "id": "slot-0-q1-b",
+        "text": "癸"
+      },
+      {
+        "id": "slot-0-q1-c",
+        "text": "辛"
+      },
+      {
+        "id": "slot-0-q1-d",
+        "text": "庚"
+      }
+    ],
+    "correctChoiceId": "slot-0-q1-b"
+  },
+  {
+    "type": "single-choice",
+    "id": "slot-0-q2",
+    "prompt": "根据五行相生规则（木生火），请判断乙（阴木）和丁（阴火）之间的生克关系是什么？",
+    "feedback": {
+      "correct": "正确。乙属木，丁属火，根据五行相生规则，木生火，因此乙对丁是相生关系。",
+      "incorrect": "请回顾五行相生规则：木生火、火生土等，并注意关系方向是乙（木）到丁（火）。"
+    },
+    "knowledgePointIds": [
+      "slot-0-kp2"
+    ],
+    "reviewable": true,
+    "choices": [
+      {
+        "id": "slot-0-q2-a",
+        "text": "相生"
+      },
+      {
+        "id": "slot-0-q2-b",
+        "text": "相克"
+      },
+      {
+        "id": "slot-0-q2-c",
+        "text": "无直接关系"
+      },
+      {
+        "id": "slot-0-q2-d",
+        "text": "相同属性"
+      }
+    ],
+    "correctChoiceId": "slot-0-q2-a"
+  }
+]

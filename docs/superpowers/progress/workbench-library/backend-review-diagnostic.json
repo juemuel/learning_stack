@@ -1,0 +1,53 @@
+{
+  "initial": {
+    "courseId": "wc19a7acc1fe5f0f50",
+    "flowId": "flow-a3ad18bc-1f33-413d-89af-36e6e0ef9cd5",
+    "title": "独立审阅隔离课程"
+  },
+  "altered": {
+    "publication": {
+      "flowId": "flow-a3ad18bc-1f33-413d-89af-36e6e0ef9cd5",
+      "outputHash": "9980d3129478ac7ea43024385ce029d221de8d3842bdb8d49ff1a64ed1c13ff4",
+      "title": "独立审阅隔离课程",
+      "createdAt": "2026-10-11T16:34:21.804Z",
+      "state": "completed",
+      "result": {
+        "courseId": "wc19a7acc1fe5f0f50",
+        "syllabusRevisionId": "syl-19a7acc1fe5f0f50",
+        "blueprintId": "v1",
+        "runId": "run-5f1ca10abcb9481b",
+        "activitySnapshotId": "act-snap-716e34b254e53d13",
+        "courseUrl": "/learn/courses/wc19a7acc1fe5f0f50"
+      },
+      "availability": "available"
+    },
+    "origin": {
+      "courseId": "wc19a7acc1fe5f0f50",
+      "flowId": "flow-a3ad18bc-1f33-413d-89af-36e6e0ef9cd5",
+      "title": "独立审阅隔离课程"
+    }
+  },
+  "unrelatedCorruptReservation": {
+    "isolatedPublications": {
+      "status": 409,
+      "code": "RECOVERY_REQUIRED"
+    },
+    "healthyListPublication": {
+      "flowId": "flow-a3ad18bc-1f33-413d-89af-36e6e0ef9cd5",
+      "outputHash": "9980d3129478ac7ea43024385ce029d221de8d3842bdb8d49ff1a64ed1c13ff4",
+      "title": "独立审阅隔离课程",
+      "createdAt": "2026-10-11T16:34:21.804Z",
+      "state": "completed",
+      "result": {
+        "courseId": "wc19a7acc1fe5f0f50",
+        "syllabusRevisionId": "syl-19a7acc1fe5f0f50",
+        "blueprintId": "v1",
+        "runId": "run-5f1ca10abcb9481b",
+        "activitySnapshotId": "act-snap-716e34b254e53d13",
+        "courseUrl": "/learn/courses/wc19a7acc1fe5f0f50"
+      },
+      "availability": "available"
+    }
+  },
+  "offlineCalls": 5
+}

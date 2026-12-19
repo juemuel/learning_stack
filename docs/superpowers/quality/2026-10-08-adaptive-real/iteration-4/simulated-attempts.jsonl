@@ -1,0 +1,1 @@
+{"name":"correct-first","source":"test driver reads private grader only; not real learner","question":"一年后将收到200元，年利率6%，其现值是多少？（保留两位小数）","answer":"slot-1-tvm-choice-a","result":{"result":"correct","feedback":"正确。现值 = 200 / (1+0.06) = 188.68元。折现使得现值小于未来名义金额。","activityCompleted":true,"judgedBy":"rule"}}

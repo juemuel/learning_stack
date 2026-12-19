@@ -1,0 +1,78 @@
+{
+  "isolatedOutput": "D:/proj/learning_stack/docs/superpowers/progress/prompt-workbench-user-course/web-ux",
+  "assets": [
+    {
+      "sha256": "c8e11705b7e26452ed68aa660a26e91dff8c44f6ae84c923f05826843985a86e",
+      "path": "index.html"
+    },
+    {
+      "sha256": "b0c8d2f8a9d052400a737c4a83757fb5bd13456dedd70d67db2dadb5d6ef7a8c",
+      "path": "assets/index-C_Fgd5BA.js"
+    },
+    {
+      "sha256": "dfe5a9e52d4bef750af3f03a14b005d9589e4f9f7bbecd59d0e96b7f6569261d",
+      "path": "assets/index-BbWzxk9X.css"
+    }
+  ],
+  "source": [
+    {
+      "sha256": "63c661ffb0923debad30c156a16cbc096bf21b04c62afd22d9772a85a756397d",
+      "path": "src/web/components/PromptFlowExecutionCanvas.tsx"
+    },
+    {
+      "sha256": "39c0e383f7c38e078dc6d835b512275dacb05bff6fb260578f52d8877999f4af",
+      "path": "src/web/components/PromptFlowRunPanel.tsx"
+    },
+    {
+      "sha256": "d5b9f2f4f1317738300dca1e150013e283cb59caa884aa7bc23ebba3249abde4",
+      "path": "src/web/components/PromptFlowStepDetails.tsx"
+    },
+    {
+      "sha256": "05f98bbe8134aea51c8bf6247b6d94c2d984281553f777df0bd9a7adc6a9ecd2",
+      "path": "src/web/components/PromptReadableValue.tsx"
+    },
+    {
+      "sha256": "6f7d2b82564504d404a31aa5063df6065a900d6b18cb2cf485b74168bf20aacd",
+      "path": "src/web/components/PromptFlowElapsed.tsx"
+    },
+    {
+      "sha256": "175e0704679b14b510dccfe319dfb9703c82b866730cb9615a4a6d229ad973c5",
+      "path": "src/web/components/prompt-flow-business.ts"
+    },
+    {
+      "sha256": "f317d1bfe3b8bc4cbbf0e3d4668ab2557d9aa1ca9caefb05fee9809b68fe42dc",
+      "path": "src/web/pages/PromptWorkbenchPage.tsx"
+    },
+    {
+      "sha256": "440ca5e602655d6ebb35f7b6d87810ba37e5ea79d2a2ac08ac6592bd19063f28",
+      "path": "src/web/styles.css"
+    },
+    {
+      "sha256": "2628dd55d95558e11a29525f6d43bcb3581b5ee13e13c3c1bd1ba90ec97b9793",
+      "path": "tests/web/PromptWorkbenchPage.test.tsx"
+    },
+    {
+      "sha256": "4c9e0923bd690b83dcb5d35d0e200687cc2a80f4fea0794079865345f8124e40",
+      "path": "tests/web/prompt-flow-run-panel.test.tsx"
+    },
+    {
+      "sha256": "181b641d9425d74a51e317b8120245431afaa35d196dcfd31941df77a144f870",
+      "path": "tests/web/prompt-workbench-unified.test.tsx"
+    },
+    {
+      "sha256": "1dc143817aa3571e951f946bea5a96e379e8eb99a942385c0749a33d2e3e5737",
+      "path": "tests/web/prompt-workbench-ux.test.tsx"
+    }
+  ],
+  "status": "ALL SOURCE STOP",
+  "checks": {
+    "build": 0,
+    "typecheck": 0,
+    "red": "9 failures + U6 failure + step-read failure",
+    "newWhitespace": 0,
+    "green": "7 files, 114 passed, exit 0",
+    "trackedDiffcheck": 0,
+    "noIndexDiffcheck": "exit 1, differences only, no whitespace diagnostics"
+  },
+  "sourceHead": "17c74e51234640799b26c274b186c045f066cf93"
+}

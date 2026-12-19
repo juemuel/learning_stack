@@ -1,0 +1,67 @@
+{
+  "realAI": false,
+  "formalGeneratorsDisabled": true,
+  "runtime": "D:/proj/learning_stack/docs/superpowers/progress/prompt-flow-trial/root-http-runtime-1791556256992",
+  "actualGatewayCalls": 11,
+  "default": {
+    "flowId": "flow-05ac8499-19c4-487e-8970-451d20b766e6",
+    "calls": 5,
+    "status": "succeeded",
+    "validation": {
+      "scope": "single-activity",
+      "structural": "passed",
+      "deterministic": "passed",
+      "semantic": "not-run",
+      "issues": [],
+      "gateVersion": "adaptive-activity-v1",
+      "checkedAt": "2026-10-09T14:30:57.782Z"
+    },
+    "rawPreserved": true,
+    "skipped": [
+      {
+        "id": "ai:activity-assessment",
+        "reason": "固定复核条件不成立；没有 AI 调用"
+      },
+      {
+        "id": "decode:activity-assessment",
+        "reason": "固定复核条件不成立；没有 AI 调用"
+      },
+      {
+        "id": "assessment-conservation",
+        "reason": "固定复核条件不成立；没有 AI 调用"
+      }
+    ]
+  },
+  "editor": {
+    "flowId": "flow-bb40a238-9033-4481-a60c-19ba7ff74ed6",
+    "calls": 1,
+    "completeExampleCustomRoundTrip": true
+  },
+  "mapped": {
+    "flowId": "flow-848d796d-3e79-4a51-af7b-bf2271ae4884",
+    "calls": 5,
+    "actualRequestChanged": true,
+    "recordedChanges": [
+      {
+        "target": "userBrief",
+        "source": "flow.contract",
+        "pointer": "/competencyGoal",
+        "value": "能计算复利终值并解释变化 contract-marker",
+        "valueHash": "cb4efeff6eec22aec9e12e72c0a5444ff964868c221fabc421f45d09cb29472f"
+      },
+      {
+        "target": "references",
+        "source": "flow.seed",
+        "pointer": "/references",
+        "value": [
+          {
+            "label": "用户示例资料",
+            "content": "仅给定教学条件；先解释再独立练习。"
+          }
+        ],
+        "valueHash": "721d89e7e3ca8151b9a7aed6f771e4755decab430ac337cf63c1fac2f7c29cc3"
+      }
+    ]
+  },
+  "sameKeyReplayZeroExtraCalls": true
+}

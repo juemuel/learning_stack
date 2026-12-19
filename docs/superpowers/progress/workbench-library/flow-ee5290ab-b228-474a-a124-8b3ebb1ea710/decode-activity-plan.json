@@ -1,0 +1,123 @@
+{
+  "flowId": "flow-ee5290ab-b228-474a-a124-8b3ebb1ea710",
+  "stepId": "flow-ee5290ab-b228-474a-a124-8b3ebb1ea710-step-010",
+  "record": {
+    "stepId": "flow-ee5290ab-b228-474a-a124-8b3ebb1ea710-step-010",
+    "templateStepId": "decode:activity-plan",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:activity-plan",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T17:15:59.520Z",
+    "finishedAt": "2026-10-11T17:15:59.527Z",
+    "durationMilliseconds": 7,
+    "callStarted": null,
+    "inputHash": "b9b8fc0c10c4870cd4df537f14600e79f3a3416000c86f17e451b2b9af3099e4",
+    "outputHash": "ccb31c0a1c62a26b9edf97393612035b8e917083ab5eecfaaafb94246a24256a",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\n  \"slots\": [\n    {\n      \"slotId\": \"slot0\",\n      \"order\": 0,\n      \"title\": \"阴阳\",\n      \"goal\": \"理解阴阳对立统一的概念\",\n      \"dependsOn\": [],\n      \"requiredCoverage\": [\n        \"独立符号分类或编码\"\n      ],\n      \"requiredSections\": [\n        \"概念讲解\",\n        \"示例\"\n      ]\n    },\n    {\n      \"slotId\": \"slot1\",\n      \"order\": 1,\n      \"title\": \"五行\",\n      \"goal\": \"掌握五行的基本特征与分类\",\n      \"dependsOn\": [\n        \"slot0\"\n      ],\n      \"requiredCoverage\": [\n        \"结构关系解释\"\n      ],\n      \"requiredSections\": [\n        \"概念讲解\",\n        \"小实验\"\n      ]\n    },\n    {\n      \"slotId\": \"slot2\",\n      \"order\": 2,\n      \"title\": \"生克\",\n      \"goal\": \"理解相生相克的关系与边界\",\n      \"dependsOn\": [\n        \"slot1\"\n      ],\n      \"requiredCoverage\": [\n        \"理性边界判断\"\n      ],\n      \"requiredSections\": [\n        \"示例\",\n        \"小结\"\n      ]\n    },\n    {\n      \"slotId\": \"slot3\",\n      \"order\": 3,\n      \"title\": \"旺相休囚死\",\n      \"goal\": \"掌握旺衰节律的判断方法\",\n      \"dependsOn\": [\n        \"slot2\"\n      ],\n      \"requiredCoverage\": [\n        \"沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。\"\n      ],\n      \"requiredSections\": [\n        \"概念讲解\",\n        \"小实验\"\n      ]\n    },\n    {\n      \"slotId\": \"slot4\",\n      \"order\": 4,\n      \"title\": \"结构关系整合\",\n      \"goal\": \"综合运用阴阳五行建立结构图\",\n      \"dependsOn\": [\n        \"slot3\"\n      ],\n      \"requiredCoverage\": [\n        \"用对立统一、相生相克、旺衰节律建立第一套结构图。\"\n      ],\n      \"requiredSections\": [\n        \"小结\"\n      ]\n    }\n  ],\n  \"requiredCoverage\": [\n    \"用对立统一、相生相克、旺衰节律建立第一套结构图。\",\n    \"沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。\",\n    \"独立符号分类或编码\",\n    \"结构关系解释\",\n    \"理性边界判断\"\n  ]\n}"
+  },
+  "output": {
+    "slots": [
+      {
+        "slotId": "slot0",
+        "order": 0,
+        "title": "阴阳",
+        "goal": "理解阴阳对立统一的概念",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "独立符号分类或编码"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例"
+        ]
+      },
+      {
+        "slotId": "slot1",
+        "order": 1,
+        "title": "五行",
+        "goal": "掌握五行的基本特征与分类",
+        "dependsOn": [
+          "slot0"
+        ],
+        "requiredCoverage": [
+          "结构关系解释"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "小实验"
+        ]
+      },
+      {
+        "slotId": "slot2",
+        "order": 2,
+        "title": "生克",
+        "goal": "理解相生相克的关系与边界",
+        "dependsOn": [
+          "slot1"
+        ],
+        "requiredCoverage": [
+          "理性边界判断"
+        ],
+        "requiredSections": [
+          "示例",
+          "小结"
+        ]
+      },
+      {
+        "slotId": "slot3",
+        "order": 3,
+        "title": "旺相休囚死",
+        "goal": "掌握旺衰节律的判断方法",
+        "dependsOn": [
+          "slot2"
+        ],
+        "requiredCoverage": [
+          "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "小实验"
+        ]
+      },
+      {
+        "slotId": "slot4",
+        "order": 4,
+        "title": "结构关系整合",
+        "goal": "综合运用阴阳五行建立结构图",
+        "dependsOn": [
+          "slot3"
+        ],
+        "requiredCoverage": [
+          "用对立统一、相生相克、旺衰节律建立第一套结构图。"
+        ],
+        "requiredSections": [
+          "小结"
+        ]
+      }
+    ],
+    "requiredCoverage": [
+      "用对立统一、相生相克、旺衰节律建立第一套结构图。",
+      "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。",
+      "独立符号分类或编码",
+      "结构关系解释",
+      "理性边界判断"
+    ]
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "b9b8fc0c10c4870cd4df537f14600e79f3a3416000c86f17e451b2b9af3099e4",
+  "outputHash": "ccb31c0a1c62a26b9edf97393612035b8e917083ab5eecfaaafb94246a24256a",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

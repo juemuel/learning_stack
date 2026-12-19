@@ -1,0 +1,20 @@
+{
+  "jobId": "adapt-job-e0d1ca5588f24079",
+  "identity": {
+    "courseId": "c861919d9a76e1a31",
+    "syllabusRevisionId": "syl-0ec3d489fa014dd7",
+    "blueprintId": "v2",
+    "learnerId": "default"
+  },
+  "runId": "run-2a9efafae1f847a8",
+  "kind": "plan",
+  "slotId": null,
+  "inputHash": "ab16a6cb77ade71f8affe01376b1e5acc9881e24bdb681d58298747892f9089d",
+  "status": "failed",
+  "attemptNo": 1,
+  "candidateSnapshotId": null,
+  "candidatePlanId": "plan-29a4bb9508a54d7b",
+  "errorCode": "QUALITY_GATE_FAILED",
+  "retryKeys": [],
+  "createdAt": "2026-10-08T11:28:40.938Z"
+}

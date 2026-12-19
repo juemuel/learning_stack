@@ -1,0 +1,20 @@
+[
+  {
+    "file": "src/web/pages/CourseDetailPage.tsx",
+    "c": "c99891cdc30517e196a9681e6d917ec12363567af0adccaac1f03c8e041e80b7",
+    "d": "b94b67f1ecbc63a45287b4d665e6f5e7723dde189a57921b30507ca4bd60d74c",
+    "staged": "4b8c2d4a559c4f42fb3411ce10ec49a5ccf3c7476187870b329dd7474550ec3d"
+  },
+  {
+    "file": "src/web/styles.css",
+    "c": "be7febf6186420a573fe50c262848c838ee0caa542e7ea83d0d7c854754702b2",
+    "d": "63dfc234ffb0d75516482d579b672d93bfd173814ac435b0c452a89fee25ea40",
+    "staged": "b92ce177c3b90ca81bc6604f82ccd981c7a8125546bf2c099d1514d5a23a9b19"
+  },
+  {
+    "file": "tests/web/course-detail-page.test.tsx",
+    "c": "277a1a9f0577a49c18653704e7fd1f255a52781c270b452f77bb7b452984dc81",
+    "d": "7ebcd363417d21c1e599942fb249965f098507127d03391b465e95c49cd74d6c",
+    "staged": "9203059c1020637b0d5197f5388f6698386815d07acb0f82075ac78c0d1a2d0f"
+  }
+]

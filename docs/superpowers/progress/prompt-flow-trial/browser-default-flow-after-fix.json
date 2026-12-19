@@ -1,0 +1,22 @@
+{
+  "flowId": "flow-41ca33ba-ab78-476a-b33e-e58d0af38f9b",
+  "status": "succeeded",
+  "calls": 5,
+  "nodes": [
+    "course-contract",
+    "course-outline",
+    "activity-plan",
+    "activity-draft",
+    "activity-editor"
+  ],
+  "validation": {
+    "scope": "single-activity",
+    "structural": "passed",
+    "deterministic": "passed",
+    "semantic": "not-run",
+    "issues": [],
+    "gateVersion": "adaptive-activity-v1",
+    "checkedAt": "2026-10-09T15:53:23.334Z"
+  },
+  "recordingCount": 5
+}

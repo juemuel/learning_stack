@@ -1,0 +1,12 @@
+{
+  "flowId": "flow-4d8a695d-d90d-4ef9-976f-bbc6c6088bf0",
+  "status": "interrupted",
+  "callsRetained": 1,
+  "newCallsAfterRestart": 0,
+  "stepStatus": "running",
+  "outputAvailable": false,
+  "actualInputReadable": true,
+  "frozenRequestReadable": true,
+  "callStarted": "2026-10-09T16:02:06.806Z",
+  "responseHash": null
+}

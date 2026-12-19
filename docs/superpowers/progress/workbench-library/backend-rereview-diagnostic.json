@@ -1,0 +1,71 @@
+{
+  "initial": {
+    "courseId": "wc19a7acc1fe5f0f50",
+    "flowId": "flow-c7e5dbb0-7b83-4bd1-b2d1-0f686b1afaf5",
+    "title": "独立审阅隔离课程"
+  },
+  "altered": {
+    "publication": {
+      "flowId": "flow-c7e5dbb0-7b83-4bd1-b2d1-0f686b1afaf5",
+      "outputHash": "9980d3129478ac7ea43024385ce029d221de8d3842bdb8d49ff1a64ed1c13ff4",
+      "title": "独立审阅隔离课程",
+      "createdAt": "2026-10-11T16:45:17.359Z",
+      "state": "completed",
+      "result": {
+        "courseId": "wc19a7acc1fe5f0f50",
+        "syllabusRevisionId": "syl-19a7acc1fe5f0f50",
+        "blueprintId": "v1",
+        "runId": "run-cd6f6d8f23e34c05",
+        "activitySnapshotId": "act-snap-716e34b254e53d13",
+        "courseUrl": "/learn/courses/wc19a7acc1fe5f0f50"
+      },
+      "availability": "unknown"
+    },
+    "origin": null
+  },
+  "unrelatedCorruptReservation": {
+    "isolatedPublications": {
+      "status": 200,
+      "publications": {
+        "publications": [
+          {
+            "flowId": "flow-c7e5dbb0-7b83-4bd1-b2d1-0f686b1afaf5",
+            "outputHash": "9980d3129478ac7ea43024385ce029d221de8d3842bdb8d49ff1a64ed1c13ff4",
+            "title": "独立审阅隔离课程",
+            "createdAt": "2026-10-11T16:45:17.359Z",
+            "state": "completed",
+            "result": {
+              "courseId": "wc19a7acc1fe5f0f50",
+              "syllabusRevisionId": "syl-19a7acc1fe5f0f50",
+              "blueprintId": "v1",
+              "runId": "run-cd6f6d8f23e34c05",
+              "activitySnapshotId": "act-snap-716e34b254e53d13",
+              "courseUrl": "/learn/courses/wc19a7acc1fe5f0f50"
+            },
+            "availability": "available"
+          }
+        ],
+        "issues": [
+          "发布凭据校验失败；部分关联不可确认"
+        ]
+      }
+    },
+    "healthyListPublication": {
+      "flowId": "flow-c7e5dbb0-7b83-4bd1-b2d1-0f686b1afaf5",
+      "outputHash": "9980d3129478ac7ea43024385ce029d221de8d3842bdb8d49ff1a64ed1c13ff4",
+      "title": "独立审阅隔离课程",
+      "createdAt": "2026-10-11T16:45:17.359Z",
+      "state": "completed",
+      "result": {
+        "courseId": "wc19a7acc1fe5f0f50",
+        "syllabusRevisionId": "syl-19a7acc1fe5f0f50",
+        "blueprintId": "v1",
+        "runId": "run-cd6f6d8f23e34c05",
+        "activitySnapshotId": "act-snap-716e34b254e53d13",
+        "courseUrl": "/learn/courses/wc19a7acc1fe5f0f50"
+      },
+      "availability": "available"
+    }
+  },
+  "offlineCalls": 5
+}

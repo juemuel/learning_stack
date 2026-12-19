@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "sourcePath": "D:\\proj\\learning_stack\\data\\chinese-metaphysics\\docs\\course-state.json",
+  "sourceSummaryPath": "D:\\proj\\learning_stack\\data\\chinese-metaphysics\\docs\\v1_summary.md",
+  "sourceSummarySha256": "2648d3c3507a0d226acc3e749046ff8a61647b859b926cf245cae94294451afc",
+  "historicalEvidence": {
+    "sourcePath": "D:\\proj\\learning_stack\\data\\chinese-metaphysics\\docs\\course-state.json",
+    "sourceSha256": "ed664f318ea76b3dee90c9ebb14f68d2525a5993bade6a4d7d9261f4710e21a8",
+    "records": [
+      {
+        "id": "v1",
+        "title": "阴阳五行：先看关系，不急背结论",
+        "goal": "用对立统一、相生相克、旺衰节律建立第一套结构图。",
+        "knowledgeTags": [
+          "阴阳",
+          "五行",
+          "生克",
+          "旺相休囚死",
+          "结构关系"
+        ],
+        "status": "mastered",
+        "completedAt": "2026-06-17",
+        "risk": false,
+        "learnMd": "docs/v1_learn.md",
+        "summaryMd": "docs/v1_summary.md",
+        "learnHtml": "docs/v1_learn.html",
+        "summaryHtml": "docs/v1_summary.html",
+        "masteredAt": "2026-06-17",
+        "quizStatus": "passed",
+        "recall": {
+          "status": "passed",
+          "lastReviewedAt": "2026-06-17",
+          "nextReviewAt": "2026-06-18",
+          "attempts": 1,
+          "score": "4/4",
+          "notes": "Closed-book recall passed. Learner explained the V1 framework, listed key points, applied it to a new study-anxiety scenario, and named a common error: 相克不一定坏，相生不一定好."
+        }
+      }
+    ]
+  },
+  "courseId": "chinese-metaphysics",
+  "sourceSha256": "ed664f318ea76b3dee90c9ebb14f68d2525a5993bade6a4d7d9261f4710e21a8",
+  "sourceOrigin": "legacy-data",
+  "syllabusRevisionId": "syl-850eb684b4c04cf3",
+  "syllabusContentSha256": "3f3378a81f96fa4af02ada606d7e1df2d7aaa5db3c9d068bdab553339ac462c4",
+  "contractContentSha256": "461116a459d1bb3eb8b71050a5ecdff061122a9504e0f722bcb394aa6f29f123",
+  "contractRevisionId": "ctr-4a36c785c6c54dea",
+  "blueprintIds": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5",
+    "v6",
+    "v7",
+    "v8",
+    "v9",
+    "v10",
+    "v11",
+    "v12"
+  ],
+  "completedBlueprintIds": [
+    "v1"
+  ],
+  "importedAt": "2026-10-08T19:50:22.746Z"
+}

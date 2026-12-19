@@ -1,0 +1,203 @@
+{
+  "activity": {
+    "id": "slot-tvm",
+    "title": "Step 1：货币时间价值",
+    "kind": "teaching",
+    "purpose": "理解货币时间价值的基本概念，掌握单期现值与未来值的互逆计算及折现含义",
+    "contentBlocks": [
+      {
+        "type": "heading",
+        "blockId": "slot-tvm-heading-concept",
+        "level": 1,
+        "text": "概念讲解"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-tvm-prose-concept",
+        "paragraphs": [
+          "货币时间价值（Time Value of Money, TVM）是指货币在不同时间点上的价值不同。今天持有的一元钱，与未来某一时刻持有的一元钱，其经济价值不相等。原因包括通货膨胀、机会成本（本可投资获取收益）以及风险。",
+          "在无风险且利率确定的假设下，我们可以将不同时间点的现金流换算到同一时点进行比较。例如，今天100元与一年后105元，如果年利率为5%，那么今天100元投资一年后变为105元，两者在价值上是等价的。"
+        ]
+      },
+      {
+        "type": "list",
+        "blockId": "slot-tvm-list-def",
+        "ordered": false,
+        "items": [
+          "现值（Present Value, PV）：未来现金流在今天的价值。",
+          "未来值（Future Value, FV）：现金流在未来某一时刻的价值。",
+          "利率（r）：每期的收益率或折现率，通常以百分比表示，计算时需转换为小数。",
+          "期数（N）：现金流发生的时间跨度，必须与利率的期单位一致（如年利率对应年数）。"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot-tvm-table-param",
+        "headers": ["符号", "含义", "本例值", "单位"],
+        "rows": [
+          ["PV", "现值", "100", "元"],
+          ["FV", "未来值", "105", "元"],
+          ["r", "每期利率", "5%", "每年"],
+          ["N", "期数", "1", "年"]
+        ]
+      },
+      {
+        "type": "formula",
+        "blockId": "slot-tvm-formula-fv",
+        "latex": "FV = PV \\times (1 + r)^N"
+      },
+      {
+        "type": "formula",
+        "blockId": "slot-tvm-formula-pv",
+        "latex": "PV = \\frac{FV}{(1 + r)^N}"
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-tvm-heading-example",
+        "level": 1,
+        "text": "示例"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-tvm-prose-example",
+        "paragraphs": [
+          "假设你将在3年后收到2000元，合适的年折现率为4%。我们来计算这笔现金流的现值。",
+          "已知：FV = 2000元，r = 4% = 0.04，N = 3年。"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot-tvm-table-steps",
+        "headers": ["步骤", "计算", "结果"],
+        "rows": [
+          ["计算 (1+r)^2", "1.04 × 1.04", "1.0816"],
+          ["计算 (1+r)^3", "1.0816 × 1.04", "1.124864"],
+          ["计算现值 PV", "2000 ÷ 1.124864", "≈ 1777.99元"]
+        ]
+      },
+      {
+        "type": "formula",
+        "blockId": "slot-tvm-formula-example",
+        "latex": "PV = \\frac{2000}{(1.04)^3} = \\frac{2000}{1.124864} \\approx 1777.99"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-tvm-prose-interpret",
+        "paragraphs": [
+          "现值1777.99元小于未来值2000元，这是因为正利率下，今天的钱可以投资增值。反过来，如果今天以4%利率投资1777.99元，3年后将获得2000元。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-tvm-heading-summary",
+        "level": 1,
+        "text": "小结"
+      },
+      {
+        "type": "summary",
+        "blockId": "slot-tvm-summary-points",
+        "points": [
+          "货币时间价值的核心是不同时间点的现金流不能直接比较。",
+          "现值与未来值通过利率和期数相互换算：FV = PV(1+r)^N，PV = FV/(1+r)^N。",
+          "一期折现与复利互为逆运算。",
+          "利率与期数的单位必须一致（如年利率对应年数）。",
+          "在正利率下，现值小于未来值；利率为负时则相反。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-tvm-heading-experiment",
+        "level": 1,
+        "text": "小实验"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-tvm-prose-experiment",
+        "paragraphs": [
+          "保持其他条件不变，将折现率从4%提高到6%，重新计算现值。",
+          "FV = 2000元，r = 6% = 0.06，N = 3年。"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot-tvm-table-experiment",
+        "headers": ["参数", "原值", "新值"],
+        "rows": [
+          ["折现率 r", "4%", "6%"],
+          ["(1+r)^3", "1.124864", "1.191016"],
+          ["现值 PV", "1777.99元", "1679.24元"]
+        ]
+      },
+      {
+        "type": "callout",
+        "blockId": "slot-tvm-callout-negative",
+        "tone": "tip",
+        "text": "注意：现值小于未来值的结论仅在正利率下成立。若利率为负，现值可能大于未来值。"
+      }
+    ],
+    "questionBindings": [
+      {
+        "bindingId": "slot-tvm-bind-q1",
+        "questionId": "slot-tvm-q1",
+        "placement": "activity-end",
+        "required": true,
+        "order": 0
+      },
+      {
+        "bindingId": "slot-tvm-bind-q2",
+        "questionId": "slot-tvm-q2",
+        "placement": "activity-end",
+        "required": true,
+        "order": 1
+      }
+    ],
+    "completionRule": {
+      "type": "required-questions-correct"
+    }
+  },
+  "questions": [
+    {
+      "id": "slot-tvm-q1",
+      "prompt": "假设你将在2年后收到1500元，合适的年折现率为3%。这笔现金流的现值是多少？",
+      "feedback": {
+        "correct": "正确！现值计算公式为 PV = FV / (1+r)^N。代入 FV=1500, r=0.03, N=2，得 PV = 1500 / (1.03)^2 = 1500 / 1.0609 ≈ 1414.87元。",
+        "incorrect": "请重新检查计算。现值是未来值除以(1+r)^N，注意利率需转换为小数，期数与利率单位一致。"
+      },
+      "knowledgePointIds": ["tvm_pv_calc"],
+      "reviewable": true,
+      "type": "single-choice",
+      "choices": [
+        { "id": "a", "text": "1414.87元" },
+        { "id": "b", "text": "1500.00元" },
+        { "id": "c", "text": "1455.00元" },
+        { "id": "d", "text": "1360.54元" }
+      ],
+      "correctChoiceId": "a"
+    },
+    {
+      "id": "slot-tvm-q2",
+      "prompt": "关于现值与未来值的关系，以下哪项说法是正确的？",
+      "feedback": {
+        "correct": "正确！在正利率下，现值小于未来值；若利率为负，现值可能大于未来值。选项A过于绝对，选项C忽略了期数的影响，选项D描述的是未来值的计算。",
+        "incorrect": "请重新思考。现值与未来值的大小关系取决于折现率的正负和期数，并非总是小于。"
+      },
+      "knowledgePointIds": ["tvm_pv_fv_relation"],
+      "reviewable": true,
+      "type": "single-choice",
+      "choices": [
+        { "id": "a", "text": "现值总是小于未来值，因为时间会降低货币价值。" },
+        { "id": "b", "text": "在正利率下，现值小于未来值，但若利率为负，现值可能大于未来值。" },
+        { "id": "c", "text": "现值与未来值的大小关系取决于折现率的正负，与期数无关。" },
+        { "id": "d", "text": "现值计算就是把未来值乘以(1+r)^N。" }
+      ],
+      "correctChoiceId": "b"
+    }
+  ],
+  "coveredGoals": [
+    "今天100元与一年后105元的同一时点比较",
+    "PV、FV、r、N定义及利率与期数单位一致",
+    "一期FV和PV互逆",
+    "能在不同于例题的现金流上独立计算一期现值并解释折现"
+  ],
+  "teachingSummary": "本活动介绍了货币时间价值的基本概念，通过今天100元与一年后105元的等价比较，定义了现值(PV)、未来值(FV)、利率(r)和期数(N)，并强调了利率与期数单位一致的要求。给出了公式 FV = PV(1+r)^N 和 PV = FV/(1+r)^N。通过3年后2000元、折现率4%的示例，逐步计算了现值1777.99元，并解释了正利率下现值小于未来值的原因。小实验展示了折现率升至6%时现值降为1679.24元。最后通过两个单选题检查了独立计算能力和概念理解，涵盖了现值计算及现值与未来值的关系。"
+}

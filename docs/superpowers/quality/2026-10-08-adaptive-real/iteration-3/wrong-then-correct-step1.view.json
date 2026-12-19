@@ -1,0 +1,252 @@
+{
+  "runtimeMode": "adaptive-activity",
+  "completion": {
+    "status": "not-started"
+  },
+  "session": {
+    "sessionId": "sess-94e9cac486b64ff9",
+    "runId": "run-400ee3a96ccd4fd6",
+    "lastActivityId": "slot-1-tvm",
+    "endedAt": null,
+    "activityProgress": [
+      {
+        "activityId": "slot-1-tvm",
+        "state": "not-started"
+      },
+      {
+        "activityId": "slot-2-compound",
+        "state": "not-started"
+      }
+    ],
+    "attempts": []
+  },
+  "activities": [
+    {
+      "id": "slot-1-tvm",
+      "title": "Step 1：货币时间价值（TVM）",
+      "kind": "teaching-activity",
+      "purpose": "理解货币时间价值的基本概念，掌握单期现值（PV）与未来值（FV）的互逆计算及折现含义。",
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "blockId": "slot-1-tvm-block-01",
+          "level": 1,
+          "text": "Step 1：货币时间价值（TVM）"
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-1-tvm-block-02",
+          "level": 2,
+          "text": "概念讲解"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-1-tvm-block-03",
+          "paragraphs": [
+            "在日常生活中，我们常说“时间就是金钱”，这在金融学中被称为货币时间价值（Time Value of Money, TVM）。为什么今天的100元和一年后的105元不直接相等？因为今天的100元可以用于投资，赚取利息。如果年利率是5%，今天的100元在一年后就会变成 100 * (1 + 5%) = 105 元。因此，在5%的利率下，今天的100元与一年后的105元在价值上是等价的。",
+            "为了将不同时间点的现金流放在同一时点进行比较，我们需要进行“折现”或“终值计算”。折现（Discounting）是将未来的金额换算到今天的过程；而求未来值的过程则称为复利或终值计算。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-1-tvm-block-04",
+          "level": 2,
+          "text": "参数表"
+        },
+        {
+          "type": "table",
+          "blockId": "slot-1-tvm-block-05",
+          "headers": [
+            "符号",
+            "含义",
+            "本例取值",
+            "单位"
+          ],
+          "rows": [
+            [
+              "PV",
+              "现值（Present Value）",
+              "100",
+              "元"
+            ],
+            [
+              "FV",
+              "未来值（Future Value）",
+              "105",
+              "元"
+            ],
+            [
+              "r",
+              "每期利率（Interest Rate）",
+              "5%（即 0.05）",
+              "%"
+            ],
+            [
+              "N",
+              "计息期数（Periods）",
+              "1",
+              "期"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-1-tvm-block-06",
+          "paragraphs": [
+            "单期现值（PV）和未来值（FV）的计算公式如下。从公式中可以看出，两者在数学上是互逆的：已知现值求未来值是乘法操作，而已知未来值求现值则是除法操作。在进行计算时，必须确保利率 r 的单位与期数 N 的口径一致（例如，如果 r 是年利率，则 N 必须是年数）。"
+          ]
+        },
+        {
+          "type": "formula",
+          "blockId": "slot-1-tvm-block-07",
+          "latex": "FV = PV \\times (1 + r)"
+        },
+        {
+          "type": "formula",
+          "blockId": "slot-1-tvm-block-08",
+          "latex": "PV = \\frac{FV}{1 + r}"
+        },
+        {
+          "type": "callout",
+          "blockId": "slot-1-tvm-block-09",
+          "tone": "warning",
+          "text": "常见误区：在计算时，切勿直接用 FV 减去 r 的百分比数值（例如 540 - 8%），必须先将百分比利率 8% 转换为小数 0.08，再代入公式计算。"
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-1-tvm-block-10",
+          "level": 2,
+          "text": "示例"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-1-tvm-block-11",
+          "paragraphs": [
+            "示例：假设一年后的现金流（未来值 FV）为 540 元，年折现率（r）为 8%。我们来计算它在今天的现值（PV）。",
+            "第一步，明确已知参数：FV = 540 元，r = 8% = 0.08，N = 1。",
+            "第二步，代入单期现值公式：PV = FV / (1 + r) = 540 / (1 + 0.08) = 540 / 1.08 = 500 元。",
+            "第三步，经济含义解释：在 8% 的折现率下，一年后的 540 元等价于今天的 500 元。两者之间的差额 540 - 500 = 40 元被称为折现额（Discount），它代表了这笔钱因为时间推移而产生的货币时间价值。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-1-tvm-block-12",
+          "level": 2,
+          "text": "迁移练习"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-1-tvm-block-13",
+          "paragraphs": [
+            "迁移练习：请独立完成以下计算，以检验你对单期现值计算和折现含义的理解。",
+            "已知一年后的现金流（未来值 FV）为 220 元，年折现率（r）为 10%。请计算该现金流在今天的现值（PV），并思考折现额代表了什么。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-1-tvm-block-14",
+          "level": 2,
+          "text": "小结"
+        },
+        {
+          "type": "summary",
+          "blockId": "slot-1-tvm-block-15",
+          "points": [
+            "在本Step中，我们学习了货币时间价值（TVM）的核心概念：不同时间点的现金流不能直接比较，需要通过利率折算到同一时点。今天的100元在5%的年利率下，等价于一年后的105元。",
+            "现值（PV）和未来值（FV）的单期计算公式互逆：FV = PV * (1 + r)，PV = FV / (1 + r)。",
+            "折现（Discounting）是将未来值换算为现值的过程，折现额（FV - PV）代表了货币的时间价值。",
+            "计算时务必注意将百分比利率转换为小数，并确保利率与期数的单位口径一致。"
+          ]
+        }
+      ],
+      "questionBindings": [
+        {
+          "bindingId": "slot-1-tvm-binding-transfer",
+          "questionId": "slot-1-tvm-q1-calc",
+          "placement": {
+            "anchorBlockId": "slot-1-tvm-block-13"
+          },
+          "required": true,
+          "order": 0
+        },
+        {
+          "bindingId": "slot-1-tvm-binding-end",
+          "questionId": "slot-1-tvm-q2-concept",
+          "placement": "activity-end",
+          "required": true,
+          "order": 1
+        }
+      ],
+      "completionRule": {
+        "type": "required-questions-correct"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "slot-1-tvm-q1-calc",
+      "type": "short-answer",
+      "prompt": "迁移检查：已知一年后的现金流（未来值 FV）为 220 元，年折现率（r）为 10%。请计算该现金流在今天的现值（PV）。（提示：只输入数字，不写单位或千分位，保留两位小数，例如 200.00）",
+      "knowledgePointIds": [
+        "tvm-pv-calc"
+      ],
+      "reviewable": true
+    },
+    {
+      "id": "slot-1-tvm-q2-concept",
+      "type": "single-choice",
+      "prompt": "下列关于货币时间价值（TVM）和折现的说法中，哪一项是正确的？",
+      "knowledgePointIds": [
+        "tvm-pv-fv-relationship"
+      ],
+      "reviewable": true,
+      "choices": [
+        {
+          "id": "A",
+          "text": "折现（Discounting）是将今天的金额换算到未来时点的过程，其结果称为未来值（FV）。"
+        },
+        {
+          "id": "B",
+          "text": "在单期情况下，已知 FV 和 r 求 PV，与已知 PV 和 r 求 FV，这两种计算在数学上是互逆的。"
+        },
+        {
+          "id": "C",
+          "text": "折现率越高，未来的现金流在今天的价值（现值）就越高，因为高利率带来了更多的利息。"
+        },
+        {
+          "id": "D",
+          "text": "今天100元与一年后105元在任何情况下都完全等价，不需要考虑利率。"
+        }
+      ]
+    }
+  ],
+  "activitySources": [
+    {
+      "activityId": "slot-1-tvm",
+      "source": {
+        "kind": "activity-snapshot",
+        "runId": "run-400ee3a96ccd4fd6",
+        "activitySnapshotId": "act-snap-f58905d993ac4f81"
+      }
+    }
+  ],
+  "slots": [
+    {
+      "slotId": "slot-1-tvm",
+      "title": "Step 1：货币时间价值（TVM）",
+      "state": "not-started",
+      "ready": true
+    },
+    {
+      "slotId": "slot-2-compound",
+      "title": "Step 2：复利与单利比较",
+      "state": "not-started",
+      "ready": false
+    }
+  ],
+  "generation": {
+    "status": "succeeded",
+    "jobId": "adapt-job-298271cbad294168",
+    "slotId": "slot-1-tvm"
+  }
+}

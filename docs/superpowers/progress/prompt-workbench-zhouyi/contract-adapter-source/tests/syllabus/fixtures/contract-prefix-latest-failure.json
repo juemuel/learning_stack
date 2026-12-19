@@ -1,0 +1,444 @@
+{
+  "flowId": "flow-d0973e4f-d2bf-4ccc-be4a-4fded9d0d065",
+  "stepId": "flow-d0973e4f-d2bf-4ccc-be4a-4fded9d0d065-step-002",
+  "record": {
+    "stepId": "flow-d0973e4f-d2bf-4ccc-be4a-4fded9d0d065-step-002",
+    "templateStepId": "contract-materialize-and-gate",
+    "kind": "gate",
+    "nodeId": null,
+    "operationId": "contract-materialize-and-gate",
+    "status": "failed",
+    "reason": "evidence.rulePath 锚点非法（contract.progression）：必须指向 Contract 顶层字段; evidence.rulePath 锚点非法（contract.contentPolicy.requiredSections）：必须指向 Contract 顶层字段; evidence.rulePath 锚点非法（contract.contentPolicy.loadRules）：必须指向 Contract 顶层字段",
+    "startedAt": "2026-10-11T06:07:36.72Z",
+    "finishedAt": "2026-10-11T06:07:36.725Z",
+    "durationMilliseconds": 5,
+    "callStarted": null,
+    "inputHash": "f753a36f7a5ff7cc973bfbed7be765123cf3e83c4fdbf3040b847f259ca1e99c",
+    "outputHash": "fdb43ff908c617f244057d3293fef5b5d1a76543f74bca2197d983f7f5edb635",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": [
+      "evidence.rulePath 锚点非法（contract.progression）：必须指向 Contract 顶层字段",
+      "evidence.rulePath 锚点非法（contract.contentPolicy.requiredSections）：必须指向 Contract 顶层字段",
+      "evidence.rulePath 锚点非法（contract.contentPolicy.loadRules）：必须指向 Contract 顶层字段"
+    ]
+  },
+  "input": {
+    "decoded": {
+      "intent": {
+        "subject": "从零开始的周易入门与进阶课程",
+        "inferredGoals": [
+          "建立对周易作为古代经典文献的整体认知",
+          "理解周易的基本结构与核心概念（卦、爻、阴阳、五行）",
+          "掌握卦象符号系统与基本解读方法",
+          "能够独立阅读并初步分析周易文本",
+          "形成对周易哲学思想及其现实应用的理解"
+        ],
+        "inferredLearnerBoundary": [
+          "不涉及命理预测、风水等衍生应用",
+          "不深入汉代以后易学流派的详细辨析",
+          "不涵盖出土文献与传世版本的考据学",
+          "不涉及跨文化比较哲学研究"
+        ],
+        "inferredDomainMode": "classics-reading"
+      },
+      "contract": {
+        "courseMode": "classics-reading",
+        "learnerLevel": "absolute-beginner",
+        "competencyGoal": "能够独立阅读周易文本，准确辨识卦象符号，阐释核心概念，并运用基础分析方法解读卦爻辞的哲学内涵",
+        "competencyVerbs": [
+          "辨识",
+          "阐释",
+          "解读",
+          "分析"
+        ],
+        "progression": [
+          {
+            "stage": "基础认知阶段",
+            "purpose": "建立对周易的基本印象，理解阴阳、八卦等核心符号系统",
+            "expectedEvidence": [
+              "能正确背诵八卦卦名与基本卦象",
+              "能解释阴阳对立统一关系",
+              "能说明周易成书背景与基本结构"
+            ]
+          },
+          {
+            "stage": "卦象解读阶段",
+            "purpose": "掌握六十四卦的卦象、卦名、卦序，理解卦爻变化的基本逻辑",
+            "expectedEvidence": [
+              "能按顺序排列六十四卦",
+              "能根据卦象符号判断卦名",
+              "能说明至少十组卦之间的反对/旁通关系"
+            ]
+          },
+          {
+            "stage": "文本精读阶段",
+            "purpose": "逐卦精读周易经传文本，理解卦爻辞与《易传》的哲学阐释",
+            "expectedEvidence": [
+              "能准确复述重点卦的卦爻辞",
+              "能运用《易传》概念分析卦义",
+              "能完成指定卦的读书报告"
+            ]
+          },
+          {
+            "stage": "综合应用阶段",
+            "purpose": "整合所学，形成独立解读能力，了解周易的现代意义",
+            "expectedEvidence": [
+              "能独立完成一卦的完整分析报告",
+              "能就周易某一思想主题撰写短文",
+              "能运用周易概念分析现实案例"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "周易研读单元",
+          "rationale": "以经典文本为纲，符号系统为钥，哲学阐释为的，构建从形式到内容的认知路径",
+          "expectedScope": "涵盖周易经传、核心概念、解读方法及思想应用"
+        },
+        "assessment": {
+          "purpose": "检验对周易文本与概念的掌握程度，评估解读思维的准确性",
+          "formats": [
+            "single-choice",
+            "multiple-choice",
+            "short-answer",
+            "self-check",
+            "recall-prompt"
+          ],
+          "relationshipPattern": "诊断性评估在前，形成性评估伴随学习，总结性评估在后",
+          "feedbackMode": "提供解析式反馈，指出概念理解偏差并给出正确解读路径"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "引入",
+            "讲解",
+            "示范",
+            "练习",
+            "小结"
+          ],
+          "optionalSections": [
+            "拓展阅读",
+            "讨论区"
+          ],
+          "excludedSections": [],
+          "loadRules": [
+            {
+              "metric": "单次课程新授卦数",
+              "target": "基础阶段每次2卦，解读阶段每次4卦，精读阶段每次1-2卦",
+              "maximum": 4,
+              "unit": "卦"
+            },
+            {
+              "metric": "单次课程概念引入数",
+              "target": "基础阶段每次1-2个核心概念",
+              "maximum": 2,
+              "unit": "个"
+            }
+          ]
+        },
+        "interactionPolicy": {
+          "pacing": "慢速深度推进，每阶段预留消化时间",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "必须通过前一阶段的基础测试方可进入下一阶段"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "完成所有阶段学习任务",
+            "通过各阶段评估"
+          ],
+          "masteryEvidence": [
+            "能独立完成指定卦的分析报告",
+            "能准确回答关于卦象与文本的问题"
+          ],
+          "reviewTrigger": "每阶段结束后安排复习环节，回顾前阶段核心内容",
+          "promotionRule": "阶段测试正确率需达到70%以上方可晋升"
+        },
+        "grounding": {
+          "userSources": [],
+          "authorityBoundary": "以通行本《周易》为基准文本，参考主流易学研究著作",
+          "freshnessRequirement": "每两年更新一次教学参考资源"
+        }
+      },
+      "assumptions": [
+        {
+          "key": "学习周期安排",
+          "value": "课程设计为12周，每周一个学习单元",
+          "source": "ai-inferred",
+          "confidence": "medium",
+          "userCorrectionImpact": "syllabus-wide"
+        },
+        {
+          "key": "评估门槛",
+          "value": "阶段测试正确率70%以上为通过",
+          "source": "ai-inferred",
+          "confidence": "medium",
+          "userCorrectionImpact": "contract-wide"
+        },
+        {
+          "key": "教学语言",
+          "value": "使用现代汉语讲解，辅以繁体原文",
+          "source": "ai-inferred",
+          "confidence": "high",
+          "userCorrectionImpact": "local"
+        },
+        {
+          "key": "学习重点",
+          "value": "侧重哲学阐释而非占卜实践",
+          "source": "ai-inferred",
+          "confidence": "high",
+          "userCorrectionImpact": "syllabus-wide"
+        }
+      ],
+      "evidence": [
+        {
+          "rulePath": "contract.progression",
+          "source": "ai-inferred",
+          "note": "基于从零开始学习经典的常见认知路径设计"
+        },
+        {
+          "rulePath": "contract.contentPolicy.requiredSections",
+          "source": "ai-inferred",
+          "note": "通用教学环节设计，确保每阶段学习完整性"
+        },
+        {
+          "rulePath": "contract.contentPolicy.loadRules",
+          "source": "ai-inferred",
+          "note": "根据认知负荷理论设定的信息处理上限"
+        }
+      ],
+      "unresolved": [
+        {
+          "key": "学习周期安排",
+          "reason": "用户未明确课程时长与频率",
+          "severity": "needs-confirmation"
+        },
+        {
+          "key": "评估门槛",
+          "reason": "用户未指定通过标准",
+          "severity": "needs-confirmation"
+        },
+        {
+          "key": "是否需要指定教材版本",
+          "reason": "用户未说明是否偏好特定注释本",
+          "severity": "informational"
+        }
+      ]
+    },
+    "context": {
+      "courseId": "workbench-user-course",
+      "draftRevision": 0,
+      "seed": {
+        "seed": "我想从零学习周易，请循序渐进的教我",
+        "references": [],
+        "source": "user"
+      }
+    },
+    "promptHash": "087899294f9e7f41d33ba9ed6eb46c787247478628b45f146a333a23f3857095"
+  },
+  "output": {
+    "courseId": "workbench-user-course",
+    "seed": {
+      "seed": "我想从零学习周易，请循序渐进的教我",
+      "references": [],
+      "source": "user"
+    },
+    "draftRevision": 0,
+    "contract": {
+      "courseMode": "classics-reading",
+      "learnerLevel": "absolute-beginner",
+      "competencyGoal": "能够独立阅读周易文本，准确辨识卦象符号，阐释核心概念，并运用基础分析方法解读卦爻辞的哲学内涵",
+      "competencyVerbs": [
+        "辨识",
+        "阐释",
+        "解读",
+        "分析"
+      ],
+      "progression": [
+        {
+          "stage": "基础认知阶段",
+          "purpose": "建立对周易的基本印象，理解阴阳、八卦等核心符号系统",
+          "expectedEvidence": [
+            "能正确背诵八卦卦名与基本卦象",
+            "能解释阴阳对立统一关系",
+            "能说明周易成书背景与基本结构"
+          ]
+        },
+        {
+          "stage": "卦象解读阶段",
+          "purpose": "掌握六十四卦的卦象、卦名、卦序，理解卦爻变化的基本逻辑",
+          "expectedEvidence": [
+            "能按顺序排列六十四卦",
+            "能根据卦象符号判断卦名",
+            "能说明至少十组卦之间的反对/旁通关系"
+          ]
+        },
+        {
+          "stage": "文本精读阶段",
+          "purpose": "逐卦精读周易经传文本，理解卦爻辞与《易传》的哲学阐释",
+          "expectedEvidence": [
+            "能准确复述重点卦的卦爻辞",
+            "能运用《易传》概念分析卦义",
+            "能完成指定卦的读书报告"
+          ]
+        },
+        {
+          "stage": "综合应用阶段",
+          "purpose": "整合所学，形成独立解读能力，了解周易的现代意义",
+          "expectedEvidence": [
+            "能独立完成一卦的完整分析报告",
+            "能就周易某一思想主题撰写短文",
+            "能运用周易概念分析现实案例"
+          ]
+        }
+      ],
+      "learningUnit": {
+        "label": "周易研读单元",
+        "rationale": "以经典文本为纲，符号系统为钥，哲学阐释为的，构建从形式到内容的认知路径",
+        "expectedScope": "涵盖周易经传、核心概念、解读方法及思想应用"
+      },
+      "assessment": {
+        "purpose": "检验对周易文本与概念的掌握程度，评估解读思维的准确性",
+        "formats": [
+          "single-choice",
+          "multiple-choice",
+          "short-answer",
+          "self-check",
+          "recall-prompt"
+        ],
+        "relationshipPattern": "诊断性评估在前，形成性评估伴随学习，总结性评估在后",
+        "feedbackMode": "提供解析式反馈，指出概念理解偏差并给出正确解读路径"
+      },
+      "contentPolicy": {
+        "requiredSections": [
+          "引入",
+          "讲解",
+          "示范",
+          "练习",
+          "小结"
+        ],
+        "optionalSections": [
+          "拓展阅读",
+          "讨论区"
+        ],
+        "excludedSections": [],
+        "loadRules": [
+          {
+            "metric": "单次课程新授卦数",
+            "target": "基础阶段每次2卦，解读阶段每次4卦，精读阶段每次1-2卦",
+            "maximum": 4,
+            "unit": "卦"
+          },
+          {
+            "metric": "单次课程概念引入数",
+            "target": "基础阶段每次1-2个核心概念",
+            "maximum": 2,
+            "unit": "个"
+          }
+        ]
+      },
+      "grounding": {
+        "userSources": [],
+        "authorityBoundary": "以通行本《周易》为基准文本，参考主流易学研究著作",
+        "freshnessRequirement": "每两年更新一次教学参考资源"
+      },
+      "interactionPolicy": {
+        "pacing": "慢速深度推进，每阶段预留消化时间",
+        "attemptBeforeFeedback": true,
+        "progressionRule": "必须通过前一阶段的基础测试方可进入下一阶段"
+      },
+      "masteryPolicy": {
+        "completionEvidence": [
+          "完成所有阶段学习任务",
+          "通过各阶段评估"
+        ],
+        "masteryEvidence": [
+          "能独立完成指定卦的分析报告",
+          "能准确回答关于卦象与文本的问题"
+        ],
+        "reviewTrigger": "每阶段结束后安排复习环节，回顾前阶段核心内容",
+        "promotionRule": "阶段测试正确率需达到70%以上方可晋升"
+      }
+    },
+    "assumptions": [
+      {
+        "key": "学习周期安排",
+        "value": "课程设计为12周，每周一个学习单元",
+        "source": "ai-inferred",
+        "confidence": "medium",
+        "userCorrectionImpact": "syllabus-wide"
+      },
+      {
+        "key": "评估门槛",
+        "value": "阶段测试正确率70%以上为通过",
+        "source": "ai-inferred",
+        "confidence": "medium",
+        "userCorrectionImpact": "contract-wide"
+      },
+      {
+        "key": "教学语言",
+        "value": "使用现代汉语讲解，辅以繁体原文",
+        "source": "ai-inferred",
+        "confidence": "high",
+        "userCorrectionImpact": "local"
+      },
+      {
+        "key": "学习重点",
+        "value": "侧重哲学阐释而非占卜实践",
+        "source": "ai-inferred",
+        "confidence": "high",
+        "userCorrectionImpact": "syllabus-wide"
+      }
+    ],
+    "evidence": [
+      {
+        "rulePath": "contract.progression",
+        "source": "ai-inferred",
+        "note": "基于从零开始学习经典的常见认知路径设计"
+      },
+      {
+        "rulePath": "contract.contentPolicy.requiredSections",
+        "source": "ai-inferred",
+        "note": "通用教学环节设计，确保每阶段学习完整性"
+      },
+      {
+        "rulePath": "contract.contentPolicy.loadRules",
+        "source": "ai-inferred",
+        "note": "根据认知负荷理论设定的信息处理上限"
+      }
+    ],
+    "unresolved": [
+      {
+        "key": "学习周期安排",
+        "reason": "用户未明确课程时长与频率",
+        "severity": "needs-confirmation"
+      },
+      {
+        "key": "评估门槛",
+        "reason": "用户未指定通过标准",
+        "severity": "needs-confirmation"
+      },
+      {
+        "key": "是否需要指定教材版本",
+        "reason": "用户未说明是否偏好特定注释本",
+        "severity": "informational"
+      }
+    ],
+    "updatedAt": "2026-10-11T06:07:36.722Z"
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "f753a36f7a5ff7cc973bfbed7be765123cf3e83c4fdbf3040b847f259ca1e99c",
+  "outputHash": "fdb43ff908c617f244057d3293fef5b5d1a76543f74bca2197d983f7f5edb635",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": {
+    "ok": false,
+    "issues": [
+      "evidence.rulePath 锚点非法（contract.progression）：必须指向 Contract 顶层字段",
+      "evidence.rulePath 锚点非法（contract.contentPolicy.requiredSections）：必须指向 Contract 顶层字段",
+      "evidence.rulePath 锚点非法（contract.contentPolicy.loadRules）：必须指向 Contract 顶层字段"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "readerSha": "179a54a468abd097ec3737ed7439f5f64212df12",
+  "url": "http://127.0.0.1:4447/learn/courses/c861919d9a76e1a31/versions/v2",
+  "desktopRequestedWidth": 1280,
+  "mobile": {
+    "requestedWidth": 390,
+    "clientWidth": 375,
+    "scrollWidth": 375
+  },
+  "additionalAIRequests": 0,
+  "console": []
+}

@@ -1,0 +1,4 @@
+Captured verification output from actual run (not rerun for archive)
+Command: pnpm typecheck
+$ tsc --noEmit && tsc -p tsconfig.server.json --noEmit
+Exit code: 0

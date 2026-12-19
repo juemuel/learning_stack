@@ -1,0 +1,8 @@
+# Final scoped review brief
+
+Review the final frontend patch against committed 1de5a6a9. Read whole-fix-report.md and whole-fix-review-package.txt, original whole-review.md and whole-fix-brief.md. Product source C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack, apps/learning-studio. Do not edit source, run services, invoke any AI provider, or rerun full suite. Root owns actual browser/layout acceptance and formal4450 publication.
+
+Required gate: W1 permits real running/input-only/request-committed/gateway-failed/decode-failed/interrupted raw detail reads with actual hash/status progression, GET only; pending/seeded/skipped remain truthful, read errors stay visible, stale run/step rejected. Existing backend artifactAvailable output semantics must remain unchanged.
+W2 uses actual nested draft diagnostics and formal gate, displays warning for repairable draft, final failed gate never sent to editor/approved; actual producer shapes in tests.
+B1 inspect layout structure, primary start controls accessible, advanced/config folding with working-vs-active and dirty visible, camera can follow true active steps and users can pause/locate/pan without fake progress. Root will measure actual clipping and visibility.
+Recheck no regression in prior URL/mode identity and async successful config-save edit preservation. Report concrete blockers with path/lines, minimum fixes; PASS only when none. Distinguish review/test evidence from root browser/semantic teaching acceptance. If focused verification genuinely necessary, do only narrow relevant tests. Save whole-fix-review.md in D evidence directory and send verdict.

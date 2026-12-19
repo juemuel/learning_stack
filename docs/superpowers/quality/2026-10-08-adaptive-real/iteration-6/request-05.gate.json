@@ -1,0 +1,9 @@
+{
+  "stage": "raw-before-compile",
+  "ok": false,
+  "errorCode": "SCHEMA_FAILED",
+  "issues": [
+    "Invalid string: must match pattern /^[A-Za-z0-9][A-Za-z0-9._:-]*$/",
+    "Invalid string: must match pattern /^[A-Za-z0-9][A-Za-z0-9._:-]*$/"
+  ]
+}

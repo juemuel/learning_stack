@@ -1,0 +1,237 @@
+{
+  "runtimeMode": "adaptive-activity",
+  "completion": {
+    "status": "not-started"
+  },
+  "session": {
+    "sessionId": "sess-0090595d841c4c00",
+    "runId": "run-a64ca3e3b5554868",
+    "lastActivityId": "slot-tvm",
+    "endedAt": null,
+    "activityProgress": [
+      {
+        "activityId": "slot-tvm",
+        "state": "not-started"
+      },
+      {
+        "activityId": "slot-compound",
+        "state": "not-started"
+      }
+    ],
+    "attempts": []
+  },
+  "activities": [
+    {
+      "id": "slot-tvm",
+      "title": "Step 1：货币时间价值",
+      "kind": "lesson",
+      "purpose": "理解现值与未来值的定义，掌握一期折现与终值互逆计算",
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "blockId": "slot-tvm-intro-heading",
+          "level": 2,
+          "text": "概念讲解"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-tvm-intro-prose",
+          "paragraphs": [
+            "货币时间价值（TVM）解决的核心问题是：不同时间点的钱，价值相同吗？今天持有的 100 元与一年后的 105 元，哪个更值钱？答案是：在正利率下，今天 100 元可以投资，一年后变成 105 元，所以两者等值。进行这种比较时，我们假设资金的风险相同且都可以兑现，否则不同时间点的钱不能直接比较。由此我们引入现值（PV）和未来值（FV）的概念。现值是资金在今天的价值，未来值是资金在未来的价值。利率 r 表示资金增值的速度，期数 N 表示经过的计息期间。进行换算时，必须确保利率与期数的单位一致（例如年利率对应年数）。需要强调的是，现值小于未来值的结论只在利率为正时成立；如果利率为零，现值等于未来值；如果利率为负，现值大于未来值。"
+          ]
+        },
+        {
+          "type": "table",
+          "blockId": "slot-tvm-param-table",
+          "headers": [
+            "符号",
+            "含义",
+            "本例值",
+            "单位"
+          ],
+          "rows": [
+            [
+              "PV",
+              "现值",
+              "100",
+              "元"
+            ],
+            [
+              "FV",
+              "未来值",
+              "105",
+              "元"
+            ],
+            [
+              "r",
+              "年利率",
+              "5%",
+              "%"
+            ],
+            [
+              "N",
+              "期数",
+              "1",
+              "年"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "blockId": "slot-tvm-fv-formula",
+          "latex": "FV = PV \\times (1 + r)"
+        },
+        {
+          "type": "formula",
+          "blockId": "slot-tvm-pv-formula",
+          "latex": "PV = \\frac{FV}{1 + r}"
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-tvm-example-heading",
+          "level": 2,
+          "text": "示例"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-tvm-example-prose",
+          "paragraphs": [
+            "以本例参数为例：PV = 100 元，r = 5% = 0.05，N = 1。计算未来值：FV = 100 × (1 + 0.05) = 100 × 1.05 = 105 元。反之，若已知一年后的未来值为 105 元，求现值：PV = 105 / (1 + 0.05) = 105 / 1.05 = 100 元。这说明一期折现与终值计算是互逆的：乘以 (1+r) 得到未来值，除以 (1+r) 得到现值。在正利率下，现值 100 元小于未来值 105 元，折现操作将未来金额折算为今天更小的等值金额。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-tvm-summary-heading",
+          "level": 2,
+          "text": "小结"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-tvm-summary-prose",
+          "paragraphs": [
+            "本节要点：1) 现值 PV 是资金今天的价值，未来值 FV 是资金未来的价值；2) 一期未来值公式 FV = PV × (1+r)，现值公式 PV = FV / (1+r)；3) 利率与期数单位必须一致；4) 折现是除法，将未来值转换为等值现值，且仅在正利率下现值小于未来值。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-tvm-experiment-heading",
+          "level": 2,
+          "text": "小实验"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-tvm-experiment-prose",
+          "paragraphs": [
+            "假设其他条件不变，年利率 r 提高到 10%。计算新的未来值：FV = 100 × (1 + 0.10) = 100 × 1.10 = 110 元。与原未来值 105 元相比，利率更高时，同样本金在相同时间内产生更多增值。直觉：钱以更快速度增长。"
+          ]
+        }
+      ],
+      "questionBindings": [
+        {
+          "bindingId": "slot-tvm-binding1",
+          "questionId": "slot-tvm-q1",
+          "placement": {
+            "anchorBlockId": "slot-tvm-experiment-prose"
+          },
+          "required": true,
+          "order": 0
+        },
+        {
+          "bindingId": "slot-tvm-binding2",
+          "questionId": "slot-tvm-q2",
+          "placement": "activity-end",
+          "required": true,
+          "order": 1
+        }
+      ],
+      "completionRule": {
+        "type": "required-questions-correct"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "slot-tvm-q1",
+      "type": "single-choice",
+      "prompt": "假设你今天有 200 元，年利率为 7%，一年后的未来值是多少？",
+      "knowledgePointIds": [
+        "tvm-fv-calc"
+      ],
+      "reviewable": true,
+      "choices": [
+        {
+          "id": "a",
+          "text": "214元"
+        },
+        {
+          "id": "b",
+          "text": "207元"
+        },
+        {
+          "id": "c",
+          "text": "14元"
+        },
+        {
+          "id": "d",
+          "text": "200元"
+        }
+      ]
+    },
+    {
+      "id": "slot-tvm-q2",
+      "type": "single-choice",
+      "prompt": "以下关于折现的说法，哪一项是正确的？",
+      "knowledgePointIds": [
+        "tvm-discount-meaning"
+      ],
+      "reviewable": true,
+      "choices": [
+        {
+          "id": "a",
+          "text": "折现是将未来金额乘以 (1+r) 得到今天的价值。"
+        },
+        {
+          "id": "b",
+          "text": "折现是因为未来的钱风险更高，所以永远比今天的钱不值钱。"
+        },
+        {
+          "id": "c",
+          "text": "折现是将未来金额除以 (1+r)，反映资金的时间价值，在正利率下现值小于未来值。"
+        },
+        {
+          "id": "d",
+          "text": "如果利率为零，折现后的现值会大于未来值。"
+        }
+      ]
+    }
+  ],
+  "activitySources": [
+    {
+      "activityId": "slot-tvm",
+      "source": {
+        "kind": "activity-snapshot",
+        "runId": "run-a64ca3e3b5554868",
+        "activitySnapshotId": "act-snap-cfa2d35374c14281"
+      }
+    }
+  ],
+  "slots": [
+    {
+      "slotId": "slot-tvm",
+      "title": "Step 1：货币时间价值",
+      "state": "not-started",
+      "ready": true
+    },
+    {
+      "slotId": "slot-compound",
+      "title": "Step 2：复利与单利比较",
+      "state": "not-started",
+      "ready": false
+    }
+  ],
+  "generation": {
+    "status": "succeeded",
+    "jobId": "adapt-job-d084b57acff14c19",
+    "slotId": "slot-tvm"
+  }
+}

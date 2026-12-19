@@ -1,0 +1,17 @@
+[
+  {
+    "path": "index.html",
+    "sha256": "1ED8B3E8068CECE41F316D54DA885895115784AAB3EEB737778A75E84C336F21",
+    "bytes": 465
+  },
+  {
+    "path": "assets\\index-CEWKthEc.css",
+    "sha256": "C0C5647266A7282DAA1C732DC1E1C83CE845B1359FFD46FA61069F2299B66112",
+    "bytes": 44413
+  },
+  {
+    "path": "assets\\index-tFvT8A-b.js",
+    "sha256": "38DC11F52E36D2DFDAB52A183B36047A16C8D6178FA59B492102C4EFF39EA46B",
+    "bytes": 534289
+  }
+]

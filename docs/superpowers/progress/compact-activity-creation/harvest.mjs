@@ -1,0 +1,5 @@
+import {mkdir,writeFile} from 'node:fs/promises';
+const flowId=process.argv[2]??'flow-b532187b-0949-409e-ad0c-64bcf3ab07f6';const base='D:/proj/learning_stack/docs/superpowers/progress/compact-activity-creation/'+flowId;
+await mkdir(base,{recursive:true});const run=await (await fetch('http://127.0.0.1:4450/api/prompt-workbench/flows/'+flowId)).json();await writeFile(base+'/run.json',JSON.stringify(run,null,2));
+for(const step of run.steps??[]){if(!['succeeded','failed','running','seeded'].includes(step.status))continue;const response=await fetch('http://127.0.0.1:4450/api/prompt-workbench/flows/'+flowId+'/steps/'+step.stepId);if(!response.ok)continue;const data=await response.json();await writeFile(base+'/'+step.templateStepId.replaceAll(':','-')+'.json',JSON.stringify(data,null,2));}
+console.log(JSON.stringify({flowId,status:run.status,calls:run.actualAICalls,error:run.error,steps:run.steps.filter(s=>s.kind==='ai'||s.status==='failed').map(s=>({step:s.templateStepId,status:s.status,ms:s.durationMilliseconds}))}));

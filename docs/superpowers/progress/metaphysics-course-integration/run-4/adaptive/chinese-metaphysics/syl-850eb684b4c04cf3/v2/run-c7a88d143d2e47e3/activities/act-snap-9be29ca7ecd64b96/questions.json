@@ -1,0 +1,36 @@
+[
+  {
+    "type": "single-choice",
+    "id": "slot-0-question-1",
+    "prompt": "请问排在第八位的天干，其阴阳属性和五行归属是什么？",
+    "feedback": {
+      "correct": "正确。十干中第八位是辛，属阴，五行属金。",
+      "incorrect": "不正确。请回顾十干的顺序和阴阳五行归属表，重新确认第八位天干的阴阳属性和五行归属。"
+    },
+    "knowledgePointIds": [
+      "ten_stems",
+      "yin_yang",
+      "five_elements"
+    ],
+    "reviewable": true,
+    "choices": [
+      {
+        "id": "choice-1",
+        "text": "阴金"
+      },
+      {
+        "id": "choice-2",
+        "text": "阳金"
+      },
+      {
+        "id": "choice-3",
+        "text": "阴水"
+      },
+      {
+        "id": "choice-4",
+        "text": "阳水"
+      }
+    ],
+    "correctChoiceId": "choice-1"
+  }
+]

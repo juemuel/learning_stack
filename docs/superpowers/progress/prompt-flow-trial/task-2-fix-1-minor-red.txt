@@ -1,0 +1,35 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/web/prompt-flow-run-panel.test.tsx (23 tests | 1 failed | 21 skipped) 219ms
+   × review minor: compat selector shortcuts address only actual graph steps 137ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/web/prompt-flow-run-panel.test.tsx > review minor: compat selector shortcuts address only actual graph steps
+Error: expect(element).not.toBeInTheDocument()
+
+expected document not to contain element, found <button
+  class="button secondary"
+  type="button"
+>
+  编辑 
+  槽
+  选择器
+</button> instead
+ ❯ tests/web/prompt-flow-run-panel.test.tsx:105:171
+    103| it('review minor: compat selector shortcuts address only actual graph …
+    104|   mount(); fireEvent.change(await screen.findByLabelText('流程分支'), { ta…
+    105|   expect(screen.getByRole('button', { name: '编辑 版本选择器', hidden: true }…
+       |                                                                                                                                                                           ^
+    106|   fireEvent.click(screen.getByRole('button', { name: '编辑 版本选择器', hidde…
+    107| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 21 skipped (23)
+   Start at  23:05:49
+   Duration  1.97s (transform 160ms, setup 0ms, import 563ms, tests 219ms, environment 1.03s)
+

@@ -1,0 +1,170 @@
+{
+  "intent": {
+    "subject": "周易入门与基础解读",
+    "inferredGoals": [
+      "建立周易基本概念体系",
+      "掌握卦象符号系统",
+      "理解核心哲学思想",
+      "能够独立解读基础卦象"
+    ],
+    "inferredLearnerBoundary": [
+      "不涉及命理预测实战",
+      "不涉及深奥的象数易学",
+      "不涉及与其他经学的交叉研究"
+    ],
+    "inferredDomainMode": "classics-philosophy"
+  },
+  "contract": {
+    "courseMode": "classics-philosophy",
+    "learnerLevel": "zero-basics",
+    "competencyGoal": "能够识别六十四卦基本卦象，理解周易核心哲学概念，并能对基础卦辞进行初步解读",
+    "competencyVerbs": ["识别", "理解", "解读"],
+    "progression": [
+      {
+        "stage": "周易入门与符号基础",
+        "purpose": "建立对周易的整体认知，理解阴阳概念，认识八卦起源与基本符号",
+        "expectedEvidence": [
+          "能说出周易的三大核心原则",
+          "能列举八卦名称与基本卦象",
+          "能解释阴阳的基本含义"
+        ]
+      },
+      {
+        "stage": "八卦与六十四卦符号系统",
+        "purpose": "掌握八卦和六十四卦的符号构成、卦名及基本卦象",
+        "expectedEvidence": [
+          "能独立画出八卦符号",
+          "能记忆六十四卦卦名顺序",
+          "能根据符号说出卦名"
+        ]
+      },
+      {
+        "stage": "核心卦辞与爻辞解读",
+        "purpose": "理解乾、坤等核心卦的卦辞与爻辞含义，学习基础解读方法",
+        "expectedEvidence": [
+          "能解释乾卦六爻的含义",
+          "能翻译坤卦卦辞",
+          "能初步分析卦象与卦辞的关联"
+        ]
+      },
+      {
+        "stage": "核心哲学思想与应用",
+        "purpose": "深入理解周易的哲学核心，如变易、阴阳平衡等，并尝试基础应用",
+        "expectedEvidence": [
+          "能阐述变易与不易的含义",
+          "能运用阴阳观点分析简单问题",
+          "能独立阅读一卦并写出初步心得"
+        ]
+      }
+    ],
+    "learningUnit": {
+      "label": "周易基础单元",
+      "rationale": "作为零基础学习者，首先需要建立对周易的整体认知和核心概念框架",
+      "expectedScope": "周易基本概念、阴阳观、八卦起源"
+    },
+    "assessment": {
+      "purpose": "检验学习效果，评估概念理解与卦象识别能力",
+      "formats": ["single-choice", "short-answer", "self-check"],
+      "relationshipPattern": "形成性评估与总结性评估结合",
+      "feedbackMode": "提供详细解析和引导"
+    },
+    "contentPolicy": {
+      "requiredSections": ["引入", "讲解", "示范", "练习", "小结"],
+      "optionalSections": ["拓展阅读", "文化背景", "讨论交流"],
+      "excludedSections": ["命理预测", "占卜实战", "象数易学深水区"],
+      "loadRules": [
+        {
+          "metric": "新概念数量",
+          "target": "5",
+          "maximum": 8,
+          "unit": "个/课时"
+        },
+        {
+          "metric": "认知负荷",
+          "target": "中等",
+          "maximum": null,
+          "unit": "主观评分"
+        }
+      ]
+    },
+    "interactionPolicy": {
+      "pacing": "循序渐进，每阶段后留有复习时间",
+      "attemptBeforeFeedback": true,
+      "progressionRule": "完成前一阶段所有expectedEvidence并经评估通过后，方可进入下一阶段"
+    },
+    "masteryPolicy": {
+      "completionEvidence": [
+        "完成当阶段所有练习题",
+        "能口头复述核心概念"
+      ],
+      "masteryEvidence": [
+        "能独立完成卦象识别与基础解读",
+        "能通过阶段评估测试"
+      ],
+      "reviewTrigger": "进入新阶段前，对前一阶段核心概念进行随机抽查",
+      "promotionRule": "阶段评估得分达到80%以上，且能展示关键技能"
+    },
+    "grounding": {
+      "userSources": [],
+      "authorityBoundary": "以《周易》通行本（王弼注、孔颖达疏等）为权威版本，参考主流学术解读",
+      "freshnessRequirement": "无特定时效性要求，但鼓励参考最新学术研究成果"
+    }
+  },
+  "assumptions": [
+    {
+      "key": "学习目标偏向哲学阐释",
+      "value": "用户学习周易主要为了理解其哲学思想，而非命理预测",
+      "source": "ai-inferred",
+      "confidence": "medium",
+      "userCorrectionImpact": "contract-wide"
+    },
+    {
+      "key": "学习材料版本",
+      "value": "采用通行本周易作为主要学习文本",
+      "source": "ai-inferred",
+      "confidence": "high",
+      "userCorrectionImpact": "syllabus-wide"
+    },
+    {
+      "key": "教学方式偏好",
+      "value": "用户期望有结构化的讲解和练习环节",
+      "source": "ai-inferred",
+      "confidence": "high",
+      "userCorrectionImpact": "local"
+    }
+  ],
+  "evidence": [
+    {
+      "rulePath": "contract.progression",
+      "source": "seed",
+      "note": "用户输入“从零基础开始教我”，推导出从入门到基础的渐进式学习路径"
+    },
+    {
+      "rulePath": "contract.contentPolicy.requiredSections",
+      "source": "ai-inferred",
+      "note": "基于通用教学设计原则，每个学习单元需包含引入、讲解、示范、练习、小结等环节"
+    },
+    {
+      "rulePath": "contract.assessment.formats",
+      "source": "ai-inferred",
+      "note": "为评估零基础学员的理解程度，采用单选、简答和自检等多元化评估方式"
+    },
+    {
+      "rulePath": "contract.masteryPolicy",
+      "source": "ai-inferred",
+      "note": "区分完成证据与掌握证据，确保学员真正理解而非仅完成任务"
+    }
+  ],
+  "unresolved": [
+    {
+      "key": "学习侧重点确认",
+      "reason": "用户未明确说明学习周易的侧重点，是偏向哲学思想阐释还是偏向象数推演",
+      "severity": "needs-confirmation"
+    },
+    {
+      "key": "预计学习周期",
+      "reason": "用户未提供期望的学习时间或进度安排",
+      "severity": "informational"
+    }
+  ]
+}

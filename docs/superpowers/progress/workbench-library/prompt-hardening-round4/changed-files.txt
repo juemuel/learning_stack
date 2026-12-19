@@ -1,0 +1,2 @@
+src/modules/prompts/activity-checkpoint-guidance.ts
+tests/prompts/progressive-checkpoints.test.ts

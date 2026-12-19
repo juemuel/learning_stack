@@ -1,0 +1,7 @@
+# 指定检测能力修复：独立代码审阅
+
+范围c7fd2dd→1051b1ea1830f2ed080f8ae24f21f11e5d952fee，三文件。结论：通过，可按已有240秒进程预算启动计划内wrong-only采样。Critical/Important无；未调用AI或重跑全套测试。
+
+实际diff仅增强draft/editor指令、已有请求集成测试及说明：当前slot的expectedEvidence与goal/purpose共同约束正文和题，指定结果量的独立新案例不能用另一结果量或公式方向识别替代；仍遵守允许题型、禁止正文泄题，保留具体期限/参数/过程要求。没有固定CFA数值、schema、调用次数、raw、发布或semantic状态变更。
+
+集成断言只验证draft/editor收到冻结expectedEvidence，作者报告58聚焦测试/type/diff通过；不据此认定模型语义已满足。下轮真实最终正文仍须逐项审阅，尤其PV检测和第三期实验。历史通过direct样本可保留并标明独立生成来源，不能声称新提示的direct路径已实采通过。

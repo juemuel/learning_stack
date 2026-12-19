@@ -1,0 +1,1214 @@
+/* Learning Studio — Slice 1 shell styles.
+   Visual direction is provisional pending the separate design-approval pass;
+   this pass only establishes information structure and responsive behavior. */
+
+:root {
+  --bg: #f5f6f8;
+  --panel: #ffffff;
+  --text: #1f2430;
+  --muted: #5f6b7a;
+  --line: #d8dee7;
+  --primary: #2f5fe0;
+  --primary-soft: #eaf0ff;
+  --warn-bg: #fff6e5;
+  --warn-line: #e8c37a;
+  --warn-text: #7a4d10;
+  --error-bg: #fbe9eb;
+  --error-line: #f0c6cc;
+  --error-text: #8c2f39;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: system-ui, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.app-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top workspace bar: always visible; on H5 it is the primary workspace switch. */
+.workspace-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 6px 20px;
+  background: #1d2330;
+  color: #fff;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.workspace-switch {
+  display: flex;
+  gap: 6px;
+}
+
+.workspace-switch a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  color: #cdd6e4;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.workspace-switch a:hover {
+  background: #2a3345;
+  color: #fff;
+}
+
+.workspace-switch a[aria-current="page"] {
+  background: #3a4b6d;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Desktop: left rail navigation beside the content. */
+.workspace-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr);
+  align-items: start;
+}
+
+.side-nav {
+  position: sticky;
+  top: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: calc(100dvh - 56px);
+  padding: 16px 12px;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+}
+
+.side-nav-group {
+  margin: 12px 8px 2px;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+.side-nav-group:first-child {
+  margin-top: 0;
+}
+
+.side-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.side-nav a:hover {
+  background: var(--bg);
+}
+
+.side-nav a[aria-current="page"] {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.content {
+  width: 100%;
+  max-width: 1024px;
+  padding: 20px 28px 64px;
+}
+
+h1 {
+  font-size: 22px;
+  line-height: 1.3;
+  margin: 6px 0 4px;
+}
+
+h2 {
+  font-size: 16px;
+  margin: 24px 0 10px;
+}
+
+.page-meta {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 18px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.footnote {
+  margin-top: 28px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+/* Status badges: always text + shape marker + color, never color alone. */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 2px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.status-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-badge[data-status="not-started"] {
+  color: #55617a;
+  background: #eef1f5;
+  border-color: #d5dbe4;
+}
+
+.status-badge[data-status="in-progress"] {
+  color: #24408f;
+  background: #e9effc;
+  border-color: #c3d2f4;
+}
+
+.status-badge[data-status="reviewing"] {
+  color: var(--warn-text);
+  background: var(--warn-bg);
+  border-color: var(--warn-line);
+}
+
+.status-badge[data-status="needs-review"] {
+  color: var(--error-text);
+  background: var(--error-bg);
+  border-color: var(--error-line);
+}
+
+.status-badge[data-status="mastered"] {
+  color: #1c6b40;
+  background: #e5f4ec;
+  border-color: #bfe3cf;
+}
+
+/* AI 版本生成态徽章（详情页 aiVersionBadge 输出，2026-09-24 §5）：
+   generating 蓝色 + 呼吸点；failed 复用错误色；recovery 复用警示色。
+   呼吸动画仅在允许动效时启用。 */
+.status-badge[data-status="generating"] {
+  color: #24408f;
+  background: #e9effc;
+  border-color: #c3d2f4;
+}
+
+.status-badge[data-status="failed"] {
+  color: var(--error-text);
+  background: var(--error-bg);
+  border-color: var(--error-line);
+}
+
+.status-badge[data-status="recovery"] {
+  color: var(--warn-text);
+  background: var(--warn-bg);
+  border-color: var(--warn-line);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .status-badge[data-status="generating"]::before {
+    animation: status-generating-pulse 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes status-generating-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.detail-status-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 4px 0 12px;
+}
+
+.detail-meta-inline {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Compact import notice on the learning side; full diagnostics live in 制作. */
+.import-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin: 0 0 16px;
+  padding: 8px 12px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  border-radius: 8px;
+  color: var(--warn-text);
+  font-size: 13px;
+}
+
+.import-notice a {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.progress-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+/* Course cards */
+.course-list {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.course-card-link {
+  display: block;
+  padding: 16px 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+}
+
+.course-card-link:hover {
+  border-color: var(--primary);
+}
+
+/* 学习目录 AI 课程行：无可学入口（草稿不可跳学习端/主线已全部完成）时行不可点击。 */
+.course-card-static {
+  cursor: default;
+}
+
+.course-card-static:hover {
+  border-color: var(--line);
+}
+
+.course-card-link:focus-visible,
+.side-nav a:focus-visible,
+.workspace-switch a:focus-visible,
+.back-link:focus-visible,
+.legacy-link:focus-visible,
+.collapse-summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.course-title {
+  display: block;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.course-meta {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.warning-code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Collapsible groups (pending versions, import report) */
+.collapse-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.collapse-summary:hover {
+  border-color: var(--primary);
+}
+
+.collapse-summary[aria-expanded="true"] {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.collapse-body {
+  padding: 10px 14px;
+  background: #fbfcfe;
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+}
+
+.pending-version-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pending-version-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.pending-version-list li:last-child {
+  border-bottom: 0;
+}
+
+/* Authoring import report: summary -> grouped courses -> code aggregates -> tech details */
+.report-course-list {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.report-course-list .course-title {
+  font-size: 15px;
+}
+
+.report-count {
+  color: var(--warn-text);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.report-count.ok {
+  color: #1c6b40;
+}
+
+.report-aggregates {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 0;
+}
+
+.report-aggregates li {
+  padding: 3px 10px;
+  border: 1px solid var(--warn-line);
+  border-radius: 999px;
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.tech-details {
+  margin-top: 6px;
+}
+
+.tech-details .collapse-summary {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.tech-details .collapse-body ul {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.tech-details .collapse-body li {
+  margin: 4px 0;
+  font-size: 12.5px;
+  word-break: break-all;
+}
+
+/* Version list */
+.version-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.version-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 4px 14px;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.version-row:last-child {
+  border-bottom: 0;
+}
+
+.version-id {
+  font-family: Consolas, "Courier New", monospace;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.version-title {
+  font-weight: 600;
+}
+
+/* 主线链式解锁：锁定版本标题置灰弱化（aria-disabled 由 CourseDetailPage 输出）。 */
+.version-list .version-title.course-card-static {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.version-assets {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.asset-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+.legacy-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  background: #fbfcfe;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--primary);
+  font-size: 13.5px;
+  text-decoration: none;
+}
+
+.legacy-link:hover {
+  border-color: var(--primary);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--primary);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+/* Legacy sandbox viewer */
+.sandbox-note {
+  margin: 8px 0 12px;
+  padding: 6px 12px;
+  background: var(--primary-soft);
+  border: 1px solid #c3d2f4;
+  border-radius: 8px;
+  color: #24408f;
+  font-size: 13px;
+}
+
+.legacy-frame {
+  display: block;
+  width: 100%;
+  min-height: 70dvh;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* Buttons and error states */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover {
+  filter: brightness(1.05);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.button.secondary {
+  background: #fff;
+  color: var(--primary);
+}
+
+/* 文本型按钮：用于面板内的次要/危险操作（如提示条里的「关闭」「放弃修改」、
+   画布页的「删除模块」），避免它们渲染成实心主按钮喧宾夺主。 */
+.button.link,
+.button.link-danger {
+  min-height: 0;
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.button.link {
+  color: var(--primary);
+}
+
+.button.link-danger {
+  color: var(--error-text);
+}
+
+.button.link:hover,
+.button.link-danger:hover {
+  filter: none;
+  text-decoration-thickness: 2px;
+}
+
+.error-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 14px 16px;
+  background: var(--error-bg);
+  border: 1px solid var(--error-line);
+  border-radius: var(--radius);
+  color: var(--error-text);
+}
+
+/* 行内提示条（保存成功/失败）：success 走 role="status"，error 走 role="alert"。 */
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+}
+
+.notice[role="status"] {
+  background: #e5f4ec;
+  border: 1px solid #bfe3cf;
+  color: #1c6b40;
+}
+
+.notice[role="alert"] {
+  background: var(--error-bg);
+  border: 1px solid var(--error-line);
+  color: var(--error-text);
+}
+
+.notice .button.link {
+  color: inherit;
+}
+
+.scan-summary {
+  margin: 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
+  z-index: 100;
+  padding: 8px 12px;
+  background: #fff;
+  border-radius: 6px;
+  color: var(--primary);
+}
+
+/* H5: single column, top workspace switch only, no side rail. */
+@media (max-width: 767.98px) {
+  .workspace-body {
+    display: block;
+  }
+
+  .side-nav {
+    display: none;
+  }
+
+  .content {
+    padding: 16px 14px 48px;
+  }
+
+  .course-list {
+    gap: 10px;
+  }
+
+  .course-card-link {
+    padding: 14px;
+  }
+
+  .version-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .legacy-link,
+  .asset-list,
+  .import-notice a {
+    width: 100%;
+  }
+
+  .legacy-link {
+    min-height: 44px;
+  }
+
+  .import-notice a {
+    min-height: 44px;
+  }
+
+  .workspace-switch a {
+    padding: 0 14px;
+  }
+
+  .legacy-frame {
+    min-height: 70dvh;
+  }
+}
+
+/* Create-course wizard narrow stacking (UI pause #1). Scoped under
+   .wizard-step so the learning/library pages and the rest of 制作 are
+   untouched. No visual polish — only structural stacking at narrow widths. */
+@media (max-width: 560px) {
+  .wizard-step {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .wizard-step label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+  }
+
+  .wizard-step input,
+  .wizard-step textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .wizard-step textarea {
+    min-height: 96px;
+  }
+
+  .wizard-step .module-block {
+    min-width: 0;
+    margin: 0;
+    padding: 10px 12px;
+  }
+
+  .wizard-step .module-block + .module-block {
+    margin-top: 12px;
+  }
+
+  .wizard-step .module-block > .button {
+    margin-top: 8px;
+  }
+
+  .wizard-step .lesson-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 10px 0 0;
+    padding: 0;
+  }
+
+  .wizard-step .lesson-list li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .wizard-step .lesson-list li .button {
+    align-self: flex-start;
+  }
+}
+
+/* ---- NL 大纲创建页（S-A / UI 暂停点 #A 评审修复，两轮）----
+   桌面与移动端统一：label 纵向堆叠、textarea 全宽（桌面 ≥120px / 移动端 ≥140px 高），
+   表单与完成摘要限宽 ~700px 平衡页面重心。
+   作用域挂在 .nl-syllabus-create，不影响学习端/课程库/wizard。 */
+.nl-syllabus-create form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 700px;
+}
+
+.nl-syllabus-create .summary-list,
+.nl-syllabus-create .error-panel {
+  max-width: 700px;
+}
+
+.nl-syllabus-create label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.nl-syllabus-create textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 120px;
+}
+
+@media (max-width: 560px) {
+  .nl-syllabus-create textarea {
+    min-height: 140px;
+  }
+}
+
+/* ---- 课程大纲页 · 草稿审阅（S-11）----
+   与 .nl-syllabus-create 同构的页面专属作用域：内容列限宽 ~700px，
+   label 纵向 + textarea 全宽为全断点基础样式（≤560px 时加高）。 */
+.syllabus-course form,
+.syllabus-course .error-panel,
+.syllabus-course dl,
+.syllabus-course ol {
+  max-width: 700px;
+}
+
+.syllabus-course form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.syllabus-course label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.syllabus-course textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 96px;
+}
+
+@media (max-width: 560px) {
+  .syllabus-course textarea {
+    min-height: 140px;
+  }
+}
+
+/* ---- 课程库行内操作链接（S-13）：行卡片复用 .course-list/.course-card-link，
+   仅补操作行间距；纯附加，不改既有规则。 ---- */
+.library-row-actions {
+  margin: 10px 0 0;
+}
+
+.library-row-actions a {
+  min-height: 44px;
+}
+
+
+/* ---- 版本学习页（S-B）---- 内容列限宽 ~760px；活动块间距。 */
+.version-learning form,
+.version-learning dl,
+.version-learning ol,
+.version-learning ul,
+.version-learning .error-panel {
+  max-width: 760px;
+}
+
+.version-learning-activity {
+  margin-top: 20px;
+  max-width: 760px;
+}
+
+.version-learning-activity p,
+.version-learning-activity h3,
+.version-learning-activity h4 {
+  max-width: 100%;
+}
+
+.version-learning label {
+  display: block;
+  margin: 6px 0;
+}
+
+/* ---- 版本学习页：步骤轨道（2026-09-22 design §4.1）---- */
+.version-learning-body {
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.version-learning-content {
+  min-width: 0;
+}
+
+.version-learning-rail {
+  position: sticky;
+  top: 16px;
+}
+
+.version-learning-rail ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.version-learning-rail li {
+  margin: 0;
+}
+
+.version-learning-rail button.rail-done {
+  all: unset;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border-radius: 6px;
+  color: var(--muted, #667);
+  font-size: 0.92rem;
+}
+
+.version-learning-rail button.rail-done:hover {
+  background: var(--hover-bg, #f0f1f5);
+  color: var(--text, inherit);
+}
+
+.version-learning-rail .rail-current {
+  display: block;
+  padding: 6px 8px;
+  border-left: 3px solid var(--accent, #345);
+  font-weight: 600;
+}
+
+.version-learning-rail .rail-locked {
+  display: block;
+  padding: 6px 8px;
+  color: var(--muted, #99a);
+}
+
+@media (max-width: 767.98px) {
+  .version-learning-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .version-learning-rail {
+    position: static;
+    overflow-x: auto;
+  }
+
+  .version-learning-rail ul {
+    flex-direction: row;
+    gap: 8px;
+    padding-bottom: 4px;
+  }
+
+  .version-learning-rail button.rail-done,
+  .version-learning-rail .rail-current,
+  .version-learning-rail .rail-locked {
+    white-space: nowrap;
+    padding: 4px 6px;
+  }
+}
+
+/* 已完成活动：折叠回看行 */
+.activity-done h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.activity-done .activity-review-toggle {
+  font-size: 0.85rem;
+  padding: 2px 10px;
+}
+
+/* ---- 课程地图画布编辑页 ----
+   模块/章节卡片化：模块为白底卡片，章节嵌在浅色内衬区里形成层级；
+   作用域挂在 .course-map-editor（与 .nl-syllabus-create / .syllabus-course 同构），
+   不影响学习端与其他制作页。 */
+.course-map-editor .map-module-list {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.course-map-editor .map-module {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 14px 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.course-map-editor .map-module > label,
+.course-map-editor .map-lesson-list li > label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 220px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.course-map-editor .map-module > label input,
+.course-map-editor .map-lesson-list li > label input {
+  flex: 1;
+  min-width: 0;
+  min-height: 36px;
+  padding: 4px 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+}
+
+.course-map-editor .map-module > label input:focus-visible,
+.course-map-editor .map-lesson-list li > label input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.course-map-editor .map-lesson-list {
+  list-style: none;
+  flex-basis: 100%;
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 12px;
+  background: #fbfcfe;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.course-map-editor .map-lesson-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 8px 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.course-map-editor .map-lesson-list:empty {
+  display: none;
+}
+
+.course-map-editor .editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 24px 0 0;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+}
+
+.course-map-editor .editor-actions a {
+  color: var(--primary);
+}
+
+/* H5：label 纵向堆叠、输入框全宽，行内按钮自然换行。 */
+@media (max-width: 767.98px) {
+  .course-map-editor .map-module > label,
+  .course-map-editor .map-lesson-list li > label {
+    flex-direction: column;
+    align-items: stretch;
+    flex-basis: 100%;
+    gap: 4px;
+  }
+
+  .course-map-editor .map-module > label input,
+  .course-map-editor .map-lesson-list li > label input {
+    min-height: 44px;
+  }
+}
+
+/* Workbench controls and result strip; existing flow behavior is unchanged. */
+.prompt-unified-page button,
+.prompt-unified-page input,
+.prompt-unified-page select,
+.prompt-unified-page textarea { font-family: inherit; }
+.prompt-unified-page :is(select,input:not([type="checkbox"]):not([type="radio"])) {
+  color: var(--text); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 8px; font-size: 13px; min-height: 36px; padding: 7px 10px;
+}
+.prompt-unified-page :is(select,input,textarea):focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.prompt-unified-page input[type="checkbox"] { accent-color: var(--primary); }
+.prompt-unified-page a:not(.button) { color: var(--primary); text-decoration: none; }
+.prompt-unified-page a:not(.button):hover { text-decoration: underline; }
+.workbench-library-panel { width: 248px; padding: 12px; border-color: var(--line); border-radius: 12px; }
+.workbench-library-tabs { display: flex; gap: 4px; padding: 3px; background: var(--bg); border-radius: 8px; }
+.workbench-library-tabs button { flex: 1; min-height: 32px; padding: 5px 8px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); font-size: 13px; cursor: pointer; }
+.workbench-library-tabs button[aria-pressed="true"] { background: white; color: var(--primary); font-weight: 600; box-shadow: 0 1px 4px #1f243014; }
+.workbench-library label { display: grid; gap: 6px; margin: 3px 0; color: var(--muted); }
+.workbench-library-list { display: grid; gap: 8px; }
+.workbench-library article { padding: 10px; border: 1px solid var(--line); border-radius: 9px; background: white; }
+.workbench-library article.selected-record { border-color: #a6bbf2; background: #f3f6ff; }
+.workbench-record-button { display: block; width: 100%; padding: 0; border: 0; background: transparent; color: var(--text); font-size: 13px; font-weight: 600; line-height: 1.6; cursor: pointer; }
+.workbench-record-button:hover { color: var(--primary); }
+.workbench-library article p { margin: 6px 0; line-height: 1.6; }
+.workbench-library article > .button { margin: 4px 4px 0 0; }
+.workbench-library button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.workbench-run-notices {
+  position: static; inset: auto; flex: none; display: flex; align-items: center; gap: 10px;
+  height: 32px; min-height: 32px; max-height: 32px; padding: 2px 8px;
+  overflow-x: auto; overflow-y: hidden; white-space: nowrap; scrollbar-width: none;
+  border: 1px solid var(--line); border-radius: 8px; background: white; pointer-events: auto;
+}
+.workbench-run-notices > * { flex: none; margin: 0; }
+.workbench-run-notices::-webkit-scrollbar { display: none; }
+.workbench-run-notices > .flow-phase { position: static; inset: auto; display: flex; align-items: center; gap: 8px; max-height: none; overflow: visible; font-size: 12px; order: 3; }
+.workbench-run-notices > .flow-preview-actions { order: -2; display: flex; gap: 6px; padding: 0; margin: 0; border: 0; }
+.workbench-run-notices > .workbench-publications { order: -3; flex-wrap: nowrap; background: transparent; }
+.workbench-run-notices .button { min-height: 24px; padding: 2px 7px; font-size: 12px; }
+.workbench-run-notices > .flow-evidence-drawer { margin: 0; border: 0; }
+.workbench-run-notices > .flow-evidence-drawer[open] { max-height: none; overflow: visible; }
+.workbench-run-notices > .flow-evidence-drawer[open] > .flow-evidence-scroll { position: fixed; top: 180px; right: 24px; z-index: 70; width: min(680px,calc(100vw - 48px)); max-height: calc(100dvh - 210px); padding: 16px; overflow: auto; white-space: normal; background: white; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 36px #1f24302b; }
+.workbench-run-notices > [role="alert"], .workbench-run-notices > .flow-failure { position: fixed; right: 24px; top: 160px; z-index: 60; width: min(600px,calc(100vw - 48px)); max-height: 160px; overflow: auto; white-space: normal; background: var(--error-bg); }
+.prompt-unified-page > h1 { line-height: 20px; font-size: 18px; }
+.workbench-viewing-bar { min-height: 16px; max-height: 18px; }
+.workbench-main .prompt-canvas-toolbar { min-height: 30px; max-height: 30px; overflow-y: hidden; scrollbar-width: none; }
+.workbench-main .prompt-canvas-toolbar::-webkit-scrollbar { display: none; }
+.workbench-main .prompt-canvas-toolbar button { font-family: inherit; }
+
+/* Course overview and learning layouts use the desktop space, not the 1024px shell cap. */
+.content:has(> .course-detail-page),
+.content:has(.activity-teaching-layout) { max-width: none; padding-inline: clamp(20px,3vw,48px); }
+.course-detail-page { width: 100%; max-width: 1560px; margin-inline: auto; }
+.course-detail-page > h1 { font-size: clamp(22px,2vw,28px); margin-top: 16px; }
+.course-detail-page > section { margin-top: 28px; }
+.course-detail-page .version-list { border-radius: 14px; box-shadow: 0 3px 12px #1f243006; }
+.course-detail-page .version-row { min-height: 64px; padding: 16px 20px; gap: 10px 18px; }
+.course-detail-page .version-title { color: var(--text); text-decoration: none; line-height: 1.5; }
+.course-detail-page a.version-title:hover { color: var(--primary); text-decoration: underline; }
+.course-detail-page .version-row:has(a.version-title):hover { background: #f8faff; }
+.course-detail-page .version-id { padding: 4px 8px; border-radius: 7px; background: var(--primary-soft); font-size: 13px; }
+@media (max-width:900px) {
+  .workbench-library-panel { width: min(300px,85%); }
+  .workbench-run-notices { height: 34px; min-height: 34px; max-height: 34px; }
+}
+@media (max-width:700px) {
+  .content:has(> .course-detail-page), .content:has(.activity-teaching-layout) { padding-inline: 14px; }
+  .course-detail-page .version-row { padding: 14px; gap: 8px 12px; }
+}

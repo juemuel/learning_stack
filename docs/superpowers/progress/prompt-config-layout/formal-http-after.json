@@ -1,0 +1,18 @@
+{
+  "/api/courses/cfa--level-1/versions": {
+    "status": 200,
+    "matchesBaseline": true
+  },
+  "/api/health": {
+    "status": 200,
+    "matchesBaseline": true
+  },
+  "/api/courses/cfa--level-1/versions/v1/details": {
+    "status": 200,
+    "matchesBaseline": true
+  },
+  "/api/courses/chinese-metaphysics/versions/v1/details": {
+    "status": 200,
+    "matchesBaseline": true
+  }
+}

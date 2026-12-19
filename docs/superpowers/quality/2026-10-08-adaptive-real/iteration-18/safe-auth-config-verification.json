@@ -1,0 +1,7 @@
+{
+  "source": "same loadDotEnvFile+aiGatewayConfigFromEnv read-only separate process; same original file, existing timeout process override; no network",
+  "apiKeyHeaderIsApiKey": false,
+  "apiKeyHeaderName": "omitted; gateway defaults to Authorization Bearer",
+  "timeoutMs": 360000,
+  "networkCalls": 0
+}

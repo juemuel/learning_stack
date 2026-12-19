@@ -1,0 +1,15 @@
+const fs=require('fs');let p='src/modules/adaptive/ai-adaptive-generator.ts';let s=fs.readFileSync(p,'utf8');s=s.replace('throw new Error("adaptive normalization diagnostic capture is required"); }\r\n','throw new Error("adaptive normalization diagnostic capture is required"); },\n    private readonly promptSource: PromptSource = staticPromptSource()\n');fs.writeFileSync(p,s);
+p='src/modules/syllabus/ai-learning-design-generator.ts';s=fs.readFileSync(p,'utf8').replace('    const operationId = randomUUID();','    const operationId = randomUUID();\n    const grounding = formatGroundingForPrompt(input.references,snapshot);');fs.writeFileSync(p,s);
+p='src/modules/prompts/prompt-examples.ts';s=fs.readFileSync(p,'utf8').replace('createPromptSnapshot, DEVELOPMENT_PROMPTS','createPromptSnapshot, ACCEPTED_PROMPTS, type PromptSnapshot').replace('examplePromptContext(nodeId:PromptNodeId)','examplePromptContext(nodeId:PromptNodeId, snapshot:PromptSnapshot=createPromptSnapshot(ACCEPTED_PROMPTS))').replaceAll('createPromptSnapshot(DEVELOPMENT_PROMPTS)','snapshot');fs.writeFileSync(p,s);
+p='src/modules/prompts/prompt-bundle.ts';s=fs.readFileSync(p,'utf8').replace('accepted as PromptBundle','Object.freeze({...accepted,texts:Object.freeze({...accepted.texts})}) as PromptBundle').replace('development as PromptBundle','Object.freeze({...development,texts:Object.freeze({...development.texts})}) as PromptBundle');fs.writeFileSync(p,s);
+p='src/modules/prompts/core-request-layouts.ts';s=fs.readFileSync(p,'utf8').replace('input.languageStyle ?? "简体中文"','input.languageStyle ?? promptText(snapshot,"shared.default-language.guidance")');fs.writeFileSync(p,s);for(const profile of ['accepted','development']){p='src/modules/prompts/defaults/'+profile+'.json';let j=JSON.parse(fs.readFileSync(p,'utf8'));j.texts['shared.default-language.guidance']='简体中文';fs.writeFileSync(p,JSON.stringify(j,null,2)+'\n');}
+p='src/modules/prompts/prompt-catalog.ts';s=fs.readFileSync(p,'utf8');s='import type { PromptSnapshot } from "./prompt-bundle.js";\n'+s;s=s.replace('promptNodes():','promptNodes(snapshot?:PromptSnapshot):').replace('examplePromptContext(id)','examplePromptContext(id,snapshot)');s=s.replace('key.startsWith("shared.")?[...PROMPT_NODE_IDS]:PROMPT_NODE_IDS.filter(id=>key.startsWith(id+"."))','partNodes(key)');s+=`\nfunction partNodes(key:string):PromptNodeId[]{
+ if(key.startsWith("shared.payload."))return ["version-content","activity-draft","activity-editor"];
+ if(key.startsWith("shared.reference-"))return ["course-contract","learning-design","course-outline"];
+ if(key.startsWith("shared.contract-retry"))return ["course-contract"];
+ if(key.startsWith("shared.default-language"))return ["answer-judge"];
+ if(key.startsWith("shared.teaching-style"))return ["activity-draft","activity-editor","activity-assessment"];
+ if(key.startsWith("shared.final-checklist")||key.startsWith("shared.symbolic-"))return ["activity-draft","activity-editor"];
+ if(key.startsWith("shared.evidence"))return ["activity-draft"];
+ return PROMPT_NODE_IDS.filter(id=>key.startsWith(id+"."));
+}\n`;fs.writeFileSync(p,s);

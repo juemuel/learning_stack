@@ -1,0 +1,2 @@
+
+最终逐项检查 assumptions 与 evidence 的 source 是两组不同枚举，不互相复制：project-default 仅是 assumptions 可用值，绝不能出现在 evidence.source。evidence 只能写 seed、reference、legacy-data、ai-inferred；没有输入资料明确支持的教学判断应标 ai-inferred，不把通用教学原则冒称用户依据或已有项目默认。保留来源说明与真实依据，不为满足枚举伪造来源。

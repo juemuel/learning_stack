@@ -1,0 +1,341 @@
+{
+  "flowId": "flow-ff13af35-8add-435a-b8a7-4e3fe63fc03a",
+  "stepId": "flow-ff13af35-8add-435a-b8a7-4e3fe63fc03a-step-018",
+  "record": {
+    "stepId": "flow-ff13af35-8add-435a-b8a7-4e3fe63fc03a-step-018",
+    "templateStepId": "decode:activity-editor",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:activity-editor",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T18:43:28.322Z",
+    "finishedAt": "2026-10-11T18:43:28.329Z",
+    "durationMilliseconds": 7,
+    "callStarted": null,
+    "inputHash": "bebed294a0f043d9500f7db5a93bd654f6897b7ce7c01b8b27c5de334ace1d0f",
+    "outputHash": "aab9333deb96086384b8d150d4decc2ef7636c06b94160b626a11fe1ea32a493",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\n  \"activity\": {\n    \"id\": \"slot0\",\n    \"title\": \"计算器基础与现值终值概念\",\n    \"kind\": \"lesson\",\n    \"purpose\": \"学会使用计算器，掌握现值与终值的含义、单位及双向一期代入方法。\",\n    \"contentBlocks\": [\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot0-b01\",\n        \"level\": 1,\n        \"text\": \"概念讲解\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot0-b02\",\n        \"paragraphs\": [\n          \"在这个虚构教学场景中，小明想买一部价格1000元的手机，但他需要等一年。银行的一年期存款利率是5%。小明想知道：如果他现在存钱，一年后能买手机吗？或者他现在需要存多少钱，一年后才够1000元？\",\n          \"为了回答这些问题，我们需要先了解两个概念：现值（Present Value, PV）和终值（Future Value, FV）。现值是未来的钱在现在的价值，终值是现在的钱在未来的价值。它们的单位都是元。利率（r）是一定时期内利息与本金的比率，用小数表示。\",\n          \"在计算之前，我们先熟悉一下手机普通计算器的基本操作。确保计算器处于普通模式，没有开启科学计算器模式。我们可以先做一次简单的加法：输入1000，按加号，输入50，按等号，屏幕显示1050。这就是我们要用到的基本操作。\"\n        ]\n      },\n      {\n        \"type\": \"list\",\n        \"blockId\": \"slot0-b03\",\n        \"ordered\": true,\n        \"items\": [\n          \"打开手机计算器，确保是普通模式，不要开启科学计算器模式。\",\n          \"输入数字：直接按数字键，比如1000。如果按错，可以按C或AC键清除。\",\n          \"选择运算：按加号、减号、乘号或除号。\",\n          \"输入第二个数字：比如50。\",\n          \"按等号键，得到结果。\",\n          \"百分比键的使用：如果计算器有百分比键，可以输入数字后按%；但更保险的方法是直接输入小数，例如5%输入0.05。\"\n        ]\n      },\n      {\n        \"type\": \"table\",\n        \"blockId\": \"slot0-b04\",\n        \"headers\": [\"符号\", \"含义\", \"本例值\", \"单位\"],\n        \"rows\": [\n          [\"PV\", \"现值：未来的钱在现在的价值\", \"1000\", \"元\"],\n          [\"FV\", \"终值：现在的钱在未来的价值\", \"1050\", \"元\"],\n          [\"r\", \"年利率：利息与本金的比率\", \"0.05\", \"无单位，用小数表示\"],\n          [\"(1+r)\", \"每期增长因子\", \"1.05\", \"无单位\"]\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot0-b05\",\n        \"level\": 1,\n        \"text\": \"示例\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot0-b06\",\n        \"paragraphs\": [\n          \"现在我们来帮小明计算。先看第一个问题：现在存1000元，一年后能拿到多少钱？这就是求终值FV。公式为 FV = PV × (1 + r)。这里 PV=1000元，r=5%=0.05，所以 (1+r)=1.05。打开计算器，依次输入：1000 × 1.05 =，屏幕显示1050。所以一年后能拿到1050元，足够买手机。\",\n          \"第二个问题：如果一年后想得到1000元，现在需要存多少钱？这就是求现值PV。公式为 PV = FV ÷ (1 + r)。这里 FV=1000元，r=0.05。用计算器：1000 ÷ 1.05 =，屏幕显示约952.38（四舍五入保留两位小数）。所以现在需要存约952.38元。\",\n          \"注意：在正利率下，现值总是小于终值，因为今天的钱比明天的钱更值钱。但这个结论仅限于利率为正的情况，如果利率为0或负，结论会不同。本课我们只演示正利率的情形。\"\n        ]\n      },\n      {\n        \"type\": \"formula\",\n        \"blockId\": \"slot0-b07\",\n        \"latex\": \"FV = PV \\\\times (1 + r)\"\n      },\n      {\n        \"type\": \"formula\",\n        \"blockId\": \"slot0-b08\",\n        \"latex\": \"PV = \\\\frac{FV}{1 + r}\"\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot0-b09\",\n        \"level\": 1,\n        \"text\": \"小实验\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot0-b10\",\n        \"paragraphs\": [\n          \"现在我们做一个小实验，看看利率变化对结果的影响。我们固定其他条件，只改变利率。\",\n          \"原条件（正向）：现值PV=1000元，利率r=5%，一年后终值FV=1050元。\",\n          \"原条件（反向）：终值FV=1000元，利率r=5%，一年前现值PV≈952.38元。\",\n          \"改变：利率r从5%提高到10%，即r=0.10。\",\n          \"正向计算：仍然假设现在存1000元，用计算器：1000 × (1+0.10) = 1000 × 1.1 = 1100元。终值从1050元增加到1100元，变大了。\",\n          \"反向计算：仍然假设一年后想得到1000元，用计算器：1000 ÷ (1+0.10) = 1000 ÷ 1.1 ≈ 909.09元。现值从952.38元减少到909.09元，变小了。\",\n          \"观察：在现值固定的情况下，利率越高，终值越大；在终值固定的情况下，利率越高，现值越小。也就是说，利率上升会使钱在未来的价值更高，但使未来钱在现在的价值更低。\",\n          \"对照：我们只改变了利率这一个条件，其他如本金、时间都没有变。所以这些变化完全是由利率变化引起的。\",\n          \"注意：这个实验再次说明了正利率下现值与终值的关系。如果利率为0，则终值等于现值，现值等于终值，没有变化。\"\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot0-b11\",\n        \"level\": 1,\n        \"text\": \"小结\"\n      },\n      {\n        \"type\": \"summary\",\n        \"blockId\": \"slot0-b12\",\n        \"points\": [\n          \"手机计算器基本操作：数字输入、加减乘除、等号键，注意在普通模式下进行简单计算。按错可清除。\",\n          \"现值（PV）是未来的钱在现在的价值，终值（FV）是现在的钱在未来的价值，单位都是元。利率（r）用小数表示。\",\n          \"双向一期代入：已知现值求终值用乘法 FV = PV × (1 + r)；已知终值求现值用除法 PV = FV ÷ (1 + r)。计算时注意百分比转小数。\",\n          \"通过小实验我们看到：在正利率下，利率越高，同样的现值产生的终值越大，同样的终值所需的现值越小。但要注意，这个结论只适用于利率为正的情况。\",\n          \"本课我们只演示了一年期和正利率的情形，更复杂的计算将在后续课程中学习。\"\n        ]\n      }\n    ],\n    \"questionBindings\": [\n      {\n        \"bindingId\": \"slot0-b1\",\n        \"questionId\": \"slot0-q1\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 0\n      },\n      {\n        \"bindingId\": \"slot0-b2\",\n        \"questionId\": \"slot0-q2\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 1\n      },\n      {\n        \"bindingId\": \"slot0-b3\",\n        \"questionId\": \"slot0-q3\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 2\n      },\n      {\n        \"bindingId\": \"slot0-b4\",\n        \"questionId\": \"slot0-q4\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 3\n      }\n    ],\n    \"completionRule\": {\n      \"type\": \"required-questions-correct\"\n    }\n  },\n  \"questions\": [\n    {\n      \"id\": \"slot0-q1\",\n      \"prompt\": \"小明在计算器上输入500，按加号，再输入30，按等号，屏幕上显示什么？\",\n      \"type\": \"single-choice\",\n      \"feedback\": {\n        \"correct\": \"正确，加法运算的结果是530。\",\n        \"incorrect\": \"请检查计算器的加法操作，按等号前确保输入了正确的数字和运算符。\"\n      },\n      \"knowledgePointIds\": [\"计算器基本操作\"],\n      \"reviewable\": true,\n      \"choices\": [\n        {\n          \"id\": \"a\",\n          \"text\": \"530\"\n        },\n        {\n          \"id\": \"b\",\n          \"text\": \"500\"\n        },\n        {\n          \"id\": \"c\",\n          \"text\": \"30\"\n        },\n        {\n          \"id\": \"d\",\n          \"text\": \"503\"\n        }\n      ],\n      \"correctChoiceId\": \"a\"\n    },\n    {\n      \"id\": \"slot0-q2\",\n      \"prompt\": \"关于现值，以下说法正确的是：\",\n      \"type\": \"single-choice\",\n      \"feedback\": {\n        \"correct\": \"正确，现值反映了未来现金流在今天的价值。\",\n        \"incorrect\": \"请回顾现值的定义，它考虑了时间价值和利率。\"\n      },\n      \"knowledgePointIds\": [\"现值与终值含义及单位\"],\n      \"reviewable\": true,\n      \"choices\": [\n        {\n          \"id\": \"a\",\n          \"text\": \"现值是未来的钱在现在的价值\"\n        },\n        {\n          \"id\": \"b\",\n          \"text\": \"现值就是现在的钱，不考虑时间\"\n        },\n        {\n          \"id\": \"c\",\n          \"text\": \"现值总是大于终值\"\n        },\n        {\n          \"id\": \"d\",\n          \"text\": \"现值计算不需要利率\"\n        }\n      ],\n      \"correctChoiceId\": \"a\"\n    },\n    {\n      \"id\": \"slot0-q3\",\n      \"prompt\": \"小华现在存入2000元，年利率4%，一年后能拿到多少钱？\",\n      \"type\": \"single-choice\",\n      \"feedback\": {\n        \"correct\": \"正确，终值等于现值乘以(1+利率)。\",\n        \"incorrect\": \"请检查计算，终值是现值加上利息。\"\n      },\n      \"knowledgePointIds\": [\"双向一期代入\"],\n      \"reviewable\": true,\n      \"choices\": [\n        {\n          \"id\": \"a\",\n          \"text\": \"2080元\"\n        },\n        {\n          \"id\": \"b\",\n          \"text\": \"2000元\"\n        },\n        {\n          \"id\": \"c\",\n          \"text\": \"2040元\"\n        },\n        {\n          \"id\": \"d\",\n          \"text\": \"2100元\"\n        }\n      ],\n      \"correctChoiceId\": \"a\"\n    },\n    {\n      \"id\": \"slot0-q4\",\n      \"prompt\": \"小红想一年后买一台1500元的平板电脑，年利率3%，她现在需要存多少钱？\",\n      \"type\": \"single-choice\",\n      \"feedback\": {\n        \"correct\": \"正确，现值等于终值除以(1+利率)。\",\n        \"incorrect\": \"请用现值公式计算，注意除法运算。\"\n      },\n      \"knowledgePointIds\": [\"双向一期代入\"],\n      \"reviewable\": true,\n      \"choices\": [\n        {\n          \"id\": \"a\",\n          \"text\": \"1456.31元\"\n        },\n        {\n          \"id\": \"b\",\n          \"text\": \"1500元\"\n        },\n        {\n          \"id\": \"c\",\n          \"text\": \"1450元\"\n        },\n        {\n          \"id\": \"d\",\n          \"text\": \"1545元\"\n        }\n      ],\n      \"correctChoiceId\": \"a\"\n    }\n  ],\n  \"coveredGoals\": [\n    \"计算器基本操作\",\n    \"现值与终值含义及单位\",\n    \"双向一期代入\"\n  ],\n  \"teachingSummary\": \"本节课我们围绕小明买手机的虚构场景，学习了手机计算器的基本操作，掌握了现值与终值的含义、单位，以及双向一期代入的计算方法。通过正向和反向的示例，我们学会了用乘法求终值、用除法求现值。小实验展示了利率变化对终值和现值的影响：在正利率下，利率越高，终值越大，现值越小。我们强调了这些结论仅适用于正利率和一期的情况。最后通过四道独立练习题，巩固了操作、概念和计算能力。\"\n}"
+  },
+  "output": {
+    "activity": {
+      "id": "slot0",
+      "title": "计算器基础与现值终值概念",
+      "kind": "lesson",
+      "purpose": "学会使用计算器，掌握现值与终值的含义、单位及双向一期代入方法。",
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "blockId": "slot0-b01",
+          "level": 1,
+          "text": "概念讲解"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot0-b02",
+          "paragraphs": [
+            "在这个虚构教学场景中，小明想买一部价格1000元的手机，但他需要等一年。银行的一年期存款利率是5%。小明想知道：如果他现在存钱，一年后能买手机吗？或者他现在需要存多少钱，一年后才够1000元？",
+            "为了回答这些问题，我们需要先了解两个概念：现值（Present Value, PV）和终值（Future Value, FV）。现值是未来的钱在现在的价值，终值是现在的钱在未来的价值。它们的单位都是元。利率（r）是一定时期内利息与本金的比率，用小数表示。",
+            "在计算之前，我们先熟悉一下手机普通计算器的基本操作。确保计算器处于普通模式，没有开启科学计算器模式。我们可以先做一次简单的加法：输入1000，按加号，输入50，按等号，屏幕显示1050。这就是我们要用到的基本操作。"
+          ]
+        },
+        {
+          "type": "list",
+          "blockId": "slot0-b03",
+          "ordered": true,
+          "items": [
+            "打开手机计算器，确保是普通模式，不要开启科学计算器模式。",
+            "输入数字：直接按数字键，比如1000。如果按错，可以按C或AC键清除。",
+            "选择运算：按加号、减号、乘号或除号。",
+            "输入第二个数字：比如50。",
+            "按等号键，得到结果。",
+            "百分比键的使用：如果计算器有百分比键，可以输入数字后按%；但更保险的方法是直接输入小数，例如5%输入0.05。"
+          ]
+        },
+        {
+          "type": "table",
+          "blockId": "slot0-b04",
+          "headers": [
+            "符号",
+            "含义",
+            "本例值",
+            "单位"
+          ],
+          "rows": [
+            [
+              "PV",
+              "现值：未来的钱在现在的价值",
+              "1000",
+              "元"
+            ],
+            [
+              "FV",
+              "终值：现在的钱在未来的价值",
+              "1050",
+              "元"
+            ],
+            [
+              "r",
+              "年利率：利息与本金的比率",
+              "0.05",
+              "无单位，用小数表示"
+            ],
+            [
+              "(1+r)",
+              "每期增长因子",
+              "1.05",
+              "无单位"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot0-b05",
+          "level": 1,
+          "text": "示例"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot0-b06",
+          "paragraphs": [
+            "现在我们来帮小明计算。先看第一个问题：现在存1000元，一年后能拿到多少钱？这就是求终值FV。公式为 FV = PV × (1 + r)。这里 PV=1000元，r=5%=0.05，所以 (1+r)=1.05。打开计算器，依次输入：1000 × 1.05 =，屏幕显示1050。所以一年后能拿到1050元，足够买手机。",
+            "第二个问题：如果一年后想得到1000元，现在需要存多少钱？这就是求现值PV。公式为 PV = FV ÷ (1 + r)。这里 FV=1000元，r=0.05。用计算器：1000 ÷ 1.05 =，屏幕显示约952.38（四舍五入保留两位小数）。所以现在需要存约952.38元。",
+            "注意：在正利率下，现值总是小于终值，因为今天的钱比明天的钱更值钱。但这个结论仅限于利率为正的情况，如果利率为0或负，结论会不同。本课我们只演示正利率的情形。"
+          ]
+        },
+        {
+          "type": "formula",
+          "blockId": "slot0-b07",
+          "latex": "FV = PV \\times (1 + r)"
+        },
+        {
+          "type": "formula",
+          "blockId": "slot0-b08",
+          "latex": "PV = \\frac{FV}{1 + r}"
+        },
+        {
+          "type": "heading",
+          "blockId": "slot0-b09",
+          "level": 1,
+          "text": "小实验"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot0-b10",
+          "paragraphs": [
+            "现在我们做一个小实验，看看利率变化对结果的影响。我们固定其他条件，只改变利率。",
+            "原条件（正向）：现值PV=1000元，利率r=5%，一年后终值FV=1050元。",
+            "原条件（反向）：终值FV=1000元，利率r=5%，一年前现值PV≈952.38元。",
+            "改变：利率r从5%提高到10%，即r=0.10。",
+            "正向计算：仍然假设现在存1000元，用计算器：1000 × (1+0.10) = 1000 × 1.1 = 1100元。终值从1050元增加到1100元，变大了。",
+            "反向计算：仍然假设一年后想得到1000元，用计算器：1000 ÷ (1+0.10) = 1000 ÷ 1.1 ≈ 909.09元。现值从952.38元减少到909.09元，变小了。",
+            "观察：在现值固定的情况下，利率越高，终值越大；在终值固定的情况下，利率越高，现值越小。也就是说，利率上升会使钱在未来的价值更高，但使未来钱在现在的价值更低。",
+            "对照：我们只改变了利率这一个条件，其他如本金、时间都没有变。所以这些变化完全是由利率变化引起的。",
+            "注意：这个实验再次说明了正利率下现值与终值的关系。如果利率为0，则终值等于现值，现值等于终值，没有变化。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot0-b11",
+          "level": 1,
+          "text": "小结"
+        },
+        {
+          "type": "summary",
+          "blockId": "slot0-b12",
+          "points": [
+            "手机计算器基本操作：数字输入、加减乘除、等号键，注意在普通模式下进行简单计算。按错可清除。",
+            "现值（PV）是未来的钱在现在的价值，终值（FV）是现在的钱在未来的价值，单位都是元。利率（r）用小数表示。",
+            "双向一期代入：已知现值求终值用乘法 FV = PV × (1 + r)；已知终值求现值用除法 PV = FV ÷ (1 + r)。计算时注意百分比转小数。",
+            "通过小实验我们看到：在正利率下，利率越高，同样的现值产生的终值越大，同样的终值所需的现值越小。但要注意，这个结论只适用于利率为正的情况。",
+            "本课我们只演示了一年期和正利率的情形，更复杂的计算将在后续课程中学习。"
+          ]
+        }
+      ],
+      "questionBindings": [
+        {
+          "bindingId": "slot0-b1",
+          "questionId": "slot0-q1",
+          "placement": "activity-end",
+          "required": true,
+          "order": 0
+        },
+        {
+          "bindingId": "slot0-b2",
+          "questionId": "slot0-q2",
+          "placement": "activity-end",
+          "required": true,
+          "order": 1
+        },
+        {
+          "bindingId": "slot0-b3",
+          "questionId": "slot0-q3",
+          "placement": "activity-end",
+          "required": true,
+          "order": 2
+        },
+        {
+          "bindingId": "slot0-b4",
+          "questionId": "slot0-q4",
+          "placement": "activity-end",
+          "required": true,
+          "order": 3
+        }
+      ],
+      "completionRule": {
+        "type": "required-questions-correct"
+      }
+    },
+    "questions": [
+      {
+        "id": "slot0-q1",
+        "prompt": "小明在计算器上输入500，按加号，再输入30，按等号，屏幕上显示什么？",
+        "type": "single-choice",
+        "feedback": {
+          "correct": "正确，加法运算的结果是530。",
+          "incorrect": "请检查计算器的加法操作，按等号前确保输入了正确的数字和运算符。"
+        },
+        "knowledgePointIds": [
+          "计算器基本操作"
+        ],
+        "reviewable": true,
+        "choices": [
+          {
+            "id": "a",
+            "text": "530"
+          },
+          {
+            "id": "b",
+            "text": "500"
+          },
+          {
+            "id": "c",
+            "text": "30"
+          },
+          {
+            "id": "d",
+            "text": "503"
+          }
+        ],
+        "correctChoiceId": "a"
+      },
+      {
+        "id": "slot0-q2",
+        "prompt": "关于现值，以下说法正确的是：",
+        "type": "single-choice",
+        "feedback": {
+          "correct": "正确，现值反映了未来现金流在今天的价值。",
+          "incorrect": "请回顾现值的定义，它考虑了时间价值和利率。"
+        },
+        "knowledgePointIds": [
+          "现值与终值含义及单位"
+        ],
+        "reviewable": true,
+        "choices": [
+          {
+            "id": "a",
+            "text": "现值是未来的钱在现在的价值"
+          },
+          {
+            "id": "b",
+            "text": "现值就是现在的钱，不考虑时间"
+          },
+          {
+            "id": "c",
+            "text": "现值总是大于终值"
+          },
+          {
+            "id": "d",
+            "text": "现值计算不需要利率"
+          }
+        ],
+        "correctChoiceId": "a"
+      },
+      {
+        "id": "slot0-q3",
+        "prompt": "小华现在存入2000元，年利率4%，一年后能拿到多少钱？",
+        "type": "single-choice",
+        "feedback": {
+          "correct": "正确，终值等于现值乘以(1+利率)。",
+          "incorrect": "请检查计算，终值是现值加上利息。"
+        },
+        "knowledgePointIds": [
+          "双向一期代入"
+        ],
+        "reviewable": true,
+        "choices": [
+          {
+            "id": "a",
+            "text": "2080元"
+          },
+          {
+            "id": "b",
+            "text": "2000元"
+          },
+          {
+            "id": "c",
+            "text": "2040元"
+          },
+          {
+            "id": "d",
+            "text": "2100元"
+          }
+        ],
+        "correctChoiceId": "a"
+      },
+      {
+        "id": "slot0-q4",
+        "prompt": "小红想一年后买一台1500元的平板电脑，年利率3%，她现在需要存多少钱？",
+        "type": "single-choice",
+        "feedback": {
+          "correct": "正确，现值等于终值除以(1+利率)。",
+          "incorrect": "请用现值公式计算，注意除法运算。"
+        },
+        "knowledgePointIds": [
+          "双向一期代入"
+        ],
+        "reviewable": true,
+        "choices": [
+          {
+            "id": "a",
+            "text": "1456.31元"
+          },
+          {
+            "id": "b",
+            "text": "1500元"
+          },
+          {
+            "id": "c",
+            "text": "1450元"
+          },
+          {
+            "id": "d",
+            "text": "1545元"
+          }
+        ],
+        "correctChoiceId": "a"
+      }
+    ],
+    "coveredGoals": [
+      "计算器基本操作",
+      "现值与终值含义及单位",
+      "双向一期代入"
+    ],
+    "teachingSummary": "本节课我们围绕小明买手机的虚构场景，学习了手机计算器的基本操作，掌握了现值与终值的含义、单位，以及双向一期代入的计算方法。通过正向和反向的示例，我们学会了用乘法求终值、用除法求现值。小实验展示了利率变化对终值和现值的影响：在正利率下，利率越高，终值越大，现值越小。我们强调了这些结论仅适用于正利率和一期的情况。最后通过四道独立练习题，巩固了操作、概念和计算能力。"
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "bebed294a0f043d9500f7db5a93bd654f6897b7ce7c01b8b27c5de334ace1d0f",
+  "outputHash": "aab9333deb96086384b8d150d4decc2ef7636c06b94160b626a11fe1ea32a493",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

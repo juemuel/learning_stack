@@ -1,0 +1,438 @@
+ .../src/modules/prompts/prompt-flow-input.ts       | 61 +++++++++++++++++-----
+ .../src/modules/prompts/prompt-flow-service.ts     | 21 +++++++-
+ .../src/modules/prompts/prompt-flow-store.ts       | 12 ++++-
+ .../syllabus/ai-learning-design-generator.ts       | 48 +++++++++--------
+ .../src/shared/prompt-flow-contracts.ts            |  2 +-
+ 5 files changed, 107 insertions(+), 37 deletions(-)
+diff --git a/apps/learning-studio/src/modules/prompts/prompt-flow-input.ts b/apps/learning-studio/src/modules/prompts/prompt-flow-input.ts
+index e2ff315e..cb2cd4d2 100644
+--- a/apps/learning-studio/src/modules/prompts/prompt-flow-input.ts
++++ b/apps/learning-studio/src/modules/prompts/prompt-flow-input.ts
+@@ -22,46 +22,83 @@ export function flowExample(nodeId:FlowPreviewInput["startNodeId"],snapshot:Prom
+  if(nodeId==="activity-editor"||nodeId==="activity-assessment"){const ctx=flowExample("activity-draft",snapshot);if(nodeId==="activity-assessment"){ctx.learningDesign.courseMode="traditional-symbolic-learning";ctx.learningDesign.competencyGoal="能解释分类编码关系";ctx.learningDesign.competencyVerbs=["解释"];ctx.blueprint.learningGoal=ctx.learningDesign.competencyGoal;ctx.slot.goal=ctx.blueprint.learningGoal;ctx.slot.requiredCoverage=[ctx.slot.goal];ctx.plan.requiredCoverage=[ctx.slot.goal];}
+   const example:any=examplePromptContext("activity-editor",snapshot);const draft=example.draft;draft.activity.id=ctx.slot.slotId;draft.coveredGoals=ctx.slot.requiredCoverage;draft.activity.contentBlocks[0].paragraphs.push(...ctx.slot.requiredSections);
+   return {originalRequest:compilePromptRequest("activity-draft",ctx,snapshot),...(nodeId==="activity-editor"?{draft}:{edited:draft})};
+  }
+  const context:any=structuredClone(examplePromptContext(nodeId,snapshot));
+  if(nodeId==="course-contract"){context.courseId="flow-example";context.seed.source="user";}
+  if(context.identity){context.identity.courseId="flow-example";context.identity.syllabusRevisionId="syl-flowexample";context.contractRevisionId="ctr-flowexample";}
+  if(context.plan){context.runId="run-0000000000000001";context.plan.planId="plan-0000000000000001";context.plan.identity=structuredClone(context.identity);}
+  return context;
+ }
+-export function checkFlowActivityContext(context:any,path="startContext",continuationMode:FlowPreviewInput["continuationMode"]="first-slot-only"):void {
+- check(runIdentitySchema,context.identity,path+".identity");check(contractRevisionIdSchema,context.contractRevisionId,path+".contractRevisionId");
+- if(context.identity.blueprintId!==context.blueprint.id)invalid(path+".identity.blueprintId: must equal blueprint.id");
+- if(!isDeepStrictEqual(context.learningDesign,context.teachingNorms.learningDesign))invalid(path+".learningDesign: must equal teachingNorms.learningDesign");
+- if(context.plan){check(versionTeachingPlanSchema,context.plan,path+".plan");check(runIdSchema,context.runId,path+".runId");
+-  if(!isDeepStrictEqual(context.plan.identity,context.identity))invalid(path+".plan.identity: must equal context.identity");
+-  if(!isDeepStrictEqual(context.slot,context.plan.slots.find((s:any)=>s.slotId===context.slot.slotId)))invalid(path+".slot: must equal the actual complete plan slot");
+-  const gate=validatePlan(context,{slots:context.plan.slots,requiredCoverage:context.plan.requiredCoverage});if(!gate.ok)invalid(path+".plan: "+gate.issues.join("; "));
+-  if(context.evidenceState!=="unknown"||context.evidence.length!==0)invalid(path+".evidenceState/evidence: first release requires unknown and empty evidence");
+-  if(context.slot.order>0&&context.slot.dependsOn.length>0&&continuationMode!=="independent-seed")invalid(path+".slot: dependent later slot requires independent-seed");
++interface DesignBindingContext {
++ learningDesign: unknown;
++ teachingNorms: { learningDesign: unknown };
++}
++function checkFlowDesignBinding(context: DesignBindingContext, path: string): void {
++ if (!isDeepStrictEqual(context.learningDesign, context.teachingNorms.learningDesign)) {
++  invalid(path + ".learningDesign: must equal teachingNorms.learningDesign");
++ }
++}
++export function checkFlowActivityContext(
++ context: any,
++ path = "startContext",
++ continuationMode: FlowPreviewInput["continuationMode"] = "first-slot-only"
++): void {
++ check(runIdentitySchema, context.identity, path + ".identity");
++ check(contractRevisionIdSchema, context.contractRevisionId, path + ".contractRevisionId");
++ if (context.identity.blueprintId !== context.blueprint.id) {
++  invalid(path + ".identity.blueprintId: must equal blueprint.id");
++ }
++ checkFlowDesignBinding(context, path);
++ if (!context.plan) return;
++
++ check(versionTeachingPlanSchema, context.plan, path + ".plan");
++ check(runIdSchema, context.runId, path + ".runId");
++ if (!isDeepStrictEqual(context.plan.identity, context.identity)) {
++  invalid(path + ".plan.identity: must equal context.identity");
++ }
++ const planSlot = context.plan.slots.find((slot: { slotId: string }) => slot.slotId === context.slot.slotId);
++ if (!isDeepStrictEqual(context.slot, planSlot)) {
++  invalid(path + ".slot: must equal the actual complete plan slot");
++ }
++ const gate = validatePlan(context, {
++  slots: context.plan.slots,
++  requiredCoverage: context.plan.requiredCoverage
++ });
++ if (!gate.ok) invalid(path + ".plan: " + gate.issues.join("; "));
++ if (context.evidenceState !== "unknown" || context.evidence.length !== 0) {
++  invalid(path + ".evidenceState/evidence: first release requires unknown and empty evidence");
++ }
++ if (context.slot.order > 0 && context.slot.dependsOn.length > 0 && continuationMode !== "independent-seed") {
++  invalid(path + ".slot: dependent later slot requires independent-seed");
+  }
+ }
+ export function prepareFlow(value:FlowPreviewInput):PreparedFlow {
+  const copied=structuredClone(value);const parsed=flowPreviewInputSchema.safeParse(copied);if(!parsed.success)invalid(parsed.error.issues.map(i=>i.path.join(".")+": "+i.message).join("; "));
+  const input=copied;const starts=FLOW_ALLOWED_STARTS[input.flowKind];if(!starts.includes(input.startNodeId))invalid("startNodeId: not a permitted start for flowKind");
+  if(input.contextSource==="custom"&&!Object.hasOwn(input,"startContext"))invalid("startContext: required for custom");
+  if(input.contextSource==="example"&&Object.hasOwn(input,"startContext"))invalid("startContext: example cannot include custom context");
+  let prompt:PromptSnapshot;try{prompt=createPromptSnapshot(input.promptBundle);}catch(e){invalid("promptBundle: "+(e as Error).message);}
+  input.transferBundle=validateFlowTransferBundle(input.transferBundle);
+  const context:any=input.contextSource==="example"?flowExample(input.startNodeId,prompt):structuredClone(input.startContext);
+  try{validateCustomPromptContext(input.startNodeId,context);}catch(e){invalid((e as Error).message);}
+  if(context.originalRequest)check(z.object({system:z.string().min(1),user:z.string().min(1),providerThinking:z.boolean().optional()}).strict(),context.originalRequest,"startContext.originalRequest");
+  if(input.startNodeId==="activity-assessment")check(z.object({activity:activitySchema,questions:z.array(questionSchema).max(500),coveredGoals:z.array(z.string().min(1)),teachingSummary:z.string().trim().min(1).max(20000)}).strict(),context.edited,"startContext.edited");
+  if(input.startNodeId==="course-outline"&&context.approvedContract&&context.contract&&!isDeepStrictEqual(context.approvedContract,context.contract))invalid("startContext.contract: conflicts with approvedContract");
+- const activity=context.originalRequest?JSON.parse(context.originalRequest.user):context;
+- if(activity.identity)checkFlowActivityContext(activity,context.originalRequest?"startContext.originalRequest.user":"startContext",input.continuationMode);
++ const activity = context.originalRequest ? JSON.parse(context.originalRequest.user) : context;
++ const contextPath = context.originalRequest ? "startContext.originalRequest.user" : "startContext";
++ if (activity.identity) {
++  checkFlowActivityContext(activity, contextPath, input.continuationMode);
++ } else if (activity.learningDesign !== undefined && activity.teachingNorms?.learningDesign !== undefined) {
++  // Compat VersionGenerationContext carries no adaptive identity.
++  checkFlowDesignBinding(activity, contextPath);
++ }
+  if(input.startNodeId==="activity-assessment"&&!needsAssessmentReview(context.originalRequest))invalid("startContext.originalRequest: assessment condition is false");
+  const history:FlowSeedHistory={previousSummaries:structuredClone(activity.previousSummaries??[]),history:structuredClone(activity.history??[])};
+  if(input.seedHistory){if(activity.previousSummaries!==undefined&&!isDeepStrictEqual(history.previousSummaries,input.seedHistory.previousSummaries))invalid("seedHistory.previousSummaries: conflicts with startContext");if(activity.history!==undefined&&!isDeepStrictEqual(history.history,input.seedHistory.history))invalid("seedHistory.history: conflicts with startContext");Object.assign(history,structuredClone(input.seedHistory));}
+  check(flowSeedHistorySchema,history,"seedHistory");
+  const versionSelector=(input.transferBundle.steps["version-select"].safeOps[0] as any).selector;
+  const slotSelector=(input.transferBundle.steps["slot-select"].safeOps[0] as any).selector;
+  const source=input.contextSource==="example"?"example-seed":"custom-seed";
+  const selections:FlowSelections={version:{requested:versionSelector,id:null,index:null,total:null,source},slot:{requested:slotSelector,id:null,index:null,total:null,source},continuationMode:input.continuationMode};
+  if(activity.blueprint){const selected=selectFlowItem([activity.blueprint],versionSelector);selections.version={...selections.version,id:selected.item.id,index:selected.index,total:1};}
+  if(activity.plan){const selected=selectFlowItem(activity.plan.slots,slotSelector);if(!isDeepStrictEqual(selected.item,activity.slot))invalid("startContext.slot: does not equal configured selected slot");selections.slot={...selections.slot,id:(selected.item as any).slotId,index:selected.index,total:activity.plan.slots.length};}
+diff --git a/apps/learning-studio/src/modules/prompts/prompt-flow-service.ts b/apps/learning-studio/src/modules/prompts/prompt-flow-service.ts
+index 4209870c..738427c6 100644
+--- a/apps/learning-studio/src/modules/prompts/prompt-flow-service.ts
++++ b/apps/learning-studio/src/modules/prompts/prompt-flow-service.ts
+@@ -11,21 +11,40 @@ import { prepareFlow,previewTransfers } from "./prompt-flow-input.js";
+ import { PromptFlowStore } from "./prompt-flow-store.js";
+ import { initialFlowRun,FlowExecutor } from "./prompt-flow-executor.js";
+ interface OpenOptions {root:string;gateway:AIGateway|null;model:string|null;}
+ export class PromptFlowService {
+  private constructor(private readonly config:FlowTransferConfig,private readonly store:PromptFlowStore,private readonly gateway:AIGateway|null,private readonly model:string|null){}
+  static async open(options:OpenOptions):Promise<PromptFlowService>{const config=new FlowTransferConfig(join(options.root,"flow-config"));await config.workspace();const store=new PromptFlowStore(join(options.root,"flows"));await store.recover();return new PromptFlowService(config,store,options.gateway,options.model);}
+  async workspace():Promise<FlowWorkspace>{return structuredClone({registry:FLOW_REGISTRY,allowedStarts:FLOW_ALLOWED_STARTS,...await this.config.workspace(),safeOps:FLOW_SAFE_OPS,provider:{configured:this.gateway!==null,model:this.model},workflowVersion:FLOW_WORKFLOW_VERSION});}
+  async saveDraft(input:FlowSaveDraftInput):Promise<FlowWorkspace>{await this.config.saveDraft(structuredClone(input));return this.workspace();}
+  async activate(input:FlowActivateInput):Promise<FlowWorkspace>{await this.config.activate(structuredClone(input));return this.workspace();}
+  async restore(input:FlowRestoreInput):Promise<FlowWorkspace>{await this.config.restore(structuredClone(input));return this.workspace();}
+- async preview(input:FlowPreviewInput):Promise<FlowPreview>{const p=prepareFlow(input);return {flowKind:p.input.flowKind,startNodeId:p.input.startNodeId,promptHash:p.prompt.bundleHash,transferHash:p.transferHash,contextSource:p.input.contextSource,...structuredClone(FLOW_REGISTRY[p.input.flowKind]),maxAICalls:p.maxAICalls,minAICalls:p.minAICalls,versionCount:p.selections.version.total,slotCount:p.selections.slot.total,selections:p.selections,processedSeed:previewTransfers(p),warnings:p.warnings};}
++ async preview(input: FlowPreviewInput): Promise<FlowPreview> {
++  const prepared = prepareFlow(input);
++  return {
++   flowKind: prepared.input.flowKind,
++   startNodeId: prepared.input.startNodeId,
++   promptHash: prepared.prompt.bundleHash,
++   transferHash: prepared.transferHash,
++   contextSource: prepared.input.contextSource,
++   ...structuredClone(FLOW_REGISTRY[prepared.input.flowKind]),
++   maxAICalls: prepared.maxAICalls,
++   minAICalls: prepared.minAICalls,
++   versionCount: prepared.selections.version.total,
++   slotCount: prepared.selections.slot.total,
++   selections: prepared.selections,
++   // Complete validated seed; the browser can copy it into a custom preview.
++   startContext: structuredClone(prepared.context),
++   processedSeed: previewTransfers(prepared),
++   warnings: prepared.warnings
++  };
++ }
+  async processingPreview(input:FlowProcessingPreviewInput):Promise<FlowProcessingResult>{
+  const copy=structuredClone(input);if(!["outline-input-transfer","version-select","plan-context-transfer","slot-select","activity-context-transfer"].includes(copy.templateStepId))throw new PromptWorkbenchError(400,"INVALID_FLOW_PROCESS","Only editable fixed transfer steps support processing preview");
+  if(copy.inputSource==="custom"&&!Object.hasOwn(copy,"input"))throw new PromptWorkbenchError(400,"INVALID_FLOW_PROCESS","input: required custom input");if(copy.inputSource==="example"&&Object.hasOwn(copy,"input"))throw new PromptWorkbenchError(400,"INVALID_FLOW_PROCESS","input: example cannot carry custom input");
+  const example={seed:{userBrief:"明确原创处理预览示例",references:[]},contract:{competencyGoal:"解释原创处理映射"},seedHistory:{previousSummaries:[],history:[]},outline:{versionBlueprints:[{id:"example-version"}]},plan:{slots:[{slotId:"example-slot"}]}};
+  return processFlowTransfer(copy.templateStepId,copy.transferBundle,copy.inputSource==="example"?example:copy.input);
+  }
+  async start(input:FlowStartInput):Promise<FlowRun>{const copied=structuredClone(input);
+  if(typeof copied.clientRequestId!=="string"||!copied.clientRequestId.trim()||copied.clientRequestId.length>255)throw new PromptWorkbenchError(400,"INVALID_FLOW_REQUEST_ID");
+  const {clientRequestId,...previewInput}=copied;const prepared=prepareFlow(previewInput),payloadHash=contentHash(copied),executionHash=contentHash(prepared),flowId="flow-"+randomUUID(),run=initialFlowRun(flowId,prepared,this.model,executionHash);
+  const outcome=await this.store.reserve(clientRequestId,{prepared,payloadHash,executionHash},run,this.gateway!==null);
+diff --git a/apps/learning-studio/src/modules/prompts/prompt-flow-store.ts b/apps/learning-studio/src/modules/prompts/prompt-flow-store.ts
+index 8af00ad5..23272ea9 100644
+--- a/apps/learning-studio/src/modules/prompts/prompt-flow-store.ts
++++ b/apps/learning-studio/src/modules/prompts/prompt-flow-store.ts
+@@ -25,21 +25,31 @@ export class PromptFlowStore {
+  try{const p=s.prepared;if(s.executionHash!==contentHash(p)||p.prompt.bundleHash!==createPromptSnapshot(p.prompt.bundle).bundleHash||p.transferHash!==contentHash(validateFlowTransferBundle(p.input.transferBundle)))recovery("Execution snapshot hash mismatch");}catch(e){if(e instanceof PromptWorkbenchError&&e.code==="RECOVERY_REQUIRED")throw e;recovery("Invalid execution snapshot");}return s;}
+  async read(id:string):Promise<FlowRun>{const stored=await optionalFlowJson<FlowRun & {ledgerHash:string}>(join(this.dir(id),"run.json"));if(!stored)throw new PromptWorkbenchError(404,"FLOW_NOT_FOUND");const {ledgerHash,...run}=stored;if(contentHash(run)!==ledgerHash)recovery("Flow ledger checksum mismatch");const s=await this.snapshot(id);if(run.flowId!==id||run.executionHash!==s.executionHash||run.promptHash!==s.prepared.prompt.bundleHash||run.transferHash!==s.prepared.transferHash||!Array.isArray(run.steps)||!Array.isArray(run.transitions)||!Number.isInteger(run.revision))recovery("Flow ledger identity/hash mismatch");
+  const ids=new Set(run.steps.map(step=>step.stepId));if(ids.size!==run.steps.length||run.steps.some(step=>!new RegExp("^"+id+"-step-[0-9]{3}$").test(step.stepId)))recovery("Invalid flow step identity");
+  let calls=0;await Promise.all(run.steps.filter(step=>step.requestHash!==null||step.artifactAvailable).map(async step=>{
+  const detail=await this.readDetail(id,step.stepId);
+  if(step.requestHash!==null){if(step.callStarted){calls++;if(!detail.callStarted)recovery("Missing committed callStarted");}if(detail.requestHash!==step.requestHash)recovery("Request hash mismatch");}
+  if(step.artifactAvailable&&(detail.outputHash!==step.outputHash||detail.inputHash!==step.inputHash||detail.responseHash!==step.responseHash))recovery("Required artifact hash mismatch");
+  }));
+  if(calls!==run.actualAICalls)recovery("Durable callStarted count mismatch");return run;}
+  async write(run:FlowRun):Promise<void>{await atomicPromptWrite(join(this.dir(run.flowId),"run.json"),{...run,ledgerHash:contentHash(run)});}
+- async detail(flowId:string,stepId:string):Promise<FlowStepDetail>{const run=await this.read(flowId),record=run.steps.find(s=>s.stepId===stepId);if(!record)throw new PromptWorkbenchError(404,"FLOW_STEP_NOT_FOUND");if(record.status==="pending"||record.status==="seeded")throw new PromptWorkbenchError(404,"FLOW_STEP_NOT_READY","Step has no executed artifact");return this.readDetail(flowId,stepId);}
++ async detail(flowId: string, stepId: string): Promise<FlowStepDetail> {
++  const run = await this.read(flowId);
++  const record = run.steps.find(step => step.stepId === stepId);
++  if (!record) throw new PromptWorkbenchError(404, "FLOW_STEP_NOT_FOUND");
++  const intentionallyAbsent = record.status === "pending" || record.status === "seeded" ||
++   (record.status === "skipped" && !record.artifactAvailable);
++  if (intentionallyAbsent) {
++   throw new PromptWorkbenchError(404, "FLOW_STEP_NOT_READY", record.reason ?? "Step has no executed artifact");
++  }
++  return this.readDetail(flowId, stepId);
++ }
+  async readDetail(flowId:string,stepId:string):Promise<FlowStepDetail>{const stored=await optionalFlowJson<FlowStepDetail & {artifactHash:string}>(this.stepFile(flowId,stepId));if(!stored)recovery("Missing required step artifact");const {artifactHash,...d}=stored;if(contentHash(d)!==artifactHash)recovery("Flow step metadata checksum mismatch");
+  if(d.flowId!==flowId||d.stepId!==stepId||d.record.stepId!==stepId||contentHash(d.input)!==d.inputHash||(d.outputHash!==null&&contentHash(d.output)!==d.outputHash)||(d.requestHash!==null&&(!d.request||requestHash(d.request)!==d.requestHash)))recovery("Step artifact identity/hash mismatch");
+  if(d.callStarted!==null){const call=await optionalFlowJson<{flowId:string;stepId:string;request:any;requestHash:string;at:string}>(join(this.dir(flowId),"steps",stepId+".call-started.json"));if(!call||call.flowId!==flowId||call.stepId!==stepId||call.at!==d.callStarted||call.requestHash!==d.requestHash||requestHash(call.request)!==call.requestHash)recovery("Durable callStarted identity/hash mismatch");}
+  if(d.responseHash!==null){let raw:string;try{raw=await readFile(join(this.dir(flowId),"steps",stepId+".raw.txt"),"utf8");}catch{return recovery("Missing required provider raw");}if(rawHash(raw)!==d.responseHash||d.raw!==raw)recovery("Provider raw hash mismatch");}
+  return d;}
+  async writeDetail(detail:FlowStepDetail):Promise<void>{await atomicPromptWrite(this.stepFile(detail.flowId,detail.stepId),{...detail,artifactHash:contentHash(detail)});}
+  async callStarted(flowId:string,stepId:string,request:unknown,hash:string,at:string):Promise<void>{await publishImmutableFlowJson(join(this.dir(flowId),"steps",stepId+".call-started.json"),{flowId,stepId,request,requestHash:hash,at});}
+  async raw(flowId:string,stepId:string,raw:string):Promise<void>{const file=join(this.dir(flowId),"steps",stepId+".raw.txt"),temp=file+"."+randomUUID()+".tmp";await mkdir(join(file,".."),{recursive:true});try{await writeFile(temp,raw,{encoding:"utf8",flag:"wx"});try{await link(temp,file);}catch(e){if((e as NodeJS.ErrnoException).code!=="EEXIST")throw e;const existing=await readFile(file,"utf8");if(existing!==raw)recovery("Immutable raw collision");}}finally{await unlink(temp).catch(()=>{});}}
+  async event(flowId:string,event:FlowTransition):Promise<void>{await publishImmutableFlowJson(join(this.dir(flowId),"events",String(event.seq).padStart(6,"0")+".json"),event);}
+  async recover():Promise<void>{let entries:string[];try{entries=await readdir(join(this.root,"reservations"));}catch(e){if((e as NodeJS.ErrnoException).code==="ENOENT")return;throw e;}
+diff --git a/apps/learning-studio/src/modules/syllabus/ai-learning-design-generator.ts b/apps/learning-studio/src/modules/syllabus/ai-learning-design-generator.ts
+index 38fba66f..098e08b4 100644
+--- a/apps/learning-studio/src/modules/syllabus/ai-learning-design-generator.ts
++++ b/apps/learning-studio/src/modules/syllabus/ai-learning-design-generator.ts
+@@ -1,57 +1,61 @@
+ import { compilePromptRequest } from "../prompts/prompt-compiler.js";
+ import { createPromptSnapshot, DEVELOPMENT_PROMPTS, promptText, staticPromptSource, freezePromptSource, type PromptSource, type PromptSnapshot } from "../prompts/prompt-bundle.js";
+ import { randomUUID } from "node:crypto";
+-import { z } from "zod";
+ import type { LearningDesignContract } from "../../shared/syllabus-contracts.js";
+ import { AIGatewayError, type AIGateway } from "../ai/ai-gateway.js";
+ import { extractJson } from "../ai/extract-json.js";
+ import { formatGroundingForPrompt } from "./grounding.js";
+ import type { LearningDesignGenerateInput, LearningDesignGenerator } from "./learning-design-generator.js";
+ import { learningDesignContractSchema } from "./teaching-norms.js";
+ export const SYSTEM_PROMPT = promptText(createPromptSnapshot(DEVELOPMENT_PROMPTS), "learning-design.system.guidance");
+ 
+-export function materializeLearningDesign(parsed:unknown,input:LearningDesignGenerateInput,snapshot:PromptSnapshot):LearningDesignContract {
+- const grounding=formatGroundingForPrompt(input.references,snapshot);
+-    // 顶层必须是 Contract 本体（不包裹 contract/data 等外层字段）
+-    if (typeof parsed === "object" && parsed !== null && "contract" in parsed) {
+-      throw new AIGatewayError("INVALID_RESPONSE", "AI Contract 输出不得包裹在 contract 等外层字段中");
+-    }
+-    const contract = learningDesignContractSchema.safeParse(parsed);
+-    if (!contract.success) {
+-      const issue = contract.error.issues[0];
+-      throw new AIGatewayError(
+-        "INVALID_RESPONSE",
+-        `AI Contract 输出未通过 Schema 校验：${issue?.path.join(".")} ${issue?.message ?? ""}`
+-      );
+-    }
+-    // 来源标签回填：把本次实际使用的资料标签写入 grounding（微调时保持同一 grounding 上下文）
+-    return {
+-      ...contract.data,
+-      grounding: { ...contract.data.grounding, userSources: grounding.sourceLabels }
+-    };
++export function materializeLearningDesign(
++  parsed: unknown,
++  input: LearningDesignGenerateInput,
++  snapshot: PromptSnapshot
++): LearningDesignContract {
++  const grounding = formatGroundingForPrompt(input.references, snapshot);
++  // 顶层必须是 Contract 本体，不接受外层包裹。
++  if (typeof parsed === "object" && parsed !== null && "contract" in parsed) {
++    throw new AIGatewayError("INVALID_RESPONSE", "AI Contract 输出不得包裹在 contract 等外层字段中");
++  }
++  const contract = learningDesignContractSchema.safeParse(parsed);
++  if (!contract.success) {
++    const issue = contract.error.issues[0];
++    throw new AIGatewayError(
++      "INVALID_RESPONSE",
++      `AI Contract 输出未通过 Schema 校验：${issue?.path.join(".")} ${issue?.message ?? ""}`
++    );
++  }
++  // Request 与 materialize 使用同一次捕获的资料和 prompt snapshot。
++  return {
++    ...contract.data,
++    grounding: { ...contract.data.grounding, userSources: grounding.sourceLabels }
++  };
+ }
+ 
+ /**
+  * 第一阶段 AI 适配器（spec §6.1）：单次 Chat Completions 推导 Contract；输出过
+  * Contract Schema——JSON/Schema 失败映射 AIGatewayError(INVALID_RESPONSE)，provider
+  * 失败原样上抛（服务层映射 AI_UNAVAILABLE）。参考资料只经 grounding 边界进入 prompt。
+  */
+ export class AiLearningDesignGenerator implements LearningDesignGenerator {
+   constructor(private readonly gateway: AIGateway, private readonly promptSource: PromptSource = staticPromptSource()) {}
+   freezePrompts(snapshot = this.promptSource.capture(), operationId?:string): AiLearningDesignGenerator { return new AiLearningDesignGenerator(this.gateway, freezePromptSource(this.promptSource,snapshot,operationId)); }
+ 
+   async generate(input: LearningDesignGenerateInput): Promise<LearningDesignContract> {
++    const capturedInput = structuredClone(input);
+     const snapshot = this.promptSource.capture();
+-    const request = compilePromptRequest("learning-design", structuredClone(input), snapshot);
++    const request = compilePromptRequest("learning-design", capturedInput, snapshot);
+     const operationId = randomUUID();
+     await this.promptSource.recordUse(snapshot, "learning-design", request, operationId);
+     const raw = await this.gateway.complete(request);
+     let parsed: unknown;
+     try {
+       parsed = extractJson(raw);
+     } catch {
+       throw new AIGatewayError("INVALID_RESPONSE", "AI Contract 输出不是合法 JSON");
+     }
+-    return materializeLearningDesign(parsed,input,snapshot);
++    return materializeLearningDesign(parsed, capturedInput, snapshot);
+   }
+ }
+diff --git a/apps/learning-studio/src/shared/prompt-flow-contracts.ts b/apps/learning-studio/src/shared/prompt-flow-contracts.ts
+index ff3f53d3..d3213144 100644
+--- a/apps/learning-studio/src/shared/prompt-flow-contracts.ts
++++ b/apps/learning-studio/src/shared/prompt-flow-contracts.ts
+@@ -12,21 +12,21 @@ export interface FlowTransferBundle {schemaVersion:1;steps:Record<TransferTempla
+ export interface FlowTransferRevision {revisionId:string;transferHash:string;bundle:FlowTransferBundle;}
+ export interface FlowTransferHistory {revisionId:string;transferHash:string;createdAt:string|null;builtin:boolean;}
+ export interface FlowSeedHistory {previousSummaries:string[];history:Array<{source:ContentSource;summary:string;coveredGoals:string[]}>;}
+ export interface FlowStartInput {clientRequestId:string;flowKind:FlowKind;startNodeId:PromptNodeId;promptBundle:PromptBundle;transferBundle:FlowTransferBundle;contextSource:"example"|"custom";startContext?:unknown;seedHistory?:FlowSeedHistory;continuationMode:"first-slot-only"|"independent-seed";}
+ export type FlowPreviewInput=Omit<FlowStartInput,"clientRequestId">;
+ export interface FlowStepTemplate {templateStepId:string;kind:"ai"|"process"|"condition"|"gate";nodeId:PromptNodeId|null;operationId:string|null;label:string;readonly:boolean;inputDescription:string;outputDescription:string;}
+ export interface FlowEdgeTemplate {edgeId:string;fromTemplateStepId:string;toTemplateStepId:string;}
+ export interface FlowSelected {requested:FlowSelector;id:string|null;index:number|null;total:number|null;source:"generated"|"example-seed"|"custom-seed";}
+ export interface FlowSelections {version:FlowSelected;slot:FlowSelected;continuationMode:FlowStartInput["continuationMode"];}
+ export interface FlowProcessingResult {templateStepId:TransferTemplateId;status:"computed"|"deferred";input:unknown;output:unknown;inputHash:string;outputHash:string|null;changes:Array<{target:string;source:string;pointer:string;value:unknown;valueHash:string}>;requiredSources:string[];warnings:string[];}
+-export interface FlowPreview {flowKind:FlowKind;startNodeId:PromptNodeId;promptHash:string;transferHash:string;contextSource:"example"|"custom";steps:FlowStepTemplate[];edges:FlowEdgeTemplate[];maxAICalls:number;minAICalls:number;versionCount:number|null;slotCount:number|null;selections:FlowSelections;processedSeed:unknown;warnings:string[];}
++export interface FlowPreview {flowKind:FlowKind;startNodeId:PromptNodeId;promptHash:string;transferHash:string;contextSource:"example"|"custom";steps:FlowStepTemplate[];edges:FlowEdgeTemplate[];maxAICalls:number;minAICalls:number;versionCount:number|null;slotCount:number|null;selections:FlowSelections;startContext:unknown;processedSeed:unknown;warnings:string[];}
+ export interface FlowStepRecord {stepId:string;templateStepId:string;kind:FlowStepTemplate["kind"];nodeId:PromptNodeId|null;operationId:string|null;status:StepStatus;reason:string|null;startedAt:string|null;finishedAt:string|null;durationMilliseconds:number|null;callStarted:string|null;inputHash:string|null;outputHash:string|null;requestHash:string|null;responseHash:string|null;artifactAvailable:boolean;issues:string[];}
+ export interface FlowTransition {eventId:string;seq:number;edgeId:string;fromStepId:string;toStepId:string;status:"entered"|"completed"|"skipped";at:string;reason:string|null;}
+ export interface FlowValidation {scope:"single-activity"|"one-version";structural:"passed"|"failed"|"not-run";deterministic:"passed"|"failed"|"not-run";semantic:"not-run";issues:string[];gateVersion:string|null;checkedAt:string|null;}
+ export interface FlowRun {flowId:string;flowKind:FlowKind;startNodeId:PromptNodeId;status:FlowStatus;promptHash:string;transferHash:string;executionHash:string;model:string|null;activeStepId:string|null;activeEdgeId:string|null;revision:number;maxAICalls:number;actualAICalls:number;steps:FlowStepRecord[];transitions:FlowTransition[];contextSource:"example"|"custom";selections:FlowSelections;startedAt:string|null;finishedAt:string|null;durationMilliseconds:number|null;validation:FlowValidation;error:{code:string;stepId:string|null;message:string}|null;}
+ export interface FlowStepDetail {flowId:string;stepId:string;record:FlowStepRecord;input:unknown;output:unknown;request:{system:string;user:string;providerThinking?:boolean}|null;raw:string|null;callStarted:string|null;inputHash:string;outputHash:string|null;requestHash:string|null;responseHash:string|null;normalization:unknown[];gate:unknown|null;}
+ export interface FlowAllowlist {templateStepId:TransferTemplateId;target:FlowMapTarget|null;op:SafeOp["op"];sources:Array<{source:FlowMapSource;pointer:string;type:"string"|"references"|"summaries"|"history"}>;}
+ export interface FlowWorkspace {registry:Record<FlowKind,{steps:FlowStepTemplate[];edges:FlowEdgeTemplate[]}>;allowedStarts:Record<FlowKind,PromptNodeId[]>;defaults:FlowTransferRevision;active:FlowTransferRevision;draft:FlowTransferRevision|null;history:FlowTransferHistory[];safeOps:FlowAllowlist[];provider:{configured:boolean;model:string|null};workflowVersion:string;}
+ export interface FlowSaveDraftInput {expectedDraftRevisionId:string|null;bundle:FlowTransferBundle;}
+ export interface FlowActivateInput {expectedDraftRevisionId:string;expectedActiveRevisionId:string;}
+ export interface FlowRestoreInput {expectedDraftRevisionId:string|null;revisionId:string;}
+
+### NEW REGRESSION FILE: apps/learning-studio/tests/prompts/prompt-flow-review-fixes.test.ts
+
+import { it, expect } from "vitest";
+import Fastify from "fastify";
+import { mkdtemp, readdir } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { PromptFlowService } from "../../src/modules/prompts/prompt-flow-service.js";
+import { registerPromptFlowRoutes } from "../../src/modules/prompts/prompt-flow-routes.js";
+import { FLOW_ALLOWED_STARTS } from "../../src/modules/prompts/prompt-flow-registry.js";
+import { AiLearningDesignGenerator } from "../../src/modules/syllabus/ai-learning-design-generator.js";
+import { ACCEPTED_PROMPTS, DEVELOPMENT_PROMPTS, createPromptSnapshot } from "../../src/modules/prompts/prompt-bundle.js";
+import { flowExample } from "../../src/modules/prompts/prompt-flow-input.js";
+import type { AIGatewayRequest } from "../../src/modules/ai/ai-gateway.js";
+import type { FlowKind, FlowPreview, FlowPreviewInput } from "../../src/shared/prompt-flow-contracts.js";
+import { fixtureDesign, flowInput, recordingFlowGateway, waitForFlow } from "./fixtures/prompt-flow-fixtures.js";
+
+it.each(["provenance", "provider"])("production design freezes references before awaiting %s", async phase => {
+  let release!: () => void;
+  let signal!: () => void;
+  const barrier = new Promise<void>(resolve => { release = resolve; });
+  const reached = new Promise<void>(resolve => { signal = resolve; });
+  const requests: AIGatewayRequest[] = [];
+  const snapshot = createPromptSnapshot(DEVELOPMENT_PROMPTS);
+  const generator = new AiLearningDesignGenerator({
+    complete: async request => {
+      requests.push(structuredClone(request));
+      if (phase === "provider") { signal(); await barrier; }
+      return JSON.stringify(fixtureDesign);
+    }
+  }, {
+    capture: () => snapshot,
+    recordUse: async () => {
+      if (phase === "provenance") { signal(); await barrier; }
+    }
+  });
+  const input = { userBrief: "original brief", references: [{ label: "ORIGINAL_REFERENCE", content: "original source" }], current: null };
+  const pending = generator.generate(input);
+  await reached;
+  input.references[0].label = "MUTATED_AFTER_CALL";
+  input.references[0].content = "changed source";
+  input.userBrief = "changed brief";
+  release();
+  const result = await pending;
+  expect(requests).toHaveLength(1);
+  expect(requests[0].user).toContain("ORIGINAL_REFERENCE");
+  expect(requests[0].user).not.toContain("MUTATED_AFTER_CALL");
+  expect(result.grounding.userSources).toEqual(["ORIGINAL_REFERENCE"]);
+});
+
+const starts = (Object.entries(FLOW_ALLOWED_STARTS) as Array<[FlowKind, typeof FLOW_ALLOWED_STARTS[FlowKind]]>)
+  .flatMap(([flowKind, nodes]) => nodes.flatMap(startNodeId => ["accepted", "development"].map(profile => ({ flowKind, startNodeId, profile }))));
+it.each(starts)("$profile $flowKind/$startNodeId example copies to custom through HTTP without AI", async ({ flowKind, startNodeId, profile }) => {
+  const root = await mkdtemp(join(tmpdir(), "flow-roundtrip-"));
+  const recorded = recordingFlowGateway();
+  const service = await PromptFlowService.open({ root, gateway: recorded.gateway, model: "recorded" });
+  const app = Fastify();
+  await registerPromptFlowRoutes(app, service);
+  try {
+    const { clientRequestId, ...input } = flowInput({ flowKind, startNodeId, promptBundle: profile === "accepted" ? ACCEPTED_PROMPTS : DEVELOPMENT_PROMPTS });
+    const response = await app.inject({ method: "POST", url: "/api/prompt-workbench/flow-preview", payload: input });
+    expect(response.statusCode).toBe(200);
+    const example = response.json() as FlowPreview;
+    expect(example).toHaveProperty("startContext");
+    const customResponse = await app.inject({
+      method: "POST", url: "/api/prompt-workbench/flow-preview",
+      payload: { ...input, contextSource: "custom", startContext: example.startContext }
+    });
+    expect(customResponse.statusCode).toBe(200);
+    const custom = customResponse.json() as FlowPreview;
+    expect(custom.startContext).toEqual(example.startContext);
+    expect(custom.processedSeed).toEqual(example.processedSeed);
+    expect(custom.maxAICalls).toBe(example.maxAICalls);
+    expect(custom.minAICalls).toBe(example.minAICalls);
+    expect(custom.promptHash).toBe(example.promptHash);
+    expect(custom.transferHash).toBe(example.transferHash);
+    if (startNodeId === "activity-editor" || startNodeId === "activity-assessment") {
+      expect(example.startContext).toHaveProperty("originalRequest");
+      expect(example.startContext).toHaveProperty(startNodeId === "activity-editor" ? "draft" : "edited");
+    }
+    expect(recorded.nodes).toEqual([]);
+    expect(await readdir(root)).toEqual([]);
+  } finally { await app.close(); }
+});
+
+it("identity-free compat conflict rejects preview and POST with a path before reservation", async () => {
+  const root = await mkdtemp(join(tmpdir(), "flow-compat-conflict-"));
+  const recorded = recordingFlowGateway();
+  const service = await PromptFlowService.open({ root, gateway: recorded.gateway, model: "recorded" });
+  const app = Fastify();
+  await registerPromptFlowRoutes(app, service);
+  const context = flowExample("version-content", createPromptSnapshot(DEVELOPMENT_PROMPTS));
+  delete context.identity;
+  context.learningDesign = { ...context.learningDesign, competencyGoal: "能解释不同的目标" };
+  const input = flowInput({ flowKind: "compat-version", startNodeId: "version-content", contextSource: "custom", startContext: context });
+  const { clientRequestId, ...preview } = input;
+  try {
+    for (const [url, payload] of [["/flow-preview", preview], ["/flows", input]] as const) {
+      const response = await app.inject({ method: "POST", url: "/api/prompt-workbench" + url, payload });
+      expect(response.statusCode).toBe(400);
+      expect(response.json()).toMatchObject({ code: "INVALID_FLOW_CONTEXT", message: expect.stringContaining("startContext.learningDesign") });
+    }
+    expect(recorded.nodes).toEqual([]);
+    expect(await readdir(root)).toEqual([]);
+  } finally { await app.close(); }
+});
+
+it("matching identity-free compat context succeeds with one real recorded call", async () => {
+  const root = await mkdtemp(join(tmpdir(), "flow-compat-match-"));
+  const recorded = recordingFlowGateway();
+  const service = await PromptFlowService.open({ root, gateway: recorded.gateway, model: "recorded" });
+  const context = flowExample("version-content", createPromptSnapshot(DEVELOPMENT_PROMPTS));
+  delete context.identity;
+  const input = flowInput({ flowKind: "compat-version", startNodeId: "version-content", contextSource: "custom", startContext: context });
+  const { clientRequestId, ...preview } = input;
+  expect((await service.preview(preview as FlowPreviewInput)).maxAICalls).toBe(1);
+  const initial = await service.start(input);
+  expect((await waitForFlow(service, initial.flowId)).status).toBe("succeeded");
+  expect(recorded.nodes).toEqual(["version-content"]);
+});
+
+it("skipped assessment details report no output with their actual skip reason", async () => {
+  const root = await mkdtemp(join(tmpdir(), "flow-skipped-detail-"));
+  const recorded = recordingFlowGateway();
+  const service = await PromptFlowService.open({ root, gateway: recorded.gateway, model: "recorded" });
+  const initial = await service.start(flowInput({ startNodeId: "activity-editor" }));
+  const run = await waitForFlow(service, initial.flowId);
+  const skipped = run.steps.filter(step => step.status === "skipped");
+  expect(skipped).toHaveLength(3);
+  for (const step of skipped) {
+    await expect(service.step(run.flowId, step.stepId)).rejects.toMatchObject({ status: 404, code: "FLOW_STEP_NOT_READY", message: step.reason });
+  }
+});

@@ -1,0 +1,272 @@
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/d-workspace-consolidation/ui-before/c/src/web/pages/CourseDetailPage.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/d-workspace-consolidation/ui-staging/src/web/pages/CourseDetailPage.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/d-workspace-consolidation/ui-before/c/src/web/styles.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/d-workspace-consolidation/ui-staging/src/web/styles.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/d-workspace-consolidation/ui-staging/tests/web/course-detail-page.test.tsx', LF will be replaced by CRLF the next time Git touches it
+diff --git a/D:/proj/learning_stack/docs/superpowers/progress/d-workspace-consolidation/ui-before/c/src/web/pages/CourseDetailPage.tsx b/D:/proj/learning_stack/docs/superpowers/progress/d-workspace-consolidation/ui-staging/src/web/pages/CourseDetailPage.tsx
+index 3da4615..993ccba 100644
+--- a/D:/proj/learning_stack/docs/superpowers/progress/d-workspace-consolidation/ui-before/c/src/web/pages/CourseDetailPage.tsx
++++ b/D:/proj/learning_stack/docs/superpowers/progress/d-workspace-consolidation/ui-staging/src/web/pages/CourseDetailPage.tsx
+@@ -41,6 +41,10 @@ export function CourseDetailPage({ client: clientProp }: { client?: CatalogClien
+   const [learning] = useState<LearningClient>(() => createLearningClient());
+   const { courseId } = useParams<{ courseId: string }>();
+   const [state, setState] = useState<DetailState>({ phase: "loading" });
++  // 版本记录筛选：默认只看已完成（2026-10-12 用户要求，降低记录列表密度）；
++  // 尚无任何完成记录的新课程自动回退为显示全部，避免落地即是空列表。
++  const [showAllVersions, setShowAllVersions] = useState(false);
++
+ 
+   useEffect(() => {
+     let cancelled = false;
+@@ -108,6 +112,14 @@ export function CourseDetailPage({ client: clientProp }: { client?: CatalogClien
+     await reloadList();
+   };
+ 
++  // —— 版本记录视图派生值（仅 ai-ready 分支使用）——
++  const aiVersions = state.phase === "ai-ready" ? state.versions : null;
++  const completedCount = aiVersions?.filter((version) => version.completed).length ?? 0;
++  /** 展示口径：显式「全部」或零完成记录（新课程回退）时显示全部行。 */
++  const effectiveShowAll = showAllVersions || completedCount === 0;
++  /** 链式解锁下第一个未完成版本即当前可学版本；全部态不展示入口卡（列表首行即是）。 */
++  const continueVersion = aiVersions !== null && !effectiveShowAll ? (aiVersions.find((version) => !version.completed) ?? null) : null;
++
+   return (
+     <section className="course-detail-page">
+       <WorkbenchCourseReturn courseId={courseId??""}/><Link to="/learn/courses" className="back-link">
+@@ -148,11 +160,42 @@ export function CourseDetailPage({ client: clientProp }: { client?: CatalogClien
+             </span>
+           </p>
+ 
+-          <section aria-labelledby="learnable-heading">
+-            <h2 id="learnable-heading">版本路线</h2>
++          <section aria-labelledby="learnable-heading" className="version-route">
++            <div className="version-route-head">
++              <h2 id="learnable-heading">版本路线</h2>
++              <div className="filter-chips" role="group" aria-label="版本记录筛选">
++                <button type="button" aria-pressed={!effectiveShowAll} onClick={() => setShowAllVersions(false)}>
++                  已完成
++                </button>
++                <button type="button" aria-pressed={effectiveShowAll} onClick={() => setShowAllVersions(true)}>
++                  全部
++                </button>
++              </div>
++            </div>
++
++            {/* 筛选态下当前学习版本不在记录列表里 → 用「继续学习」卡保留入口，
++                避免只看已完成后丢掉继续学的路径。全部态下入口就在列表首行，不重复展示。 */}
++            {!effectiveShowAll && continueVersion !== null && (
++              <div className="continue-card">
++                <span className="continue-label">继续学习</span>
++                <Link
++                  to={`/learn/courses/${courseId}/versions/${continueVersion.blueprintId}`}
++                  className="continue-title"
++                >
++                  <span className="version-id">{continueVersion.blueprintId}</span>
++                  {continueVersion.title}
++                </Link>
++                <span className="status-badge" data-status={aiVersionBadge(continueVersion).status}>
++                  {aiVersionBadge(continueVersion).label}
++                </span>
++              </div>
++            )}
++
+             <p className="muted">{state.adaptive ? "版本按顺序解锁；逐 Activity 学习在进入版本后生成当前活动，完成检查点后携带作答信息生成下一步。" : "版本按顺序解锁；内容在解锁前由系统预生成，生成状态见各版本徽标。"}</p>
+             <ol className="version-list">
+               {state.versions.map((version, index) => {
++                // 筛选态隐藏未完成记录；锁定判断继续使用完整版本顺序。
++                if (!effectiveShowAll && !version.completed) return null;
+                 const badge = aiVersionBadge(version);
+                 // 主线顺序解锁：存在更早未完成版本 → 锁定（不可点，提示先修前置）
+                 const earlierIncomplete = state.versions.slice(0, index).find((v) => !v.completed);
+diff --git a/D:/proj/learning_stack/docs/superpowers/progress/d-workspace-consolidation/ui-before/c/src/web/styles.css b/D:/proj/learning_stack/docs/superpowers/progress/d-workspace-consolidation/ui-staging/src/web/styles.css
+index e40359f..798f2f1 100644
+--- a/D:/proj/learning_stack/docs/superpowers/progress/d-workspace-consolidation/ui-before/c/src/web/styles.css
++++ b/D:/proj/learning_stack/docs/superpowers/progress/d-workspace-consolidation/ui-staging/src/web/styles.css
+@@ -1583,3 +1583,96 @@ h2 {
+   .content:has(> .course-detail-page), .content:has(.activity-teaching-layout) { padding-inline: 14px; }
+   .course-detail-page .version-row { padding: 14px; gap: 8px 12px; }
+ }
++
++/* ---- 版本记录列表 · 筛选与继续学习入口（2026-10-12 降密度）----
++   默认只看已完成；当前可学版本用「继续学习」卡承接入口。
++   追加在既有 course-detail-page 规则之后，不改上面的行样式。 */
++.version-route-head {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  justify-content: space-between;
++  gap: 8px 16px;
++}
++
++.version-route-head h2 {
++  margin: 0;
++}
++
++/* 分段筛选（已完成 / 全部）：胶囊底 + 选中白底浮起。 */
++.filter-chips {
++  display: inline-flex;
++  gap: 2px;
++  padding: 3px;
++  background: #e8ecf2;
++  border-radius: 999px;
++}
++
++.filter-chips button {
++  min-height: 30px;
++  padding: 0 16px;
++  border: 0;
++  border-radius: 999px;
++  background: none;
++  color: var(--muted);
++  font: inherit;
++  font-size: 13px;
++  font-weight: 500;
++  cursor: pointer;
++}
++
++.filter-chips button:hover {
++  color: var(--text);
++}
++
++.filter-chips button[aria-pressed="true"] {
++  background: var(--panel);
++  color: var(--text);
++  font-weight: 600;
++  box-shadow: 0 1px 2px rgb(31 36 48 / 12%);
++}
++
++.filter-chips button:focus-visible {
++  outline: 2px solid var(--primary);
++  outline-offset: 1px;
++}
++
++/* 继续学习入口卡：筛选态下当前可学版本不进记录列表，用这张卡承接。 */
++.continue-card {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  gap: 10px 14px;
++  margin: 14px 0 16px;
++  padding: 16px 18px;
++  background: var(--primary-soft);
++  border: 1px solid #c3d2f4;
++  border-radius: var(--radius);
++}
++
++.continue-label {
++  color: var(--primary);
++  font-size: 12px;
++  font-weight: 700;
++  letter-spacing: 0.08em;
++}
++
++.continue-title {
++  display: inline-flex;
++  align-items: baseline;
++  flex-wrap: wrap;
++  gap: 8px;
++  color: var(--text);
++  font-size: 15.5px;
++  font-weight: 650;
++  text-decoration: none;
++}
++
++.continue-title:hover {
++  color: var(--primary);
++}
++
++.continue-title:focus-visible {
++  outline: 2px solid var(--primary);
++  outline-offset: 2px;
++}
+diff --git a/D:/proj/learning_stack/docs/superpowers/progress/d-workspace-consolidation/ui-before/c/tests/web/course-detail-page.test.tsx b/D:/proj/learning_stack/docs/superpowers/progress/d-workspace-consolidation/ui-staging/tests/web/course-detail-page.test.tsx
+index 4a921f6..8f9c36a 100644
+--- a/D:/proj/learning_stack/docs/superpowers/progress/d-workspace-consolidation/ui-before/c/tests/web/course-detail-page.test.tsx
++++ b/D:/proj/learning_stack/docs/superpowers/progress/d-workspace-consolidation/ui-staging/tests/web/course-detail-page.test.tsx
+@@ -1,6 +1,6 @@
+ // @vitest-environment jsdom
+ import "@testing-library/jest-dom/vitest";
+-import { cleanup, render, screen } from "@testing-library/react";
++import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+ import { MemoryRouter, Route, Routes } from "react-router-dom";
+ import { afterEach, describe, expect, it, vi } from "vitest";
+ import { CourseDetailPage } from "../../src/web/pages/CourseDetailPage.js";
+@@ -54,15 +54,19 @@ describe("CourseDetailPage AI 课程分支（课程总览：版本清单入口
+ 
+     const v1 = screen.getByRole("link", { name: "估值建模基础" });
+     expect(v1).toHaveAttribute("href", "/learn/courses/caifull123456789/versions/v1/details");
+-    // v1 已完成 → v2 解锁可点击；v3 锁定且参照紧邻前序 v2（链式逐级，不指向第一个未完成）
+-    const v2 = screen.getByRole("link", { name: "案例分析应用" });
++    // 默认只看已完成（2026-10-12）：v1 留在记录列表；当前可学的 v2 由「继续学习」卡承接；
++    // 锁定的 v3 整行隐藏。
++    const v2 = screen.getByRole("link", { name: /案例分析应用/ });
+     expect(v2).toHaveAttribute("href", "/learn/courses/caifull123456789/versions/v2");
+-    expect(screen.queryByRole("link", { name: "闭卷复述巩固" })).not.toBeInTheDocument();
+-    expect(screen.getByText("完成 v2 后解锁")).toBeInTheDocument();
+-    // 全未完成场景：v2←v1、v3←v2（而非全部指向 v1）
+-
+-    expect(screen.getByText("已完成")).toBeInTheDocument();
++    expect(screen.getByText("继续学习")).toBeInTheDocument();
++    expect(screen.queryByText("完成 v2 后解锁")).not.toBeInTheDocument();
++    expect(screen.getAllByText("已完成").length).toBeGreaterThan(0);
+     expect(screen.getByText("已生成 · 可学习")).toBeInTheDocument();
++
++    // 切到「全部」：v3 锁定行出现，且参照紧邻前序 v2（链式逐级，不指向第一个未完成）
++    fireEvent.click(screen.getByRole("button", { name: "全部" }));
++    expect(await screen.findByText("完成 v2 后解锁")).toBeInTheDocument();
++    expect(screen.queryByRole("link", { name: "闭卷复述巩固" })).not.toBeInTheDocument();
+   });
+ 
+   it("catalog 与 AI 数据都不可得 → 受控错误", async () => {
+@@ -110,6 +114,8 @@ describe("解锁标签链式参照（2026-09-24 用户报障修复）", () => {
+     );
+ 
+     expect(await screen.findByText("完成 v1 后解锁")).toBeInTheDocument(); // v2
++    expect(screen.getByRole("button", {name:"全部"})).toHaveAttribute("aria-pressed", "true");
++    expect(screen.queryByText("继续学习")).not.toBeInTheDocument();
+     expect(screen.getByText("完成 v2 后解锁")).toBeInTheDocument(); // v3
+     expect(screen.getByText("完成 v3 后解锁")).toBeInTheDocument(); // v4
+     expect(screen.getAllByText("完成 v1 后解锁")).toHaveLength(1); // 只有 v2 指向 v1
+@@ -137,8 +143,10 @@ describe("imported course integrated version overview", () => {
+     expect(await screen.findByRole("heading", { name: "版本路线" })).toBeInTheDocument();
+     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("CFA Level I");
+     expect(screen.getByText(/共 10 个版本 · 已完成 1 个/)).toBeInTheDocument();
+-    expect(screen.getByRole("link", { name: "Quantitative Methods" })).toHaveAttribute("href", "/learn/courses/cfa--level-1/versions/v2");
++    expect(screen.getByRole("link", { name: /Quantitative Methods/ })).toHaveAttribute("href", "/learn/courses/cfa--level-1/versions/v2");
+     expect(screen.queryByRole("link", { name: "v3 topic" })).not.toBeInTheDocument();
++    expect(screen.queryByText("完成 v2 后解锁")).not.toBeInTheDocument();
++    fireEvent.click(screen.getByRole("button", { name: "全部" }));
+     expect(screen.getByText("完成 v2 后解锁")).toBeInTheDocument();
+     expect(screen.getByRole("link", { name: /打开旧版学习页/ })).toHaveAttribute("href", "/learn/courses/cfa--level-1/legacy/v1-learn");
+     expect(screen.getByRole("link", { name: "Ethics" })).toHaveAttribute("href", "/learn/courses/cfa--level-1/versions/v1/details");
+@@ -163,3 +171,30 @@ describe("imported course integrated version overview", () => {
+     expect(screen.queryByText("已完成")).not.toBeInTheDocument();
+   });
+ });
++
++describe("继续学习与记录筛选边界", () => {
++  afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
++  it("继续学习只指向首个未完成版本，不跳过未ready版本追逐后续已生成内容", async () => {
++    vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL) => {
++      const url=String(input);
++      if(url.endsWith("/syllabus")) return json({title:"依序学习",current:null});
++      if(url.endsWith("/versions")) return json({versions:[
++        {blueprintId:"v1",title:"已完成基础",completed:true,hasSnapshot:true},
++        {blueprintId:"v2",title:"等待生成的当前版本",completed:false,hasSnapshot:false,ready:false,generationStatus:"running"},
++        {blueprintId:"v3",title:"已预生成但仍锁定",completed:false,hasSnapshot:true,ready:true}
++      ]});
++      return json({code:"NOT_FOUND"},404);
++    }));
++    renderPage("continue-order");
++    const continuation=await screen.findByRole("link",{name:/等待生成的当前版本/});
++    expect(continuation).toHaveAttribute("href","/learn/courses/continue-order/versions/v2");
++    expect(screen.queryByRole("link",{name:/已预生成但仍锁定/})).not.toBeInTheDocument();
++    expect(screen.getByRole("link",{name:"已完成基础"})).toHaveAttribute("href","/learn/courses/continue-order/versions/v1/details");
++    fireEvent.click(screen.getByRole("button",{name:"全部"}));
++    expect(screen.queryByText("继续学习")).not.toBeInTheDocument();
++    expect(screen.getByText("完成 v2 后解锁")).toBeInTheDocument();
++    expect(screen.queryByRole("link",{name:/已预生成但仍锁定/})).not.toBeInTheDocument();
++    fireEvent.click(screen.getByRole("button",{name:"已完成"}));
++    expect(screen.getByText("继续学习")).toBeInTheDocument();
++  });
++});

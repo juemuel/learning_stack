@@ -1,0 +1,151 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+stderr | tests/learning/learning-service.test.ts > AI 增强判定（Task 3：aiEnhanceFeedback；design §6） > judge 抛错 → 降级为 rule 结果：提交成功、incorrect、judgedBy rule、反馈用题库 incorrect 文案
+[learning] ai judge degraded: 网络失败
+
+stderr | tests/learning/learning-service.test.ts > completeVersion 后锁外预生成下一版（2026-09-24 eager 切片 Task 3） > 调度抛错不回滚完成：主线 completed 落盘、响应成功
+[learning] next version prefetch failed: temporary scheduler error
+
+stderr | tests/review/review-routes.test.ts > 复习 API：summary / queue（脱敏 + 到期过滤，spec §6） > summary 计数与到期队列；queue 脱敏无正确答案
+[generation] attempt error: job not found: job-15a240fee84f4cb3
+
+stderr | tests/review/review-routes.test.ts > 复习 API：summary / queue（脱敏 + 到期过滤，spec §6） > 非法 courseId → 404；无复习数据 → 空计数/空队列
+[generation] attempt error: snapshot package verification failed: c75581308c530cd24/syl-260b77703ede49b8/v2
+
+stderr | tests/review/review-routes.test.ts > 复习 API：POST sessions（幂等 + 模式语义 + 上界 + 空队列，spec §3.2/§6） > 错题重练不受到期约束；无错题/无到期项 → 404 REVIEW_QUEUE_EMPTY
+[generation] attempt error: CONTRACT_NOT_APPROVED 大纲绑定的课程设计已不是当前生效版本；请从新 Contract 重新生成大纲后再生成版本
+
+stderr | tests/generation/generation-service.test.ts > GenerationService.trigger（spec §6.1/§9.5） > legacy rev-N（无 learningDesign）→ context.learningDesign 为归一化契约（等价负载规则）
+[generation] attempt error: job not found: job-3946b9d6f4e544c9
+
+stderr | tests/generation/generation-service.test.ts > GenerationService.trigger（spec §6.1/§9.5） > Reviewer seam：缺省 deterministic-only；语义审查失败 → Job failed(QUALITY_GATE_FAILED)
+[generation] attempt error: QUALITY_GATE_FAILED 案例题组覆盖不足
+
+stderr | tests/generation/generation-service.test.ts > GenerationService 失败与重试（spec §9.5） > 生成器传输失败 → failed(AI_UNAVAILABLE, retryable)；retry（自有键）→ attempt 2 成功、attempt 1 历史保留
+[generation] attempt error: 首轮失败
+
+stderr | tests/generation/generation-service.test.ts > GenerationService（Task 5：Contract revision 溯源与一致性） > 旧大纲 + 新已批准 Contract → 拒绝（新 Version 只能绑定当前 ApprovedContract），生成器零调用
+[generation] attempt error: CONTRACT_NOT_APPROVED 大纲绑定的课程设计已不是当前生效版本；请从新 Contract 重新生成大纲后再生成版本
+
+stderr | tests/generation/generation-service.test.ts > GenerationService（Task 5：Contract revision 溯源与一致性） > SyllabusRevision 无 Contract 绑定（shim/历史课程）→ 拒绝生成正式快照（CONTRACT_NOT_APPROVED）
+[generation] attempt error: CONTRACT_NOT_APPROVED 当前大纲修订未绑定已批准的课程设计（Contract）；请先完成 Contract 生成与确认，再从新大纲生成版本
+
+stderr | tests/generation/generation-service.test.ts > trigger 对既有失败 Job 的语义（2026-09-23 学习页启动流修复） > 同身份存在 failed Job → 返回该 Job（202 语义），不再 409——页面轮询见失败并可用 retry
+[generation] attempt error: 坏输出
+
+stderr | tests/generation/generation-service.test.ts > trigger 对既有失败 Job 的语义（2026-09-23 学习页启动流修复） > 同身份存在 failed Job → 返回该 Job（202 语义），不再 409——页面轮询见失败并可用 retry
+[generation] attempt error: CONTRACT_NOT_APPROVED 大纲绑定的课程设计已不是当前生效版本；请从新 Contract 重新生成大纲后再生成版本
+
+stderr | tests/review/item-creation.test.ts > 复习项创建钩子（spec §4 映射 + 标记先行 + 幂等） > 标记先于任何 item 写入：item 写入全失败 → 无 item、标记留存、主线完成仍成功
+[review] complete-version hook failed (marker retained for startup recovery) Error: injected item write failure #1
+    at FailingItemStore.saveItem (C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/tests/review/item-creation.test.ts:87:54)
+    at deriveAndPersistReviewItems (C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/src/modules/review/item-creation.ts:139:23)
+    at createReviewItemsFromSession (C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/src/modules/review/item-creation.ts:166:3)
+    at C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/src/modules/learning/learning-service.ts:341:11
+    at CourseLock.withLock (C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/src/modules/authoring/course-lock.ts:17:14)
+    at LearningService.withinCompleteVersion (C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/src/modules/learning/learning-service.ts:316:21)
+    at LearningService.completeVersion (C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/src/modules/learning/learning-service.ts:294:20)
+    at completeV1 (C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/tests/review/item-creation.test.ts:176:3)
+    at C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/tests/review/item-creation.test.ts:214:21
+    at file:///D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@vitest+runner@4.1.11/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+stderr | tests/review/item-creation.test.ts > 复习项创建钩子（spec §4 映射 + 标记先行 + 幂等） > 部分项失败 → 已写入项留存、标记留存；主线完成仍成功
+[review] complete-version hook failed (marker retained for startup recovery) Error: injected item write failure #2
+    at FailingItemStore.saveItem (C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/tests/review/item-creation.test.ts:87:54)
+    at deriveAndPersistReviewItems (C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/src/modules/review/item-creation.ts:139:23)
+    at createReviewItemsFromSession (C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/src/modules/review/item-creation.ts:166:3)
+    at C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/src/modules/learning/learning-service.ts:341:11
+    at CourseLock.withLock (C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/src/modules/authoring/course-lock.ts:17:14)
+    at LearningService.withinCompleteVersion (C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/src/modules/learning/learning-service.ts:316:21)
+    at LearningService.completeVersion (C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/src/modules/learning/learning-service.ts:294:20)
+    at completeV1 (C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/tests/review/item-creation.test.ts:176:3)
+    at C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/tests/review/item-creation.test.ts:225:21
+    at file:///D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@vitest+runner@4.1.11/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+stderr | tests/review/item-creation.test.ts > startupReviewRecovery（spec §4.1：幂等补齐 + fail-closed） > 缺失项幂等补齐 → 标记删除 → 无重复；重复恢复零新增直接删标记
+[review] complete-version hook failed (marker retained for startup recovery) Error: injected item write failure #2
+    at FailingItemStore.saveItem (C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/tests/review/item-creation.test.ts:87:54)
+    at deriveAndPersistReviewItems (C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/src/modules/review/item-creation.ts:139:23)
+    at createReviewItemsFromSession (C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/src/modules/review/item-creation.ts:166:3)
+    at C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/src/modules/learning/learning-service.ts:341:11
+    at CourseLock.withLock (C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/src/modules/authoring/course-lock.ts:17:14)
+    at LearningService.withinCompleteVersion (C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/src/modules/learning/learning-service.ts:316:21)
+    at LearningService.completeVersion (C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/src/modules/learning/learning-service.ts:294:20)
+    at completeV1 (C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/tests/review/item-creation.test.ts:176:3)
+    at C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/tests/review/item-creation.test.ts:250:21
+    at file:///D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@vitest+runner@4.1.11/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+stderr | tests/acceptance/slice-sb.test.ts > S-B end-to-end acceptance（设计包 B.8 七场景） > 场景 1 生成主链：开始 v1 → Job → 快照 → 会话 → 答题 → 完成版本 → 解锁 v2
+[generation] attempt error: job not found: job-f0860d208094433d
+
+stderr | tests/acceptance/slice-sb.test.ts > S-B end-to-end acceptance（设计包 B.8 七场景） > 场景 3 失败与重试：AI 失败 → failed(retryable) → retry（自有键）→ attempt 2 成功
+[generation] attempt error: [object Object]
+
+stderr | tests/acceptance/slice-sb.test.ts > S-B end-to-end acceptance（设计包 B.8 七场景） > 场景 3 失败与重试：AI 失败 → failed(retryable) → retry（自有键）→ attempt 2 成功
+[generation] attempt failed with unmapped error: { reason: 'REQUEST_FAILED', message: '首轮失败' }
+
+stderr | tests/acceptance/slice-sd.test.ts > S-D 端到端验收（spec §9） > 验收 5 主线解耦：存在未完成复习项时，主线下一 Version 照常生成/学习
+[generation] attempt error: ENOENT ENOENT: no such file or directory, open 'C:\Users\juemuel\AppData\Local\Temp\slice-sd-dec-runtime-3aif8R\authoring\jobs.jsonl'
+
+stderr | tests/generation/version-prefetch.test.ts > VersionPrefetchScheduler（Task 1：幂等预生成调度） > provider 未配置 → persist-then-fail：Job 先落盘，attempt 以 AI_UNAVAILABLE 失败收场
+[generation] attempt error: AI_UNAVAILABLE 未配置 AI provider
+
+stderr | tests/generation/version-prefetch.test.ts > VersionPrefetchScheduler（Task 1：幂等预生成调度） > 失败 Job 的状态可见（jobId + errorCode），调度异常映射 failed
+[generation] attempt error: provider down
+
+stderr | tests/generation/version-prefetch.test.ts > VersionPrefetchScheduler（Task 1：幂等预生成调度） > 失败 Job 的状态可见（jobId + errorCode），调度异常映射 failed
+[prefetch] schedule failed (syllabus-activated v99): VERSION_NOT_FOUND
+
+stderr | tests/acceptance/eager-version-generation.test.ts > buildServer 装配：激活后 v1 预生成（Task 2 遗漏修复回归） > 未配置 version provider → 激活仍成功，v1 Job 以 AI_UNAVAILABLE 可见失败（persist-then-fail）
+[generation] attempt error: AI_UNAVAILABLE 未配置 AI provider
+
+stderr | tests/syllabus/syllabus-service.test.ts > 激活即冻结与 v1 预生成（2026-09-24 eager 切片 Task 2） > 调度失败不回滚激活：主线 current 已落盘，异常只记日志
+[syllabus] v1 prefetch failed: scheduler unavailable
+
+stderr | tests/generation/generation-routes.test.ts > generation routes（SB-7） > 未配置 versionGenerator → HTTP 503 AI_UNAVAILABLE fail-fast 不变（预生成已为 v1 建 Job；v2 无 Job → 503）
+[generation] attempt error: AI_UNAVAILABLE 未配置 AI provider
+
+stderr | tests/generation/generation-routes.test.ts > generation routes（SB-7） > 未知课程/非法 blueprint → 404（COURSE_NOT_FOUND / VERSION_NOT_FOUND）
+[generation] attempt error: job not found: job-7d8ed28eb2da4085
+
+stderr | tests/learning/learning-routes.test.ts > learning routes（SB-10） > 全链：建会话（201）→ 学习视图（无答案载荷）→ 答题判定 → completeActivity → completeVersion（解锁 v2）
+[generation] attempt error: ENOENT ENOENT: no such file or directory, open 'C:\Users\juemuel\AppData\Local\Temp\learn-routes-QPl7Ob\authoring\jobs.jsonl'
+
+stderr | tests/web/create-course-wizard.test.tsx > create course wizard > walks through the three steps and saves with an Idempotency-Key
+No routes matched location "/author/courses/my-course/map" 
+
+stderr | tests/web/create-course-wizard.test.tsx > create course wizard > regression: module ids stay unique after delete-then-add
+No routes matched location "/author/courses/my-course/map" 
+
+stderr | tests/web/create-course-wizard.test.tsx > create course wizard > regression: lesson ids stay unique within a module after delete-then-add
+No routes matched location "/author/courses/my-course/map" 
+
+stderr | tests/syllabus/syllabus-routes.test.ts > syllabus routes > activate 完成闭环（draft 删除 / current 生效）；过期令牌再激活 → 409 SYLLABUS_CHANGED
+[generation] attempt error: CONTRACT_NOT_APPROVED 当前大纲修订未绑定已批准的课程设计（Contract）；请先完成 Contract 生成与确认，再从新大纲生成版本
+
+stderr | tests/syllabus/syllabus-routes.test.ts > syllabus routes > activate 完成闭环（draft 删除 / current 生效）；过期令牌再激活 → 409 SYLLABUS_CHANGED
+[generation] attempt error: CONTRACT_NOT_APPROVED 当前大纲修订未绑定已批准的课程设计（Contract）；请先完成 Contract 生成与确认，再从新大纲生成版本
+
+stderr | tests/syllabus/syllabus-routes.test.ts > contract routes（Task 3：seed → draft → revise → approve → outline） > POST /api/authoring/contract/generate 只保存 Contract Draft；缺 key 400；缺 seed 400
+[generation] attempt error: CONTRACT_NOT_APPROVED 当前大纲修订未绑定已批准的课程设计（Contract）；请先完成 Contract 生成与确认，再从新大纲生成版本
+
+stderr | tests/acceptance/slice-sa.test.ts > S-A end-to-end acceptance > 全主链：生成→审阅→微调（带 key）→激活→磁盘布局 + completed 事件
+[generation] attempt error: CONTRACT_NOT_APPROVED 当前大纲修订未绑定已批准的课程设计（Contract）；请先完成 Contract 生成与确认，再从新大纲生成版本
+
+stderr | tests/acceptance/slice-sa.test.ts > S-A end-to-end acceptance > 重启持久性：同 runtimeRoot 冷启动后 current 仍在、无再生、无 rev-2
+[generation] attempt error: CONTRACT_NOT_APPROVED 当前大纲修订未绑定已批准的课程设计（Contract）；请先完成 Contract 生成与确认，再从新大纲生成版本
+
+stderr | tests/acceptance/slice-sa.test.ts
+[generation] attempt error: ENOENT ENOENT: no such file or directory, open 'C:\Users\juemuel\AppData\Local\Temp\learning-studio-sa-runtime-ucCubs\authoring\jobs.jsonl'
+
+stderr | tests/generation/legacy-teaching-norms.e2e.test.ts > legacy rev-N → Version 生成上下文（Task 6 端到端兼容） > 旧包读取归一化 → 概览 DTO 含 learningDesign → 生成上下文带等价负载规则
+[generation] attempt error: CONTRACT_NOT_APPROVED 当前大纲修订未绑定已批准的课程设计（Contract）；请先完成 Contract 生成与确认，再从新大纲生成版本
+
+···········································································································································································································································································································································································································································································································································································································································································································································································································································································································································································································································-----
+
+ Test Files  113 passed | 1 skipped (114)
+      Tests  1003 passed | 5 skipped (1008)
+   Start at  04:59:01
+   Duration  100.30s (transform 1.78s, setup 0ms, import 17.34s, tests 54.42s, environment 15.14s)
+

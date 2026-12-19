@@ -1,0 +1,272 @@
+{
+  "flowId": "flow-87e799ef-15c2-4efa-a73d-30e703588dab",
+  "stepId": "flow-87e799ef-15c2-4efa-a73d-30e703588dab-step-018",
+  "record": {
+    "stepId": "flow-87e799ef-15c2-4efa-a73d-30e703588dab-step-018",
+    "templateStepId": "decode:activity-editor",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:activity-editor",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T09:48:29.492Z",
+    "finishedAt": "2026-10-11T09:48:29.499Z",
+    "durationMilliseconds": 7,
+    "callStarted": null,
+    "inputHash": "bbbb916c99cda666c69151ea1183f955f02bcea85b83d0c0c984518d60f82cff",
+    "outputHash": "6a74e2523f536890f6102ff5febd060e6bebfceca871807647bb1ded1b026f08",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\n  \"activity\": {\n    \"id\": \"slot_0\",\n    \"title\": \"期货的定义与功能\",\n    \"kind\": \"lesson\",\n    \"purpose\": \"能够解释期货的定义和功能\",\n    \"contentBlocks\": [\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot_0-b1\",\n        \"level\": 1,\n        \"text\": \"引入\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot_0-b2\",\n        \"paragraphs\": [\n          \"在虚构教学场景中，我们想象小明是一个苹果种植户。收获季节快到了，小明担心苹果价格可能会从现在的每公斤10元下跌。他听说期货市场可以帮助锁定价格，但他对期货一无所知。今天，我们就一起帮助小明理解期货的定义和功能，看看它如何管理价格风险。这个任务就像帮小明整理他的销售计划，通过一种工具来提前固定价格。\"\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot_0-b3\",\n        \"level\": 1,\n        \"text\": \"讲解\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot_0-b4\",\n        \"paragraphs\": [\n          \"为了帮小明解决这个问题，我们来看看期货是什么。期货是一种标准化合约，它规定了在未来某个特定日期，以今天确定的价格买卖某种商品或金融资产的义务。简单来说，它就像一张预约单，现在约定好价格和时间，将来必须按此交易。期货的主要功能包括：价格发现，通过市场交易形成未来价格的预期；风险转移，让生产者或消费者把价格风险转给投机者；以及流动性，方便买卖操作。\",\n          \"现在，我们来做个小实验。原条件：小明作为生产者，卖出期货合约锁定苹果价格。假设他卖出10手合约，每手100公斤，价格每公斤10元。如果未来价格下跌到8元，他避免了损失；如果价格上涨到12元，他错过了收益。我们只改变一个条件：如果小明作为消费者（比如一个果汁加工厂）买入期货合约，会发生什么？请思考并记录：当小明买入期货时，他锁定了购买价格。如果价格下跌，他可能受损（因为必须以高价买入）；如果价格上涨，他受益（因为锁定了低价）。观察不变的是，无论方向如何，期货价格通常跟随现货价格变动，但通过合约义务，风险被固定了。这个实验告诉我们，期货的方向（卖出或买入）决定了风险转移的对象：卖出转移价格下跌风险，买入转移价格上涨风险。\"\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot_0-b5\",\n        \"level\": 1,\n        \"text\": \"示范\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot_0-b6\",\n        \"paragraphs\": [\n          \"我们一步步示范小明如何使用期货。首先，小明在期货交易所找到苹果期货合约，每手代表100公斤苹果，当前价格每公斤10元。他决定卖出10手合约，锁定总价值10,000元。到期时，无论现货价格如何，小明必须以每公斤10元卖出苹果。如果价格跌到8元，他避免了2,000元损失（因为现货收入8,000元，期货锁定收入10,000元）；如果涨到12元，他本可以多赚2,000元（现货收入12,000元，期货锁定收入10,000元），但锁定了价格。这个过程展示了期货如何通过义务来管理风险。\"\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot_0-b7\",\n        \"level\": 1,\n        \"text\": \"练习\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot_0-b8\",\n        \"paragraphs\": [\n          \"现在，请你独立应用。想象一个新情境：小华是一个面包师，需要购买小麦。当前小麦现货价格每吨2,000元，小华担心涨价。他考虑买入期货合约来锁定成本。根据我们教的规则，解释期货的定义和功能在这个情境中如何应用。完成后，检查你的理解。\"\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot_0-b9\",\n        \"level\": 1,\n        \"text\": \"小结\"\n      },\n      {\n        \"type\": \"summary\",\n        \"blockId\": \"slot_0-b10\",\n        \"points\": [\n          \"今天我们通过小明的故事认识了期货：它是一种标准化合约，用于未来交易，主要功能包括价格发现和风险转移。\",\n          \"我们示范了如何卖出期货锁定价格，并通过小实验观察了方向变化的影响：卖出转移价格下跌风险，买入转移价格上涨风险。\",\n          \"记住，期货是风险管理工具，但不保证盈利，可能涉及损失风险。本内容仅为教育目的，不构成投资建议，请勿用于实盘交易。\"\n        ]\n      }\n    ],\n    \"questionBindings\": [\n      {\n        \"bindingId\": \"slot_0-bind1\",\n        \"questionId\": \"slot_0-q1\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 0\n      },\n      {\n        \"bindingId\": \"slot_0-bind2\",\n        \"questionId\": \"slot_0-q2\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 1\n      },\n      {\n        \"bindingId\": \"slot_0-bind3\",\n        \"questionId\": \"slot_0-q3\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 2\n      },\n      {\n        \"bindingId\": \"slot_0-bind4\",\n        \"questionId\": \"slot_0-q4\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 3\n      }\n    ],\n    \"completionRule\": {\n      \"type\": \"required-questions-correct\"\n    }\n  },\n  \"questions\": [\n    {\n      \"id\": \"slot_0-q1\",\n      \"type\": \"single-choice\",\n      \"prompt\": \"期货的主要功能是什么？\",\n      \"choices\": [\n        {\n          \"id\": \"slot_0-q1-c1\",\n          \"text\": \"投机\"\n        },\n        {\n          \"id\": \"slot_0-q1-c2\",\n          \"text\": \"价格发现和风险转移\"\n        },\n        {\n          \"id\": \"slot_0-q1-c3\",\n          \"text\": \"储存商品\"\n        },\n        {\n          \"id\": \"slot_0-q1-c4\",\n          \"text\": \"融资\"\n        }\n      ],\n      \"correctChoiceId\": \"slot_0-q1-c2\",\n      \"feedback\": {\n        \"correct\": \"正确！期货通过市场交易帮助发现未来价格，并允许风险转移，这我们在讲解中已说明。\",\n        \"incorrect\": \"请回顾讲解部分，思考期货的主要功能是什么。注意区分主要功能和衍生功能，以及期货与现货的区别。\"\n      },\n      \"knowledgePointIds\": [\n        \"slot_0-kp1\"\n      ],\n      \"reviewable\": true\n    },\n    {\n      \"id\": \"slot_0-q2\",\n      \"type\": \"multiple-choice\",\n      \"prompt\": \"期货合约的要素包括哪些？\",\n      \"choices\": [\n        {\n          \"id\": \"slot_0-q2-c1\",\n          \"text\": \"标的资产\"\n        },\n        {\n          \"id\": \"slot_0-q2-c2\",\n          \"text\": \"到期日\"\n        },\n        {\n          \"id\": \"slot_0-q2-c3\",\n          \"text\": \"合约大小\"\n        },\n        {\n          \"id\": \"slot_0-q2-c4\",\n          \"text\": \"交易时间\"\n        }\n      ],\n      \"correctChoiceIds\": [\n        \"slot_0-q2-c1\",\n        \"slot_0-q2-c2\",\n        \"slot_0-q2-c3\"\n      ],\n      \"feedback\": {\n        \"correct\": \"很好！这些是期货合约的基本要素，我们在示范中提到了合约大小和到期日。\",\n        \"incorrect\": \"请复习示范部分，注意期货合约必须明确哪些内容。思考交易时间是否是合约本身的核心要素。\"\n      },\n      \"knowledgePointIds\": [\n        \"slot_0-kp2\"\n      ],\n      \"reviewable\": true\n    },\n    {\n      \"id\": \"slot_0-q3\",\n      \"type\": \"self-check\",\n      \"prompt\": \"检查你对期货定义的理解\",\n      \"rubric\": [\n        \"能说出期货是一种未来合约\",\n        \"能解释价格发现功能\",\n        \"能描述风险转移机制\"\n      ],\n      \"feedback\": {\n        \"correct\": \"你已掌握期货的基本定义和功能！\",\n        \"incorrect\": \"请对照讲解部分，确保你理解了合约的义务性和功能。\"\n      },\n      \"knowledgePointIds\": [\n        \"slot_0-kp1\",\n        \"slot_0-kp2\"\n      ],\n      \"reviewable\": true\n    },\n    {\n      \"id\": \"slot_0-q4\",\n      \"type\": \"single-choice\",\n      \"prompt\": \"在小华的情境中，期货如何帮助他管理风险？\",\n      \"choices\": [\n        {\n          \"id\": \"slot_0-q4-c1\",\n          \"text\": \"小华买入期货合约，锁定购买价格。如果价格上涨，他受益；如果价格下跌，他受损。这体现了期货的价格发现和风险转移功能。\"\n        },\n        {\n          \"id\": \"slot_0-q4-c2\",\n          \"text\": \"小华买入期货合约，可以保证他永远以最低价格购买小麦。\"\n        },\n        {\n          \"id\": \"slot_0-q4-c3\",\n          \"text\": \"小华卖出期货合约，锁定销售价格，从而盈利。\"\n        },\n        {\n          \"id\": \"slot_0-q4-c4\",\n          \"text\": \"期货合约是一种现货交易，可以立即交付小麦。\"\n        }\n      ],\n      \"correctChoiceId\": \"slot_0-q4-c1\",\n      \"feedback\": {\n        \"correct\": \"正确！小华作为消费者，买入期货可以锁定购买价格，从而管理价格上涨风险。这正是期货风险转移功能的体现，同时市场也通过交易发现未来价格。\",\n        \"incorrect\": \"请检查小华的角色：他是需要购买小麦的消费者，应该买入期货还是卖出？期货能保证最低价格吗？期货与现货交易有什么区别？请回顾讲解和示范部分。\"\n      },\n      \"knowledgePointIds\": [\n        \"slot_0-kp1\",\n        \"slot_0-kp2\"\n      ],\n      \"reviewable\": true\n    }\n  ],\n  \"coveredGoals\": [\n    \"能解释期货的定义和功能\"\n  ],\n  \"teachingSummary\": \"在本小课中，我们通过虚构场景帮助小明理解期货：期货是一种标准化合约，用于未来交易，主要功能包括价格发现和风险转移。我们示范了如何卖出期货锁定价格，并通过小实验观察了方向变化的影响：卖出转移价格下跌风险，买入转移价格上涨风险。练习部分让你在小华的新情境中应用，巩固了定义和功能的理解。记住，期货是风险管理工具，但不保证盈利，可能涉及损失风险。本内容仅为教育目的，不构成投资建议。\"\n}"
+  },
+  "output": {
+    "activity": {
+      "id": "slot_0",
+      "title": "期货的定义与功能",
+      "kind": "lesson",
+      "purpose": "能够解释期货的定义和功能",
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "blockId": "slot_0-b1",
+          "level": 1,
+          "text": "引入"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-b2",
+          "paragraphs": [
+            "在虚构教学场景中，我们想象小明是一个苹果种植户。收获季节快到了，小明担心苹果价格可能会从现在的每公斤10元下跌。他听说期货市场可以帮助锁定价格，但他对期货一无所知。今天，我们就一起帮助小明理解期货的定义和功能，看看它如何管理价格风险。这个任务就像帮小明整理他的销售计划，通过一种工具来提前固定价格。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot_0-b3",
+          "level": 1,
+          "text": "讲解"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-b4",
+          "paragraphs": [
+            "为了帮小明解决这个问题，我们来看看期货是什么。期货是一种标准化合约，它规定了在未来某个特定日期，以今天确定的价格买卖某种商品或金融资产的义务。简单来说，它就像一张预约单，现在约定好价格和时间，将来必须按此交易。期货的主要功能包括：价格发现，通过市场交易形成未来价格的预期；风险转移，让生产者或消费者把价格风险转给投机者；以及流动性，方便买卖操作。",
+            "现在，我们来做个小实验。原条件：小明作为生产者，卖出期货合约锁定苹果价格。假设他卖出10手合约，每手100公斤，价格每公斤10元。如果未来价格下跌到8元，他避免了损失；如果价格上涨到12元，他错过了收益。我们只改变一个条件：如果小明作为消费者（比如一个果汁加工厂）买入期货合约，会发生什么？请思考并记录：当小明买入期货时，他锁定了购买价格。如果价格下跌，他可能受损（因为必须以高价买入）；如果价格上涨，他受益（因为锁定了低价）。观察不变的是，无论方向如何，期货价格通常跟随现货价格变动，但通过合约义务，风险被固定了。这个实验告诉我们，期货的方向（卖出或买入）决定了风险转移的对象：卖出转移价格下跌风险，买入转移价格上涨风险。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot_0-b5",
+          "level": 1,
+          "text": "示范"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-b6",
+          "paragraphs": [
+            "我们一步步示范小明如何使用期货。首先，小明在期货交易所找到苹果期货合约，每手代表100公斤苹果，当前价格每公斤10元。他决定卖出10手合约，锁定总价值10,000元。到期时，无论现货价格如何，小明必须以每公斤10元卖出苹果。如果价格跌到8元，他避免了2,000元损失（因为现货收入8,000元，期货锁定收入10,000元）；如果涨到12元，他本可以多赚2,000元（现货收入12,000元，期货锁定收入10,000元），但锁定了价格。这个过程展示了期货如何通过义务来管理风险。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot_0-b7",
+          "level": 1,
+          "text": "练习"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-b8",
+          "paragraphs": [
+            "现在，请你独立应用。想象一个新情境：小华是一个面包师，需要购买小麦。当前小麦现货价格每吨2,000元，小华担心涨价。他考虑买入期货合约来锁定成本。根据我们教的规则，解释期货的定义和功能在这个情境中如何应用。完成后，检查你的理解。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot_0-b9",
+          "level": 1,
+          "text": "小结"
+        },
+        {
+          "type": "summary",
+          "blockId": "slot_0-b10",
+          "points": [
+            "今天我们通过小明的故事认识了期货：它是一种标准化合约，用于未来交易，主要功能包括价格发现和风险转移。",
+            "我们示范了如何卖出期货锁定价格，并通过小实验观察了方向变化的影响：卖出转移价格下跌风险，买入转移价格上涨风险。",
+            "记住，期货是风险管理工具，但不保证盈利，可能涉及损失风险。本内容仅为教育目的，不构成投资建议，请勿用于实盘交易。"
+          ]
+        }
+      ],
+      "questionBindings": [
+        {
+          "bindingId": "slot_0-bind1",
+          "questionId": "slot_0-q1",
+          "placement": "activity-end",
+          "required": true,
+          "order": 0
+        },
+        {
+          "bindingId": "slot_0-bind2",
+          "questionId": "slot_0-q2",
+          "placement": "activity-end",
+          "required": true,
+          "order": 1
+        },
+        {
+          "bindingId": "slot_0-bind3",
+          "questionId": "slot_0-q3",
+          "placement": "activity-end",
+          "required": true,
+          "order": 2
+        },
+        {
+          "bindingId": "slot_0-bind4",
+          "questionId": "slot_0-q4",
+          "placement": "activity-end",
+          "required": true,
+          "order": 3
+        }
+      ],
+      "completionRule": {
+        "type": "required-questions-correct"
+      }
+    },
+    "questions": [
+      {
+        "id": "slot_0-q1",
+        "type": "single-choice",
+        "prompt": "期货的主要功能是什么？",
+        "choices": [
+          {
+            "id": "slot_0-q1-c1",
+            "text": "投机"
+          },
+          {
+            "id": "slot_0-q1-c2",
+            "text": "价格发现和风险转移"
+          },
+          {
+            "id": "slot_0-q1-c3",
+            "text": "储存商品"
+          },
+          {
+            "id": "slot_0-q1-c4",
+            "text": "融资"
+          }
+        ],
+        "correctChoiceId": "slot_0-q1-c2",
+        "feedback": {
+          "correct": "正确！期货通过市场交易帮助发现未来价格，并允许风险转移，这我们在讲解中已说明。",
+          "incorrect": "请回顾讲解部分，思考期货的主要功能是什么。注意区分主要功能和衍生功能，以及期货与现货的区别。"
+        },
+        "knowledgePointIds": [
+          "slot_0-kp1"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot_0-q2",
+        "type": "multiple-choice",
+        "prompt": "期货合约的要素包括哪些？",
+        "choices": [
+          {
+            "id": "slot_0-q2-c1",
+            "text": "标的资产"
+          },
+          {
+            "id": "slot_0-q2-c2",
+            "text": "到期日"
+          },
+          {
+            "id": "slot_0-q2-c3",
+            "text": "合约大小"
+          },
+          {
+            "id": "slot_0-q2-c4",
+            "text": "交易时间"
+          }
+        ],
+        "correctChoiceIds": [
+          "slot_0-q2-c1",
+          "slot_0-q2-c2",
+          "slot_0-q2-c3"
+        ],
+        "feedback": {
+          "correct": "很好！这些是期货合约的基本要素，我们在示范中提到了合约大小和到期日。",
+          "incorrect": "请复习示范部分，注意期货合约必须明确哪些内容。思考交易时间是否是合约本身的核心要素。"
+        },
+        "knowledgePointIds": [
+          "slot_0-kp2"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot_0-q3",
+        "type": "self-check",
+        "prompt": "检查你对期货定义的理解",
+        "rubric": [
+          "能说出期货是一种未来合约",
+          "能解释价格发现功能",
+          "能描述风险转移机制"
+        ],
+        "feedback": {
+          "correct": "你已掌握期货的基本定义和功能！",
+          "incorrect": "请对照讲解部分，确保你理解了合约的义务性和功能。"
+        },
+        "knowledgePointIds": [
+          "slot_0-kp1",
+          "slot_0-kp2"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot_0-q4",
+        "type": "single-choice",
+        "prompt": "在小华的情境中，期货如何帮助他管理风险？",
+        "choices": [
+          {
+            "id": "slot_0-q4-c1",
+            "text": "小华买入期货合约，锁定购买价格。如果价格上涨，他受益；如果价格下跌，他受损。这体现了期货的价格发现和风险转移功能。"
+          },
+          {
+            "id": "slot_0-q4-c2",
+            "text": "小华买入期货合约，可以保证他永远以最低价格购买小麦。"
+          },
+          {
+            "id": "slot_0-q4-c3",
+            "text": "小华卖出期货合约，锁定销售价格，从而盈利。"
+          },
+          {
+            "id": "slot_0-q4-c4",
+            "text": "期货合约是一种现货交易，可以立即交付小麦。"
+          }
+        ],
+        "correctChoiceId": "slot_0-q4-c1",
+        "feedback": {
+          "correct": "正确！小华作为消费者，买入期货可以锁定购买价格，从而管理价格上涨风险。这正是期货风险转移功能的体现，同时市场也通过交易发现未来价格。",
+          "incorrect": "请检查小华的角色：他是需要购买小麦的消费者，应该买入期货还是卖出？期货能保证最低价格吗？期货与现货交易有什么区别？请回顾讲解和示范部分。"
+        },
+        "knowledgePointIds": [
+          "slot_0-kp1",
+          "slot_0-kp2"
+        ],
+        "reviewable": true
+      }
+    ],
+    "coveredGoals": [
+      "能解释期货的定义和功能"
+    ],
+    "teachingSummary": "在本小课中，我们通过虚构场景帮助小明理解期货：期货是一种标准化合约，用于未来交易，主要功能包括价格发现和风险转移。我们示范了如何卖出期货锁定价格，并通过小实验观察了方向变化的影响：卖出转移价格下跌风险，买入转移价格上涨风险。练习部分让你在小华的新情境中应用，巩固了定义和功能的理解。记住，期货是风险管理工具，但不保证盈利，可能涉及损失风险。本内容仅为教育目的，不构成投资建议。"
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "bbbb916c99cda666c69151ea1183f955f02bcea85b83d0c0c984518d60f82cff",
+  "outputHash": "6a74e2523f536890f6102ff5febd060e6bebfceca871807647bb1ded1b026f08",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

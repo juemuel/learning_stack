@@ -1,0 +1,208 @@
+{
+  "samplingCodeSha": "940e260d4d9c0ffeae96a6edafe07135f1078118",
+  "currentRound": {
+    "round": "iteration-18",
+    "calls": 5,
+    "rawFiles": 5,
+    "received": 5,
+    "failed": 0,
+    "normalizationEvents": 0,
+    "phaseCounts": {
+      "plan": 1,
+      "draft": 2,
+      "editor": 2
+    },
+    "requestLedger": [
+      {
+        "n": 1,
+        "phase": "plan",
+        "model": "dots3-note-prev",
+        "hash": "061265320c3fcc9452f62feee795821392984d93665f40a92a316482ab8ffaf0",
+        "milliseconds": 28938,
+        "status": "received",
+        "bytes": 2158,
+        "requestHash": "061265320c3fcc9452f62feee795821392984d93665f40a92a316482ab8ffaf0",
+        "rawHash": "e82f74852b1cc98545c625a7800b1acdd3bb5d600af6797fa6c0840441f2857a",
+        "rawPresent": true,
+        "providerThinkingRequestFlag": false,
+        "wireThinkingMapped": false,
+        "actualAuthBranch": "Bearer",
+        "privateBindings": []
+      },
+      {
+        "n": 2,
+        "phase": "draft",
+        "model": "dots3-note-prev",
+        "hash": "1294abc61fe8347133c25a3038876da66424d1bdbe3e5d7fa8b8cecf1dc5788a",
+        "milliseconds": 92276,
+        "status": "received",
+        "bytes": 11238,
+        "requestHash": "1294abc61fe8347133c25a3038876da66424d1bdbe3e5d7fa8b8cecf1dc5788a",
+        "rawHash": "bae1ce888fcff8aec1512ada2fc14da8ca5e9cad1172ac5fcc9ee91b968c0f35",
+        "rawPresent": true,
+        "providerThinkingRequestFlag": false,
+        "wireThinkingMapped": false,
+        "actualAuthBranch": "Bearer",
+        "privateBindings": [
+          {
+            "path": "C:\\Users\\juemuel\\AppData\\Local\\Temp\\adaptive-real-quality-j7WSE2\\adaptive-diagnostics\\adapt-job-a53a56f380144282\\1.draft.json",
+            "truncated": false,
+            "originalBytes": 11238,
+            "savedBytes": 11238,
+            "jobId": "adapt-job-a53a56f380144282",
+            "attemptNo": 1,
+            "phase": "draft",
+            "inputHash": "0aa64ec7cdf48088ddf3ca88b073859b39557bd4ab3fd3c5c7e21eda1dd11dfe",
+            "requestHash": "1294abc61fe8347133c25a3038876da66424d1bdbe3e5d7fa8b8cecf1dc5788a",
+            "rawHash": "bae1ce888fcff8aec1512ada2fc14da8ca5e9cad1172ac5fcc9ee91b968c0f35",
+            "pipelineVersion": "adaptive-ai-editor-v1"
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "phase": "editor",
+        "model": "dots3-note-prev",
+        "hash": "0621edfc63df88819c7ed2a3595f1ff6800b9e8b364420fb223c2526cbef320c",
+        "milliseconds": 72351,
+        "status": "received",
+        "bytes": 9741,
+        "requestHash": "0621edfc63df88819c7ed2a3595f1ff6800b9e8b364420fb223c2526cbef320c",
+        "rawHash": "a29ff1d2c8882aa416cbbe8b14352e80869d7706bc75ec84491af6fea77d60fa",
+        "rawPresent": true,
+        "providerThinkingRequestFlag": true,
+        "wireThinkingMapped": false,
+        "actualAuthBranch": "Bearer",
+        "privateBindings": [
+          {
+            "path": "C:\\Users\\juemuel\\AppData\\Local\\Temp\\adaptive-real-quality-j7WSE2\\adaptive-diagnostics\\adapt-job-a53a56f380144282\\1.json",
+            "truncated": false,
+            "originalBytes": 9741,
+            "savedBytes": 9741,
+            "jobId": "adapt-job-a53a56f380144282",
+            "attemptNo": 1,
+            "phase": "final",
+            "inputHash": "0aa64ec7cdf48088ddf3ca88b073859b39557bd4ab3fd3c5c7e21eda1dd11dfe",
+            "requestHash": "0621edfc63df88819c7ed2a3595f1ff6800b9e8b364420fb223c2526cbef320c",
+            "rawHash": "a29ff1d2c8882aa416cbbe8b14352e80869d7706bc75ec84491af6fea77d60fa",
+            "pipelineVersion": "adaptive-ai-editor-v1"
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "phase": "draft",
+        "model": "dots3-note-prev",
+        "hash": "89f808f7fa87bcf75ee91bc53ebfce66c3e47fbeb9628457e4897ccb6f9ce226",
+        "milliseconds": 73780,
+        "status": "received",
+        "bytes": 8623,
+        "requestHash": "89f808f7fa87bcf75ee91bc53ebfce66c3e47fbeb9628457e4897ccb6f9ce226",
+        "rawHash": "6d9f7af5e1e8d1342e56e63373f037bade78e5780709d7c51c81a0eee00bc519",
+        "rawPresent": true,
+        "providerThinkingRequestFlag": false,
+        "wireThinkingMapped": false,
+        "actualAuthBranch": "Bearer",
+        "privateBindings": [
+          {
+            "path": "C:\\Users\\juemuel\\AppData\\Local\\Temp\\adaptive-real-quality-j7WSE2\\adaptive-diagnostics\\adapt-job-01aa3d4b73744e84\\1.draft.json",
+            "truncated": false,
+            "originalBytes": 8623,
+            "savedBytes": 8623,
+            "jobId": "adapt-job-01aa3d4b73744e84",
+            "attemptNo": 1,
+            "phase": "draft",
+            "inputHash": "11cabe0300ffe5f5fb38337e2f254efadc66a5ef851f63ca39d5c99d6b8d08e2",
+            "requestHash": "89f808f7fa87bcf75ee91bc53ebfce66c3e47fbeb9628457e4897ccb6f9ce226",
+            "rawHash": "6d9f7af5e1e8d1342e56e63373f037bade78e5780709d7c51c81a0eee00bc519",
+            "pipelineVersion": "adaptive-ai-editor-v1"
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "phase": "editor",
+        "model": "dots3-note-prev",
+        "hash": "9a196310588b3749dea7297958a729c71c088836953e6d5d29d3603ba4a0c9b6",
+        "milliseconds": 113696,
+        "status": "received",
+        "bytes": 9538,
+        "requestHash": "9a196310588b3749dea7297958a729c71c088836953e6d5d29d3603ba4a0c9b6",
+        "rawHash": "545cf29fc3a8c895fe443257e8f70785c67559a1ee7b6b4d86c97ac6e073596f",
+        "rawPresent": true,
+        "providerThinkingRequestFlag": true,
+        "wireThinkingMapped": false,
+        "actualAuthBranch": "Bearer",
+        "privateBindings": [
+          {
+            "path": "C:\\Users\\juemuel\\AppData\\Local\\Temp\\adaptive-real-quality-j7WSE2\\adaptive-diagnostics\\adapt-job-01aa3d4b73744e84\\1.json",
+            "truncated": false,
+            "originalBytes": 9538,
+            "savedBytes": 9538,
+            "jobId": "adapt-job-01aa3d4b73744e84",
+            "attemptNo": 1,
+            "phase": "final",
+            "inputHash": "11cabe0300ffe5f5fb38337e2f254efadc66a5ef851f63ca39d5c99d6b8d08e2",
+            "requestHash": "9a196310588b3749dea7297958a729c71c088836953e6d5d29d3603ba4a0c9b6",
+            "rawHash": "545cf29fc3a8c895fe443257e8f70785c67559a1ee7b6b4d86c97ac6e073596f",
+            "pipelineVersion": "adaptive-ai-editor-v1"
+          }
+        ]
+      }
+    ],
+    "actualAuthBranch": "Bearer",
+    "providerThinkingWireMapped": false
+  },
+  "equalityChecks": [
+    {
+      "snapshot": "wrong-then-correct-step1",
+      "request": 3,
+      "sourcePhase": "editor",
+      "normalizationEvents": 0,
+      "equal": {
+        "activity": true,
+        "questions": true,
+        "coveredGoals": true,
+        "teachingSummary": true
+      },
+      "jobId": "adapt-job-a53a56f380144282",
+      "inputHash": "0aa64ec7cdf48088ddf3ca88b073859b39557bd4ab3fd3c5c7e21eda1dd11dfe",
+      "runId": "run-7c462d0421404950",
+      "slotId": "slot0",
+      "activitySnapshotId": "act-snap-1ee44a1951fd41f4"
+    },
+    {
+      "snapshot": "wrong-then-correct-step2",
+      "request": 5,
+      "sourcePhase": "editor",
+      "normalizationEvents": 0,
+      "equal": {
+        "activity": true,
+        "questions": true,
+        "coveredGoals": true,
+        "teachingSummary": true
+      },
+      "jobId": "adapt-job-01aa3d4b73744e84",
+      "inputHash": "11cabe0300ffe5f5fb38337e2f254efadc66a5ef851f63ca39d5c99d6b8d08e2",
+      "runId": "run-7c462d0421404950",
+      "slotId": "slot1",
+      "activitySnapshotId": "act-snap-1331e39da4ab436b"
+    }
+  ],
+  "privatePlanMetadataCompatibility": [
+    {
+      "path": "C:\\Users\\juemuel\\AppData\\Local\\Temp\\adaptive-real-quality-j7WSE2\\adaptive-diagnostics\\adapt-job-ad13738481f34473\\1.json",
+      "truncated": false,
+      "originalBytes": 2158,
+      "savedBytes": 2158
+    }
+  ],
+  "normalizations": [],
+  "safeAuthConfigVerification": {
+    "source": "same loadDotEnvFile+aiGatewayConfigFromEnv read-only separate process; same original file, existing timeout process override; no network",
+    "apiKeyHeaderIsApiKey": false,
+    "apiKeyHeaderName": "omitted; gateway defaults to Authorization Bearer",
+    "timeoutMs": 360000,
+    "networkCalls": 0
+  }
+}

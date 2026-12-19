@@ -1,0 +1,16 @@
+[
+  {
+    "file": "src/web/components/WorkbenchLibrary.tsx",
+    "before": "f1bdf03c45162f840e582e482fe19c86da1b503944f490aea1a716d420a56f97",
+    "after": "ec6ce5cd351b09928d79d852b5a9289814fcc56c3d68e84897261dd9115181a8",
+    "actual": "ec6ce5cd351b09928d79d852b5a9289814fcc56c3d68e84897261dd9115181a8",
+    "matches": true
+  },
+  {
+    "file": "tests/web/workbench-library.test.tsx",
+    "before": "c032600a97c3df7737235be1848d29cfe3b72a91e51aa559f71ddd1448cabf2d",
+    "after": "3ed6eeb3083b6649228c0068e8a347aa719b7d1b89dffc2b3dc1c636a608d54a",
+    "actual": "3ed6eeb3083b6649228c0068e8a347aa719b7d1b89dffc2b3dc1c636a608d54a",
+    "matches": true
+  }
+]

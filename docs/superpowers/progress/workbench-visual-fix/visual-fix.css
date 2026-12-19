@@ -1,0 +1,68 @@
+/* Workbench controls and result strip; existing flow behavior is unchanged. */
+.prompt-unified-page button,
+.prompt-unified-page input,
+.prompt-unified-page select,
+.prompt-unified-page textarea { font-family: inherit; }
+.prompt-unified-page :is(select,input:not([type="checkbox"]):not([type="radio"])) {
+  color: var(--text); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 8px; font-size: 13px; min-height: 36px; padding: 7px 10px;
+}
+.prompt-unified-page :is(select,input,textarea):focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.prompt-unified-page input[type="checkbox"] { accent-color: var(--primary); }
+.prompt-unified-page a:not(.button) { color: var(--primary); text-decoration: none; }
+.prompt-unified-page a:not(.button):hover { text-decoration: underline; }
+.workbench-library-panel { width: 248px; padding: 12px; border-color: var(--line); border-radius: 12px; }
+.workbench-library-tabs { display: flex; gap: 4px; padding: 3px; background: var(--bg); border-radius: 8px; }
+.workbench-library-tabs button { flex: 1; min-height: 32px; padding: 5px 8px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); font-size: 13px; cursor: pointer; }
+.workbench-library-tabs button[aria-pressed="true"] { background: white; color: var(--primary); font-weight: 600; box-shadow: 0 1px 4px #1f243014; }
+.workbench-library label { display: grid; gap: 6px; margin: 3px 0; color: var(--muted); }
+.workbench-library-list { display: grid; gap: 8px; }
+.workbench-library article { padding: 10px; border: 1px solid var(--line); border-radius: 9px; background: white; }
+.workbench-library article.selected-record { border-color: #a6bbf2; background: #f3f6ff; }
+.workbench-record-button { display: block; width: 100%; padding: 0; border: 0; background: transparent; color: var(--text); font-size: 13px; font-weight: 600; line-height: 1.6; cursor: pointer; }
+.workbench-record-button:hover { color: var(--primary); }
+.workbench-library article p { margin: 6px 0; line-height: 1.6; }
+.workbench-library article > .button { margin: 4px 4px 0 0; }
+.workbench-library button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.workbench-run-notices {
+  position: static; inset: auto; flex: none; display: flex; align-items: center; gap: 10px;
+  height: 32px; min-height: 32px; max-height: 32px; padding: 2px 8px;
+  overflow-x: auto; overflow-y: hidden; white-space: nowrap; scrollbar-width: none;
+  border: 1px solid var(--line); border-radius: 8px; background: white; pointer-events: auto;
+}
+.workbench-run-notices > * { flex: none; margin: 0; }
+.workbench-run-notices::-webkit-scrollbar { display: none; }
+.workbench-run-notices > .flow-phase { position: static; inset: auto; display: flex; align-items: center; gap: 8px; max-height: none; overflow: visible; font-size: 12px; order: 3; }
+.workbench-run-notices > .flow-preview-actions { order: -2; display: flex; gap: 6px; padding: 0; margin: 0; border: 0; }
+.workbench-run-notices > .workbench-publications { order: -3; flex-wrap: nowrap; background: transparent; }
+.workbench-run-notices .button { min-height: 24px; padding: 2px 7px; font-size: 12px; }
+.workbench-run-notices > .flow-evidence-drawer { margin: 0; border: 0; }
+.workbench-run-notices > .flow-evidence-drawer[open] { max-height: none; overflow: visible; }
+.workbench-run-notices > .flow-evidence-drawer[open] > .flow-evidence-scroll { position: fixed; top: 180px; right: 24px; z-index: 70; width: min(680px,calc(100vw - 48px)); max-height: calc(100dvh - 210px); padding: 16px; overflow: auto; white-space: normal; background: white; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 36px #1f24302b; }
+.workbench-run-notices > [role="alert"], .workbench-run-notices > .flow-failure { position: fixed; right: 24px; top: 160px; z-index: 60; width: min(600px,calc(100vw - 48px)); max-height: 160px; overflow: auto; white-space: normal; background: var(--error-bg); }
+.prompt-unified-page > h1 { line-height: 20px; font-size: 18px; }
+.workbench-viewing-bar { min-height: 16px; max-height: 18px; }
+.workbench-main .prompt-canvas-toolbar { min-height: 30px; max-height: 30px; overflow-y: hidden; scrollbar-width: none; }
+.workbench-main .prompt-canvas-toolbar::-webkit-scrollbar { display: none; }
+.workbench-main .prompt-canvas-toolbar button { font-family: inherit; }
+
+/* Course overview and learning layouts use the desktop space, not the 1024px shell cap. */
+.content:has(> .course-detail-page),
+.content:has(.activity-teaching-layout) { max-width: none; padding-inline: clamp(20px,3vw,48px); }
+.course-detail-page { width: 100%; max-width: 1560px; margin-inline: auto; }
+.course-detail-page > h1 { font-size: clamp(22px,2vw,28px); margin-top: 16px; }
+.course-detail-page > section { margin-top: 28px; }
+.course-detail-page .version-list { border-radius: 14px; box-shadow: 0 3px 12px #1f243006; }
+.course-detail-page .version-row { min-height: 64px; padding: 16px 20px; gap: 10px 18px; }
+.course-detail-page .version-title { color: var(--text); text-decoration: none; line-height: 1.5; }
+.course-detail-page a.version-title:hover { color: var(--primary); text-decoration: underline; }
+.course-detail-page .version-row:has(a.version-title):hover { background: #f8faff; }
+.course-detail-page .version-id { padding: 4px 8px; border-radius: 7px; background: var(--primary-soft); font-size: 13px; }
+@media (max-width:900px) {
+  .workbench-library-panel { width: min(300px,85%); }
+  .workbench-run-notices { height: 34px; min-height: 34px; max-height: 34px; }
+}
+@media (max-width:700px) {
+  .content:has(> .course-detail-page), .content:has(.activity-teaching-layout) { padding-inline: 14px; }
+  .course-detail-page .version-row { padding: 14px; gap: 8px 12px; }
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "courseId": "cfa--level-1",
+  "sourceSha256": "ce1261f16e185a2838e25e90916c2568d87a114e654303d2a9eb4a0d2afbd667",
+  "sourceOrigin": "legacy-data",
+  "syllabusRevisionId": "syl-00b188c8058340e3",
+  "contractRevisionId": "ctr-30d7fd8dbe6e4e10",
+  "blueprintIds": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5",
+    "v6",
+    "v7",
+    "v8",
+    "v9",
+    "v10"
+  ],
+  "completedBlueprintIds": [
+    "v1"
+  ],
+  "importedAt": "2026-10-08T18:41:27.484Z"
+}

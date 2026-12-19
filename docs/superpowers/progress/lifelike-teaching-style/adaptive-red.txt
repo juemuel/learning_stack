@@ -1,0 +1,35 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/adaptive/adaptive-assessment-review.test.ts (33 tests | 2 failed) 1483ms
+   × actual gateway stages carry approachable language without weakening frozen constraints (symbolic=true) 56ms
+   × actual gateway stages carry approachable language without weakening frozen constraints (symbolic=false) 44ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > actual gateway stages carry approachable language without weakening frozen constraints (symbolic=true)
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > actual gateway stages carry approachable language without weakening frozen constraints (symbolic=false)
+AssertionError: expected undefined to deeply equal Any<String>
+
+- Expected:
+Any<String>
+
++ Received:
+undefined
+
+ ❯ tests/adaptive/adaptive-assessment-review.test.ts:151:20
+    149|   for (const request of p.requests) {
+    150|     const policy = JSON.parse(request.user).teachingStylePolicy;
+    151|     expect(policy).toEqual(expect.any(String));
+       |                    ^
+    152|     for (const requirement of ['教学正文、题干、选项和反馈', '像老师面对面讲解', '生活情境参与推理'…
+    153|       expect(policy).toContain(requirement);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 31 passed (33)
+   Start at  11:17:39
+   Duration  1.86s (transform 143ms, setup 0ms, import 246ms, tests 1.48s, environment 0ms)
+

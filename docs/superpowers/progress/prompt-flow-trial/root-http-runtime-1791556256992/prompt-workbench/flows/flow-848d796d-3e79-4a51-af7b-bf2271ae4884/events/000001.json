@@ -1,0 +1,10 @@
+{
+  "eventId": "2b005d71-5ec0-4fbc-963c-03f8074cfbcd",
+  "seq": 1,
+  "edgeId": "ai:course-contract->decode:course-contract",
+  "fromStepId": "flow-848d796d-3e79-4a51-af7b-bf2271ae4884-step-000",
+  "toStepId": "flow-848d796d-3e79-4a51-af7b-bf2271ae4884-step-001",
+  "status": "entered",
+  "at": "2026-10-09T14:30:58.021Z",
+  "reason": null
+}

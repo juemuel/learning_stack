@@ -1,0 +1,32 @@
+{
+  "activitySnapshotId": "act-snap-f2453ed4f4464aa5",
+  "identity": {
+    "courseId": "cfa--level-1",
+    "syllabusRevisionId": "syl-00b188c8058340e3",
+    "blueprintId": "v2",
+    "learnerId": "default"
+  },
+  "runId": "run-afce7e7ad2ee4728",
+  "planId": "plan-2a8879bc9f824eb0",
+  "slotId": "slot0",
+  "coveredGoals": [
+    "理解PV与FV的含义、单位与适用条件",
+    "进行双向一期代入计算"
+  ],
+  "teachingSummary": "本活动讲解了货币时间价值中现值(PV)与终值(FV)的含义、单位及适用条件。通过正向和反向一期代入计算，展示了 FV = PV x (1 + r) 和 PV = FV / (1 + r) 的具体应用，并以1000元本金、5%利率为例进行了数值演算和经济解释。通过将利率提高至10%的参数变化实验，观察到终值与利率的正向变动关系。最后通过概念与数值迁移题检验了独立计算与因果理解能力。",
+  "provenance": {
+    "jobId": "adapt-job-7b78ea18965144cb",
+    "inputHash": "dd40c1f60d795626ccee38ef71778139cfb610633f5fc280b3decfcaf8366564",
+    "strategy": "adaptive-ai-v1",
+    "generatedAt": "2026-10-08T18:45:23.868Z",
+    "validation": {
+      "gateVersion": "adaptive-activity-v1",
+      "structural": "passed",
+      "semantic": "not-run",
+      "checkedAt": "2026-10-08T18:45:23.868Z"
+    }
+  },
+  "schemaVersion": 1,
+  "contentSha256": "9561515e3616bfc9a3db54a5a931b8a4a90ae5d09e15d319f832936afc6c3373",
+  "questionsSha256": "97f6ab502ea2bad0016e2000360a3d3e0e547764951eb31eef828c2e75ee501f"
+}

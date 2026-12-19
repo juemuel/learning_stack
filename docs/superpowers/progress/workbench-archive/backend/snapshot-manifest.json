@@ -1,0 +1,58 @@
+[
+  {
+    "path": "src/shared/workbench-library-contracts.ts",
+    "beforePresent": true,
+    "beforeSha256": "F1BB5FC4814E539759DFEA1424B8CE55BDDC093D82A0436236356511E09EE852",
+    "afterSha256": "C02FA5AD1E39079611DB40FF32C4887B4BC9275D3875854D6B1F779FAD55CEA8",
+    "stagedMatchesAfter": true
+  },
+  {
+    "path": "src/modules/prompts/workbench-archive-store.ts",
+    "beforePresent": false,
+    "beforeSha256": null,
+    "afterSha256": "75F8119939A6C671C2C65A2D41DBBCEF29929928B2423969EF1E00263BAA58C7",
+    "stagedMatchesAfter": true
+  },
+  {
+    "path": "src/modules/prompts/workbench-archive-service.ts",
+    "beforePresent": false,
+    "beforeSha256": null,
+    "afterSha256": "1B155E6191750BFEBCA2897CE03C0BA0B28AA6B3C71D41684AD4715CC846A756",
+    "stagedMatchesAfter": true
+  },
+  {
+    "path": "src/modules/prompts/workbench-archive-routes.ts",
+    "beforePresent": false,
+    "beforeSha256": null,
+    "afterSha256": "0FF2420779345C5F0C7D0788CBA6C000DB74431EA24513437E458188FA7A32D8",
+    "stagedMatchesAfter": true
+  },
+  {
+    "path": "src/modules/prompts/workbench-library-service.ts",
+    "beforePresent": true,
+    "beforeSha256": "34F526277748E5CFB14B1AD78BAF8AA7F2A558CD85540018AA34BEBA62BBDA3E",
+    "afterSha256": "9BFA13CF0F19CC05A6741809E0FEBCFD00B940CEE6C0860900906EB1569A267F",
+    "stagedMatchesAfter": true
+  },
+  {
+    "path": "src/modules/prompts/workbench-library-routes.ts",
+    "beforePresent": true,
+    "beforeSha256": "B65983758BAC4A73671A97380383EA4D900D97646F586E3E61381C2E314A5167",
+    "afterSha256": "188C0C79F209E5C00427A8ABAD80555EAC840B376E229CCFDC4485CE31574083",
+    "stagedMatchesAfter": true
+  },
+  {
+    "path": "tests/prompts/workbench-archive.test.ts",
+    "beforePresent": false,
+    "beforeSha256": null,
+    "afterSha256": "D99D92107C237C080CE47A870E36DC4043F60F88CC9E671B31F3675F84BDFD23",
+    "stagedMatchesAfter": true
+  },
+  {
+    "path": "tests/prompts/workbench-library.test.ts",
+    "beforePresent": true,
+    "beforeSha256": "2112EDD7A395883BC0F0DF152CD7CFC7751988F4177964F8D1BACA270F353500",
+    "afterSha256": "43E460F725BC673CA0FE42DAA1D4AFCE087B51253519EDE9288C8B111F368ECA",
+    "stagedMatchesAfter": true
+  }
+]

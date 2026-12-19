@@ -1,0 +1,10 @@
+{
+  "eventId": "4256acec-c932-4726-a845-876ae2767099",
+  "seq": 43,
+  "edgeId": "assessment-conservation->activity-normalize",
+  "fromStepId": "flow-05ac8499-19c4-487e-8970-451d20b766e6-step-022",
+  "toStepId": "flow-05ac8499-19c4-487e-8970-451d20b766e6-step-023",
+  "status": "completed",
+  "at": "2026-10-09T14:30:57.770Z",
+  "reason": null
+}

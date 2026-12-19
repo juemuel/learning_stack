@@ -1,0 +1,362 @@
+{
+  "label": "A · 当前生产提示词",
+  "model": "dots3-note-prev",
+  "generatedAt": "2026-10-08T01:46:15.660Z",
+  "elapsedMs": 94044,
+  "systemHash": "c5d4092d868d1db7caa05a2544c729bed4ccb15fd9982da19ab133061ce1e071",
+  "userHash": "1958a3276dc7c52b4312fc26317609fbb5c01ab0afa261bf6f5972cdbb0e3c27",
+  "payload": {
+    "content": {
+      "activities": [
+        {
+          "id": "v1-act-1",
+          "title": "事实—准则—行动",
+          "kind": "案例判断小步",
+          "purpose": "学会拆解一个案例，而非背诵准则名单",
+          "contentBlocks": [
+            {
+              "type": "heading",
+              "blockId": "blk-1",
+              "level": 1,
+              "text": "概念讲解"
+            },
+            {
+              "type": "prose",
+              "blockId": "blk-2",
+              "paragraphs": [
+                "在金融行业，研究员经常需要处理模糊的信息。如何判断哪些是确凿事实，哪些是传闻推测？这直接关系到职业道德。今天我们要学习一个简单的三步框架，帮助你把伦理故事拆成可解释的判断。"
+              ]
+            },
+            {
+              "type": "table",
+              "blockId": "blk-3",
+              "headers": [
+                "步骤",
+                "问题",
+                "作用"
+              ],
+              "rows": [
+                [
+                  "事实",
+                  "发生了什么？信息来自哪里？谁受影响？",
+                  "把故事拆成证据"
+                ],
+                [
+                  "准则",
+                  "可能触发哪类职业行为准则？",
+                  "找考试考点"
+                ],
+                [
+                  "行动",
+                  "合规做法是什么？需要拒绝、披露、记录、隔离还是升级？",
+                  "选最稳答案"
+                ]
+              ]
+            },
+            {
+              "type": "formula",
+              "blockId": "blk-4",
+              "latex": "伦理判断 = 事实识别 + 准则匹配 + 合规行动"
+            },
+            {
+              "type": "callout",
+              "blockId": "blk-5",
+              "tone": "tip",
+              "text": "易错提醒：不要试图背诵所有准则名单。框架的核心是‘先拆解，再匹配’。"
+            },
+            {
+              "type": "heading",
+              "blockId": "blk-6",
+              "level": 1,
+              "text": "案例练习"
+            },
+            {
+              "type": "prose",
+              "blockId": "blk-7",
+              "paragraphs": [
+                "我们先看一个示范案例。研究员小林准备发布研究报告，同事转述“财务部朋友说下季度利润会超预期”。"
+              ]
+            },
+            {
+              "type": "list",
+              "blockId": "blk-8",
+              "ordered": false,
+              "items": [
+                "事实：小林准备发布报告；同事转述了财务部朋友的预测；信息来源非官方；可能影响读者决策。",
+                "准则：可能涉及‘内幕交易’或‘选择性披露’相关职业准则（具体条款需查证）。",
+                "行动：最稳妥的做法是拒绝在报告中引用该传闻，或明确标注为未经证实的信息，并记录决策过程。"
+              ]
+            },
+            {
+              "type": "heading",
+              "blockId": "blk-9",
+              "level": 1,
+              "text": "课后测试"
+            },
+            {
+              "type": "prose",
+              "blockId": "blk-10",
+              "paragraphs": [
+                "新案例：研究员小张在整理一份关于某上市公司的研究报告。他无意中听到客户说，该公司即将获得一项重大专利，但没有任何官方公告。小张很犹豫是否要在报告中提及这个消息。"
+              ]
+            }
+          ],
+          "questionBindings": [
+            {
+              "bindingId": "b1",
+              "questionId": "q1",
+              "placement": "activity-end",
+              "required": true,
+              "order": 0
+            },
+            {
+              "bindingId": "b2",
+              "questionId": "q2",
+              "placement": "activity-end",
+              "required": false,
+              "order": 1
+            }
+          ],
+          "completionRule": {
+            "type": "required-questions-correct"
+          }
+        }
+      ]
+    },
+    "questions": {
+      "questions": [
+        {
+          "id": "q1",
+          "type": "single-choice",
+          "prompt": "根据事实—准则—行动框架，在上述新案例中，以下哪项属于正确的‘事实’？",
+          "feedback": {
+            "correct": "正确！事实是观察到的事件：小张听到了客户的话语。客户的话语本身是事实，但话语的内容是否真实是另一回事。",
+            "incorrect": "不完全对。区分事实与推测是关键。A和C都是基于客户话语的推测，D是行动建议，不是事实。"
+          },
+          "knowledgePointIds": [
+            "fact-identification"
+          ],
+          "reviewable": true,
+          "choices": [
+            {
+              "id": "A",
+              "text": "该公司即将获得重大专利。"
+            },
+            {
+              "id": "B",
+              "text": "小张听到客户说该公司即将获得重大专利。"
+            },
+            {
+              "id": "C",
+              "text": "客户拥有内部消息。"
+            },
+            {
+              "id": "D",
+              "text": "小张应该在报告中提及此事。"
+            }
+          ],
+          "correctChoiceId": "B"
+        },
+        {
+          "id": "q2",
+          "type": "short-answer",
+          "prompt": "请写出你对上述新案例的事实、可能涉及的准则和建议的合规行动，并简要解释原因。",
+          "feedback": {
+            "correct": "好的分析！记住框架的三步，确保你区分了事实与推测。",
+            "incorrect": "再想想：先列出你确定知道的事，再考虑可能涉及的职业准则，最后给出一个稳妥的行动方案。"
+          },
+          "knowledgePointIds": [
+            "fact-criterion-action"
+          ],
+          "reviewable": true,
+          "aiEnhanceFeedback": true,
+          "accepted": {
+            "normalize": "trim-lower",
+            "values": [
+              "事实：小张听到客户说该公司即将获得重大专利。准则：可能涉及内幕交易或选择性披露相关准则。行动：建议在报告中不引用该消息，或明确标注为未经证实的信息。"
+            ]
+          }
+        }
+      ]
+    },
+    "summaryForNextVersion": "在本版中，你掌握了事实—准则—行动框架，能够将模糊的伦理故事拆解为事实识别、准则匹配和合规行动三步。通过小林的示范案例和小张的新案例练习，你学会了区分已知事实与推测，并针对新情境提出有边界的行动建议。课后测试验证了你的迁移应用能力，为下一版更复杂的伦理判断打下基础。"
+  },
+  "gate": {
+    "ok": true,
+    "gateVersion": "sb-mvp-1",
+    "checkedAt": "2026-10-08T01:47:49.699Z",
+    "content": {
+      "activities": [
+        {
+          "id": "v1-act-1",
+          "title": "事实—准则—行动",
+          "kind": "案例判断小步",
+          "purpose": "学会拆解一个案例，而非背诵准则名单",
+          "contentBlocks": [
+            {
+              "type": "heading",
+              "blockId": "blk-1",
+              "level": 1,
+              "text": "概念讲解"
+            },
+            {
+              "type": "prose",
+              "blockId": "blk-2",
+              "paragraphs": [
+                "在金融行业，研究员经常需要处理模糊的信息。如何判断哪些是确凿事实，哪些是传闻推测？这直接关系到职业道德。今天我们要学习一个简单的三步框架，帮助你把伦理故事拆成可解释的判断。"
+              ]
+            },
+            {
+              "type": "table",
+              "blockId": "blk-3",
+              "headers": [
+                "步骤",
+                "问题",
+                "作用"
+              ],
+              "rows": [
+                [
+                  "事实",
+                  "发生了什么？信息来自哪里？谁受影响？",
+                  "把故事拆成证据"
+                ],
+                [
+                  "准则",
+                  "可能触发哪类职业行为准则？",
+                  "找考试考点"
+                ],
+                [
+                  "行动",
+                  "合规做法是什么？需要拒绝、披露、记录、隔离还是升级？",
+                  "选最稳答案"
+                ]
+              ]
+            },
+            {
+              "type": "formula",
+              "blockId": "blk-4",
+              "latex": "伦理判断 = 事实识别 + 准则匹配 + 合规行动"
+            },
+            {
+              "type": "callout",
+              "blockId": "blk-5",
+              "tone": "tip",
+              "text": "易错提醒：不要试图背诵所有准则名单。框架的核心是‘先拆解，再匹配’。"
+            },
+            {
+              "type": "heading",
+              "blockId": "blk-6",
+              "level": 1,
+              "text": "案例练习"
+            },
+            {
+              "type": "prose",
+              "blockId": "blk-7",
+              "paragraphs": [
+                "我们先看一个示范案例。研究员小林准备发布研究报告，同事转述“财务部朋友说下季度利润会超预期”。"
+              ]
+            },
+            {
+              "type": "list",
+              "blockId": "blk-8",
+              "ordered": false,
+              "items": [
+                "事实：小林准备发布报告；同事转述了财务部朋友的预测；信息来源非官方；可能影响读者决策。",
+                "准则：可能涉及‘内幕交易’或‘选择性披露’相关职业准则（具体条款需查证）。",
+                "行动：最稳妥的做法是拒绝在报告中引用该传闻，或明确标注为未经证实的信息，并记录决策过程。"
+              ]
+            },
+            {
+              "type": "heading",
+              "blockId": "blk-9",
+              "level": 1,
+              "text": "课后测试"
+            },
+            {
+              "type": "prose",
+              "blockId": "blk-10",
+              "paragraphs": [
+                "新案例：研究员小张在整理一份关于某上市公司的研究报告。他无意中听到客户说，该公司即将获得一项重大专利，但没有任何官方公告。小张很犹豫是否要在报告中提及这个消息。"
+              ]
+            }
+          ],
+          "questionBindings": [
+            {
+              "bindingId": "b1",
+              "questionId": "q1",
+              "placement": "activity-end",
+              "required": true,
+              "order": 0
+            },
+            {
+              "bindingId": "b2",
+              "questionId": "q2",
+              "placement": "activity-end",
+              "required": false,
+              "order": 1
+            }
+          ],
+          "completionRule": {
+            "type": "required-questions-correct"
+          }
+        }
+      ]
+    },
+    "questions": {
+      "questions": [
+        {
+          "type": "single-choice",
+          "id": "q1",
+          "prompt": "根据事实—准则—行动框架，在上述新案例中，以下哪项属于正确的‘事实’？",
+          "feedback": {
+            "correct": "正确！事实是观察到的事件：小张听到了客户的话语。客户的话语本身是事实，但话语的内容是否真实是另一回事。",
+            "incorrect": "不完全对。区分事实与推测是关键。A和C都是基于客户话语的推测，D是行动建议，不是事实。"
+          },
+          "knowledgePointIds": [
+            "fact-identification"
+          ],
+          "reviewable": true,
+          "choices": [
+            {
+              "id": "A",
+              "text": "该公司即将获得重大专利。"
+            },
+            {
+              "id": "B",
+              "text": "小张听到客户说该公司即将获得重大专利。"
+            },
+            {
+              "id": "C",
+              "text": "客户拥有内部消息。"
+            },
+            {
+              "id": "D",
+              "text": "小张应该在报告中提及此事。"
+            }
+          ],
+          "correctChoiceId": "B"
+        },
+        {
+          "type": "short-answer",
+          "id": "q2",
+          "prompt": "请写出你对上述新案例的事实、可能涉及的准则和建议的合规行动，并简要解释原因。",
+          "feedback": {
+            "correct": "好的分析！记住框架的三步，确保你区分了事实与推测。",
+            "incorrect": "再想想：先列出你确定知道的事，再考虑可能涉及的职业准则，最后给出一个稳妥的行动方案。"
+          },
+          "knowledgePointIds": [
+            "fact-criterion-action"
+          ],
+          "reviewable": true,
+          "accepted": {
+            "normalize": "trim-lower",
+            "values": [
+              "事实：小张听到客户说该公司即将获得重大专利。准则：可能涉及内幕交易或选择性披露相关准则。行动：建议在报告中不引用该消息，或明确标注为未经证实的信息。"
+            ]
+          },
+          "aiEnhanceFeedback": true
+        }
+      ]
+    }
+  }
+}

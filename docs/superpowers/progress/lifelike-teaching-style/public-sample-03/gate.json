@@ -1,0 +1,7 @@
+{
+  "ok": false,
+  "errorCode": "SCHEMA_FAILED",
+  "issues": [
+    "Invalid input: expected object, received undefined"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "flowId": "flow-4d8a695d-d90d-4ef9-976f-bbc6c6088bf0",
+  "preRestartStatus": "running",
+  "actualAICalls": 1,
+  "activeStep": "flow-4d8a695d-d90d-4ef9-976f-bbc6c6088bf0-step-017",
+  "callStarted": "2026-10-09T16:02:06.806Z",
+  "requestCommitted": true,
+  "responseCommitted": false,
+  "outputCommitted": false,
+  "ownedServiceStopped": true
+}

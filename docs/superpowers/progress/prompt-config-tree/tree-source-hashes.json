@@ -1,0 +1,26 @@
+[
+  {
+    "path": "src/web/components/PromptConfigPreviewDialog.tsx",
+    "sha256": "B99244C40E914812E576D49D68F060869BFEDD19724D208566C9D34188878DFD"
+  },
+  {
+    "path": "src/web/components/PromptConfigJsonTree.tsx",
+    "sha256": "A2F3BC7132A70E50DA59CCE859853E295AA645755771798914E14A3A47FB7925"
+  },
+  {
+    "path": "src/web/styles.css",
+    "sha256": "C36BE8FD5007C5F7C5EC27D791602C17672CA4655260B1DEB47D0993FA33EB84"
+  },
+  {
+    "path": "tests/web/PromptConfigPreviewDialog.test.tsx",
+    "sha256": "7EE75436146BE8683FB18212C577C1F9E8D79CFE6026499DDA3EBAE0B853EA50"
+  },
+  {
+    "path": "tests/web/PromptConfigJsonTree.test.tsx",
+    "sha256": "C1DD1225932F98C728CF1370BA7FFEBC62AB6FD5ABDB86573B28E0FF91CB30E2"
+  },
+  {
+    "path": "tests/web/PromptWorkbenchPage.test.tsx",
+    "sha256": "791A9347F41825F59676F209B9ED1E95A65C3CD951FE462D1489E621C206957A"
+  }
+]

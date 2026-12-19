@@ -1,0 +1,36 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start threads worker for test files C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/tests/web/prompt-workbench-unified.test.tsx.
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/vitest@4.1.11_@types+node@2_506b8bbd414fd893550ea63be5f73180/node_modules/vitest/dist/chunks/cli-api.CnMVyzaz.js:3532:94
+ ❯ Pool.schedule D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/vitest@4.1.11_@types+node@2_506b8bbd414fd893550ea63be5f73180/node_modules/vitest/dist/chunks/cli-api.CnMVyzaz.js:3532:5
+
+Caused by: Error: Cannot find module 'D:\proj\learning_stack\apps\learning-studio\node_modules\.pnpm\jsdom@30.0.1\node_modules\@asamuzakjp\css-color\dist\esm\index.js'
+ ❯ createEsmNotFoundErr node:internal/modules/cjs/loader:1457:15
+ ❯ finalizeEsmResolution node:internal/modules/cjs/loader:1446:9
+ ❯ resolveExports node:internal/modules/cjs/loader:678:14
+ ❯ Module._findPath node:internal/modules/cjs/loader:745:31
+ ❯ Module._resolveFilename node:internal/modules/cjs/loader:1405:27
+ ❯ defaultResolveImpl node:internal/modules/cjs/loader:1058:19
+ ❯ resolveForCJSWithHooks node:internal/modules/cjs/loader:1063:22
+ ❯ Module._load node:internal/modules/cjs/loader:1226:37
+ ❯ TracingChannel.traceSync node:diagnostics_channel:328:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:244:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'MODULE_NOT_FOUND', path: 'D:\proj\learning_stack\apps\learning-studio\node_modules\.pnpm\jsdom@30.0.1\node_modules\@asamuzakjp\css-color' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  no tests
+      Tests  no tests
+     Errors  1 error
+   Start at  01:04:53
+   Duration  609ms (transform 0ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+

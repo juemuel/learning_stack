@@ -1,0 +1,30 @@
+[
+  {
+    "candidate": "scripts/start-learning-studio.ps1",
+    "target": "D:/proj/learning_stack/scripts/start-learning-studio.ps1",
+    "installation": "new fixed launcher",
+    "beforePresent": false,
+    "beforeSha256": null
+  },
+  {
+    "candidate": "AGENTS.md",
+    "target": "D:/proj/learning_stack/AGENTS.md",
+    "installation": "create only if absent; otherwise merge without overwriting",
+    "beforePresent": false,
+    "beforeSha256": null
+  },
+  {
+    "candidate": "tests/scripts/local-workspace-start.test.ts",
+    "target": "D:/proj/learning_stack/apps/learning-studio/tests/scripts/local-workspace-start.test.ts",
+    "installation": "new focused Windows test",
+    "beforePresent": false,
+    "beforeSha256": null
+  },
+  {
+    "candidate": "README-start.md",
+    "target": "D:/proj/learning_stack/apps/learning-studio/README.md",
+    "installation": "append/merge local-start section, preserve existing README",
+    "beforePresent": true,
+    "beforeSha256": "92040e7cb708ffea3a238cc82467daec97dc62262678666daf7c71dd7832ca5a"
+  }
+]

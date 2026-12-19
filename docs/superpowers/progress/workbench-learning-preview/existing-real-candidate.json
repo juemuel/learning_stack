@@ -1,0 +1,935 @@
+{
+  "provenance": {
+    "finalStepId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a-step-024",
+    "promptHash": "3c88ef4841d38cbaf5086831e4d22ff7684a9bfd23538503edb87eac0045233c",
+    "transferHash": "dbd522033ecf9c66779d796f54d5bb9aaa66f1a1ff4a38c89601d7fa0d817c10",
+    "executionHash": "557dad888c287a74ac5fd029ea9ebfb7832f4111a80494216fb4a6173c14539a",
+    "steps": [
+      {
+        "stepId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a-step-000",
+        "templateStepId": "ai:course-contract",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a-step-001",
+        "templateStepId": "decode:course-contract",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a-step-002",
+        "templateStepId": "contract-materialize-and-gate",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a-step-003",
+        "templateStepId": "outline-input-transfer",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a-step-004",
+        "templateStepId": "ai:course-outline",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a-step-005",
+        "templateStepId": "decode:course-outline",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a-step-006",
+        "templateStepId": "outline-check",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a-step-007",
+        "templateStepId": "version-select",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a-step-008",
+        "templateStepId": "plan-context-transfer",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a-step-009",
+        "templateStepId": "ai:activity-plan",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a-step-010",
+        "templateStepId": "decode:activity-plan",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a-step-011",
+        "templateStepId": "plan-gate",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a-step-012",
+        "templateStepId": "slot-select",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a-step-013",
+        "templateStepId": "activity-context-transfer",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a-step-014",
+        "templateStepId": "ai:activity-draft",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a-step-015",
+        "templateStepId": "decode:activity-draft",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a-step-016",
+        "templateStepId": "draft-diagnostics",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a-step-017",
+        "templateStepId": "ai:activity-editor",
+        "inputHash": "8a5089a711f7d106b2e8226c42ede2b81e3061c1e73efa270965c565f3ac1059",
+        "outputHash": "6b729a6bf401e40f1a0382705a7829a156a824ca24f16c323d83e4e678d0c965",
+        "requestHash": "1ff0bb8b32bf46bb5723c94e97d39da949947a8623290d2d4d522cbb6a9e3d88",
+        "responseHash": "ac83c65f9b101418a03b3d4b4b0258933a074e4685fa93ec7acbccb86a0bca35"
+      },
+      {
+        "stepId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a-step-018",
+        "templateStepId": "decode:activity-editor",
+        "inputHash": "52f96eba1be27fec8d2cd291bd9351641e7f09aaa61bf63d1fac62b2e6cbcda6",
+        "outputHash": "86c3e78f65f9716ab325ecd920f168ebd0c5a1eebec87d869e4033e711b9a841",
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a-step-019",
+        "templateStepId": "assessment-condition",
+        "inputHash": "3e1cb3507c8bd76a1ab741bb01ff66b534c7250324b51fcb3daa5d111f102f83",
+        "outputHash": "6786cf1a891ab2f0146fbbf954d28183252c9041fe22754465d840102c3922fb",
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a-step-020",
+        "templateStepId": "ai:activity-assessment",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a-step-021",
+        "templateStepId": "decode:activity-assessment",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a-step-022",
+        "templateStepId": "assessment-conservation",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a-step-023",
+        "templateStepId": "activity-normalize",
+        "inputHash": "1a4234e8ba6fab2178546c7cf80fd3bbbe5de5cfb25022105988ef2f89307040",
+        "outputHash": "86c3e78f65f9716ab325ecd920f168ebd0c5a1eebec87d869e4033e711b9a841",
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a-step-024",
+        "templateStepId": "activity-final-gate",
+        "inputHash": "d02832d25e6353c80765e8ed2b62b90988d076260ec60681215f1818f8583cce",
+        "outputHash": "86c3e78f65f9716ab325ecd920f168ebd0c5a1eebec87d869e4033e711b9a841",
+        "requestHash": null,
+        "responseHash": null
+      }
+    ]
+  },
+  "flowId": "flow-da243e40-aecd-4eae-9684-2b27f8debb5a",
+  "outputHash": "86c3e78f65f9716ab325ecd920f168ebd0c5a1eebec87d869e4033e711b9a841",
+  "activityPayload": {
+    "activity": {
+      "id": "slot_0",
+      "title": "期货的定义与功能",
+      "kind": "lesson",
+      "purpose": "能够解释期货的定义和功能",
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "blockId": "slot_0-b1",
+          "level": 1,
+          "text": "引入"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-b2",
+          "paragraphs": [
+            "在虚构教学场景中，我们想象小明是一个苹果种植户。收获季节快到了，小明担心苹果价格可能会从现在的每公斤10元下跌。他听说期货市场可以帮助锁定价格，但他对期货一无所知。今天，我们就一起帮助小明理解期货的定义和功能，看看它如何管理价格风险。这个任务就像帮小明整理他的销售计划，通过一种工具来提前固定价格。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot_0-b3",
+          "level": 1,
+          "text": "讲解"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-b4",
+          "paragraphs": [
+            "为了帮小明解决这个问题，我们来看看期货是什么。期货是一种标准化合约，它规定了在未来某个特定日期，以今天确定的价格买卖某种商品或金融资产的义务。简单来说，它就像一张预约单，现在约定好价格和时间，将来必须按此交易。期货的主要功能包括：价格发现，通过市场交易形成未来价格的预期；风险转移，让生产者或消费者把价格风险转给投机者；以及流动性，方便买卖操作。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot_0-b5",
+          "level": 2,
+          "text": "小实验"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-b6",
+          "paragraphs": [
+            "原条件：小明作为生产者，卖出10手苹果期货合约，每手100公斤，价格每公斤10元。如果到期时现货价格下跌到8元/公斤，小明通过期货锁定避免了损失；如果现货价格上涨到12元/公斤，小明锁定价格而放弃了额外收益。现在，我们只改变一个条件：假设小明是一个消费者（如果汁加工厂），他买入10手合约来锁定购买价格。请思考并记录：如果现货价格下跌到8元/公斤，小明因为锁定高价而受损；如果现货价格上涨到12元/公斤，小明因为锁定低价而受益。观察不变的是：无论方向如何，期货价格通常与现货价格联动，且合约义务使得风险被固定。这个实验告诉我们，期货的方向（卖出或买入）决定了风险转移的对象：卖出转移价格下跌风险，买入转移价格上涨风险。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot_0-b7",
+          "level": 1,
+          "text": "示范"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-b8",
+          "paragraphs": [
+            "我们一步步示范小明如何使用期货。首先，小明在期货交易所找到苹果期货合约，每手代表100公斤苹果，当前价格每公斤10元。他决定卖出10手合约，锁定总价值10,000元。到期时，无论现货价格如何，小明必须以每公斤10元卖出苹果。如果价格跌到8元，他避免了2,000元损失（因为现货收入8,000元，期货锁定收入10,000元）；如果涨到12元，他本可以多赚2,000元（现货收入12,000元，期货锁定收入10,000元），但锁定了价格。这个过程展示了期货如何通过义务来管理风险。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot_0-b9",
+          "level": 1,
+          "text": "练习"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-b10",
+          "paragraphs": [
+            "现在，请你独立应用。想象一个新情境：小张是一个面包师，需要购买小麦。当前小麦现货价格每吨2,000元，小张担心涨价。他考虑买入期货合约来锁定成本。根据我们教的规则，解释期货的定义和功能在这个情境中如何应用。完成后，检查你的理解。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot_0-b11",
+          "level": 1,
+          "text": "小结"
+        },
+        {
+          "type": "summary",
+          "blockId": "slot_0-b12",
+          "points": [
+            "今天我们通过小明的故事认识了期货：它是一种标准化合约，用于未来交易，主要功能包括价格发现和风险转移。",
+            "我们示范了如何卖出期货锁定价格，并通过小实验观察了方向变化的影响：卖出转移价格下跌风险，买入转移价格上涨风险。",
+            "记住，期货是风险管理工具，但不保证盈利，可能涉及损失风险。本内容仅为教育目的，不构成投资建议，请勿用于实盘交易。"
+          ]
+        }
+      ],
+      "questionBindings": [
+        {
+          "bindingId": "slot_0-bind1",
+          "questionId": "slot_0-q1",
+          "placement": "activity-end",
+          "required": true,
+          "order": 0
+        },
+        {
+          "bindingId": "slot_0-bind2",
+          "questionId": "slot_0-q2",
+          "placement": "activity-end",
+          "required": true,
+          "order": 1
+        },
+        {
+          "bindingId": "slot_0-bind3",
+          "questionId": "slot_0-q3",
+          "placement": "activity-end",
+          "required": false,
+          "order": 2
+        },
+        {
+          "bindingId": "slot_0-bind4",
+          "questionId": "slot_0-q4",
+          "placement": "activity-end",
+          "required": true,
+          "order": 3
+        }
+      ],
+      "completionRule": {
+        "type": "required-questions-correct"
+      }
+    },
+    "questions": [
+      {
+        "id": "slot_0-q1",
+        "type": "single-choice",
+        "prompt": "期货的主要功能是什么？",
+        "choices": [
+          {
+            "id": "slot_0-q1-c1",
+            "text": "投机"
+          },
+          {
+            "id": "slot_0-q1-c2",
+            "text": "价格发现和风险转移"
+          },
+          {
+            "id": "slot_0-q1-c3",
+            "text": "储存商品"
+          },
+          {
+            "id": "slot_0-q1-c4",
+            "text": "融资"
+          }
+        ],
+        "correctChoiceId": "slot_0-q1-c2",
+        "feedback": {
+          "correct": "正确！期货通过市场交易帮助发现未来价格，并允许风险转移，这我们在讲解中已说明。",
+          "incorrect": "请回顾讲解部分，思考期货的主要功能是什么。注意区分主要功能和衍生功能，以及期货与现货的区别。"
+        },
+        "knowledgePointIds": [
+          "slot_0-kp1"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot_0-q2",
+        "type": "multiple-choice",
+        "prompt": "期货合约的要素包括哪些？",
+        "choices": [
+          {
+            "id": "slot_0-q2-c1",
+            "text": "标的资产"
+          },
+          {
+            "id": "slot_0-q2-c2",
+            "text": "到期日"
+          },
+          {
+            "id": "slot_0-q2-c3",
+            "text": "合约大小"
+          },
+          {
+            "id": "slot_0-q2-c4",
+            "text": "融资方式"
+          }
+        ],
+        "correctChoiceIds": [
+          "slot_0-q2-c1",
+          "slot_0-q2-c2",
+          "slot_0-q2-c3"
+        ],
+        "feedback": {
+          "correct": "很好！这些是期货合约的基本要素，我们在示范中提到了合约大小和到期日，以及标的资产（苹果）。",
+          "incorrect": "请复习示范部分，注意期货合约必须明确哪些内容。思考融资方式是否是合约的要素。"
+        },
+        "knowledgePointIds": [
+          "slot_0-kp2"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot_0-q3",
+        "type": "self-check",
+        "prompt": "检查你对期货定义的理解",
+        "rubric": [
+          "能说出期货是一种未来合约",
+          "能解释价格发现功能",
+          "能描述风险转移机制"
+        ],
+        "feedback": {
+          "correct": "你已掌握期货的基本定义和功能！",
+          "incorrect": "请对照讲解部分，确保你理解了合约的义务性和功能。"
+        },
+        "knowledgePointIds": [
+          "slot_0-kp1",
+          "slot_0-kp2"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot_0-q4",
+        "type": "single-choice",
+        "prompt": "小华是一个面包师，需要购买小麦。当前小麦现货价格为每吨2,000元，他担心未来价格上涨。如果他买入期货合约来锁定购买价格，以下关于期货如何帮助他管理风险的说法，哪一项是正确的？",
+        "choices": [
+          {
+            "id": "slot_0-q4-c1",
+            "text": "小华买入期货合约，锁定购买价格。价格上涨时受益，下跌时受损，这体现了期货的风险转移功能。"
+          },
+          {
+            "id": "slot_0-q4-c2",
+            "text": "小华买入期货合约，可以保证他永远以最低价格购买小麦。"
+          },
+          {
+            "id": "slot_0-q4-c3",
+            "text": "小华卖出期货合约，锁定销售价格，从而盈利。"
+          },
+          {
+            "id": "slot_0-q4-c4",
+            "text": "期货合约是一种现货交易，可以立即交付小麦。"
+          }
+        ],
+        "correctChoiceId": "slot_0-q4-c1",
+        "feedback": {
+          "correct": "正确！小华作为消费者，买入期货可以锁定购买价格，从而管理价格上涨风险。这正是期货风险转移功能的体现，同时市场也通过交易发现未来价格。",
+          "incorrect": "请回顾讲解和示范部分，注意期货合约的义务性以及价格发现和风险转移功能。思考选项中的说法是否符合期货的定义和机制。"
+        },
+        "knowledgePointIds": [
+          "slot_0-kp1",
+          "slot_0-kp2"
+        ],
+        "reviewable": true
+      }
+    ],
+    "coveredGoals": [
+      "能解释期货的定义和功能"
+    ],
+    "teachingSummary": "在本小课中，我们通过虚构场景帮助小明理解期货：期货是一种标准化合约，用于未来交易，主要功能包括价格发现和风险转移。我们示范了如何卖出期货锁定价格，并通过小实验观察了方向变化的影响：卖出转移价格下跌风险，买入转移价格上涨风险。练习部分让你在小张的新情境中应用，巩固了定义和功能的理解。记住，期货是风险管理工具，但不保证盈利，可能涉及损失风险。本内容仅为教育目的，不构成投资建议。"
+  },
+  "context": {
+    "identity": {
+      "courseId": "flow-trial",
+      "syllabusRevisionId": "syl-flowtrial",
+      "blueprintId": "v1",
+      "learnerId": "default"
+    },
+    "contractRevisionId": "ctr-flowtrial",
+    "learningDesign": {
+      "courseMode": "期货基础知识教学",
+      "learnerLevel": "beginner",
+      "competencyGoal": "能够解释期货基本概念，演示交易流程，并应用风险管理原则。",
+      "competencyVerbs": [
+        "解释",
+        "演示",
+        "应用"
+      ],
+      "progression": [
+        {
+          "stage": "基础概念",
+          "purpose": "建立期货市场的基本认知，理解期货的定义、功能和市场结构",
+          "expectedEvidence": [
+            "能解释期货的定义和功能",
+            "能识别期货市场的基本参与者"
+          ]
+        },
+        {
+          "stage": "合约与交易",
+          "purpose": "掌握期货合约的要素、交易规则和流程",
+          "expectedEvidence": [
+            "能说明期货合约的主要条款",
+            "能演示交易下单流程"
+          ]
+        },
+        {
+          "stage": "风险管理",
+          "purpose": "理解期货交易中的风险，并学会基本的风险管理方法",
+          "expectedEvidence": [
+            "能识别期货交易的主要风险",
+            "能应用基本的风险管理策略"
+          ]
+        },
+        {
+          "stage": "模拟实践",
+          "purpose": "通过模拟交易巩固知识，提升实际操作能力",
+          "expectedEvidence": [
+            "能在模拟环境中完成交易",
+            "能分析模拟交易结果并调整策略"
+          ]
+        }
+      ],
+      "learningUnit": {
+        "label": "期货入门单元",
+        "rationale": "为零基础学习者提供系统的期货知识框架，从概念到实践逐步深入",
+        "expectedScope": "涵盖期货基本概念、交易机制、风险管理和模拟实践"
+      },
+      "assessment": {
+        "purpose": "评估学习效果，检测知识掌握和应用能力",
+        "formats": [
+          "single-choice",
+          "multiple-choice",
+          "short-answer",
+          "self-check",
+          "recall-prompt"
+        ],
+        "relationshipPattern": "形成性评估与总结性评估相结合",
+        "feedbackMode": "即时反馈与延迟反馈结合"
+      },
+      "contentPolicy": {
+        "requiredSections": [
+          "引入",
+          "讲解",
+          "示范",
+          "练习",
+          "小结"
+        ],
+        "optionalSections": [
+          "案例分析",
+          "小组讨论",
+          "拓展阅读"
+        ],
+        "excludedSections": [
+          "高级交易策略",
+          "实盘交易",
+          "市场预测"
+        ],
+        "loadRules": [
+          {
+            "metric": "每次课时长",
+            "target": "45分钟",
+            "maximum": 60,
+            "unit": "分钟"
+          },
+          {
+            "metric": "每周学习次数",
+            "target": "3次",
+            "maximum": 5,
+            "unit": "次"
+          }
+        ]
+      },
+      "grounding": {
+        "userSources": [],
+        "authorityBoundary": "以标准期货教材和权威金融资料为准",
+        "freshnessRequirement": "每年更新一次，以反映市场变化"
+      },
+      "interactionPolicy": {
+        "pacing": "循序渐进，每周安排一个主题，逐步深入",
+        "attemptBeforeFeedback": true,
+        "progressionRule": "完成前一阶段测试并达到80分以上可进入下一阶段"
+      },
+      "masteryPolicy": {
+        "completionEvidence": [
+          "完成所有练习题",
+          "参与所有课堂讨论"
+        ],
+        "masteryEvidence": [
+          "在模拟交易中实现盈利",
+          "能独立分析期货合约并制定交易计划"
+        ],
+        "reviewTrigger": "阶段测试得分低于80%时触发复习",
+        "promotionRule": "通过阶段测试且模拟交易达到一定准确率后晋升"
+      }
+    },
+    "teachingNorms": {
+      "languageStyle": "采用专业严谨且通俗易懂的教学语言，结合实例与图表，避免过于学术化，确保初学者能够理解。",
+      "learningDesign": {
+        "courseMode": "期货基础知识教学",
+        "learnerLevel": "beginner",
+        "competencyGoal": "能够解释期货基本概念，演示交易流程，并应用风险管理原则。",
+        "competencyVerbs": [
+          "解释",
+          "演示",
+          "应用"
+        ],
+        "progression": [
+          {
+            "stage": "基础概念",
+            "purpose": "建立期货市场的基本认知，理解期货的定义、功能和市场结构",
+            "expectedEvidence": [
+              "能解释期货的定义和功能",
+              "能识别期货市场的基本参与者"
+            ]
+          },
+          {
+            "stage": "合约与交易",
+            "purpose": "掌握期货合约的要素、交易规则和流程",
+            "expectedEvidence": [
+              "能说明期货合约的主要条款",
+              "能演示交易下单流程"
+            ]
+          },
+          {
+            "stage": "风险管理",
+            "purpose": "理解期货交易中的风险，并学会基本的风险管理方法",
+            "expectedEvidence": [
+              "能识别期货交易的主要风险",
+              "能应用基本的风险管理策略"
+            ]
+          },
+          {
+            "stage": "模拟实践",
+            "purpose": "通过模拟交易巩固知识，提升实际操作能力",
+            "expectedEvidence": [
+              "能在模拟环境中完成交易",
+              "能分析模拟交易结果并调整策略"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "期货入门单元",
+          "rationale": "为零基础学习者提供系统的期货知识框架，从概念到实践逐步深入",
+          "expectedScope": "涵盖期货基本概念、交易机制、风险管理和模拟实践"
+        },
+        "assessment": {
+          "purpose": "评估学习效果，检测知识掌握和应用能力",
+          "formats": [
+            "single-choice",
+            "multiple-choice",
+            "short-answer",
+            "self-check",
+            "recall-prompt"
+          ],
+          "relationshipPattern": "形成性评估与总结性评估相结合",
+          "feedbackMode": "即时反馈与延迟反馈结合"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "引入",
+            "讲解",
+            "示范",
+            "练习",
+            "小结"
+          ],
+          "optionalSections": [
+            "案例分析",
+            "小组讨论",
+            "拓展阅读"
+          ],
+          "excludedSections": [
+            "高级交易策略",
+            "实盘交易",
+            "市场预测"
+          ],
+          "loadRules": [
+            {
+              "metric": "每次课时长",
+              "target": "45分钟",
+              "maximum": 60,
+              "unit": "分钟"
+            },
+            {
+              "metric": "每周学习次数",
+              "target": "3次",
+              "maximum": 5,
+              "unit": "次"
+            }
+          ]
+        },
+        "grounding": {
+          "userSources": [],
+          "authorityBoundary": "以标准期货教材和权威金融资料为准",
+          "freshnessRequirement": "每年更新一次，以反映市场变化"
+        },
+        "interactionPolicy": {
+          "pacing": "循序渐进，每周安排一个主题，逐步深入",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "完成前一阶段测试并达到80分以上可进入下一阶段"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "完成所有练习题",
+            "参与所有课堂讨论"
+          ],
+          "masteryEvidence": [
+            "在模拟交易中实现盈利",
+            "能独立分析期货合约并制定交易计划"
+          ],
+          "reviewTrigger": "阶段测试得分低于80%时触发复习",
+          "promotionRule": "通过阶段测试且模拟交易达到一定准确率后晋升"
+        }
+      },
+      "interactionRules": [
+        "教学节奏循序渐进，每周安排一个主题，逐步深入",
+        "学习者需先尝试练习，再查看反馈",
+        "完成前一阶段测试并达到80分以上方可进入下一阶段",
+        "阶段测试得分低于80%时触发复习",
+        "通过阶段测试且模拟交易达到一定准确率后晋升"
+      ],
+      "requiredContentSections": [
+        "引入",
+        "讲解",
+        "示范",
+        "练习",
+        "小结"
+      ]
+    },
+    "blueprint": {
+      "id": "v1",
+      "title": "基础概念",
+      "introduction": "建立对期货市场的基本认知，理解期货的定义、功能和市场结构。",
+      "learningGoal": "能够解释期货的定义和功能，识别期货市场的基本参与者。",
+      "scope": "涵盖期货的定义、功能、市场结构、基本参与者以及期货与现货的区别。",
+      "estimatedStudyTime": "3-4小时",
+      "boundaries": {
+        "professional": [
+          "以标准期货教材和权威金融资料为准",
+          "不涉及高级交易策略"
+        ],
+        "safety": [
+          "内容为学习与教育目的，不构成投资建议",
+          "避免鼓励实盘交易"
+        ],
+        "copyright": [
+          "尊重版权，使用权威公开资料"
+        ]
+      }
+    },
+    "previousSummaries": [],
+    "runId": "run-3ce7e521923fe670",
+    "plan": {
+      "planId": "plan-3ce7e521923fe670",
+      "identity": {
+        "courseId": "flow-trial",
+        "syllabusRevisionId": "syl-flowtrial",
+        "blueprintId": "v1",
+        "learnerId": "default"
+      },
+      "slots": [
+        {
+          "slotId": "slot_0",
+          "order": 0,
+          "title": "期货的定义与功能",
+          "goal": "能够解释期货的定义和功能",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "能解释期货的定义和功能"
+          ],
+          "requiredSections": [
+            "引入",
+            "讲解",
+            "示范",
+            "练习"
+          ]
+        },
+        {
+          "slotId": "slot_1",
+          "order": 1,
+          "title": "期货市场的参与者与结构",
+          "goal": "能够识别期货市场的基本参与者，并理解市场结构",
+          "dependsOn": [
+            "slot_0"
+          ],
+          "requiredCoverage": [
+            "能识别期货市场的基本参与者",
+            "能够解释期货的定义和功能，识别期货市场的基本参与者。",
+            "建立期货市场的基本认知，理解期货的定义、功能和市场结构"
+          ],
+          "requiredSections": [
+            "讲解",
+            "示范",
+            "练习",
+            "小结"
+          ]
+        }
+      ],
+      "requiredCoverage": [
+        "能够解释期货的定义和功能，识别期货市场的基本参与者。",
+        "建立期货市场的基本认知，理解期货的定义、功能和市场结构",
+        "能解释期货的定义和功能",
+        "能识别期货市场的基本参与者"
+      ],
+      "inputHash": "24208d2c74b8d7d6d04c9a28311183803e610d45acc95259102e973a55b0ab47",
+      "generatedAt": "2026-10-11T09:44:35.689Z"
+    },
+    "slot": {
+      "slotId": "slot_0",
+      "order": 0,
+      "title": "期货的定义与功能",
+      "goal": "能够解释期货的定义和功能",
+      "dependsOn": [],
+      "requiredCoverage": [
+        "能解释期货的定义和功能"
+      ],
+      "requiredSections": [
+        "引入",
+        "讲解",
+        "示范",
+        "练习"
+      ]
+    },
+    "history": [],
+    "evidence": [],
+    "evidenceState": "unknown",
+    "remainingLoadBudget": {
+      "每次课时长": 60,
+      "每周学习次数": 5
+    },
+    "resolvedQuestionFormats": [
+      "single-choice",
+      "multiple-choice",
+      "short-answer",
+      "self-check",
+      "recall-prompt"
+    ],
+    "outputRequirements": {
+      "idPrefix": "slot_0-",
+      "fixedEnvelope": {
+        "activityId": "slot_0",
+        "coveredGoals": [
+          "能解释期货的定义和功能"
+        ],
+        "requiredSectionHeadings": [
+          "引入",
+          "讲解",
+          "示范",
+          "练习"
+        ]
+      },
+      "rules": [
+        "概念或符号教学须实际写出虚构人物、具体任务和待解决的编码或关系问题，再展开规则，不能只从定义和清单开始。有previousSummaries或grounding.userSources中明确标注的旧总结背景时明确承接其中与本槽相关的关键规则并保留来源限定；旧总结是有来源的历史背景，不是当前作答或掌握证据，没有本系统证据时当前掌握仍未知。关系迁移检查必须使用与已解例子及实验不同的未解答的新符号组合及自足情境，不能复用已完整解答的组合，不能只查表抄出标签；题目要求学习者按规则处理新组合并辨别其关系。小实验必须给可执行的操作—观察—对照：指定原组合或条件、只改变哪一项、学习者如何分类或编码、记录哪些变化与不变，并解释观察的边界；不能仅列出全部结果就称实验。每道关系题必须明确比较对象与方向，或限定按给定顺序逐对比较的相邻边；独立枚举题内全部待比较关系边，逐个核验全部选项在指定对象、方向及每条边上的真假。不同配对可能具有不同关系时，不能笼统询问整组的唯一关系；若缺少这些限定，先修正题干并同步重核答案与干扰项，不能把某一配对的关系当作整组的排他结论。分类、符号关系、象意约定与语境判断须区分；不能仅凭阴阳、类别或象征类比推出力量强弱、现实作用或吉凶；若目标确需这些判断，须先给足明确语境前提及适用规则，否则只观察编码或关系变化，明确关系不等于力量。所有短答格式仅用文字或占位说明，不能举任何与accepted相同的真实数字、固定词或编码答案；解释检测不能用裸关键词评分，客观分类题的“不写多余解释”不是要求解释。",
+        "概念或符号目标的最终修复优先项：若冻结规则要求结构关系表，正文必须保留或补齐实际table块，不能用长句、口诀、小结或声称已覆盖替代；当前目标涉及双维分类时，表格并列呈现两个独立属性及对应分类规则，使读者能逐对象对照。虚构故事须包含具体编码用途与待解决问题，说明人物为什么需要处理这些符号。独立分类或编码检查须使用与完整例子及实验不同的未演示的新混合符号组合，在题内自足条件下同时应用两个分类维度（仅当两维均在冻结目标范围内）；不能以正文整组口诀的原串识别替代独立迁移。保留已正确的结构表与完整教学，不为压缩输出删掉；逐题独立核验答案与全部选项唯一性，遵守冻结范围、负荷及允许题型，不能新增领域规则或评分字段。冻结的专业与安全边界须在实际正文或适用的小结中明确落实，不能只留在purpose、标签或自报覆盖中；涉及传统符号系统时明确符号约定不等于现实因果或命运预测，不能据此作重大专业决策，保留冻结来源及专业边界限定。关系检查题不能用只指向唯一正确关系类型的前缀提示答案；只限定比较对象与方向或待比较边，若需声明规则框架须允许题内所有候选关系，而不能把正确关系类型先作为已知前提。最终根对象严格仅含activity、questions、coveredGoals、teachingSummary四个字段；输出前检查完整JSON闭合，不多写外层对象或额外结束大括号，不添加说明、核对证书或代码围栏，保留全部既有题型字段及规则评分。",
+        "一节完整的局部小课必须让读者能独立做出来：具体任务→规则与条件→完整示范→适用的小实验→不同情境的操作和原因理解→短小结。概念/符号使用清晰结构表和逐步分类/编码；关系题明确比较对象、方向和边的范围，逐条验证每条边，不把不同对象间的关系混成整个集合唯一关系。实验明确初始对象、仅改变一项、可执行观察及改变/不变的对照，不把关系分类推断为现实强弱、效果或命运。涉及数值才启用数值规则；不扩展冻结目标，不把栏目分配当成省略示范或检查的理由。",
+        "activity.id必须逐字等于fixedEnvelope.activityId，不能添加后缀；每个fixedEnvelope.requiredSectionHeadings都以完全相同文字出现在heading.text中，不能换成近义标题。所有blockId、bindingId、question.id都以前面的idPrefix开头，避免跨Activity重名；引用同步使用完整ID。coveredGoals逐字复制slot.requiredCoverage，禁止替换为goal。输出前自检所有公共字段与题型必填字段齐备；数组用方括号，对象用花括号，所有字符串依法JSON转义，不增加额外字段。",
+        "逐条落实冻结slot.goal、slot.requiredCoverage及当前范围内契约purpose和expectedEvidence的具体要求；expectedEvidence指定的能力和结果量须用实际检查题检测，新案例独立计算不能被另一结果量计算或方法识别替代，遵守允许题型且不在正文提前解答；目标明确指定的期限、参数或逐步过程必须在正文实际展开，不能用另一参数的实验替代，purpose和teachingSummary声明不算覆盖。coveredGoals仍只逐字复制slot.requiredCoverage，不增改输出标签。",
+        "涉及数值计算的部分，先具体情境和直觉并简短列明必要假设，再公式、参数表、完整数值代入与中间结果、含义解释，再迁移检查与小结。涉及金融现金流等价比较时说明同风险且可兑现；现值小于未来名义金额的结论仅限给定正利率，不说未来的钱永远或必然更不值钱。用本活动实际出现的边界或相等案例反查题干前提和总结，严格比较条件须明示，不只核正确选项。实际数值参数表明确符号、含义、本例值和适用单位；涉及百分比时必须明确百分比转小数；涉及计息时明确N为多少个计息期间，利率和期间口径一致。",
+        "以下数值核验仅对实际涉及的表达式与过程适用：有正反向换算时，每个方向都将公式中的符号完整替换为示例数值，展示运算与结果再解释含义，不能仅用余额/利息表代替公式代入；有逐期过程时，列开始值、本期变化、期末值，并用数值对比解释常见错误。输出前逐项复算每个等号，包括讨论错误方法的算式；按实际运算顺序代入并独立展开括号分配，括号外乘数必须作用于全部项，不漏常数项。指数、整个括号相乘及只把某项乘系数不可互换；已有必要错误方法说明须写实际替换后的完整表达式，文字与其语法作用范围一致，无须新增额外错法例；单利本金只能加一次，每期利息按期数累计；差额分解项的总和必须等于差额，不确定多层分解就用已展示逐期结果相减，不编造额外解释；每个来源量明确产生期、进入后续输入期及贡献结果期，并与正文、callout、表和summary的同一时间轴交叉一致。公式含指数时，在正文明确指数表示连续乘同一因子若干次，并用当前例题展开重复乘积；不要把指数当乘以期数。",
+        "数值目标的契约范围包含参数变化实验时，正文必须实际给一个小实验：改变一个参数、展示可执行计算或逐期结果，并明确对照原参数解释观察到的变化；逐步区分改变的参数、当期结果量与后续输入，不能把一个参数变化声称为每期输入或基数都变化，未变的输入明确保留，后续变化由此前过程推导。不能以迁移检查题替代参数变化观察实验，实验仍不可提前解答检查点同组参数。概念或符号目标的小实验改变符号、顺序或情境，展示可执行的分类/编码步骤和关系观察，对照原例解释改变与不变之处；不得以迁移题替代实验，也不能解答检查点同一情境。",
+        "独立检测要用已教规则解决正文未解答的新条件、符号组合或情境，不能仅查定义表。按冻结目标分别检测操作能力和原因理解；数值题换一组新参数，概念题换具体对象或条件，不强加数值。与正文、示范、实验、小结、提示以及全部其他题逐一对照：不得直接或换一种写法给出本题结果，别题题干也不能提供本题答案；不同题不要共享同一个已求解组合。至少一题需在自足的新情境应用已教规则，不提前教授新规则救题。",
+        "题目如老师带练，自足、具体、口语自然。解释/原因理解在允许时用 single-choice，题内条件使恰有一个选项成立；各干扰项在这些条件下能实际判错。不能靠详略、最合适、额外假设或总是/肯定等绝对词造唯一性；同一因果链的机制与后果可能同时真，不可互当错误项。多选至少包含真实错误项，不默认全对。\n数值选择题给新参数、可独立复算的结果与单位，各错误项对应具体误区；选项不带完整推导或正确/错误标签。short-answer 只用于客观数值或固定短词，不能用固定长句精确判开放解释，显式 aiEnhanceFeedback:false。数值短答明确只输入数字、不写单位/千分位及精度，accepted 同时包含标准定点和可省略尾零的正确写法；其他固定短答 accepted 含题干允许的全部等价完整答案，不用裸关键词评解释。答题格式用文字/占位符，不举真实答案示例。\n正确反馈解释本题已教规则和必要推理，不另添新事实。错误反馈只提示一个可执行检查步骤或注意范围，让学习者自己对照教材再答；不得复述本题正确符号映射/分类关系、正确项、数值或同义答案，未写答案字母也不能泄露。不得凭未知作答断言用了哪种错误方法。",
+        "公式每块只放一个合法LaTeX表达式，不在latex字段夹字面反斜杠n；普通段落、表格和反馈用可读算式，不夹LaTeX命令。",
+        "有先错后对证据：准确引用实际选项或作答，用正确对比修复再推进新目标；仅实际数值错误要求正确计算对照，概念错误用规则与关系对照，不凭空增加数值错例；数值错答及通用反馈不能证明使用了某运算，明示运算时也须复算与选值一致才归因，反馈仅是检查提示；不能只说你已掌握或重复题目。全部答对路径简短承接已证明能力，但完整展开新目标。阅读和一次改对不等于长期掌握。",
+        "teachingSummary保留实际教过的内容：数值部分保留参数、关键数值过程，概念部分保留分类/编码步骤、关系与实验观察；均保留术语和实际误区，因果来源期与结果期须和正文及逐期表同一时间轴一致，供后续衔接；不要只复述标题，不擅自声称学习者已经掌握。"
+      ]
+    },
+    "finalEvidenceBrief": {
+      "evidenceState": "unknown",
+      "requiresRepair": false,
+      "questions": [],
+      "instruction": "有实际正确证据时简短承接已证明的概念，再完整展开本Activity新目标；没有证据时不推断掌握。不需要无根据的纠错，不声称一次正确代表长期掌握。"
+    }
+  },
+  "plan": {
+    "planId": "plan-3ce7e521923fe670",
+    "identity": {
+      "courseId": "flow-trial",
+      "syllabusRevisionId": "syl-flowtrial",
+      "blueprintId": "v1",
+      "learnerId": "default"
+    },
+    "slots": [
+      {
+        "slotId": "slot_0",
+        "order": 0,
+        "title": "期货的定义与功能",
+        "goal": "能够解释期货的定义和功能",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "能解释期货的定义和功能"
+        ],
+        "requiredSections": [
+          "引入",
+          "讲解",
+          "示范",
+          "练习"
+        ]
+      },
+      {
+        "slotId": "slot_1",
+        "order": 1,
+        "title": "期货市场的参与者与结构",
+        "goal": "能够识别期货市场的基本参与者，并理解市场结构",
+        "dependsOn": [
+          "slot_0"
+        ],
+        "requiredCoverage": [
+          "能识别期货市场的基本参与者",
+          "能够解释期货的定义和功能，识别期货市场的基本参与者。",
+          "建立期货市场的基本认知，理解期货的定义、功能和市场结构"
+        ],
+        "requiredSections": [
+          "讲解",
+          "示范",
+          "练习",
+          "小结"
+        ]
+      }
+    ],
+    "requiredCoverage": [
+      "能够解释期货的定义和功能，识别期货市场的基本参与者。",
+      "建立期货市场的基本认知，理解期货的定义、功能和市场结构",
+      "能解释期货的定义和功能",
+      "能识别期货市场的基本参与者"
+    ],
+    "inputHash": "24208d2c74b8d7d6d04c9a28311183803e610d45acc95259102e973a55b0ab47",
+    "generatedAt": "2026-10-11T09:44:35.689Z"
+  },
+  "source": null,
+  "course": null,
+  "validation": {
+    "scope": "single-activity",
+    "structural": "passed",
+    "deterministic": "passed",
+    "semantic": "not-run",
+    "issues": [],
+    "gateVersion": "adaptive-activity-v1",
+    "checkedAt": "2026-10-11T10:02:26.468Z"
+  },
+  "publication": {
+    "eligible": false,
+    "reasons": [
+      "缺少可信课程设计与完整大纲；独立/示例试跑仅可预览活动"
+    ]
+  }
+}

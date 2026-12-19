@@ -1,0 +1,38 @@
+{
+  "checks": {
+    "green": "5 files, 109 passed, exit 0",
+    "buildWarning": "Vite advisory chunk size >500 kB",
+    "trackedDiffcheck": 0,
+    "newWhitespace": 0,
+    "typecheck": 0,
+    "red": "14 failed / 4 restriction passes; additional executed-record RED",
+    "build": 0
+  },
+  "isolatedOutput": "D:/proj/learning_stack/docs/superpowers/progress/prompt-workbench-user-course/web-retry",
+  "status": "ALL SOURCE STOP",
+  "assets": [
+    {
+      "sha256": "56b5de1a8c5f58a7956b00f5dfe1cf2bc30c4451e6ec92adaea6b3daf7d27c23",
+      "path": "index.html"
+    },
+    {
+      "sha256": "091b42dd6366ea6166f663e050196dc7aa525333ac037779d26c80ec89520b4f",
+      "path": "assets/index-COcXJG8d.js"
+    },
+    {
+      "sha256": "dfe5a9e52d4bef750af3f03a14b005d9589e4f9f7bbecd59d0e96b7f6569261d",
+      "path": "assets/index-BbWzxk9X.css"
+    }
+  ],
+  "source": [
+    {
+      "sha256": "317250c7c5df081b9776723f7c6d8919ac506c01be973b30e4776add2aec7e70",
+      "path": "src/web/components/PromptFlowRunPanel.tsx"
+    },
+    {
+      "sha256": "3b29e2b82a4b21d13293951ea8f8564c6a4fa458134bcf7dfc8bd7bd9fffa4e7",
+      "path": "tests/web/prompt-flow-editor-retry.test.tsx"
+    }
+  ],
+  "sourceHead": "e258047c6fcd0c209e33048614dc77bc1d200ff9"
+}

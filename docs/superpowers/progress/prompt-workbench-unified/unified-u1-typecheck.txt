@@ -1,0 +1,2 @@
+$ tsc --noEmit && tsc -p tsconfig.server.json --noEmit
+exit=0

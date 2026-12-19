@@ -1,0 +1,10 @@
+{
+  "eventId": "288b7386-0d43-40af-9e49-bd6c0ec2bab5",
+  "seq": 40,
+  "edgeId": "ai:activity-assessment->decode:activity-assessment",
+  "fromStepId": "flow-05ac8499-19c4-487e-8970-451d20b766e6-step-020",
+  "toStepId": "flow-05ac8499-19c4-487e-8970-451d20b766e6-step-021",
+  "status": "skipped",
+  "at": "2026-10-09T14:30:57.755Z",
+  "reason": "固定复核条件不成立；没有 AI 调用"
+}

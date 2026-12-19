@@ -1,0 +1,224 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/web/prompt-workbench-ux.test.tsx (7 tests | 1 failed | 6 skipped) 135ms
+   × UX U6: completed draft is not falsely pending editing and final stage selects its actual final check 134ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/web/prompt-workbench-ux.test.tsx > UX U6: completed draft is not falsely pending editing and final stage selects its actual final check
+TestingLibraryElementError: Unable to find an element with the text: 初稿已生成. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="流程试跑工作区"
+      class="flow-run-panel"
+    >
+      <div
+        class="flow-controls"
+      >
+        <label
+          class="flow-user-brief"
+        >
+          你想学什么
+          <textarea
+            placeholder="例如：我想从零学会做清晰的工作汇报，请循序渐进地教我。"
+            rows="2"
+          />
+        </label>
+        <div
+          aria-label="下一次流程运行"
+          class="flow-unified-toolbar"
+          role="group"
+        >
+          <strong>
+            下一次运行
+             · 
+            逐活动生成（仅当前活动）
+             · 起点：
+            课程设计
+          </strong>
+          <button
+            class="button"
+            type="button"
+          >
+            运行流程试跑
+          </button>
+          <span
+            class="muted"
+          >
+            本次仅试跑，未发布
+          </span>
+        </div>
+        <p
+          class="muted"
+        >
+          生成课程设计与大纲、目标版本的活动路线及首个活动定稿；不会一次生成全部活动，也不会自动发布。
+        </p>
+        <details
+          class="flow-settings"
+        >
+          <summary>
+            流程设置与高级输入 · 
+            课程设计
+             · 
+            你的课程需求
+          </summary>
+          <div
+            class="flow-control-fields"
+          >
+            <label>
+              流程分支
+              <select>
+                <option
+                  value="adaptive-activity"
+                >
+                  逐活动生成（仅当前活动）
+                </option>
+                <option
+                  value="compat-version"
+                >
+                  整版生成（兼容）
+                </option>
+              </select>
+            </label>
+            <label>
+              流程起点
+              <select>
+                <option
+                  value="course-contract"
+                >
+                  课程设计
+                </option>
+                <option
+                  value="course-outline"
+                >
+                  课程大纲
+                </option>
+                <option
+                  value="activity-plan"
+                >
+                  活动规划
+                </option>
+                <option
+                  value="activity-draft"
+                >
+                  活动起草
+                </option>
+                <option
+                  value="activity-editor"
+                >
+                  教学编辑
+                </option>
+                <option
+                  value="activity-assessment"
+                >
+                  题目复核
+                </option>
+              </select>
+            </label>
+            <label>
+              流程输入来源
+              <select>
+                <option
+                  value="simple"
+                >
+                  一句课程需求
+                </option>
+                <option
+                  value="example"
+                >
+                  原创流程示例
+                </option>
+                <option
+                  value="custom"
+                >
+                  完整自定义 JSON
+                </option>
+              </select>
+            </label>
+            <div
+              class="prompt-actions flow-start-actions"
+            >
+              <button
+                class="button secondary"
+                type="button"
+              >
+                预览流程范围（0 AI）
+              </button>
+            </div>
+          </div>
+          <p
+            class="flow-working-caption"
+          >
+            下一次运行冻结当前编辑提示词与处理配置 · 处理 working：
+            与保存内容一致
+          </p>
+          <details
+            class="flow-advanced-inputs"
+          >
+            <summary>
+              高级输入与预览结果
+            </summary>
+            <div
+              class="flow-advanced-scroll"
+            >
+              <p
+                class="muted"
+              >
+                前置结构来自用户提供。
+                 学习证据未知；没有读取正式作答历史。
+              </p>
+              <label>
+                后续槽策略
+                <select>
+                  <option
+                    value="first-slot-only"
+                  >
+                    仅首槽
+                  </option>
+                  <option
+                    value="independent-seed"
+                  >
+                    孤立生成后槽；前置学习未发生
+                  </option>
+                </select>
+              </label>
+              <details>
+                <summary>
+                  可选显式教学摘要 / 历史
+                </summary>
+                <label>
+                  <input
+                    type="checkbox"
+                  />
+                  使用用户明确提供的摘要（不表示完成或掌握）
+                </label>
+              </details>
+              <details>
+                <summary>
+                  版本 / 槽选择器（实际处理配置）
+                </summary>
+                <p>
+                  索引默认 0；ID 与数量以实际上游产物为准，越界由服务端真实失败。
+                </p>
+                <button
+                  class="button secondary"
+  ...
+ ❯ Object.getElementError D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/web/prompt-workbench-ux.test.tsx:12:301
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  06:53:48
+   Duration  1.68s (transform 163ms, setup 0ms, import 507ms, tests 135ms, environment 908ms)
+

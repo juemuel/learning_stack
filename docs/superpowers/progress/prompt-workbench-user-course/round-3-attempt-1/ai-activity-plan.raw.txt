@@ -1,0 +1,56 @@
+{
+  "slots": [
+    {
+      "slotId": "slot0",
+      "order": 0,
+      "title": "理解工作汇报的概念与作用",
+      "goal": "建立对工作汇报的基本概念和作用的认识",
+      "dependsOn": [],
+      "requiredCoverage": [
+        "建立对工作汇报概念、类型和基本要素的认识"
+      ],
+      "requiredSections": [
+        "问题引入",
+        "概念讲解"
+      ]
+    },
+    {
+      "slotId": "slot1",
+      "order": 1,
+      "title": "工作汇报的类型与组成部分",
+      "goal": "掌握工作汇报的常见类型和基本组成部分",
+      "dependsOn": [
+        "slot0"
+      ],
+      "requiredCoverage": [
+        "能列出工作汇报的基本组成部分",
+        "能区分不同类型的汇报场景"
+      ],
+      "requiredSections": [
+        "示范展示"
+      ]
+    },
+    {
+      "slotId": "slot2",
+      "order": 2,
+      "title": "场景分析与实践练习",
+      "goal": "能够分析不同场景的汇报需求并实践制作汇报",
+      "dependsOn": [
+        "slot1"
+      ],
+      "requiredCoverage": [
+        "能列出工作汇报的基本组成部分，能区分不同类型的汇报场景。"
+      ],
+      "requiredSections": [
+        "实践练习",
+        "反馈与小结"
+      ]
+    }
+  ],
+  "requiredCoverage": [
+    "建立对工作汇报概念、类型和基本要素的认识",
+    "能列出工作汇报的基本组成部分",
+    "能区分不同类型的汇报场景",
+    "能列出工作汇报的基本组成部分，能区分不同类型的汇报场景。"
+  ]
+}

@@ -1,0 +1,2054 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/web/prompt-flow-run-panel.test.tsx (35 tests | 5 failed | 30 skipped) 5054ms
+   × user course: default visible sentence maps untouched into existing custom course seed without editing advanced JSON 1027ms
+   × user course: whitespace blocks both preview and new POST with a clear input error 1007ms
+   × user course: other starts and compat never reuse simple text; returning retains text and explicit JSON remains intact 1009ms
+   × user course: editing a sentence rejects a late preview and clears an accepted old preview 1004ms
+   × user course: unknown confirmation retains original sentence/key despite clearing text and changing the start 1005ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/web/prompt-flow-run-panel.test.tsx > user course: default visible sentence maps untouched into existing custom course seed without editing advanced JSON
+TestingLibraryElementError: Unable to find a label with the text of: 你想学什么
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="流程试跑工作区"
+      class="flow-run-panel"
+    >
+      <div
+        class="flow-controls"
+      >
+        <div
+          aria-label="下一次流程运行"
+          class="flow-unified-toolbar"
+          role="group"
+        >
+          <strong>
+            下一次运行
+             · 
+            逐活动生成（仅当前活动）
+             · 起点：
+            课程设计
+          </strong>
+          <button
+            class="button"
+            type="button"
+          >
+            运行流程试跑
+          </button>
+          <span
+            class="muted"
+          >
+            本次仅试跑，未发布
+          </span>
+        </div>
+        <details
+          class="flow-settings"
+        >
+          <summary>
+            流程设置与高级输入 · 
+            课程设计
+             · 
+            示例输入
+          </summary>
+          <div
+            class="flow-control-fields"
+          >
+            <label>
+              流程分支
+              <select>
+                <option
+                  value="adaptive-activity"
+                >
+                  逐活动生成（仅当前活动）
+                </option>
+                <option
+                  value="compat-version"
+                >
+                  整版生成（兼容）
+                </option>
+              </select>
+            </label>
+            <label>
+              流程起点
+              <select>
+                <option
+                  value="course-contract"
+                >
+                  课程设计
+                </option>
+                <option
+                  value="course-outline"
+                >
+                  课程大纲
+                </option>
+                <option
+                  value="activity-plan"
+                >
+                  活动规划
+                </option>
+                <option
+                  value="activity-draft"
+                >
+                  活动起草
+                </option>
+                <option
+                  value="activity-editor"
+                >
+                  教学编辑
+                </option>
+                <option
+                  value="activity-assessment"
+                >
+                  题目复核
+                </option>
+              </select>
+            </label>
+            <label>
+              流程输入来源
+              <select>
+                <option
+                  value="example"
+                >
+                  原创流程示例
+                </option>
+                <option
+                  value="custom"
+                >
+                  完整自定义 JSON
+                </option>
+              </select>
+            </label>
+            <div
+              class="prompt-actions flow-start-actions"
+            >
+              <button
+                class="button secondary"
+                type="button"
+              >
+                预览流程范围（0 AI）
+              </button>
+            </div>
+          </div>
+          <p
+            class="flow-working-caption"
+          >
+            下一次运行冻结当前编辑提示词与处理配置 · 处理 working：
+            与保存内容一致
+          </p>
+          <details
+            class="flow-advanced-inputs"
+          >
+            <summary>
+              高级输入与预览结果
+            </summary>
+            <div
+              class="flow-advanced-scroll"
+            >
+              <p
+                class="muted"
+              >
+                前置结构来自示例，不是本次 AI 上游结果。
+                 学习证据未知；没有读取正式作答历史。
+              </p>
+              <label>
+                后续槽策略
+                <select>
+                  <option
+                    value="first-slot-only"
+                  >
+                    仅首槽
+                  </option>
+                  <option
+                    value="independent-seed"
+                  >
+                    孤立生成后槽；前置学习未发生
+                  </option>
+                </select>
+              </label>
+              <details>
+                <summary>
+                  可选显式教学摘要 / 历史
+                </summary>
+                <label>
+                  <input
+                    type="checkbox"
+                  />
+                  使用用户明确提供的摘要（不表示完成或掌握）
+                </label>
+              </details>
+              <details>
+                <summary>
+                  版本 / 槽选择器（实际处理配置）
+                </summary>
+                <p>
+                  索引默认 0；ID 与数量以实际上游产物为准，越界由服务端真实失败。
+                </p>
+                <button
+                  class="button secondary"
+                  type="button"
+                >
+                  编辑 
+                  版本
+                  选择器
+                </button>
+                <button
+                  class="button secondary"
+                  type="button"
+                >
+                  编辑 
+                  槽
+                  选择器
+                </button>
+              </details>
+            </div>
+          </details>
+        </details>
+        <details
+          ...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="流程试跑工作区"
+      class="flow-run-panel"
+    >
+      <div
+        class="flow-controls"
+      >
+        <div
+          aria-label="下一次流程运行"
+          class="flow-unified-toolbar"
+          role="group"
+        >
+          <strong>
+            下一次运行
+             · 
+            逐活动生成（仅当前活动）
+             · 起点：
+            课程设计
+          </strong>
+          <button
+            class="button"
+            type="button"
+          >
+            运行流程试跑
+          </button>
+          <span
+            class="muted"
+          >
+            本次仅试跑，未发布
+          </span>
+        </div>
+        <details
+          class="flow-settings"
+        >
+          <summary>
+            流程设置与高级输入 · 
+            课程设计
+             · 
+            示例输入
+          </summary>
+          <div
+            class="flow-control-fields"
+          >
+            <label>
+              流程分支
+              <select>
+                <option
+                  value="adaptive-activity"
+                >
+                  逐活动生成（仅当前活动）
+                </option>
+                <option
+                  value="compat-version"
+                >
+                  整版生成（兼容）
+                </option>
+              </select>
+            </label>
+            <label>
+              流程起点
+              <select>
+                <option
+                  value="course-contract"
+                >
+                  课程设计
+                </option>
+                <option
+                  value="course-outline"
+                >
+                  课程大纲
+                </option>
+                <option
+                  value="activity-plan"
+                >
+                  活动规划
+                </option>
+                <option
+                  value="activity-draft"
+                >
+                  活动起草
+                </option>
+                <option
+                  value="activity-editor"
+                >
+                  教学编辑
+                </option>
+                <option
+                  value="activity-assessment"
+                >
+                  题目复核
+                </option>
+              </select>
+            </label>
+            <label>
+              流程输入来源
+              <select>
+                <option
+                  value="example"
+                >
+                  原创流程示例
+                </option>
+                <option
+                  value="custom"
+                >
+                  完整自定义 JSON
+                </option>
+              </select>
+            </label>
+            <div
+              class="prompt-actions flow-start-actions"
+            >
+              <button
+                class="button secondary"
+                type="button"
+              >
+                预览流程范围（0 AI）
+              </button>
+            </div>
+          </div>
+          <p
+            class="flow-working-caption"
+          >
+            下一次运行冻结当前编辑提示词与处理配置 · 处理 working：
+            与保存内容一致
+          </p>
+          <details
+            class="flow-advanced-inputs"
+          >
+            <summary>
+              高级输入与预览结果
+            </summary>
+            <div
+              class="flow-advanced-scroll"
+            >
+              <p
+                class="muted"
+              >
+                前置结构来自示例，不是本次 AI 上游结果。
+                 学习证据未知；没有读取正式作答历史。
+              </p>
+              <label>
+                后续槽策略
+                <select>
+                  <option
+                    value="first-slot-only"
+                  >
+                    仅首槽
+                  </option>
+                  <option
+                    value="independent-seed"
+                  >
+                    孤立生成后槽；前置学习未发生
+                  </option>
+                </select>
+              </label>
+              <details>
+                <summary>
+                  可选显式教学摘要 / 历史
+                </summary>
+                <label>
+                  <input
+                    type="checkbox"
+                  />
+                  使用用户明确提供的摘要（不表示完成或掌握）
+                </label>
+              </details>
+              <details>
+                <summary>
+                  版本 / 槽选择器（实际处理配置）
+                </summary>
+                <p>
+                  索引默认 0；ID 与数量以实际上游产物为准，越界由服务端真实失败。
+                </p>
+                <button
+                  class="button secondary"
+                  type="button"
+                >
+                  编辑 
+                  版本
+                  选择器
+                </button>
+                <button
+                  class="button secondary"
+                  type="button"
+                >
+                  编辑 
+                  槽
+                  选择器
+                </button>
+              </details>
+            </div>
+          </details>
+        </details>
+        <details
+          ...
+ ❯ waitForWrapper D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/web/prompt-flow-run-panel.test.tsx:174:48
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/web/prompt-flow-run-panel.test.tsx > user course: whitespace blocks both preview and new POST with a clear input error
+TestingLibraryElementError: Unable to find a label with the text of: 你想学什么
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="流程试跑工作区"
+      class="flow-run-panel"
+    >
+      <div
+        class="flow-controls"
+      >
+        <div
+          aria-label="下一次流程运行"
+          class="flow-unified-toolbar"
+          role="group"
+        >
+          <strong>
+            下一次运行
+             · 
+            逐活动生成（仅当前活动）
+             · 起点：
+            课程设计
+          </strong>
+          <button
+            class="button"
+            type="button"
+          >
+            运行流程试跑
+          </button>
+          <span
+            class="muted"
+          >
+            本次仅试跑，未发布
+          </span>
+        </div>
+        <details
+          class="flow-settings"
+        >
+          <summary>
+            流程设置与高级输入 · 
+            课程设计
+             · 
+            示例输入
+          </summary>
+          <div
+            class="flow-control-fields"
+          >
+            <label>
+              流程分支
+              <select>
+                <option
+                  value="adaptive-activity"
+                >
+                  逐活动生成（仅当前活动）
+                </option>
+                <option
+                  value="compat-version"
+                >
+                  整版生成（兼容）
+                </option>
+              </select>
+            </label>
+            <label>
+              流程起点
+              <select>
+                <option
+                  value="course-contract"
+                >
+                  课程设计
+                </option>
+                <option
+                  value="course-outline"
+                >
+                  课程大纲
+                </option>
+                <option
+                  value="activity-plan"
+                >
+                  活动规划
+                </option>
+                <option
+                  value="activity-draft"
+                >
+                  活动起草
+                </option>
+                <option
+                  value="activity-editor"
+                >
+                  教学编辑
+                </option>
+                <option
+                  value="activity-assessment"
+                >
+                  题目复核
+                </option>
+              </select>
+            </label>
+            <label>
+              流程输入来源
+              <select>
+                <option
+                  value="example"
+                >
+                  原创流程示例
+                </option>
+                <option
+                  value="custom"
+                >
+                  完整自定义 JSON
+                </option>
+              </select>
+            </label>
+            <div
+              class="prompt-actions flow-start-actions"
+            >
+              <button
+                class="button secondary"
+                type="button"
+              >
+                预览流程范围（0 AI）
+              </button>
+            </div>
+          </div>
+          <p
+            class="flow-working-caption"
+          >
+            下一次运行冻结当前编辑提示词与处理配置 · 处理 working：
+            与保存内容一致
+          </p>
+          <details
+            class="flow-advanced-inputs"
+          >
+            <summary>
+              高级输入与预览结果
+            </summary>
+            <div
+              class="flow-advanced-scroll"
+            >
+              <p
+                class="muted"
+              >
+                前置结构来自示例，不是本次 AI 上游结果。
+                 学习证据未知；没有读取正式作答历史。
+              </p>
+              <label>
+                后续槽策略
+                <select>
+                  <option
+                    value="first-slot-only"
+                  >
+                    仅首槽
+                  </option>
+                  <option
+                    value="independent-seed"
+                  >
+                    孤立生成后槽；前置学习未发生
+                  </option>
+                </select>
+              </label>
+              <details>
+                <summary>
+                  可选显式教学摘要 / 历史
+                </summary>
+                <label>
+                  <input
+                    type="checkbox"
+                  />
+                  使用用户明确提供的摘要（不表示完成或掌握）
+                </label>
+              </details>
+              <details>
+                <summary>
+                  版本 / 槽选择器（实际处理配置）
+                </summary>
+                <p>
+                  索引默认 0；ID 与数量以实际上游产物为准，越界由服务端真实失败。
+                </p>
+                <button
+                  class="button secondary"
+                  type="button"
+                >
+                  编辑 
+                  版本
+                  选择器
+                </button>
+                <button
+                  class="button secondary"
+                  type="button"
+                >
+                  编辑 
+                  槽
+                  选择器
+                </button>
+              </details>
+            </div>
+          </details>
+        </details>
+        <details
+          ...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="流程试跑工作区"
+      class="flow-run-panel"
+    >
+      <div
+        class="flow-controls"
+      >
+        <div
+          aria-label="下一次流程运行"
+          class="flow-unified-toolbar"
+          role="group"
+        >
+          <strong>
+            下一次运行
+             · 
+            逐活动生成（仅当前活动）
+             · 起点：
+            课程设计
+          </strong>
+          <button
+            class="button"
+            type="button"
+          >
+            运行流程试跑
+          </button>
+          <span
+            class="muted"
+          >
+            本次仅试跑，未发布
+          </span>
+        </div>
+        <details
+          class="flow-settings"
+        >
+          <summary>
+            流程设置与高级输入 · 
+            课程设计
+             · 
+            示例输入
+          </summary>
+          <div
+            class="flow-control-fields"
+          >
+            <label>
+              流程分支
+              <select>
+                <option
+                  value="adaptive-activity"
+                >
+                  逐活动生成（仅当前活动）
+                </option>
+                <option
+                  value="compat-version"
+                >
+                  整版生成（兼容）
+                </option>
+              </select>
+            </label>
+            <label>
+              流程起点
+              <select>
+                <option
+                  value="course-contract"
+                >
+                  课程设计
+                </option>
+                <option
+                  value="course-outline"
+                >
+                  课程大纲
+                </option>
+                <option
+                  value="activity-plan"
+                >
+                  活动规划
+                </option>
+                <option
+                  value="activity-draft"
+                >
+                  活动起草
+                </option>
+                <option
+                  value="activity-editor"
+                >
+                  教学编辑
+                </option>
+                <option
+                  value="activity-assessment"
+                >
+                  题目复核
+                </option>
+              </select>
+            </label>
+            <label>
+              流程输入来源
+              <select>
+                <option
+                  value="example"
+                >
+                  原创流程示例
+                </option>
+                <option
+                  value="custom"
+                >
+                  完整自定义 JSON
+                </option>
+              </select>
+            </label>
+            <div
+              class="prompt-actions flow-start-actions"
+            >
+              <button
+                class="button secondary"
+                type="button"
+              >
+                预览流程范围（0 AI）
+              </button>
+            </div>
+          </div>
+          <p
+            class="flow-working-caption"
+          >
+            下一次运行冻结当前编辑提示词与处理配置 · 处理 working：
+            与保存内容一致
+          </p>
+          <details
+            class="flow-advanced-inputs"
+          >
+            <summary>
+              高级输入与预览结果
+            </summary>
+            <div
+              class="flow-advanced-scroll"
+            >
+              <p
+                class="muted"
+              >
+                前置结构来自示例，不是本次 AI 上游结果。
+                 学习证据未知；没有读取正式作答历史。
+              </p>
+              <label>
+                后续槽策略
+                <select>
+                  <option
+                    value="first-slot-only"
+                  >
+                    仅首槽
+                  </option>
+                  <option
+                    value="independent-seed"
+                  >
+                    孤立生成后槽；前置学习未发生
+                  </option>
+                </select>
+              </label>
+              <details>
+                <summary>
+                  可选显式教学摘要 / 历史
+                </summary>
+                <label>
+                  <input
+                    type="checkbox"
+                  />
+                  使用用户明确提供的摘要（不表示完成或掌握）
+                </label>
+              </details>
+              <details>
+                <summary>
+                  版本 / 槽选择器（实际处理配置）
+                </summary>
+                <p>
+                  索引默认 0；ID 与数量以实际上游产物为准，越界由服务端真实失败。
+                </p>
+                <button
+                  class="button secondary"
+                  type="button"
+                >
+                  编辑 
+                  版本
+                  选择器
+                </button>
+                <button
+                  class="button secondary"
+                  type="button"
+                >
+                  编辑 
+                  槽
+                  选择器
+                </button>
+              </details>
+            </div>
+          </details>
+        </details>
+        <details
+          ...
+ ❯ waitForWrapper D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/web/prompt-flow-run-panel.test.tsx:178:53
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/web/prompt-flow-run-panel.test.tsx > user course: other starts and compat never reuse simple text; returning retains text and explicit JSON remains intact
+TestingLibraryElementError: Unable to find a label with the text of: 你想学什么
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="流程试跑工作区"
+      class="flow-run-panel"
+    >
+      <div
+        class="flow-controls"
+      >
+        <div
+          aria-label="下一次流程运行"
+          class="flow-unified-toolbar"
+          role="group"
+        >
+          <strong>
+            下一次运行
+             · 
+            逐活动生成（仅当前活动）
+             · 起点：
+            课程设计
+          </strong>
+          <button
+            class="button"
+            type="button"
+          >
+            运行流程试跑
+          </button>
+          <span
+            class="muted"
+          >
+            本次仅试跑，未发布
+          </span>
+        </div>
+        <details
+          class="flow-settings"
+        >
+          <summary>
+            流程设置与高级输入 · 
+            课程设计
+             · 
+            示例输入
+          </summary>
+          <div
+            class="flow-control-fields"
+          >
+            <label>
+              流程分支
+              <select>
+                <option
+                  value="adaptive-activity"
+                >
+                  逐活动生成（仅当前活动）
+                </option>
+                <option
+                  value="compat-version"
+                >
+                  整版生成（兼容）
+                </option>
+              </select>
+            </label>
+            <label>
+              流程起点
+              <select>
+                <option
+                  value="course-contract"
+                >
+                  课程设计
+                </option>
+                <option
+                  value="course-outline"
+                >
+                  课程大纲
+                </option>
+                <option
+                  value="activity-plan"
+                >
+                  活动规划
+                </option>
+                <option
+                  value="activity-draft"
+                >
+                  活动起草
+                </option>
+                <option
+                  value="activity-editor"
+                >
+                  教学编辑
+                </option>
+                <option
+                  value="activity-assessment"
+                >
+                  题目复核
+                </option>
+              </select>
+            </label>
+            <label>
+              流程输入来源
+              <select>
+                <option
+                  value="example"
+                >
+                  原创流程示例
+                </option>
+                <option
+                  value="custom"
+                >
+                  完整自定义 JSON
+                </option>
+              </select>
+            </label>
+            <div
+              class="prompt-actions flow-start-actions"
+            >
+              <button
+                class="button secondary"
+                type="button"
+              >
+                预览流程范围（0 AI）
+              </button>
+            </div>
+          </div>
+          <p
+            class="flow-working-caption"
+          >
+            下一次运行冻结当前编辑提示词与处理配置 · 处理 working：
+            与保存内容一致
+          </p>
+          <details
+            class="flow-advanced-inputs"
+          >
+            <summary>
+              高级输入与预览结果
+            </summary>
+            <div
+              class="flow-advanced-scroll"
+            >
+              <p
+                class="muted"
+              >
+                前置结构来自示例，不是本次 AI 上游结果。
+                 学习证据未知；没有读取正式作答历史。
+              </p>
+              <label>
+                后续槽策略
+                <select>
+                  <option
+                    value="first-slot-only"
+                  >
+                    仅首槽
+                  </option>
+                  <option
+                    value="independent-seed"
+                  >
+                    孤立生成后槽；前置学习未发生
+                  </option>
+                </select>
+              </label>
+              <details>
+                <summary>
+                  可选显式教学摘要 / 历史
+                </summary>
+                <label>
+                  <input
+                    type="checkbox"
+                  />
+                  使用用户明确提供的摘要（不表示完成或掌握）
+                </label>
+              </details>
+              <details>
+                <summary>
+                  版本 / 槽选择器（实际处理配置）
+                </summary>
+                <p>
+                  索引默认 0；ID 与数量以实际上游产物为准，越界由服务端真实失败。
+                </p>
+                <button
+                  class="button secondary"
+                  type="button"
+                >
+                  编辑 
+                  版本
+                  选择器
+                </button>
+                <button
+                  class="button secondary"
+                  type="button"
+                >
+                  编辑 
+                  槽
+                  选择器
+                </button>
+              </details>
+            </div>
+          </details>
+        </details>
+        <details
+          ...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="流程试跑工作区"
+      class="flow-run-panel"
+    >
+      <div
+        class="flow-controls"
+      >
+        <div
+          aria-label="下一次流程运行"
+          class="flow-unified-toolbar"
+          role="group"
+        >
+          <strong>
+            下一次运行
+             · 
+            逐活动生成（仅当前活动）
+             · 起点：
+            课程设计
+          </strong>
+          <button
+            class="button"
+            type="button"
+          >
+            运行流程试跑
+          </button>
+          <span
+            class="muted"
+          >
+            本次仅试跑，未发布
+          </span>
+        </div>
+        <details
+          class="flow-settings"
+        >
+          <summary>
+            流程设置与高级输入 · 
+            课程设计
+             · 
+            示例输入
+          </summary>
+          <div
+            class="flow-control-fields"
+          >
+            <label>
+              流程分支
+              <select>
+                <option
+                  value="adaptive-activity"
+                >
+                  逐活动生成（仅当前活动）
+                </option>
+                <option
+                  value="compat-version"
+                >
+                  整版生成（兼容）
+                </option>
+              </select>
+            </label>
+            <label>
+              流程起点
+              <select>
+                <option
+                  value="course-contract"
+                >
+                  课程设计
+                </option>
+                <option
+                  value="course-outline"
+                >
+                  课程大纲
+                </option>
+                <option
+                  value="activity-plan"
+                >
+                  活动规划
+                </option>
+                <option
+                  value="activity-draft"
+                >
+                  活动起草
+                </option>
+                <option
+                  value="activity-editor"
+                >
+                  教学编辑
+                </option>
+                <option
+                  value="activity-assessment"
+                >
+                  题目复核
+                </option>
+              </select>
+            </label>
+            <label>
+              流程输入来源
+              <select>
+                <option
+                  value="example"
+                >
+                  原创流程示例
+                </option>
+                <option
+                  value="custom"
+                >
+                  完整自定义 JSON
+                </option>
+              </select>
+            </label>
+            <div
+              class="prompt-actions flow-start-actions"
+            >
+              <button
+                class="button secondary"
+                type="button"
+              >
+                预览流程范围（0 AI）
+              </button>
+            </div>
+          </div>
+          <p
+            class="flow-working-caption"
+          >
+            下一次运行冻结当前编辑提示词与处理配置 · 处理 working：
+            与保存内容一致
+          </p>
+          <details
+            class="flow-advanced-inputs"
+          >
+            <summary>
+              高级输入与预览结果
+            </summary>
+            <div
+              class="flow-advanced-scroll"
+            >
+              <p
+                class="muted"
+              >
+                前置结构来自示例，不是本次 AI 上游结果。
+                 学习证据未知；没有读取正式作答历史。
+              </p>
+              <label>
+                后续槽策略
+                <select>
+                  <option
+                    value="first-slot-only"
+                  >
+                    仅首槽
+                  </option>
+                  <option
+                    value="independent-seed"
+                  >
+                    孤立生成后槽；前置学习未发生
+                  </option>
+                </select>
+              </label>
+              <details>
+                <summary>
+                  可选显式教学摘要 / 历史
+                </summary>
+                <label>
+                  <input
+                    type="checkbox"
+                  />
+                  使用用户明确提供的摘要（不表示完成或掌握）
+                </label>
+              </details>
+              <details>
+                <summary>
+                  版本 / 槽选择器（实际处理配置）
+                </summary>
+                <p>
+                  索引默认 0；ID 与数量以实际上游产物为准，越界由服务端真实失败。
+                </p>
+                <button
+                  class="button secondary"
+                  type="button"
+                >
+                  编辑 
+                  版本
+                  选择器
+                </button>
+                <button
+                  class="button secondary"
+                  type="button"
+                >
+                  编辑 
+                  槽
+                  选择器
+                </button>
+              </details>
+            </div>
+          </details>
+        </details>
+        <details
+          ...
+ ❯ waitForWrapper D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/web/prompt-flow-run-panel.test.tsx:181:53
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/web/prompt-flow-run-panel.test.tsx > user course: editing a sentence rejects a late preview and clears an accepted old preview
+TestingLibraryElementError: Unable to find a label with the text of: 你想学什么
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="流程试跑工作区"
+      class="flow-run-panel"
+    >
+      <div
+        class="flow-controls"
+      >
+        <div
+          aria-label="下一次流程运行"
+          class="flow-unified-toolbar"
+          role="group"
+        >
+          <strong>
+            下一次运行
+             · 
+            逐活动生成（仅当前活动）
+             · 起点：
+            课程设计
+          </strong>
+          <button
+            class="button"
+            type="button"
+          >
+            运行流程试跑
+          </button>
+          <span
+            class="muted"
+          >
+            本次仅试跑，未发布
+          </span>
+        </div>
+        <details
+          class="flow-settings"
+        >
+          <summary>
+            流程设置与高级输入 · 
+            课程设计
+             · 
+            示例输入
+          </summary>
+          <div
+            class="flow-control-fields"
+          >
+            <label>
+              流程分支
+              <select>
+                <option
+                  value="adaptive-activity"
+                >
+                  逐活动生成（仅当前活动）
+                </option>
+                <option
+                  value="compat-version"
+                >
+                  整版生成（兼容）
+                </option>
+              </select>
+            </label>
+            <label>
+              流程起点
+              <select>
+                <option
+                  value="course-contract"
+                >
+                  课程设计
+                </option>
+                <option
+                  value="course-outline"
+                >
+                  课程大纲
+                </option>
+                <option
+                  value="activity-plan"
+                >
+                  活动规划
+                </option>
+                <option
+                  value="activity-draft"
+                >
+                  活动起草
+                </option>
+                <option
+                  value="activity-editor"
+                >
+                  教学编辑
+                </option>
+                <option
+                  value="activity-assessment"
+                >
+                  题目复核
+                </option>
+              </select>
+            </label>
+            <label>
+              流程输入来源
+              <select>
+                <option
+                  value="example"
+                >
+                  原创流程示例
+                </option>
+                <option
+                  value="custom"
+                >
+                  完整自定义 JSON
+                </option>
+              </select>
+            </label>
+            <div
+              class="prompt-actions flow-start-actions"
+            >
+              <button
+                class="button secondary"
+                type="button"
+              >
+                预览流程范围（0 AI）
+              </button>
+            </div>
+          </div>
+          <p
+            class="flow-working-caption"
+          >
+            下一次运行冻结当前编辑提示词与处理配置 · 处理 working：
+            与保存内容一致
+          </p>
+          <details
+            class="flow-advanced-inputs"
+          >
+            <summary>
+              高级输入与预览结果
+            </summary>
+            <div
+              class="flow-advanced-scroll"
+            >
+              <p
+                class="muted"
+              >
+                前置结构来自示例，不是本次 AI 上游结果。
+                 学习证据未知；没有读取正式作答历史。
+              </p>
+              <label>
+                后续槽策略
+                <select>
+                  <option
+                    value="first-slot-only"
+                  >
+                    仅首槽
+                  </option>
+                  <option
+                    value="independent-seed"
+                  >
+                    孤立生成后槽；前置学习未发生
+                  </option>
+                </select>
+              </label>
+              <details>
+                <summary>
+                  可选显式教学摘要 / 历史
+                </summary>
+                <label>
+                  <input
+                    type="checkbox"
+                  />
+                  使用用户明确提供的摘要（不表示完成或掌握）
+                </label>
+              </details>
+              <details>
+                <summary>
+                  版本 / 槽选择器（实际处理配置）
+                </summary>
+                <p>
+                  索引默认 0；ID 与数量以实际上游产物为准，越界由服务端真实失败。
+                </p>
+                <button
+                  class="button secondary"
+                  type="button"
+                >
+                  编辑 
+                  版本
+                  选择器
+                </button>
+                <button
+                  class="button secondary"
+                  type="button"
+                >
+                  编辑 
+                  槽
+                  选择器
+                </button>
+              </details>
+            </div>
+          </details>
+        </details>
+        <details
+          ...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="流程试跑工作区"
+      class="flow-run-panel"
+    >
+      <div
+        class="flow-controls"
+      >
+        <div
+          aria-label="下一次流程运行"
+          class="flow-unified-toolbar"
+          role="group"
+        >
+          <strong>
+            下一次运行
+             · 
+            逐活动生成（仅当前活动）
+             · 起点：
+            课程设计
+          </strong>
+          <button
+            class="button"
+            type="button"
+          >
+            运行流程试跑
+          </button>
+          <span
+            class="muted"
+          >
+            本次仅试跑，未发布
+          </span>
+        </div>
+        <details
+          class="flow-settings"
+        >
+          <summary>
+            流程设置与高级输入 · 
+            课程设计
+             · 
+            示例输入
+          </summary>
+          <div
+            class="flow-control-fields"
+          >
+            <label>
+              流程分支
+              <select>
+                <option
+                  value="adaptive-activity"
+                >
+                  逐活动生成（仅当前活动）
+                </option>
+                <option
+                  value="compat-version"
+                >
+                  整版生成（兼容）
+                </option>
+              </select>
+            </label>
+            <label>
+              流程起点
+              <select>
+                <option
+                  value="course-contract"
+                >
+                  课程设计
+                </option>
+                <option
+                  value="course-outline"
+                >
+                  课程大纲
+                </option>
+                <option
+                  value="activity-plan"
+                >
+                  活动规划
+                </option>
+                <option
+                  value="activity-draft"
+                >
+                  活动起草
+                </option>
+                <option
+                  value="activity-editor"
+                >
+                  教学编辑
+                </option>
+                <option
+                  value="activity-assessment"
+                >
+                  题目复核
+                </option>
+              </select>
+            </label>
+            <label>
+              流程输入来源
+              <select>
+                <option
+                  value="example"
+                >
+                  原创流程示例
+                </option>
+                <option
+                  value="custom"
+                >
+                  完整自定义 JSON
+                </option>
+              </select>
+            </label>
+            <div
+              class="prompt-actions flow-start-actions"
+            >
+              <button
+                class="button secondary"
+                type="button"
+              >
+                预览流程范围（0 AI）
+              </button>
+            </div>
+          </div>
+          <p
+            class="flow-working-caption"
+          >
+            下一次运行冻结当前编辑提示词与处理配置 · 处理 working：
+            与保存内容一致
+          </p>
+          <details
+            class="flow-advanced-inputs"
+          >
+            <summary>
+              高级输入与预览结果
+            </summary>
+            <div
+              class="flow-advanced-scroll"
+            >
+              <p
+                class="muted"
+              >
+                前置结构来自示例，不是本次 AI 上游结果。
+                 学习证据未知；没有读取正式作答历史。
+              </p>
+              <label>
+                后续槽策略
+                <select>
+                  <option
+                    value="first-slot-only"
+                  >
+                    仅首槽
+                  </option>
+                  <option
+                    value="independent-seed"
+                  >
+                    孤立生成后槽；前置学习未发生
+                  </option>
+                </select>
+              </label>
+              <details>
+                <summary>
+                  可选显式教学摘要 / 历史
+                </summary>
+                <label>
+                  <input
+                    type="checkbox"
+                  />
+                  使用用户明确提供的摘要（不表示完成或掌握）
+                </label>
+              </details>
+              <details>
+                <summary>
+                  版本 / 槽选择器（实际处理配置）
+                </summary>
+                <p>
+                  索引默认 0；ID 与数量以实际上游产物为准，越界由服务端真实失败。
+                </p>
+                <button
+                  class="button secondary"
+                  type="button"
+                >
+                  编辑 
+                  版本
+                  选择器
+                </button>
+                <button
+                  class="button secondary"
+                  type="button"
+                >
+                  编辑 
+                  槽
+                  选择器
+                </button>
+              </details>
+            </div>
+          </details>
+        </details>
+        <details
+          ...
+ ❯ waitForWrapper D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/web/prompt-flow-run-panel.test.tsx:186:255
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/web/prompt-flow-run-panel.test.tsx > user course: unknown confirmation retains original sentence/key despite clearing text and changing the start
+TestingLibraryElementError: Unable to find a label with the text of: 你想学什么
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="流程试跑工作区"
+      class="flow-run-panel"
+    >
+      <div
+        class="flow-controls"
+      >
+        <div
+          aria-label="下一次流程运行"
+          class="flow-unified-toolbar"
+          role="group"
+        >
+          <strong>
+            下一次运行
+             · 
+            逐活动生成（仅当前活动）
+             · 起点：
+            课程设计
+          </strong>
+          <button
+            class="button"
+            type="button"
+          >
+            运行流程试跑
+          </button>
+          <span
+            class="muted"
+          >
+            本次仅试跑，未发布
+          </span>
+        </div>
+        <details
+          class="flow-settings"
+        >
+          <summary>
+            流程设置与高级输入 · 
+            课程设计
+             · 
+            示例输入
+          </summary>
+          <div
+            class="flow-control-fields"
+          >
+            <label>
+              流程分支
+              <select>
+                <option
+                  value="adaptive-activity"
+                >
+                  逐活动生成（仅当前活动）
+                </option>
+                <option
+                  value="compat-version"
+                >
+                  整版生成（兼容）
+                </option>
+              </select>
+            </label>
+            <label>
+              流程起点
+              <select>
+                <option
+                  value="course-contract"
+                >
+                  课程设计
+                </option>
+                <option
+                  value="course-outline"
+                >
+                  课程大纲
+                </option>
+                <option
+                  value="activity-plan"
+                >
+                  活动规划
+                </option>
+                <option
+                  value="activity-draft"
+                >
+                  活动起草
+                </option>
+                <option
+                  value="activity-editor"
+                >
+                  教学编辑
+                </option>
+                <option
+                  value="activity-assessment"
+                >
+                  题目复核
+                </option>
+              </select>
+            </label>
+            <label>
+              流程输入来源
+              <select>
+                <option
+                  value="example"
+                >
+                  原创流程示例
+                </option>
+                <option
+                  value="custom"
+                >
+                  完整自定义 JSON
+                </option>
+              </select>
+            </label>
+            <div
+              class="prompt-actions flow-start-actions"
+            >
+              <button
+                class="button secondary"
+                type="button"
+              >
+                预览流程范围（0 AI）
+              </button>
+            </div>
+          </div>
+          <p
+            class="flow-working-caption"
+          >
+            下一次运行冻结当前编辑提示词与处理配置 · 处理 working：
+            与保存内容一致
+          </p>
+          <details
+            class="flow-advanced-inputs"
+          >
+            <summary>
+              高级输入与预览结果
+            </summary>
+            <div
+              class="flow-advanced-scroll"
+            >
+              <p
+                class="muted"
+              >
+                前置结构来自示例，不是本次 AI 上游结果。
+                 学习证据未知；没有读取正式作答历史。
+              </p>
+              <label>
+                后续槽策略
+                <select>
+                  <option
+                    value="first-slot-only"
+                  >
+                    仅首槽
+                  </option>
+                  <option
+                    value="independent-seed"
+                  >
+                    孤立生成后槽；前置学习未发生
+                  </option>
+                </select>
+              </label>
+              <details>
+                <summary>
+                  可选显式教学摘要 / 历史
+                </summary>
+                <label>
+                  <input
+                    type="checkbox"
+                  />
+                  使用用户明确提供的摘要（不表示完成或掌握）
+                </label>
+              </details>
+              <details>
+                <summary>
+                  版本 / 槽选择器（实际处理配置）
+                </summary>
+                <p>
+                  索引默认 0；ID 与数量以实际上游产物为准，越界由服务端真实失败。
+                </p>
+                <button
+                  class="button secondary"
+                  type="button"
+                >
+                  编辑 
+                  版本
+                  选择器
+                </button>
+                <button
+                  class="button secondary"
+                  type="button"
+                >
+                  编辑 
+                  槽
+                  选择器
+                </button>
+              </details>
+            </div>
+          </details>
+        </details>
+        <details
+          ...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="流程试跑工作区"
+      class="flow-run-panel"
+    >
+      <div
+        class="flow-controls"
+      >
+        <div
+          aria-label="下一次流程运行"
+          class="flow-unified-toolbar"
+          role="group"
+        >
+          <strong>
+            下一次运行
+             · 
+            逐活动生成（仅当前活动）
+             · 起点：
+            课程设计
+          </strong>
+          <button
+            class="button"
+            type="button"
+          >
+            运行流程试跑
+          </button>
+          <span
+            class="muted"
+          >
+            本次仅试跑，未发布
+          </span>
+        </div>
+        <details
+          class="flow-settings"
+        >
+          <summary>
+            流程设置与高级输入 · 
+            课程设计
+             · 
+            示例输入
+          </summary>
+          <div
+            class="flow-control-fields"
+          >
+            <label>
+              流程分支
+              <select>
+                <option
+                  value="adaptive-activity"
+                >
+                  逐活动生成（仅当前活动）
+                </option>
+                <option
+                  value="compat-version"
+                >
+                  整版生成（兼容）
+                </option>
+              </select>
+            </label>
+            <label>
+              流程起点
+              <select>
+                <option
+                  value="course-contract"
+                >
+                  课程设计
+                </option>
+                <option
+                  value="course-outline"
+                >
+                  课程大纲
+                </option>
+                <option
+                  value="activity-plan"
+                >
+                  活动规划
+                </option>
+                <option
+                  value="activity-draft"
+                >
+                  活动起草
+                </option>
+                <option
+                  value="activity-editor"
+                >
+                  教学编辑
+                </option>
+                <option
+                  value="activity-assessment"
+                >
+                  题目复核
+                </option>
+              </select>
+            </label>
+            <label>
+              流程输入来源
+              <select>
+                <option
+                  value="example"
+                >
+                  原创流程示例
+                </option>
+                <option
+                  value="custom"
+                >
+                  完整自定义 JSON
+                </option>
+              </select>
+            </label>
+            <div
+              class="prompt-actions flow-start-actions"
+            >
+              <button
+                class="button secondary"
+                type="button"
+              >
+                预览流程范围（0 AI）
+              </button>
+            </div>
+          </div>
+          <p
+            class="flow-working-caption"
+          >
+            下一次运行冻结当前编辑提示词与处理配置 · 处理 working：
+            与保存内容一致
+          </p>
+          <details
+            class="flow-advanced-inputs"
+          >
+            <summary>
+              高级输入与预览结果
+            </summary>
+            <div
+              class="flow-advanced-scroll"
+            >
+              <p
+                class="muted"
+              >
+                前置结构来自示例，不是本次 AI 上游结果。
+                 学习证据未知；没有读取正式作答历史。
+              </p>
+              <label>
+                后续槽策略
+                <select>
+                  <option
+                    value="first-slot-only"
+                  >
+                    仅首槽
+                  </option>
+                  <option
+                    value="independent-seed"
+                  >
+                    孤立生成后槽；前置学习未发生
+                  </option>
+                </select>
+              </label>
+              <details>
+                <summary>
+                  可选显式教学摘要 / 历史
+                </summary>
+                <label>
+                  <input
+                    type="checkbox"
+                  />
+                  使用用户明确提供的摘要（不表示完成或掌握）
+                </label>
+              </details>
+              <details>
+                <summary>
+                  版本 / 槽选择器（实际处理配置）
+                </summary>
+                <p>
+                  索引默认 0；ID 与数量以实际上游产物为准，越界由服务端真实失败。
+                </p>
+                <button
+                  class="button secondary"
+                  type="button"
+                >
+                  编辑 
+                  版本
+                  选择器
+                </button>
+                <button
+                  class="button secondary"
+                  type="button"
+                >
+                  编辑 
+                  槽
+                  选择器
+                </button>
+              </details>
+            </div>
+          </details>
+        </details>
+        <details
+          ...
+ ❯ waitForWrapper D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/web/prompt-flow-run-panel.test.tsx:189:174
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 30 skipped (35)
+   Start at  06:34:09
+   Duration  6.81s (transform 171ms, setup 0ms, import 565ms, tests 5.05s, environment 1.04s)
+
+exit=1

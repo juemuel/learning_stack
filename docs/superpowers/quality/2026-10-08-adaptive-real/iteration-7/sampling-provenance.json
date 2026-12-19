@@ -1,0 +1,20 @@
+{
+  "codeSha": "224b71f71b8047350fc71504671a19d010f7a6ec",
+  "pipelineVersion": "adaptive-ai-editor-v1",
+  "providerModel": "dots3-note-prev",
+  "phaseSequence": "plan once; each activity draft then editor once",
+  "expectedNormalRequests": 10,
+  "requestCap": 12,
+  "timeoutMs": 180000,
+  "bootstrapWaitMs": 570000,
+  "subsequentWaitMs": 390000,
+  "humanInputs": "manual teaching contract and outline plus synthetic answers; not real learner evidence",
+  "realOutputs": "provider plan, draft and editor; no manual replacement",
+  "priorGenerationRequests": 38,
+  "priorRawResponses": 37,
+  "priorTimeouts": 1,
+  "modelsReadOnlyRequests": 1,
+  "previousNormalizationEvents": 0,
+  "approvalReReview": "same command approved after read-only destination and non-sensitive-input evidence",
+  "createdAt": "2026-10-08T13:08:43.4115831Z"
+}

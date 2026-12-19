@@ -1,0 +1,14 @@
+[
+  {
+    "path": "src/modules/prompts/activity-checkpoint-guidance.ts",
+    "beforeSha256": "C3F6BBD51D5DB53C3C604B799D9A7711426A7FCEF0E8D1C843F181661C0026D8",
+    "afterSha256": "13DE752475B4BE8AFC234AF61AEE3D5C8D6F139E3FB5A53F81EC4EC468DD9475",
+    "stagedMatchesAfter": true
+  },
+  {
+    "path": "tests/prompts/progressive-checkpoints.test.ts",
+    "beforeSha256": "469820F1C954B01DA77387FFB0D1ADBECBDE8CDDA101342F58D6BF42E5486B8B",
+    "afterSha256": "1375250B69120DAB8F5992A51ED4F2B666D70CC6F96AFD7C2A416453BA447659",
+    "stagedMatchesAfter": true
+  }
+]

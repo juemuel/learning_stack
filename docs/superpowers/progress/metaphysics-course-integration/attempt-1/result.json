@@ -1,0 +1,17 @@
+{
+  "gateIssues": [
+    "accepted answer is empty or a bare keyword for explanation"
+  ],
+  "independentQuality": "failed",
+  "jobErrorCode": "QUALITY_GATE_FAILED",
+  "attempt": 1,
+  "realProviderResponsesRetained": 3,
+  "issues": [
+    "question format reveals complete accepted symbolic answer",
+    "relation question repeats fully worked example",
+    "no concrete entry scenario",
+    "strength claim lacks contextual premises"
+  ],
+  "sourceCommit": "05bf5fdc",
+  "published": false
+}

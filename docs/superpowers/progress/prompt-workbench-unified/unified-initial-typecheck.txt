@@ -1,0 +1,5 @@
+$ tsc --noEmit && tsc -p tsconfig.server.json --noEmit
+tests/web/prompt-workbench-unified.test.tsx(43,93): error TS2322: Type 'Mock<() => Promise<unknown>>' is not assignable to type '(input: PromptPreviewInput) => Promise<PromptPreview>'.
+  Type 'Promise<unknown>' is not assignable to type 'Promise<PromptPreview>'.
+    Type 'unknown' is not assignable to type 'PromptPreview'.
+[ELIFECYCLE] Command failed with exit code 1.

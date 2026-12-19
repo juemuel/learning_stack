@@ -1,0 +1,596 @@
+{
+  "source": "actual unaltered model raw stages",
+  "rawHashes": [
+    {
+      "n": 1,
+      "phase": "plan",
+      "rawHash": "e82f74852b1cc98545c625a7800b1acdd3bb5d600af6797fa6c0840441f2857a"
+    },
+    {
+      "n": 2,
+      "phase": "draft",
+      "rawHash": "bae1ce888fcff8aec1512ada2fc14da8ca5e9cad1172ac5fcc9ee91b968c0f35"
+    },
+    {
+      "n": 3,
+      "phase": "editor",
+      "rawHash": "a29ff1d2c8882aa416cbbe8b14352e80869d7706bc75ec84491af6fea77d60fa"
+    },
+    {
+      "n": 4,
+      "phase": "draft",
+      "rawHash": "6d9f7af5e1e8d1342e56e63373f037bade78e5780709d7c51c81a0eee00bc519"
+    },
+    {
+      "n": 5,
+      "phase": "editor",
+      "rawHash": "545cf29fc3a8c895fe443257e8f70785c67559a1ee7b6b4d86c97ac6e073596f"
+    }
+  ],
+  "step1QuestionsDeepEqual": false,
+  "draft1Questions": [
+    {
+      "id": "slot0-q1-explain",
+      "prompt": "以下关于折现（discounting）的说法，哪一项是正确的？",
+      "type": "single-choice",
+      "choices": [
+        {
+          "id": "choice-A",
+          "text": "折现就是把未来的钱乘以一个大于1的系数，使得现值大于未来值。"
+        },
+        {
+          "id": "choice-B",
+          "text": "折现反映了货币的时间价值：今天的一笔钱可以投资赚取利息，因此未来需要更多的钱才能等价于今天的钱。"
+        },
+        {
+          "id": "choice-C",
+          "text": "折现只发生在通货膨胀环境下，没有通胀时不需要折现。"
+        },
+        {
+          "id": "choice-D",
+          "text": "折现是银行用来减少存款利息的方法。"
+        }
+      ],
+      "correctChoiceId": "choice-B",
+      "feedback": {
+        "correct": "正确！折现确实是把未来现金流换算到现在，因为今天的钱可以投资增值，所以今天较少的钱可以等于未来较多的钱。选项 B 准确描述了这一机制。",
+        "incorrect": "请再思考一下。折现的核心是货币的时间价值：今天的钱可以生钱，所以未来值必须大于现值（在正利率下）。选项 A 错误，因为折现系数小于1；选项 C 错误，即使没有通胀，货币也有时间价值；选项 D 完全偏离了折现的含义。"
+      },
+      "knowledgePointIds": [
+        "tvm-discounting"
+      ],
+      "reviewable": true
+    },
+    {
+      "id": "slot0-q2-calc",
+      "prompt": "如果年利率为 3%，一年后的未来值为 515 元，那么今天的现值是多少？",
+      "type": "single-choice",
+      "choices": [
+        {
+          "id": "choice-A",
+          "text": "500"
+        },
+        {
+          "id": "choice-B",
+          "text": "515"
+        },
+        {
+          "id": "choice-C",
+          "text": "499.85"
+        },
+        {
+          "id": "choice-D",
+          "text": "530.45"
+        }
+      ],
+      "correctChoiceId": "choice-A",
+      "feedback": {
+        "correct": "正确！计算方法是 PV = FV / (1 + r) = 515 / 1.03 = 500 元。你独立完成了迁移计算，并选择了正确结果。",
+        "incorrect": "计算现值时，需要把未来值除以 (1 + r)。选项 B 是未来值本身；选项 C 可能误用了减法；选项 D 错误地把未来值乘以了 (1 + r)。请回顾公式 PV = FV / (1 + r) 并重新计算。"
+      },
+      "knowledgePointIds": [
+        "tvm-pv-calc"
+      ],
+      "reviewable": true
+    }
+  ],
+  "editor1Questions": [
+    {
+      "id": "slot0-q1-explain",
+      "prompt": "以下关于折现（discounting）的说法，哪一项是正确的？",
+      "type": "single-choice",
+      "choices": [
+        {
+          "id": "choice-A",
+          "text": "折现就是把未来的钱乘以一个大于1的系数，使得现值大于未来值。"
+        },
+        {
+          "id": "choice-B",
+          "text": "折现反映了货币的时间价值：今天的一笔钱可以投资赚取利息，因此未来需要更多的钱才能等价于今天的钱。"
+        },
+        {
+          "id": "choice-C",
+          "text": "折现只发生在通货膨胀环境下，没有通胀时不需要折现。"
+        },
+        {
+          "id": "choice-D",
+          "text": "折现是银行用来减少存款利息的方法。"
+        }
+      ],
+      "correctChoiceId": "choice-B",
+      "feedback": {
+        "correct": "正确！折现确实是把未来现金流换算到现在，因为今天的钱可以投资增值，所以今天较少的钱可以等于未来较多的钱。选项 B 准确描述了这一机制。",
+        "incorrect": "请再思考一下。折现的核心是货币的时间价值：今天的钱可以生钱，所以未来值必须大于现值（在正利率下）。选项 A 错误，因为折现系数小于1；选项 C 错误，即使没有通胀，货币也有时间价值；选项 D 完全偏离了折现的含义。"
+      },
+      "knowledgePointIds": [
+        "tvm-discounting"
+      ],
+      "reviewable": true
+    },
+    {
+      "id": "slot0-q2-calc",
+      "prompt": "如果年利率为 3%，一年后的未来值为 515 元，那么今天的现值是多少？",
+      "type": "single-choice",
+      "choices": [
+        {
+          "id": "choice-A",
+          "text": "500"
+        },
+        {
+          "id": "choice-B",
+          "text": "515"
+        },
+        {
+          "id": "choice-C",
+          "text": "499.55"
+        },
+        {
+          "id": "choice-D",
+          "text": "530.45"
+        }
+      ],
+      "correctChoiceId": "choice-A",
+      "feedback": {
+        "correct": "正确！计算方法是 PV = FV / (1 + r) = 515 / 1.03 = 500 元。你独立完成了迁移计算，并选择了正确结果。",
+        "incorrect": "计算现值时，需要把未来值除以 (1 + r)。选项 B 是未来值本身；选项 C 可能误用了减法（515 - 515 × 0.03 = 499.55）；选项 D 错误地把未来值乘以了 (1 + r)。请回顾公式 PV = FV / (1 + r) 并重新计算。"
+      },
+      "knowledgePointIds": [
+        "tvm-pv-calc"
+      ],
+      "reviewable": true
+    }
+  ],
+  "draft2Activity": {
+    "id": "slot1",
+    "title": "Step 2：复利",
+    "kind": "teaching",
+    "purpose": "承接Step 1逐年余额；100元5%两年105到110.25；单利110对比；利息上的利息0.25；指数含义；另用新参数进行迁移，不提前解答迁移检查点；第三期小实验逐期展开",
+    "contentBlocks": [
+      {
+        "type": "prose",
+        "blockId": "slot1-block-intro",
+        "paragraphs": [
+          "在进入复利学习前，我们先回顾上一步的两个关键点。你曾选择折现选项A（错误）然后修正为B（正确），这说明你理解了折现的核心是货币的时间价值：今天的钱可以投资增值，所以未来需要更多的钱才能等价。在计算题中，你最初选择了515元（未折现），后来修正为500元，掌握了PV = FV / (1 + r)。现在，我们将把这些概念扩展到多个期间，学习复利效应。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot1-block-concept-heading",
+        "level": 2,
+        "text": "概念讲解"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot1-block-concept-prose",
+        "paragraphs": [
+          "复利（compound interest）是指每个计息期的利息不仅来自本金，还来自之前累积的利息，即“利滚利”。与之相对，单利（simple interest）只对原始本金计息，前期利息不再产生利息。",
+          "复利的计算公式为："
+        ]
+      },
+      {
+        "type": "formula",
+        "blockId": "slot1-block-formula",
+        "latex": "FV = PV \\times (1 + r)^N"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot1-block-formula-explain",
+        "paragraphs": [
+          "其中 N 为计息期数。公式中的指数表示将 (1 + r) 连续乘 N 次，而不是乘以 N。"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot1-block-param-table",
+        "headers": [
+          "符号",
+          "含义",
+          "本例值",
+          "单位"
+        ],
+        "rows": [
+          [
+            "PV",
+            "本金（现值）",
+            "100",
+            "元"
+          ],
+          [
+            "r",
+            "年利率",
+            "5%（0.05）",
+            "无单位"
+          ],
+          [
+            "N",
+            "计息期数",
+            "2",
+            "年"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot1-block-example-heading",
+        "level": 2,
+        "text": "示例"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot1-block-example-prose",
+        "paragraphs": [
+          "以本金100元、年利率5%、投资2年为例，我们逐年计算余额。"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot1-block-example-table",
+        "headers": [
+          "年份",
+          "期初余额",
+          "利息（复利）",
+          "期末余额（复利）",
+          "期末余额（单利）"
+        ],
+        "rows": [
+          [
+            "0",
+            "100",
+            "—",
+            "100",
+            "100"
+          ],
+          [
+            "1",
+            "100",
+            "5",
+            "105",
+            "105"
+          ],
+          [
+            "2",
+            "105",
+            "5.25",
+            "110.25",
+            "110"
+          ]
+        ]
+      },
+      {
+        "type": "callout",
+        "blockId": "slot1-block-example-callout",
+        "tone": "info",
+        "text": "注意：复利第二年的利息为5.25元，比单利的5元多出0.25元。这0.25元正是第一年利息5元在第二年产生的利息（5 × 5% = 0.25），即“利息上的利息”。"
+      },
+      {
+        "type": "heading",
+        "blockId": "slot1-block-experiment-heading",
+        "level": 2,
+        "text": "小实验"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot1-block-experiment-prose",
+        "paragraphs": [
+          "现在将年利率从5%提高到6%，本金保持100元，投资期延长到3年。下表展示了逐期计算过程："
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot1-block-experiment-table",
+        "headers": [
+          "年份",
+          "期初余额",
+          "利息",
+          "期末余额"
+        ],
+        "rows": [
+          [
+            "0",
+            "100",
+            "—",
+            "100"
+          ],
+          [
+            "1",
+            "100",
+            "6",
+            "106"
+          ],
+          [
+            "2",
+            "106",
+            "6.36",
+            "112.36"
+          ],
+          [
+            "3",
+            "112.36",
+            "6.7416",
+            "119.1016"
+          ]
+        ]
+      },
+      {
+        "type": "prose",
+        "blockId": "slot1-block-experiment-interpret",
+        "paragraphs": [
+          "若用单利计算，三年后为100 + 100 × 0.06 × 3 = 118元，与复利119.1016元的差额为1.1016元。随着期数增加，复利与单利的差距会进一步扩大，这是因为利息上的利息会不断累积。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot1-block-summary-heading",
+        "level": 2,
+        "text": "小结"
+      },
+      {
+        "type": "summary",
+        "blockId": "slot1-block-summary",
+        "points": [
+          "复利公式 FV = PV × (1 + r)^N，指数表示连续乘因子",
+          "单利公式 FV = PV + PV × r × N，利息始终基于原始本金",
+          "两年复利与单利的差额来自利息上的利息",
+          "利率越高、期数越长，复利效应越显著"
+        ]
+      }
+    ],
+    "questionBindings": [
+      {
+        "bindingId": "slot1-b1",
+        "questionId": "slot1-q1-fv-calc",
+        "placement": "activity-end",
+        "required": true,
+        "order": 0
+      },
+      {
+        "bindingId": "slot1-b2",
+        "questionId": "slot1-q2-explain",
+        "placement": "activity-end",
+        "required": true,
+        "order": 1
+      }
+    ],
+    "completionRule": {
+      "type": "required-questions-correct"
+    }
+  },
+  "editor2Activity": {
+    "id": "slot1",
+    "title": "Step 2：复利",
+    "kind": "teaching",
+    "purpose": "承接Step 1逐年余额；100元5%两年105到110.25；单利110对比；利息上的利息0.25；指数含义；另用新参数进行迁移，不提前解答迁移检查点；第三期小实验逐期展开",
+    "contentBlocks": [
+      {
+        "type": "prose",
+        "blockId": "slot1-block-intro",
+        "paragraphs": [
+          "在进入复利学习前，我们先回顾上一步的两个关键点。你曾选择折现选项A（错误）然后修正为B（正确），这说明你理解了折现的核心是货币的时间价值：今天的钱可以投资增值，所以未来需要更多的钱才能等价。在计算题中，你最初选择了515元（未折现），后来修正为500元，掌握了PV = FV / (1 + r)。现在，我们将把这些概念扩展到多个期间，学习复利效应。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot1-block-concept-heading",
+        "level": 2,
+        "text": "概念讲解"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot1-block-concept-prose",
+        "paragraphs": [
+          "在相同的风险且可兑现的前提下，我们比较不同计息方式的效果。复利（compound interest）是指每个计息期的利息不仅来自本金，还来自之前累积的利息，即“利滚利”。与之相对，单利（simple interest）只对原始本金计息，前期利息不再产生利息。",
+          "复利的计算公式为："
+        ]
+      },
+      {
+        "type": "formula",
+        "blockId": "slot1-block-formula",
+        "latex": "FV = PV \\times (1 + r)^N"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot1-block-formula-explain",
+        "paragraphs": [
+          "其中 N 为计息期数。公式中的指数表示将 (1 + r) 连续乘 N 次，而不是乘以 N。"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot1-block-param-table",
+        "headers": [
+          "符号",
+          "含义",
+          "本例值",
+          "单位"
+        ],
+        "rows": [
+          [
+            "PV",
+            "本金（现值）",
+            "100",
+            "元"
+          ],
+          [
+            "r",
+            "年利率",
+            "5%（0.05）",
+            "无单位"
+          ],
+          [
+            "N",
+            "计息期数",
+            "2",
+            "年"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot1-block-example-heading",
+        "level": 2,
+        "text": "示例"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot1-block-example-prose",
+        "paragraphs": [
+          "以本金100元、年利率5%、投资2年为例，我们逐年计算余额。"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot1-block-example-table",
+        "headers": [
+          "年份",
+          "期初余额",
+          "利息（复利）",
+          "期末余额（复利）",
+          "期末余额（单利）"
+        ],
+        "rows": [
+          [
+            "0",
+            "100",
+            "—",
+            "100",
+            "100"
+          ],
+          [
+            "1",
+            "100",
+            "5",
+            "105",
+            "105"
+          ],
+          [
+            "2",
+            "105",
+            "5.25",
+            "110.25",
+            "110"
+          ]
+        ]
+      },
+      {
+        "type": "callout",
+        "blockId": "slot1-block-example-callout",
+        "tone": "info",
+        "text": "注意：复利第二年的利息为5.25元，比单利的5元多出0.25元。这0.25元正是第一年利息5元在第二年产生的利息（5 × 5% = 0.25），即“利息上的利息”。"
+      },
+      {
+        "type": "heading",
+        "blockId": "slot1-block-experiment-heading",
+        "level": 2,
+        "text": "小实验"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot1-block-experiment-prose",
+        "paragraphs": [
+          "现在将年利率从5%提高到6%，本金保持100元，投资期延长到3年。下表展示了逐期计算过程："
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot1-block-experiment-table",
+        "headers": [
+          "年份",
+          "期初余额",
+          "利息",
+          "期末余额"
+        ],
+        "rows": [
+          [
+            "0",
+            "100",
+            "—",
+            "100"
+          ],
+          [
+            "1",
+            "100",
+            "6",
+            "106"
+          ],
+          [
+            "2",
+            "106",
+            "6.36",
+            "112.36"
+          ],
+          [
+            "3",
+            "112.36",
+            "6.7416",
+            "119.1016"
+          ]
+        ]
+      },
+      {
+        "type": "prose",
+        "blockId": "slot1-block-experiment-interpret",
+        "paragraphs": [
+          "若用单利计算，三年后为100 + 100 × 0.06 × 3 = 118元，与复利119.1016元的差额为1.1016元。随着期数增加，复利与单利的差距会进一步扩大，这是因为利息上的利息会不断累积。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot1-block-summary-heading",
+        "level": 2,
+        "text": "小结"
+      },
+      {
+        "type": "summary",
+        "blockId": "slot1-block-summary",
+        "points": [
+          "复利公式 FV = PV × (1 + r)^N，指数表示连续乘因子",
+          "单利公式 FV = PV + PV × r × N，利息始终基于原始本金",
+          "两年复利与单利的差额来自利息上的利息",
+          "利率越高、期数越长，复利效应越显著"
+        ]
+      }
+    ],
+    "questionBindings": [
+      {
+        "bindingId": "slot1-b1",
+        "questionId": "slot1-q1-fv-calc",
+        "placement": "activity-end",
+        "required": true,
+        "order": 0
+      },
+      {
+        "bindingId": "slot1-b2",
+        "questionId": "slot1-q2-explain",
+        "placement": "activity-end",
+        "required": true,
+        "order": 1
+      }
+    ],
+    "completionRule": {
+      "type": "required-questions-correct"
+    }
+  },
+  "contentModified": false,
+  "normalizationEvents": 0,
+  "semanticReview": "independent pending"
+}

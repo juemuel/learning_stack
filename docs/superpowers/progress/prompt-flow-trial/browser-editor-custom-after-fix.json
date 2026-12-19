@@ -1,0 +1,16 @@
+{
+  "flowId": "flow-daf8cc61-e2a3-416b-8199-09530984f6c9",
+  "status": "succeeded",
+  "calls": 1,
+  "contextSource": "custom",
+  "seededSteps": 17,
+  "validation": {
+    "scope": "single-activity",
+    "structural": "passed",
+    "deterministic": "passed",
+    "semantic": "not-run",
+    "issues": [],
+    "gateVersion": "adaptive-activity-v1",
+    "checkedAt": "2026-10-09T15:54:43.906Z"
+  }
+}

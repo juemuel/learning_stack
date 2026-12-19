@@ -1,0 +1,18 @@
+# Unified prompt workbench plan review
+
+**Plan: PASS. Spec feasibility and execution structure: PASS. No blocking planning issue.** The single frontend owner can proceed without another user decision. This approves the implementation plan, not unimplemented behavior or browser acceptance.
+
+Reviewed `docs/superpowers/plans/2026-10-11-prompt-workbench-unified.md` against the approved design and independent design-review.md. No product code, services, AI, tests, builds or agents were changed/run; only this review file was written.
+
+The plan addresses the design's principal risks:
+
+- **State bridge:** Page remains the sole prompt/config/trial controller; FlowRunPanel remains the flow/transfer and real-member selection owner. Typed callbacks/render slots bridge them, with explicit trial-restoration focus separate from ordinary member selection. This avoids introducing a duplicate POST/polling controller or overriding an actual failed/internal member through a selection effect.
+- **URL and independent execution:** Both flowId and trialId remain query-owned identities, legacy mode URLs remain readable, and refresh is GET-only. Existing unknown-submission same-key recovery and async guards are explicitly retained. Tests and recorded call counts distinguish independent testing from the flow.
+- **Comparison truth:** Previous/current state is bounded per node and session, with actual source/hash differences visible, no invented history after refresh and no additional calls for comparison. The implementation/source gate should enforce the design review's precise invariant: freeze the previous terminal baseline when a new test starts; poll updates and retries must not rotate or duplicate that baseline. This is an implementation detail of the planned comparison, not added scope.
+- **Capabilities and data:** Real partial/failed/seed/skipped results and immutable run snapshots remain distinct from labelled examples. Derived readable raw summaries retain original raw/request/error evidence in advanced details. The plan explicitly retains all nine auxiliary prompt nodes, protected parts, non-AI finalization restrictions, safeOps, configuration operations and the JSON viewer.
+- **Testing and ownership:** One coupled implementation task with one exclusive source owner fits the shared controller work. Meaningful RED precedes implementation; existing identity/async/error assertions must survive selector updates. The 11-file focused scope plus new behavior tests, typecheck, isolated build, hashes, STOP and independent source review provide concrete handoff gates without reopening backend work or rerunning the full suite.
+- **Delivery:** Root owns the isolated recording gateway, native desktop/mobile interaction, zero-paid-AI call accounting, runtime preservation checks and controlled 4450 update. Only owned 4451 is stopped; 4450/worktree remain available. Selective local commit follows reviewed evidence, with no push/merge or cleanup added.
+
+Two concrete implementation details should be made explicit in the owner's report/tests rather than deferred to a user: auxiliary nodes absent from the current business graph need a valid focus-return target (their advanced opener), and node/source changes must reject late previews as well as late trial/flow responses. These follow the approved focus/identity requirements and do not block dispatch.
+
+Backend/DTO/registry/executor/API/dependencies remain outside the task. No scope expansion or extra approval step is requested. Proceed with the planned sole frontend implementer, then independent source and root browser gates.

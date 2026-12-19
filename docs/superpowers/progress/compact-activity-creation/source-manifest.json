@@ -1,0 +1,38 @@
+[
+  {
+    "path": "src/shared/prompt-contracts.ts",
+    "sha256": "60f298169b3927ef5a50934cd0c1d99cd8d4053cd30a7525ae99c66c0c2f985a"
+  },
+  {
+    "path": "src/modules/prompts/prompt-bundle.ts",
+    "sha256": "a8eda90d5310655aa1f5956fcfe87a43a2a3d6b91bee6e42809c1583a882a1dc"
+  },
+  {
+    "path": "src/modules/prompts/prompt-compiler.ts",
+    "sha256": "f09044845275fb97506c81d5d5f96a47b500864555c6bcd0f6bc8274f8e4cf2d"
+  },
+  {
+    "path": "src/modules/prompts/compact-request-layout.ts",
+    "sha256": "efb5d5c770f4424e812cae869badb8be3194d94c1ccdea33e73c893d1c310361"
+  },
+  {
+    "path": "src/web/api/prompt-client.ts",
+    "sha256": "5c7e2e30b3d6385c15faf90d087d80baf7940be8f1e0bfd15d938f9bb0936d50"
+  },
+  {
+    "path": "src/web/pages/PromptWorkbenchPage.tsx",
+    "sha256": "6c4b835869a1fafcf1bcb5d4b099841b7845ab4767732c921c5fa2724c5f03d5"
+  },
+  {
+    "path": "tests/prompts/compact-request-layout.test.ts",
+    "sha256": "8a93a4a82ef3311de18eb891090570e1ba1aab1953c29b941a46960da4a5dd05"
+  },
+  {
+    "path": "tests/web/prompt-client.test.ts",
+    "sha256": "b3cb204447f5b9afc3c09e108daa378d2eaa8f6db92d6dd524da57d3291ab049"
+  },
+  {
+    "path": "tests/web/prompt-workbench-unified.test.tsx",
+    "sha256": "cf7b98f9e0464f5c1de43a0d968079c3ffa856be926d2d8c81583fa586f8011f"
+  }
+]

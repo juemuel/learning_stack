@@ -1,0 +1,10 @@
+{
+  "eventId": "17d488c8-647e-43b0-b52b-6e4a19c6f6a7",
+  "seq": 33,
+  "edgeId": "draft-diagnostics->ai:activity-editor",
+  "fromStepId": "flow-848d796d-3e79-4a51-af7b-bf2271ae4884-step-016",
+  "toStepId": "flow-848d796d-3e79-4a51-af7b-bf2271ae4884-step-017",
+  "status": "entered",
+  "at": "2026-10-09T14:30:58.425Z",
+  "reason": null
+}

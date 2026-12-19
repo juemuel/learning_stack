@@ -1,0 +1,11 @@
+[
+  {
+    "name": "wrong-then-correct",
+    "courseId": "c7c5b76a5291691f3",
+    "sessionId": "sess-9f09aeb062944fc9",
+    "runId": "run-ccb32bb1c61c4a12",
+    "url": "http://127.0.0.1:4444/learn/courses/c7c5b76a5291691f3/versions/v2",
+    "status": "generated",
+    "planned": 2
+  }
+]

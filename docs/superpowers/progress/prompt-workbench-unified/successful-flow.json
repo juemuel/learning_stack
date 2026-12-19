@@ -1,0 +1,609 @@
+{
+  "flowId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1",
+  "status": "succeeded",
+  "flowKind": "adaptive-activity",
+  "steps": [
+    {
+      "templateStepId": "ai:course-contract",
+      "status": "succeeded",
+      "callStarted": "2026-10-10T17:31:01.644Z",
+      "artifactAvailable": true
+    },
+    {
+      "templateStepId": "decode:course-contract",
+      "status": "succeeded",
+      "callStarted": null,
+      "artifactAvailable": true
+    },
+    {
+      "templateStepId": "contract-materialize-and-gate",
+      "status": "succeeded",
+      "callStarted": null,
+      "artifactAvailable": true
+    },
+    {
+      "templateStepId": "outline-input-transfer",
+      "status": "succeeded",
+      "callStarted": null,
+      "artifactAvailable": true
+    },
+    {
+      "templateStepId": "ai:course-outline",
+      "status": "succeeded",
+      "callStarted": "2026-10-10T17:31:13.706Z",
+      "artifactAvailable": true
+    },
+    {
+      "templateStepId": "decode:course-outline",
+      "status": "succeeded",
+      "callStarted": null,
+      "artifactAvailable": true
+    },
+    {
+      "templateStepId": "outline-check",
+      "status": "succeeded",
+      "callStarted": null,
+      "artifactAvailable": true
+    },
+    {
+      "templateStepId": "version-select",
+      "status": "succeeded",
+      "callStarted": null,
+      "artifactAvailable": true
+    },
+    {
+      "templateStepId": "plan-context-transfer",
+      "status": "succeeded",
+      "callStarted": null,
+      "artifactAvailable": true
+    },
+    {
+      "templateStepId": "ai:activity-plan",
+      "status": "succeeded",
+      "callStarted": "2026-10-10T17:31:25.777Z",
+      "artifactAvailable": true
+    },
+    {
+      "templateStepId": "decode:activity-plan",
+      "status": "succeeded",
+      "callStarted": null,
+      "artifactAvailable": true
+    },
+    {
+      "templateStepId": "plan-gate",
+      "status": "succeeded",
+      "callStarted": null,
+      "artifactAvailable": true
+    },
+    {
+      "templateStepId": "slot-select",
+      "status": "succeeded",
+      "callStarted": null,
+      "artifactAvailable": true
+    },
+    {
+      "templateStepId": "activity-context-transfer",
+      "status": "succeeded",
+      "callStarted": null,
+      "artifactAvailable": true
+    },
+    {
+      "templateStepId": "ai:activity-draft",
+      "status": "succeeded",
+      "callStarted": "2026-10-10T17:31:37.847Z",
+      "artifactAvailable": true
+    },
+    {
+      "templateStepId": "decode:activity-draft",
+      "status": "succeeded",
+      "callStarted": null,
+      "artifactAvailable": true
+    },
+    {
+      "templateStepId": "draft-diagnostics",
+      "status": "succeeded",
+      "callStarted": null,
+      "artifactAvailable": true
+    },
+    {
+      "templateStepId": "ai:activity-editor",
+      "status": "succeeded",
+      "callStarted": "2026-10-10T17:31:49.892Z",
+      "artifactAvailable": true
+    },
+    {
+      "templateStepId": "decode:activity-editor",
+      "status": "succeeded",
+      "callStarted": null,
+      "artifactAvailable": true
+    },
+    {
+      "templateStepId": "assessment-condition",
+      "status": "succeeded",
+      "callStarted": null,
+      "artifactAvailable": true
+    },
+    {
+      "templateStepId": "ai:activity-assessment",
+      "status": "skipped",
+      "callStarted": null,
+      "artifactAvailable": false
+    },
+    {
+      "templateStepId": "decode:activity-assessment",
+      "status": "skipped",
+      "callStarted": null,
+      "artifactAvailable": false
+    },
+    {
+      "templateStepId": "assessment-conservation",
+      "status": "skipped",
+      "callStarted": null,
+      "artifactAvailable": false
+    },
+    {
+      "templateStepId": "activity-normalize",
+      "status": "succeeded",
+      "callStarted": null,
+      "artifactAvailable": true
+    },
+    {
+      "templateStepId": "activity-final-gate",
+      "status": "succeeded",
+      "callStarted": null,
+      "artifactAvailable": true
+    }
+  ],
+  "transitions": [
+    {
+      "eventId": "96be4b2a-17c0-4e62-978c-c5ba7320dcae",
+      "seq": 1,
+      "edgeId": "ai:course-contract->decode:course-contract",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-000",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-001",
+      "status": "entered",
+      "at": "2026-10-10T17:31:13.663Z",
+      "reason": null
+    },
+    {
+      "eventId": "9a1b72ac-3222-4af0-baf8-409b873417a5",
+      "seq": 2,
+      "edgeId": "ai:course-contract->decode:course-contract",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-000",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-001",
+      "status": "completed",
+      "at": "2026-10-10T17:31:13.672Z",
+      "reason": null
+    },
+    {
+      "eventId": "b9177613-4296-4c20-9db9-3e18a6cfc324",
+      "seq": 3,
+      "edgeId": "decode:course-contract->contract-materialize-and-gate",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-001",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-002",
+      "status": "entered",
+      "at": "2026-10-10T17:31:13.676Z",
+      "reason": null
+    },
+    {
+      "eventId": "31734e21-cc02-4d6e-86fb-b95ea94c76a9",
+      "seq": 4,
+      "edgeId": "decode:course-contract->contract-materialize-and-gate",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-001",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-002",
+      "status": "completed",
+      "at": "2026-10-10T17:31:13.686Z",
+      "reason": null
+    },
+    {
+      "eventId": "3839adcb-00cc-4c67-a4a5-ea1be045d781",
+      "seq": 5,
+      "edgeId": "contract-materialize-and-gate->outline-input-transfer",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-002",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-003",
+      "status": "entered",
+      "at": "2026-10-10T17:31:13.689Z",
+      "reason": null
+    },
+    {
+      "eventId": "b7ab7746-0a68-4047-b36f-4b520567c5d9",
+      "seq": 6,
+      "edgeId": "contract-materialize-and-gate->outline-input-transfer",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-002",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-003",
+      "status": "completed",
+      "at": "2026-10-10T17:31:13.698Z",
+      "reason": null
+    },
+    {
+      "eventId": "c4e8f0d7-19d4-4f11-9001-b9a08dd71216",
+      "seq": 7,
+      "edgeId": "outline-input-transfer->ai:course-outline",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-003",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-004",
+      "status": "entered",
+      "at": "2026-10-10T17:31:13.701Z",
+      "reason": null
+    },
+    {
+      "eventId": "0b57c121-e502-4347-8e7c-ed34b5bdf878",
+      "seq": 8,
+      "edgeId": "outline-input-transfer->ai:course-outline",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-003",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-004",
+      "status": "completed",
+      "at": "2026-10-10T17:31:25.72Z",
+      "reason": null
+    },
+    {
+      "eventId": "e04b3989-80e2-4aeb-ae4e-719c0e0ee5c9",
+      "seq": 9,
+      "edgeId": "ai:course-outline->decode:course-outline",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-004",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-005",
+      "status": "entered",
+      "at": "2026-10-10T17:31:25.725Z",
+      "reason": null
+    },
+    {
+      "eventId": "40e81e97-529b-4b97-ac50-9a85ec63e422",
+      "seq": 10,
+      "edgeId": "ai:course-outline->decode:course-outline",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-004",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-005",
+      "status": "completed",
+      "at": "2026-10-10T17:31:25.733Z",
+      "reason": null
+    },
+    {
+      "eventId": "58154f19-4871-4bbb-aba5-8cf793dac7e7",
+      "seq": 11,
+      "edgeId": "decode:course-outline->outline-check",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-005",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-006",
+      "status": "entered",
+      "at": "2026-10-10T17:31:25.736Z",
+      "reason": null
+    },
+    {
+      "eventId": "8a0c9d07-bb0c-4b43-9e0b-6c1c31cd8acd",
+      "seq": 12,
+      "edgeId": "decode:course-outline->outline-check",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-005",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-006",
+      "status": "completed",
+      "at": "2026-10-10T17:31:25.746Z",
+      "reason": null
+    },
+    {
+      "eventId": "36fb2c6d-f0ea-4a1d-869b-7a6ca670deb2",
+      "seq": 13,
+      "edgeId": "outline-check->version-select",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-006",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-007",
+      "status": "entered",
+      "at": "2026-10-10T17:31:25.75Z",
+      "reason": null
+    },
+    {
+      "eventId": "d12fbdfa-d0d3-45dc-93bc-8c6851c0333d",
+      "seq": 14,
+      "edgeId": "outline-check->version-select",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-006",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-007",
+      "status": "completed",
+      "at": "2026-10-10T17:31:25.758Z",
+      "reason": null
+    },
+    {
+      "eventId": "eeb76e57-29bd-4509-90bd-f821ea86556d",
+      "seq": 15,
+      "edgeId": "version-select->plan-context-transfer",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-007",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-008",
+      "status": "entered",
+      "at": "2026-10-10T17:31:25.761Z",
+      "reason": null
+    },
+    {
+      "eventId": "b155e936-6a67-44d6-af18-2b7a8df3bd9d",
+      "seq": 16,
+      "edgeId": "version-select->plan-context-transfer",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-007",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-008",
+      "status": "completed",
+      "at": "2026-10-10T17:31:25.769Z",
+      "reason": null
+    },
+    {
+      "eventId": "5e9580a3-9de8-4899-8dac-c20aed50bd65",
+      "seq": 17,
+      "edgeId": "plan-context-transfer->ai:activity-plan",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-008",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-009",
+      "status": "entered",
+      "at": "2026-10-10T17:31:25.772Z",
+      "reason": null
+    },
+    {
+      "eventId": "47819be7-d749-461d-b1cd-067db16df85b",
+      "seq": 18,
+      "edgeId": "plan-context-transfer->ai:activity-plan",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-008",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-009",
+      "status": "completed",
+      "at": "2026-10-10T17:31:37.792Z",
+      "reason": null
+    },
+    {
+      "eventId": "e2c60188-299a-4428-8ca9-aa30539e0a3e",
+      "seq": 19,
+      "edgeId": "ai:activity-plan->decode:activity-plan",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-009",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-010",
+      "status": "entered",
+      "at": "2026-10-10T17:31:37.796Z",
+      "reason": null
+    },
+    {
+      "eventId": "cee80505-6cf3-4643-9828-0ce533eff830",
+      "seq": 20,
+      "edgeId": "ai:activity-plan->decode:activity-plan",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-009",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-010",
+      "status": "completed",
+      "at": "2026-10-10T17:31:37.804Z",
+      "reason": null
+    },
+    {
+      "eventId": "58683ed8-47f7-4c21-b959-0e454d616c39",
+      "seq": 21,
+      "edgeId": "decode:activity-plan->plan-gate",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-010",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-011",
+      "status": "entered",
+      "at": "2026-10-10T17:31:37.807Z",
+      "reason": null
+    },
+    {
+      "eventId": "0fcf0d8e-30b8-4cfc-b6c2-3b1589b527f6",
+      "seq": 22,
+      "edgeId": "decode:activity-plan->plan-gate",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-010",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-011",
+      "status": "completed",
+      "at": "2026-10-10T17:31:37.816Z",
+      "reason": null
+    },
+    {
+      "eventId": "cf7d2b7d-2bb9-45a9-803c-e833481c8d89",
+      "seq": 23,
+      "edgeId": "plan-gate->slot-select",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-011",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-012",
+      "status": "entered",
+      "at": "2026-10-10T17:31:37.819Z",
+      "reason": null
+    },
+    {
+      "eventId": "fe1fd7dd-d7f8-4050-8cc5-a7e007fc3bd1",
+      "seq": 24,
+      "edgeId": "plan-gate->slot-select",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-011",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-012",
+      "status": "completed",
+      "at": "2026-10-10T17:31:37.827Z",
+      "reason": null
+    },
+    {
+      "eventId": "468e3b4b-02bf-476f-ab52-f0a2357dbdbc",
+      "seq": 25,
+      "edgeId": "slot-select->activity-context-transfer",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-012",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-013",
+      "status": "entered",
+      "at": "2026-10-10T17:31:37.831Z",
+      "reason": null
+    },
+    {
+      "eventId": "1c07781b-2946-4a37-8c9d-f662e17914b8",
+      "seq": 26,
+      "edgeId": "slot-select->activity-context-transfer",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-012",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-013",
+      "status": "completed",
+      "at": "2026-10-10T17:31:37.839Z",
+      "reason": null
+    },
+    {
+      "eventId": "4d40d03d-95d2-4a02-b165-579dee7c6c3d",
+      "seq": 27,
+      "edgeId": "activity-context-transfer->ai:activity-draft",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-013",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-014",
+      "status": "entered",
+      "at": "2026-10-10T17:31:37.842Z",
+      "reason": null
+    },
+    {
+      "eventId": "40f7ceb3-53bf-4805-bec7-f276c82d114d",
+      "seq": 28,
+      "edgeId": "activity-context-transfer->ai:activity-draft",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-013",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-014",
+      "status": "completed",
+      "at": "2026-10-10T17:31:49.861Z",
+      "reason": null
+    },
+    {
+      "eventId": "160a424e-00ea-47c4-8dbb-3ba39dfafd2e",
+      "seq": 29,
+      "edgeId": "ai:activity-draft->decode:activity-draft",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-014",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-015",
+      "status": "entered",
+      "at": "2026-10-10T17:31:49.864Z",
+      "reason": null
+    },
+    {
+      "eventId": "256a69e8-2a06-4c3f-bc78-8b5eca8e3467",
+      "seq": 30,
+      "edgeId": "ai:activity-draft->decode:activity-draft",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-014",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-015",
+      "status": "completed",
+      "at": "2026-10-10T17:31:49.872Z",
+      "reason": null
+    },
+    {
+      "eventId": "c49b89d5-174f-423e-b956-145aeb8679c4",
+      "seq": 31,
+      "edgeId": "decode:activity-draft->draft-diagnostics",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-015",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-016",
+      "status": "entered",
+      "at": "2026-10-10T17:31:49.876Z",
+      "reason": null
+    },
+    {
+      "eventId": "22117dfd-98ac-404e-b09c-ee0a24dc0178",
+      "seq": 32,
+      "edgeId": "decode:activity-draft->draft-diagnostics",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-015",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-016",
+      "status": "completed",
+      "at": "2026-10-10T17:31:49.883Z",
+      "reason": null
+    },
+    {
+      "eventId": "aa2bd921-2034-4c64-be4e-0456b249c85c",
+      "seq": 33,
+      "edgeId": "draft-diagnostics->ai:activity-editor",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-016",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-017",
+      "status": "entered",
+      "at": "2026-10-10T17:31:49.887Z",
+      "reason": null
+    },
+    {
+      "eventId": "4ecde403-f6fa-4bb8-b719-dde1286fe9ee",
+      "seq": 34,
+      "edgeId": "draft-diagnostics->ai:activity-editor",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-016",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-017",
+      "status": "completed",
+      "at": "2026-10-10T17:32:01.907Z",
+      "reason": null
+    },
+    {
+      "eventId": "5e28c152-7be9-4291-a743-d541e333b151",
+      "seq": 35,
+      "edgeId": "ai:activity-editor->decode:activity-editor",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-017",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-018",
+      "status": "entered",
+      "at": "2026-10-10T17:32:01.912Z",
+      "reason": null
+    },
+    {
+      "eventId": "00db9ea6-2069-4e63-9e05-d3cab1644af9",
+      "seq": 36,
+      "edgeId": "ai:activity-editor->decode:activity-editor",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-017",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-018",
+      "status": "completed",
+      "at": "2026-10-10T17:32:01.92Z",
+      "reason": null
+    },
+    {
+      "eventId": "8584258f-fdd9-4cc2-801c-cf3d34c5262a",
+      "seq": 37,
+      "edgeId": "decode:activity-editor->assessment-condition",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-018",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-019",
+      "status": "entered",
+      "at": "2026-10-10T17:32:01.924Z",
+      "reason": null
+    },
+    {
+      "eventId": "372d5d44-7cf6-47c0-9977-c0c693361d0b",
+      "seq": 38,
+      "edgeId": "decode:activity-editor->assessment-condition",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-018",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-019",
+      "status": "completed",
+      "at": "2026-10-10T17:32:01.934Z",
+      "reason": null
+    },
+    {
+      "eventId": "75d9cd51-1e4e-4b92-8639-701a0c608165",
+      "seq": 39,
+      "edgeId": "assessment-condition->ai:activity-assessment",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-019",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-020",
+      "status": "skipped",
+      "at": "2026-10-10T17:32:01.939Z",
+      "reason": "固定复核条件不成立；没有 AI 调用"
+    },
+    {
+      "eventId": "4248b885-f8b3-4ace-a861-0708f5fdcc30",
+      "seq": 40,
+      "edgeId": "ai:activity-assessment->decode:activity-assessment",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-020",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-021",
+      "status": "skipped",
+      "at": "2026-10-10T17:32:01.941Z",
+      "reason": "固定复核条件不成立；没有 AI 调用"
+    },
+    {
+      "eventId": "35cd5efb-39ed-4485-8b78-5b45d187b2c5",
+      "seq": 41,
+      "edgeId": "decode:activity-assessment->assessment-conservation",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-021",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-022",
+      "status": "skipped",
+      "at": "2026-10-10T17:32:01.944Z",
+      "reason": "固定复核条件不成立；没有 AI 调用"
+    },
+    {
+      "eventId": "ad89f92e-c19c-42be-8dee-33e43949538f",
+      "seq": 42,
+      "edgeId": "assessment-conservation->activity-normalize",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-022",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-023",
+      "status": "entered",
+      "at": "2026-10-10T17:32:01.946Z",
+      "reason": null
+    },
+    {
+      "eventId": "5c8c186c-224d-4f7d-a18d-5c0e900e5ede",
+      "seq": 43,
+      "edgeId": "assessment-conservation->activity-normalize",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-022",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-023",
+      "status": "completed",
+      "at": "2026-10-10T17:32:02.106Z",
+      "reason": null
+    },
+    {
+      "eventId": "bc79094f-d496-4ca6-ba5b-d82273325aee",
+      "seq": 44,
+      "edgeId": "activity-normalize->activity-final-gate",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-023",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-024",
+      "status": "entered",
+      "at": "2026-10-10T17:32:02.11Z",
+      "reason": null
+    },
+    {
+      "eventId": "c432f00b-34ee-4e81-a62d-cb4aae3049e2",
+      "seq": 45,
+      "edgeId": "activity-normalize->activity-final-gate",
+      "fromStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-023",
+      "toStepId": "flow-bef73e82-89ca-45f7-a211-6aa0561fd2e1-step-024",
+      "status": "completed",
+      "at": "2026-10-10T17:32:02.119Z",
+      "reason": null
+    }
+  ]
+}

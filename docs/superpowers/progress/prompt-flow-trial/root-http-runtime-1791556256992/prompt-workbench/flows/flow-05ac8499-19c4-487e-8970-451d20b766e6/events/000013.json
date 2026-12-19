@@ -1,0 +1,10 @@
+{
+  "eventId": "1231bbd7-2f20-421c-90d5-87d885bedd4b",
+  "seq": 13,
+  "edgeId": "outline-check->version-select",
+  "fromStepId": "flow-05ac8499-19c4-487e-8970-451d20b766e6-step-006",
+  "toStepId": "flow-05ac8499-19c4-487e-8970-451d20b766e6-step-007",
+  "status": "entered",
+  "at": "2026-10-09T14:30:57.508Z",
+  "reason": null
+}

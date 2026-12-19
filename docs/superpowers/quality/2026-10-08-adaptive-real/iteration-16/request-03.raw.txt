@@ -1,0 +1,201 @@
+{
+  "activity": {
+    "id": "slot-1",
+    "title": "Step 1：货币时间价值",
+    "kind": "teaching",
+    "purpose": "通过今天100元与一年后105元的比较理解货币时间价值；掌握PV、FV、r、N定义及一期互逆计算；注意利率与期数单位一致并能解释折现。",
+    "contentBlocks": [
+      {
+        "type": "heading",
+        "blockId": "slot-1-block-1",
+        "level": 1,
+        "text": "概念讲解"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-1-block-2",
+        "paragraphs": [
+          "货币时间价值（Time Value of Money, TVM）指出，相同金额的钱在不同时间点的价值不同。今天持有的现金可以用于投资，从而在未来获得更多的金额，因此今天的钱比未来的钱更值钱。",
+          "例如，今天100元与一年后105元哪个更值钱？在年利率5%下，今天100元投资一年后变为105元，两者在一年后价值相等；折算到今天，一年后的105元现值为100元。因此，比较不同时间的现金流需要换算到同一时点，常用的时点是现在（现值，PV）或未来某一时刻（未来值，FV）。",
+          "利率（r）表示单位时间内资金的增值比例，通常以百分比给出，计算时需转换为小数。期数（N）表示资金循环的次数，利率与期数的单位必须一致（如年利率对应年数）。一期FV与PV互为逆运算：FV = PV × (1+r)，PV = FV / (1+r)。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-1-block-3",
+        "level": 1,
+        "text": "示例"
+      },
+      {
+        "type": "table",
+        "blockId": "slot-1-block-4",
+        "headers": [
+          "符号",
+          "含义",
+          "本例值",
+          "单位"
+        ],
+        "rows": [
+          [
+            "PV",
+            "现值",
+            "100",
+            "元"
+          ],
+          [
+            "FV",
+            "未来值",
+            "105",
+            "元"
+          ],
+          [
+            "r",
+            "年利率",
+            "5%",
+            "年"
+          ],
+          [
+            "N",
+            "期数",
+            "1",
+            "期"
+          ]
+        ]
+      },
+      {
+        "type": "formula",
+        "blockId": "slot-1-block-5",
+        "latex": "FV = PV \\times (1 + r)^N"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-1-block-6",
+        "paragraphs": [
+          "将数值代入公式：FV = 100 × (1 + 0.05)^1 = 100 × 1.05 = 105。即今天100元，按5%年利率投资一年后变为105元。",
+          "反过来，若已知一年后的105元，求今天的现值，则用折现公式：PV = FV / (1 + r)^N = 105 / 1.05 = 100。这说明一期FV与PV互逆。",
+          "注意：利率5%必须写成0.05，指数1表示乘一次(1+r)。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-1-block-7",
+        "level": 1,
+        "text": "小结"
+      },
+      {
+        "type": "summary",
+        "blockId": "slot-1-block-8",
+        "points": [
+          "PV、FV、r、N是TVM的四个基本要素。",
+          "一期FV = PV × (1+r)，一期PV = FV / (1+r)，两者互逆。",
+          "计算时利率需转换为小数，且利率与期数单位一致。",
+          "在正利率下，现值小于未来名义金额；若利率为零，则两者相等。比较时必须换算到同一时点。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-1-block-9",
+        "level": 1,
+        "text": "小实验"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-1-block-10",
+        "paragraphs": [
+          "保持其他条件不变，将年利率从5%改为6%，重新计算一年后的未来值：FV = 100 × (1 + 0.06) = 106。相比原利率下的105元，利率上升使未来值增加。",
+          "若将期数改为2年，则FV = 100 × (1.05)^2 = 110.25。相比一期的105元，两年后的金额更大（复利的具体机制将在Step 2详细展开）。"
+        ]
+      }
+    ],
+    "questionBindings": [
+      {
+        "bindingId": "slot-1-binding-1",
+        "questionId": "slot-1-q1",
+        "placement": "activity-end",
+        "required": true,
+        "order": 0
+      },
+      {
+        "bindingId": "slot-1-binding-2",
+        "questionId": "slot-1-q2",
+        "placement": "activity-end",
+        "required": true,
+        "order": 1
+      }
+    ],
+    "completionRule": {
+      "type": "required-questions-correct"
+    }
+  },
+  "questions": [
+    {
+      "id": "slot-1-q1",
+      "prompt": "假设一年后你会收到 200 元，年利率为 4%，那么这笔钱今天的现值是多少？",
+      "type": "single-choice",
+      "choices": [
+        {
+          "id": "a",
+          "text": "192.31"
+        },
+        {
+          "id": "b",
+          "text": "196.15"
+        },
+        {
+          "id": "c",
+          "text": "200.00"
+        },
+        {
+          "id": "d",
+          "text": "208.00"
+        }
+      ],
+      "correctChoiceId": "a",
+      "feedback": {
+        "correct": "正确。现值 = 200 / (1 + 0.04) = 192.3077，四舍五入到两位小数为 192.31。",
+        "incorrect": "请检查计算：现值 = 未来值 / (1 + 利率)。注意利率要转换为小数。"
+      },
+      "knowledgePointIds": [
+        "tvm_pv"
+      ],
+      "reviewable": true
+    },
+    {
+      "id": "slot-1-q2",
+      "prompt": "为什么在正利率下，今天的 100 元比一年后的 100 元更值钱？",
+      "type": "single-choice",
+      "choices": [
+        {
+          "id": "a",
+          "text": "因为今天的钱可以投资并获得利息"
+        },
+        {
+          "id": "b",
+          "text": "因为通货膨胀会降低未来货币的购买力"
+        },
+        {
+          "id": "c",
+          "text": "因为未来货币存在违约风险"
+        },
+        {
+          "id": "d",
+          "text": "因为中央银行会印更多钞票"
+        }
+      ],
+      "correctChoiceId": "a",
+      "feedback": {
+        "correct": "正确。今天的钱可以按利率投资，到期后金额更大，因此现值更高。",
+        "incorrect": "再想想：现值的核心是资金的时间价值，正利率下今天的钱能生息。"
+      },
+      "knowledgePointIds": [
+        "tvm_concept"
+      ],
+      "reviewable": true
+    }
+  ],
+  "coveredGoals": [
+    "今天100元与一年后105元的同一时点比较；PV、FV、r、N定义；一期FV和PV互逆；利率与期数单位一致",
+    "能在不同于例题的现金流上独立计算一期现值并解释折现"
+  ],
+  "teachingSummary": "本活动从货币时间价值的基本概念出发，通过今天100元与一年后105元的比较引入，定义了PV、FV、R、N四个要素。以100元、5%年利率为例，演示了一期FV与PV的互逆计算，强调利率需转换为小数且与期数单位一致。通过改变利率和期数的小实验展示参数变化对结果的影响。最后通过两个检查点评估学习者独立计算现值及解释折现的能力。"
+}

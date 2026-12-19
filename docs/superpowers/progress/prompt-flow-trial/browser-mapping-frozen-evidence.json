@@ -1,0 +1,9 @@
+{
+  "oldFrozenTransfer": "dbd522033ecf9c66779d796f54d5bb9aaa66f1a1ff4a38c89601d7fa0d817c10",
+  "newFrozenTransfer": "314b890dedec991e7ce957f0b25ad833c485a6917736939141eb2ae143e1c96b",
+  "oldUserBrief": "建立循序渐进的复利入门课程",
+  "newUserBrief": "能计算复利终值并解释变化 contract-marker",
+  "changedInput": true,
+  "status": "succeeded",
+  "calls": 5
+}

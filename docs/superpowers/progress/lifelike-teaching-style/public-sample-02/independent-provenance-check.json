@@ -1,0 +1,18 @@
+{
+  "generatedEqualsActualFinal": true,
+  "stages": [
+    {
+      "phase": "draft",
+      "requestHashMatches": true,
+      "phaseRawEqualsRequestRaw": true
+    },
+    {
+      "phase": "final",
+      "requestHashMatches": true,
+      "phaseRawEqualsRequestRaw": true
+    }
+  ],
+  "normalizationPresent": false,
+  "callCount": 2,
+  "scope": "Public sample only, not formal course or learner evidence"
+}

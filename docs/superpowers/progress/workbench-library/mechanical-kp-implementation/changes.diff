@@ -1,0 +1,274 @@
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/before/src/modules/adaptive/adaptive-generator.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/after/src/modules/adaptive/adaptive-generator.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/after/src/modules/adaptive/adaptive-store.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/after/src/modules/adaptive/ai-adaptive-generator.ts', LF will be replaced by CRLF the next time Git touches it
+diff --git a/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/before/src/modules/adaptive/adaptive-generator.ts b/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/after/src/modules/adaptive/adaptive-generator.ts
+index da81953..1a37f9d 100644
+--- a/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/before/src/modules/adaptive/adaptive-generator.ts
++++ b/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/after/src/modules/adaptive/adaptive-generator.ts
+@@ -37,7 +37,7 @@ export type AdaptiveRawCaptureMetadata = { requestHash: string } & (
+   | { phase: "draft" | "final"; pipelineVersion: "adaptive-ai-editor-v1" }
+   | { phase: "draft" | "editor" | "final"; pipelineVersion: "adaptive-ai-assessment-v2" }
+ );
+-export type AdaptiveNormalizationChange = { path: string; from: "missing"; to: false };
++export type AdaptiveNormalizationChange = { path: string; from: "missing"; to: false } | { path: string; from: string; to: string };
+ export interface AdaptiveGenerationStrategy {
+   freezePrompts?(snapshot?:PromptSnapshot): AdaptiveGenerationStrategy;
+   plan(context: PlanContext): Promise<GeneratedPlan>;
+diff --git a/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/before/src/modules/adaptive/adaptive-store.ts b/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/after/src/modules/adaptive/adaptive-store.ts
+index 21d8a74..7cb3c35 100644
+--- a/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/before/src/modules/adaptive/adaptive-store.ts
++++ b/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/after/src/modules/adaptive/adaptive-store.ts
+@@ -1,3 +1,4 @@
++import { encodeKnowledgePointTag } from "./knowledge-point-tag-codec.js";
+ import { safeAdaptiveFailure } from "./adaptive-failure-diagnostics.js";
+ import type { AdaptiveNormalizationChange, AdaptiveRawCaptureMetadata } from "./adaptive-generator.js";
+ import { adaptiveJobSchema, evidenceRecordSchema, type AdaptiveJob, type FrozenJobInput, type EvidenceRecord } from "./adaptive-server-contracts.js";
+@@ -283,9 +284,17 @@ export class AdaptiveStore {
+  async captureNormalization(jobId: string, attemptNo: number, changes: AdaptiveNormalizationChange[]): Promise<void> {
+   adaptiveJobIdSchema.parse(jobId);
+   if (!Number.isInteger(attemptNo) || attemptNo < 1) throw new Error("invalid diagnostic attempt");
+-  if (changes.length > 500 || changes.some(change => !/^questions\[\d+\]\.aiEnhanceFeedback$/.test(change.path) || change.from !== "missing" || change.to !== false)) throw new Error("invalid normalization changes");
++  const validChange = (change: AdaptiveNormalizationChange): boolean => {
++   if (!change || typeof change !== "object" || Object.keys(change).length !== 3 || typeof change.path !== "string") return false;
++   const flag = /^questions\[(0|[1-9]\d{0,2})\]\.aiEnhanceFeedback$/.exec(change.path);
++   if (flag) return Number(flag[1]) < 500 && change.from === "missing" && change.to === false;
++   const tag = /^questions\[(0|[1-9]\d{0,2})\]\.knowledgePointIds\[(0|[1-9]\d?)\]$/.exec(change.path);
++   if (!tag || Number(tag[1]) >= 500 || typeof change.from !== "string" || typeof change.to !== "string" || change.from === change.to) return false;
++   try { return encodeKnowledgePointTag(change.from, change.path) === change.to; } catch { return false; }
++  };
++  if (!Array.isArray(changes) || changes.length > 500 || changes.some(change => !validChange(change))) throw new Error("invalid normalization changes");
+   const dir = join(this.runtimeRoot, "adaptive-diagnostics", jobId);
+   if (!await fileBytes(join(dir, attemptNo + ".txt"))) throw new Error("normalization requires preserved raw response");
+-  await writeFile(join(dir, attemptNo + ".normalization.json"), JSON.stringify({ ruleVersion: "adaptive-short-answer-no-ai-default-v1", changes }, null, 2), { mode: 0o600, flag: "wx" });
++  await writeFile(join(dir, attemptNo + ".normalization.json"), JSON.stringify({ ruleVersion: changes.some(change => typeof change.to === "string") ? "adaptive-mechanical-metadata-v2" : "adaptive-short-answer-no-ai-default-v1", changes }, null, 2), { mode: 0o600, flag: "wx" });
+  }
+ }
+diff --git a/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/before/src/modules/adaptive/ai-adaptive-generator.ts b/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/after/src/modules/adaptive/ai-adaptive-generator.ts
+index 9225140..03164cc 100644
+--- a/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/before/src/modules/adaptive/ai-adaptive-generator.ts
++++ b/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/after/src/modules/adaptive/ai-adaptive-generator.ts
+@@ -1,3 +1,4 @@
++import { encodeKnowledgePointTag } from "./knowledge-point-tag-codec.js";
+ import { compilePromptRequest } from "../prompts/prompt-compiler.js";
+ import { createPromptSnapshot, DEVELOPMENT_PROMPTS, promptText, staticPromptSource, freezePromptSource, type PromptSource, type PromptSnapshot } from "../prompts/prompt-bundle.js";
+ import { randomUUID } from "node:crypto";
+@@ -52,21 +53,55 @@ export function parseAdaptiveJson(raw: string): unknown {
+   const fenced = /^```(?:json)?\s*([\s\S]*?)\s*```$/i.exec(normalized);
+   return JSON.parse((fenced ? fenced[1]! : normalized).replace(/^\uFEFF/, "").trim());
+ }
+-/** Compile only safe omitted grading metadata; content and grading answers remain untouched. */
++/** Compile only mechanical metadata; content, question identities and grading answers remain untouched. */
+ export function normalizeActivityOutput(output: unknown): { payload: unknown; changes: AdaptiveNormalizationChange[] } {
+   if (!output || typeof output !== "object" || Array.isArray(output)) return { payload: output, changes: [] };
+   const object = output as Record<string, unknown>;
+   if (!Array.isArray(object.questions)) return { payload: output, changes: [] };
++  if (object.questions.length > 500) throw new Error("questions: more than 500 questions");
++  const owners = new Map<string, string>();
++  const tags = new Map<number, Array<{ original: string; encoded: string }>>();
++  // Reserve all unchanged legal IDs before accepting any encoded tag, regardless of question order.
++  for (const [index, question] of object.questions.entries()) {
++    if (!question || typeof question !== "object" || Array.isArray(question)) continue;
++    const ids = (question as Record<string, unknown>).knowledgePointIds;
++    const path = `questions[${index}].knowledgePointIds`;
++    if (!Array.isArray(ids) || ids.length > 100) throw new Error(path + ": invalid knowledge-point tag array");
++    tags.set(index, ids.map((value: unknown, tagIndex: number) => {
++      const encoded = encodeKnowledgePointTag(value, `${path}[${tagIndex}]`);
++      const original = value as string;
++      if (encoded === original) owners.set(original, original);
++      return { original, encoded };
++    }));
++  }
+   const changes: AdaptiveNormalizationChange[] = [];
++  const record = (change: AdaptiveNormalizationChange): void => {
++    if (changes.length >= 500) throw new Error(change.path + ": more than 500 normalization changes");
++    changes.push(change);
++  };
+   const questions = object.questions.map((question: unknown, index) => {
+     if (!question || typeof question !== "object" || Array.isArray(question)) return question;
+     const fields = question as Record<string, unknown>;
+-    if (fields.type !== "short-answer" || Object.hasOwn(fields, "aiEnhanceFeedback")) return question;
+-    changes.push({ path: `questions[${index}].aiEnhanceFeedback`, from: "missing", to: false });
+-    return { ...fields, aiEnhanceFeedback: false };
++    let next = fields;
++    const ids = tags.get(index)!.map(({ original, encoded }, tagIndex) => {
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/after/src/modules/adaptive/knowledge-point-tag-codec.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/after/tests/adaptive/mechanical-knowledge-point-normalization.test.ts', LF will be replaced by CRLF the next time Git touches it
++      if (original === encoded) return original;
++      const path = `questions[${index}].knowledgePointIds[${tagIndex}]`;
++      const owner = owners.get(encoded);
++      if (owner !== undefined && owner !== original) throw new Error(path + ": knowledge-point tag collision");
++      owners.set(encoded, original);
++      record({ path, from: original, to: encoded });
++      return encoded;
++    });
++    if (ids.some((value, tagIndex) => value !== tags.get(index)![tagIndex]!.original)) next = { ...next, knowledgePointIds: ids };
++    if (fields.type === "short-answer" && !Object.hasOwn(fields, "aiEnhanceFeedback")) {
++      record({ path: `questions[${index}].aiEnhanceFeedback`, from: "missing", to: false });
++      next = { ...next, aiEnhanceFeedback: false };
++    }
++    return next;
+   });
+   return { payload: changes.length ? { ...object, questions } : output, changes };
+ }
++
+ export class AIAdaptiveGenerator implements AdaptiveGenerationStrategy {
+   constructor(
+     private readonly gateway: AIGateway,
+diff --git a/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/after/src/modules/adaptive/knowledge-point-tag-codec.ts b/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/after/src/modules/adaptive/knowledge-point-tag-codec.ts
+new file mode 100644
+index 0000000..3c86842
+--- /dev/null
++++ b/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/after/src/modules/adaptive/knowledge-point-tag-codec.ts
+@@ -0,0 +1,10 @@
++/** Reversible syntax encoding for opaque tags, not translation or registry resolution. */
++export function encodeKnowledgePointTag(value: unknown, path: string): string {
++ if(typeof value!=='string'||!value.trim()||value.length>128)throw new Error(`${path}: invalid knowledge-point tag`);
++ if(/^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(value))return value;
++ const bytes=Buffer.from(value,'utf8');
++ if(bytes.toString('utf8')!==value)throw new Error(`${path}: invalid Unicode knowledge-point tag`);
++ const encoded='kp-utf8-'+bytes.toString('hex');
++ if(encoded.length>128)throw new Error(`${path}: encoded knowledge-point tag exceeds 128 characters`);
++ return encoded;
++}
+diff --git a/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/after/tests/adaptive/mechanical-knowledge-point-normalization.test.ts b/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/after/tests/adaptive/mechanical-knowledge-point-normalization.test.ts
+new file mode 100644
+index 0000000..6f94c91
+--- /dev/null
++++ b/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/after/tests/adaptive/mechanical-knowledge-point-normalization.test.ts
+@@ -0,0 +1,102 @@
++import {afterEach,expect,it} from 'vitest';
++import {mkdtemp,readFile,rm} from 'node:fs/promises';
++import {tmpdir} from 'node:os';
++import {join} from 'node:path';
++import {AIAdaptiveGenerator,normalizeActivityOutput} from '../../src/modules/adaptive/ai-adaptive-generator.js';
++import {AdaptiveStore} from '../../src/modules/adaptive/adaptive-store.js';
++import {examplePromptContext} from '../../src/modules/prompts/prompt-examples.js';
++import {activity} from './adaptive-fixtures.js';
++const encoded='kp-utf8-e4b8ad',tagChange={path:'questions[0].knowledgePointIds[0]',from:'中',to:encoded};
++const roots:string[]=[];
++afterEach(async()=>{await Promise.all(roots.splice(0).map(root=>rm(root,{recursive:true,force:true,maxRetries:10})));});
++const tags=(...ids:unknown[])=>({questions:[{knowledgePointIds:ids}]});
++it('normalization encodes exact tags across questions while preserving all other fields, input and duplicates',()=>{
++ const input={activity:{body:'中'},questions:[{id:'q1',prompt:'中',correctChoiceId:'中',knowledgePointIds:['中','legal.id:1','中']},{id:'q2',knowledgePointIds:['中','e\u0301','é']}],teachingSummary:'中'};
++ const before=structuredClone(input),result=normalizeActivityOutput(input) as any;
++ expect(result.payload).toEqual({...input,questions:[{...input.questions[0],knowledgePointIds:[encoded,'legal.id:1',encoded]},{...input.questions[1],knowledgePointIds:[encoded,'kp-utf8-65cc81','kp-utf8-c3a9']}]});
++ expect(input).toEqual(before);expect(result.changes[0]).toEqual(tagChange);
++ expect(result.changes).toHaveLength(5);
++ expect(normalizeActivityOutput(result.payload)).toEqual({payload:result.payload,changes:[]});
++});
++it('legal IDs are retained, while interior whitespace is losslessly encoded without trimming',()=>{
++ expect(normalizeActivityOutput(tags('legal-1','a'.repeat(128)))).toEqual({payload:tags('legal-1','a'.repeat(128)),changes:[]});
++ const result=normalizeActivityOutput(tags(' 中 ')) as any;
++ expect(result.payload.questions[0].knowledgePointIds).toEqual(['kp-utf8-20e4b8ad20']);
++});
++it.each([['empty',''],['whitespace',' \t'],['null',null],['number',3],['object',{}],['unpaired surrogate','\ud800'],['overlength input','a'.repeat(129)],['overlength encoding','中'.repeat(21)]])('rejects %s with the exact element path and no input mutation',(_,value)=>{
++ const input=tags(value),before=structuredClone(input);
++ expect(()=>normalizeActivityOutput(input)).toThrow('questions[0].knowledgePointIds[0]');expect(input).toEqual(before);
++});
++it.each([['missing',undefined],['wrong type','中'],['array too long',Array(101).fill('a')]])('rejects %s tag array without supplying or deleting data',(_,value)=>{
++ const input={questions:[value===undefined?{}:{knowledgePointIds:value}]};
++ expect(()=>normalizeActivityOutput(input)).toThrow('questions[0].knowledgePointIds');
++});
++it.each([{ids:[encoded,'中']},{ids:['中',encoded]}])('rejects encoded/unchanged legal collisions regardless of order: %j',({ids})=>{
++ expect(()=>normalizeActivityOutput({questions:ids.map(id=>({knowledgePointIds:[id]}))})).toThrow('collision');
++});
++it('combines missing flags and tag conversions under the 500-event ceiling and rejects the 501st atomically',()=>{
++ const question={type:'short-answer',knowledgePointIds:['中']};
++ const accepted={questions:Array.from({length:250},()=>structuredClone(question))};
++ expect(normalizeActivityOutput(accepted).changes).toHaveLength(500);
++ const rejected={questions:[...accepted.questions,{knowledgePointIds:['中']}]},before=structuredClone(rejected);
++ expect(()=>normalizeActivityOutput(rejected)).toThrow('questions[250].knowledgePointIds[0]');expect(rejected).toEqual(before);
++});
++it('accepts the exact 60-byte reversible encoding boundary',()=>{
++ expect((normalizeActivityOutput(tags('中'.repeat(20))) as any).payload.questions[0].knowledgePointIds[0]).toHaveLength(128);
++});
++async function setup(){const root=await mkdtemp(join(tmpdir(),'mechanical-tags-'));roots.push(root);return {root,store:new AdaptiveStore(root),job:'adapt-job-'+ 'd'.repeat(16)};}
++it('store preserves raw-first, new codec version, original raw and immutable wx audits',async()=>{
++ const {root,store,job}=await setup();
++ await expect(store.captureNormalization(job,1,[tagChange])).rejects.toThrow('preserved raw');
++ await store.captureRaw(job,1,'raw 中');
++ await store.captureNormalization(job,1,[tagChange]);
++ const file=join(root,'adaptive-diagnostics',job,'1.normalization.json'),bytes=await readFile(file,'utf8');
++ expect(JSON.parse(bytes)).toEqual({ruleVersion:'adaptive-mechanical-metadata-v2',changes:[tagChange]});
++ expect(await readFile(join(root,'adaptive-diagnostics',job,'1.txt'),'utf8')).toBe('raw 中');
++ await expect(store.captureNormalization(job,1,[tagChange])).rejects.toMatchObject({code:'EEXIST'});
++ expect(await readFile(file,'utf8')).toBe(bytes);
++ await store.captureRaw(job,2,'legacy');
++ await store.captureNormalization(job,2,[{path:'questions[0].aiEnhanceFeedback',from:'missing',to:false}]);
++ expect(JSON.parse(await readFile(join(root,'adaptive-diagnostics',job,'2.normalization.json'),'utf8')).ruleVersion).toBe('adaptive-short-answer-no-ai-default-v1');
++});
++it.each([
++ {path:'activity.title'}, {path:'questions[0].knowledgePointIds'}, {path:'questions[01].knowledgePointIds[0]'}, {path:'questions[500].knowledgePointIds[0]'}, {path:'questions[0].knowledgePointIds[100]'},
++ {from:'legal-id'}, {from:''}, {from:null}, {from:'\ud800'}, {from:'中'.repeat(21)}, {to:'forged-valid-id'}, {to:'kp-utf8-E4B8AD'}, {extra:true}
++])('audit rejects forged codec event %j before writing',async invalid=>{
++ const {root,store,job}=await setup();await store.captureRaw(job,1,'raw');
++ await expect(store.captureNormalization(job,1,[{...tagChange,...invalid}] as any)).rejects.toThrow('invalid normalization');
++ await expect(readFile(join(root,'adaptive-diagnostics',job,'1.normalization.json'))).rejects.toMatchObject({code:'ENOENT'});
++});
++it('store rejects more than 500 combined tag and legacy audit events',async()=>{
++ const {store,job}=await setup();await store.captureRaw(job,1,'raw');
++ const changes:any[]=[...Array.from({length:500},(_,i)=>({...tagChange,path:`questions[${i}].knowledgePointIds[0]`})),{path:'questions[0].aiEnhanceFeedback',from:'missing',to:false}];
++ await expect(store.captureNormalization(job,1,changes)).rejects.toThrow('invalid normalization');
++});
++function fixture(symbolic=false){
++ const ctx:any=structuredClone(examplePromptContext('activity-draft'));
++ if(symbolic){ctx.learningDesign.courseMode='traditional-symbolic-learning';ctx.slot.goal='分类关系';}
++ const output:any=activity(ctx);
++ output.questions=[{id:'q',type:'single-choice',prompt:'选择',choices:[{id:'a',text:'甲'},{id:'b',text:'乙'}],correctChoiceId:'a',feedback:{correct:'对',incorrect:'再想'},knowledgePointIds:['中'],reviewable:true}];
++ return {ctx,output};
++}
++it.each([false,true])('production %s pipeline keeps raw and editor input untouched, normalizing only conserved final',async symbolic=>{
++ const {ctx,output}=fixture(symbolic),requests:any[]=[],captures:any[]=[],audits:any[]=[];
++ const generator=new AIAdaptiveGenerator({complete:async request=>{requests.push(request);return JSON.stringify(output);}},async(raw,metadata)=>{captures.push({raw,metadata});},async changes=>{audits.push(changes);});
++ const result=await generator.generateActivity(ctx);
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/after/tests/prompts/mechanical-knowledge-point-flow.test.ts', LF will be replaced by CRLF the next time Git touches it
++ expect(result.questions[0].knowledgePointIds).toEqual([encoded]);expect(audits).toEqual([[tagChange]]);
++ expect(requests).toHaveLength(symbolic?3:2);expect(JSON.parse(requests[1].user).draft.questions[0].knowledgePointIds).toEqual(['中']);
++ expect(captures.every(c=>JSON.parse(c.raw).questions[0].knowledgePointIds[0]==='中')).toBe(true);
++});
++it('assessment identity changes stop before tag normalization',async()=>{
++ const {ctx,output}=fixture(true),changed=structuredClone(output);changed.questions[0].id='changed';let calls=0;const audits:any[]=[];
++ const generator=new AIAdaptiveGenerator({complete:async()=>JSON.stringify(++calls===3?changed:output)},async()=>{},async diff=>{audits.push(diff);});
++ await expect(generator.generateActivity(ctx)).rejects.toThrow('preserved');expect(audits).toEqual([]);
++});
++it('actual tag audit wx write failure prevents production candidate return',async()=>{
++ const {root,store,job}=await setup(),{ctx,output}=fixture();
++ const provider=new AIAdaptiveGenerator({complete:async()=>JSON.stringify(output)},(raw,metadata)=>store.captureRaw(job,1,raw,metadata?{...metadata,inputHash:'1'.repeat(64)}:undefined),async changes=>{
++  await store.captureNormalization(job,1,changes);await store.captureNormalization(job,1,changes);
++ });
++ await expect(provider.generateActivity(ctx)).rejects.toMatchObject({code:'EEXIST'});
++ expect(JSON.parse(await readFile(join(root,'adaptive-diagnostics',job,'1.normalization.json'),'utf8')).changes).toEqual([tagChange]);
++});
+diff --git a/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/after/tests/prompts/mechanical-knowledge-point-flow.test.ts b/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/after/tests/prompts/mechanical-knowledge-point-flow.test.ts
+new file mode 100644
+index 0000000..8b6600a
+--- /dev/null
++++ b/D:/proj/learning_stack/docs/superpowers/progress/workbench-library/mechanical-kp-implementation/after/tests/prompts/mechanical-knowledge-point-flow.test.ts
+@@ -0,0 +1,26 @@
++import {afterEach,expect,it} from 'vitest';
++import {mkdtemp,rm} from 'node:fs/promises';
++import {tmpdir} from 'node:os';
++import {join} from 'node:path';
++import {PromptFlowService} from '../../src/modules/prompts/prompt-flow-service.js';
++import {recordingFlowGateway,flowInput,waitForFlow} from './fixtures/prompt-flow-fixtures.js';
++const roots:string[]=[];
++afterEach(async()=>{await Promise.all(roots.splice(0).map(root=>rm(root,{recursive:true,force:true,maxRetries:10})));});
++it.each([false,true])('workbench %s retains raw tags and final normalization audit before unchanged gate',async symbolic=>{
++ const recording=recordingFlowGateway({symbolic,transform:(node,payload)=>{
++  if(node==='activity-draft'||node==='activity-editor')payload.questions=[{id:'tagged',type:'single-choice',prompt:'观察示例，哪个说明正确？',choices:[{id:'a',text:'依指定规则分类'},{id:'b',text:'任意猜测'}],correctChoiceId:'a',feedback:{correct:'规则正确',incorrect:'请回看规则'},knowledgePointIds:['中'],reviewable:true}];
++  if(node==='activity-draft'||node==='activity-editor')payload.activity.questionBindings=[{bindingId:'bound',questionId:'tagged',placement:'activity-end',required:true,order:0}],payload.activity.completionRule={type:'required-questions-correct'};
++  return payload;
++ }});
++ const root=await mkdtemp(join(tmpdir(),'mechanical-flow-'));roots.push(root);
++ const service=await PromptFlowService.open({root,gateway:recording.gateway,model:'recorded'}),initial=await service.start(flowInput()),run=await waitForFlow(service,initial.flowId);
++ expect(run.status).toBe('succeeded');expect(run.actualAICalls).toBe(symbolic?6:5);
++ const details=await Promise.all(run.steps.filter(s=>s.status==='succeeded').map(s=>service.step(run.flowId,s.stepId)));
++ const editor=details.find(s=>s.record.templateStepId==='ai:activity-editor')!;
++ expect(JSON.parse(editor.raw!).questions[0].knowledgePointIds).toEqual(['中']);
++ const normalized=details.find(s=>s.record.templateStepId==='activity-normalize')!;
++ expect(normalized.normalization).toEqual([{path:'questions[0].knowledgePointIds[0]',from:'中',to:'kp-utf8-e4b8ad'}]);
++ expect((normalized.output as any).questions[0].knowledgePointIds).toEqual(['kp-utf8-e4b8ad']);
++ expect(run.validation).toMatchObject({structural:'passed',deterministic:'passed',semantic:'not-run'});
++ if(symbolic){const conserved=details.find(s=>s.record.templateStepId==='assessment-conservation')!;expect((conserved.output as any).questions[0].knowledgePointIds).toEqual(['中']);}
++});

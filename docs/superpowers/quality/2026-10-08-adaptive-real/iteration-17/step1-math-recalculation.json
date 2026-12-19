@@ -1,0 +1,59 @@
+{
+  "source": "final editor raw03",
+  "calculations": [
+    {
+      "expression": "100*1.05",
+      "actual": 105,
+      "stated": 105,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "105/1.05",
+      "actual": 100,
+      "stated": 100,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "105/1.10",
+      "actual": 95.45454545454545,
+      "stated": 95.45,
+      "comparison": "round to cents (95.45*1.10 displays whole105 from rounded principal)",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100-105/1.10",
+      "actual": 4.545454545454547,
+      "stated": 4.55,
+      "comparison": "round to cents (95.45*1.10 displays whole105 from rounded principal)",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "95.45*1.10",
+      "actual": 104.995,
+      "stated": 105,
+      "comparison": "round to cents (95.45*1.10 displays whole105 from rounded principal)",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "150/1.06",
+      "actual": 141.50943396226415,
+      "stated": 141.51,
+      "comparison": "round to cents (95.45*1.10 displays whole105 from rounded principal)",
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "150*1.06",
+      "actual": 159,
+      "stated": 159,
+      "comparison": "abs error <1e-10",
+      "arithmeticAgrees": true
+    }
+  ],
+  "actualWrong": "159.00",
+  "correct": "141.51",
+  "wrongOperationInference": "raw chosen159 equals FV150*(1+.06), but observed choice alone cannot prove mental operation",
+  "semanticAcceptance": "independent review pending; cause ambiguity flagged",
+  "contentModified": false
+}

@@ -1,0 +1,29 @@
+$ vitest run
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/acceptance/adaptive-activity-recovery.test.ts (9 tests | 1 failed) 13432ms
+   × actual buildServer restart replays archive-before-session and preserves original completion time and review identities 5069ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/acceptance/adaptive-activity-recovery.test.ts > actual buildServer restart replays archive-before-session and preserves original completion time and review identities
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/acceptance/adaptive-activity-recovery.test.ts:33:1
+     31|   expect(h.provider!.inputs).toHaveLength(calls);
+     32| });
+     33| it("actual buildServer restart replays archive-before-session and pres…
+       | ^
+     34|   const h = await httpHarness(); await h.activate();
+     35|   let view = await eventually(h.view, v => v.activities.length === 1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 112 passed | 1 skipped (114)
+      Tests  1 failed | 1002 passed | 5 skipped (1008)
+   Start at  04:56:38
+   Duration  15.41s (transform 8.89s, setup 0ms, import 41.86s, tests 207.85s, environment 31.38s)
+
+[ELIFECYCLE] Test failed. See above for more details.

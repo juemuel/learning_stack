@@ -1,0 +1,1 @@
+["src/shared/workbench-library-contracts.ts","src/modules/prompts/workbench-archive-store.ts","src/modules/prompts/workbench-archive-service.ts","src/modules/prompts/workbench-archive-routes.ts","src/modules/prompts/workbench-library-service.ts","src/modules/prompts/workbench-library-routes.ts","tests/prompts/workbench-archive.test.ts","tests/prompts/workbench-library.test.ts"]

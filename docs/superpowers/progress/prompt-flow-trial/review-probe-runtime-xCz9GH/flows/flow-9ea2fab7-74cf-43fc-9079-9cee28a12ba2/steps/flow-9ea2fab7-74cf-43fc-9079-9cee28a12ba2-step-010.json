@@ -1,0 +1,96 @@
+{
+  "flowId": "flow-9ea2fab7-74cf-43fc-9079-9cee28a12ba2",
+  "stepId": "flow-9ea2fab7-74cf-43fc-9079-9cee28a12ba2-step-010",
+  "record": {
+    "stepId": "flow-9ea2fab7-74cf-43fc-9079-9cee28a12ba2-step-010",
+    "templateStepId": "decode:version-content",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:version-content",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-09T14:17:14.447Z",
+    "finishedAt": "2026-10-09T14:17:14.450Z",
+    "durationMilliseconds": 3,
+    "callStarted": null,
+    "inputHash": "794cfff3d92a08f3bdeeadd1042bd44fd21a321c202ca793d4c71d47e071e46b",
+    "outputHash": "8929d6e39c8a97a910a67b40bcd3ca583275adc118a0bca8ce05d918ed719f4e",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\"activities\":[{\"id\":\"demo-slot\",\"title\":\"复利计算\",\"kind\":\"reading\",\"purpose\":\"计算复利终值并解释变化\",\"contentBlocks\":[{\"type\":\"prose\",\"blockId\":\"demo-slot-body\",\"paragraphs\":[\"version-marker\",\"讲解\",\"例子\",\"小结\",\"计算复利终值并解释变化\"]}],\"questionBindings\":[{\"bindingId\":\"fixture-binding\",\"questionId\":\"fixture-question\",\"placement\":\"activity-end\",\"required\":true,\"order\":0}],\"completionRule\":{\"type\":\"required-questions-correct\"}}],\"questions\":[{\"id\":\"fixture-question\",\"type\":\"single-choice\",\"prompt\":\"请选择测试中给定的教学步骤。\",\"feedback\":{\"correct\":\"按给定步骤完成。\",\"incorrect\":\"回顾给定步骤。\"},\"knowledgePointIds\":[],\"reviewable\":false,\"choices\":[{\"id\":\"a\",\"text\":\"先解释再练习\"},{\"id\":\"b\",\"text\":\"跳过讲解\"}],\"correctChoiceId\":\"a\"}],\"summaryForNextVersion\":\"version-marker\"}"
+  },
+  "output": {
+    "activities": [
+      {
+        "id": "demo-slot",
+        "title": "复利计算",
+        "kind": "reading",
+        "purpose": "计算复利终值并解释变化",
+        "contentBlocks": [
+          {
+            "type": "prose",
+            "blockId": "demo-slot-body",
+            "paragraphs": [
+              "version-marker",
+              "讲解",
+              "例子",
+              "小结",
+              "计算复利终值并解释变化"
+            ]
+          }
+        ],
+        "questionBindings": [
+          {
+            "bindingId": "fixture-binding",
+            "questionId": "fixture-question",
+            "placement": "activity-end",
+            "required": true,
+            "order": 0
+          }
+        ],
+        "completionRule": {
+          "type": "required-questions-correct"
+        }
+      }
+    ],
+    "questions": [
+      {
+        "id": "fixture-question",
+        "type": "single-choice",
+        "prompt": "请选择测试中给定的教学步骤。",
+        "feedback": {
+          "correct": "按给定步骤完成。",
+          "incorrect": "回顾给定步骤。"
+        },
+        "knowledgePointIds": [],
+        "reviewable": false,
+        "choices": [
+          {
+            "id": "a",
+            "text": "先解释再练习"
+          },
+          {
+            "id": "b",
+            "text": "跳过讲解"
+          }
+        ],
+        "correctChoiceId": "a"
+      }
+    ],
+    "summaryForNextVersion": "version-marker"
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "794cfff3d92a08f3bdeeadd1042bd44fd21a321c202ca793d4c71d47e071e46b",
+  "outputHash": "8929d6e39c8a97a910a67b40bcd3ca583275adc118a0bca8ce05d918ed719f4e",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null,
+  "artifactHash": "64f0cd08837adc46d8c7e239907d3803a7a5aafd9a49072148a3080c015bdead"
+}

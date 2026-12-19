@@ -1,0 +1,236 @@
+{
+  "source": "unaltered raw phases",
+  "rawHashes": [
+    {
+      "n": 1,
+      "phase": "plan",
+      "rawHash": "366838787bbf7a9d2c60df13dd9585fe9df2865529e3f0818593382b5cf4604c"
+    },
+    {
+      "n": 2,
+      "phase": "draft",
+      "rawHash": "b6778ea7bbd616355dc57c0e1cec78adb5cce35c4574c52c66140c9db2c22455"
+    },
+    {
+      "n": 3,
+      "phase": "editor",
+      "rawHash": "8d5f1f5235b8fa6551e6ab09024fc3bfce5e2d3581be87a1a669f894d94ac0ee"
+    },
+    {
+      "n": 4,
+      "phase": "draft",
+      "rawHash": "8b41864c374e52b7f7db0595d7181be938fa7e87083234ad520b6e97460fb40c"
+    },
+    {
+      "n": 5,
+      "phase": "editor",
+      "rawHash": "fbfa7ac8cecfe6ef33bb4c54e1753c61c92442aa177a86be0ed6fe1d9388964c"
+    }
+  ],
+  "draft1Questions": [
+    {
+      "id": "slot-1-q1",
+      "type": "single-choice",
+      "prompt": "假设你有一笔一年后到期的现金流 150 元，当前市场年利率为 6%。这笔现金流的现值是多少？",
+      "feedback": {
+        "correct": "正确！现值计算公式为 PV = FV / (1+r) = 150 / 1.06 ≈ 141.51 元。折现使未来金额小于今天金额。",
+        "incorrect": "请检查公式：现值是未来值除以 (1+利率)，而不是乘以。注意区分现值与未来值的计算方向。"
+      },
+      "knowledgePointIds": [
+        "tvm-pv-calc"
+      ],
+      "reviewable": true,
+      "choices": [
+        {
+          "id": "slot-1-q1-a",
+          "text": "141.51"
+        },
+        {
+          "id": "slot-1-q1-b",
+          "text": "159.00"
+        },
+        {
+          "id": "slot-1-q1-c",
+          "text": "140.00"
+        },
+        {
+          "id": "slot-1-q1-d",
+          "text": "150.00"
+        }
+      ],
+      "correctChoiceId": "slot-1-q1-a"
+    },
+    {
+      "id": "slot-1-q2",
+      "type": "single-choice",
+      "prompt": "为什么这笔现金流的现值（约 141.51 元）小于未来值 150 元？（假设年利率为正）",
+      "feedback": {
+        "correct": "正确！折现反映了货币的时间价值：今天的资金可以按利率增值，因此等额的未来金额在今天只值一部分。",
+        "incorrect": "请再思考：折现的核心是机会成本，即今天的钱可以投资。通货膨胀、风险等因素虽然可能影响利率，但折现的直接原因是投资机会。"
+      },
+      "knowledgePointIds": [
+        "tvm-discount-meaning"
+      ],
+      "reviewable": true,
+      "choices": [
+        {
+          "id": "slot-1-q2-a",
+          "text": "因为通货膨胀会降低未来现金的购买力。"
+        },
+        {
+          "id": "slot-1-q2-b",
+          "text": "因为今天的钱可以投资赚取利息，所以未来的钱在今天只值一部分。"
+        },
+        {
+          "id": "slot-1-q2-c",
+          "text": "因为未来现金流存在风险，所以必须折现。"
+        },
+        {
+          "id": "slot-1-q2-d",
+          "text": "因为折现公式中除以了一个大于 1 的数，所以现值一定小于未来值。"
+        }
+      ],
+      "correctChoiceId": "slot-1-q2-b"
+    }
+  ],
+  "editor1Questions": [
+    {
+      "id": "slot-1-q1",
+      "type": "single-choice",
+      "prompt": "假设你有一笔一年后到期的现金流 150 元，当前市场年利率为 6%。这笔现金流的现值是多少？",
+      "feedback": {
+        "correct": "正确！现值计算公式为 PV = FV / (1+r) = 150 / 1.06 ≈ 141.51 元。折现使未来金额小于今天金额。",
+        "incorrect": "请检查公式：现值是未来值除以 (1+利率)，而不是乘以。注意区分现值与未来值的计算方向。"
+      },
+      "knowledgePointIds": [
+        "tvm-pv-calc"
+      ],
+      "reviewable": true,
+      "choices": [
+        {
+          "id": "slot-1-q1-a",
+          "text": "141.51 元"
+        },
+        {
+          "id": "slot-1-q1-b",
+          "text": "159.00 元"
+        },
+        {
+          "id": "slot-1-q1-c",
+          "text": "140.00 元"
+        },
+        {
+          "id": "slot-1-q1-d",
+          "text": "150.00 元"
+        }
+      ],
+      "correctChoiceId": "slot-1-q1-a"
+    },
+    {
+      "id": "slot-1-q2",
+      "type": "single-choice",
+      "prompt": "为什么这笔现金流的现值（约 141.51 元）小于未来值 150 元？（假设年利率为正）",
+      "feedback": {
+        "correct": "正确！折现反映了货币的时间价值：今天的资金可以按利率增值，因此等额的未来金额在今天只值一部分。",
+        "incorrect": "请再思考：折现的核心是机会成本，即今天的钱可以投资。通货膨胀、风险等因素虽然可能影响利率，但折现的直接原因是投资机会。"
+      },
+      "knowledgePointIds": [
+        "tvm-discount-meaning"
+      ],
+      "reviewable": true,
+      "choices": [
+        {
+          "id": "slot-1-q2-a",
+          "text": "因为通货膨胀会降低未来现金的购买力。"
+        },
+        {
+          "id": "slot-1-q2-b",
+          "text": "因为今天的钱可以投资赚取利息，所以未来的钱在今天只值一部分。"
+        },
+        {
+          "id": "slot-1-q2-c",
+          "text": "因为未来现金流存在风险，所以必须折现。"
+        },
+        {
+          "id": "slot-1-q2-d",
+          "text": "因为折现公式中除以了一个大于 1 的数，所以现值一定小于未来值，这说明未来的钱总是比今天的钱更值钱。"
+        }
+      ],
+      "correctChoiceId": "slot-1-q2-b"
+    }
+  ],
+  "questionsDeepEqual": false,
+  "draft1Bindings": [
+    {
+      "bindingId": "slot-1-b1",
+      "questionId": "slot-1-q1",
+      "placement": {
+        "anchorBlockId": "slot-1-p4"
+      },
+      "required": true,
+      "order": 0
+    },
+    {
+      "bindingId": "slot-1-b2",
+      "questionId": "slot-1-q2",
+      "placement": {
+        "anchorBlockId": "slot-1-p4"
+      },
+      "required": true,
+      "order": 1
+    }
+  ],
+  "editor1Bindings": [
+    {
+      "bindingId": "slot-1-b1",
+      "questionId": "slot-1-q1",
+      "placement": {
+        "anchorBlockId": "slot-1-p4"
+      },
+      "required": true,
+      "order": 0
+    },
+    {
+      "bindingId": "slot-1-b2",
+      "questionId": "slot-1-q2",
+      "placement": {
+        "anchorBlockId": "slot-1-p4"
+      },
+      "required": true,
+      "order": 1
+    }
+  ],
+  "draft2Bridge": {
+    "type": "prose",
+    "blockId": "slot-2-p-concept",
+    "paragraphs": [
+      "在 Step 1 中，你曾计算一年后 150 元在 6% 利率下的现值。你最初错误地选择 159.00 元，系统反馈提示“请检查公式：现值是未来值除以 (1+利率)，而不是乘以”。重试后你正确回答了 141.51 元。对于折现的原因，你最初选择“因为通货膨胀会降低未来现金的购买力”，系统反馈提示“请再思考：折现的核心是机会成本，即今天的钱可以投资”，随后你选择了正确的解释“因为今天的钱可以投资赚取利息，所以未来的钱在今天只值一部分”。现在，我们将时间延长到多期，看看利息本身如何产生利息，这就是复利（compound interest）。",
+      "复利的核心思想是：每一期产生的利息，在下一期也会作为本金产生利息，俗称“利滚利”。单利（simple interest）则只对初始本金计息，前期的利息不再产生利息。"
+    ]
+  },
+  "editor2Bridge": {
+    "type": "prose",
+    "blockId": "slot-2-p-concept",
+    "paragraphs": [
+      "在 Step 1 中，你曾计算一年后 150 元在 6% 利率下的现值。你最初错误地选择了 159.00 元，系统反馈提示“请检查公式：现值是未来值除以 (1+利率)，而不是乘以”。重试后你正确选择了 141.51 元，系统反馈道：“正确！现值计算公式为 PV = FV / (1+r) = 150 / 1.06 ≈ 141.51 元。折现使未来金额小于今天金额。”对于折现的原因，你最初选择“因为通货膨胀会降低未来现金的购买力”，系统反馈提示“请再思考：折现的核心是机会成本，即今天的钱可以投资”，随后你选择了正确的解释“因为今天的钱可以投资赚取利息，所以未来的钱在今天只值一部分”，系统反馈道：“正确！折现反映了货币的时间价值：今天的资金可以按利率增值，因此等额的未来金额在今天只值一部分。”现在，我们将时间延长到多期，看看利息本身如何产生利息，这就是复利（compound interest）。",
+      "复利的核心思想是：每一期产生的利息，在下一期也会作为本金产生利息，俗称“利滚利”。单利（simple interest）则只对初始本金计息，前期的利息不再产生利息。"
+    ]
+  },
+  "draft2Summary": {
+    "type": "prose",
+    "blockId": "slot-2-p-summary",
+    "paragraphs": [
+      "本活动的核心是复利与单利的区别。复利的未来值公式为 FV = PV × (1+r)^n，其中 n 表示连续乘 (1+r) 的次数。单利公式为 FV = PV × (1 + r × n)。复利对每期产生的利息都计息，而单利只对本金计息，因此复利的未来值大于单利（假设利率为正）。两者差额的来源是利息上的利息，且差额随期数增加而加速扩大。"
+    ]
+  },
+  "editor2Summary": {
+    "type": "prose",
+    "blockId": "slot-2-p-summary",
+    "paragraphs": [
+      "本活动的核心是复利与单利的区别。复利的未来值公式为 FV = PV × (1+r)^n，其中 n 表示连续乘 (1+r) 的次数。单利公式为 FV = PV × (1 + r × n)。复利会对每一期的利息继续计算利息，而单利只对最初本金计算利息，因此在正利率下复利的未来值大于单利。两者差额的来源是利息上的利息，且差额随期数增加而加速扩大。"
+    ]
+  },
+  "independentStep1Gate": "No: simultaneous cause prompt leaks numeric answer; correct feedback reverses economic direction; inflation/risk options insufficiently excluded",
+  "contentModified": false,
+  "normalizationEvents": 0
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "path": "src/modules/adaptive/knowledge-point-tag-codec.ts",
+    "beforePresent": false,
+    "beforeSha256": null,
+    "afterSha256": "54A725E7C51E2CA7EF560ECD588FCA5D9FA31A8A612FEC1608D94F1E7DEB9F64",
+    "stagedMatchesAfter": true
+  },
+  {
+    "path": "src/modules/adaptive/ai-adaptive-generator.ts",
+    "beforePresent": true,
+    "beforeSha256": "B9831609B2DAA6108DC881B1A6313E9C9835309DE7D03635237A833C78749EF7",
+    "afterSha256": "B258E6C0FD323721CF7387FB016B40C12575B98EF9A0E2039ADBA87D30894FAD",
+    "stagedMatchesAfter": true
+  },
+  {
+    "path": "src/modules/adaptive/adaptive-generator.ts",
+    "beforePresent": true,
+    "beforeSha256": "63772D092A89A11E4E850125BDF21B8398332762843FB5DCD9AD25EC723A3B65",
+    "afterSha256": "0DEF95A70F74B0632F42F980006C4F309F7BA50CA7BD44D8D1489FD0842FF890",
+    "stagedMatchesAfter": true
+  },
+  {
+    "path": "src/modules/adaptive/adaptive-store.ts",
+    "beforePresent": true,
+    "beforeSha256": "A2D230921751607120D44653B5D31B8B82937CD9C8F4FD34C59616AB24184553",
+    "afterSha256": "E3934D6AE6DFEB43157415F3310DE6C9D92BB6755376D5E972A7526A86399591",
+    "stagedMatchesAfter": true
+  },
+  {
+    "path": "tests/adaptive/mechanical-knowledge-point-normalization.test.ts",
+    "beforePresent": false,
+    "beforeSha256": null,
+    "afterSha256": "E4B0F2A16C47B811A9EE9E116F120EF2EB048B7370835560CC4EC6C2240C2C46",
+    "stagedMatchesAfter": true
+  },
+  {
+    "path": "tests/prompts/mechanical-knowledge-point-flow.test.ts",
+    "beforePresent": false,
+    "beforeSha256": null,
+    "afterSha256": "C89A7AE6053A8E49ED60F6391DFC8D8D65D50835B69CBC4E93F7F7FAB5F27B6E",
+    "stagedMatchesAfter": true
+  }
+]

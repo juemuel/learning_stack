@@ -1,0 +1,247 @@
+{
+  "flowId": "flow-d2680954-d148-43ae-b5c0-bd4c62504ab5",
+  "stepId": "flow-d2680954-d148-43ae-b5c0-bd4c62504ab5-step-002",
+  "record": {
+    "stepId": "flow-d2680954-d148-43ae-b5c0-bd4c62504ab5-step-002",
+    "templateStepId": "contract-materialize-and-gate",
+    "kind": "gate",
+    "nodeId": null,
+    "operationId": "contract-materialize-and-gate",
+    "status": "failed",
+    "reason": "AI Contract Draft 输出未通过 Schema 校验：evidence.2.source Invalid option: expected one of \"seed\"|\"reference\"|\"legacy-data\"|\"ai-inferred\"",
+    "startedAt": "2026-10-10T23:19:53.656Z",
+    "finishedAt": "2026-10-10T23:19:53.662Z",
+    "durationMilliseconds": 6,
+    "callStarted": null,
+    "inputHash": "0645af0681b3753690715c04294068e1df54a35411eb189fe64e87b7ccaa1582",
+    "outputHash": null,
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": false,
+    "issues": [
+      "AI Contract Draft 输出未通过 Schema 校验：evidence.2.source Invalid option: expected one of \"seed\"|\"reference\"|\"legacy-data\"|\"ai-inferred\""
+    ]
+  },
+  "input": {
+    "decoded": {
+      "intent": {
+        "subject": "从零掌握清晰工作汇报的技能",
+        "inferredGoals": [
+          "建立对工作汇报基本要素和评价标准的认识",
+          "掌握工作汇报的结构设计和逻辑组织",
+          "提升内容提炼和语言表达能力",
+          "学习视觉辅助材料的设计与呈现技巧"
+        ],
+        "inferredLearnerBoundary": [
+          "不涉及高级战略汇报或董事会汇报",
+          "不涉及特定行业的专业分析内容",
+          "不涉及复杂数据可视化工具的使用",
+          "不涉及跨文化沟通细节"
+        ],
+        "inferredDomainMode": "business-reporting"
+      },
+      "contract": {
+        "courseMode": "skill-training",
+        "learnerLevel": "beginner",
+        "competencyGoal": "能够独立准备并呈现一份结构清晰、重点突出的工作汇报。",
+        "competencyVerbs": [
+          "准备",
+          "呈现"
+        ],
+        "progression": [
+          {
+            "stage": "认识工作汇报",
+            "purpose": "建立对工作汇报基本要素和评价标准的理解",
+            "expectedEvidence": [
+              "能列出工作汇报的核心要素",
+              "能区分好坏汇报的特征"
+            ]
+          },
+          {
+            "stage": "搭建结构",
+            "purpose": "掌握工作汇报的结构设计和逻辑组织",
+            "expectedEvidence": [
+              "能使用给定模板搭建汇报结构",
+              "能解释结构各部分的作用"
+            ]
+          },
+          {
+            "stage": "内容与表达",
+            "purpose": "学习如何提炼关键信息并运用有效的语言表达",
+            "expectedEvidence": [
+              "能撰写内容要点清晰的段落",
+              "能改写冗长文本为简洁表达"
+            ]
+          },
+          {
+            "stage": "视觉辅助与呈现",
+            "purpose": "学习设计视觉辅助材料并进行有效呈现",
+            "expectedEvidence": [
+              "能制作简洁的幻灯片",
+              "能进行5分钟口头汇报"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "工作汇报基础",
+          "rationale": "作为课程第一个学习单元，帮助学习者建立对工作汇报的整体认识，为后续技能学习打下基础",
+          "expectedScope": "涵盖工作汇报的定义、类型、基本要素和评价标准"
+        },
+        "assessment": {
+          "purpose": "通过多样化的评估方式检验学习效果，提供及时反馈，促进能力提升",
+          "formats": [
+            "single-choice",
+            "multiple-choice",
+            "short-answer",
+            "self-check"
+          ],
+          "relationshipPattern": "progressive",
+          "feedbackMode": "detailed-with-explanation"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "引入与目标",
+            "知识讲解",
+            "示范与模板",
+            "实践练习",
+            "反馈与总结"
+          ],
+          "optionalSections": [
+            "高级技巧",
+            "行业案例",
+            "常见错误分析"
+          ],
+          "excludedSections": [
+            "战略汇报",
+            "高级数据可视化",
+            "跨文化沟通"
+          ],
+          "loadRules": [
+            {
+              "metric": "每阶段练习题量",
+              "target": "5-10",
+              "maximum": 15,
+              "unit": "题"
+            }
+          ]
+        },
+        "interactionPolicy": {
+          "pacing": "循序渐进，每阶段预计1-2小时",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "完成前一阶段评估且得分达到70%以上方可进入下一阶段"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "完成所有阶段的必做练习",
+            "提交最终汇报作品"
+          ],
+          "masteryEvidence": [
+            "在最终评估中得分达到80%以上",
+            "独立完成一份被评价为'结构清晰、重点突出'的汇报"
+          ],
+          "reviewTrigger": "当阶段评估得分低于70%时，触发复习建议",
+          "promotionRule": "通过所有阶段评估并完成最终作品即视为掌握"
+        },
+        "grounding": {
+          "userSources": [],
+          "authorityBoundary": "本课程为通用技能指导，不构成专业认证或行业标准",
+          "freshnessRequirement": "内容需每年更新以反映职场沟通趋势"
+        }
+      },
+      "assumptions": [
+        {
+          "key": "learner_background",
+          "value": "学习者为职场新人或有一定工作经验但缺乏系统汇报经验的员工",
+          "source": "ai-inferred",
+          "confidence": "medium",
+          "userCorrectionImpact": "syllabus-wide"
+        },
+        {
+          "key": "learning_preference",
+          "value": "学习者偏好通过实践和反馈来学习，而非纯理论讲授",
+          "source": "ai-inferred",
+          "confidence": "high",
+          "userCorrectionImpact": "local"
+        },
+        {
+          "key": "report_context",
+          "value": "学习者需要应对的是常规工作汇报（如周报、项目进展汇报），而非高级战略汇报",
+          "source": "ai-inferred",
+          "confidence": "medium",
+          "userCorrectionImpact": "contract-wide"
+        },
+        {
+          "key": "technology_competence",
+          "value": "学习者具备基本的电脑操作能力，能使用办公软件制作幻灯片",
+          "source": "ai-inferred",
+          "confidence": "low",
+          "userCorrectionImpact": "local"
+        }
+      ],
+      "evidence": [
+        {
+          "rulePath": "competencyGoal",
+          "source": "ai-inferred",
+          "note": "基于职场沟通能力要求推导，强调独立准备和呈现的能力"
+        },
+        {
+          "rulePath": "contentPolicy.requiredSections",
+          "source": "ai-inferred",
+          "note": "根据教学设计最佳实践，确保每个阶段都有完整的教学循环：引入、讲解、示范、练习、反馈"
+        },
+        {
+          "rulePath": "interactionPolicy.attemptBeforeFeedback",
+          "source": "project-default",
+          "note": "遵循主动学习原则，鼓励学习者先独立思考再接收反馈"
+        },
+        {
+          "rulePath": "masteryPolicy.masteryEvidence",
+          "source": "ai-inferred",
+          "note": "区分完成证据与掌握证据，确保学习者真正内化技能"
+        }
+      ],
+      "unresolved": [
+        {
+          "key": "report_length_and_audience",
+          "reason": "用户未明确说明典型汇报的时长和受众层级（如上级、同事、客户）",
+          "severity": "needs-confirmation"
+        },
+        {
+          "key": "industry_specific_content",
+          "reason": "用户未说明是否需要针对特定行业（如IT、金融、制造）定制内容",
+          "severity": "needs-confirmation"
+        },
+        {
+          "key": "technology_competence",
+          "reason": "用户未说明学习者的电脑操作水平，可能影响视觉辅助工具部分的难度",
+          "severity": "needs-confirmation"
+        },
+        {
+          "key": "preferred_learning_media",
+          "reason": "用户未说明偏好视频、文本还是交互式学习材料",
+          "severity": "informational"
+        }
+      ]
+    },
+    "context": {
+      "courseId": "workbench-user-course",
+      "draftRevision": 0,
+      "seed": {
+        "seed": "我想从零学会做清晰的工作汇报，请循序渐进地教我。",
+        "references": [],
+        "source": "user"
+      }
+    },
+    "promptHash": "f771da01228a4f86532ef775d19a0d512984ea3d28416fe4b47f231e62aae89a"
+  },
+  "output": null,
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "0645af0681b3753690715c04294068e1df54a35411eb189fe64e87b7ccaa1582",
+  "outputHash": null,
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

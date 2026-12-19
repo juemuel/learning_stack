@@ -1,0 +1,25 @@
+{
+  "phase": "independent",
+  "realAI": 0,
+  "count": 2,
+  "nodes": [
+    "activity-editor",
+    "activity-editor"
+  ],
+  "requests": [
+    {
+      "index": 0,
+      "node": "activity-editor",
+      "systemHash": "ea2bfcefcb8c967addc81ecd5fffbdaeb0b3e7f7a2f575cb44b6a94424e67cf4",
+      "userHash": "944706b545903cb26a57370ef8a2ee16357ebb5a0d5438b7d5caa34d618a6942",
+      "fixtureVariant": false
+    },
+    {
+      "index": 1,
+      "node": "activity-editor",
+      "systemHash": "bbb7f88881c6949f6341a1392a635d50503356772625fc61a22e1f5e4de79bb5",
+      "userHash": "944706b545903cb26a57370ef8a2ee16357ebb5a0d5438b7d5caa34d618a6942",
+      "fixtureVariant": true
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+src/shared/workbench-candidate-contracts.ts
+src/modules/prompts/workbench-candidate-store.ts
+src/modules/prompts/workbench-candidate-service.ts
+src/modules/prompts/workbench-candidate-publisher.ts
+src/modules/prompts/workbench-candidate-routes.ts
+src/shared/prompt-flow-contracts.ts
+src/modules/prompts/prompt-flow-input.ts
+src/modules/prompts/prompt-flow-service.ts
+src/server/app.ts
+tests/prompts/workbench-candidate.test.ts

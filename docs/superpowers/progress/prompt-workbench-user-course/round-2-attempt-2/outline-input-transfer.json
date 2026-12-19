@@ -1,0 +1,438 @@
+{
+  "flowId": "flow-e5babc79-4a16-4a2a-99e9-c64b3a61f140",
+  "stepId": "flow-e5babc79-4a16-4a2a-99e9-c64b3a61f140-step-003",
+  "record": {
+    "stepId": "flow-e5babc79-4a16-4a2a-99e9-c64b3a61f140-step-003",
+    "templateStepId": "outline-input-transfer",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "outline-input-transfer",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-10T23:07:44.806Z",
+    "finishedAt": "2026-10-10T23:07:44.812Z",
+    "durationMilliseconds": 6,
+    "callStarted": null,
+    "inputHash": "34ca84c8048478437f253f70ca1d955cd5ab595ddb97517634119e8069781987",
+    "outputHash": "bfddb766b511a742856af5dd155c98cd09a7635ceb339856d72293eb9b8f5f28",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "seed": {
+      "userBrief": "我想从零学会做清晰的工作汇报，请循序渐进地教我。",
+      "references": []
+    },
+    "contract": {
+      "courseMode": "workshop",
+      "learnerLevel": "beginner",
+      "competencyGoal": "学会制作结构清晰、重点突出的工作汇报",
+      "competencyVerbs": [
+        "学会"
+      ],
+      "progression": [
+        {
+          "stage": "基础认知",
+          "purpose": "了解工作汇报的目的、基本要素和常见问题",
+          "expectedEvidence": [
+            "完成课程导入测验",
+            "能复述汇报基本要素"
+          ]
+        },
+        {
+          "stage": "结构学习",
+          "purpose": "学习金字塔原理等结构化表达方法",
+          "expectedEvidence": [
+            "完成结构练习",
+            "能识别汇报的逻辑结构"
+          ]
+        },
+        {
+          "stage": "内容组织",
+          "purpose": "学会组织汇报内容，突出重点",
+          "expectedEvidence": [
+            "完成内容组织练习",
+            "能列出汇报提纲"
+          ]
+        },
+        {
+          "stage": "表达练习",
+          "purpose": "练习口头或书面表达，提升清晰度",
+          "expectedEvidence": [
+            "完成表达练习",
+            "能进行简短汇报"
+          ]
+        },
+        {
+          "stage": "综合应用",
+          "purpose": "完成一份完整汇报并获取反馈",
+          "expectedEvidence": [
+            "提交一份完整汇报",
+            "获得反馈并改进"
+          ]
+        }
+      ],
+      "learningUnit": {
+        "label": "工作汇报基础",
+        "rationale": "建立对工作汇报的整体认识，为后续学习打下基础",
+        "expectedScope": "了解汇报定义、目的、常见问题及基本结构"
+      },
+      "assessment": {
+        "purpose": "评估知识掌握和实际汇报能力",
+        "formats": [
+          "single-choice",
+          "short-answer",
+          "self-check"
+        ],
+        "relationshipPattern": "形成性评估与总结性评估结合",
+        "feedbackMode": "提供详细解析和改进建议"
+      },
+      "contentPolicy": {
+        "requiredSections": [
+          "课程介绍",
+          "基础认知",
+          "结构学习",
+          "内容组织",
+          "表达练习",
+          "综合应用"
+        ],
+        "optionalSections": [
+          "高级技巧",
+          "案例分析"
+        ],
+        "excludedSections": [
+          "与工作汇报无关的沟通技巧"
+        ],
+        "loadRules": [
+          {
+            "metric": "总课时",
+            "target": "8",
+            "maximum": 10,
+            "unit": "小时"
+          },
+          {
+            "metric": "单次练习时长",
+            "target": "30",
+            "maximum": 45,
+            "unit": "分钟"
+          }
+        ]
+      },
+      "grounding": {
+        "userSources": [],
+        "authorityBoundary": "通用职场汇报技巧，不涉及特定行业",
+        "freshnessRequirement": "无"
+      },
+      "interactionPolicy": {
+        "pacing": "循序渐进，每周一个阶段",
+        "attemptBeforeFeedback": true,
+        "progressionRule": "完成前一阶段测试且正确率达到80%以上可进入下一阶段"
+      },
+      "masteryPolicy": {
+        "completionEvidence": [
+          "完成所有练习",
+          "通过所有测试"
+        ],
+        "masteryEvidence": [
+          "在模拟汇报中获得评分80分以上"
+        ],
+        "reviewTrigger": "进入新阶段前复习前一阶段内容",
+        "promotionRule": "掌握前一阶段内容后才能晋升"
+      }
+    },
+    "seedHistory": {
+      "previousSummaries": [],
+      "history": []
+    },
+    "seedHistorySource": "empty"
+  },
+  "output": {
+    "templateStepId": "outline-input-transfer",
+    "status": "computed",
+    "input": {
+      "seed": {
+        "userBrief": "我想从零学会做清晰的工作汇报，请循序渐进地教我。",
+        "references": []
+      },
+      "contract": {
+        "courseMode": "workshop",
+        "learnerLevel": "beginner",
+        "competencyGoal": "学会制作结构清晰、重点突出的工作汇报",
+        "competencyVerbs": [
+          "学会"
+        ],
+        "progression": [
+          {
+            "stage": "基础认知",
+            "purpose": "了解工作汇报的目的、基本要素和常见问题",
+            "expectedEvidence": [
+              "完成课程导入测验",
+              "能复述汇报基本要素"
+            ]
+          },
+          {
+            "stage": "结构学习",
+            "purpose": "学习金字塔原理等结构化表达方法",
+            "expectedEvidence": [
+              "完成结构练习",
+              "能识别汇报的逻辑结构"
+            ]
+          },
+          {
+            "stage": "内容组织",
+            "purpose": "学会组织汇报内容，突出重点",
+            "expectedEvidence": [
+              "完成内容组织练习",
+              "能列出汇报提纲"
+            ]
+          },
+          {
+            "stage": "表达练习",
+            "purpose": "练习口头或书面表达，提升清晰度",
+            "expectedEvidence": [
+              "完成表达练习",
+              "能进行简短汇报"
+            ]
+          },
+          {
+            "stage": "综合应用",
+            "purpose": "完成一份完整汇报并获取反馈",
+            "expectedEvidence": [
+              "提交一份完整汇报",
+              "获得反馈并改进"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "工作汇报基础",
+          "rationale": "建立对工作汇报的整体认识，为后续学习打下基础",
+          "expectedScope": "了解汇报定义、目的、常见问题及基本结构"
+        },
+        "assessment": {
+          "purpose": "评估知识掌握和实际汇报能力",
+          "formats": [
+            "single-choice",
+            "short-answer",
+            "self-check"
+          ],
+          "relationshipPattern": "形成性评估与总结性评估结合",
+          "feedbackMode": "提供详细解析和改进建议"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "课程介绍",
+            "基础认知",
+            "结构学习",
+            "内容组织",
+            "表达练习",
+            "综合应用"
+          ],
+          "optionalSections": [
+            "高级技巧",
+            "案例分析"
+          ],
+          "excludedSections": [
+            "与工作汇报无关的沟通技巧"
+          ],
+          "loadRules": [
+            {
+              "metric": "总课时",
+              "target": "8",
+              "maximum": 10,
+              "unit": "小时"
+            },
+            {
+              "metric": "单次练习时长",
+              "target": "30",
+              "maximum": 45,
+              "unit": "分钟"
+            }
+          ]
+        },
+        "grounding": {
+          "userSources": [],
+          "authorityBoundary": "通用职场汇报技巧，不涉及特定行业",
+          "freshnessRequirement": "无"
+        },
+        "interactionPolicy": {
+          "pacing": "循序渐进，每周一个阶段",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "完成前一阶段测试且正确率达到80%以上可进入下一阶段"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "完成所有练习",
+            "通过所有测试"
+          ],
+          "masteryEvidence": [
+            "在模拟汇报中获得评分80分以上"
+          ],
+          "reviewTrigger": "进入新阶段前复习前一阶段内容",
+          "promotionRule": "掌握前一阶段内容后才能晋升"
+        }
+      },
+      "seedHistory": {
+        "previousSummaries": [],
+        "history": []
+      },
+      "seedHistorySource": "empty"
+    },
+    "output": {
+      "userBrief": "我想从零学会做清晰的工作汇报，请循序渐进地教我。",
+      "references": []
+    },
+    "inputHash": "34ca84c8048478437f253f70ca1d955cd5ab595ddb97517634119e8069781987",
+    "outputHash": "23292b560e7e55f6eec822591a8ca2e80df7082a92b0db065357fcc0feca27b2",
+    "changes": [
+      {
+        "target": "userBrief",
+        "source": "flow.seed",
+        "pointer": "/userBrief",
+        "value": "我想从零学会做清晰的工作汇报，请循序渐进地教我。",
+        "valueHash": "5f4a71a24700a3e665f869e86cea16049801263a2d7e4d979a0da845f5f2476c"
+      },
+      {
+        "target": "references",
+        "source": "flow.seed",
+        "pointer": "/references",
+        "value": [],
+        "valueHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ],
+    "requiredSources": [],
+    "warnings": [],
+    "outlineInput": {
+      "userBrief": "我想从零学会做清晰的工作汇报，请循序渐进地教我。",
+      "references": [],
+      "base": null,
+      "approvedContract": {
+        "courseMode": "workshop",
+        "learnerLevel": "beginner",
+        "competencyGoal": "学会制作结构清晰、重点突出的工作汇报",
+        "competencyVerbs": [
+          "学会"
+        ],
+        "progression": [
+          {
+            "stage": "基础认知",
+            "purpose": "了解工作汇报的目的、基本要素和常见问题",
+            "expectedEvidence": [
+              "完成课程导入测验",
+              "能复述汇报基本要素"
+            ]
+          },
+          {
+            "stage": "结构学习",
+            "purpose": "学习金字塔原理等结构化表达方法",
+            "expectedEvidence": [
+              "完成结构练习",
+              "能识别汇报的逻辑结构"
+            ]
+          },
+          {
+            "stage": "内容组织",
+            "purpose": "学会组织汇报内容，突出重点",
+            "expectedEvidence": [
+              "完成内容组织练习",
+              "能列出汇报提纲"
+            ]
+          },
+          {
+            "stage": "表达练习",
+            "purpose": "练习口头或书面表达，提升清晰度",
+            "expectedEvidence": [
+              "完成表达练习",
+              "能进行简短汇报"
+            ]
+          },
+          {
+            "stage": "综合应用",
+            "purpose": "完成一份完整汇报并获取反馈",
+            "expectedEvidence": [
+              "提交一份完整汇报",
+              "获得反馈并改进"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "工作汇报基础",
+          "rationale": "建立对工作汇报的整体认识，为后续学习打下基础",
+          "expectedScope": "了解汇报定义、目的、常见问题及基本结构"
+        },
+        "assessment": {
+          "purpose": "评估知识掌握和实际汇报能力",
+          "formats": [
+            "single-choice",
+            "short-answer",
+            "self-check"
+          ],
+          "relationshipPattern": "形成性评估与总结性评估结合",
+          "feedbackMode": "提供详细解析和改进建议"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "课程介绍",
+            "基础认知",
+            "结构学习",
+            "内容组织",
+            "表达练习",
+            "综合应用"
+          ],
+          "optionalSections": [
+            "高级技巧",
+            "案例分析"
+          ],
+          "excludedSections": [
+            "与工作汇报无关的沟通技巧"
+          ],
+          "loadRules": [
+            {
+              "metric": "总课时",
+              "target": "8",
+              "maximum": 10,
+              "unit": "小时"
+            },
+            {
+              "metric": "单次练习时长",
+              "target": "30",
+              "maximum": 45,
+              "unit": "分钟"
+            }
+          ]
+        },
+        "grounding": {
+          "userSources": [],
+          "authorityBoundary": "通用职场汇报技巧，不涉及特定行业",
+          "freshnessRequirement": "无"
+        },
+        "interactionPolicy": {
+          "pacing": "循序渐进，每周一个阶段",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "完成前一阶段测试且正确率达到80%以上可进入下一阶段"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "完成所有练习",
+            "通过所有测试"
+          ],
+          "masteryEvidence": [
+            "在模拟汇报中获得评分80分以上"
+          ],
+          "reviewTrigger": "进入新阶段前复习前一阶段内容",
+          "promotionRule": "掌握前一阶段内容后才能晋升"
+        }
+      }
+    }
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "34ca84c8048478437f253f70ca1d955cd5ab595ddb97517634119e8069781987",
+  "outputHash": "bfddb766b511a742856af5dd155c98cd09a7635ceb339856d72293eb9b8f5f28",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

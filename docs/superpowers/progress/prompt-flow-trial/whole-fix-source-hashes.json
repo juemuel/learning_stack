@@ -1,0 +1,54 @@
+[
+  {
+    "path": "src/web/api/prompt-flow-client.ts",
+    "sha256": "D73B28C1A61042356B016463352117AB7AEC867646BF012723581F9B8B65019A"
+  },
+  {
+    "path": "src/web/components/PromptFlowExecutionCanvas.tsx",
+    "sha256": "B186F009FF745785AA77C26C5FD7C13627312ADB413029C573BFC8DF91A705B4"
+  },
+  {
+    "path": "src/web/components/PromptFlowRunPanel.tsx",
+    "sha256": "EC31BDE66E0958D7574C0FC66A3BCFF9438828DA7AB2A32AAE58A2BE3AAD51CB"
+  },
+  {
+    "path": "src/web/components/PromptFlowStepDetails.tsx",
+    "sha256": "81FC26FF3F560220C90664D278FADA92991F3485A84959AB81C96792587CCC83"
+  },
+  {
+    "path": "src/web/components/PromptFlowTransferEditor.tsx",
+    "sha256": "25B48ADE026DC69DCD1DB31D5FEF2DFBFACE483C0667050C85688F8957FFB743"
+  },
+  {
+    "path": "src/web/pages/PromptWorkbenchPage.tsx",
+    "sha256": "D6DCCF3517730764D746A0F6AFE2B78E0284EA5973C9671484B7E31C1CB4651B"
+  },
+  {
+    "path": "src/web/styles.css",
+    "sha256": "FEE13E400C6EF758C7AFCAE8DD316EAB110473EA4BB551ED27645189178B8649"
+  },
+  {
+    "path": "tests/web/flow-test-fixtures.ts",
+    "sha256": "E1C800C3DEB6EEDB6BB496E9D3BD635D0C194B57DEEC2CE6963CE5F2741A9E8B"
+  },
+  {
+    "path": "tests/web/prompt-flow-client.test.ts",
+    "sha256": "CEFEC51818C6933F6523DD1D4619A7AE26F517DD806CDB45468E442D40A3D123"
+  },
+  {
+    "path": "tests/web/prompt-flow-execution-canvas.test.tsx",
+    "sha256": "A395A121C3A9544EF3B7340961EE78A3D1BAA95A4CBAD8D00162A58924D8A4E5"
+  },
+  {
+    "path": "tests/web/prompt-flow-run-panel.test.tsx",
+    "sha256": "6EE6643CB8E42362B910704F438820A2015E3748E323F4FE9ABE4B37722C1A6C"
+  },
+  {
+    "path": "tests/web/PromptWorkbenchPage.test.tsx",
+    "sha256": "25DCB88667F2361095C748D2D515F14FEDDC7A23F96A5B19B1B57B8D55321FD3"
+  },
+  {
+    "path": "tests/web/prompt-flow-step-details.test.tsx",
+    "sha256": "62DFF6FB922D6E2A2B6D8CE3116AFBB7BE5F0AEB7E4EE67BA22C0059FE1D28F6"
+  }
+]

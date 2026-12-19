@@ -1,0 +1,377 @@
+{
+  "flowId": "flow-507a2553-4b2e-4c41-9c73-7bec06ccd5ef",
+  "stepId": "flow-507a2553-4b2e-4c41-9c73-7bec06ccd5ef-step-011",
+  "record": {
+    "stepId": "flow-507a2553-4b2e-4c41-9c73-7bec06ccd5ef-step-011",
+    "templateStepId": "plan-gate",
+    "kind": "gate",
+    "nodeId": null,
+    "operationId": "plan-gate",
+    "status": "failed",
+    "reason": "unallocated section: 卦象识别; unallocated section: 简单解读",
+    "startedAt": "2026-10-11T01:06:28.936Z",
+    "finishedAt": "2026-10-11T01:06:28.941Z",
+    "durationMilliseconds": 5,
+    "callStarted": null,
+    "inputHash": "89a146f81b67f28797c5fd2c3e753c6e2125c4e6a043fa73aecb6031bb891624",
+    "outputHash": "a647e68c6d1f3ac9ee4601c91d1cd539a837a96ccb8e1a8a1844d9868198d3b5",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": [
+      "unallocated section: 卦象识别",
+      "unallocated section: 简单解读"
+    ]
+  },
+  "input": {
+    "context": {
+      "identity": {
+        "courseId": "flow-trial",
+        "syllabusRevisionId": "syl-flowtrial",
+        "blueprintId": "v1",
+        "learnerId": "default"
+      },
+      "contractRevisionId": "ctr-flowtrial",
+      "learningDesign": {
+        "courseMode": "sequential-learning",
+        "learnerLevel": "beginner",
+        "competencyGoal": "能够理解周易基本概念，解释卦象与爻辞，并应用基础占卜方法",
+        "competencyVerbs": [
+          "理解",
+          "解释",
+          "应用"
+        ],
+        "progression": [
+          {
+            "stage": "周易导论",
+            "purpose": "建立对周易的整体印象，了解其结构与历史背景",
+            "expectedEvidence": [
+              "能描述周易的基本构成",
+              "能说明学习周易的意义"
+            ]
+          },
+          {
+            "stage": "八卦与卦象基础",
+            "purpose": "理解八卦的符号与象征，掌握卦象识别",
+            "expectedEvidence": [
+              "能识别八卦卦象",
+              "能解释八卦的基本含义"
+            ]
+          },
+          {
+            "stage": "六十四卦与爻辞",
+            "purpose": "理解六十四卦的排列与爻辞解读",
+            "expectedEvidence": [
+              "能说明指定卦的卦象与爻辞大意",
+              "能进行简单的卦象转换"
+            ]
+          },
+          {
+            "stage": "占卜基础与解读",
+            "purpose": "学会使用铜钱或梅花易数进行基础占卜，并解读结果",
+            "expectedEvidence": [
+              "能独立完成一次占卜",
+              "能根据卦象给出基本解读"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "周易入门",
+          "rationale": "作为第一个学习单元，帮助学习者建立整体框架",
+          "expectedScope": "介绍周易的基本概念、历史与结构"
+        },
+        "assessment": {
+          "purpose": "评估学习者对周易知识的掌握程度",
+          "formats": [
+            "single-choice",
+            "multiple-choice",
+            "short-answer"
+          ],
+          "relationshipPattern": "形成性评估与总结性评估结合",
+          "feedbackMode": "提供详细解析与即时反馈"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "背景介绍",
+            "基本概念",
+            "卦象识别",
+            "简单解读"
+          ],
+          "optionalSections": [
+            "进阶思考",
+            "相关典故"
+          ],
+          "excludedSections": [
+            "高级预测",
+            "易学哲学"
+          ],
+          "loadRules": [
+            {
+              "metric": "每周学习时间",
+              "target": "2小时",
+              "maximum": 3,
+              "unit": "小时"
+            }
+          ]
+        },
+        "grounding": {
+          "userSources": [],
+          "authorityBoundary": "以权威易学教材和传统注释为准",
+          "freshnessRequirement": "无特殊时效性要求"
+        },
+        "interactionPolicy": {
+          "pacing": "循序渐进，每周一个主题",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "必须完成前一阶段评估才能进入下一阶段"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "完成每个阶段的学习活动"
+          ],
+          "masteryEvidence": [
+            "通过阶段评估测试，正确率达到80%以上"
+          ],
+          "reviewTrigger": "评估未通过时，触发复习并重新评估",
+          "promotionRule": "通过阶段评估后，允许进入下一阶段"
+        }
+      },
+      "teachingNorms": {
+        "languageStyle": "使用现代汉语通俗讲解，避免晦涩古文，必要时提供原文引用与白话翻译，辅以生活示例帮助理解。",
+        "learningDesign": {
+          "courseMode": "sequential-learning",
+          "learnerLevel": "beginner",
+          "competencyGoal": "能够理解周易基本概念，解释卦象与爻辞，并应用基础占卜方法",
+          "competencyVerbs": [
+            "理解",
+            "解释",
+            "应用"
+          ],
+          "progression": [
+            {
+              "stage": "周易导论",
+              "purpose": "建立对周易的整体印象，了解其结构与历史背景",
+              "expectedEvidence": [
+                "能描述周易的基本构成",
+                "能说明学习周易的意义"
+              ]
+            },
+            {
+              "stage": "八卦与卦象基础",
+              "purpose": "理解八卦的符号与象征，掌握卦象识别",
+              "expectedEvidence": [
+                "能识别八卦卦象",
+                "能解释八卦的基本含义"
+              ]
+            },
+            {
+              "stage": "六十四卦与爻辞",
+              "purpose": "理解六十四卦的排列与爻辞解读",
+              "expectedEvidence": [
+                "能说明指定卦的卦象与爻辞大意",
+                "能进行简单的卦象转换"
+              ]
+            },
+            {
+              "stage": "占卜基础与解读",
+              "purpose": "学会使用铜钱或梅花易数进行基础占卜，并解读结果",
+              "expectedEvidence": [
+                "能独立完成一次占卜",
+                "能根据卦象给出基本解读"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "周易入门",
+            "rationale": "作为第一个学习单元，帮助学习者建立整体框架",
+            "expectedScope": "介绍周易的基本概念、历史与结构"
+          },
+          "assessment": {
+            "purpose": "评估学习者对周易知识的掌握程度",
+            "formats": [
+              "single-choice",
+              "multiple-choice",
+              "short-answer"
+            ],
+            "relationshipPattern": "形成性评估与总结性评估结合",
+            "feedbackMode": "提供详细解析与即时反馈"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "背景介绍",
+              "基本概念",
+              "卦象识别",
+              "简单解读"
+            ],
+            "optionalSections": [
+              "进阶思考",
+              "相关典故"
+            ],
+            "excludedSections": [
+              "高级预测",
+              "易学哲学"
+            ],
+            "loadRules": [
+              {
+                "metric": "每周学习时间",
+                "target": "2小时",
+                "maximum": 3,
+                "unit": "小时"
+              }
+            ]
+          },
+          "grounding": {
+            "userSources": [],
+            "authorityBoundary": "以权威易学教材和传统注释为准",
+            "freshnessRequirement": "无特殊时效性要求"
+          },
+          "interactionPolicy": {
+            "pacing": "循序渐进，每周一个主题",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "必须完成前一阶段评估才能进入下一阶段"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "完成每个阶段的学习活动"
+            ],
+            "masteryEvidence": [
+              "通过阶段评估测试，正确率达到80%以上"
+            ],
+            "reviewTrigger": "评估未通过时，触发复习并重新评估",
+            "promotionRule": "通过阶段评估后，允许进入下一阶段"
+          }
+        },
+        "interactionRules": [
+          "学习必须按顺序进行，完成前一阶段评估后才能进入下一阶段",
+          "每周安排一个主题，循序渐进",
+          "鼓励先尝试回答问题再查看反馈",
+          "提供详细解析与即时反馈",
+          "形成性评估与总结性评估相结合"
+        ],
+        "requiredContentSections": [
+          "背景介绍",
+          "基本概念",
+          "卦象识别",
+          "简单解读"
+        ]
+      },
+      "blueprint": {
+        "id": "v1",
+        "title": "周易导论",
+        "introduction": "建立对周易的整体印象，了解其结构与历史背景。",
+        "learningGoal": "能描述周易的基本构成，能说明学习周易的意义。",
+        "scope": "介绍周易的基本概念、历史与结构，包括背景介绍和基本概念。",
+        "estimatedStudyTime": "2-3 小时",
+        "boundaries": {
+          "professional": [
+            "以权威易学教材和传统注释为准"
+          ],
+          "safety": [
+            "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+          ],
+          "copyright": [
+            "引用传统经典无需特别标注，但现代注释需注明出处"
+          ]
+        }
+      },
+      "previousSummaries": []
+    },
+    "output": {
+      "slots": [
+        {
+          "slotId": "slot0",
+          "order": 0,
+          "title": "周易的基本构成",
+          "goal": "能描述周易的基本构成",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "建立对周易的整体印象，了解其结构与历史背景",
+            "能描述周易的基本构成"
+          ],
+          "requiredSections": [
+            "背景介绍",
+            "基本概念"
+          ]
+        },
+        {
+          "slotId": "slot1",
+          "order": 1,
+          "title": "学习周易的意义",
+          "goal": "能描述周易的基本构成，能说明学习周易的意义。",
+          "dependsOn": [
+            "slot0"
+          ],
+          "requiredCoverage": [
+            "能说明学习周易的意义",
+            "能描述周易的基本构成，能说明学习周易的意义。"
+          ],
+          "requiredSections": [
+            "基本概念"
+          ]
+        }
+      ],
+      "requiredCoverage": [
+        "建立对周易的整体印象，了解其结构与历史背景",
+        "能描述周易的基本构成",
+        "能说明学习周易的意义",
+        "能描述周易的基本构成，能说明学习周易的意义。"
+      ]
+    }
+  },
+  "output": {
+    "slots": [
+      {
+        "slotId": "slot0",
+        "order": 0,
+        "title": "周易的基本构成",
+        "goal": "能描述周易的基本构成",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "建立对周易的整体印象，了解其结构与历史背景",
+          "能描述周易的基本构成"
+        ],
+        "requiredSections": [
+          "背景介绍",
+          "基本概念"
+        ]
+      },
+      {
+        "slotId": "slot1",
+        "order": 1,
+        "title": "学习周易的意义",
+        "goal": "能描述周易的基本构成，能说明学习周易的意义。",
+        "dependsOn": [
+          "slot0"
+        ],
+        "requiredCoverage": [
+          "能说明学习周易的意义",
+          "能描述周易的基本构成，能说明学习周易的意义。"
+        ],
+        "requiredSections": [
+          "基本概念"
+        ]
+      }
+    ],
+    "requiredCoverage": [
+      "建立对周易的整体印象，了解其结构与历史背景",
+      "能描述周易的基本构成",
+      "能说明学习周易的意义",
+      "能描述周易的基本构成，能说明学习周易的意义。"
+    ]
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "89a146f81b67f28797c5fd2c3e753c6e2125c4e6a043fa73aecb6031bb891624",
+  "outputHash": "a647e68c6d1f3ac9ee4601c91d1cd539a837a96ccb8e1a8a1844d9868198d3b5",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": {
+    "ok": false,
+    "errorCode": "QUALITY_GATE_FAILED",
+    "issues": [
+      "unallocated section: 卦象识别",
+      "unallocated section: 简单解读"
+    ]
+  }
+}

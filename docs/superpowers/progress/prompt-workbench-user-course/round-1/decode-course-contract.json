@@ -1,0 +1,205 @@
+{
+  "flowId": "flow-624c3d78-5fe3-4018-bb43-e5f150a688ac",
+  "stepId": "flow-624c3d78-5fe3-4018-bb43-e5f150a688ac-step-001",
+  "record": {
+    "stepId": "flow-624c3d78-5fe3-4018-bb43-e5f150a688ac-step-001",
+    "templateStepId": "decode:course-contract",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:course-contract",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-10T22:45:53.757Z",
+    "finishedAt": "2026-10-10T22:45:53.775Z",
+    "durationMilliseconds": 18,
+    "callStarted": null,
+    "inputHash": "46b2da1af40bb7bf7e3bb05787867cd817a2b373e9838e4321c4bc1154c48373",
+    "outputHash": "54648fb12e87a06f4e3d9b4a6ece7f110f1e139f8a632baae28e5418fd90814d",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\n  \"intent\": {\n    \"subject\": \"清晰工作汇报制作技能\",\n    \"inferredGoals\": [\n      \"掌握汇报基本结构\",\n      \"学会提炼核心信息\",\n      \"提升逻辑表达能力\",\n      \"优化视觉呈现\"\n    ],\n    \"inferredLearnerBoundary\": [\n      \"不涉及高级演讲技巧\",\n      \"不涉及跨文化沟通\",\n      \"不涉及特定行业深度内容\"\n    ],\n    \"inferredDomainMode\": \"skill-training\"\n  },\n  \"contract\": {\n    \"courseMode\": \"skill-training\",\n    \"learnerLevel\": \"beginner\",\n    \"competencyGoal\": \"能够独立制作结构清晰、重点突出的工作汇报\",\n    \"competencyVerbs\": [\n      \"制作\",\n      \"组织\",\n      \"表达\",\n      \"呈现\"\n    ],\n    \"progression\": [\n      {\n        \"stage\": \"基础认知\",\n        \"purpose\": \"理解汇报核心要素与常见误区\",\n        \"expectedEvidence\": [\n          \"能识别汇报结构\",\n          \"能列举汇报要素\"\n        ]\n      },\n      {\n        \"stage\": \"结构搭建\",\n        \"purpose\": \"学习搭建逻辑框架\",\n        \"expectedEvidence\": [\n          \"能列出汇报大纲\",\n          \"能划分内容层级\"\n        ]\n      },\n      {\n        \"stage\": \"内容填充\",\n        \"purpose\": \"学会提炼和组织信息\",\n        \"expectedEvidence\": [\n          \"能撰写汇报初稿\",\n          \"能突出重点数据\"\n        ]\n      },\n      {\n        \"stage\": \"视觉优化\",\n        \"purpose\": \"提升视觉呈现效果\",\n        \"expectedEvidence\": [\n          \"能设计简洁幻灯片\",\n          \"能优化图文排版\"\n        ]\n      },\n      {\n        \"stage\": \"实战演练\",\n        \"purpose\": \"综合应用与反馈迭代\",\n        \"expectedEvidence\": [\n          \"能完成完整汇报\",\n          \"能根据反馈修改\"\n        ]\n      }\n    ],\n    \"learningUnit\": {\n      \"label\": \"工作汇报设计\",\n      \"rationale\": \"以汇报制作为核心单元，覆盖结构、内容、视觉三维度\",\n      \"expectedScope\": \"涵盖结构搭建、信息提炼、视觉设计全流程\"\n    },\n    \"assessment\": {\n      \"purpose\": \"检验汇报制作能力与学习效果\",\n      \"formats\": [\n        \"single-choice\",\n        \"multiple-choice\",\n        \"short-answer\",\n        \"self-check\"\n      ],\n      \"relationshipPattern\": \"形成性评估\",\n      \"feedbackMode\": \"即时反馈\"\n    },\n    \"contentPolicy\": {\n      \"requiredSections\": [\n        \"汇报结构\",\n        \"核心要素\",\n        \"案例分析\"\n      ],\n      \"optionalSections\": [\n        \"高级技巧\",\n        \"工具推荐\"\n      ],\n      \"excludedSections\": [\n        \"无关内容\"\n      ],\n      \"loadRules\": [\n        {\n          \"metric\": \"内容长度\",\n          \"target\": \"适中\",\n          \"maximum\": 5000,\n          \"unit\": \"字\"\n        }\n      ]\n    },\n    \"interactionPolicy\": {\n      \"pacing\": \"循序渐进\",\n      \"attemptBeforeFeedback\": true,\n      \"progressionRule\": \"完成前一阶段后解锁下一阶段\"\n    },\n    \"masteryPolicy\": {\n      \"completionEvidence\": [\n        \"完成所有练习\"\n      ],\n      \"masteryEvidence\": [\n        \"能独立制作合格汇报\"\n      ],\n      \"reviewTrigger\": \"评估未通过\",\n      \"promotionRule\": \"掌握证据达标后晋升\"\n    },\n    \"grounding\": {\n      \"userSources\": [\n        \"用户输入\"\n      ],\n      \"authorityBoundary\": \"职场通用技能\",\n      \"freshnessRequirement\": \"无特殊要求\"\n    }\n  },\n  \"assumptions\": [\n    {\n      \"key\": \"learnerBackground\",\n      \"value\": \"职场新人，无汇报经验\",\n      \"source\": \"ai-inferred\",\n      \"confidence\": \"medium\",\n      \"userCorrectionImpact\": \"syllabus-wide\"\n    },\n    {\n      \"key\": \"reportFormat\",\n      \"value\": \"主要指书面或口头汇报\",\n      \"source\": \"ai-inferred\",\n      \"confidence\": \"low\",\n      \"userCorrectionImpact\": \"local\"\n    }\n  ],\n  \"evidence\": [\n    {\n      \"rulePath\": \"competencyGoal\",\n      \"source\": \"ai-inferred\",\n      \"note\": \"基于常见职场技能课程推导\"\n    },\n    {\n      \"rulePath\": \"contentPolicy\",\n      \"source\": \"ai-inferred\",\n      \"note\": \"参考标准汇报课程结构\"\n    }\n  ],\n  \"unresolved\": [\n    {\n      \"key\": \"reportFormat\",\n      \"reason\": \"未指定汇报形式\",\n      \"severity\": \"needs-confirmation\"\n    },\n    {\n      \"key\": \"industryContext\",\n      \"reason\": \"未明确行业或场景\",\n      \"severity\": \"needs-confirmation\"\n    }\n  ]\n}"
+  },
+  "output": {
+    "intent": {
+      "subject": "清晰工作汇报制作技能",
+      "inferredGoals": [
+        "掌握汇报基本结构",
+        "学会提炼核心信息",
+        "提升逻辑表达能力",
+        "优化视觉呈现"
+      ],
+      "inferredLearnerBoundary": [
+        "不涉及高级演讲技巧",
+        "不涉及跨文化沟通",
+        "不涉及特定行业深度内容"
+      ],
+      "inferredDomainMode": "skill-training"
+    },
+    "contract": {
+      "courseMode": "skill-training",
+      "learnerLevel": "beginner",
+      "competencyGoal": "能够独立制作结构清晰、重点突出的工作汇报",
+      "competencyVerbs": [
+        "制作",
+        "组织",
+        "表达",
+        "呈现"
+      ],
+      "progression": [
+        {
+          "stage": "基础认知",
+          "purpose": "理解汇报核心要素与常见误区",
+          "expectedEvidence": [
+            "能识别汇报结构",
+            "能列举汇报要素"
+          ]
+        },
+        {
+          "stage": "结构搭建",
+          "purpose": "学习搭建逻辑框架",
+          "expectedEvidence": [
+            "能列出汇报大纲",
+            "能划分内容层级"
+          ]
+        },
+        {
+          "stage": "内容填充",
+          "purpose": "学会提炼和组织信息",
+          "expectedEvidence": [
+            "能撰写汇报初稿",
+            "能突出重点数据"
+          ]
+        },
+        {
+          "stage": "视觉优化",
+          "purpose": "提升视觉呈现效果",
+          "expectedEvidence": [
+            "能设计简洁幻灯片",
+            "能优化图文排版"
+          ]
+        },
+        {
+          "stage": "实战演练",
+          "purpose": "综合应用与反馈迭代",
+          "expectedEvidence": [
+            "能完成完整汇报",
+            "能根据反馈修改"
+          ]
+        }
+      ],
+      "learningUnit": {
+        "label": "工作汇报设计",
+        "rationale": "以汇报制作为核心单元，覆盖结构、内容、视觉三维度",
+        "expectedScope": "涵盖结构搭建、信息提炼、视觉设计全流程"
+      },
+      "assessment": {
+        "purpose": "检验汇报制作能力与学习效果",
+        "formats": [
+          "single-choice",
+          "multiple-choice",
+          "short-answer",
+          "self-check"
+        ],
+        "relationshipPattern": "形成性评估",
+        "feedbackMode": "即时反馈"
+      },
+      "contentPolicy": {
+        "requiredSections": [
+          "汇报结构",
+          "核心要素",
+          "案例分析"
+        ],
+        "optionalSections": [
+          "高级技巧",
+          "工具推荐"
+        ],
+        "excludedSections": [
+          "无关内容"
+        ],
+        "loadRules": [
+          {
+            "metric": "内容长度",
+            "target": "适中",
+            "maximum": 5000,
+            "unit": "字"
+          }
+        ]
+      },
+      "interactionPolicy": {
+        "pacing": "循序渐进",
+        "attemptBeforeFeedback": true,
+        "progressionRule": "完成前一阶段后解锁下一阶段"
+      },
+      "masteryPolicy": {
+        "completionEvidence": [
+          "完成所有练习"
+        ],
+        "masteryEvidence": [
+          "能独立制作合格汇报"
+        ],
+        "reviewTrigger": "评估未通过",
+        "promotionRule": "掌握证据达标后晋升"
+      },
+      "grounding": {
+        "userSources": [
+          "用户输入"
+        ],
+        "authorityBoundary": "职场通用技能",
+        "freshnessRequirement": "无特殊要求"
+      }
+    },
+    "assumptions": [
+      {
+        "key": "learnerBackground",
+        "value": "职场新人，无汇报经验",
+        "source": "ai-inferred",
+        "confidence": "medium",
+        "userCorrectionImpact": "syllabus-wide"
+      },
+      {
+        "key": "reportFormat",
+        "value": "主要指书面或口头汇报",
+        "source": "ai-inferred",
+        "confidence": "low",
+        "userCorrectionImpact": "local"
+      }
+    ],
+    "evidence": [
+      {
+        "rulePath": "competencyGoal",
+        "source": "ai-inferred",
+        "note": "基于常见职场技能课程推导"
+      },
+      {
+        "rulePath": "contentPolicy",
+        "source": "ai-inferred",
+        "note": "参考标准汇报课程结构"
+      }
+    ],
+    "unresolved": [
+      {
+        "key": "reportFormat",
+        "reason": "未指定汇报形式",
+        "severity": "needs-confirmation"
+      },
+      {
+        "key": "industryContext",
+        "reason": "未明确行业或场景",
+        "severity": "needs-confirmation"
+      }
+    ]
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "46b2da1af40bb7bf7e3bb05787867cd817a2b373e9838e4321c4bc1154c48373",
+  "outputHash": "54648fb12e87a06f4e3d9b4a6ece7f110f1e139f8a632baae28e5418fd90814d",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

@@ -1,0 +1,429 @@
+{
+  "flowId": "flow-b532187b-0949-409e-ad0c-64bcf3ab07f6",
+  "stepId": "flow-b532187b-0949-409e-ad0c-64bcf3ab07f6-step-018",
+  "record": {
+    "stepId": "flow-b532187b-0949-409e-ad0c-64bcf3ab07f6-step-018",
+    "templateStepId": "decode:activity-editor",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:activity-editor",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T07:15:49.183Z",
+    "finishedAt": "2026-10-11T07:15:49.187Z",
+    "durationMilliseconds": 4,
+    "callStarted": null,
+    "inputHash": "31211509a0a412fb72fa052a9ec8ccf4f384e1a149656c08fa0c803beba2ddb8",
+    "outputHash": "9eea43bb62953b53d0898204e7acbf117b556eba91fedc6b3096252a0a463b15",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "```json\n{\n  \"activity\": {\n    \"id\": \"slot-0\",\n    \"title\": \"阴阳爻的含义\",\n    \"kind\": \"lesson\",\n    \"purpose\": \"建立对阴阳、八卦、爻象等《周易》基本语言的认知，能够识别并解释阴阳爻的含义\",\n    \"contentBlocks\": [\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot-0-intro-heading\",\n        \"level\": 1,\n        \"text\": \"引入\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot-0-intro-prose\",\n        \"paragraphs\": [\n          \"小明最近开始自学《周易》。有一天，他读到“乾，阳物也；坤，阴物也”这句话，不太明白“阳物”和“阴物”指的是什么。他翻开书中的卦象，发现这些卦象都是由一条条横线组成的。他仔细观察，发现有的横线是连续不断的，有的横线中间却有一个空隙。小明心想：这两种横线是不是就对应着“阴”和“阳”呢？它们又分别代表什么含义？今天，我们就来帮小明一起解决这个问题。\"\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot-0-explain-heading\",\n        \"level\": 1,\n        \"text\": \"讲解\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot-0-explain-prose\",\n        \"paragraphs\": [\n          \"《周易》中最基础的符号叫做“爻”（音yáo），每一个爻就是一条横线。这些横线看似简单，却有两种不同的形态，分别代表“阴”和“阳”的概念。\",\n          \"《周易·说卦传》中说：“立天之道，曰阴与阳。”这句话指出，宇宙间的基本规律都可以归结为阴和阳两种力量。在卦象中，这两种力量就用两种不同的爻来表示。\"\n        ]\n      },\n      {\n        \"type\": \"table\",\n        \"blockId\": \"slot-0-explain-table\",\n        \"headers\": [\n          \"爻类型\",\n          \"符号\",\n          \"字形特征\",\n          \"象征意义\",\n          \"在卦象中的作用\"\n        ],\n        \"rows\": [\n          [\n            \"阳爻\",\n            \"——\",\n            \"连续不断的横线\",\n            \"阳、刚健、主动、明亮等\",\n            \"构成卦象的基本单位之一\"\n          ],\n          [\n            \"阴爻\",\n            \"- -\",\n            \"中间有间隙的横线\",\n            \"阴、柔顺、被动、暗淡等\",\n            \"构成卦象的基本单位之一\"\n          ]\n        ]\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot-0-explain-prose2\",\n        \"paragraphs\": [\n          \"这两种爻是构成八卦和六十四卦的基石。没有它们，就没有丰富的卦象变化。\"\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot-0-demo-heading\",\n        \"level\": 1,\n        \"text\": \"示范\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot-0-demo-prose\",\n        \"paragraphs\": [\n          \"假设小明看到了一个由三条爻组成的卦象（从下往上读）：——、- -、——。我们来一步步识别每一条爻的类型。\"\n        ]\n      },\n      {\n        \"type\": \"list\",\n        \"blockId\": \"slot-0-demo-list\",\n        \"ordered\": true,\n        \"items\": [\n          \"第一步：看最下面的一条横线，它是连续的，所以是阳爻。\",\n          \"第二步：看中间的一条横线，它中间有断开，所以是阴爻。\",\n          \"第三步：看最上面的一条横线，它也是连续的，所以是阳爻。\",\n          \"因此，这个卦象从下往上的爻序列是：阳、阴、阳。\"\n        ]\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot-0-experiment-prose\",\n        \"paragraphs\": [\n          \"现在，我们做一个小实验。我们只改变这个卦象中的一条爻，看看会发生什么变化。\",\n          \"实验步骤：\",\n          \"原卦象：从下往上为 阳（——）、阴（- -）、阳（——）。\",\n          \"操作：将第二条阴爻改为阳爻，即把中间的断开横线换成连续横线。\",\n          \"新卦象：从下往上变为 阳（——）、阳（——）、阳（——）。\",\n          \"观察变化：\",\n          \"原来卦象中既有阳爻也有阴爻，现在三条全部变成了阳爻。卦象的构成发生了改变，这意味着卦象的整体含义也会有所不同（注意：我们这里只观察符号本身的变化，不推测其吉凶寓意）。\",\n          \"对照与不变项：\",\n          \"改变的是：其中一条爻的类型（由阴变阳）。\",\n          \"不变的是：爻的数量（仍然是三条）和排列顺序（仍然从下往上读）。\",\n          \"这个实验告诉我们：每一条爻都可以独立变化，而一条爻的变化就可能影响整个卦象的构成。\",\n          \"边界说明：这个实验仅仅展示了符号层面的变化。在实际应用中，卦象的含义远比符号本身复杂，我们不能仅凭一条爻的改变就断定事情的走向。\"\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot-0-practice-heading\",\n        \"level\": 1,\n        \"text\": \"练习\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot-0-practice-prose\",\n        \"paragraphs\": [\n          \"请根据所学内容完成以下题目。\"\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot-0-summary-heading\",\n        \"level\": 1,\n        \"text\": \"小结\"\n      },\n      {\n        \"type\": \"summary\",\n        \"blockId\": \"slot-0-summary-block\",\n        \"points\": [\n          \"阳爻用连续横线“——”表示，象征阳、刚健等含义。\",\n          \"阴爻用断开横线“- -”表示，象征阴、柔顺等含义。\",\n          \"每条爻独立存在，组合构成卦象，改变任一爻都会影响整体构成。\",\n          \"注意：这些符号是古代哲学概念，用于理解自然与人事的变化规律，不应用于现实中的吉凶预测或重大决策。\"\n        ]\n      }\n    ],\n    \"questionBindings\": [\n      {\n        \"bindingId\": \"slot-0-bind-1\",\n        \"questionId\": \"slot-0-q1\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 0\n      },\n      {\n        \"bindingId\": \"slot-0-bind-2\",\n        \"questionId\": \"slot-0-q2\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 1\n      },\n      {\n        \"bindingId\": \"slot-0-bind-3\",\n        \"questionId\": \"slot-0-q3\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 2\n      },\n      {\n        \"bindingId\": \"slot-0-bind-4\",\n        \"questionId\": \"slot-0-q4\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 3\n      },\n      {\n        \"bindingId\": \"slot-0-bind-5\",\n        \"questionId\": \"slot-0-q5\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 4\n      },\n      {\n        \"bindingId\": \"slot-0-bind-6\",\n        \"questionId\": \"slot-0-q6\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 5\n      }\n    ],\n    \"completionRule\": {\n      \"type\": \"required-questions-correct\"\n    }\n  },\n  \"questions\": [\n    {\n      \"id\": \"slot-0-q1\",\n      \"prompt\": \"以下哪个符号表示阳爻？\",\n      \"type\": \"single-choice\",\n      \"choices\": [\n        {\n          \"id\": \"slot-0-q1-a\",\n          \"text\": \"一条连续的横线（——）\"\n        },\n        {\n          \"id\": \"slot-0-q1-b\",\n          \"text\": \"一条中间断开的横线（- -）\"\n        },\n        {\n          \"id\": \"slot-0-q1-c\",\n          \"text\": \"一条波浪线\"\n        }\n      ],\n      \"correctChoiceId\": \"slot-0-q1-a\",\n      \"feedback\": {\n        \"correct\": \"正确，阳爻的特征是横线连续不断。\",\n        \"incorrect\": \"请再仔细观察阳爻的形状，它是一条没有间隙的横线。\"\n      },\n      \"knowledgePointIds\": [\n        \"kp-0-1\"\n      ],\n      \"reviewable\": true\n    },\n    {\n      \"id\": \"slot-0-q2\",\n      \"prompt\": \"以下哪个符号表示阴爻？\",\n      \"type\": \"single-choice\",\n      \"choices\": [\n        {\n          \"id\": \"slot-0-q2-a\",\n          \"text\": \"一条连续的横线（——）\"\n        },\n        {\n          \"id\": \"slot-0-q2-b\",\n          \"text\": \"一条中间断开的横线（- -）\"\n        },\n        {\n          \"id\": \"slot-0-q2-c\",\n          \"text\": \"一个圆圈\"\n        }\n      ],\n      \"correctChoiceId\": \"slot-0-q2-b\",\n      \"feedback\": {\n        \"correct\": \"正确，阴爻的特征是横线中间有间隙。\",\n        \"incorrect\": \"阴爻的关键在于横线中间是断开的，请注意区分。\"\n      },\n      \"knowledgePointIds\": [\n        \"kp-0-2\"\n      ],\n      \"reviewable\": true\n    },\n    {\n      \"id\": \"slot-0-q3\",\n      \"prompt\": \"关于阳爻，以下哪些说法是正确的？（可多选）\",\n      \"type\": \"multiple-choice\",\n      \"choices\": [\n        {\n          \"id\": \"slot-0-q3-a\",\n          \"text\": \"阳爻用连续不断的横线表示\"\n        },\n        {\n          \"id\": \"slot-0-q3-b\",\n          \"text\": \"阳爻象征阳、刚健、主动等含义\"\n        },\n        {\n          \"id\": \"slot-0-q3-c\",\n          \"text\": \"阳爻总是代表吉利\"\n        },\n        {\n          \"id\": \"slot-0-q3-d\",\n          \"text\": \"阳爻是构成卦象的基本单位之一\"\n        }\n      ],\n      \"correctChoiceIds\": [\n        \"slot-0-q3-a\",\n        \"slot-0-q3-b\",\n        \"slot-0-q3-d\"\n      ],\n      \"feedback\": {\n        \"correct\": \"正确，阳爻的符号是连续横线，象征阳刚，且是卦象的基本单位。但要注意，阳爻并不总是代表吉利，吉凶取决于卦象的整体组合。\",\n        \"incorrect\": \"请回顾阳爻的符号和象征意义，避免对吉凶做出绝对化判断。\"\n      },\n      \"knowledgePointIds\": [\n        \"kp-0-1\",\n        \"kp-0-3\"\n      ],\n      \"reviewable\": true\n    },\n    {\n      \"id\": \"slot-0-q4\",\n      \"prompt\": \"观察以下卦象（从下往上读）：- -、——、- -。请问这个卦象从下往上的爻类型序列是什么？\",\n      \"type\": \"single-choice\",\n      \"choices\": [\n        {\n          \"id\": \"slot-0-q4-a\",\n          \"text\": \"阴、阳、阴\"\n        },\n        {\n          \"id\": \"slot-0-q4-b\",\n          \"text\": \"阳、阴、阳\"\n        },\n        {\n          \"id\": \"slot-0-q4-c\",\n          \"text\": \"阴、阴、阳\"\n        },\n        {\n          \"id\": \"slot-0-q4-d\",\n          \"text\": \"阳、阳、阴\"\n        }\n      ],\n      \"correctChoiceId\": \"slot-0-q4-a\",\n      \"feedback\": {\n        \"correct\": \"正确，从下往上依次是阴爻、阳爻、阴爻。\",\n        \"incorrect\": \"请从下往上依次检查每条横线：连续的是阳爻，断开的是阴爻。\"\n      },\n      \"knowledgePointIds\": [\n        \"kp-0-1\",\n        \"kp-0-2\"\n      ],\n      \"reviewable\": true\n    },\n    {\n      \"id\": \"slot-0-q5\",\n      \"prompt\": \"关于阴阳爻，以下哪些说法是正确的？（可多选）\",\n      \"type\": \"multiple-choice\",\n      \"choices\": [\n        {\n          \"id\": \"slot-0-q5-a\",\n          \"text\": \"阴阳爻是构成八卦和六十四卦的基本单位\"\n        },\n        {\n          \"id\": \"slot-0-q5-b\",\n          \"text\": \"阴阳爻的符号区别在于横线是否连续\"\n        },\n        {\n          \"id\": \"slot-0-q5-c\",\n          \"text\": \"阴爻和阳爻可以互相转换，但需要通过特定仪式\"\n        },\n        {\n          \"id\": \"slot-0-q5-d\",\n          \"text\": \"阴阳爻分别象征阴和阳的属性\"\n        }\n      ],\n      \"correctChoiceIds\": [\n        \"slot-0-q5-a\",\n        \"slot-0-q5-b\",\n        \"slot-0-q5-d\"\n      ],\n      \"feedback\": {\n        \"correct\": \"正确，阴阳爻是基础单位，符号区别明显，各自有象征意义。\",\n        \"incorrect\": \"请回顾阴阳爻的基本特征，注意我们还没有学习任何关于转换的仪式。\"\n      },\n      \"knowledgePointIds\": [\n        \"kp-0-1\",\n        \"kp-0-2\",\n        \"kp-0-3\",\n        \"kp-0-4\"\n      ],\n      \"reviewable\": true\n    },\n    {\n      \"id\": \"slot-0-q6\",\n      \"prompt\": \"小明看到一个卦象，他描述说：“第一条（最下面）是阴爻，第二条是阳爻，第三条是阴爻。”请问这个卦象的符号表示是以下哪一个？\",\n      \"type\": \"single-choice\",\n      \"choices\": [\n        {\n          \"id\": \"slot-0-q6-a\",\n          \"text\": \"——、- -、——\"\n        },\n        {\n          \"id\": \"slot-0-q6-b\",\n          \"text\": \"- -、——、- -\"\n        },\n        {\n          \"id\": \"slot-0-q6-c\",\n          \"text\": \"——、——、- -\"\n        },\n        {\n          \"id\": \"slot-0-q6-d\",\n          \"text\": \"- -、- -、——\"\n        }\n      ],\n      \"correctChoiceId\": \"slot-0-q6-b\",\n      \"feedback\": {\n        \"correct\": \"正确，阴爻用断开横线表示，阳爻用连续横线表示，按顺序排列即可。\",\n        \"incorrect\": \"请根据描述，将每种爻对应的符号按从下往上的顺序写出来，再与选项对比。\"\n      },\n      \"knowledgePointIds\": [\n        \"kp-0-1\",\n        \"kp-0-2\"\n      ],\n      \"reviewable\": true\n    }\n  ],\n  \"coveredGoals\": [\n    \"建立对阴阳、八卦、爻象等《周易》基本语言的认知\",\n    \"能够识别并解释阴阳爻的含义\"\n  ],\n  \"teachingSummary\": \"本节课通过小明自学《周易》遇到的具体问题引入阴阳爻的概念，讲解了阳爻和阴爻的符号特征与象征意义，并用表格对比了两者的多个属性。示范环节给出了一个具体的三爻卦象，逐步识别每条爻的类型，并设计了一个小实验：仅改变其中一条阴爻为阳爻，观察卦象构成的变化，同时明确了改变项与不变项，以及观察的边界（仅关注符号变化，不推测吉凶）。练习部分包含6道题目，分别检验符号识别、含义理解、序列辨析和情境应用，题目使用了未在示范中出现的新符号组合，确保学习者能独立应用规则。小结回顾了阴阳爻的基本特征及其在卦象中的作用，并强调这些符号属于古代哲学概念，不用于现实预测或重大决策。\"\n}\n```"
+  },
+  "output": {
+    "activity": {
+      "id": "slot-0",
+      "title": "阴阳爻的含义",
+      "kind": "lesson",
+      "purpose": "建立对阴阳、八卦、爻象等《周易》基本语言的认知，能够识别并解释阴阳爻的含义",
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "blockId": "slot-0-intro-heading",
+          "level": 1,
+          "text": "引入"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-intro-prose",
+          "paragraphs": [
+            "小明最近开始自学《周易》。有一天，他读到“乾，阳物也；坤，阴物也”这句话，不太明白“阳物”和“阴物”指的是什么。他翻开书中的卦象，发现这些卦象都是由一条条横线组成的。他仔细观察，发现有的横线是连续不断的，有的横线中间却有一个空隙。小明心想：这两种横线是不是就对应着“阴”和“阳”呢？它们又分别代表什么含义？今天，我们就来帮小明一起解决这个问题。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-0-explain-heading",
+          "level": 1,
+          "text": "讲解"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-explain-prose",
+          "paragraphs": [
+            "《周易》中最基础的符号叫做“爻”（音yáo），每一个爻就是一条横线。这些横线看似简单，却有两种不同的形态，分别代表“阴”和“阳”的概念。",
+            "《周易·说卦传》中说：“立天之道，曰阴与阳。”这句话指出，宇宙间的基本规律都可以归结为阴和阳两种力量。在卦象中，这两种力量就用两种不同的爻来表示。"
+          ]
+        },
+        {
+          "type": "table",
+          "blockId": "slot-0-explain-table",
+          "headers": [
+            "爻类型",
+            "符号",
+            "字形特征",
+            "象征意义",
+            "在卦象中的作用"
+          ],
+          "rows": [
+            [
+              "阳爻",
+              "——",
+              "连续不断的横线",
+              "阳、刚健、主动、明亮等",
+              "构成卦象的基本单位之一"
+            ],
+            [
+              "阴爻",
+              "- -",
+              "中间有间隙的横线",
+              "阴、柔顺、被动、暗淡等",
+              "构成卦象的基本单位之一"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-explain-prose2",
+          "paragraphs": [
+            "这两种爻是构成八卦和六十四卦的基石。没有它们，就没有丰富的卦象变化。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-0-demo-heading",
+          "level": 1,
+          "text": "示范"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-demo-prose",
+          "paragraphs": [
+            "假设小明看到了一个由三条爻组成的卦象（从下往上读）：——、- -、——。我们来一步步识别每一条爻的类型。"
+          ]
+        },
+        {
+          "type": "list",
+          "blockId": "slot-0-demo-list",
+          "ordered": true,
+          "items": [
+            "第一步：看最下面的一条横线，它是连续的，所以是阳爻。",
+            "第二步：看中间的一条横线，它中间有断开，所以是阴爻。",
+            "第三步：看最上面的一条横线，它也是连续的，所以是阳爻。",
+            "因此，这个卦象从下往上的爻序列是：阳、阴、阳。"
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-experiment-prose",
+          "paragraphs": [
+            "现在，我们做一个小实验。我们只改变这个卦象中的一条爻，看看会发生什么变化。",
+            "实验步骤：",
+            "原卦象：从下往上为 阳（——）、阴（- -）、阳（——）。",
+            "操作：将第二条阴爻改为阳爻，即把中间的断开横线换成连续横线。",
+            "新卦象：从下往上变为 阳（——）、阳（——）、阳（——）。",
+            "观察变化：",
+            "原来卦象中既有阳爻也有阴爻，现在三条全部变成了阳爻。卦象的构成发生了改变，这意味着卦象的整体含义也会有所不同（注意：我们这里只观察符号本身的变化，不推测其吉凶寓意）。",
+            "对照与不变项：",
+            "改变的是：其中一条爻的类型（由阴变阳）。",
+            "不变的是：爻的数量（仍然是三条）和排列顺序（仍然从下往上读）。",
+            "这个实验告诉我们：每一条爻都可以独立变化，而一条爻的变化就可能影响整个卦象的构成。",
+            "边界说明：这个实验仅仅展示了符号层面的变化。在实际应用中，卦象的含义远比符号本身复杂，我们不能仅凭一条爻的改变就断定事情的走向。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-0-practice-heading",
+          "level": 1,
+          "text": "练习"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-practice-prose",
+          "paragraphs": [
+            "请根据所学内容完成以下题目。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-0-summary-heading",
+          "level": 1,
+          "text": "小结"
+        },
+        {
+          "type": "summary",
+          "blockId": "slot-0-summary-block",
+          "points": [
+            "阳爻用连续横线“——”表示，象征阳、刚健等含义。",
+            "阴爻用断开横线“- -”表示，象征阴、柔顺等含义。",
+            "每条爻独立存在，组合构成卦象，改变任一爻都会影响整体构成。",
+            "注意：这些符号是古代哲学概念，用于理解自然与人事的变化规律，不应用于现实中的吉凶预测或重大决策。"
+          ]
+        }
+      ],
+      "questionBindings": [
+        {
+          "bindingId": "slot-0-bind-1",
+          "questionId": "slot-0-q1",
+          "placement": "activity-end",
+          "required": true,
+          "order": 0
+        },
+        {
+          "bindingId": "slot-0-bind-2",
+          "questionId": "slot-0-q2",
+          "placement": "activity-end",
+          "required": true,
+          "order": 1
+        },
+        {
+          "bindingId": "slot-0-bind-3",
+          "questionId": "slot-0-q3",
+          "placement": "activity-end",
+          "required": true,
+          "order": 2
+        },
+        {
+          "bindingId": "slot-0-bind-4",
+          "questionId": "slot-0-q4",
+          "placement": "activity-end",
+          "required": true,
+          "order": 3
+        },
+        {
+          "bindingId": "slot-0-bind-5",
+          "questionId": "slot-0-q5",
+          "placement": "activity-end",
+          "required": true,
+          "order": 4
+        },
+        {
+          "bindingId": "slot-0-bind-6",
+          "questionId": "slot-0-q6",
+          "placement": "activity-end",
+          "required": true,
+          "order": 5
+        }
+      ],
+      "completionRule": {
+        "type": "required-questions-correct"
+      }
+    },
+    "questions": [
+      {
+        "id": "slot-0-q1",
+        "prompt": "以下哪个符号表示阳爻？",
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "slot-0-q1-a",
+            "text": "一条连续的横线（——）"
+          },
+          {
+            "id": "slot-0-q1-b",
+            "text": "一条中间断开的横线（- -）"
+          },
+          {
+            "id": "slot-0-q1-c",
+            "text": "一条波浪线"
+          }
+        ],
+        "correctChoiceId": "slot-0-q1-a",
+        "feedback": {
+          "correct": "正确，阳爻的特征是横线连续不断。",
+          "incorrect": "请再仔细观察阳爻的形状，它是一条没有间隙的横线。"
+        },
+        "knowledgePointIds": [
+          "kp-0-1"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot-0-q2",
+        "prompt": "以下哪个符号表示阴爻？",
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "slot-0-q2-a",
+            "text": "一条连续的横线（——）"
+          },
+          {
+            "id": "slot-0-q2-b",
+            "text": "一条中间断开的横线（- -）"
+          },
+          {
+            "id": "slot-0-q2-c",
+            "text": "一个圆圈"
+          }
+        ],
+        "correctChoiceId": "slot-0-q2-b",
+        "feedback": {
+          "correct": "正确，阴爻的特征是横线中间有间隙。",
+          "incorrect": "阴爻的关键在于横线中间是断开的，请注意区分。"
+        },
+        "knowledgePointIds": [
+          "kp-0-2"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot-0-q3",
+        "prompt": "关于阳爻，以下哪些说法是正确的？（可多选）",
+        "type": "multiple-choice",
+        "choices": [
+          {
+            "id": "slot-0-q3-a",
+            "text": "阳爻用连续不断的横线表示"
+          },
+          {
+            "id": "slot-0-q3-b",
+            "text": "阳爻象征阳、刚健、主动等含义"
+          },
+          {
+            "id": "slot-0-q3-c",
+            "text": "阳爻总是代表吉利"
+          },
+          {
+            "id": "slot-0-q3-d",
+            "text": "阳爻是构成卦象的基本单位之一"
+          }
+        ],
+        "correctChoiceIds": [
+          "slot-0-q3-a",
+          "slot-0-q3-b",
+          "slot-0-q3-d"
+        ],
+        "feedback": {
+          "correct": "正确，阳爻的符号是连续横线，象征阳刚，且是卦象的基本单位。但要注意，阳爻并不总是代表吉利，吉凶取决于卦象的整体组合。",
+          "incorrect": "请回顾阳爻的符号和象征意义，避免对吉凶做出绝对化判断。"
+        },
+        "knowledgePointIds": [
+          "kp-0-1",
+          "kp-0-3"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot-0-q4",
+        "prompt": "观察以下卦象（从下往上读）：- -、——、- -。请问这个卦象从下往上的爻类型序列是什么？",
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "slot-0-q4-a",
+            "text": "阴、阳、阴"
+          },
+          {
+            "id": "slot-0-q4-b",
+            "text": "阳、阴、阳"
+          },
+          {
+            "id": "slot-0-q4-c",
+            "text": "阴、阴、阳"
+          },
+          {
+            "id": "slot-0-q4-d",
+            "text": "阳、阳、阴"
+          }
+        ],
+        "correctChoiceId": "slot-0-q4-a",
+        "feedback": {
+          "correct": "正确，从下往上依次是阴爻、阳爻、阴爻。",
+          "incorrect": "请从下往上依次检查每条横线：连续的是阳爻，断开的是阴爻。"
+        },
+        "knowledgePointIds": [
+          "kp-0-1",
+          "kp-0-2"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot-0-q5",
+        "prompt": "关于阴阳爻，以下哪些说法是正确的？（可多选）",
+        "type": "multiple-choice",
+        "choices": [
+          {
+            "id": "slot-0-q5-a",
+            "text": "阴阳爻是构成八卦和六十四卦的基本单位"
+          },
+          {
+            "id": "slot-0-q5-b",
+            "text": "阴阳爻的符号区别在于横线是否连续"
+          },
+          {
+            "id": "slot-0-q5-c",
+            "text": "阴爻和阳爻可以互相转换，但需要通过特定仪式"
+          },
+          {
+            "id": "slot-0-q5-d",
+            "text": "阴阳爻分别象征阴和阳的属性"
+          }
+        ],
+        "correctChoiceIds": [
+          "slot-0-q5-a",
+          "slot-0-q5-b",
+          "slot-0-q5-d"
+        ],
+        "feedback": {
+          "correct": "正确，阴阳爻是基础单位，符号区别明显，各自有象征意义。",
+          "incorrect": "请回顾阴阳爻的基本特征，注意我们还没有学习任何关于转换的仪式。"
+        },
+        "knowledgePointIds": [
+          "kp-0-1",
+          "kp-0-2",
+          "kp-0-3",
+          "kp-0-4"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot-0-q6",
+        "prompt": "小明看到一个卦象，他描述说：“第一条（最下面）是阴爻，第二条是阳爻，第三条是阴爻。”请问这个卦象的符号表示是以下哪一个？",
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "slot-0-q6-a",
+            "text": "——、- -、——"
+          },
+          {
+            "id": "slot-0-q6-b",
+            "text": "- -、——、- -"
+          },
+          {
+            "id": "slot-0-q6-c",
+            "text": "——、——、- -"
+          },
+          {
+            "id": "slot-0-q6-d",
+            "text": "- -、- -、——"
+          }
+        ],
+        "correctChoiceId": "slot-0-q6-b",
+        "feedback": {
+          "correct": "正确，阴爻用断开横线表示，阳爻用连续横线表示，按顺序排列即可。",
+          "incorrect": "请根据描述，将每种爻对应的符号按从下往上的顺序写出来，再与选项对比。"
+        },
+        "knowledgePointIds": [
+          "kp-0-1",
+          "kp-0-2"
+        ],
+        "reviewable": true
+      }
+    ],
+    "coveredGoals": [
+      "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+      "能够识别并解释阴阳爻的含义"
+    ],
+    "teachingSummary": "本节课通过小明自学《周易》遇到的具体问题引入阴阳爻的概念，讲解了阳爻和阴爻的符号特征与象征意义，并用表格对比了两者的多个属性。示范环节给出了一个具体的三爻卦象，逐步识别每条爻的类型，并设计了一个小实验：仅改变其中一条阴爻为阳爻，观察卦象构成的变化，同时明确了改变项与不变项，以及观察的边界（仅关注符号变化，不推测吉凶）。练习部分包含6道题目，分别检验符号识别、含义理解、序列辨析和情境应用，题目使用了未在示范中出现的新符号组合，确保学习者能独立应用规则。小结回顾了阴阳爻的基本特征及其在卦象中的作用，并强调这些符号属于古代哲学概念，不用于现实预测或重大决策。"
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "31211509a0a412fb72fa052a9ec8ccf4f384e1a149656c08fa0c803beba2ddb8",
+  "outputHash": "9eea43bb62953b53d0898204e7acbf117b556eba91fedc6b3096252a0a463b15",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

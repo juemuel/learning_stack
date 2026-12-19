@@ -1,0 +1,25 @@
+{
+  "realRequests": 6,
+  "model": "dots3-note-prev",
+  "branches": [
+    {
+      "name": "correct-first",
+      "courseId": "c861919d9a76e1a31",
+      "sessionId": "sess-29241d086cc34101",
+      "runId": "run-a637445b13134e94",
+      "url": "http://127.0.0.1:4426/learn/courses/c861919d9a76e1a31/versions/v2",
+      "status": "generated",
+      "planned": 2
+    },
+    {
+      "name": "wrong-then-correct",
+      "courseId": "c7c5b76a5291691f3",
+      "sessionId": "sess-f8ecd1b859444e35",
+      "runId": "run-71232f9e1cc04455",
+      "url": "http://127.0.0.1:4426/learn/courses/c7c5b76a5291691f3/versions/v2",
+      "status": "generated",
+      "planned": 2
+    }
+  ],
+  "updatedAt": "2026-10-08T12:27:57.716Z"
+}

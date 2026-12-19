@@ -1,0 +1,14 @@
+Captured verification output from actual run (not rerun for archive)
+Command: pnpm exec vitest run tests/adaptive/assessment-question-formats.test.ts
+Start at 03:17:43
+RUN v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+Test Files 1 failed (1)
+Tests 2 failed (2)
+Duration 434ms (transform 141ms, setup 0ms, import 243ms, tests 63ms, environment 0ms)
+Failure 1: resolves only known broad assessment containers, preserving explicit restrictions
+AssertionError: expected [] to deeply equal ['single-choice','multiple-choice','short-answer']
+tests/adaptive/assessment-question-formats.test.ts:9:62
+Failure 2: uses one resolved policy for request and gate without rewriting frozen context
+AssertionError: expected undefined to deeply equal ['single-choice','multiple-choice','short-answer']
+tests/adaptive/assessment-question-formats.test.ts:26:43
+Exit code: 1

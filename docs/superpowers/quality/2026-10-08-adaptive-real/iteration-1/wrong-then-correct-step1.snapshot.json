@@ -1,0 +1,210 @@
+{
+  "activitySnapshotId": "act-snap-1654845e30fc4648",
+  "identity": {
+    "courseId": "c7c5b76a5291691f3",
+    "syllabusRevisionId": "syl-56aa1055e0524e68",
+    "blueprintId": "v2",
+    "learnerId": "default"
+  },
+  "runId": "run-7ce91f79b3d94391",
+  "planId": "plan-7055c959408740ac",
+  "slotId": "slot-1-tvm",
+  "activity": {
+    "id": "slot-1-tvm",
+    "title": "Step 1：货币时间价值（TVM）",
+    "kind": "teaching",
+    "purpose": "理解货币时间价值的概念，掌握PV、FV、r、N的定义，能进行一期FV和PV的互逆计算，并理解利率与期数单位一致的原则。",
+    "contentBlocks": [
+      {
+        "type": "heading",
+        "blockId": "heading-concept",
+        "level": 1,
+        "text": "概念讲解"
+      },
+      {
+        "type": "prose",
+        "blockId": "prose-concept-1",
+        "paragraphs": [
+          "今天100元与一年后105元哪个更值钱？在年利率为5%的情况下，我们需要将未来金额折现到今天进行比较。",
+          "货币时间价值（TVM）涉及四个基本变量：现值（PV）、未来值（FV）、利率（r）和期数（N）。"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "table-params",
+        "headers": [
+          "符号",
+          "含义",
+          "数值",
+          "单位"
+        ],
+        "rows": [
+          [
+            "PV",
+            "现值",
+            "100",
+            "元"
+          ],
+          [
+            "FV",
+            "未来值",
+            "105",
+            "元"
+          ],
+          [
+            "r",
+            "年利率",
+            "5%",
+            ""
+          ],
+          [
+            "N",
+            "期数",
+            "1",
+            "年"
+          ]
+        ]
+      },
+      {
+        "type": "formula",
+        "blockId": "formula-fv",
+        "latex": "FV = PV \\times (1 + r)^N"
+      },
+      {
+        "type": "formula",
+        "blockId": "formula-pv",
+        "latex": "PV = \\frac{FV}{(1 + r)^N}"
+      },
+      {
+        "type": "prose",
+        "blockId": "prose-concept-2",
+        "paragraphs": [
+          "当N=1时，上述两式互逆：FV = PV × (1 + r)，PV = FV ÷ (1 + r)。",
+          "使用公式时必须确保利率与期数单位一致，例如年利率对应年期数。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "heading-example",
+        "level": 1,
+        "text": "示例"
+      },
+      {
+        "type": "prose",
+        "blockId": "prose-example-intro",
+        "paragraphs": [
+          "例：100元按年利率5%投资一年，求未来值FV。"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "table-steps",
+        "headers": [
+          "步骤",
+          "计算",
+          "结果"
+        ],
+        "rows": [
+          [
+            "1",
+            "确定现值 PV",
+            "100元"
+          ],
+          [
+            "2",
+            "确定年利率 r",
+            "5% = 0.05"
+          ],
+          [
+            "3",
+            "代入公式 FV = PV × (1 + r)",
+            "100 × 1.05"
+          ],
+          [
+            "4",
+            "计算 FV",
+            "105元"
+          ]
+        ]
+      },
+      {
+        "type": "prose",
+        "blockId": "prose-example-interpret",
+        "paragraphs": [
+          "100元一年后变为105元，多出的5元是按5%计算的利息。",
+          "若反过来，一年后的105元在5%年利率下的现值为100元，这就是折现的含义。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "heading-summary",
+        "level": 1,
+        "text": "小结"
+      },
+      {
+        "type": "summary",
+        "blockId": "summary-points",
+        "points": [
+          "货币时间价值的核心是把不同时间点的现金流换算到同一时点。",
+          "四个基本变量：现值PV、未来值FV、利率r、期数N。",
+          "一期FV与PV互逆：FV = PV × (1 + r)，PV = FV ÷ (1 + r)。",
+          "利率与期数单位必须一致。"
+        ]
+      }
+    ],
+    "questionBindings": [
+      {
+        "bindingId": "bind-1",
+        "questionId": "q1",
+        "placement": "activity-end",
+        "required": true,
+        "order": 0
+      }
+    ],
+    "completionRule": {
+      "type": "required-questions-correct"
+    }
+  },
+  "questions": [
+    {
+      "type": "short-answer",
+      "id": "q1",
+      "prompt": "计算：年利率5%，一年后的105元，现值是多少？",
+      "feedback": {
+        "correct": "正确！105元按5%折现一年，现值为100元。",
+        "incorrect": "请检查折现公式：PV = FV / (1 + r)。"
+      },
+      "knowledgePointIds": [
+        "tvm-pv"
+      ],
+      "reviewable": true,
+      "accepted": {
+        "normalize": "trim",
+        "values": [
+          "100",
+          "100元"
+        ]
+      },
+      "aiEnhanceFeedback": false
+    }
+  ],
+  "coveredGoals": [
+    "今天100元与一年后105元的同一时点比较",
+    "PV、FV、r、N定义",
+    "一期FV和PV互逆",
+    "利率与期数单位一致"
+  ],
+  "teachingSummary": "本活动通过100元与105元的比较引入货币时间价值，定义了PV、FV、r、N，给出参数表与互逆公式，并通过示例演示一期计算，强调利率与期数单位一致，最后总结要点。",
+  "provenance": {
+    "jobId": "adapt-job-a6aa1c6880b24d89",
+    "inputHash": "f8921475f35f33ee776e4c4e6c915260e9629a409f9119eec53e11844e8c23fc",
+    "strategy": "adaptive-injected-v1",
+    "generatedAt": "2026-10-08T11:35:08.008Z",
+    "validation": {
+      "gateVersion": "adaptive-activity-v1",
+      "structural": "passed",
+      "semantic": "not-run",
+      "checkedAt": "2026-10-08T11:35:08.008Z"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+
+ Test Files  2 passed (2)
+      Tests  46 passed (46)
+   Start at  04:56:35
+   Duration  2.07s (transform 151ms, setup 0ms, import 328ms, tests 1.50s, environment 0ms)
+

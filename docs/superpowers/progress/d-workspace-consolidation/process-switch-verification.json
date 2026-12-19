@@ -1,0 +1,13 @@
+{
+  "checkedOldProcessIds": [
+    47220,
+    59500
+  ],
+  "oldProcessesAbsent": true,
+  "newNodeProcessIds": [
+    55036,
+    56088
+  ],
+  "source": "D:/proj/learning_stack",
+  "verification": "Exact old PID absence verified by elevated CIM after successful D launch"
+}

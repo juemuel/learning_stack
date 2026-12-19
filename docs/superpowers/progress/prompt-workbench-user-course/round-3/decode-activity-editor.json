@@ -1,0 +1,260 @@
+{
+  "flowId": "flow-2ff18c4d-1e69-474a-bcf1-74599e9fe332",
+  "stepId": "flow-2ff18c4d-1e69-474a-bcf1-74599e9fe332-step-018",
+  "record": {
+    "stepId": "flow-2ff18c4d-1e69-474a-bcf1-74599e9fe332-step-018",
+    "templateStepId": "decode:activity-editor",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:activity-editor",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T00:07:47.908Z",
+    "finishedAt": "2026-10-11T00:07:47.918Z",
+    "durationMilliseconds": 10,
+    "callStarted": null,
+    "inputHash": "5372e052abfeee2656ed04780a9df614d1b7c9ca28d8829a84f8a4bc102bf1dc",
+    "outputHash": "20fb871c778c27b70c866c0bca71a6cd61f74f2fb5441cf769b1ee39a27b43ca",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "```json\n{\n  \"activity\": {\n    \"id\": \"slot0\",\n    \"title\": \"理解工作汇报的概念与作用\",\n    \"kind\": \"teaching\",\n    \"purpose\": \"建立对工作汇报的基本概念和作用的认识\",\n    \"contentBlocks\": [\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot0-intro-heading\",\n        \"level\": 2,\n        \"text\": \"问题引入\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot0-intro-prose\",\n        \"paragraphs\": [\n          \"小张是一名新入职的员工，他需要向经理汇报上周的工作情况。但他感到很困惑：什么是工作汇报？它有什么作用？我应该汇报什么？怎么汇报？\",\n          \"请你思考一下，你认为工作汇报是什么？它有什么作用？\"\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot0-concept-heading\",\n        \"level\": 2,\n        \"text\": \"概念讲解\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot0-concept-prose\",\n        \"paragraphs\": [\n          \"工作汇报是员工向上级或团队汇报工作进展、成果或问题的一种书面或口头形式。\",\n          \"它的主要作用包括：帮助上级了解工作情况、促进沟通、确保工作按计划进行、以及展示个人贡献。\",\n          \"接下来，我们了解工作汇报的常见类型和基本组成部分。\"\n        ]\n      },\n      {\n        \"type\": \"table\",\n        \"blockId\": \"slot0-types-table\",\n        \"headers\": [\n          \"类型\",\n          \"频率\",\n          \"典型用途\"\n        ],\n        \"rows\": [\n          [\n            \"周报\",\n            \"每周一次\",\n            \"汇报本周工作进展和下周计划\"\n          ],\n          [\n            \"月报\",\n            \"每月一次\",\n            \"总结本月工作成果和下月目标\"\n          ],\n          [\n            \"项目汇报\",\n            \"按项目阶段\",\n            \"汇报项目进度、风险和资源需求\"\n          ]\n        ]\n      },\n      {\n        \"type\": \"table\",\n        \"blockId\": \"slot0-components-table\",\n        \"headers\": [\n          \"组成部分\",\n          \"描述\"\n        ],\n        \"rows\": [\n          [\n            \"标题\",\n            \"简明扼要地反映汇报主题\"\n          ],\n          [\n            \"背景\",\n            \"说明汇报的上下文和目的\"\n          ],\n          [\n            \"正文\",\n            \"详细描述工作内容、进展和问题\"\n          ],\n          [\n            \"总结\",\n            \"概括主要成果和后续行动\"\n          ]\n        ]\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot0-example-prose\",\n        \"paragraphs\": [\n          \"现在，我们通过一个完整的示例来演示如何区分汇报类型。以小张为例：他需要汇报上周的工作。根据频率（每周）和目的（汇报近期进展和计划），这属于周报。\",\n          \"如果他需要汇报上月的工作，则频率变为每月，目的变为月度总结，这就属于月报。\",\n          \"如果他需要汇报一个特定项目的进度，例如“新产品开发项目”的中期里程碑，那么无论频率如何，这都属于项目汇报，因为它的目的是汇报项目阶段性的完成情况和风险。\",\n          \"由此可见，区分汇报类型的关键依据是频率和目的，而不是内容的细节。\"\n        ]\n      },\n      {\n        \"type\": \"callout\",\n        \"blockId\": \"slot0-experiment-callout\",\n        \"tone\": \"info\",\n        \"text\": \"小实验：初始设置为小张需要汇报上周工作（周报）。操作：改变场景，小张需要汇报上月工作。观察：汇报类型从周报变为月报。对照：频率从每周变为每月，目的从短期更新变为月度总结。不变项：无论哪种类型，都需要包含标题、背景、正文、总结等基本组成部分。注意：类型变化基于频率和目的，而非内容细节。\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot0-boundary-prose\",\n        \"paragraphs\": [\n          \"最后提醒，本课程基于通用职场沟通原则，不涉及特定公司文化或行业标准。工作汇报的类型和组成部分是通用的，但在实际应用中，还需根据具体组织和岗位的要求进行调整。\"\n        ]\n      }\n    ],\n    \"questionBindings\": [\n      {\n        \"bindingId\": \"slot0-binding1\",\n        \"questionId\": \"slot0-q1\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 0\n      },\n      {\n        \"bindingId\": \"slot0-binding2\",\n        \"questionId\": \"slot0-q2\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 1\n      },\n      {\n        \"bindingId\": \"slot0-binding3\",\n        \"questionId\": \"slot0-q3\",\n        \"placement\": \"activity-end\",\n        \"required\": false,\n        \"order\": 2\n      }\n    ],\n    \"completionRule\": {\n      \"type\": \"required-questions-correct\"\n    }\n  },\n  \"questions\": [\n    {\n      \"id\": \"slot0-q1\",\n      \"type\": \"single-choice\",\n      \"prompt\": \"根据以下场景，判断最合适的汇报类型：小王负责一个新产品开发项目，他需要向项目发起人汇报当前开发阶段的完成情况和遇到的风险。\",\n      \"choices\": [\n        {\n          \"id\": \"a\",\n          \"text\": \"周报\"\n        },\n        {\n          \"id\": \"b\",\n          \"text\": \"月报\"\n        },\n        {\n          \"id\": \"c\",\n          \"text\": \"项目汇报\"\n        }\n      ],\n      \"correctChoiceId\": \"c\",\n      \"feedback\": {\n        \"correct\": \"正确！因为场景是针对特定项目的进度汇报，项目汇报最适合，它关注项目阶段而非固定频率。\",\n        \"incorrect\": \"请再思考：周报和月报是基于时间的定期汇报，而项目汇报是基于项目需求的，本场景明确提到项目开发阶段，因此项目汇报更合适。\"\n      },\n      \"knowledgePointIds\": [\n        \"report-types\"\n      ],\n      \"reviewable\": true\n    },\n    {\n      \"id\": \"slot0-q2\",\n      \"type\": \"single-choice\",\n      \"prompt\": \"在一份工作汇报中，用来说明汇报的上下文和目的的部分是：\",\n      \"choices\": [\n        {\n          \"id\": \"a\",\n          \"text\": \"标题\"\n        },\n        {\n          \"id\": \"b\",\n          \"text\": \"背景\"\n        },\n        {\n          \"id\": \"c\",\n          \"text\": \"正文\"\n        },\n        {\n          \"id\": \"d\",\n          \"text\": \"总结\"\n        }\n      ],\n      \"correctChoiceId\": \"b\",\n      \"feedback\": {\n        \"correct\": \"正确！背景部分的作用就是交代汇报的上下文和目的，帮助读者理解汇报内容。\",\n        \"incorrect\": \"请复习组成部分的定义：标题简明反映主题，正文详细描述内容，总结概括成果和行动，而背景才是说明上下文和目的的。\"\n      },\n      \"knowledgePointIds\": [\n        \"report-components\"\n      ],\n      \"reviewable\": true\n    },\n    {\n      \"id\": \"slot0-q3\",\n      \"type\": \"self-check\",\n      \"prompt\": \"请对照以下清单，检查你是否理解了工作汇报的类型和组成部分：\",\n      \"rubric\": [\n        \"能说出周报、月报、项目汇报的频率和用途区别\",\n        \"能说出标题、背景、正文、总结各自的作用\",\n        \"能根据场景判断合适的汇报类型\",\n        \"能识别汇报片段属于哪个组成部分\"\n      ],\n      \"feedback\": {\n        \"correct\": \"\",\n        \"incorrect\": \"\"\n      },\n      \"knowledgePointIds\": [\n        \"report-self-check\"\n      ],\n      \"reviewable\": false\n    }\n  ],\n  \"coveredGoals\": [\n    \"建立对工作汇报概念、类型和基本要素的认识\"\n  ],\n  \"teachingSummary\": \"本活动通过小张的故事引入工作汇报的概念，讲解了其定义和作用，包括帮助沟通和确保进度。使用表格列出了常见类型（周报、月报、项目汇报）及其用途，以及基本组成部分（标题、背景、正文、总结）。通过分类示例和场景变化实验，演示了如何依据频率和目的区分汇报类型，并强调了类型变化时的不变项。最后提醒专业边界，本课程基于通用职场沟通原则。通过两个单选题分别检测学习者对汇报类型的应用和组成部分的识别能力，并附带一个自检清单供学习者反思。\"\n}\n```"
+  },
+  "output": {
+    "activity": {
+      "id": "slot0",
+      "title": "理解工作汇报的概念与作用",
+      "kind": "teaching",
+      "purpose": "建立对工作汇报的基本概念和作用的认识",
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "blockId": "slot0-intro-heading",
+          "level": 2,
+          "text": "问题引入"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot0-intro-prose",
+          "paragraphs": [
+            "小张是一名新入职的员工，他需要向经理汇报上周的工作情况。但他感到很困惑：什么是工作汇报？它有什么作用？我应该汇报什么？怎么汇报？",
+            "请你思考一下，你认为工作汇报是什么？它有什么作用？"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot0-concept-heading",
+          "level": 2,
+          "text": "概念讲解"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot0-concept-prose",
+          "paragraphs": [
+            "工作汇报是员工向上级或团队汇报工作进展、成果或问题的一种书面或口头形式。",
+            "它的主要作用包括：帮助上级了解工作情况、促进沟通、确保工作按计划进行、以及展示个人贡献。",
+            "接下来，我们了解工作汇报的常见类型和基本组成部分。"
+          ]
+        },
+        {
+          "type": "table",
+          "blockId": "slot0-types-table",
+          "headers": [
+            "类型",
+            "频率",
+            "典型用途"
+          ],
+          "rows": [
+            [
+              "周报",
+              "每周一次",
+              "汇报本周工作进展和下周计划"
+            ],
+            [
+              "月报",
+              "每月一次",
+              "总结本月工作成果和下月目标"
+            ],
+            [
+              "项目汇报",
+              "按项目阶段",
+              "汇报项目进度、风险和资源需求"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "blockId": "slot0-components-table",
+          "headers": [
+            "组成部分",
+            "描述"
+          ],
+          "rows": [
+            [
+              "标题",
+              "简明扼要地反映汇报主题"
+            ],
+            [
+              "背景",
+              "说明汇报的上下文和目的"
+            ],
+            [
+              "正文",
+              "详细描述工作内容、进展和问题"
+            ],
+            [
+              "总结",
+              "概括主要成果和后续行动"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot0-example-prose",
+          "paragraphs": [
+            "现在，我们通过一个完整的示例来演示如何区分汇报类型。以小张为例：他需要汇报上周的工作。根据频率（每周）和目的（汇报近期进展和计划），这属于周报。",
+            "如果他需要汇报上月的工作，则频率变为每月，目的变为月度总结，这就属于月报。",
+            "如果他需要汇报一个特定项目的进度，例如“新产品开发项目”的中期里程碑，那么无论频率如何，这都属于项目汇报，因为它的目的是汇报项目阶段性的完成情况和风险。",
+            "由此可见，区分汇报类型的关键依据是频率和目的，而不是内容的细节。"
+          ]
+        },
+        {
+          "type": "callout",
+          "blockId": "slot0-experiment-callout",
+          "tone": "info",
+          "text": "小实验：初始设置为小张需要汇报上周工作（周报）。操作：改变场景，小张需要汇报上月工作。观察：汇报类型从周报变为月报。对照：频率从每周变为每月，目的从短期更新变为月度总结。不变项：无论哪种类型，都需要包含标题、背景、正文、总结等基本组成部分。注意：类型变化基于频率和目的，而非内容细节。"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot0-boundary-prose",
+          "paragraphs": [
+            "最后提醒，本课程基于通用职场沟通原则，不涉及特定公司文化或行业标准。工作汇报的类型和组成部分是通用的，但在实际应用中，还需根据具体组织和岗位的要求进行调整。"
+          ]
+        }
+      ],
+      "questionBindings": [
+        {
+          "bindingId": "slot0-binding1",
+          "questionId": "slot0-q1",
+          "placement": "activity-end",
+          "required": true,
+          "order": 0
+        },
+        {
+          "bindingId": "slot0-binding2",
+          "questionId": "slot0-q2",
+          "placement": "activity-end",
+          "required": true,
+          "order": 1
+        },
+        {
+          "bindingId": "slot0-binding3",
+          "questionId": "slot0-q3",
+          "placement": "activity-end",
+          "required": false,
+          "order": 2
+        }
+      ],
+      "completionRule": {
+        "type": "required-questions-correct"
+      }
+    },
+    "questions": [
+      {
+        "id": "slot0-q1",
+        "type": "single-choice",
+        "prompt": "根据以下场景，判断最合适的汇报类型：小王负责一个新产品开发项目，他需要向项目发起人汇报当前开发阶段的完成情况和遇到的风险。",
+        "choices": [
+          {
+            "id": "a",
+            "text": "周报"
+          },
+          {
+            "id": "b",
+            "text": "月报"
+          },
+          {
+            "id": "c",
+            "text": "项目汇报"
+          }
+        ],
+        "correctChoiceId": "c",
+        "feedback": {
+          "correct": "正确！因为场景是针对特定项目的进度汇报，项目汇报最适合，它关注项目阶段而非固定频率。",
+          "incorrect": "请再思考：周报和月报是基于时间的定期汇报，而项目汇报是基于项目需求的，本场景明确提到项目开发阶段，因此项目汇报更合适。"
+        },
+        "knowledgePointIds": [
+          "report-types"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot0-q2",
+        "type": "single-choice",
+        "prompt": "在一份工作汇报中，用来说明汇报的上下文和目的的部分是：",
+        "choices": [
+          {
+            "id": "a",
+            "text": "标题"
+          },
+          {
+            "id": "b",
+            "text": "背景"
+          },
+          {
+            "id": "c",
+            "text": "正文"
+          },
+          {
+            "id": "d",
+            "text": "总结"
+          }
+        ],
+        "correctChoiceId": "b",
+        "feedback": {
+          "correct": "正确！背景部分的作用就是交代汇报的上下文和目的，帮助读者理解汇报内容。",
+          "incorrect": "请复习组成部分的定义：标题简明反映主题，正文详细描述内容，总结概括成果和行动，而背景才是说明上下文和目的的。"
+        },
+        "knowledgePointIds": [
+          "report-components"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot0-q3",
+        "type": "self-check",
+        "prompt": "请对照以下清单，检查你是否理解了工作汇报的类型和组成部分：",
+        "rubric": [
+          "能说出周报、月报、项目汇报的频率和用途区别",
+          "能说出标题、背景、正文、总结各自的作用",
+          "能根据场景判断合适的汇报类型",
+          "能识别汇报片段属于哪个组成部分"
+        ],
+        "feedback": {
+          "correct": "",
+          "incorrect": ""
+        },
+        "knowledgePointIds": [
+          "report-self-check"
+        ],
+        "reviewable": false
+      }
+    ],
+    "coveredGoals": [
+      "建立对工作汇报概念、类型和基本要素的认识"
+    ],
+    "teachingSummary": "本活动通过小张的故事引入工作汇报的概念，讲解了其定义和作用，包括帮助沟通和确保进度。使用表格列出了常见类型（周报、月报、项目汇报）及其用途，以及基本组成部分（标题、背景、正文、总结）。通过分类示例和场景变化实验，演示了如何依据频率和目的区分汇报类型，并强调了类型变化时的不变项。最后提醒专业边界，本课程基于通用职场沟通原则。通过两个单选题分别检测学习者对汇报类型的应用和组成部分的识别能力，并附带一个自检清单供学习者反思。"
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "5372e052abfeee2656ed04780a9df614d1b7c9ca28d8829a84f8a4bc102bf1dc",
+  "outputHash": "20fb871c778c27b70c866c0bca71a6cd61f74f2fb5441cf769b1ee39a27b43ca",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

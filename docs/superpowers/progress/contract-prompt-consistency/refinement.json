@@ -1,0 +1,8 @@
+{
+  "bundleHash": "1cff32a8f5bdf3722711817c96f8ea3d0bcbe2d2c4169e2d547d7b87fa350a47",
+  "changedParts": [
+    "course-contract.system.guidance"
+  ],
+  "reason": "actual first-sample evidence.2.source project-default schema failure",
+  "previousHash": "7110f9be960116b008767bbaf733758f470689220a6a44ed82b14304badc2fbd"
+}

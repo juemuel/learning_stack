@@ -1,0 +1,25 @@
+{
+  "phase": "final",
+  "realAI": 0,
+  "count": 2,
+  "nodes": [
+    "version-content",
+    "activity-draft"
+  ],
+  "requests": [
+    {
+      "index": 0,
+      "node": "version-content",
+      "systemHash": "c5d4092d868d1db7caa05a2544c729bed4ccb15fd9982da19ab133061ce1e071",
+      "userHash": "8460acd2ab9f67c5a043c39282eb34815b721d9b1a75cc03ac36df146161487f",
+      "fixtureVariant": false
+    },
+    {
+      "index": 1,
+      "node": "activity-draft",
+      "systemHash": "7000998e0cea7730e33e0e611024df0ece358d4d940b714f562ca463a3cba88c",
+      "userHash": "004f840bcb042ccb61a5df18878ad480a4d86b1eed7b05496c7984db694d6bbf",
+      "fixtureVariant": false
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "flowId": "flow-bb40a238-9033-4481-a60c-19ba7ff74ed6",
+  "stepId": "flow-bb40a238-9033-4481-a60c-19ba7ff74ed6-step-018",
+  "record": {
+    "stepId": "flow-bb40a238-9033-4481-a60c-19ba7ff74ed6-step-018",
+    "templateStepId": "decode:activity-editor",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:activity-editor",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-09T14:30:57.911Z",
+    "finishedAt": "2026-10-09T14:30:57.914Z",
+    "durationMilliseconds": 3,
+    "callStarted": null,
+    "inputHash": "0ce1bc5960e578d262d54bd2bd03041d1100882a4bef4f0eb463735e5e2f6509",
+    "outputHash": "86bd04141aa9b4de36dfa4eb59b203760ad1e54f1f9ea10d529f028c08e9fc15",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\"activity\":{\"id\":\"demo-slot\",\"title\":\"复利计算\",\"kind\":\"reading\",\"purpose\":\"计算复利终值并解释变化\",\"contentBlocks\":[{\"type\":\"prose\",\"blockId\":\"demo-slot-body\",\"paragraphs\":[\"editor-marker\",\"讲解\",\"例子\",\"小结\",\"计算复利终值并解释变化\"]}],\"questionBindings\":[],\"completionRule\":{\"type\":\"content-read\"}},\"questions\":[],\"coveredGoals\":[\"计算复利终值并解释变化\"],\"teachingSummary\":\"editor-marker\"}"
+  },
+  "output": {
+    "activity": {
+      "id": "demo-slot",
+      "title": "复利计算",
+      "kind": "reading",
+      "purpose": "计算复利终值并解释变化",
+      "contentBlocks": [
+        {
+          "type": "prose",
+          "blockId": "demo-slot-body",
+          "paragraphs": [
+            "editor-marker",
+            "讲解",
+            "例子",
+            "小结",
+            "计算复利终值并解释变化"
+          ]
+        }
+      ],
+      "questionBindings": [],
+      "completionRule": {
+        "type": "content-read"
+      }
+    },
+    "questions": [],
+    "coveredGoals": [
+      "计算复利终值并解释变化"
+    ],
+    "teachingSummary": "editor-marker"
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "0ce1bc5960e578d262d54bd2bd03041d1100882a4bef4f0eb463735e5e2f6509",
+  "outputHash": "86bd04141aa9b4de36dfa4eb59b203760ad1e54f1f9ea10d529f028c08e9fc15",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null,
+  "artifactHash": "7bd6ed36831fc57e6b1760687a1fe0321742b9cf317fff9872774db402aba0b1"
+}

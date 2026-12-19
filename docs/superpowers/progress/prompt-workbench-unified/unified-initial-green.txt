@@ -1,0 +1,397 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/web/prompt-workbench-unified.test.tsx (6 tests | 1 failed) 1902ms
+   × both restored identities read GET regardless of legacy mode and late trial polls cannot steal failed internal selection 1074ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/web/prompt-workbench-unified.test.tsx > both restored identities read GET regardless of legacy mode and late trial polls cannot steal failed internal selection
+TestingLibraryElementError: Found multiple elements with the text: /actual broken raw/
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+<dd>
+  actual broken raw
+</dd>
+
+Ignored nodes: comments, script, style
+<pre>
+  {
+  "raw": "actual broken raw"
+}
+</pre>
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="prompt-workbench prompt-canvas-page prompt-unified-page"
+    >
+      <h1>
+        AI 提示词工作台
+      </h1>
+      <details
+        class="prompt-unified-config"
+      >
+        <summary>
+          配置 · 
+          accepted
+           · 
+          无未保存修改
+        </summary>
+        <section
+          aria-label="配置状态"
+          class="prompt-config-state prompt-config-compact"
+        >
+          <p
+            class="prompt-config-summary"
+          >
+            当前编辑：
+            accepted
+             · 
+            无未保存修改
+             · 已保存草稿：
+            暂无
+          </p>
+          <div
+            class="prompt-actions prompt-config-actions"
+          >
+            <button
+              class="button"
+              disabled=""
+            >
+              保存草稿
+            </button>
+            <button
+              class="button"
+              disabled=""
+            >
+              启用已保存草稿
+            </button>
+            <button
+              class="button secondary"
+              type="button"
+            >
+              预览配置文件
+            </button>
+            <dialog
+              aria-labelledby="_r_9_"
+              aria-modal="true"
+              class="prompt-config-dialog"
+            >
+              <header
+                class="prompt-config-dialog-header"
+              >
+                <h2
+                  id="_r_9_"
+                >
+                  配置文件预览
+                </h2>
+                <button
+                  class="button secondary"
+                  type="button"
+                >
+                  关闭配置预览
+                </button>
+              </header>
+              <div
+                class="prompt-config-dialog-info"
+              >
+                <div
+                  class="prompt-config-dialog-controls"
+                >
+                  <label
+                    class="prompt-config-source"
+                  >
+                    预览内容
+                    <select>
+                      <option
+                        value="working"
+                      >
+                        当前编辑
+                      </option>
+                      <option
+                        value="active"
+                      >
+                        当前生效
+                      </option>
+                      <option
+                        disabled=""
+                        value="draft"
+                      >
+                        已保存草稿
+                        （暂无）
+                      </option>
+                    </select>
+                  </label>
+                  <div
+                    aria-label="配置预览方式"
+                    class="prompt-config-view-switch"
+                    role="group"
+                  >
+                    <button
+                      aria-pressed="true"
+                      class="button secondary"
+                      type="button"
+                    >
+                      树形视图
+                    </button>
+                    <button
+                      aria-pressed="false"
+                      class="button secondary"
+                      type="button"
+                    >
+                      原始 JSON
+                    </button>
+                  </div>
+                </div>
+                <p
+                  class="prompt-config-preview-state"
+                >
+                  当前编辑
+                   · 只读预览，不保存或启用
+                </p>
+                <details
+                  class="prompt-config-version"
+                >
+                  <summary>
+                    版本信息
+                  </summary>
+                  <dl
+                    class="prompt-config-dialog-metadata"
+                  >
+                    <dt>
+                      版本 ID
+                    </dt>
+                    <dd>
+                      <code>
+                        r1
+                      </code>
+                    </dd>
+                    <dt>
+                      配置 hash
+                    </dt>
+                    <dd>
+                      <code>
+                        hash1
+                      </code>
+                    </dd>
+                  </dl>
+                </details>
+              </div>
+              <div
+                class="prompt-config-reading"
+              >
+                <div>
+                  <div
+                    aria-label="配置树形视图"
+                    class="prompt-config-tree"
+                    role="region"
+                  >
+                    <div
+                      class="prompt-json-tree-toolbar"
+                    >
+                      <button
+                        class="button secondary"
+                        type="button"
+                      >
+                        展开全部
+                      </button>
+                      <button
+                        class="butto...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="prompt-workbench prompt-canvas-page prompt-unified-page"
+    >
+      <h1>
+        AI 提示词工作台
+      </h1>
+      <details
+        class="prompt-unified-config"
+      >
+        <summary>
+          配置 · 
+          accepted
+           · 
+          无未保存修改
+        </summary>
+        <section
+          aria-label="配置状态"
+          class="prompt-config-state prompt-config-compact"
+        >
+          <p
+            class="prompt-config-summary"
+          >
+            当前编辑：
+            accepted
+             · 
+            无未保存修改
+             · 已保存草稿：
+            暂无
+          </p>
+          <div
+            class="prompt-actions prompt-config-actions"
+          >
+            <button
+              class="button"
+              disabled=""
+            >
+              保存草稿
+            </button>
+            <button
+              class="button"
+              disabled=""
+            >
+              启用已保存草稿
+            </button>
+            <button
+              class="button secondary"
+              type="button"
+            >
+              预览配置文件
+            </button>
+            <dialog
+              aria-labelledby="_r_9_"
+              aria-modal="true"
+              class="prompt-config-dialog"
+            >
+              <header
+                class="prompt-config-dialog-header"
+              >
+                <h2
+                  id="_r_9_"
+                >
+                  配置文件预览
+                </h2>
+                <button
+                  class="button secondary"
+                  type="button"
+                >
+                  关闭配置预览
+                </button>
+              </header>
+              <div
+                class="prompt-config-dialog-info"
+              >
+                <div
+                  class="prompt-config-dialog-controls"
+                >
+                  <label
+                    class="prompt-config-source"
+                  >
+                    预览内容
+                    <select>
+                      <option
+                        value="working"
+                      >
+                        当前编辑
+                      </option>
+                      <option
+                        value="active"
+                      >
+                        当前生效
+                      </option>
+                      <option
+                        disabled=""
+                        value="draft"
+                      >
+                        已保存草稿
+                        （暂无）
+                      </option>
+                    </select>
+                  </label>
+                  <div
+                    aria-label="配置预览方式"
+                    class="prompt-config-view-switch"
+                    role="group"
+                  >
+                    <button
+                      aria-pressed="true"
+                      class="button secondary"
+                      type="button"
+                    >
+                      树形视图
+                    </button>
+                    <button
+                      aria-pressed="false"
+                      class="button secondary"
+                      type="button"
+                    >
+                      原始 JSON
+                    </button>
+                  </div>
+                </div>
+                <p
+                  class="prompt-config-preview-state"
+                >
+                  当前编辑
+                   · 只读预览，不保存或启用
+                </p>
+                <details
+                  class="prompt-config-version"
+                >
+                  <summary>
+                    版本信息
+                  </summary>
+                  <dl
+                    class="prompt-config-dialog-metadata"
+                  >
+                    <dt>
+                      版本 ID
+                    </dt>
+                    <dd>
+                      <code>
+                        r1
+                      </code>
+                    </dd>
+                    <dt>
+                      配置 hash
+                    </dt>
+                    <dd>
+                      <code>
+                        hash1
+                      </code>
+                    </dd>
+                  </dl>
+                </details>
+              </div>
+              <div
+                class="prompt-config-reading"
+              >
+                <div>
+                  <div
+                    aria-label="配置树形视图"
+                    class="prompt-config-tree"
+                    role="region"
+                  >
+                    <div
+                      class="prompt-json-tree-toolbar"
+                    >
+                      <button
+                        class="button secondary"
+                        type="button"
+                      >
+                        展开全部
+                      </button>
+                      <button
+                        class="butto...
+ ❯ waitForWrapper D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/web/prompt-workbench-unified.test.tsx:40:81
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  01:12:18
+   Duration  3.43s (transform 179ms, setup 0ms, import 510ms, tests 1.90s, environment 884ms)
+

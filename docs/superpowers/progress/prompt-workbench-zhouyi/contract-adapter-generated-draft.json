@@ -1,0 +1,1370 @@
+{
+  "flowId": "flow-314f4450-5e0a-4f3e-8ac4-d75af2713ce1",
+  "stepId": "flow-314f4450-5e0a-4f3e-8ac4-d75af2713ce1-step-016",
+  "record": {
+    "stepId": "flow-314f4450-5e0a-4f3e-8ac4-d75af2713ce1-step-016",
+    "templateStepId": "draft-diagnostics",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "draft-diagnostics",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T06:43:37.998Z",
+    "finishedAt": "2026-10-11T06:43:38.004Z",
+    "durationMilliseconds": 6,
+    "callStarted": null,
+    "inputHash": "60917f2db0f94916f9e9f6aa1653d32db6f7d309742de96241e7f53de89537c1",
+    "outputHash": "5c026ec99931fe2b4a0871ae74f03ea103a23dd81d5c2c925737a0197679334c",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "context": {
+      "identity": {
+        "courseId": "flow-trial",
+        "syllabusRevisionId": "syl-flowtrial",
+        "blueprintId": "v1",
+        "learnerId": "default"
+      },
+      "contractRevisionId": "ctr-flowtrial",
+      "learningDesign": {
+        "courseMode": "classics-study",
+        "learnerLevel": "absolute-beginner",
+        "competencyGoal": "能够独立解读《周易》基本卦象符号，理解卦爻辞核心含义，并能运用基础原理进行简单分析",
+        "competencyVerbs": [
+          "解读",
+          "理解",
+          "运用"
+        ],
+        "progression": [
+          {
+            "stage": "基础符号系统",
+            "purpose": "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+            "expectedEvidence": [
+              "能够默写八卦卦名与基本卦象",
+              "能够识别并解释阴阳爻的含义",
+              "能够描述爻位的基本规则"
+            ]
+          },
+          {
+            "stage": "卦象结构入门",
+            "purpose": "理解六十四卦的构成逻辑与基本分类",
+            "expectedEvidence": [
+              "能够说明卦序的基本编排原则",
+              "能够识别上下卦的组合关系",
+              "能够描述卦变的基本概念"
+            ]
+          },
+          {
+            "stage": "卦爻辞解读",
+            "purpose": "建立卦象符号与卦爻辞文本之间的对应解读能力",
+            "expectedEvidence": [
+              "能够为指定卦象匹配对应的卦辞与爻辞",
+              "能够解释卦爻辞中的核心意象",
+              "能够完成卦象到文意的初步转换"
+            ]
+          },
+          {
+            "stage": "核心思想与应用",
+            "purpose": "理解《周易》的核心哲学思想并进行基础应用",
+            "expectedEvidence": [
+              "能够阐述《周易》的基本宇宙观",
+              "能够运用卦象原理分析简单现实情境",
+              "能够说明《周易》与现代生活的关联点"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "周易基础单元",
+          "rationale": "作为零基础入门课程，以《周易》核心符号系统为首要学习内容，确保学习者先建立基本语言认知，再逐步深入文本与思想层面",
+          "expectedScope": "涵盖阴阳观念、八卦体系、爻位规则、卦序逻辑、卦爻辞基础解读及核心哲学思想"
+        },
+        "assessment": {
+          "purpose": "检验学习者对《周易》符号系统、卦象解读及基础原理的掌握程度",
+          "formats": [
+            "single-choice",
+            "multiple-choice",
+            "short-answer"
+          ],
+          "relationshipPattern": "阶段递进式评估",
+          "feedbackMode": "即时反馈"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "引入",
+            "讲解",
+            "示范",
+            "练习",
+            "小结"
+          ],
+          "optionalSections": [
+            "拓展阅读",
+            "历史背景",
+            "现代应用案例"
+          ],
+          "excludedSections": [],
+          "loadRules": [
+            {
+              "metric": "单次课程新概念数量",
+              "target": "3-5个",
+              "maximum": 7,
+              "unit": "个"
+            },
+            {
+              "metric": "单次课程卦象数量",
+              "target": "2-4卦",
+              "maximum": 6,
+              "unit": "卦"
+            },
+            {
+              "metric": "单次课程练习题量",
+              "target": "5-8题",
+              "maximum": 12,
+              "unit": "题"
+            }
+          ]
+        },
+        "grounding": {
+          "userSources": [],
+          "authorityBoundary": "以通行本《周易》为基准，参考主流学术解读",
+          "freshnessRequirement": "无特殊时效性要求"
+        },
+        "interactionPolicy": {
+          "pacing": "循序渐进式",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "掌握前一阶段核心概念后方可进入下一阶段"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "完成所有阶段练习",
+            "通过各阶段评估",
+            "完成所有课程任务"
+          ],
+          "masteryEvidence": [
+            "能够独立解读指定卦象",
+            "能够默写核心概念",
+            "能够完成基础应用分析"
+          ],
+          "reviewTrigger": "进入新阶段前对前一阶段核心概念进行回顾",
+          "promotionRule": "通过阶段评估且完成复习任务后方可晋升"
+        }
+      },
+      "teachingNorms": {
+        "languageStyle": "使用现代汉语通俗讲解，适当引用古文原文，保持严谨但不失亲切的叙述风格。",
+        "learningDesign": {
+          "courseMode": "classics-study",
+          "learnerLevel": "absolute-beginner",
+          "competencyGoal": "能够独立解读《周易》基本卦象符号，理解卦爻辞核心含义，并能运用基础原理进行简单分析",
+          "competencyVerbs": [
+            "解读",
+            "理解",
+            "运用"
+          ],
+          "progression": [
+            {
+              "stage": "基础符号系统",
+              "purpose": "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+              "expectedEvidence": [
+                "能够默写八卦卦名与基本卦象",
+                "能够识别并解释阴阳爻的含义",
+                "能够描述爻位的基本规则"
+              ]
+            },
+            {
+              "stage": "卦象结构入门",
+              "purpose": "理解六十四卦的构成逻辑与基本分类",
+              "expectedEvidence": [
+                "能够说明卦序的基本编排原则",
+                "能够识别上下卦的组合关系",
+                "能够描述卦变的基本概念"
+              ]
+            },
+            {
+              "stage": "卦爻辞解读",
+              "purpose": "建立卦象符号与卦爻辞文本之间的对应解读能力",
+              "expectedEvidence": [
+                "能够为指定卦象匹配对应的卦辞与爻辞",
+                "能够解释卦爻辞中的核心意象",
+                "能够完成卦象到文意的初步转换"
+              ]
+            },
+            {
+              "stage": "核心思想与应用",
+              "purpose": "理解《周易》的核心哲学思想并进行基础应用",
+              "expectedEvidence": [
+                "能够阐述《周易》的基本宇宙观",
+                "能够运用卦象原理分析简单现实情境",
+                "能够说明《周易》与现代生活的关联点"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "周易基础单元",
+            "rationale": "作为零基础入门课程，以《周易》核心符号系统为首要学习内容，确保学习者先建立基本语言认知，再逐步深入文本与思想层面",
+            "expectedScope": "涵盖阴阳观念、八卦体系、爻位规则、卦序逻辑、卦爻辞基础解读及核心哲学思想"
+          },
+          "assessment": {
+            "purpose": "检验学习者对《周易》符号系统、卦象解读及基础原理的掌握程度",
+            "formats": [
+              "single-choice",
+              "multiple-choice",
+              "short-answer"
+            ],
+            "relationshipPattern": "阶段递进式评估",
+            "feedbackMode": "即时反馈"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "引入",
+              "讲解",
+              "示范",
+              "练习",
+              "小结"
+            ],
+            "optionalSections": [
+              "拓展阅读",
+              "历史背景",
+              "现代应用案例"
+            ],
+            "excludedSections": [],
+            "loadRules": [
+              {
+                "metric": "单次课程新概念数量",
+                "target": "3-5个",
+                "maximum": 7,
+                "unit": "个"
+              },
+              {
+                "metric": "单次课程卦象数量",
+                "target": "2-4卦",
+                "maximum": 6,
+                "unit": "卦"
+              },
+              {
+                "metric": "单次课程练习题量",
+                "target": "5-8题",
+                "maximum": 12,
+                "unit": "题"
+              }
+            ]
+          },
+          "grounding": {
+            "userSources": [],
+            "authorityBoundary": "以通行本《周易》为基准，参考主流学术解读",
+            "freshnessRequirement": "无特殊时效性要求"
+          },
+          "interactionPolicy": {
+            "pacing": "循序渐进式",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "掌握前一阶段核心概念后方可进入下一阶段"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "完成所有阶段练习",
+              "通过各阶段评估",
+              "完成所有课程任务"
+            ],
+            "masteryEvidence": [
+              "能够独立解读指定卦象",
+              "能够默写核心概念",
+              "能够完成基础应用分析"
+            ],
+            "reviewTrigger": "进入新阶段前对前一阶段核心概念进行回顾",
+            "promotionRule": "通过阶段评估且完成复习任务后方可晋升"
+          }
+        },
+        "interactionRules": [
+          "学习节奏循序渐进，按阶段依次推进",
+          "鼓励先尝试后查看反馈",
+          "必须掌握前一阶段核心概念后方可进入下一阶段"
+        ],
+        "requiredContentSections": [
+          "引入",
+          "讲解",
+          "示范",
+          "练习",
+          "小结"
+        ]
+      },
+      "blueprint": {
+        "id": "v1",
+        "title": "基础符号系统：阴阳、八卦与爻位",
+        "introduction": "本版本聚焦《周易》的最基础语言单位，帮助零基础学习者建立对阴阳观念、八卦卦名与卦象、爻的阴阳属性及爻位规则的初步认知。",
+        "learningGoal": "能够默写八卦卦名与基本卦象，识别并解释阴阳爻的含义，描述爻位的基本规则。",
+        "scope": "涵盖阴阳观念、八卦体系（乾、坤、震、巽、坎、离、艮、兑）、爻的阴阳属性、爻位规则（初、二、三、四、五、上）。",
+        "estimatedStudyTime": "3-4 小时",
+        "boundaries": {
+          "professional": [
+            "以通行本《周易》为基准",
+            "参考主流学术解读"
+          ],
+          "safety": [
+            "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+          ],
+          "copyright": [
+            "使用公开版权文本，不复制受版权保护的注释版本"
+          ]
+        }
+      },
+      "previousSummaries": [],
+      "runId": "run-42e55765215d85af",
+      "plan": {
+        "planId": "plan-42e55765215d85af",
+        "identity": {
+          "courseId": "flow-trial",
+          "syllabusRevisionId": "syl-flowtrial",
+          "blueprintId": "v1",
+          "learnerId": "default"
+        },
+        "slots": [
+          {
+            "slotId": "slot-0",
+            "order": 0,
+            "title": "基础符号系统：阴阳、八卦与爻位",
+            "goal": "能够默写八卦卦名与基本卦象，识别并解释阴阳爻的含义，描述爻位的基本规则。",
+            "dependsOn": [],
+            "requiredCoverage": [
+              "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+              "能够默写八卦卦名与基本卦象",
+              "能够识别并解释阴阳爻的含义",
+              "能够描述爻位的基本规则",
+              "能够默写八卦卦名与基本卦象，识别并解释阴阳爻的含义，描述爻位的基本规则。"
+            ],
+            "requiredSections": [
+              "引入",
+              "讲解",
+              "示范",
+              "练习",
+              "小结"
+            ]
+          }
+        ],
+        "requiredCoverage": [
+          "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+          "能够默写八卦卦名与基本卦象",
+          "能够识别并解释阴阳爻的含义",
+          "能够描述爻位的基本规则",
+          "能够默写八卦卦名与基本卦象，识别并解释阴阳爻的含义，描述爻位的基本规则。"
+        ],
+        "inputHash": "31d5eff47ded9b70d15e26d1fcc3f450914f9ab30c97f73aefac43e2ffc45742",
+        "generatedAt": "2026-10-11T06:34:15.903Z"
+      },
+      "slot": {
+        "slotId": "slot-0",
+        "order": 0,
+        "title": "基础符号系统：阴阳、八卦与爻位",
+        "goal": "能够默写八卦卦名与基本卦象，识别并解释阴阳爻的含义，描述爻位的基本规则。",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+          "能够默写八卦卦名与基本卦象",
+          "能够识别并解释阴阳爻的含义",
+          "能够描述爻位的基本规则",
+          "能够默写八卦卦名与基本卦象，识别并解释阴阳爻的含义，描述爻位的基本规则。"
+        ],
+        "requiredSections": [
+          "引入",
+          "讲解",
+          "示范",
+          "练习",
+          "小结"
+        ]
+      },
+      "history": [],
+      "evidence": [],
+      "evidenceState": "unknown",
+      "remainingLoadBudget": {
+        "单次课程新概念数量": 7,
+        "单次课程卦象数量": 6,
+        "单次课程练习题量": 12
+      }
+    },
+    "draft": {
+      "activity": {
+        "id": "slot-0",
+        "title": "基础符号系统：阴阳、八卦与爻位",
+        "purpose": "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+        "contentBlocks": [
+          {
+            "type": "heading",
+            "blockId": "slot-0-intro-heading",
+            "level": 1,
+            "text": "引入"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-intro-prose",
+            "paragraphs": [
+              "小李最近面临一个抉择：是否要换一份工作。他听说《周易》可以帮助人分析形势，但他发现那些由长短横线组成的符号看起来神秘莫测。其实，这些符号并不难理解，它们就像一套特殊的文字，每个符号都有独特的含义。今天，我们就来解开这套符号系统的面纱，先从最基础的阴阳、八卦和爻位开始学起，帮助小李迈出第一步。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot-0-explain-heading",
+            "level": 1,
+            "text": "讲解"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-yin-yang-prose",
+            "paragraphs": [
+              "首先，我们来认识《周易》中最基本的符号：阴阳。阳爻用一条连续的横线“—”表示，象征阳刚、主动、明亮等特性；阴爻用两条断开的横线“--”表示，象征阴柔、被动、暗淡等特性。这两个简单的符号是构成所有卦象的基础。"
+            ]
+          },
+          {
+            "type": "table",
+            "blockId": "slot-0-bagua-table",
+            "headers": [
+              "卦名",
+              "符号",
+              "卦象"
+            ],
+            "rows": [
+              [
+                "乾",
+                "☰",
+                "天"
+              ],
+              [
+                "坤",
+                "☷",
+                "地"
+              ],
+              [
+                "震",
+                "☳",
+                "雷"
+              ],
+              [
+                "巽",
+                "☴",
+                "风"
+              ],
+              [
+                "坎",
+                "☵",
+                "水"
+              ],
+              [
+                "离",
+                "☲",
+                "火"
+              ],
+              [
+                "艮",
+                "☶",
+                "山"
+              ],
+              [
+                "兑",
+                "☱",
+                "泽"
+              ]
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-yao-position-prose",
+            "paragraphs": [
+              "接下来，了解爻位规则。在八卦中，每个卦由三个爻组成，从下往上依次称为初爻、二爻、三爻。在六十四卦中，则有六个爻，从下往上依次为初、二、三、四、五、上。不同的爻位有不同的象征意义，例如初爻通常代表基础或开始，五爻代表尊位或中心。"
+            ]
+          },
+          {
+            "type": "list",
+            "blockId": "slot-0-yao-list",
+            "ordered": true,
+            "items": [
+              "初爻：基础、开始",
+              "二爻：卑位、内在",
+              "三爻：下卦之顶、人事",
+              "四爻：上卦之下、进退",
+              "五爻：尊位、中心",
+              "上爻：极位、末端"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot-0-demo-heading",
+            "level": 1,
+            "text": "示范"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-demo-prose",
+            "paragraphs": [
+              "让我们以乾卦（☰）为例，演示如何解读一个卦。乾卦由三个阳爻组成，卦名为“乾”，卦象为“天”。在八卦中，它是纯阳之卦，代表刚健、主动。如果扩展到六爻卦，乾卦（六个阳爻）的爻位从下往上依次为初九、九二、九三、九四、九五、上九。",
+              "现在，我们做一个小实验：请尝试将乾卦（☰）的第二爻从阳爻变为阴爻。观察卦象的变化，并思考新卦的卦名和卦象。注意，只改变第二爻，其他爻保持不变。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot-0-practice-heading",
+            "level": 1,
+            "text": "练习"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-practice-prose",
+            "paragraphs": [
+              "请完成以下问题，检验你的理解。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot-0-summary-heading",
+            "level": 1,
+            "text": "小结"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-summary-prose",
+            "paragraphs": [
+              "今天我们学习了阴阳爻、八卦的卦名与卦象，以及爻位的基本规则。记住这些基础符号是进一步学习《周易》的关键。"
+            ]
+          },
+          {
+            "type": "summary",
+            "blockId": "slot-0-summary-points",
+            "points": [
+              "阴爻“--”和阳爻“—”是基本符号",
+              "八卦包括乾、坤、震、巽、坎、离、艮、兑",
+              "卦象与自然事物对应",
+              "爻位从下往上数，各有象征"
+            ]
+          }
+        ],
+        "questionBindings": [
+          {
+            "bindingId": "slot-0-binding-0",
+            "questionId": "slot-0-q1",
+            "placement": "activity-end",
+            "required": true,
+            "order": 0
+          },
+          {
+            "bindingId": "slot-0-binding-1",
+            "questionId": "slot-0-q2",
+            "placement": "activity-end",
+            "required": true,
+            "order": 1
+          },
+          {
+            "bindingId": "slot-0-binding-2",
+            "questionId": "slot-0-q3",
+            "placement": "activity-end",
+            "required": true,
+            "order": 2
+          },
+          {
+            "bindingId": "slot-0-binding-3",
+            "questionId": "slot-0-q4",
+            "placement": "activity-end",
+            "required": true,
+            "order": 3
+          },
+          {
+            "bindingId": "slot-0-binding-4",
+            "questionId": "slot-0-q5",
+            "placement": "activity-end",
+            "required": true,
+            "order": 4
+          },
+          {
+            "bindingId": "slot-0-binding-5",
+            "questionId": "slot-0-q6",
+            "placement": "activity-end",
+            "required": true,
+            "order": 5
+          },
+          {
+            "bindingId": "slot-0-binding-6",
+            "questionId": "slot-0-q7",
+            "placement": "activity-end",
+            "required": true,
+            "order": 6
+          },
+          {
+            "bindingId": "slot-0-binding-7",
+            "questionId": "slot-0-q8",
+            "placement": "activity-end",
+            "required": true,
+            "order": 7
+          }
+        ],
+        "completionRule": {
+          "type": "required-questions-correct"
+        }
+      },
+      "questions": [
+        {
+          "id": "slot-0-q1",
+          "type": "single-choice",
+          "prompt": "以下哪个符号代表阳爻？",
+          "choices": [
+            {
+              "id": "slot-0-q1-a",
+              "text": "—"
+            },
+            {
+              "id": "slot-0-q1-b",
+              "text": "--"
+            },
+            {
+              "id": "slot-0-q1-c",
+              "text": "☰"
+            },
+            {
+              "id": "slot-0-q1-d",
+              "text": "☷"
+            }
+          ],
+          "correctChoiceId": "slot-0-q1-a",
+          "feedback": {
+            "correct": "正确！阳爻用一条连续的横线表示。",
+            "incorrect": "不对，阳爻是一条连续的横线“—”，而不是断开的或八卦符号。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp-yin-yang"
+          ],
+          "reviewable": true
+        },
+        {
+          "id": "slot-0-q2",
+          "type": "single-choice",
+          "prompt": "坤卦的卦名和卦象是什么？",
+          "choices": [
+            {
+              "id": "slot-0-q2-a",
+              "text": "乾，天"
+            },
+            {
+              "id": "slot-0-q2-b",
+              "text": "坤，地"
+            },
+            {
+              "id": "slot-0-q2-c",
+              "text": "震，雷"
+            },
+            {
+              "id": "slot-0-q2-d",
+              "text": "巽，风"
+            }
+          ],
+          "correctChoiceId": "slot-0-q2-b",
+          "feedback": {
+            "correct": "正确！坤卦象征地，卦象为☷。",
+            "incorrect": "再想想，坤卦代表地，与乾卦的天相对。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp-bagua"
+          ],
+          "reviewable": true
+        },
+        {
+          "id": "slot-0-q3",
+          "type": "multiple-choice",
+          "prompt": "在以下八卦中，哪些卦含有阴爻？（可多选）",
+          "choices": [
+            {
+              "id": "slot-0-q3-a",
+              "text": "乾"
+            },
+            {
+              "id": "slot-0-q3-b",
+              "text": "坤"
+            },
+            {
+              "id": "slot-0-q3-c",
+              "text": "震"
+            },
+            {
+              "id": "slot-0-q3-d",
+              "text": "巽"
+            },
+            {
+              "id": "slot-0-q3-e",
+              "text": "坎"
+            },
+            {
+              "id": "slot-0-q3-f",
+              "text": "离"
+            },
+            {
+              "id": "slot-0-q3-g",
+              "text": "艮"
+            },
+            {
+              "id": "slot-0-q3-h",
+              "text": "兑"
+            }
+          ],
+          "correctChoiceIds": [
+            "slot-0-q3-b",
+            "slot-0-q3-c",
+            "slot-0-q3-d",
+            "slot-0-q3-e",
+            "slot-0-q3-f",
+            "slot-0-q3-g",
+            "slot-0-q3-h"
+          ],
+          "feedback": {
+            "correct": "正确！除了乾卦是纯阳爻外，其他八卦都含有阴爻。",
+            "incorrect": "注意，乾卦由三个阳爻组成，没有阴爻；而其他卦都至少有一个阴爻。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp-yin-yang",
+            "slot-0-kp-bagua"
+          ],
+          "reviewable": true
+        },
+        {
+          "id": "slot-0-q4",
+          "type": "short-answer",
+          "prompt": "请从下往上写出离卦的符号（使用“—”表示阳爻，“--”表示阴爻，每行一个）",
+          "accepted": {
+            "normalize": "trim-lower",
+            "values": [
+              "--\n—\n--"
+            ]
+          },
+          "feedback": {
+            "correct": "正确！离卦（☲）从下往上依次是阴爻、阳爻、阴爻。",
+            "incorrect": "不对，离卦的符号是上下为阴爻，中间为阳爻。请再检查一下顺序。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp-bagua"
+          ],
+          "reviewable": true,
+          "aiEnhanceFeedback": false
+        },
+        {
+          "id": "slot-0-q5",
+          "type": "single-choice",
+          "prompt": "在六爻卦中，从下往上数第三爻称为什么？",
+          "choices": [
+            {
+              "id": "slot-0-q5-a",
+              "text": "初爻"
+            },
+            {
+              "id": "slot-0-q5-b",
+              "text": "二爻"
+            },
+            {
+              "id": "slot-0-q5-c",
+              "text": "三爻"
+            },
+            {
+              "id": "slot-0-q5-d",
+              "text": "上爻"
+            }
+          ],
+          "correctChoiceId": "slot-0-q5-c",
+          "feedback": {
+            "correct": "正确！第三爻通常简称为三爻。",
+            "incorrect": "注意，爻位从下往上依次是初、二、三、四、五、上，所以第三爻是三爻。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp-yao-position"
+          ],
+          "reviewable": true
+        },
+        {
+          "id": "slot-0-q6",
+          "type": "single-choice",
+          "prompt": "以下哪个卦象是“兑”？",
+          "choices": [
+            {
+              "id": "slot-0-q6-a",
+              "text": "☰"
+            },
+            {
+              "id": "slot-0-q6-b",
+              "text": "☱"
+            },
+            {
+              "id": "slot-0-q6-c",
+              "text": "☲"
+            },
+            {
+              "id": "slot-0-q6-d",
+              "text": "☵"
+            }
+          ],
+          "correctChoiceId": "slot-0-q6-b",
+          "feedback": {
+            "correct": "正确！兑卦的符号是☱，象征泽。",
+            "incorrect": "再看看，兑卦是☱，不是乾卦☰或离卦☲。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp-bagua"
+          ],
+          "reviewable": true
+        },
+        {
+          "id": "slot-0-q7",
+          "type": "short-answer",
+          "prompt": "请简要描述爻位“五”的象征意义（不超过50字）",
+          "accepted": {
+            "normalize": "trim-lower",
+            "values": [
+              "五爻通常代表尊位、中心或君主之位，象征事物的核心或高位。",
+              "五爻是尊位，象征中心、高贵或主导地位。"
+            ]
+          },
+          "feedback": {
+            "correct": "正确！五爻在卦中代表尊位，通常与中心、权威相关。",
+            "incorrect": "五爻是尊位，象征中心或高位，而不是初爻或末端。请再理解一下爻位的象征。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp-yao-position"
+          ],
+          "reviewable": true,
+          "aiEnhanceFeedback": false
+        },
+        {
+          "id": "slot-0-q8",
+          "type": "single-choice",
+          "prompt": "将乾卦（☰）的第二爻从阳爻变为阴爻，得到的新卦是？",
+          "choices": [
+            {
+              "id": "slot-0-q8-a",
+              "text": "坤卦"
+            },
+            {
+              "id": "slot-0-q8-b",
+              "text": "巽卦"
+            },
+            {
+              "id": "slot-0-q8-c",
+              "text": "离卦"
+            },
+            {
+              "id": "slot-0-q8-d",
+              "text": "坎卦"
+            }
+          ],
+          "correctChoiceId": "slot-0-q8-c",
+          "feedback": {
+            "correct": "正确！乾卦第二爻变为阴爻后，成为离卦（☲），象征火。",
+            "incorrect": "不对，乾卦的阳爻变阴爻后，卦象会改变。请回忆八卦的符号，想想哪个卦符合条件。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp-bagua",
+            "slot-0-kp-yin-yang"
+          ],
+          "reviewable": true
+        }
+      ],
+      "coveredGoals": [
+        "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+        "能够默写八卦卦名与基本卦象",
+        "能够识别并解释阴阳爻的含义",
+        "能够描述爻位的基本规则",
+        "能够默写八卦卦名与基本卦象，识别并解释阴阳爻的含义，描述爻位的基本规则。"
+      ],
+      "teachingSummary": "今天我们学习了《周易》的基本符号系统：阴阳爻（阳爻“—”和阴爻“--”）、八卦的卦名与卦象（乾为天、坤为地等），以及爻位的基本规则（从下往上数，初至上）。通过乾卦的示范，我们掌握了卦象的解读方法，并通过实验观察了爻变带来的卦象变化。练习帮助我们巩固了这些知识。"
+    }
+  },
+  "output": {
+    "draft": {
+      "activity": {
+        "id": "slot-0",
+        "title": "基础符号系统：阴阳、八卦与爻位",
+        "purpose": "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+        "contentBlocks": [
+          {
+            "type": "heading",
+            "blockId": "slot-0-intro-heading",
+            "level": 1,
+            "text": "引入"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-intro-prose",
+            "paragraphs": [
+              "小李最近面临一个抉择：是否要换一份工作。他听说《周易》可以帮助人分析形势，但他发现那些由长短横线组成的符号看起来神秘莫测。其实，这些符号并不难理解，它们就像一套特殊的文字，每个符号都有独特的含义。今天，我们就来解开这套符号系统的面纱，先从最基础的阴阳、八卦和爻位开始学起，帮助小李迈出第一步。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot-0-explain-heading",
+            "level": 1,
+            "text": "讲解"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-yin-yang-prose",
+            "paragraphs": [
+              "首先，我们来认识《周易》中最基本的符号：阴阳。阳爻用一条连续的横线“—”表示，象征阳刚、主动、明亮等特性；阴爻用两条断开的横线“--”表示，象征阴柔、被动、暗淡等特性。这两个简单的符号是构成所有卦象的基础。"
+            ]
+          },
+          {
+            "type": "table",
+            "blockId": "slot-0-bagua-table",
+            "headers": [
+              "卦名",
+              "符号",
+              "卦象"
+            ],
+            "rows": [
+              [
+                "乾",
+                "☰",
+                "天"
+              ],
+              [
+                "坤",
+                "☷",
+                "地"
+              ],
+              [
+                "震",
+                "☳",
+                "雷"
+              ],
+              [
+                "巽",
+                "☴",
+                "风"
+              ],
+              [
+                "坎",
+                "☵",
+                "水"
+              ],
+              [
+                "离",
+                "☲",
+                "火"
+              ],
+              [
+                "艮",
+                "☶",
+                "山"
+              ],
+              [
+                "兑",
+                "☱",
+                "泽"
+              ]
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-yao-position-prose",
+            "paragraphs": [
+              "接下来，了解爻位规则。在八卦中，每个卦由三个爻组成，从下往上依次称为初爻、二爻、三爻。在六十四卦中，则有六个爻，从下往上依次为初、二、三、四、五、上。不同的爻位有不同的象征意义，例如初爻通常代表基础或开始，五爻代表尊位或中心。"
+            ]
+          },
+          {
+            "type": "list",
+            "blockId": "slot-0-yao-list",
+            "ordered": true,
+            "items": [
+              "初爻：基础、开始",
+              "二爻：卑位、内在",
+              "三爻：下卦之顶、人事",
+              "四爻：上卦之下、进退",
+              "五爻：尊位、中心",
+              "上爻：极位、末端"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot-0-demo-heading",
+            "level": 1,
+            "text": "示范"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-demo-prose",
+            "paragraphs": [
+              "让我们以乾卦（☰）为例，演示如何解读一个卦。乾卦由三个阳爻组成，卦名为“乾”，卦象为“天”。在八卦中，它是纯阳之卦，代表刚健、主动。如果扩展到六爻卦，乾卦（六个阳爻）的爻位从下往上依次为初九、九二、九三、九四、九五、上九。",
+              "现在，我们做一个小实验：请尝试将乾卦（☰）的第二爻从阳爻变为阴爻。观察卦象的变化，并思考新卦的卦名和卦象。注意，只改变第二爻，其他爻保持不变。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot-0-practice-heading",
+            "level": 1,
+            "text": "练习"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-practice-prose",
+            "paragraphs": [
+              "请完成以下问题，检验你的理解。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot-0-summary-heading",
+            "level": 1,
+            "text": "小结"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot-0-summary-prose",
+            "paragraphs": [
+              "今天我们学习了阴阳爻、八卦的卦名与卦象，以及爻位的基本规则。记住这些基础符号是进一步学习《周易》的关键。"
+            ]
+          },
+          {
+            "type": "summary",
+            "blockId": "slot-0-summary-points",
+            "points": [
+              "阴爻“--”和阳爻“—”是基本符号",
+              "八卦包括乾、坤、震、巽、坎、离、艮、兑",
+              "卦象与自然事物对应",
+              "爻位从下往上数，各有象征"
+            ]
+          }
+        ],
+        "questionBindings": [
+          {
+            "bindingId": "slot-0-binding-0",
+            "questionId": "slot-0-q1",
+            "placement": "activity-end",
+            "required": true,
+            "order": 0
+          },
+          {
+            "bindingId": "slot-0-binding-1",
+            "questionId": "slot-0-q2",
+            "placement": "activity-end",
+            "required": true,
+            "order": 1
+          },
+          {
+            "bindingId": "slot-0-binding-2",
+            "questionId": "slot-0-q3",
+            "placement": "activity-end",
+            "required": true,
+            "order": 2
+          },
+          {
+            "bindingId": "slot-0-binding-3",
+            "questionId": "slot-0-q4",
+            "placement": "activity-end",
+            "required": true,
+            "order": 3
+          },
+          {
+            "bindingId": "slot-0-binding-4",
+            "questionId": "slot-0-q5",
+            "placement": "activity-end",
+            "required": true,
+            "order": 4
+          },
+          {
+            "bindingId": "slot-0-binding-5",
+            "questionId": "slot-0-q6",
+            "placement": "activity-end",
+            "required": true,
+            "order": 5
+          },
+          {
+            "bindingId": "slot-0-binding-6",
+            "questionId": "slot-0-q7",
+            "placement": "activity-end",
+            "required": true,
+            "order": 6
+          },
+          {
+            "bindingId": "slot-0-binding-7",
+            "questionId": "slot-0-q8",
+            "placement": "activity-end",
+            "required": true,
+            "order": 7
+          }
+        ],
+        "completionRule": {
+          "type": "required-questions-correct"
+        }
+      },
+      "questions": [
+        {
+          "id": "slot-0-q1",
+          "type": "single-choice",
+          "prompt": "以下哪个符号代表阳爻？",
+          "choices": [
+            {
+              "id": "slot-0-q1-a",
+              "text": "—"
+            },
+            {
+              "id": "slot-0-q1-b",
+              "text": "--"
+            },
+            {
+              "id": "slot-0-q1-c",
+              "text": "☰"
+            },
+            {
+              "id": "slot-0-q1-d",
+              "text": "☷"
+            }
+          ],
+          "correctChoiceId": "slot-0-q1-a",
+          "feedback": {
+            "correct": "正确！阳爻用一条连续的横线表示。",
+            "incorrect": "不对，阳爻是一条连续的横线“—”，而不是断开的或八卦符号。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp-yin-yang"
+          ],
+          "reviewable": true
+        },
+        {
+          "id": "slot-0-q2",
+          "type": "single-choice",
+          "prompt": "坤卦的卦名和卦象是什么？",
+          "choices": [
+            {
+              "id": "slot-0-q2-a",
+              "text": "乾，天"
+            },
+            {
+              "id": "slot-0-q2-b",
+              "text": "坤，地"
+            },
+            {
+              "id": "slot-0-q2-c",
+              "text": "震，雷"
+            },
+            {
+              "id": "slot-0-q2-d",
+              "text": "巽，风"
+            }
+          ],
+          "correctChoiceId": "slot-0-q2-b",
+          "feedback": {
+            "correct": "正确！坤卦象征地，卦象为☷。",
+            "incorrect": "再想想，坤卦代表地，与乾卦的天相对。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp-bagua"
+          ],
+          "reviewable": true
+        },
+        {
+          "id": "slot-0-q3",
+          "type": "multiple-choice",
+          "prompt": "在以下八卦中，哪些卦含有阴爻？（可多选）",
+          "choices": [
+            {
+              "id": "slot-0-q3-a",
+              "text": "乾"
+            },
+            {
+              "id": "slot-0-q3-b",
+              "text": "坤"
+            },
+            {
+              "id": "slot-0-q3-c",
+              "text": "震"
+            },
+            {
+              "id": "slot-0-q3-d",
+              "text": "巽"
+            },
+            {
+              "id": "slot-0-q3-e",
+              "text": "坎"
+            },
+            {
+              "id": "slot-0-q3-f",
+              "text": "离"
+            },
+            {
+              "id": "slot-0-q3-g",
+              "text": "艮"
+            },
+            {
+              "id": "slot-0-q3-h",
+              "text": "兑"
+            }
+          ],
+          "correctChoiceIds": [
+            "slot-0-q3-b",
+            "slot-0-q3-c",
+            "slot-0-q3-d",
+            "slot-0-q3-e",
+            "slot-0-q3-f",
+            "slot-0-q3-g",
+            "slot-0-q3-h"
+          ],
+          "feedback": {
+            "correct": "正确！除了乾卦是纯阳爻外，其他八卦都含有阴爻。",
+            "incorrect": "注意，乾卦由三个阳爻组成，没有阴爻；而其他卦都至少有一个阴爻。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp-yin-yang",
+            "slot-0-kp-bagua"
+          ],
+          "reviewable": true
+        },
+        {
+          "id": "slot-0-q4",
+          "type": "short-answer",
+          "prompt": "请从下往上写出离卦的符号（使用“—”表示阳爻，“--”表示阴爻，每行一个）",
+          "accepted": {
+            "normalize": "trim-lower",
+            "values": [
+              "--\n—\n--"
+            ]
+          },
+          "feedback": {
+            "correct": "正确！离卦（☲）从下往上依次是阴爻、阳爻、阴爻。",
+            "incorrect": "不对，离卦的符号是上下为阴爻，中间为阳爻。请再检查一下顺序。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp-bagua"
+          ],
+          "reviewable": true,
+          "aiEnhanceFeedback": false
+        },
+        {
+          "id": "slot-0-q5",
+          "type": "single-choice",
+          "prompt": "在六爻卦中，从下往上数第三爻称为什么？",
+          "choices": [
+            {
+              "id": "slot-0-q5-a",
+              "text": "初爻"
+            },
+            {
+              "id": "slot-0-q5-b",
+              "text": "二爻"
+            },
+            {
+              "id": "slot-0-q5-c",
+              "text": "三爻"
+            },
+            {
+              "id": "slot-0-q5-d",
+              "text": "上爻"
+            }
+          ],
+          "correctChoiceId": "slot-0-q5-c",
+          "feedback": {
+            "correct": "正确！第三爻通常简称为三爻。",
+            "incorrect": "注意，爻位从下往上依次是初、二、三、四、五、上，所以第三爻是三爻。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp-yao-position"
+          ],
+          "reviewable": true
+        },
+        {
+          "id": "slot-0-q6",
+          "type": "single-choice",
+          "prompt": "以下哪个卦象是“兑”？",
+          "choices": [
+            {
+              "id": "slot-0-q6-a",
+              "text": "☰"
+            },
+            {
+              "id": "slot-0-q6-b",
+              "text": "☱"
+            },
+            {
+              "id": "slot-0-q6-c",
+              "text": "☲"
+            },
+            {
+              "id": "slot-0-q6-d",
+              "text": "☵"
+            }
+          ],
+          "correctChoiceId": "slot-0-q6-b",
+          "feedback": {
+            "correct": "正确！兑卦的符号是☱，象征泽。",
+            "incorrect": "再看看，兑卦是☱，不是乾卦☰或离卦☲。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp-bagua"
+          ],
+          "reviewable": true
+        },
+        {
+          "id": "slot-0-q7",
+          "type": "short-answer",
+          "prompt": "请简要描述爻位“五”的象征意义（不超过50字）",
+          "accepted": {
+            "normalize": "trim-lower",
+            "values": [
+              "五爻通常代表尊位、中心或君主之位，象征事物的核心或高位。",
+              "五爻是尊位，象征中心、高贵或主导地位。"
+            ]
+          },
+          "feedback": {
+            "correct": "正确！五爻在卦中代表尊位，通常与中心、权威相关。",
+            "incorrect": "五爻是尊位，象征中心或高位，而不是初爻或末端。请再理解一下爻位的象征。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp-yao-position"
+          ],
+          "reviewable": true,
+          "aiEnhanceFeedback": false
+        },
+        {
+          "id": "slot-0-q8",
+          "type": "single-choice",
+          "prompt": "将乾卦（☰）的第二爻从阳爻变为阴爻，得到的新卦是？",
+          "choices": [
+            {
+              "id": "slot-0-q8-a",
+              "text": "坤卦"
+            },
+            {
+              "id": "slot-0-q8-b",
+              "text": "巽卦"
+            },
+            {
+              "id": "slot-0-q8-c",
+              "text": "离卦"
+            },
+            {
+              "id": "slot-0-q8-d",
+              "text": "坎卦"
+            }
+          ],
+          "correctChoiceId": "slot-0-q8-c",
+          "feedback": {
+            "correct": "正确！乾卦第二爻变为阴爻后，成为离卦（☲），象征火。",
+            "incorrect": "不对，乾卦的阳爻变阴爻后，卦象会改变。请回忆八卦的符号，想想哪个卦符合条件。"
+          },
+          "knowledgePointIds": [
+            "slot-0-kp-bagua",
+            "slot-0-kp-yin-yang"
+          ],
+          "reviewable": true
+        }
+      ],
+      "coveredGoals": [
+        "建立对阴阳、八卦、爻象等《周易》基本语言的认知",
+        "能够默写八卦卦名与基本卦象",
+        "能够识别并解释阴阳爻的含义",
+        "能够描述爻位的基本规则",
+        "能够默写八卦卦名与基本卦象，识别并解释阴阳爻的含义，描述爻位的基本规则。"
+      ],
+      "teachingSummary": "今天我们学习了《周易》的基本符号系统：阴阳爻（阳爻“—”和阴爻“--”）、八卦的卦名与卦象（乾为天、坤为地等），以及爻位的基本规则（从下往上数，初至上）。通过乾卦的示范，我们掌握了卦象的解读方法，并通过实验观察了爻变带来的卦象变化。练习帮助我们巩固了这些知识。"
+    },
+    "diagnostics": null,
+    "warning": null
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "60917f2db0f94916f9e9f6aa1653d32db6f7d309742de96241e7f53de89537c1",
+  "outputHash": "5c026ec99931fe2b4a0871ae74f03ea103a23dd81d5c2c925737a0197679334c",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

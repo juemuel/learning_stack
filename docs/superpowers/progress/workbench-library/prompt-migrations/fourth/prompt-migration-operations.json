@@ -1,0 +1,30 @@
+[
+  {
+    "path": "",
+    "method": "GET",
+    "status": 200,
+    "active": "e50610f1884cec42c44dd4e4c38b9b5dcebb3ec5fcc6c811b80b899649769fa6",
+    "draft": "d4d93260375ab299406f3088587f15d4799c06b3085bc46ca15f955c68de23bf"
+  },
+  {
+    "path": "/draft",
+    "method": "PUT",
+    "status": 200,
+    "active": "e50610f1884cec42c44dd4e4c38b9b5dcebb3ec5fcc6c811b80b899649769fa6",
+    "draft": "bf4ca9d934779d4a16b49341515571514ce3284fb2a4f81b7b4fd0c5ca4d83f0"
+  },
+  {
+    "path": "/activate",
+    "method": "POST",
+    "status": 200,
+    "active": "bf4ca9d934779d4a16b49341515571514ce3284fb2a4f81b7b4fd0c5ca4d83f0",
+    "draft": "bf4ca9d934779d4a16b49341515571514ce3284fb2a4f81b7b4fd0c5ca4d83f0"
+  },
+  {
+    "path": "/draft",
+    "method": "PUT",
+    "status": 200,
+    "active": "bf4ca9d934779d4a16b49341515571514ce3284fb2a4f81b7b4fd0c5ca4d83f0",
+    "draft": "29ceafd23c57a4c8393fbdd69238da0c5c32b730eccb035cb75c775be5b8dbb0"
+  }
+]

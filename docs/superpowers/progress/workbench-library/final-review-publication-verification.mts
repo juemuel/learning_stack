@@ -1,0 +1,24 @@
+import {readFile,writeFile,stat} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
+import {join} from 'node:path';
+const app='C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio';
+const evidence='D:/proj/learning_stack/docs/superpowers/progress/workbench-library';
+const root='D:/proj/learning_stack/.learning-studio/cfa-adaptive';
+const keyHash='b98d2e1941a6ddf9394e1cba245cebd1486cc6803a8fec101a43eb80f23eba29';
+const {WorkbenchCandidateStore}=await import(pathToFileURL(app+'/src/modules/prompts/workbench-candidate-store.ts').href);
+const {WorkbenchCandidatePublisher}=await import(pathToFileURL(app+'/src/modules/prompts/workbench-candidate-publisher.ts').href);
+const {CourseLock}=await import(pathToFileURL(app+'/src/modules/authoring/course-lock.ts').href);
+const {contentHash}=await import(pathToFileURL(app+'/src/modules/prompts/prompt-bundle.ts').href);
+const store=new WorkbenchCandidateStore(join(root,'prompt-workbench/candidates'));
+const receipt=await store.reservation(keyHash);
+if(!receipt)throw new Error('Missing exact receipt');
+const originalBytes=await readFile(join(store.root,'reservations',keyHash+'.json'));
+const verified=await new WorkbenchCandidatePublisher(root,store,new CourseLock()).readPublished(receipt);
+const paths=[join(root,'syllabus',receipt.courseId),join(root,'adaptive',receipt.courseId),join(store.root,'staging',keyHash,'syllabus',receipt.courseId),join(store.root,'staging',keyHash,'adaptive',receipt.courseId)];
+const presence=await Promise.all(paths.map(async path=>{try{const info=await stat(path);return {path,exists:true,isDirectory:info.isDirectory(),modifiedAt:info.mtime.toISOString()};}catch(error){if((error as any).code==='ENOENT')return {path,exists:false};throw error;}}));
+const bytesAfter=await readFile(join(store.root,'reservations',keyHash+'.json'));
+if(!originalBytes.equals(bytesAfter))throw new Error('Receipt changed during read-only inspection');
+const result={inspectedAt:new Date().toISOString(),flowId:receipt.candidate.flowId,courseId:receipt.courseId,title:receipt.title,receiptState:receipt.state,receiptHashValid:true,candidatePayloadHashValid:receipt.candidate.outputHash===contentHash(receipt.candidate.activityPayload),resultMatchesVerified:JSON.stringify(receipt.result)===JSON.stringify(verified),verified,presence,receiptBytesUnchangedDuringInspection:true,action:'read-only receipt + readPublished verification; no publish/resume/recovery/write on runtime'};
+await writeFile(join(evidence,'final-review-publication-verification.json'),JSON.stringify(result,null,2));
+console.log(JSON.stringify(result,null,2));
+

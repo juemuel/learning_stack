@@ -1,0 +1,15 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const dir='D:/proj/learning_stack/docs/superpowers/progress/contract-prompt-consistency';
+const file='C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/src/modules/adaptive/adaptive-quality-gate.ts';
+const before=await readFile(dir+'/adaptive-quality-gate.before.ts','utf8');
+assert.equal(await readFile(file,'utf8'),await readFile(dir+'/adaptive-quality-gate.after.ts','utf8'),'Source changed concurrently');
+const anchor='export function validatePlan(';
+assert(before.includes(anchor));
+const old='for (const section of context.learningDesign.contentPolicy.excludedSections) if (section && haystack.includes(section.toLowerCase())) issues.push("excluded section: " + section);';
+assert(before.includes(old));
+const helper=await readFile(dir+'/exclusion-helper.txt','utf8');
+const after=before.replace(anchor,()=>helper+anchor).replace(old,'for (const section of context.learningDesign.contentPolicy.excludedSections) if (section && exclusionHaystack(activity.contentBlocks, section).includes(section.toLowerCase())) issues.push("excluded section: " + section);');
+await writeFile(file,after);
+await writeFile(dir+'/adaptive-quality-gate.after.ts',after);
+console.log('Changed only exclusion disclaimer detection; original content and all other checks unchanged.');

@@ -1,0 +1,75 @@
+$ vitest run "tests/adaptive/adaptive-teaching-contract.test.ts"
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/adaptive/adaptive-teaching-contract.test.ts (3 tests | 2 failed) 165ms
+   × draft and editor carry goal-driven numeric and conceptual teaching contracts (symbolic=true) 72ms
+   × draft and editor carry goal-driven numeric and conceptual teaching contracts (symbolic=false) 50ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/adaptive/adaptive-teaching-contract.test.ts > draft and editor carry goal-driven numeric and conceptual teaching contracts (symbolic=true)
+ FAIL  tests/adaptive/adaptive-teaching-contract.test.ts > draft and editor carry goal-driven numeric and conceptual teaching contracts (symbolic=false)
+AssertionError: expected 'Generate only the current slot of a f…' to contain 'Only when the current goal or actual …'
+
+- Expected
++ Received
+
+- Only when the current goal or actual evidence involves arithmetic
++ Generate only the current slot of a frozen teaching plan. Output exactly JSON:
++ { "activity": Activity, "questions": Question[], "coveredGoals": string[], "teachingSummary": string }.
++ Activity.id equals slot.slotId; coveredGoals must copy slot.requiredCoverage verbatim, never substitute slot.goal or paraphrase it. Do not generate later activity bodies. Teach every concrete requirement in slot.goal together with slot.requiredCoverage, allocated requiredSections and the relevant current-slot contract purposes and expectedEvidence, within blueprint scope and boundaries. Every slot.requiredCoverage entry is a complete local teaching or assessment obligation, including literal allocated contract purposes and expectedEvidence. Carry out each concrete condition instead of reducing it to a generic label. A coverage label does not replace a more specific condition in the frozen goal; coveredGoals still copies only slot.requiredCoverage verbatim. Respect remainingLoadBudget: it is the consumable budget for this slot after reserving at least one content block for each later required slot. Duplicate rules use the strictest finite maximum. Use unique block/binding/question IDs within this run.
++ Build a complete teaching segment appropriate to its goal: start with a concrete decision or situation and its intuitive meaning, then the rule/formula, a parameter table with symbol, meaning, value and unit, a self-contained worked example with every intermediate substitution and its economic/practical interpretation, then independent transfer checks and a compact summary. Use headings to structure these teaching panels and include allocated requiredSections names verbatim. Numerical processes need a stepwise table showing evolving inputs and outputs; explain why a tempting alternative fails by comparing actual values, and include a small parameter-change experiment when within scope. Do not replace explanation by a wall of definitions or formulas. In transfer checks use different numeric inputs from the fully solved examples; never solve the same checkpoint in prose, tables, summaries or callouts. For explanation or causal reasoning use single-choice with plausible misconception distractors rather than required exact-match free text; short-answer is for objective numeric or fixed-token answers only. Correct feedback explains the computation and meaning; incorrect feedback names the reasoning to revisit without disclosing the final answer. Use one mathematical expression per formula block, with valid JSON-escaped LaTeX; no literal backslash-n separators or multiple equations in one field. Put display mathematics in formula blocks, not LaTeX commands in ordinary prose/table/feedback text; ordinary text uses readable arithmetic. All 16 block types and 5 question types use the following exact vocabulary:
++ Activity = { "id": string, "title": string, "kind": string, "purpose": string,
++   "contentBlocks": ContentBlock[], "questionBindings": QuestionBinding[],
++   "completionRule": { "type": "required-questions-correct" } | { "type": "content-read" } | { "type": "review-checkpoint" } }
++
++ ContentBlock 的 "type" 只允许以下 16 个值之一，且各类型的字段必须严格一致（不要发明新类型、不要增删字段）：
++ - "heading": { "type", "blockId", "level": 1-3 的整数, "text": string }
++ - "prose": { "type", "blockId", "paragraphs": string[] }
++ - "list": { "type", "blockId", "ordered": boolean, "items": string[] }
++ - "table": { "type", "blockId", "headers": string[], "rows": string[][] }
++ - "callout": { "type", "blockId", "tone": "info"|"warning"|"tip", "text": string }
++ - "quote": { "type", "blockId", "text": string, "source"?: string }
++ - "code": { "type", "blockId", "language": string, "code": string }
++ - "formula": { "type", "blockId", "latex": string }
++ - "image": { "type", "blockId", "assetRef": string, "alt": string }
++ - "summary": { "type", "blockId", "points": string[] }
++ - "divider": { "type", "blockId" }
++ - "vocabulary-grid": { "type", "blockId", "entries": [{ "term": string, "reading"?: string, "meaning": string }] }
++ - "kana-grid": { "type", "blockId", "cells": [{ "kana": string, "romaji": string }] }
++ - "grammar-pattern": { "type", "blockId", "pattern": string, "explanation": string, "examples": string[] }
++ - "dialogue-table": { "type", "blockId", "lines": [{ "speaker": string, "text": string }] }
++ - "reading-passage": { "type", "blockId", "title"?: string, "paragraphs": string[] }
++
++ QuestionBinding 必须恰好包含这四个字段（缺一不可）：
++ { "bindingId": string, "questionId": string, "placement": "activity-end" | { "anchorBlockId": string }, "required": boolean, "order": 0 起的整数 }
++
++ Question 的公共字段（所有题型必填）：{ "id", "prompt", "feedback": { "correct": string, "incorrect": string }, "knowledgePointIds": string[], "reviewable": boolean }，
++ 按 "type" 分五种（字段同样严格一致）：
++ - "single-choice": 公共字段 + { "choices": [{ "id", "text" }, ...至少 2 项], "correctChoiceId": string（必须是 choices 中某个 id） }
++ - "multiple-choice": 公共字段 + { "choices": [...], "correctChoiceIds": string[]（都须在 choices 中） }
++ - "short-answer": 公共字段 + { "accepted": { "normalize": "trim"|"trim-lower"|"none", "values": string[] }, "aiEnhanceFeedback": boolean }
++ - "self-check": 公共字段 + { "rubric": string[] }
++ - "recall-prompt": 公共字段 + { "hints": string[] }
++
++
++ Required bindings only reference local single-choice, multiple-choice or short-answer questions and require required-questions-correct. Read-only activities may have no questions. Never reveal grading payload in content, prompts or extra fields. All question scenarios are self-contained; verify arithmetic and derivations. accepted.values must contain complete legal answers, never bare keywords for explanatory competence. Prefer choice questions for explanation. Required adaptive short-answer always sets aiEnhanceFeedback:false; no AI upgrading of grades. Each evidence.question contains the immutable source question prompt/type and choice IDs with text. Interpret evidence.answer using those choices, not an unexplained ID. Use both incorrect and correct actual attempts and feedback for contextual repair without omitting the next goal. When an error is followed by a correct attempt, quote the actual answer or selected choice text and show a correct contrasting calculation before bridging to the new goal. Attribute a mistaken operation only when the chosen text or written answer explicitly states it and its computed result agrees with the recorded answer. Numeric-only errors and generic feedback do not establish which operation the learner used; feedback is a checking suggestion, not causal evidence. Do not pretend a corrected attempt erases the earlier error or proves durable mastery. On an all-correct path acknowledge only the demonstrated evidence, bridge concisely, and keep the full new teaching goal without repeating unnecessary remediation. Unknown evidence means unknown mastery; reading proves only reading. Retain prior concepts, terms, examples and derivations in history summary. Use only resolvedQuestionFormats as the executable question-type allowance; it conservatively interprets legacy assessment container labels without changing the frozen contract. An empty allowance permits no questions. Follow contract interaction and mastery policies.
+
+ ❯ tests/adaptive/adaptive-teaching-contract.test.ts:26:26
+     24|   const input = JSON.parse(request.user);
+     25|   const editor = buildActivityEditorRequest(ctx, activity(ctx), reques…
+     26|   expect(request.system).toContain("Only when the current goal or actu…
+       |                          ^
+     27|   expect(request.system).toContain("For conceptual or symbolic goals");
+     28|   expect(request.system).toContain("relationship/structure table");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  03:44:25
+   Duration  525ms (transform 136ms, setup 0ms, import 234ms, tests 165ms, environment 0ms)
+
+[ELIFECYCLE] Test failed. See above for more details.

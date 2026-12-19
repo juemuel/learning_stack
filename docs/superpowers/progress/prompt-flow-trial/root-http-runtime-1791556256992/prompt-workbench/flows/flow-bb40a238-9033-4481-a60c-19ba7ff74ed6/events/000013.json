@@ -1,0 +1,10 @@
+{
+  "eventId": "67eecfb3-a60e-4ebc-96e8-898b85b37a7a",
+  "seq": 13,
+  "edgeId": "activity-normalize->activity-final-gate",
+  "fromStepId": "flow-bb40a238-9033-4481-a60c-19ba7ff74ed6-step-023",
+  "toStepId": "flow-bb40a238-9033-4481-a60c-19ba7ff74ed6-step-024",
+  "status": "completed",
+  "at": "2026-10-09T14:30:57.980Z",
+  "reason": null
+}

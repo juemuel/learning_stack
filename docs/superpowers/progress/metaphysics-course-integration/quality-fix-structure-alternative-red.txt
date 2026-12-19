@@ -1,0 +1,37 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/adaptive/adaptive-symbolic-quality.test.ts (26 tests | 3 failed) 1219ms
+   × an explicitly permitted diagram alternative does not force a table: 每步包含结构关系表或图示 42ms
+   × an explicitly permitted diagram alternative does not force a table: 每步包含结构关系表或者图示 42ms
+   × an explicitly permitted diagram alternative does not force a table: 每步以问题引入，包含结构关系表或使用图示。 44ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/adaptive/adaptive-symbolic-quality.test.ts > an explicitly permitted diagram alternative does not force a table: 每步包含结构关系表或图示
+ FAIL  tests/adaptive/adaptive-symbolic-quality.test.ts > an explicitly permitted diagram alternative does not force a table: 每步包含结构关系表或者图示
+ FAIL  tests/adaptive/adaptive-symbolic-quality.test.ts > an explicitly permitted diagram alternative does not force a table: 每步以问题引入，包含结构关系表或使用图示。
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/adaptive/adaptive-symbolic-quality.test.ts:87:92
+     85|   "每步以问题引入，包含结构关系表或使用图示。",
+     86| ])("an explicitly permitted diagram alternative does not force a table…
+     87|   expect((await candidate("unused", [], { interactionRules: [rule], re…
+       |                                                                                            ^
+     88| });
+     89|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 23 passed (26)
+   Start at  04:22:26
+   Duration  1.57s (transform 130ms, setup 0ms, import 227ms, tests 1.22s, environment 0ms)
+

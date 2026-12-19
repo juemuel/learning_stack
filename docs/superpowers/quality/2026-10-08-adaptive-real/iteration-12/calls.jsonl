@@ -1,0 +1,3 @@
+{"n":1,"phase":"plan","model":"dots3-note-prev","hash":"fa9eeeea4c2a55ff2fcb728de3e196910dc653f4080b2d42ae81f9affacbf17d","milliseconds":28133,"status":"received","bytes":2495}
+{"n":2,"phase":"draft","model":"dots3-note-prev","hash":"c43262183c131716cc94c92da88790b7301a6630c148631de8e1bcf029b9878c","milliseconds":48542,"status":"received","bytes":6120}
+{"n":3,"phase":"editor","model":"dots3-note-prev","hash":"4d26ff94527524fd0f16de3f4775601baf69f2368add925cfdeb21f9a76ce7a0","milliseconds":240004,"status":"failed","reason":"AIGatewayError: AI 请求失败：AI 请求超时（240000ms）"}

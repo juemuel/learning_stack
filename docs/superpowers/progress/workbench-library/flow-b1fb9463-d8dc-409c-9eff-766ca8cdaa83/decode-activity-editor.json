@@ -1,0 +1,262 @@
+{
+  "flowId": "flow-b1fb9463-d8dc-409c-9eff-766ca8cdaa83",
+  "stepId": "flow-b1fb9463-d8dc-409c-9eff-766ca8cdaa83-step-018",
+  "record": {
+    "stepId": "flow-b1fb9463-d8dc-409c-9eff-766ca8cdaa83-step-018",
+    "templateStepId": "decode:activity-editor",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:activity-editor",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T18:06:32.574Z",
+    "finishedAt": "2026-10-11T18:06:32.579Z",
+    "durationMilliseconds": 5,
+    "callStarted": null,
+    "inputHash": "173e8d64459c7d1683a8277b96b7fb5141f0e8abe35c0ddce5f35bc215fb18d5",
+    "outputHash": "17b59ffa40dda889676082868bd05b2e42329f82ae432294245456588a74b32f",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "```json\n{\n  \"activity\": {\n    \"id\": \"slot-0\",\n    \"title\": \"货币时间价值基础：现值与终值\",\n    \"kind\": \"teaching\",\n    \"purpose\": \"掌握货币时间价值的现值与终值含义、单位及双向一期代入计算。\",\n    \"contentBlocks\": [\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot-0-b1\",\n        \"level\": 1,\n        \"text\": \"概念讲解\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot-0-b2\",\n        \"paragraphs\": [\n          \"在我们的虚构教学场景中，小明是一个刚开始管理零花钱的学生。他今年收到了一笔零花钱，但他也在想：如果我现在有100元，和一年后有100元，哪个更划算？答案是现在的100元更划算，因为现在的钱可以存起来赚利息。这就是货币时间价值的核心：钱在不同时间点的价值不同。\",\n          \"我们把现在的钱的价值叫做现值（Present Value，PV），把未来的钱的价值叫做终值（Future Value，FV）。在这个例子中，现在的100元是现值，一年后的105元（假设年利率5%）是终值。单位都是元。\",\n          \"这里有一个关键条件：我们假设年利率是r，而且只考虑一期计息。因为只有一期，利息计算很简单：利息 = 本金 × 利率。\"\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot-0-b3\",\n        \"level\": 1,\n        \"text\": \"示例\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot-0-b4\",\n        \"paragraphs\": [\n          \"让我们一步步示范双向计算。正向计算：已知现值求终值。小明现在有100元，年利率5%。一年后的终值 = 现值 × (1 + 利率) = 100 × (1 + 0.05) = 100 × 1.05 = 105元。意思是，现在存100元，一年后可以拿到105元。\",\n          \"反向计算：已知终值求现值。如果小明一年后想得到105元，现在需要存多少？现值 = 终值 / (1 + 利率) = 105 / (1 + 0.05) = 105 / 1.05 = 100元。意思是，一年后的105元相当于现在的100元。\"\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot-0-b5\",\n        \"level\": 1,\n        \"text\": \"小实验\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot-0-b6\",\n        \"paragraphs\": [\n          \"请你跟着做以下实验，体会利率变化对终值和现值的影响：\",\n          \"1. 记住原条件：本金100元，年利率5%。正向计算一年后终值为105元；反向计算一年后105元对应的现值为100元。\",\n          \"2. 只改变利率，将利率改为10%。重新计算正向：100 × (1 + 0.10) = 110元。记录变化：终值从105元增加到110元。\",\n          \"3. 保持终值105元不变，用新利率计算反向：105 ÷ (1 + 0.10) ≈ 95.45元。记录变化：现值从100元减少到95.45元。\",\n          \"4. 观察并解释：利率升高，同样的本金产生更多利息，所以终值变大；而要达到同样的未来值，现在需要存更少的钱，即现值变小。反之，如果利率降低，终值会变小，现值会变大。\",\n          \"注意：本实验中我们只改变了利率，本金（100元）和期数（1年）始终保持不变。\"\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot-0-b7\",\n        \"level\": 1,\n        \"text\": \"小结\"\n      },\n      {\n        \"type\": \"summary\",\n        \"blockId\": \"slot-0-b8\",\n        \"points\": [\n          \"现值（PV）是现在的钱的价值，终值（FV）是未来的钱的价值，单位都是元。\",\n          \"双向一期代入：正向 FV = PV × (1 + r)，反向 PV = FV / (1 + r)。\",\n          \"利率变化的影响：利率越高，同一现值的终值越大，同一终值的现值越小。注意：这一结论仅在利率为正时成立，且我们假设存款无风险、可兑现。\"\n        ]\n      }\n      ],\n      \"questionBindings\": [\n        {\n          \"bindingId\": \"slot-0-b9\",\n          \"questionId\": \"slot-0-q1\",\n          \"placement\": \"activity-end\",\n          \"required\": true,\n          \"order\": 0\n        },\n        {\n          \"bindingId\": \"slot-0-b10\",\n          \"questionId\": \"slot-0-q2\",\n          \"placement\": \"activity-end\",\n          \"required\": true,\n          \"order\": 1\n        },\n        {\n          \"bindingId\": \"slot-0-b11\",\n          \"questionId\": \"slot-0-q3\",\n          \"placement\": \"activity-end\",\n          \"required\": true,\n          \"order\": 2\n        },\n        {\n          \"bindingId\": \"slot-0-b12\",\n          \"questionId\": \"slot-0-q4\",\n          \"placement\": \"activity-end\",\n          \"required\": true,\n          \"order\": 3\n        }\n      ],\n      \"completionRule\": {\n        \"type\": \"required-questions-correct\"\n      }\n    },\n    \"questions\": [\n      {\n        \"id\": \"slot-0-q1\",\n        \"prompt\": \"小明现在有100元，年利率5%，一年后他拥有的钱是：\",\n        \"type\": \"single-choice\",\n        \"feedback\": {\n          \"correct\": \"正确！一年后拥有的钱是终值（Future Value）。我们学过，现在的钱在未来时间点的价值叫做终值。\",\n          \"incorrect\": \"再想想：我们把现在的钱的价值叫做现值，而一年后那个时间点的钱的价值才是终值。\"\n        },\n        \"knowledgePointIds\": [\n          \"pv-fv-meaning\"\n        ],\n        \"reviewable\": true,\n        \"choices\": [\n          {\n            \"id\": \"a\",\n            \"text\": \"现值\"\n          },\n          {\n            \"id\": \"b\",\n            \"text\": \"终值\"\n          },\n          {\n            \"id\": \"c\",\n            \"text\": \"本金\"\n          },\n          {\n            \"id\": \"d\",\n            \"text\": \"利息\"\n          }\n        ],\n        \"correctChoiceId\": \"b\"\n      },\n      {\n        \"id\": \"slot-0-q2\",\n        \"prompt\": \"小明现在有200元，年利率4%，一年后的终值是多少元？（只输入数字）\",\n        \"type\": \"short-answer\",\n        \"feedback\": {\n          \"correct\": \"正确！200 × (1 + 0.04) = 208元。这就是正向一期代入：终值 = 现值 × (1 + 利率)。\",\n          \"incorrect\": \"检查一下：是不是忘了把百分比转成小数？4% = 0.04，然后用200乘以1.04。\"\n        },\n        \"knowledgePointIds\": [\n          \"fv-calculation\"\n        ],\n        \"reviewable\": true,\n        \"accepted\": {\n          \"normalize\": \"trim\",\n          \"values\": [\n            \"208\"\n          ]\n        },\n        \"aiEnhanceFeedback\": false\n      },\n      {\n        \"id\": \"slot-0-q3\",\n        \"prompt\": \"小明希望一年后得到150元，年利率5%，现在需要存多少元？\",\n        \"type\": \"single-choice\",\n        \"feedback\": {\n          \"correct\": \"正确！150 ÷ (1 + 0.05) ≈ 142.86元。这是反向计算：现值 = 终值 ÷ (1 + 利率)。\",\n          \"incorrect\": \"检查一下：你是用150乘以1.05了吗？那是正向计算。求现值应该用除法，把终值除以(1+利率)。\"\n        },\n        \"knowledgePointIds\": [\n          \"pv-calculation\"\n        ],\n        \"reviewable\": true,\n        \"choices\": [\n          {\n            \"id\": \"a\",\n            \"text\": \"142.86\"\n          },\n          {\n            \"id\": \"b\",\n            \"text\": \"150\"\n          },\n          {\n            \"id\": \"c\",\n            \"text\": \"157.5\"\n          },\n          {\n            \"id\": \"d\",\n            \"text\": \"140\"\n          }\n        ],\n        \"correctChoiceId\": \"a\"\n      },\n      {\n        \"id\": \"slot-0-q4\",\n        \"prompt\": \"小明现在有300元，年利率3%，一年后的终值比利率为5%时多还是少？\",\n        \"type\": \"single-choice\",\n        \"feedback\": {\n          \"correct\": \"正确！利率低时，同样的本金产生的利息少，所以终值更少。300×1.03=309，而300×1.05=315。\",\n          \"incorrect\": \"检查一下：利率和终值的关系是怎样的？利率越高，利息越多，终值越大。那么利率降低时，终值会如何变化？\"\n        },\n        \"knowledgePointIds\": [\n          \"interest-rate-effect\"\n        ],\n        \"reviewable\": true,\n        \"choices\": [\n          {\n            \"id\": \"a\",\n            \"text\": \"更多\"\n          },\n          {\n            \"id\": \"b\",\n            \"text\": \"更少\"\n          },\n          {\n            \"id\": \"c\",\n            \"text\": \"一样\"\n          },\n          {\n            \"id\": \"d\",\n            \"text\": \"无法确定\"\n          }\n        ],\n        \"correctChoiceId\": \"b\"\n      }\n    ],\n    \"coveredGoals\": [\n      \"掌握货币时间价值的现值与终值含义、单位及双向一期代入计算。\"\n    ],\n    \"teachingSummary\": \"本节课我们通过零花钱储蓄的虚构场景，学习了货币时间价值的现值与终值。现值是未来的钱折算到现在的价值，终值是现在的钱在未来某个时间点的价值，单位都是元。我们示范了双向一期代入计算：正向FV=PV×(1+r)，反向PV=FV/(1+r)。通过改变利率的小实验，我们看到利率越高，终值越大，现值越小（注意：这一结论仅在利率为正时成立）。最后我们独立计算了不同参数下的结果，巩固了理解。\"\n  }\n```"
+  },
+  "output": {
+    "activity": {
+      "id": "slot-0",
+      "title": "货币时间价值基础：现值与终值",
+      "kind": "teaching",
+      "purpose": "掌握货币时间价值的现值与终值含义、单位及双向一期代入计算。",
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "blockId": "slot-0-b1",
+          "level": 1,
+          "text": "概念讲解"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-b2",
+          "paragraphs": [
+            "在我们的虚构教学场景中，小明是一个刚开始管理零花钱的学生。他今年收到了一笔零花钱，但他也在想：如果我现在有100元，和一年后有100元，哪个更划算？答案是现在的100元更划算，因为现在的钱可以存起来赚利息。这就是货币时间价值的核心：钱在不同时间点的价值不同。",
+            "我们把现在的钱的价值叫做现值（Present Value，PV），把未来的钱的价值叫做终值（Future Value，FV）。在这个例子中，现在的100元是现值，一年后的105元（假设年利率5%）是终值。单位都是元。",
+            "这里有一个关键条件：我们假设年利率是r，而且只考虑一期计息。因为只有一期，利息计算很简单：利息 = 本金 × 利率。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-0-b3",
+          "level": 1,
+          "text": "示例"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-b4",
+          "paragraphs": [
+            "让我们一步步示范双向计算。正向计算：已知现值求终值。小明现在有100元，年利率5%。一年后的终值 = 现值 × (1 + 利率) = 100 × (1 + 0.05) = 100 × 1.05 = 105元。意思是，现在存100元，一年后可以拿到105元。",
+            "反向计算：已知终值求现值。如果小明一年后想得到105元，现在需要存多少？现值 = 终值 / (1 + 利率) = 105 / (1 + 0.05) = 105 / 1.05 = 100元。意思是，一年后的105元相当于现在的100元。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-0-b5",
+          "level": 1,
+          "text": "小实验"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-0-b6",
+          "paragraphs": [
+            "请你跟着做以下实验，体会利率变化对终值和现值的影响：",
+            "1. 记住原条件：本金100元，年利率5%。正向计算一年后终值为105元；反向计算一年后105元对应的现值为100元。",
+            "2. 只改变利率，将利率改为10%。重新计算正向：100 × (1 + 0.10) = 110元。记录变化：终值从105元增加到110元。",
+            "3. 保持终值105元不变，用新利率计算反向：105 ÷ (1 + 0.10) ≈ 95.45元。记录变化：现值从100元减少到95.45元。",
+            "4. 观察并解释：利率升高，同样的本金产生更多利息，所以终值变大；而要达到同样的未来值，现在需要存更少的钱，即现值变小。反之，如果利率降低，终值会变小，现值会变大。",
+            "注意：本实验中我们只改变了利率，本金（100元）和期数（1年）始终保持不变。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-0-b7",
+          "level": 1,
+          "text": "小结"
+        },
+        {
+          "type": "summary",
+          "blockId": "slot-0-b8",
+          "points": [
+            "现值（PV）是现在的钱的价值，终值（FV）是未来的钱的价值，单位都是元。",
+            "双向一期代入：正向 FV = PV × (1 + r)，反向 PV = FV / (1 + r)。",
+            "利率变化的影响：利率越高，同一现值的终值越大，同一终值的现值越小。注意：这一结论仅在利率为正时成立，且我们假设存款无风险、可兑现。"
+          ]
+        }
+      ],
+      "questionBindings": [
+        {
+          "bindingId": "slot-0-b9",
+          "questionId": "slot-0-q1",
+          "placement": "activity-end",
+          "required": true,
+          "order": 0
+        },
+        {
+          "bindingId": "slot-0-b10",
+          "questionId": "slot-0-q2",
+          "placement": "activity-end",
+          "required": true,
+          "order": 1
+        },
+        {
+          "bindingId": "slot-0-b11",
+          "questionId": "slot-0-q3",
+          "placement": "activity-end",
+          "required": true,
+          "order": 2
+        },
+        {
+          "bindingId": "slot-0-b12",
+          "questionId": "slot-0-q4",
+          "placement": "activity-end",
+          "required": true,
+          "order": 3
+        }
+      ],
+      "completionRule": {
+        "type": "required-questions-correct"
+      }
+    },
+    "questions": [
+      {
+        "id": "slot-0-q1",
+        "prompt": "小明现在有100元，年利率5%，一年后他拥有的钱是：",
+        "type": "single-choice",
+        "feedback": {
+          "correct": "正确！一年后拥有的钱是终值（Future Value）。我们学过，现在的钱在未来时间点的价值叫做终值。",
+          "incorrect": "再想想：我们把现在的钱的价值叫做现值，而一年后那个时间点的钱的价值才是终值。"
+        },
+        "knowledgePointIds": [
+          "pv-fv-meaning"
+        ],
+        "reviewable": true,
+        "choices": [
+          {
+            "id": "a",
+            "text": "现值"
+          },
+          {
+            "id": "b",
+            "text": "终值"
+          },
+          {
+            "id": "c",
+            "text": "本金"
+          },
+          {
+            "id": "d",
+            "text": "利息"
+          }
+        ],
+        "correctChoiceId": "b"
+      },
+      {
+        "id": "slot-0-q2",
+        "prompt": "小明现在有200元，年利率4%，一年后的终值是多少元？（只输入数字）",
+        "type": "short-answer",
+        "feedback": {
+          "correct": "正确！200 × (1 + 0.04) = 208元。这就是正向一期代入：终值 = 现值 × (1 + 利率)。",
+          "incorrect": "检查一下：是不是忘了把百分比转成小数？4% = 0.04，然后用200乘以1.04。"
+        },
+        "knowledgePointIds": [
+          "fv-calculation"
+        ],
+        "reviewable": true,
+        "accepted": {
+          "normalize": "trim",
+          "values": [
+            "208"
+          ]
+        },
+        "aiEnhanceFeedback": false
+      },
+      {
+        "id": "slot-0-q3",
+        "prompt": "小明希望一年后得到150元，年利率5%，现在需要存多少元？",
+        "type": "single-choice",
+        "feedback": {
+          "correct": "正确！150 ÷ (1 + 0.05) ≈ 142.86元。这是反向计算：现值 = 终值 ÷ (1 + 利率)。",
+          "incorrect": "检查一下：你是用150乘以1.05了吗？那是正向计算。求现值应该用除法，把终值除以(1+利率)。"
+        },
+        "knowledgePointIds": [
+          "pv-calculation"
+        ],
+        "reviewable": true,
+        "choices": [
+          {
+            "id": "a",
+            "text": "142.86"
+          },
+          {
+            "id": "b",
+            "text": "150"
+          },
+          {
+            "id": "c",
+            "text": "157.5"
+          },
+          {
+            "id": "d",
+            "text": "140"
+          }
+        ],
+        "correctChoiceId": "a"
+      },
+      {
+        "id": "slot-0-q4",
+        "prompt": "小明现在有300元，年利率3%，一年后的终值比利率为5%时多还是少？",
+        "type": "single-choice",
+        "feedback": {
+          "correct": "正确！利率低时，同样的本金产生的利息少，所以终值更少。300×1.03=309，而300×1.05=315。",
+          "incorrect": "检查一下：利率和终值的关系是怎样的？利率越高，利息越多，终值越大。那么利率降低时，终值会如何变化？"
+        },
+        "knowledgePointIds": [
+          "interest-rate-effect"
+        ],
+        "reviewable": true,
+        "choices": [
+          {
+            "id": "a",
+            "text": "更多"
+          },
+          {
+            "id": "b",
+            "text": "更少"
+          },
+          {
+            "id": "c",
+            "text": "一样"
+          },
+          {
+            "id": "d",
+            "text": "无法确定"
+          }
+        ],
+        "correctChoiceId": "b"
+      }
+    ],
+    "coveredGoals": [
+      "掌握货币时间价值的现值与终值含义、单位及双向一期代入计算。"
+    ],
+    "teachingSummary": "本节课我们通过零花钱储蓄的虚构场景，学习了货币时间价值的现值与终值。现值是未来的钱折算到现在的价值，终值是现在的钱在未来某个时间点的价值，单位都是元。我们示范了双向一期代入计算：正向FV=PV×(1+r)，反向PV=FV/(1+r)。通过改变利率的小实验，我们看到利率越高，终值越大，现值越小（注意：这一结论仅在利率为正时成立）。最后我们独立计算了不同参数下的结果，巩固了理解。"
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "173e8d64459c7d1683a8277b96b7fb5141f0e8abe35c0ddce5f35bc215fb18d5",
+  "outputHash": "17b59ffa40dda889676082868bd05b2e42329f82ae432294245456588a74b32f",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

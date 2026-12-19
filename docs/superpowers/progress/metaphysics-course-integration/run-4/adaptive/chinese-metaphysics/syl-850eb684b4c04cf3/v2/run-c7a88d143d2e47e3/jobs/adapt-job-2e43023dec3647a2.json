@@ -1,0 +1,20 @@
+{
+  "jobId": "adapt-job-2e43023dec3647a2",
+  "identity": {
+    "courseId": "chinese-metaphysics",
+    "syllabusRevisionId": "syl-850eb684b4c04cf3",
+    "blueprintId": "v2",
+    "learnerId": "default"
+  },
+  "runId": "run-c7a88d143d2e47e3",
+  "kind": "activity",
+  "slotId": "slot-0",
+  "inputHash": "f74828a9f658229a9b959f1a0c072205181b06015904e9356376880912b37da1",
+  "status": "succeeded",
+  "attemptNo": 1,
+  "candidateSnapshotId": "act-snap-9be29ca7ecd64b96",
+  "candidatePlanId": null,
+  "errorCode": null,
+  "retryKeys": [],
+  "createdAt": "2026-10-09T01:39:56.056Z"
+}

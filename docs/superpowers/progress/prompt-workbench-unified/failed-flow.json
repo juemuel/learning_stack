@@ -1,0 +1,163 @@
+{
+  "flowId": "flow-a1a605df-8efa-45a9-95ae-786042a98812",
+  "status": "failed",
+  "flowKind": "adaptive-activity",
+  "startNodeId": "activity-draft",
+  "error": {
+    "code": "FLOW_EXECUTION_FAILED",
+    "stepId": "flow-a1a605df-8efa-45a9-95ae-786042a98812-step-015",
+    "message": "Unexpected token '这', \"这是明确的隔离错误原文，不是 JSON。\" is not valid JSON"
+  },
+  "steps": [
+    {
+      "templateStepId": "ai:course-contract",
+      "status": "seeded",
+      "callStarted": null,
+      "artifactAvailable": false
+    },
+    {
+      "templateStepId": "decode:course-contract",
+      "status": "seeded",
+      "callStarted": null,
+      "artifactAvailable": false
+    },
+    {
+      "templateStepId": "contract-materialize-and-gate",
+      "status": "seeded",
+      "callStarted": null,
+      "artifactAvailable": false
+    },
+    {
+      "templateStepId": "outline-input-transfer",
+      "status": "seeded",
+      "callStarted": null,
+      "artifactAvailable": false
+    },
+    {
+      "templateStepId": "ai:course-outline",
+      "status": "seeded",
+      "callStarted": null,
+      "artifactAvailable": false
+    },
+    {
+      "templateStepId": "decode:course-outline",
+      "status": "seeded",
+      "callStarted": null,
+      "artifactAvailable": false
+    },
+    {
+      "templateStepId": "outline-check",
+      "status": "seeded",
+      "callStarted": null,
+      "artifactAvailable": false
+    },
+    {
+      "templateStepId": "version-select",
+      "status": "seeded",
+      "callStarted": null,
+      "artifactAvailable": false
+    },
+    {
+      "templateStepId": "plan-context-transfer",
+      "status": "seeded",
+      "callStarted": null,
+      "artifactAvailable": false
+    },
+    {
+      "templateStepId": "ai:activity-plan",
+      "status": "seeded",
+      "callStarted": null,
+      "artifactAvailable": false
+    },
+    {
+      "templateStepId": "decode:activity-plan",
+      "status": "seeded",
+      "callStarted": null,
+      "artifactAvailable": false
+    },
+    {
+      "templateStepId": "plan-gate",
+      "status": "seeded",
+      "callStarted": null,
+      "artifactAvailable": false
+    },
+    {
+      "templateStepId": "slot-select",
+      "status": "seeded",
+      "callStarted": null,
+      "artifactAvailable": false
+    },
+    {
+      "templateStepId": "activity-context-transfer",
+      "status": "seeded",
+      "callStarted": null,
+      "artifactAvailable": false
+    },
+    {
+      "templateStepId": "ai:activity-draft",
+      "status": "succeeded",
+      "callStarted": "2026-10-10T17:36:15.523Z",
+      "artifactAvailable": true
+    },
+    {
+      "templateStepId": "decode:activity-draft",
+      "status": "failed",
+      "callStarted": null,
+      "artifactAvailable": false
+    },
+    {
+      "templateStepId": "draft-diagnostics",
+      "status": "pending",
+      "callStarted": null,
+      "artifactAvailable": false
+    },
+    {
+      "templateStepId": "ai:activity-editor",
+      "status": "pending",
+      "callStarted": null,
+      "artifactAvailable": false
+    },
+    {
+      "templateStepId": "decode:activity-editor",
+      "status": "pending",
+      "callStarted": null,
+      "artifactAvailable": false
+    },
+    {
+      "templateStepId": "assessment-condition",
+      "status": "pending",
+      "callStarted": null,
+      "artifactAvailable": false
+    },
+    {
+      "templateStepId": "ai:activity-assessment",
+      "status": "pending",
+      "callStarted": null,
+      "artifactAvailable": false
+    },
+    {
+      "templateStepId": "decode:activity-assessment",
+      "status": "pending",
+      "callStarted": null,
+      "artifactAvailable": false
+    },
+    {
+      "templateStepId": "assessment-conservation",
+      "status": "pending",
+      "callStarted": null,
+      "artifactAvailable": false
+    },
+    {
+      "templateStepId": "activity-normalize",
+      "status": "pending",
+      "callStarted": null,
+      "artifactAvailable": false
+    },
+    {
+      "templateStepId": "activity-final-gate",
+      "status": "pending",
+      "callStarted": null,
+      "artifactAvailable": false
+    }
+  ]
+}

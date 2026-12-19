@@ -1,0 +1,98 @@
+{
+  "flowId": "flow-e53a678b-ed3c-4917-b32a-e8dc25354dde",
+  "stepId": "flow-e53a678b-ed3c-4917-b32a-e8dc25354dde-step-010",
+  "record": {
+    "stepId": "flow-e53a678b-ed3c-4917-b32a-e8dc25354dde-step-010",
+    "templateStepId": "decode:activity-plan",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:activity-plan",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T09:38:07.865Z",
+    "finishedAt": "2026-10-11T09:38:07.868Z",
+    "durationMilliseconds": 3,
+    "callStarted": null,
+    "inputHash": "0aa4f8156b7d418f984bf8138aba89760ac07ee34f20ab17a77f0ca314a5330e",
+    "outputHash": "724c7e084879f61d9120d7469ee65076da27642818002d6406508b6493d1e86a",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\n  \"slots\": [\n    {\n      \"slotId\": \"slot0\",\n      \"order\": 0,\n      \"title\": \"期货的定义与功能\",\n      \"goal\": \"能够解释期货的定义和功能\",\n      \"dependsOn\": [],\n      \"requiredCoverage\": [\"能解释期货的定义和功能\"],\n      \"requiredSections\": [\"引入\", \"讲解\", \"示范\", \"练习\"]\n    },\n    {\n      \"slotId\": \"slot1\",\n      \"order\": 1,\n      \"title\": \"期货市场的基本参与者\",\n      \"goal\": \"能够识别期货市场的基本参与者\",\n      \"dependsOn\": [\"slot0\"],\n      \"requiredCoverage\": [\"能识别期货市场的基本参与者\"],\n      \"requiredSections\": [\"讲解\", \"示范\", \"练习\"]\n    },\n    {\n      \"slotId\": \"slot2\",\n      \"order\": 2,\n      \"title\": \"期货基础概念综合\",\n      \"goal\": \"能够建立期货市场的基本认知，理解期货的定义、功能和市场结构，并能解释期货与现货的区别\",\n      \"dependsOn\": [\"slot1\"],\n      \"requiredCoverage\": [\n        \"建立期货市场的基本认知，理解期货的定义、功能和市场结构\",\n        \"能够解释期货的定义和功能，识别期货市场的基本参与者\",\n        \"能解释期货与现货的区别\"\n      ],\n      \"requiredSections\": [\"讲解\", \"练习\", \"小结\"]\n    }\n  ],\n  \"requiredCoverage\": [\n    \"能解释期货的定义和功能\",\n    \"能识别期货市场的基本参与者\",\n    \"建立期货市场的基本认知，理解期货的定义、功能和市场结构\",\n    \"能够解释期货的定义和功能，识别期货市场的基本参与者\",\n    \"能解释期货与现货的区别\"\n  ]\n}"
+  },
+  "output": {
+    "slots": [
+      {
+        "slotId": "slot0",
+        "order": 0,
+        "title": "期货的定义与功能",
+        "goal": "能够解释期货的定义和功能",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "能解释期货的定义和功能"
+        ],
+        "requiredSections": [
+          "引入",
+          "讲解",
+          "示范",
+          "练习"
+        ]
+      },
+      {
+        "slotId": "slot1",
+        "order": 1,
+        "title": "期货市场的基本参与者",
+        "goal": "能够识别期货市场的基本参与者",
+        "dependsOn": [
+          "slot0"
+        ],
+        "requiredCoverage": [
+          "能识别期货市场的基本参与者"
+        ],
+        "requiredSections": [
+          "讲解",
+          "示范",
+          "练习"
+        ]
+      },
+      {
+        "slotId": "slot2",
+        "order": 2,
+        "title": "期货基础概念综合",
+        "goal": "能够建立期货市场的基本认知，理解期货的定义、功能和市场结构，并能解释期货与现货的区别",
+        "dependsOn": [
+          "slot1"
+        ],
+        "requiredCoverage": [
+          "建立期货市场的基本认知，理解期货的定义、功能和市场结构",
+          "能够解释期货的定义和功能，识别期货市场的基本参与者",
+          "能解释期货与现货的区别"
+        ],
+        "requiredSections": [
+          "讲解",
+          "练习",
+          "小结"
+        ]
+      }
+    ],
+    "requiredCoverage": [
+      "能解释期货的定义和功能",
+      "能识别期货市场的基本参与者",
+      "建立期货市场的基本认知，理解期货的定义、功能和市场结构",
+      "能够解释期货的定义和功能，识别期货市场的基本参与者",
+      "能解释期货与现货的区别"
+    ]
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "0aa4f8156b7d418f984bf8138aba89760ac07ee34f20ab17a77f0ca314a5330e",
+  "outputHash": "724c7e084879f61d9120d7469ee65076da27642818002d6406508b6493d1e86a",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

@@ -1,0 +1,26 @@
+{
+  "source": "unaltered actual model raw04/raw05",
+  "draftRawHash": "4d59d4670e4f29582eb3abae1076367b028a3424c557fc8e587cc851c3f930f1",
+  "editorRawHash": "99327bf0273fb29dfdcc8ea6367485e30fe0ed571705ec55d3e243e896eb1165",
+  "draftBlock": {
+    "type": "callout",
+    "blockId": "slot1-block-10",
+    "tone": "tip",
+    "text": "差额0.25元来源于第二年的利息5元在第二年也产生了利息（5 × 0.05 = 0.25），这就是“利息上的利息”，也是复利区别于单利的核心。"
+  },
+  "editorBlock": {
+    "type": "callout",
+    "blockId": "slot1-block-10",
+    "tone": "tip",
+    "text": "差额 0.25 元来源于第二年的利息 5 元在第二年也产生了利息（5 × 0.05 = 0.25），这就是“利息上的利息”，也是复利区别于单利的核心。"
+  },
+  "sameBlockIgnoringWhitespace": true,
+  "draftTeachingSummary": "本活动承接上一步的折现错误，引入复利概念。通过100元5%两年复利与单利的对比，展示了复利计算过程：第一年105元，第二年110.25元；单利为110元。差额0.25元来源于第二年利息5元产生的利息（利息上的利息）。解释了指数N表示连续乘N次，而非乘以N。通过将期数延长到第三期的小实验，逐期计算到115.7625元，对比单利115元，展示了复利随期数增加而加速增长的特性。最后通过两个新参数问题（150元6%两年复利计算及原因解释）检测独立计算与理解能力。",
+  "editorTeachingSummary": "本活动承接上一步的折现错误，引入复利概念。通过100元5%两年复利与单利的对比，展示了复利计算过程：第一年105元，第二年110.25元；单利为110元。差额0.25元来源于第二年利息5元产生的利息（利息上的利息）。解释了指数N表示连续乘N次，而非乘以N。通过将期数延长到第三期的小实验，逐期计算到115.7625元，对比单利115元，展示了复利随期数增加而加速增长的特性。最后通过两个新参数问题（150元6%两年复利计算及原因解释）检测独立计算与理解能力。",
+  "summaryDeepEqual": true,
+  "origin": "draft; retained by editor",
+  "correctTemporalSource": "Year1 interest 5 earns 0.25 in Year2. Year2 total interest is 5.25.",
+  "contentGate": "No; independent review also rejects cause premise without N>1 restriction",
+  "humanContentEdits": 0,
+  "normalizationEvents": 0
+}

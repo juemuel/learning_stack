@@ -1,0 +1,124 @@
+{
+  "source": "final raw05 explicit arithmetic/table totals/options and feedback",
+  "calculations": [
+    {
+      "expression": "100*0.05",
+      "actual": 5,
+      "stated": 5,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100+5",
+      "actual": 105,
+      "stated": 105,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "105*0.05",
+      "actual": 5.25,
+      "stated": 5.25,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "105+5.25",
+      "actual": 110.25,
+      "stated": 110.25,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100+100*0.05*2",
+      "actual": 110,
+      "stated": 110,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "110.25-110",
+      "actual": 0.25,
+      "stated": 0.25,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "5*0.05",
+      "actual": 0.25,
+      "stated": 0.25,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100*0.06",
+      "actual": 6,
+      "stated": 6,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100+6",
+      "actual": 106,
+      "stated": 106,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "106*0.06",
+      "actual": 6.359999999999999,
+      "stated": 6.36,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "106+6.36",
+      "actual": 112.36,
+      "stated": 112.36,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "112.36*0.06",
+      "actual": 6.7416,
+      "stated": 6.7416,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "112.36+6.7416",
+      "actual": 119.1016,
+      "stated": 119.1016,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100+100*0.06*3",
+      "actual": 118,
+      "stated": 118,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "119.1016-118",
+      "actual": 1.1016000000000048,
+      "stated": 1.1016,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "1.04**2",
+      "actual": 1.0816000000000001,
+      "stated": 1.0816,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "200*1.0816",
+      "actual": 216.32,
+      "stated": 216.32,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "200*(1+0.04*2)",
+      "actual": 216,
+      "stated": 216,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "200*1.04",
+      "actual": 208,
+      "stated": 208,
+      "arithmeticAgrees": true
+    }
+  ],
+  "arithmeticAllAgree": true,
+  "periodSource": "first-year interest5 earns .25 in second year; year2interest5.25 correct",
+  "actualWrongEvidence": "PV515 chosen then500 correct; intro describes equal-to-FV choice as未折现, no fabricated numeric200/240",
+  "semanticAcceptance": "independent reviewer pending; numeric agreement does not imply teaching coverage",
+  "contentModified": false
+}

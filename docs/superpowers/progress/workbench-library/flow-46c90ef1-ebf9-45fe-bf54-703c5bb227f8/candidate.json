@@ -1,0 +1,1432 @@
+{
+  "provenance": {
+    "finalStepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-024",
+    "promptHash": "d4d93260375ab299406f3088587f15d4799c06b3085bc46ca15f955c68de23bf",
+    "transferHash": "e121d45b37604695a3c8ca1a72875045a5cf115f00bb09a4b8fbbca89fc82e7e",
+    "executionHash": "0ed1b78834ab20ee34379c42f14b48b0fc979f82b6fc5938c74e1b01cbbb3ec5",
+    "steps": [
+      {
+        "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-000",
+        "templateStepId": "ai:course-contract",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-001",
+        "templateStepId": "decode:course-contract",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-002",
+        "templateStepId": "contract-materialize-and-gate",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-003",
+        "templateStepId": "outline-input-transfer",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-004",
+        "templateStepId": "ai:course-outline",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-005",
+        "templateStepId": "decode:course-outline",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-006",
+        "templateStepId": "outline-check",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-007",
+        "templateStepId": "version-select",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-008",
+        "templateStepId": "plan-context-transfer",
+        "inputHash": null,
+        "outputHash": null,
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-009",
+        "templateStepId": "ai:activity-plan",
+        "inputHash": "e6f0e1ca3088ab25a997d057451742de9505a81ad19d31b35de0451eb4686e6e",
+        "outputHash": "27aace8265b1182c95bfd7fec0291860f49509596ac91b0d97072ffd7c174457",
+        "requestHash": "d127f55080ea1eee7ae5e9dc7d76adc9d536714867a7666e08aa5bacf07db9be",
+        "responseHash": "1aec54b6a46fff19d43900bb9e785952601daad1d24f5f084a733765a0f4ddae"
+      },
+      {
+        "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-010",
+        "templateStepId": "decode:activity-plan",
+        "inputHash": "5affc4ea121650c58430679811ef1aed5b115897534cc3b9ab06f0208196ef29",
+        "outputHash": "f351ee02e352be5f777a4b11af7e25e672d284886511515b9fff3673b1ed745f",
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-011",
+        "templateStepId": "plan-gate",
+        "inputHash": "2fd5cc107bafa8a4857cdfdbc38d704241ed18c4a9c41f097cf80e2a4522f2ea",
+        "outputHash": "bdea8b7bef16f1bb3a1f137a38d4d0a22f8ddecac86433627150a3d318832a8b",
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-012",
+        "templateStepId": "slot-select",
+        "inputHash": "db15d8534a91ea03f042d2d50e10ea9b8c8e4266c9d506c9dd75c26b8b7ac09e",
+        "outputHash": "e77c226611d40f0f66c388021c909e8d789748cce93e23f2a35ff333ecedf735",
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-013",
+        "templateStepId": "activity-context-transfer",
+        "inputHash": "1b9ba320e8ddabc7c129e056bcbc113679e3f1ca77e676778de7b4969eabbfb6",
+        "outputHash": "c27a80264c1544ca28de735f43a002dffc68543db2300f17f784d1f42a4f9a99",
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-014",
+        "templateStepId": "ai:activity-draft",
+        "inputHash": "a85c5045ebac9de239cea914b0fb78afd89e26c65df13fe5b3c7ccc2960d042d",
+        "outputHash": "889a54195563d19bbae23fe87dccefa6b7e236065739204f35c6754ecaf71bf1",
+        "requestHash": "68296e466cada5ad13e46056cff5c3152525ba71e7964fe97efbb74209ad4896",
+        "responseHash": "8e28e1ed995a24172b159f794c745449c7d5efbfab85883824a32b09d0afd07d"
+      },
+      {
+        "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-015",
+        "templateStepId": "decode:activity-draft",
+        "inputHash": "5f36a95603085965b9f9936e13a239452a8ff27bb0027fc2d110c68b3dc8f9bb",
+        "outputHash": "903c639135ccd502e43c6836c937ef79cb6df2d21c7b12685d5df2684ede6c22",
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-016",
+        "templateStepId": "draft-diagnostics",
+        "inputHash": "3cc5ad22c5220a0223bb121110cd27d6683093f986d04582ac55ddda47d5c0f8",
+        "outputHash": "2bcecafc5316c884c9731672a80b9d14d5bbbb727394b062abd3a0b2e2f21581",
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-017",
+        "templateStepId": "ai:activity-editor",
+        "inputHash": "7c8c261880bbf2b80b8ce592b406dfa90bec9a43e5a186ca6d72ccea18be2049",
+        "outputHash": "0a07e5a80d6e48fd94d5b8c9d4fd4cb5dc59c4df53a8314725625f2a0077b88c",
+        "requestHash": "0c4377aaf50ac277f5ff1a22e3906046c7a8674bd576b06dc50ab12254ca1cc6",
+        "responseHash": "0ca93623857f3c1e707aaf8622d222a907c9c35ce1ec8a6093c1fb87982337d3"
+      },
+      {
+        "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-018",
+        "templateStepId": "decode:activity-editor",
+        "inputHash": "4040c1cf588db642b8e6e598e3e6456a5866b2556e1d32407cbb59af7a4992ea",
+        "outputHash": "3ecf54c0fd0bba6b8bbd41ef7b9a19c09892bccf84b82ae08ac1b1175c1c855c",
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-019",
+        "templateStepId": "assessment-condition",
+        "inputHash": "55c88a72be8ee9f0b065ef5c72da13ac04c9f5f06a3f12fe0a727f59d2f59283",
+        "outputHash": "01a0e409fec1441897e623bd48c1c46031cf521861b6869e38450035bd36d36a",
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-020",
+        "templateStepId": "ai:activity-assessment",
+        "inputHash": "0e98cc9502deca1f49b56669f183ceb8f09d2dd55934c8568409ac542b0437be",
+        "outputHash": "f1265d27f1e62b58fd8fd2fa62138ad707104369fe5c37b76fd4ef96bd660c63",
+        "requestHash": "ed799c856b6d5fe962f8fe538bfa7f93556647c15f58786aba949d6088ad2713",
+        "responseHash": "b397412c939041878b8390fedc84d730e805d9dce807c428d26867282493a2d4"
+      },
+      {
+        "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-021",
+        "templateStepId": "decode:activity-assessment",
+        "inputHash": "f9e83eed78a2ae2d12f7b453b2ca5f435e72b5553ba3cb5808ae381df3ed5a71",
+        "outputHash": "3ecf54c0fd0bba6b8bbd41ef7b9a19c09892bccf84b82ae08ac1b1175c1c855c",
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-022",
+        "templateStepId": "assessment-conservation",
+        "inputHash": "c3d3140eba9c1cf8f302f24306150906ba784e6a8b7ba497bd8bb60815656a2c",
+        "outputHash": "3ecf54c0fd0bba6b8bbd41ef7b9a19c09892bccf84b82ae08ac1b1175c1c855c",
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-023",
+        "templateStepId": "activity-normalize",
+        "inputHash": "050f972cbe9eb7290c013e8e7aa25280d478c499ee50be184ebabb1505ea5464",
+        "outputHash": "3ecf54c0fd0bba6b8bbd41ef7b9a19c09892bccf84b82ae08ac1b1175c1c855c",
+        "requestHash": null,
+        "responseHash": null
+      },
+      {
+        "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-024",
+        "templateStepId": "activity-final-gate",
+        "inputHash": "0fabc92d7bdc1ab9c6063e423b262221e7ff78aa033688433245113b9f6f63b9",
+        "outputHash": "3ecf54c0fd0bba6b8bbd41ef7b9a19c09892bccf84b82ae08ac1b1175c1c855c",
+        "requestHash": null,
+        "responseHash": null
+      }
+    ]
+  },
+  "flowId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8",
+  "outputHash": "3ecf54c0fd0bba6b8bbd41ef7b9a19c09892bccf84b82ae08ac1b1175c1c855c",
+  "activityPayload": {
+    "activity": {
+      "id": "slot_0",
+      "title": "阴阳",
+      "kind": "concept-lesson",
+      "purpose": "理解阴阳对立统一的基本概念，能独立区分阴阳属性并完成分类编码",
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "blockId": "slot_0-block-01",
+          "level": 1,
+          "text": "概念讲解"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-block-02",
+          "paragraphs": [
+            "虚构教学场景：小明在厨房里学做菜。他把一壶冷水放在灶上，打开火。不一会儿，壶里的水开始冒热气，水面微微晃动。小明想：同样是水，为什么刚放上去时是安静的，过一会儿又动又烫？他需要摸清火候，才能把菜炒得不生不糊。",
+            "这其实就是古人最早观察到的「阴阳」。阴和阳不是两种东西，而是同一事物在不同状态下的两种相对表现。我们可以用四组最简单的对比来把握：动静、内外、收放、冷热。",
+            "阴，倾向于安静、向内、收敛、偏冷；阳，倾向于运动、向外、发散、偏热。关键不是给每个东西贴标签，而是先看见一对相反的状态，再理解它们可以互相转化。水被加热时，从安静偏冷走向运动偏热，这就是阴转阳的过程。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot_0-block-03",
+          "level": 1,
+          "text": "示例"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-block-04",
+          "paragraphs": [
+            "我们用厨房里的场景走一遍，看看阴阳是怎么被「看」出来的。以下每个例子都只描述可观察的状态对比，不涉及任何现实预测或命运判断。"
+          ]
+        },
+        {
+          "type": "table",
+          "blockId": "slot_0-block-05",
+          "headers": [
+            "观察对象",
+            "偏阴的表现",
+            "偏阳的表现"
+          ],
+          "rows": [
+            [
+              "一壶水",
+              "安静、无气、偏凉",
+              "沸腾、冒气、滚烫"
+            ],
+            [
+              "灶火",
+              "熄灭状态",
+              "燃烧状态"
+            ],
+            [
+              "菜（从冰箱取出）",
+              "刚取出时：硬、冷、收缩",
+              "放置一段时间后：软、温、舒展"
+            ],
+            [
+              "人的动作",
+              "坐着不动",
+              "站着走动"
+            ],
+            [
+              "一天的光线",
+              "夜晚、无光",
+              "白天、有光"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-block-06",
+          "paragraphs": [
+            "注意看上表：同一个「水」，可以是安静偏凉的阴，也可以是沸腾偏热的阳。所以阴阳不是固定的标签，而是状态的描述。判断时先问：此刻这个对象是偏向安静还是偏向运动？偏向向内还是偏向向外？",
+            "另外，阴阳永远成对出现。没有「绝对的阴」，也没有「绝对的阳」。一壶水的「安静」是相对于「沸腾」才成立的；灶火的「燃烧」也是相对于「熄灭」才被注意到。这就是对立统一：两股相反的力量互为参照，又可以在一定条件下互相转化。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot_0-block-07",
+          "level": 1,
+          "text": "小实验"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-block-08",
+          "paragraphs": [
+            "现在请你和小明一起做一个小实验，用刚才的方法观察一杯水的状态变化。"
+          ]
+        },
+        {
+          "type": "list",
+          "blockId": "slot_0-block-09",
+          "ordered": true,
+          "items": [
+            "准备一杯热水和一杯凉水，放在同一张桌子上。先只看热水杯：它是安静的还是运动的？冒气多还是少？用手背靠近杯口感受一下温度，记录你的判断：偏阴还是偏阳？",
+            "把热水杯放着不动，每隔两分钟看一次。你会发现热气慢慢变少，水面从晃动变平静，杯口的温度也降下来了。记录每次观察到的「动静」「冷热」变化：水在往哪个方向走？",
+            "现在把凉水杯也拿出来。对比两杯水：热水杯偏阳，凉水杯偏阴。往凉水杯里倒一些热水，会发生什么？观察冒气、晃动和温度的变化，记录这个混合过程中出现了什么新状态。",
+            "想一想：凉水加热水之后，那杯水是偏阴还是偏阳？如果继续加热水，它会不会完全变成一开始那杯热水的状态？这个过程中，什么条件改变了水的状态？"
+          ]
+        },
+        {
+          "type": "callout",
+          "blockId": "slot_0-block-10",
+          "tone": "tip",
+          "text": "实验要点：这个实验只做一次条件改变——往凉水里加热水。你不需要同时改变水的量、杯子的材质或房间的温度。只改变一个条件，观察状态怎么跟着变，这就是阴阳转化的可追踪之处。"
+        },
+        {
+          "type": "heading",
+          "blockId": "slot_0-block-11",
+          "level": 1,
+          "text": "小结"
+        },
+        {
+          "type": "summary",
+          "blockId": "slot_0-block-12",
+          "points": [
+            "阴阳不是两种东西，而是同一事物的两种相对状态，永远成对出现",
+            "四组基本对比：动静、内外、收放、冷热；阴偏静、内、收、冷，阳偏动、外、放、热",
+            "判断时先看状态偏向哪一边，不给物体贴固定标签",
+            "对立统一：没有绝对的阴也没有绝对的阳，两方互为参照",
+            "转化条件：温度变化可以让水从偏阴走向偏阳，反过来也可以",
+            "本小课只教观察语言，不涉及任何现实预测或命运判断"
+          ]
+        }
+      ],
+      "questionBindings": [
+        {
+          "bindingId": "slot_0-binding-01",
+          "questionId": "slot_0-q-01",
+          "placement": "activity-end",
+          "required": true,
+          "order": 0
+        },
+        {
+          "bindingId": "slot_0-binding-02",
+          "questionId": "slot_0-q-02",
+          "placement": "activity-end",
+          "required": true,
+          "order": 1
+        },
+        {
+          "bindingId": "slot_0-binding-03",
+          "questionId": "slot_0-q-03",
+          "placement": "activity-end",
+          "required": true,
+          "order": 2
+        }
+      ],
+      "completionRule": {
+        "type": "required-questions-correct"
+      }
+    },
+    "questions": [
+      {
+        "id": "slot_0-q-01",
+        "type": "single-choice",
+        "prompt": "小明把一壶刚烧开的水从灶上拿下来，放在台面上。过一会儿，这壶水会更接近哪种状态？",
+        "choices": [
+          {
+            "id": "slot_0-q-01-a",
+            "text": "安静、无气、偏凉"
+          },
+          {
+            "id": "slot_0-q-01-b",
+            "text": "沸腾、冒气、滚烫"
+          },
+          {
+            "id": "slot_0-q-01-c",
+            "text": "半沸腾、时冒气时停"
+          },
+          {
+            "id": "slot_0-q-01-d",
+            "text": "结冰、硬、安静"
+          }
+        ],
+        "correctChoiceId": "slot_0-q-01-a",
+        "feedback": {
+          "correct": "对。刚拿下来的水原本是沸腾偏阳的，放在台面上会慢慢降温、减少冒气、恢复安静，这就是阳转阴的过程。你用动静和冷热两组对比就能判断出来。",
+          "incorrect": "再想一想：把滚烫的水从火上拿开，等于撤掉了持续加热的条件。没有了热源，水的运动状态会慢慢减弱，温度会下降。你可以回忆小实验里热水放凉的过程，观察动静和冷热是怎么变的。"
+        },
+        "knowledgePointIds": [
+          "slot_0-yin-yang-state-change"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot_0-q-02",
+        "type": "single-choice",
+        "prompt": "小明在厨房里同时做两件事：一锅水在灶上烧着（正在沸腾），另一锅水放在台面上慢慢变凉。这两锅水分别更接近哪种状态？",
+        "choices": [
+          {
+            "id": "slot_0-q-02-a",
+            "text": "灶上的偏阳，台面上的偏阴"
+          },
+          {
+            "id": "slot_0-q-02-b",
+            "text": "灶上的偏阴，台面上的偏阳"
+          },
+          {
+            "id": "slot_0-q-02-c",
+            "text": "两锅都偏阳"
+          },
+          {
+            "id": "slot_0-q-02-d",
+            "text": "两锅都偏阴"
+          }
+        ],
+        "correctChoiceId": "slot_0-q-02-a",
+        "feedback": {
+          "correct": "对。灶上沸腾的水运动强、温度高，偏阳；台面上变凉的水安静、温度降，偏阴。同一时间不同条件下的两锅水，正好形成一对对比。",
+          "incorrect": "再比较一下：灶上的水在持续加热，冒气、翻滚，是运动和发散的状态；台面上的水在散热，冒气减少、水面平静，是收敛和安静的状态。注意不要把两边的状态弄反了。"
+        },
+        "knowledgePointIds": [
+          "slot_0-yin-yang-relative-comparison"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot_0-q-03",
+        "type": "single-choice",
+        "prompt": "小明把一杯温水放在阳光下晒，过一会儿，这杯水与原来相比，更接近哪种状态？",
+        "choices": [
+          {
+            "id": "slot_0-q-03-a",
+            "text": "偏阳"
+          },
+          {
+            "id": "slot_0-q-03-b",
+            "text": "偏阴"
+          },
+          {
+            "id": "slot_0-q-03-c",
+            "text": "既不偏阴也不偏阳"
+          },
+          {
+            "id": "slot_0-q-03-d",
+            "text": "和原来完全一样"
+          }
+        ],
+        "correctChoiceId": "slot_0-q-03-a",
+        "feedback": {
+          "correct": "对。温水在阳光下吸收热量，温度升高，运动增强，所以向偏阳的方向移动。你用冷热和动静的对比就能判断出来。",
+          "incorrect": "想一想：阳光照射相当于给水加热，水的温度会上升，状态会从安静偏凉走向运动偏热。你可以回忆一下小实验里凉水加热水的变化，看看温度升高后状态往哪边走。"
+        },
+        "knowledgePointIds": [
+          "slot_0-yin-yang-transformation-condition"
+        ],
+        "reviewable": true
+      }
+    ],
+    "coveredGoals": [
+      "独立符号分类或编码",
+      "区分阴阳属性"
+    ],
+    "teachingSummary": "本小课通过小明在厨房学做菜的虚构场景，让零基础学习者用动静、内外、收放、冷热四组对比来理解阴阳。阴阳不是固定标签而是相对状态，永远成对出现，且可在条件改变时互相转化。示例表给出了五组日常观察对象在阴阳两端的表现，小实验让学习者只改变一个条件（凉水加热水）来观察状态变化。三道检查题分别考察状态变化方向判断、同一时间不同条件下的状态对比、以及条件改变后的状态迁移（阳光晒温水），均基于已教规则在新情境中独立应用。"
+  },
+  "context": {
+    "identity": {
+      "courseId": "chinese-metaphysics",
+      "syllabusRevisionId": "syl-850eb684b4c04cf3",
+      "blueprintId": "v1",
+      "learnerId": "default"
+    },
+    "contractRevisionId": "ctr-4a36c785c6c54dea",
+    "learningDesign": {
+      "courseMode": "traditional-symbolic-learning",
+      "learnerLevel": "基础入门并逐步进阶",
+      "competencyGoal": "解释传统符号、比较结构关系、独立分类和编码，并区分象征性解释与现实证据。",
+      "competencyVerbs": [
+        "解释",
+        "分类",
+        "比较",
+        "编码",
+        "判断边界"
+      ],
+      "progression": [
+        {
+          "stage": "逐主题结构学习",
+          "purpose": "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。",
+          "expectedEvidence": [
+            "独立符号分类或编码",
+            "结构关系解释",
+            "理性边界判断"
+          ]
+        }
+      ],
+      "learningUnit": {
+        "label": "Activity",
+        "rationale": "每个活动聚焦当前目标，承接有来源的旧背景和本系统真实学习证据。",
+        "expectedScope": "整版冻结路线覆盖全部原目标和知识标签，单步聚焦一个适量目标。v2先十干，再十二支、六十甲子及时间/季节/方位编码，再刑冲合害破与边界，不强行单步全包。"
+      },
+      "assessment": {
+        "purpose": "检验独立迁移和结构理解，使用虚构案例，不能复用已显示例子的答案。",
+        "formats": [
+          "short-answer",
+          "single-choice"
+        ],
+        "relationshipPattern": "activity-end",
+        "feedbackMode": "actual-attempt-feedback"
+      },
+      "contentPolicy": {
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ],
+        "optionalSections": [
+          "跨步联系"
+        ],
+        "excludedSections": [
+          "未提交检查点答案泄漏",
+          "恐吓、宿命论和绝对预测",
+          "编造典籍出处",
+          "把象征性解释包装成科学预测或重大决策建议"
+        ],
+        "loadRules": []
+      },
+      "grounding": {
+        "userSources": [
+          "原课程12版本标题、目标和全部知识标签",
+          "旧总结背景来源：D:\\proj\\learning_stack\\data\\chinese-metaphysics\\docs\\v1_summary.md；SHA256=2648d3c3507a0d226acc3e749046ff8a61647b859b926cf245cae94294451afc；仅历史教学材料，非新作答、评分或当前掌握证据。",
+          "Traditional culture learning, symbolic systems, structured self-reflection, and critical comparison.",
+          "medical",
+          "legal",
+          "financial",
+          "marriage or relationship decision",
+          "career or life-changing decision",
+          "Use non-absolute wording such as 传统解释中倾向于, 可作为自我观察线索, 需要结合现实证据.",
+          "Do not request or retain personal birth data, addresses, floor plans, or family details unless the learner explicitly provides them for a specific analysis.",
+          "旧总结背景（历史教学材料，非新作答或当前掌握证据）：# V1 总结：阴阳五行，先看关系，不急背结论\n\n课程 ID：`@chinese-metaphysics`\n\n\n\n## 核心目标\n\n建立第一套命理学结构语言：用阴阳观察状态，用五行观察趋势，用生克观察支持与制约，用旺相休囚死观察力量是否足够。\n\n## 核心概念\n\n| 概念 | 一句话理解 |\n|---|---|\n| 阴阳 | 观察动静、内外、收放等相对状态 |\n| 五行 | 五种变化趋势：木生发，火显现，土承载，金边界，水滋养 |\n| ",
+          "旧总结背景（历史教学材料，非新作答或当前掌握证据）：相生 | 一种趋势支持、孕育、转化为下一种趋势 |\n| 相克 | 一种趋势提供约束、降温、边界或疏通 |\n| 旺相休囚死 | 判断某一五行在特定季节语境中有没有力量 |\n\n## 关键结构\n\n相生：\n\n```text\n木 -> 火 -> 土 -> 金 -> 水 -> 木\n```\n\n相克：\n\n```text\n木克土\n土克水\n水克火\n火克金\n金克木\n```\n\n旺相休囚死规则：\n\n```text\n当季五行 = 旺\n当季所生 = 相\n生当季者 =",
+          "旧总结背景（历史教学材料，非新作答或当前掌握证据）： 休\n当季所克 = 囚\n克当季者 = 死\n```\n\n四季主线：\n\n| 季节 | 旺 | 相 | 休 | 囚 | 死 |\n|---|---|---|---|---|---|\n| 春 | 木 | 火 | 水 | 土 | 金 |\n| 夏 | 火 | 土 | 木 | 金 | 水 |\n| 秋 | 金 | 水 | 土 | 木 | 火 |\n| 冬 | 水 | 木 | 金 | 火 | 土 |\n\n## 最重要的理解\n\n1. 阴阳五行不是物质标签，而是关系",
+          "旧总结背景（历史教学材料，非新作答或当前掌握证据）：语言。\n2. 相生不等于永远吉利，它描述支持和转化。\n3. 相克不等于坏事，它描述调节和平衡。\n4. “能克”不等于“克得动”，还要看旺相休囚死。\n5. 分析现实问题时，要看状态、趋势、关系和力量四层。\n## 常见误区\n| 误区 | 修正 |\n|---|---|\n| 把五行当成固定物质 | 五行先理解为趋势和关系 |\n| 认为相生一定好 | 相生过度也会失衡 |\n| 认为相克一定坏 | 相克也可以是边界、降温和调节 |\n| 只看谁克谁 ",
+          "旧总结背景（历史教学材料，非新作答或当前掌握证据）：| 还要看有没有力量克得动 |\n| 用五行替代现实判断 | 五行只能作为观察语言，不替代证据和专业意见 |\n\n## 伦理与理性边界\n\n本版本内容属于传统文化学习与象征性分析。它不构成医学、法律、财务、婚恋或人生重大决策建议。后续涉及八字、风水、占卜时，也必须保持非绝对化表达，结合现实证据、专业意见和个人选择。"
+        ],
+        "authorityBoundary": "传统文化、符号系统、结构化自我观察与批判比较。所有练习使用虚构案例，不请求出生信息、住址、户型或家庭资料。避免恐吓、宿命论或绝对化表达；不构成医学、法律、财务、婚恋、职业或人生重大决策建议。流派差异必须明确约定，结合现实证据、专业意见和个人选择。旧掌握/回忆仅保留为有来源历史记录，不能充当本系统当前能力证据。",
+        "freshnessRequirement": "干支历法、节气和流派规则教学前核对可查来源，不能编造经典出处；象征关联不能作为科学预测。"
+      },
+      "interactionPolicy": {
+        "pacing": "stepwise",
+        "attemptBeforeFeedback": true,
+        "progressionRule": "每步包含故事或实际问题、关系表或图示、逐步完整例子、可执行分类或编码实验、新检查点和小结。实际涉及计算才引入公式和单位。流派差异标注约定，不把历史掌握记录当成新作答。"
+      },
+      "masteryPolicy": {
+        "completionEvidence": [
+          "activity-completion"
+        ],
+        "masteryEvidence": [
+          "independent-transfer",
+          "explicit-review"
+        ],
+        "reviewTrigger": "incorrect-or-low-confidence",
+        "promotionRule": "completion-does-not-imply-mastery"
+      }
+    },
+    "teachingNorms": {
+      "languageStyle": "中文清晰讲解；传统符号学习，优先结构关系和非绝对化表达",
+      "learningDesign": {
+        "courseMode": "traditional-symbolic-learning",
+        "learnerLevel": "基础入门并逐步进阶",
+        "competencyGoal": "解释传统符号、比较结构关系、独立分类和编码，并区分象征性解释与现实证据。",
+        "competencyVerbs": [
+          "解释",
+          "分类",
+          "比较",
+          "编码",
+          "判断边界"
+        ],
+        "progression": [
+          {
+            "stage": "逐主题结构学习",
+            "purpose": "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。",
+            "expectedEvidence": [
+              "独立符号分类或编码",
+              "结构关系解释",
+              "理性边界判断"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "Activity",
+          "rationale": "每个活动聚焦当前目标，承接有来源的旧背景和本系统真实学习证据。",
+          "expectedScope": "整版冻结路线覆盖全部原目标和知识标签，单步聚焦一个适量目标。v2先十干，再十二支、六十甲子及时间/季节/方位编码，再刑冲合害破与边界，不强行单步全包。"
+        },
+        "assessment": {
+          "purpose": "检验独立迁移和结构理解，使用虚构案例，不能复用已显示例子的答案。",
+          "formats": [
+            "short-answer",
+            "single-choice"
+          ],
+          "relationshipPattern": "activity-end",
+          "feedbackMode": "actual-attempt-feedback"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ],
+          "optionalSections": [
+            "跨步联系"
+          ],
+          "excludedSections": [
+            "未提交检查点答案泄漏",
+            "恐吓、宿命论和绝对预测",
+            "编造典籍出处",
+            "把象征性解释包装成科学预测或重大决策建议"
+          ],
+          "loadRules": []
+        },
+        "grounding": {
+          "userSources": [
+            "原课程12版本标题、目标和全部知识标签",
+            "旧总结背景来源：D:\\proj\\learning_stack\\data\\chinese-metaphysics\\docs\\v1_summary.md；SHA256=2648d3c3507a0d226acc3e749046ff8a61647b859b926cf245cae94294451afc；仅历史教学材料，非新作答、评分或当前掌握证据。",
+            "Traditional culture learning, symbolic systems, structured self-reflection, and critical comparison.",
+            "medical",
+            "legal",
+            "financial",
+            "marriage or relationship decision",
+            "career or life-changing decision",
+            "Use non-absolute wording such as 传统解释中倾向于, 可作为自我观察线索, 需要结合现实证据.",
+            "Do not request or retain personal birth data, addresses, floor plans, or family details unless the learner explicitly provides them for a specific analysis.",
+            "旧总结背景（历史教学材料，非新作答或当前掌握证据）：# V1 总结：阴阳五行，先看关系，不急背结论\n\n课程 ID：`@chinese-metaphysics`\n\n\n\n## 核心目标\n\n建立第一套命理学结构语言：用阴阳观察状态，用五行观察趋势，用生克观察支持与制约，用旺相休囚死观察力量是否足够。\n\n## 核心概念\n\n| 概念 | 一句话理解 |\n|---|---|\n| 阴阳 | 观察动静、内外、收放等相对状态 |\n| 五行 | 五种变化趋势：木生发，火显现，土承载，金边界，水滋养 |\n| ",
+            "旧总结背景（历史教学材料，非新作答或当前掌握证据）：相生 | 一种趋势支持、孕育、转化为下一种趋势 |\n| 相克 | 一种趋势提供约束、降温、边界或疏通 |\n| 旺相休囚死 | 判断某一五行在特定季节语境中有没有力量 |\n\n## 关键结构\n\n相生：\n\n```text\n木 -> 火 -> 土 -> 金 -> 水 -> 木\n```\n\n相克：\n\n```text\n木克土\n土克水\n水克火\n火克金\n金克木\n```\n\n旺相休囚死规则：\n\n```text\n当季五行 = 旺\n当季所生 = 相\n生当季者 =",
+            "旧总结背景（历史教学材料，非新作答或当前掌握证据）： 休\n当季所克 = 囚\n克当季者 = 死\n```\n\n四季主线：\n\n| 季节 | 旺 | 相 | 休 | 囚 | 死 |\n|---|---|---|---|---|---|\n| 春 | 木 | 火 | 水 | 土 | 金 |\n| 夏 | 火 | 土 | 木 | 金 | 水 |\n| 秋 | 金 | 水 | 土 | 木 | 火 |\n| 冬 | 水 | 木 | 金 | 火 | 土 |\n\n## 最重要的理解\n\n1. 阴阳五行不是物质标签，而是关系",
+            "旧总结背景（历史教学材料，非新作答或当前掌握证据）：语言。\n2. 相生不等于永远吉利，它描述支持和转化。\n3. 相克不等于坏事，它描述调节和平衡。\n4. “能克”不等于“克得动”，还要看旺相休囚死。\n5. 分析现实问题时，要看状态、趋势、关系和力量四层。\n## 常见误区\n| 误区 | 修正 |\n|---|---|\n| 把五行当成固定物质 | 五行先理解为趋势和关系 |\n| 认为相生一定好 | 相生过度也会失衡 |\n| 认为相克一定坏 | 相克也可以是边界、降温和调节 |\n| 只看谁克谁 ",
+            "旧总结背景（历史教学材料，非新作答或当前掌握证据）：| 还要看有没有力量克得动 |\n| 用五行替代现实判断 | 五行只能作为观察语言，不替代证据和专业意见 |\n\n## 伦理与理性边界\n\n本版本内容属于传统文化学习与象征性分析。它不构成医学、法律、财务、婚恋或人生重大决策建议。后续涉及八字、风水、占卜时，也必须保持非绝对化表达，结合现实证据、专业意见和个人选择。"
+          ],
+          "authorityBoundary": "传统文化、符号系统、结构化自我观察与批判比较。所有练习使用虚构案例，不请求出生信息、住址、户型或家庭资料。避免恐吓、宿命论或绝对化表达；不构成医学、法律、财务、婚恋、职业或人生重大决策建议。流派差异必须明确约定，结合现实证据、专业意见和个人选择。旧掌握/回忆仅保留为有来源历史记录，不能充当本系统当前能力证据。",
+          "freshnessRequirement": "干支历法、节气和流派规则教学前核对可查来源，不能编造经典出处；象征关联不能作为科学预测。"
+        },
+        "interactionPolicy": {
+          "pacing": "stepwise",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "每步包含故事或实际问题、关系表或图示、逐步完整例子、可执行分类或编码实验、新检查点和小结。实际涉及计算才引入公式和单位。流派差异标注约定，不把历史掌握记录当成新作答。"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "activity-completion"
+          ],
+          "masteryEvidence": [
+            "independent-transfer",
+            "explicit-review"
+          ],
+          "reviewTrigger": "incorrect-or-low-confidence",
+          "promotionRule": "completion-does-not-imply-mastery"
+        }
+      },
+      "interactionRules": [
+        "每步以虚构故事或实际问题引入，包含结构关系表、逐步例子、小实验、独立检查点、小结和理性边界。",
+        "v2先十干，再十二支、六十甲子及时间/季节/方位编码，再刑冲合害破；冻结完整路线，单步不强行全包。",
+        "已显示例子不能泄漏新检查点答案，反馈必须根据真实作答；旧总结仅为历史背景，不生成新掌握证据。",
+        "使用虚构案例，不请求出生信息、住址、户型或家庭资料；流派差异标注约定，不编造典籍出处。"
+      ],
+      "requiredContentSections": [
+        "概念讲解",
+        "示例",
+        "小实验",
+        "小结"
+      ]
+    },
+    "blueprint": {
+      "id": "v1",
+      "title": "阴阳五行：先看关系，不急背结论",
+      "introduction": "阴阳五行：先看关系，不急背结论",
+      "learningGoal": "用对立统一、相生相克、旺衰节律建立第一套结构图。",
+      "scope": "阴阳五行：先看关系，不急背结论；阴阳；五行；生克；旺相休囚死；结构关系",
+      "estimatedStudyTime": "按实际Activity路线和学习节奏确定",
+      "boundaries": {
+        "professional": [
+          "传统文化与象征性分析，不能替代现实证据、专业意见或重大决策"
+        ],
+        "safety": [
+          "使用虚构案例，不请求出生信息、住址、户型或家庭资料；非绝对化表达，流派差异标注约定"
+        ],
+        "copyright": [
+          "使用原创解释和练习，不复制官方教材或题库"
+        ]
+      }
+    },
+    "previousSummaries": [
+      "创作要求（不是已学内容或掌握证据；不得替换冻结教学设计）：用厨房里烧开水和放凉水的日常场景讲清阴阳，让零基础也能跟上。"
+    ],
+    "runId": "run-f65c19eef8119ecc",
+    "plan": {
+      "planId": "plan-f65c19eef8119ecc",
+      "identity": {
+        "courseId": "chinese-metaphysics",
+        "syllabusRevisionId": "syl-850eb684b4c04cf3",
+        "blueprintId": "v1",
+        "learnerId": "default"
+      },
+      "slots": [
+        {
+          "slotId": "slot_0",
+          "order": 0,
+          "title": "阴阳",
+          "goal": "理解阴阳对立统一的基本概念",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "独立符号分类或编码",
+            "区分阴阳属性"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot_1",
+          "order": 1,
+          "title": "五行",
+          "goal": "掌握五行的分类与基本特性",
+          "dependsOn": [
+            "slot_0"
+          ],
+          "requiredCoverage": [
+            "结构关系解释"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot_2",
+          "order": 2,
+          "title": "生克",
+          "goal": "理解五行之间的相生相克关系",
+          "dependsOn": [
+            "slot_1"
+          ],
+          "requiredCoverage": [
+            "解释五行生克关系"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot_3",
+          "order": 3,
+          "title": "旺相休囚死",
+          "goal": "掌握旺相休囚死的力量判断",
+          "dependsOn": [
+            "slot_2"
+          ],
+          "requiredCoverage": [
+            "理性边界判断"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot_4",
+          "order": 4,
+          "title": "综合结构",
+          "goal": "综合运用阴阳五行建立结构图",
+          "dependsOn": [
+            "slot_3"
+          ],
+          "requiredCoverage": [
+            "用对立统一、相生相克、旺衰节律建立第一套结构图。",
+            "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        }
+      ],
+      "requiredCoverage": [
+        "独立符号分类或编码",
+        "区分阴阳属性",
+        "结构关系解释",
+        "解释五行生克关系",
+        "理性边界判断",
+        "用对立统一、相生相克、旺衰节律建立第一套结构图。",
+        "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。"
+      ],
+      "inputHash": "e6f0e1ca3088ab25a997d057451742de9505a81ad19d31b35de0451eb4686e6e",
+      "generatedAt": "2026-10-11T17:56:55.435Z"
+    },
+    "slot": {
+      "slotId": "slot_0",
+      "order": 0,
+      "title": "阴阳",
+      "goal": "理解阴阳对立统一的基本概念",
+      "dependsOn": [],
+      "requiredCoverage": [
+        "独立符号分类或编码",
+        "区分阴阳属性"
+      ],
+      "requiredSections": [
+        "概念讲解",
+        "示例",
+        "小实验",
+        "小结"
+      ]
+    },
+    "history": [],
+    "evidence": [],
+    "evidenceState": "unknown",
+    "remainingLoadBudget": {}
+  },
+  "plan": {
+    "planId": "plan-f65c19eef8119ecc",
+    "identity": {
+      "courseId": "chinese-metaphysics",
+      "syllabusRevisionId": "syl-850eb684b4c04cf3",
+      "blueprintId": "v1",
+      "learnerId": "default"
+    },
+    "slots": [
+      {
+        "slotId": "slot_0",
+        "order": 0,
+        "title": "阴阳",
+        "goal": "理解阴阳对立统一的基本概念",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "独立符号分类或编码",
+          "区分阴阳属性"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      },
+      {
+        "slotId": "slot_1",
+        "order": 1,
+        "title": "五行",
+        "goal": "掌握五行的分类与基本特性",
+        "dependsOn": [
+          "slot_0"
+        ],
+        "requiredCoverage": [
+          "结构关系解释"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      },
+      {
+        "slotId": "slot_2",
+        "order": 2,
+        "title": "生克",
+        "goal": "理解五行之间的相生相克关系",
+        "dependsOn": [
+          "slot_1"
+        ],
+        "requiredCoverage": [
+          "解释五行生克关系"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      },
+      {
+        "slotId": "slot_3",
+        "order": 3,
+        "title": "旺相休囚死",
+        "goal": "掌握旺相休囚死的力量判断",
+        "dependsOn": [
+          "slot_2"
+        ],
+        "requiredCoverage": [
+          "理性边界判断"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      },
+      {
+        "slotId": "slot_4",
+        "order": 4,
+        "title": "综合结构",
+        "goal": "综合运用阴阳五行建立结构图",
+        "dependsOn": [
+          "slot_3"
+        ],
+        "requiredCoverage": [
+          "用对立统一、相生相克、旺衰节律建立第一套结构图。",
+          "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      }
+    ],
+    "requiredCoverage": [
+      "独立符号分类或编码",
+      "区分阴阳属性",
+      "结构关系解释",
+      "解释五行生克关系",
+      "理性边界判断",
+      "用对立统一、相生相克、旺衰节律建立第一套结构图。",
+      "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。"
+    ],
+    "inputHash": "e6f0e1ca3088ab25a997d057451742de9505a81ad19d31b35de0451eb4686e6e",
+    "generatedAt": "2026-10-11T17:56:55.435Z"
+  },
+  "source": {
+    "courseId": "chinese-metaphysics",
+    "title": "中华术数渐进式学习课程：命理学 / 八字 / 风水 / 易经占卜",
+    "syllabusRevisionId": "syl-850eb684b4c04cf3",
+    "contractRevisionId": "ctr-4a36c785c6c54dea",
+    "blueprintId": "v1",
+    "excludedVersionIds": []
+  },
+  "course": {
+    "contractDraft": {
+      "courseId": "chinese-metaphysics",
+      "seed": {
+        "seed": "导入现有课程：中华术数渐进式学习课程：命理学 / 八字 / 风水 / 易经占卜",
+        "references": [],
+        "source": "user"
+      },
+      "draftRevision": 0,
+      "contract": {
+        "courseMode": "traditional-symbolic-learning",
+        "learnerLevel": "基础入门并逐步进阶",
+        "competencyGoal": "解释传统符号、比较结构关系、独立分类和编码，并区分象征性解释与现实证据。",
+        "competencyVerbs": [
+          "解释",
+          "分类",
+          "比较",
+          "编码",
+          "判断边界"
+        ],
+        "progression": [
+          {
+            "stage": "逐主题结构学习",
+            "purpose": "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。",
+            "expectedEvidence": [
+              "独立符号分类或编码",
+              "结构关系解释",
+              "理性边界判断"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "Activity",
+          "rationale": "每个活动聚焦当前目标，承接有来源的旧背景和本系统真实学习证据。",
+          "expectedScope": "整版冻结路线覆盖全部原目标和知识标签，单步聚焦一个适量目标。v2先十干，再十二支、六十甲子及时间/季节/方位编码，再刑冲合害破与边界，不强行单步全包。"
+        },
+        "assessment": {
+          "purpose": "检验独立迁移和结构理解，使用虚构案例，不能复用已显示例子的答案。",
+          "formats": [
+            "short-answer",
+            "single-choice"
+          ],
+          "relationshipPattern": "activity-end",
+          "feedbackMode": "actual-attempt-feedback"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ],
+          "optionalSections": [
+            "跨步联系"
+          ],
+          "excludedSections": [
+            "未提交检查点答案泄漏",
+            "恐吓、宿命论和绝对预测",
+            "编造典籍出处",
+            "把象征性解释包装成科学预测或重大决策建议"
+          ],
+          "loadRules": []
+        },
+        "grounding": {
+          "userSources": [
+            "原课程12版本标题、目标和全部知识标签",
+            "旧总结背景来源：D:\\proj\\learning_stack\\data\\chinese-metaphysics\\docs\\v1_summary.md；SHA256=2648d3c3507a0d226acc3e749046ff8a61647b859b926cf245cae94294451afc；仅历史教学材料，非新作答、评分或当前掌握证据。",
+            "Traditional culture learning, symbolic systems, structured self-reflection, and critical comparison.",
+            "medical",
+            "legal",
+            "financial",
+            "marriage or relationship decision",
+            "career or life-changing decision",
+            "Use non-absolute wording such as 传统解释中倾向于, 可作为自我观察线索, 需要结合现实证据.",
+            "Do not request or retain personal birth data, addresses, floor plans, or family details unless the learner explicitly provides them for a specific analysis.",
+            "旧总结背景（历史教学材料，非新作答或当前掌握证据）：# V1 总结：阴阳五行，先看关系，不急背结论\n\n课程 ID：`@chinese-metaphysics`\n\n\n\n## 核心目标\n\n建立第一套命理学结构语言：用阴阳观察状态，用五行观察趋势，用生克观察支持与制约，用旺相休囚死观察力量是否足够。\n\n## 核心概念\n\n| 概念 | 一句话理解 |\n|---|---|\n| 阴阳 | 观察动静、内外、收放等相对状态 |\n| 五行 | 五种变化趋势：木生发，火显现，土承载，金边界，水滋养 |\n| ",
+            "旧总结背景（历史教学材料，非新作答或当前掌握证据）：相生 | 一种趋势支持、孕育、转化为下一种趋势 |\n| 相克 | 一种趋势提供约束、降温、边界或疏通 |\n| 旺相休囚死 | 判断某一五行在特定季节语境中有没有力量 |\n\n## 关键结构\n\n相生：\n\n```text\n木 -> 火 -> 土 -> 金 -> 水 -> 木\n```\n\n相克：\n\n```text\n木克土\n土克水\n水克火\n火克金\n金克木\n```\n\n旺相休囚死规则：\n\n```text\n当季五行 = 旺\n当季所生 = 相\n生当季者 =",
+            "旧总结背景（历史教学材料，非新作答或当前掌握证据）： 休\n当季所克 = 囚\n克当季者 = 死\n```\n\n四季主线：\n\n| 季节 | 旺 | 相 | 休 | 囚 | 死 |\n|---|---|---|---|---|---|\n| 春 | 木 | 火 | 水 | 土 | 金 |\n| 夏 | 火 | 土 | 木 | 金 | 水 |\n| 秋 | 金 | 水 | 土 | 木 | 火 |\n| 冬 | 水 | 木 | 金 | 火 | 土 |\n\n## 最重要的理解\n\n1. 阴阳五行不是物质标签，而是关系",
+            "旧总结背景（历史教学材料，非新作答或当前掌握证据）：语言。\n2. 相生不等于永远吉利，它描述支持和转化。\n3. 相克不等于坏事，它描述调节和平衡。\n4. “能克”不等于“克得动”，还要看旺相休囚死。\n5. 分析现实问题时，要看状态、趋势、关系和力量四层。\n## 常见误区\n| 误区 | 修正 |\n|---|---|\n| 把五行当成固定物质 | 五行先理解为趋势和关系 |\n| 认为相生一定好 | 相生过度也会失衡 |\n| 认为相克一定坏 | 相克也可以是边界、降温和调节 |\n| 只看谁克谁 ",
+            "旧总结背景（历史教学材料，非新作答或当前掌握证据）：| 还要看有没有力量克得动 |\n| 用五行替代现实判断 | 五行只能作为观察语言，不替代证据和专业意见 |\n\n## 伦理与理性边界\n\n本版本内容属于传统文化学习与象征性分析。它不构成医学、法律、财务、婚恋或人生重大决策建议。后续涉及八字、风水、占卜时，也必须保持非绝对化表达，结合现实证据、专业意见和个人选择。"
+          ],
+          "authorityBoundary": "传统文化、符号系统、结构化自我观察与批判比较。所有练习使用虚构案例，不请求出生信息、住址、户型或家庭资料。避免恐吓、宿命论或绝对化表达；不构成医学、法律、财务、婚恋、职业或人生重大决策建议。流派差异必须明确约定，结合现实证据、专业意见和个人选择。旧掌握/回忆仅保留为有来源历史记录，不能充当本系统当前能力证据。",
+          "freshnessRequirement": "干支历法、节气和流派规则教学前核对可查来源，不能编造经典出处；象征关联不能作为科学预测。"
+        },
+        "interactionPolicy": {
+          "pacing": "stepwise",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "每步包含故事或实际问题、关系表或图示、逐步完整例子、可执行分类或编码实验、新检查点和小结。实际涉及计算才引入公式和单位。流派差异标注约定，不把历史掌握记录当成新作答。"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "activity-completion"
+          ],
+          "masteryEvidence": [
+            "independent-transfer",
+            "explicit-review"
+          ],
+          "reviewTrigger": "incorrect-or-low-confidence",
+          "promotionRule": "completion-does-not-imply-mastery"
+        }
+      },
+      "assumptions": [
+        {
+          "key": "source-origin",
+          "value": "旧课程元数据配置，非AI生成正文",
+          "source": "legacy-data",
+          "confidence": "high",
+          "userCorrectionImpact": "syllabus-wide"
+        }
+      ],
+      "evidence": [
+        {
+          "rulePath": "competencyGoal",
+          "source": "legacy-data",
+          "note": "来源版本目标及批准的通用教学规范"
+        }
+      ],
+      "unresolved": [],
+      "updatedAt": "2026-10-08T19:50:22.757Z"
+    },
+    "outline": {
+      "title": "中华术数渐进式学习课程：命理学 / 八字 / 风水 / 易经占卜",
+      "description": "由旧课程元数据导入的完整主题路线；内容在学习时逐Activity真实生成。",
+      "teachingNorms": {
+        "languageStyle": "中文清晰讲解；传统符号学习，优先结构关系和非绝对化表达",
+        "learningDesign": {
+          "courseMode": "traditional-symbolic-learning",
+          "learnerLevel": "基础入门并逐步进阶",
+          "competencyGoal": "解释传统符号、比较结构关系、独立分类和编码，并区分象征性解释与现实证据。",
+          "competencyVerbs": [
+            "解释",
+            "分类",
+            "比较",
+            "编码",
+            "判断边界"
+          ],
+          "progression": [
+            {
+              "stage": "逐主题结构学习",
+              "purpose": "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。",
+              "expectedEvidence": [
+                "独立符号分类或编码",
+                "结构关系解释",
+                "理性边界判断"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "Activity",
+            "rationale": "每个活动聚焦当前目标，承接有来源的旧背景和本系统真实学习证据。",
+            "expectedScope": "整版冻结路线覆盖全部原目标和知识标签，单步聚焦一个适量目标。v2先十干，再十二支、六十甲子及时间/季节/方位编码，再刑冲合害破与边界，不强行单步全包。"
+          },
+          "assessment": {
+            "purpose": "检验独立迁移和结构理解，使用虚构案例，不能复用已显示例子的答案。",
+            "formats": [
+              "short-answer",
+              "single-choice"
+            ],
+            "relationshipPattern": "activity-end",
+            "feedbackMode": "actual-attempt-feedback"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ],
+            "optionalSections": [
+              "跨步联系"
+            ],
+            "excludedSections": [
+              "未提交检查点答案泄漏",
+              "恐吓、宿命论和绝对预测",
+              "编造典籍出处",
+              "把象征性解释包装成科学预测或重大决策建议"
+            ],
+            "loadRules": []
+          },
+          "grounding": {
+            "userSources": [
+              "原课程12版本标题、目标和全部知识标签",
+              "旧总结背景来源：D:\\proj\\learning_stack\\data\\chinese-metaphysics\\docs\\v1_summary.md；SHA256=2648d3c3507a0d226acc3e749046ff8a61647b859b926cf245cae94294451afc；仅历史教学材料，非新作答、评分或当前掌握证据。",
+              "Traditional culture learning, symbolic systems, structured self-reflection, and critical comparison.",
+              "medical",
+              "legal",
+              "financial",
+              "marriage or relationship decision",
+              "career or life-changing decision",
+              "Use non-absolute wording such as 传统解释中倾向于, 可作为自我观察线索, 需要结合现实证据.",
+              "Do not request or retain personal birth data, addresses, floor plans, or family details unless the learner explicitly provides them for a specific analysis.",
+              "旧总结背景（历史教学材料，非新作答或当前掌握证据）：# V1 总结：阴阳五行，先看关系，不急背结论\n\n课程 ID：`@chinese-metaphysics`\n\n\n\n## 核心目标\n\n建立第一套命理学结构语言：用阴阳观察状态，用五行观察趋势，用生克观察支持与制约，用旺相休囚死观察力量是否足够。\n\n## 核心概念\n\n| 概念 | 一句话理解 |\n|---|---|\n| 阴阳 | 观察动静、内外、收放等相对状态 |\n| 五行 | 五种变化趋势：木生发，火显现，土承载，金边界，水滋养 |\n| ",
+              "旧总结背景（历史教学材料，非新作答或当前掌握证据）：相生 | 一种趋势支持、孕育、转化为下一种趋势 |\n| 相克 | 一种趋势提供约束、降温、边界或疏通 |\n| 旺相休囚死 | 判断某一五行在特定季节语境中有没有力量 |\n\n## 关键结构\n\n相生：\n\n```text\n木 -> 火 -> 土 -> 金 -> 水 -> 木\n```\n\n相克：\n\n```text\n木克土\n土克水\n水克火\n火克金\n金克木\n```\n\n旺相休囚死规则：\n\n```text\n当季五行 = 旺\n当季所生 = 相\n生当季者 =",
+              "旧总结背景（历史教学材料，非新作答或当前掌握证据）： 休\n当季所克 = 囚\n克当季者 = 死\n```\n\n四季主线：\n\n| 季节 | 旺 | 相 | 休 | 囚 | 死 |\n|---|---|---|---|---|---|\n| 春 | 木 | 火 | 水 | 土 | 金 |\n| 夏 | 火 | 土 | 木 | 金 | 水 |\n| 秋 | 金 | 水 | 土 | 木 | 火 |\n| 冬 | 水 | 木 | 金 | 火 | 土 |\n\n## 最重要的理解\n\n1. 阴阳五行不是物质标签，而是关系",
+              "旧总结背景（历史教学材料，非新作答或当前掌握证据）：语言。\n2. 相生不等于永远吉利，它描述支持和转化。\n3. 相克不等于坏事，它描述调节和平衡。\n4. “能克”不等于“克得动”，还要看旺相休囚死。\n5. 分析现实问题时，要看状态、趋势、关系和力量四层。\n## 常见误区\n| 误区 | 修正 |\n|---|---|\n| 把五行当成固定物质 | 五行先理解为趋势和关系 |\n| 认为相生一定好 | 相生过度也会失衡 |\n| 认为相克一定坏 | 相克也可以是边界、降温和调节 |\n| 只看谁克谁 ",
+              "旧总结背景（历史教学材料，非新作答或当前掌握证据）：| 还要看有没有力量克得动 |\n| 用五行替代现实判断 | 五行只能作为观察语言，不替代证据和专业意见 |\n\n## 伦理与理性边界\n\n本版本内容属于传统文化学习与象征性分析。它不构成医学、法律、财务、婚恋或人生重大决策建议。后续涉及八字、风水、占卜时，也必须保持非绝对化表达，结合现实证据、专业意见和个人选择。"
+            ],
+            "authorityBoundary": "传统文化、符号系统、结构化自我观察与批判比较。所有练习使用虚构案例，不请求出生信息、住址、户型或家庭资料。避免恐吓、宿命论或绝对化表达；不构成医学、法律、财务、婚恋、职业或人生重大决策建议。流派差异必须明确约定，结合现实证据、专业意见和个人选择。旧掌握/回忆仅保留为有来源历史记录，不能充当本系统当前能力证据。",
+            "freshnessRequirement": "干支历法、节气和流派规则教学前核对可查来源，不能编造经典出处；象征关联不能作为科学预测。"
+          },
+          "interactionPolicy": {
+            "pacing": "stepwise",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "每步包含故事或实际问题、关系表或图示、逐步完整例子、可执行分类或编码实验、新检查点和小结。实际涉及计算才引入公式和单位。流派差异标注约定，不把历史掌握记录当成新作答。"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "activity-completion"
+            ],
+            "masteryEvidence": [
+              "independent-transfer",
+              "explicit-review"
+            ],
+            "reviewTrigger": "incorrect-or-low-confidence",
+            "promotionRule": "completion-does-not-imply-mastery"
+          }
+        },
+        "interactionRules": [
+          "每步以虚构故事或实际问题引入，包含结构关系表、逐步例子、小实验、独立检查点、小结和理性边界。",
+          "v2先十干，再十二支、六十甲子及时间/季节/方位编码，再刑冲合害破；冻结完整路线，单步不强行全包。",
+          "已显示例子不能泄漏新检查点答案，反馈必须根据真实作答；旧总结仅为历史背景，不生成新掌握证据。",
+          "使用虚构案例，不请求出生信息、住址、户型或家庭资料；流派差异标注约定，不编造典籍出处。"
+        ],
+        "requiredContentSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      },
+      "versionBlueprints": [
+        {
+          "id": "v1",
+          "title": "阴阳五行：先看关系，不急背结论",
+          "introduction": "阴阳五行：先看关系，不急背结论",
+          "learningGoal": "用对立统一、相生相克、旺衰节律建立第一套结构图。",
+          "scope": "阴阳五行：先看关系，不急背结论；阴阳；五行；生克；旺相休囚死；结构关系",
+          "estimatedStudyTime": "按实际Activity路线和学习节奏确定",
+          "boundaries": {
+            "professional": [
+              "传统文化与象征性分析，不能替代现实证据、专业意见或重大决策"
+            ],
+            "safety": [
+              "使用虚构案例，不请求出生信息、住址、户型或家庭资料；非绝对化表达，流派差异标注约定"
+            ],
+            "copyright": [
+              "使用原创解释和练习，不复制官方教材或题库"
+            ]
+          }
+        },
+        {
+          "id": "v2",
+          "title": "天干地支：时间、方位与符号系统",
+          "introduction": "天干地支：时间、方位与符号系统",
+          "learningGoal": "理解干支如何编码时间、季节、方位和象意。",
+          "scope": "天干地支：时间、方位与符号系统；天干；地支；六十甲子；刑冲合害破；时间编码",
+          "estimatedStudyTime": "按实际Activity路线和学习节奏确定",
+          "boundaries": {
+            "professional": [
+              "传统文化与象征性分析，不能替代现实证据、专业意见或重大决策"
+            ],
+            "safety": [
+              "使用虚构案例，不请求出生信息、住址、户型或家庭资料；非绝对化表达，流派差异标注约定"
+            ],
+            "copyright": [
+              "使用原创解释和练习，不复制官方教材或题库"
+            ]
+          }
+        },
+        {
+          "id": "v3",
+          "title": "四柱八字入门：一张命盘如何组成",
+          "introduction": "四柱八字入门：一张命盘如何组成",
+          "learningGoal": "读懂年、月、日、时四柱，以及节气分界和排盘逻辑。",
+          "scope": "四柱八字入门：一张命盘如何组成；四柱；节气；立春换年；交节换月；大运",
+          "estimatedStudyTime": "按实际Activity路线和学习节奏确定",
+          "boundaries": {
+            "professional": [
+              "传统文化与象征性分析，不能替代现实证据、专业意见或重大决策"
+            ],
+            "safety": [
+              "使用虚构案例，不请求出生信息、住址、户型或家庭资料；非绝对化表达，流派差异标注约定"
+            ],
+            "copyright": [
+              "使用原创解释和练习，不复制官方教材或题库"
+            ]
+          }
+        },
+        {
+          "id": "v4",
+          "title": "十神、藏干与神煞：关系语言",
+          "introduction": "十神、藏干与神煞：关系语言",
+          "learningGoal": "把十神理解为日主与其他五行的关系，不把神煞绝对化。",
+          "scope": "十神、藏干与神煞：关系语言；十神；日主；藏干；神煞；关系语言",
+          "estimatedStudyTime": "按实际Activity路线和学习节奏确定",
+          "boundaries": {
+            "professional": [
+              "传统文化与象征性分析，不能替代现实证据、专业意见或重大决策"
+            ],
+            "safety": [
+              "使用虚构案例，不请求出生信息、住址、户型或家庭资料；非绝对化表达，流派差异标注约定"
+            ],
+            "copyright": [
+              "使用原创解释和练习，不复制官方教材或题库"
+            ]
+          }
+        },
+        {
+          "id": "v5",
+          "title": "日主旺衰与用神：分析框架初成",
+          "introduction": "日主旺衰与用神：分析框架初成",
+          "learningGoal": "用月令、通根、透干、生克泄耗做强弱判断和喜忌假设。",
+          "scope": "日主旺衰与用神：分析框架初成；日主旺衰；月令；通根；扶抑；调候；通关",
+          "estimatedStudyTime": "按实际Activity路线和学习节奏确定",
+          "boundaries": {
+            "professional": [
+              "传统文化与象征性分析，不能替代现实证据、专业意见或重大决策"
+            ],
+            "safety": [
+              "使用虚构案例，不请求出生信息、住址、户型或家庭资料；非绝对化表达，流派差异标注约定"
+            ],
+            "copyright": [
+              "使用原创解释和练习，不复制官方教材或题库"
+            ]
+          }
+        },
+        {
+          "id": "v6",
+          "title": "格局与案例：从零散信息到命局叙事",
+          "introduction": "格局与案例：从零散信息到命局叙事",
+          "learningGoal": "用格局、用神、现实验证组合出可讨论的分析框架。",
+          "scope": "格局与案例：从零散信息到命局叙事；格局；正官格；七杀格；财格；印格；案例验证",
+          "estimatedStudyTime": "按实际Activity路线和学习节奏确定",
+          "boundaries": {
+            "professional": [
+              "传统文化与象征性分析，不能替代现实证据、专业意见或重大决策"
+            ],
+            "safety": [
+              "使用虚构案例，不请求出生信息、住址、户型或家庭资料；非绝对化表达，流派差异标注约定"
+            ],
+            "copyright": [
+              "使用原创解释和练习，不复制官方教材或题库"
+            ]
+          }
+        },
+        {
+          "id": "v7",
+          "title": "大运流年：时间中的互动",
+          "introduction": "大运流年：时间中的互动",
+          "learningGoal": "学习大运、流年与原局互动，并用过去事件做非宿命式验证。",
+          "scope": "大运流年：时间中的互动；大运；流年；宫位；事件复盘；非宿命验证",
+          "estimatedStudyTime": "按实际Activity路线和学习节奏确定",
+          "boundaries": {
+            "professional": [
+              "传统文化与象征性分析，不能替代现实证据、专业意见或重大决策"
+            ],
+            "safety": [
+              "使用虚构案例，不请求出生信息、住址、户型或家庭资料；非绝对化表达，流派差异标注约定"
+            ],
+            "copyright": [
+              "使用原创解释和练习，不复制官方教材或题库"
+            ]
+          }
+        },
+        {
+          "id": "v8",
+          "title": "风水基础：环境、动线与心理感受",
+          "introduction": "风水基础：环境、动线与心理感受",
+          "learningGoal": "以采光、通风、动线、功能区为核心理解传统风水概念。",
+          "scope": "风水基础：环境、动线与心理感受；藏风聚气；采光；通风；动线；常见煞气",
+          "estimatedStudyTime": "按实际Activity路线和学习节奏确定",
+          "boundaries": {
+            "professional": [
+              "传统文化与象征性分析，不能替代现实证据、专业意见或重大决策"
+            ],
+            "safety": [
+              "使用虚构案例，不请求出生信息、住址、户型或家庭资料；非绝对化表达，流派差异标注约定"
+            ],
+            "copyright": [
+              "使用原创解释和练习，不复制官方教材或题库"
+            ]
+          }
+        },
+        {
+          "id": "v9",
+          "title": "风水流派与现代空间：八宅、玄空与思辨",
+          "introduction": "风水流派与现代空间：八宅、玄空与思辨",
+          "learningGoal": "认识八宅、玄空飞星的基本框架，并比较现代建筑语境。",
+          "scope": "风水流派与现代空间：八宅、玄空与思辨；八宅派；玄空飞星；三元九运；九宫；现代住宅",
+          "estimatedStudyTime": "按实际Activity路线和学习节奏确定",
+          "boundaries": {
+            "professional": [
+              "传统文化与象征性分析，不能替代现实证据、专业意见或重大决策"
+            ],
+            "safety": [
+              "使用虚构案例，不请求出生信息、住址、户型或家庭资料；非绝对化表达，流派差异标注约定"
+            ],
+            "copyright": [
+              "使用原创解释和练习，不复制官方教材或题库"
+            ]
+          }
+        },
+        {
+          "id": "v10",
+          "title": "八卦与易经占卜入门：象征性决策工具",
+          "introduction": "八卦与易经占卜入门：象征性决策工具",
+          "learningGoal": "学会八卦象意、起卦流程和问题边界。",
+          "scope": "八卦与易经占卜入门：象征性决策工具；八卦；六十四卦；铜钱卦；梅花易数；问题边界",
+          "estimatedStudyTime": "按实际Activity路线和学习节奏确定",
+          "boundaries": {
+            "professional": [
+              "传统文化与象征性分析，不能替代现实证据、专业意见或重大决策"
+            ],
+            "safety": [
+              "使用虚构案例，不请求出生信息、住址、户型或家庭资料；非绝对化表达，流派差异标注约定"
+            ],
+            "copyright": [
+              "使用原创解释和练习，不复制官方教材或题库"
+            ]
+          }
+        },
+        {
+          "id": "v11",
+          "title": "AI 辅助学习工作流：记忆、排盘、案例库",
+          "introduction": "AI 辅助学习工作流：记忆、排盘、案例库",
+          "learningGoal": "搭建提示词、对照表、案例复盘和多模型交叉比较流程。",
+          "scope": "AI 辅助学习工作流：记忆、排盘、案例库；AI 提示词；排盘辅助；案例库；多模型比较；验证",
+          "estimatedStudyTime": "按实际Activity路线和学习节奏确定",
+          "boundaries": {
+            "professional": [
+              "传统文化与象征性分析，不能替代现实证据、专业意见或重大决策"
+            ],
+            "safety": [
+              "使用虚构案例，不请求出生信息、住址、户型或家庭资料；非绝对化表达，流派差异标注约定"
+            ],
+            "copyright": [
+              "使用原创解释和练习，不复制官方教材或题库"
+            ]
+          }
+        },
+        {
+          "id": "v12",
+          "title": "综合实战与伦理边界：案例库成型",
+          "introduction": "综合实战与伦理边界：案例库成型",
+          "learningGoal": "完成个人蓝图草案、亲友案例记录模板、工具链与伦理声明。",
+          "scope": "综合实战与伦理边界：案例库成型；综合命盘；案例库；工具链；伦理声明；复盘",
+          "estimatedStudyTime": "按实际Activity路线和学习节奏确定",
+          "boundaries": {
+            "professional": [
+              "传统文化与象征性分析，不能替代现实证据、专业意见或重大决策"
+            ],
+            "safety": [
+              "使用虚构案例，不请求出生信息、住址、户型或家庭资料；非绝对化表达，流派差异标注约定"
+            ],
+            "copyright": [
+              "使用原创解释和练习，不复制官方教材或题库"
+            ]
+          }
+        }
+      ]
+    },
+    "userBrief": "延续中华术数渐进式学习课程：命理学 / 八字 / 风水 / 易经占卜，保留完整版本目标和范围。",
+    "references": []
+  },
+  "validation": {
+    "scope": "single-activity",
+    "structural": "passed",
+    "deterministic": "passed",
+    "semantic": "not-run",
+    "issues": [],
+    "gateVersion": "adaptive-activity-v1",
+    "checkedAt": "2026-10-11T17:59:56.600Z"
+  },
+  "publication": {
+    "eligible": true,
+    "reasons": []
+  }
+}

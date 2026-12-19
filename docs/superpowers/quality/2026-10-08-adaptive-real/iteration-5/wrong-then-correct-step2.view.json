@@ -1,0 +1,581 @@
+{
+  "runtimeMode": "adaptive-activity",
+  "completion": {
+    "status": "not-started"
+  },
+  "session": {
+    "sessionId": "sess-f8ecd1b859444e35",
+    "runId": "run-71232f9e1cc04455",
+    "lastActivityId": "slot-1-tvm",
+    "endedAt": null,
+    "activityProgress": [
+      {
+        "activityId": "slot-1-tvm",
+        "state": "completed"
+      },
+      {
+        "activityId": "slot-2-compound",
+        "state": "not-started"
+      }
+    ],
+    "attempts": [
+      {
+        "attemptId": "att-79733de07ee0499d",
+        "activityId": "slot-1-tvm",
+        "questionId": "slot-1-tvm-q1",
+        "bindingId": "slot-1-tvm-bind1",
+        "result": "incorrect",
+        "submittedAt": "2026-10-08T12:26:36.474Z",
+        "judgedBy": "rule"
+      },
+      {
+        "attemptId": "att-1d5dadfd2b5e4d17",
+        "activityId": "slot-1-tvm",
+        "questionId": "slot-1-tvm-q1",
+        "bindingId": "slot-1-tvm-bind1",
+        "result": "correct",
+        "submittedAt": "2026-10-08T12:26:36.529Z",
+        "judgedBy": "rule"
+      },
+      {
+        "attemptId": "att-75bd2c7bc78c41b9",
+        "activityId": "slot-1-tvm",
+        "questionId": "slot-1-tvm-q2",
+        "bindingId": "slot-1-tvm-bind2",
+        "result": "incorrect",
+        "submittedAt": "2026-10-08T12:26:36.587Z",
+        "judgedBy": "rule"
+      },
+      {
+        "attemptId": "att-67a2d6653fa34dd5",
+        "activityId": "slot-1-tvm",
+        "questionId": "slot-1-tvm-q2",
+        "bindingId": "slot-1-tvm-bind2",
+        "result": "correct",
+        "submittedAt": "2026-10-08T12:26:36.642Z",
+        "judgedBy": "rule"
+      }
+    ]
+  },
+  "activities": [
+    {
+      "id": "slot-1-tvm",
+      "title": "Step 1：货币时间价值",
+      "kind": "teaching",
+      "purpose": "理解货币时间价值的基本概念，掌握单期现值和未来值的计算及互逆关系",
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "blockId": "slot-1-tvm-block-concept",
+          "level": 2,
+          "text": "概念讲解"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-1-tvm-block-prose-intro",
+          "paragraphs": [
+            "货币时间价值（Time Value of Money, TVM）的核心思想是：同一金额在不同时间点的价值不同。今天手中的100元，与一年后收到的105元，在特定利率下可能等价。",
+            "通过折现（discounting）或终值（future value）计算，我们可以把不同时间的现金流换算到同一时点进行比较。"
+          ]
+        },
+        {
+          "type": "callout",
+          "blockId": "slot-1-tvm-block-assumptions",
+          "tone": "info",
+          "text": "假设：年利率为正，无风险，现金流可兑现，不考虑税收与通货膨胀。"
+        },
+        {
+          "type": "formula",
+          "blockId": "slot-1-tvm-block-formula-fv",
+          "latex": "FV = PV \\times (1 + r)^N"
+        },
+        {
+          "type": "formula",
+          "blockId": "slot-1-tvm-block-formula-pv",
+          "latex": "PV = \\frac{FV}{(1 + r)^N}"
+        },
+        {
+          "type": "table",
+          "blockId": "slot-1-tvm-block-param-table",
+          "headers": [
+            "符号",
+            "含义",
+            "本例值",
+            "单位"
+          ],
+          "rows": [
+            [
+              "PV",
+              "现值",
+              "100",
+              "元"
+            ],
+            [
+              "FV",
+              "未来值",
+              "105",
+              "元"
+            ],
+            [
+              "r",
+              "年利率",
+              "5%（0.05）",
+              "无单位"
+            ],
+            [
+              "N",
+              "计息期数",
+              "1",
+              "期"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-1-tvm-block-example-heading",
+          "level": 2,
+          "text": "示例"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-1-tvm-block-example-text",
+          "paragraphs": [
+            "例：你今天有100元，年利率5%，一年后的终值是多少？"
+          ]
+        },
+        {
+          "type": "table",
+          "blockId": "slot-1-tvm-block-step-table",
+          "headers": [
+            "步骤",
+            "期初余额",
+            "利息（5%）",
+            "期末余额"
+          ],
+          "rows": [
+            [
+              "第1年",
+              "100",
+              "5",
+              "105"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-1-tvm-block-interpretation",
+          "paragraphs": [
+            "因此，100元在一年后变为105元，相当于5%的利息。反过来，若一年后要收到105元，其现值就是105 ÷ 1.05 = 100元。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-1-tvm-block-experiment-heading",
+          "level": 2,
+          "text": "小实验"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-1-tvm-block-experiment-text",
+          "paragraphs": [
+            "将年利率改为6%，其他条件不变，重新计算一年后的终值。"
+          ]
+        },
+        {
+          "type": "table",
+          "blockId": "slot-1-tvm-block-experiment-table",
+          "headers": [
+            "参数",
+            "原值",
+            "新值"
+          ],
+          "rows": [
+            [
+              "年利率",
+              "5%",
+              "6%"
+            ],
+            [
+              "终值",
+              "105",
+              "106"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-1-tvm-block-summary-heading",
+          "level": 2,
+          "text": "小结"
+        },
+        {
+          "type": "summary",
+          "blockId": "slot-1-tvm-block-summary",
+          "points": [
+            "同一金额在不同时间点的价值不同，需折算到同一时点比较",
+            "PV、FV、r、N 是 TVM 的四个基本参数",
+            "一期终值公式：FV = PV × (1 + r)",
+            "一期现值公式：PV = FV ÷ (1 + r)",
+            "利率与期数单位必须一致",
+            "通过改变参数可以观察终值的变化"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-1-tvm-block-transfer-heading",
+          "level": 2,
+          "text": "迁移练习"
+        }
+      ],
+      "questionBindings": [
+        {
+          "bindingId": "slot-1-tvm-bind1",
+          "questionId": "slot-1-tvm-q1",
+          "placement": "activity-end",
+          "required": true,
+          "order": 0
+        },
+        {
+          "bindingId": "slot-1-tvm-bind2",
+          "questionId": "slot-1-tvm-q2",
+          "placement": "activity-end",
+          "required": true,
+          "order": 1
+        }
+      ],
+      "completionRule": {
+        "type": "required-questions-correct"
+      }
+    },
+    {
+      "id": "slot-2-compound",
+      "title": "Step 2：复利与单利比较",
+      "kind": "teaching",
+      "purpose": "掌握两年复利计算，比较复利与单利的差额来源，并能独立进行新参数迁移计算",
+      "contentBlocks": [
+        {
+          "type": "prose",
+          "blockId": "slot-2-compound-bridge",
+          "paragraphs": [
+            "在上一步中，你最初选择了“因为未来的钱总是比今天少”，这是不准确的；经过纠正，你理解了现值小于未来值是因为利息的存在。同样，在计算现值时，你最初没有除以（1+利率），后来正确计算为104.76。这些提醒我们：时间价值的核心是利息，而利息的计算方式会随时间积累。今天，我们将进入复利的世界，看看当利息也产生利息时，钱会如何增长。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-2-compound-h-concept",
+          "level": 2,
+          "text": "概念讲解"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-2-compound-p-concept1",
+          "paragraphs": [
+            "复利（Compound Interest）是指每个计息期的利息都加入本金，下一个计息期的利息在新的本金基础上计算。与单利（Simple Interest）只对原始本金计息不同，复利会让利息也产生利息，这就是“利息上的利息”（Interest on Interest）。",
+            "复利的计算公式为：未来值 = 现值 × (1 + 利率)^期数。其中，指数表示将 (1 + 利率) 连续乘期数次。例如，(1+r)^2 = (1+r)×(1+r)。"
+          ]
+        },
+        {
+          "type": "formula",
+          "blockId": "slot-2-compound-f1",
+          "latex": "FV = PV \\times (1 + r)^{N}"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-2-compound-p-exp",
+          "paragraphs": [
+            "注意：指数 N 表示连续乘的次数，而不是简单地乘以 N。如果误将指数当作乘数，会得到错误的结果。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-2-compound-h-example",
+          "level": 2,
+          "text": "示例"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-2-compound-p-example1",
+          "paragraphs": [
+            "假设你将 100 元存入银行，年利率为 5%，按年复利计算。我们将逐年追踪这笔钱的增长。"
+          ]
+        },
+        {
+          "type": "table",
+          "blockId": "slot-2-compound-tbl-params",
+          "headers": [
+            "符号",
+            "含义",
+            "本例值",
+            "单位"
+          ],
+          "rows": [
+            [
+              "PV",
+              "现值（本金）",
+              "100",
+              "元"
+            ],
+            [
+              "r",
+              "年利率",
+              "0.05",
+              "—"
+            ],
+            [
+              "N",
+              "计息期数",
+              "2",
+              "年"
+            ],
+            [
+              "FV",
+              "未来值",
+              "?",
+              "元"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "blockId": "slot-2-compound-tbl-steps",
+          "headers": [
+            "年份",
+            "期初余额",
+            "本期利息",
+            "期末余额"
+          ],
+          "rows": [
+            [
+              "第1年",
+              "100.00",
+              "100 × 0.05 = 5.00",
+              "105.00"
+            ],
+            [
+              "第2年",
+              "105.00",
+              "105 × 0.05 = 5.25",
+              "110.25"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-2-compound-p-comp",
+          "paragraphs": [
+            "两年后，复利的未来值为 110.25 元。如果使用单利计算，两年后的金额为 100 + 100 × 0.05 × 2 = 110.00 元。差额 0.25 元正是第二年利息所产生的利息，即利息上的利息。"
+          ]
+        },
+        {
+          "type": "callout",
+          "blockId": "slot-2-compound-callout-ioci",
+          "tone": "info",
+          "text": "利息上的利息：复利与单利的差额来源于利息被再投资后产生的额外利息。"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-2-compound-anchor-q1",
+          "paragraphs": [
+            "思考：根据上述计算，复利比单利多出的 0.25 元是怎么来的？"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-2-compound-h-experiment",
+          "level": 2,
+          "text": "小实验"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-2-compound-p-experiment",
+          "paragraphs": [
+            "现在我们将利率从 5% 改为 6%，看看两年后的复利与单利差额如何变化。",
+            "本金仍为 100 元，利率 r = 0.06。",
+            "复利计算：第一年末 100 × 1.06 = 106 元；第二年末 106 × 1.06 = 112.36 元。",
+            "单利计算：100 + 100 × 0.06 × 2 = 112.00 元。",
+            "差额为 0.36 元，比 5% 利率下的 0.25 元更大。这说明利率越高，利息上的利息效应越明显。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-2-compound-h-transfer",
+          "level": 2,
+          "text": "迁移练习"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot-2-compound-p-transfer",
+          "paragraphs": [
+            "现在请你独立完成一组新参数的计算。假设本金为 200 元，年利率为 4%，按年复利计算。请思考两年后的未来值，并注意区分复利与单利的结果差异。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot-2-compound-h-summary",
+          "level": 2,
+          "text": "小结"
+        },
+        {
+          "type": "summary",
+          "blockId": "slot-2-compound-summary",
+          "points": [
+            "复利的未来值公式为 FV = PV × (1 + r)^N，指数 N 表示连续乘的次数。",
+            "复利与单利的差额来源于利息上的利息，即利息被再投资后产生的额外收益。",
+            "利率越高，利息上的利息效应越明显。",
+            "在相同正利率下，复利的未来值大于单利的未来值。"
+          ]
+        }
+      ],
+      "questionBindings": [
+        {
+          "bindingId": "slot-2-compound-bind1",
+          "questionId": "slot-2-compound-q1",
+          "placement": {
+            "anchorBlockId": "slot-2-compound-anchor-q1"
+          },
+          "required": true,
+          "order": 0
+        },
+        {
+          "bindingId": "slot-2-compound-bind2",
+          "questionId": "slot-2-compound-q2",
+          "placement": "activity-end",
+          "required": true,
+          "order": 1
+        }
+      ],
+      "completionRule": {
+        "type": "required-questions-correct"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "slot-1-tvm-q1",
+      "type": "single-choice",
+      "prompt": "下列哪项最准确地解释了为什么现值小于未来值？",
+      "knowledgePointIds": [
+        "tvm-concept"
+      ],
+      "reviewable": true,
+      "choices": [
+        {
+          "id": "c1",
+          "text": "因为未来值包含了利息，而利息是时间价值的体现。"
+        },
+        {
+          "id": "c2",
+          "text": "因为未来的钱总是比今天少。"
+        },
+        {
+          "id": "c3",
+          "text": "因为通货膨胀使货币贬值。"
+        },
+        {
+          "id": "c4",
+          "text": "因为银行收取手续费。"
+        }
+      ]
+    },
+    {
+      "id": "slot-1-tvm-q2",
+      "type": "short-answer",
+      "prompt": "计算一年后110元在年利率5%下的现值。只输入数字，不写单位或千分位，保留两位小数。",
+      "knowledgePointIds": [
+        "pv-calc"
+      ],
+      "reviewable": true
+    },
+    {
+      "id": "slot-2-compound-q1",
+      "type": "single-choice",
+      "prompt": "下列哪项最准确地解释了复利与单利差额的来源？",
+      "knowledgePointIds": [
+        "compound-interest-concept"
+      ],
+      "reviewable": true,
+      "choices": [
+        {
+          "id": "c1",
+          "text": "因为复利计算中，每年的利息不再产生利息。"
+        },
+        {
+          "id": "c2",
+          "text": "因为复利计算中，利息会加入本金，下一期的利息在新的本金基础上计算，产生利息上的利息。"
+        },
+        {
+          "id": "c3",
+          "text": "因为单利计算中，本金每年都在增加。"
+        },
+        {
+          "id": "c4",
+          "text": "因为复利的利率总是高于单利。"
+        }
+      ]
+    },
+    {
+      "id": "slot-2-compound-q2",
+      "type": "single-choice",
+      "prompt": "假设本金为200元，年利率为4%，按年复利计算，两年后的未来值是多少？",
+      "knowledgePointIds": [
+        "compound-calc"
+      ],
+      "reviewable": true,
+      "choices": [
+        {
+          "id": "c1",
+          "text": "208.00"
+        },
+        {
+          "id": "c2",
+          "text": "216.32"
+        },
+        {
+          "id": "c3",
+          "text": "208.32"
+        },
+        {
+          "id": "c4",
+          "text": "216.00"
+        }
+      ]
+    }
+  ],
+  "activitySources": [
+    {
+      "activityId": "slot-1-tvm",
+      "source": {
+        "kind": "activity-snapshot",
+        "runId": "run-71232f9e1cc04455",
+        "activitySnapshotId": "act-snap-b214780dfaea4c48"
+      }
+    },
+    {
+      "activityId": "slot-2-compound",
+      "source": {
+        "kind": "activity-snapshot",
+        "runId": "run-71232f9e1cc04455",
+        "activitySnapshotId": "act-snap-f96c527486964765"
+      }
+    }
+  ],
+  "slots": [
+    {
+      "slotId": "slot-1-tvm",
+      "title": "Step 1：货币时间价值",
+      "state": "completed",
+      "ready": true
+    },
+    {
+      "slotId": "slot-2-compound",
+      "title": "Step 2：复利与单利比较",
+      "state": "not-started",
+      "ready": true
+    }
+  ],
+  "generation": {
+    "status": "succeeded",
+    "jobId": "adapt-job-9d84e7f66f324043",
+    "slotId": "slot-2-compound"
+  }
+}

@@ -1,0 +1,1422 @@
+{
+  "flowKind": "adaptive-activity",
+  "startNodeId": "activity-plan",
+  "promptHash": "b6d27a21da7133533aa9dad0ee233834fc541f02bd1a8d6305be21d22bc5b894",
+  "transferHash": "dbd522033ecf9c66779d796f54d5bb9aaa66f1a1ff4a38c89601d7fa0d817c10",
+  "contextSource": "custom",
+  "steps": [
+    {
+      "templateStepId": "ai:course-contract",
+      "kind": "ai",
+      "nodeId": "course-contract",
+      "operationId": null,
+      "label": "course-contract",
+      "readonly": true,
+      "inputDescription": "冻结生产上下文与同一 compiler 的 request",
+      "outputDescription": "provider 原始原文"
+    },
+    {
+      "templateStepId": "decode:course-contract",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "decode:course-contract",
+      "label": "decode:course-contract",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "contract-materialize-and-gate",
+      "kind": "gate",
+      "nodeId": null,
+      "operationId": "contract-materialize-and-gate",
+      "label": "contract-materialize-and-gate",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "outline-input-transfer",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "outline-input-transfer",
+      "label": "outline-input-transfer",
+      "readonly": false,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "ai:course-outline",
+      "kind": "ai",
+      "nodeId": "course-outline",
+      "operationId": null,
+      "label": "course-outline",
+      "readonly": true,
+      "inputDescription": "冻结生产上下文与同一 compiler 的 request",
+      "outputDescription": "provider 原始原文"
+    },
+    {
+      "templateStepId": "decode:course-outline",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "decode:course-outline",
+      "label": "decode:course-outline",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "outline-check",
+      "kind": "gate",
+      "nodeId": null,
+      "operationId": "outline-check",
+      "label": "outline-check",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "version-select",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "version-select",
+      "label": "version-select",
+      "readonly": false,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "plan-context-transfer",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "plan-context-transfer",
+      "label": "plan-context-transfer",
+      "readonly": false,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "ai:activity-plan",
+      "kind": "ai",
+      "nodeId": "activity-plan",
+      "operationId": null,
+      "label": "activity-plan",
+      "readonly": true,
+      "inputDescription": "冻结生产上下文与同一 compiler 的 request",
+      "outputDescription": "provider 原始原文"
+    },
+    {
+      "templateStepId": "decode:activity-plan",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "decode:activity-plan",
+      "label": "decode:activity-plan",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "plan-gate",
+      "kind": "gate",
+      "nodeId": null,
+      "operationId": "plan-gate",
+      "label": "plan-gate",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "slot-select",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "slot-select",
+      "label": "slot-select",
+      "readonly": false,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "activity-context-transfer",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "activity-context-transfer",
+      "label": "activity-context-transfer",
+      "readonly": false,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "ai:activity-draft",
+      "kind": "ai",
+      "nodeId": "activity-draft",
+      "operationId": null,
+      "label": "activity-draft",
+      "readonly": true,
+      "inputDescription": "冻结生产上下文与同一 compiler 的 request",
+      "outputDescription": "provider 原始原文"
+    },
+    {
+      "templateStepId": "decode:activity-draft",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "decode:activity-draft",
+      "label": "decode:activity-draft",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "draft-diagnostics",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "draft-diagnostics",
+      "label": "draft-diagnostics",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "ai:activity-editor",
+      "kind": "ai",
+      "nodeId": "activity-editor",
+      "operationId": null,
+      "label": "activity-editor",
+      "readonly": true,
+      "inputDescription": "冻结生产上下文与同一 compiler 的 request",
+      "outputDescription": "provider 原始原文"
+    },
+    {
+      "templateStepId": "decode:activity-editor",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "decode:activity-editor",
+      "label": "decode:activity-editor",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "assessment-condition",
+      "kind": "condition",
+      "nodeId": null,
+      "operationId": "assessment-condition",
+      "label": "assessment-condition",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "ai:activity-assessment",
+      "kind": "ai",
+      "nodeId": "activity-assessment",
+      "operationId": null,
+      "label": "activity-assessment",
+      "readonly": true,
+      "inputDescription": "冻结生产上下文与同一 compiler 的 request",
+      "outputDescription": "provider 原始原文"
+    },
+    {
+      "templateStepId": "decode:activity-assessment",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "decode:activity-assessment",
+      "label": "decode:activity-assessment",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "assessment-conservation",
+      "kind": "gate",
+      "nodeId": null,
+      "operationId": "assessment-conservation",
+      "label": "assessment-conservation",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "activity-normalize",
+      "kind": "process",
+      "nodeId": null,
+      "operationId": "activity-normalize",
+      "label": "activity-normalize",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    },
+    {
+      "templateStepId": "activity-final-gate",
+      "kind": "gate",
+      "nodeId": null,
+      "operationId": "activity-final-gate",
+      "label": "activity-final-gate",
+      "readonly": true,
+      "inputDescription": "此次执行真实上游或显式起点 seed",
+      "outputDescription": "正式纯 helper / typed transfer 实际结果"
+    }
+  ],
+  "edges": [
+    {
+      "edgeId": "ai:course-contract->decode:course-contract",
+      "fromTemplateStepId": "ai:course-contract",
+      "toTemplateStepId": "decode:course-contract"
+    },
+    {
+      "edgeId": "decode:course-contract->contract-materialize-and-gate",
+      "fromTemplateStepId": "decode:course-contract",
+      "toTemplateStepId": "contract-materialize-and-gate"
+    },
+    {
+      "edgeId": "contract-materialize-and-gate->outline-input-transfer",
+      "fromTemplateStepId": "contract-materialize-and-gate",
+      "toTemplateStepId": "outline-input-transfer"
+    },
+    {
+      "edgeId": "outline-input-transfer->ai:course-outline",
+      "fromTemplateStepId": "outline-input-transfer",
+      "toTemplateStepId": "ai:course-outline"
+    },
+    {
+      "edgeId": "ai:course-outline->decode:course-outline",
+      "fromTemplateStepId": "ai:course-outline",
+      "toTemplateStepId": "decode:course-outline"
+    },
+    {
+      "edgeId": "decode:course-outline->outline-check",
+      "fromTemplateStepId": "decode:course-outline",
+      "toTemplateStepId": "outline-check"
+    },
+    {
+      "edgeId": "outline-check->version-select",
+      "fromTemplateStepId": "outline-check",
+      "toTemplateStepId": "version-select"
+    },
+    {
+      "edgeId": "version-select->plan-context-transfer",
+      "fromTemplateStepId": "version-select",
+      "toTemplateStepId": "plan-context-transfer"
+    },
+    {
+      "edgeId": "plan-context-transfer->ai:activity-plan",
+      "fromTemplateStepId": "plan-context-transfer",
+      "toTemplateStepId": "ai:activity-plan"
+    },
+    {
+      "edgeId": "ai:activity-plan->decode:activity-plan",
+      "fromTemplateStepId": "ai:activity-plan",
+      "toTemplateStepId": "decode:activity-plan"
+    },
+    {
+      "edgeId": "decode:activity-plan->plan-gate",
+      "fromTemplateStepId": "decode:activity-plan",
+      "toTemplateStepId": "plan-gate"
+    },
+    {
+      "edgeId": "plan-gate->slot-select",
+      "fromTemplateStepId": "plan-gate",
+      "toTemplateStepId": "slot-select"
+    },
+    {
+      "edgeId": "slot-select->activity-context-transfer",
+      "fromTemplateStepId": "slot-select",
+      "toTemplateStepId": "activity-context-transfer"
+    },
+    {
+      "edgeId": "activity-context-transfer->ai:activity-draft",
+      "fromTemplateStepId": "activity-context-transfer",
+      "toTemplateStepId": "ai:activity-draft"
+    },
+    {
+      "edgeId": "ai:activity-draft->decode:activity-draft",
+      "fromTemplateStepId": "ai:activity-draft",
+      "toTemplateStepId": "decode:activity-draft"
+    },
+    {
+      "edgeId": "decode:activity-draft->draft-diagnostics",
+      "fromTemplateStepId": "decode:activity-draft",
+      "toTemplateStepId": "draft-diagnostics"
+    },
+    {
+      "edgeId": "draft-diagnostics->ai:activity-editor",
+      "fromTemplateStepId": "draft-diagnostics",
+      "toTemplateStepId": "ai:activity-editor"
+    },
+    {
+      "edgeId": "ai:activity-editor->decode:activity-editor",
+      "fromTemplateStepId": "ai:activity-editor",
+      "toTemplateStepId": "decode:activity-editor"
+    },
+    {
+      "edgeId": "decode:activity-editor->assessment-condition",
+      "fromTemplateStepId": "decode:activity-editor",
+      "toTemplateStepId": "assessment-condition"
+    },
+    {
+      "edgeId": "assessment-condition->ai:activity-assessment",
+      "fromTemplateStepId": "assessment-condition",
+      "toTemplateStepId": "ai:activity-assessment"
+    },
+    {
+      "edgeId": "ai:activity-assessment->decode:activity-assessment",
+      "fromTemplateStepId": "ai:activity-assessment",
+      "toTemplateStepId": "decode:activity-assessment"
+    },
+    {
+      "edgeId": "decode:activity-assessment->assessment-conservation",
+      "fromTemplateStepId": "decode:activity-assessment",
+      "toTemplateStepId": "assessment-conservation"
+    },
+    {
+      "edgeId": "assessment-conservation->activity-normalize",
+      "fromTemplateStepId": "assessment-conservation",
+      "toTemplateStepId": "activity-normalize"
+    },
+    {
+      "edgeId": "activity-normalize->activity-final-gate",
+      "fromTemplateStepId": "activity-normalize",
+      "toTemplateStepId": "activity-final-gate"
+    }
+  ],
+  "maxAICalls": 4,
+  "minAICalls": 3,
+  "versionCount": 1,
+  "slotCount": null,
+  "selections": {
+    "version": {
+      "requested": {
+        "kind": "index",
+        "value": 0
+      },
+      "id": "v1",
+      "index": 0,
+      "total": 1,
+      "source": "custom-seed"
+    },
+    "slot": {
+      "requested": {
+        "kind": "index",
+        "value": 0
+      },
+      "id": null,
+      "index": null,
+      "total": null,
+      "source": "custom-seed"
+    },
+    "continuationMode": "first-slot-only"
+  },
+  "startContext": {
+    "identity": {
+      "courseId": "flow-trial",
+      "syllabusRevisionId": "syl-flowtrial",
+      "blueprintId": "v1",
+      "learnerId": "default"
+    },
+    "contractRevisionId": "ctr-flowtrial",
+    "learningDesign": {
+      "courseMode": "期货基础知识教学",
+      "learnerLevel": "beginner",
+      "competencyGoal": "能够解释期货基本概念，演示交易流程，并应用风险管理原则。",
+      "competencyVerbs": [
+        "解释",
+        "演示",
+        "应用"
+      ],
+      "progression": [
+        {
+          "stage": "基础概念",
+          "purpose": "建立期货市场的基本认知，理解期货的定义、功能和市场结构",
+          "expectedEvidence": [
+            "能解释期货的定义和功能",
+            "能识别期货市场的基本参与者"
+          ]
+        },
+        {
+          "stage": "合约与交易",
+          "purpose": "掌握期货合约的要素、交易规则和流程",
+          "expectedEvidence": [
+            "能说明期货合约的主要条款",
+            "能演示交易下单流程"
+          ]
+        },
+        {
+          "stage": "风险管理",
+          "purpose": "理解期货交易中的风险，并学会基本的风险管理方法",
+          "expectedEvidence": [
+            "能识别期货交易的主要风险",
+            "能应用基本的风险管理策略"
+          ]
+        },
+        {
+          "stage": "模拟实践",
+          "purpose": "通过模拟交易巩固知识，提升实际操作能力",
+          "expectedEvidence": [
+            "能在模拟环境中完成交易",
+            "能分析模拟交易结果并调整策略"
+          ]
+        }
+      ],
+      "learningUnit": {
+        "label": "期货入门单元",
+        "rationale": "为零基础学习者提供系统的期货知识框架，从概念到实践逐步深入",
+        "expectedScope": "涵盖期货基本概念、交易机制、风险管理和模拟实践"
+      },
+      "assessment": {
+        "purpose": "评估学习效果，检测知识掌握和应用能力",
+        "formats": [
+          "single-choice",
+          "multiple-choice",
+          "short-answer",
+          "self-check",
+          "recall-prompt"
+        ],
+        "relationshipPattern": "形成性评估与总结性评估相结合",
+        "feedbackMode": "即时反馈与延迟反馈结合"
+      },
+      "contentPolicy": {
+        "requiredSections": [
+          "引入",
+          "讲解",
+          "示范",
+          "练习",
+          "小结"
+        ],
+        "optionalSections": [
+          "案例分析",
+          "小组讨论",
+          "拓展阅读"
+        ],
+        "excludedSections": [
+          "高级交易策略",
+          "实盘交易",
+          "市场预测"
+        ],
+        "loadRules": [
+          {
+            "metric": "每次课时长",
+            "target": "45分钟",
+            "maximum": 60,
+            "unit": "分钟"
+          },
+          {
+            "metric": "每周学习次数",
+            "target": "3次",
+            "maximum": 5,
+            "unit": "次"
+          }
+        ]
+      },
+      "grounding": {
+        "userSources": [],
+        "authorityBoundary": "以标准期货教材和权威金融资料为准",
+        "freshnessRequirement": "每年更新一次，以反映市场变化"
+      },
+      "interactionPolicy": {
+        "pacing": "循序渐进，每周安排一个主题，逐步深入",
+        "attemptBeforeFeedback": true,
+        "progressionRule": "完成前一阶段测试并达到80分以上可进入下一阶段"
+      },
+      "masteryPolicy": {
+        "completionEvidence": [
+          "完成所有练习题",
+          "参与所有课堂讨论"
+        ],
+        "masteryEvidence": [
+          "在模拟交易中实现盈利",
+          "能独立分析期货合约并制定交易计划"
+        ],
+        "reviewTrigger": "阶段测试得分低于80%时触发复习",
+        "promotionRule": "通过阶段测试且模拟交易达到一定准确率后晋升"
+      }
+    },
+    "teachingNorms": {
+      "languageStyle": "采用专业严谨且通俗易懂的教学语言，结合实例与图表，避免过于学术化，确保初学者能够理解。",
+      "learningDesign": {
+        "courseMode": "期货基础知识教学",
+        "learnerLevel": "beginner",
+        "competencyGoal": "能够解释期货基本概念，演示交易流程，并应用风险管理原则。",
+        "competencyVerbs": [
+          "解释",
+          "演示",
+          "应用"
+        ],
+        "progression": [
+          {
+            "stage": "基础概念",
+            "purpose": "建立期货市场的基本认知，理解期货的定义、功能和市场结构",
+            "expectedEvidence": [
+              "能解释期货的定义和功能",
+              "能识别期货市场的基本参与者"
+            ]
+          },
+          {
+            "stage": "合约与交易",
+            "purpose": "掌握期货合约的要素、交易规则和流程",
+            "expectedEvidence": [
+              "能说明期货合约的主要条款",
+              "能演示交易下单流程"
+            ]
+          },
+          {
+            "stage": "风险管理",
+            "purpose": "理解期货交易中的风险，并学会基本的风险管理方法",
+            "expectedEvidence": [
+              "能识别期货交易的主要风险",
+              "能应用基本的风险管理策略"
+            ]
+          },
+          {
+            "stage": "模拟实践",
+            "purpose": "通过模拟交易巩固知识，提升实际操作能力",
+            "expectedEvidence": [
+              "能在模拟环境中完成交易",
+              "能分析模拟交易结果并调整策略"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "期货入门单元",
+          "rationale": "为零基础学习者提供系统的期货知识框架，从概念到实践逐步深入",
+          "expectedScope": "涵盖期货基本概念、交易机制、风险管理和模拟实践"
+        },
+        "assessment": {
+          "purpose": "评估学习效果，检测知识掌握和应用能力",
+          "formats": [
+            "single-choice",
+            "multiple-choice",
+            "short-answer",
+            "self-check",
+            "recall-prompt"
+          ],
+          "relationshipPattern": "形成性评估与总结性评估相结合",
+          "feedbackMode": "即时反馈与延迟反馈结合"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "引入",
+            "讲解",
+            "示范",
+            "练习",
+            "小结"
+          ],
+          "optionalSections": [
+            "案例分析",
+            "小组讨论",
+            "拓展阅读"
+          ],
+          "excludedSections": [
+            "高级交易策略",
+            "实盘交易",
+            "市场预测"
+          ],
+          "loadRules": [
+            {
+              "metric": "每次课时长",
+              "target": "45分钟",
+              "maximum": 60,
+              "unit": "分钟"
+            },
+            {
+              "metric": "每周学习次数",
+              "target": "3次",
+              "maximum": 5,
+              "unit": "次"
+            }
+          ]
+        },
+        "grounding": {
+          "userSources": [],
+          "authorityBoundary": "以标准期货教材和权威金融资料为准",
+          "freshnessRequirement": "每年更新一次，以反映市场变化"
+        },
+        "interactionPolicy": {
+          "pacing": "循序渐进，每周安排一个主题，逐步深入",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "完成前一阶段测试并达到80分以上可进入下一阶段"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "完成所有练习题",
+            "参与所有课堂讨论"
+          ],
+          "masteryEvidence": [
+            "在模拟交易中实现盈利",
+            "能独立分析期货合约并制定交易计划"
+          ],
+          "reviewTrigger": "阶段测试得分低于80%时触发复习",
+          "promotionRule": "通过阶段测试且模拟交易达到一定准确率后晋升"
+        }
+      },
+      "interactionRules": [
+        "教学节奏循序渐进，每周安排一个主题，逐步深入",
+        "学习者需先尝试练习，再查看反馈",
+        "完成前一阶段测试并达到80分以上方可进入下一阶段",
+        "阶段测试得分低于80%时触发复习",
+        "通过阶段测试且模拟交易达到一定准确率后晋升"
+      ],
+      "requiredContentSections": [
+        "引入",
+        "讲解",
+        "示范",
+        "练习",
+        "小结"
+      ]
+    },
+    "blueprint": {
+      "id": "v1",
+      "title": "基础概念",
+      "introduction": "建立对期货市场的基本认知，理解期货的定义、功能和市场结构。",
+      "learningGoal": "能够解释期货的定义和功能，识别期货市场的基本参与者。",
+      "scope": "涵盖期货的定义、功能、市场结构、基本参与者以及期货与现货的区别。",
+      "estimatedStudyTime": "3-4小时",
+      "boundaries": {
+        "professional": [
+          "以标准期货教材和权威金融资料为准",
+          "不涉及高级交易策略"
+        ],
+        "safety": [
+          "内容为学习与教育目的，不构成投资建议",
+          "避免鼓励实盘交易"
+        ],
+        "copyright": [
+          "尊重版权，使用权威公开资料"
+        ]
+      }
+    },
+    "previousSummaries": []
+  },
+  "processedSeed": [
+    {
+      "templateStepId": "outline-input-transfer",
+      "status": "computed",
+      "input": {
+        "seed": {
+          "userBrief": "能够解释期货基本概念，演示交易流程，并应用风险管理原则。",
+          "references": []
+        },
+        "seedHistory": {
+          "previousSummaries": [],
+          "history": []
+        },
+        "seedHistorySource": "empty",
+        "contract": {
+          "courseMode": "期货基础知识教学",
+          "learnerLevel": "beginner",
+          "competencyGoal": "能够解释期货基本概念，演示交易流程，并应用风险管理原则。",
+          "competencyVerbs": [
+            "解释",
+            "演示",
+            "应用"
+          ],
+          "progression": [
+            {
+              "stage": "基础概念",
+              "purpose": "建立期货市场的基本认知，理解期货的定义、功能和市场结构",
+              "expectedEvidence": [
+                "能解释期货的定义和功能",
+                "能识别期货市场的基本参与者"
+              ]
+            },
+            {
+              "stage": "合约与交易",
+              "purpose": "掌握期货合约的要素、交易规则和流程",
+              "expectedEvidence": [
+                "能说明期货合约的主要条款",
+                "能演示交易下单流程"
+              ]
+            },
+            {
+              "stage": "风险管理",
+              "purpose": "理解期货交易中的风险，并学会基本的风险管理方法",
+              "expectedEvidence": [
+                "能识别期货交易的主要风险",
+                "能应用基本的风险管理策略"
+              ]
+            },
+            {
+              "stage": "模拟实践",
+              "purpose": "通过模拟交易巩固知识，提升实际操作能力",
+              "expectedEvidence": [
+                "能在模拟环境中完成交易",
+                "能分析模拟交易结果并调整策略"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "期货入门单元",
+            "rationale": "为零基础学习者提供系统的期货知识框架，从概念到实践逐步深入",
+            "expectedScope": "涵盖期货基本概念、交易机制、风险管理和模拟实践"
+          },
+          "assessment": {
+            "purpose": "评估学习效果，检测知识掌握和应用能力",
+            "formats": [
+              "single-choice",
+              "multiple-choice",
+              "short-answer",
+              "self-check",
+              "recall-prompt"
+            ],
+            "relationshipPattern": "形成性评估与总结性评估相结合",
+            "feedbackMode": "即时反馈与延迟反馈结合"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "引入",
+              "讲解",
+              "示范",
+              "练习",
+              "小结"
+            ],
+            "optionalSections": [
+              "案例分析",
+              "小组讨论",
+              "拓展阅读"
+            ],
+            "excludedSections": [
+              "高级交易策略",
+              "实盘交易",
+              "市场预测"
+            ],
+            "loadRules": [
+              {
+                "metric": "每次课时长",
+                "target": "45分钟",
+                "maximum": 60,
+                "unit": "分钟"
+              },
+              {
+                "metric": "每周学习次数",
+                "target": "3次",
+                "maximum": 5,
+                "unit": "次"
+              }
+            ]
+          },
+          "grounding": {
+            "userSources": [],
+            "authorityBoundary": "以标准期货教材和权威金融资料为准",
+            "freshnessRequirement": "每年更新一次，以反映市场变化"
+          },
+          "interactionPolicy": {
+            "pacing": "循序渐进，每周安排一个主题，逐步深入",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "完成前一阶段测试并达到80分以上可进入下一阶段"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "完成所有练习题",
+              "参与所有课堂讨论"
+            ],
+            "masteryEvidence": [
+              "在模拟交易中实现盈利",
+              "能独立分析期货合约并制定交易计划"
+            ],
+            "reviewTrigger": "阶段测试得分低于80%时触发复习",
+            "promotionRule": "通过阶段测试且模拟交易达到一定准确率后晋升"
+          }
+        }
+      },
+      "output": {
+        "userBrief": "能够解释期货基本概念，演示交易流程，并应用风险管理原则。",
+        "references": []
+      },
+      "inputHash": "3df62db79d66471519c06023834be797d39e14a8fd2ca8bb30572fced2649325",
+      "outputHash": "6ba1eaaaf51d7b2276816c6a9a59fe5e9525d6e42380016ce6f9e80b54a9f73f",
+      "changes": [
+        {
+          "target": "userBrief",
+          "source": "flow.seed",
+          "pointer": "/userBrief",
+          "value": "能够解释期货基本概念，演示交易流程，并应用风险管理原则。",
+          "valueHash": "6070898ba1d1afd931f26113efb4fc36ad8a65fdac4d5e3860a794d364d6c8fc"
+        },
+        {
+          "target": "references",
+          "source": "flow.seed",
+          "pointer": "/references",
+          "value": [],
+          "valueHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "requiredSources": [],
+      "warnings": []
+    },
+    {
+      "templateStepId": "version-select",
+      "status": "deferred",
+      "input": {
+        "seed": {
+          "userBrief": "能够解释期货基本概念，演示交易流程，并应用风险管理原则。",
+          "references": []
+        },
+        "seedHistory": {
+          "previousSummaries": [],
+          "history": []
+        },
+        "seedHistorySource": "empty",
+        "contract": {
+          "courseMode": "期货基础知识教学",
+          "learnerLevel": "beginner",
+          "competencyGoal": "能够解释期货基本概念，演示交易流程，并应用风险管理原则。",
+          "competencyVerbs": [
+            "解释",
+            "演示",
+            "应用"
+          ],
+          "progression": [
+            {
+              "stage": "基础概念",
+              "purpose": "建立期货市场的基本认知，理解期货的定义、功能和市场结构",
+              "expectedEvidence": [
+                "能解释期货的定义和功能",
+                "能识别期货市场的基本参与者"
+              ]
+            },
+            {
+              "stage": "合约与交易",
+              "purpose": "掌握期货合约的要素、交易规则和流程",
+              "expectedEvidence": [
+                "能说明期货合约的主要条款",
+                "能演示交易下单流程"
+              ]
+            },
+            {
+              "stage": "风险管理",
+              "purpose": "理解期货交易中的风险，并学会基本的风险管理方法",
+              "expectedEvidence": [
+                "能识别期货交易的主要风险",
+                "能应用基本的风险管理策略"
+              ]
+            },
+            {
+              "stage": "模拟实践",
+              "purpose": "通过模拟交易巩固知识，提升实际操作能力",
+              "expectedEvidence": [
+                "能在模拟环境中完成交易",
+                "能分析模拟交易结果并调整策略"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "期货入门单元",
+            "rationale": "为零基础学习者提供系统的期货知识框架，从概念到实践逐步深入",
+            "expectedScope": "涵盖期货基本概念、交易机制、风险管理和模拟实践"
+          },
+          "assessment": {
+            "purpose": "评估学习效果，检测知识掌握和应用能力",
+            "formats": [
+              "single-choice",
+              "multiple-choice",
+              "short-answer",
+              "self-check",
+              "recall-prompt"
+            ],
+            "relationshipPattern": "形成性评估与总结性评估相结合",
+            "feedbackMode": "即时反馈与延迟反馈结合"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "引入",
+              "讲解",
+              "示范",
+              "练习",
+              "小结"
+            ],
+            "optionalSections": [
+              "案例分析",
+              "小组讨论",
+              "拓展阅读"
+            ],
+            "excludedSections": [
+              "高级交易策略",
+              "实盘交易",
+              "市场预测"
+            ],
+            "loadRules": [
+              {
+                "metric": "每次课时长",
+                "target": "45分钟",
+                "maximum": 60,
+                "unit": "分钟"
+              },
+              {
+                "metric": "每周学习次数",
+                "target": "3次",
+                "maximum": 5,
+                "unit": "次"
+              }
+            ]
+          },
+          "grounding": {
+            "userSources": [],
+            "authorityBoundary": "以标准期货教材和权威金融资料为准",
+            "freshnessRequirement": "每年更新一次，以反映市场变化"
+          },
+          "interactionPolicy": {
+            "pacing": "循序渐进，每周安排一个主题，逐步深入",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "完成前一阶段测试并达到80分以上可进入下一阶段"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "完成所有练习题",
+              "参与所有课堂讨论"
+            ],
+            "masteryEvidence": [
+              "在模拟交易中实现盈利",
+              "能独立分析期货合约并制定交易计划"
+            ],
+            "reviewTrigger": "阶段测试得分低于80%时触发复习",
+            "promotionRule": "通过阶段测试且模拟交易达到一定准确率后晋升"
+          }
+        }
+      },
+      "output": null,
+      "inputHash": "3df62db79d66471519c06023834be797d39e14a8fd2ca8bb30572fced2649325",
+      "outputHash": null,
+      "changes": [],
+      "requiredSources": [
+        "flow.outline.versionBlueprints"
+      ],
+      "warnings": []
+    },
+    {
+      "templateStepId": "plan-context-transfer",
+      "status": "computed",
+      "input": {
+        "seed": {
+          "userBrief": "能够解释期货基本概念，演示交易流程，并应用风险管理原则。",
+          "references": []
+        },
+        "seedHistory": {
+          "previousSummaries": [],
+          "history": []
+        },
+        "seedHistorySource": "empty",
+        "contract": {
+          "courseMode": "期货基础知识教学",
+          "learnerLevel": "beginner",
+          "competencyGoal": "能够解释期货基本概念，演示交易流程，并应用风险管理原则。",
+          "competencyVerbs": [
+            "解释",
+            "演示",
+            "应用"
+          ],
+          "progression": [
+            {
+              "stage": "基础概念",
+              "purpose": "建立期货市场的基本认知，理解期货的定义、功能和市场结构",
+              "expectedEvidence": [
+                "能解释期货的定义和功能",
+                "能识别期货市场的基本参与者"
+              ]
+            },
+            {
+              "stage": "合约与交易",
+              "purpose": "掌握期货合约的要素、交易规则和流程",
+              "expectedEvidence": [
+                "能说明期货合约的主要条款",
+                "能演示交易下单流程"
+              ]
+            },
+            {
+              "stage": "风险管理",
+              "purpose": "理解期货交易中的风险，并学会基本的风险管理方法",
+              "expectedEvidence": [
+                "能识别期货交易的主要风险",
+                "能应用基本的风险管理策略"
+              ]
+            },
+            {
+              "stage": "模拟实践",
+              "purpose": "通过模拟交易巩固知识，提升实际操作能力",
+              "expectedEvidence": [
+                "能在模拟环境中完成交易",
+                "能分析模拟交易结果并调整策略"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "期货入门单元",
+            "rationale": "为零基础学习者提供系统的期货知识框架，从概念到实践逐步深入",
+            "expectedScope": "涵盖期货基本概念、交易机制、风险管理和模拟实践"
+          },
+          "assessment": {
+            "purpose": "评估学习效果，检测知识掌握和应用能力",
+            "formats": [
+              "single-choice",
+              "multiple-choice",
+              "short-answer",
+              "self-check",
+              "recall-prompt"
+            ],
+            "relationshipPattern": "形成性评估与总结性评估相结合",
+            "feedbackMode": "即时反馈与延迟反馈结合"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "引入",
+              "讲解",
+              "示范",
+              "练习",
+              "小结"
+            ],
+            "optionalSections": [
+              "案例分析",
+              "小组讨论",
+              "拓展阅读"
+            ],
+            "excludedSections": [
+              "高级交易策略",
+              "实盘交易",
+              "市场预测"
+            ],
+            "loadRules": [
+              {
+                "metric": "每次课时长",
+                "target": "45分钟",
+                "maximum": 60,
+                "unit": "分钟"
+              },
+              {
+                "metric": "每周学习次数",
+                "target": "3次",
+                "maximum": 5,
+                "unit": "次"
+              }
+            ]
+          },
+          "grounding": {
+            "userSources": [],
+            "authorityBoundary": "以标准期货教材和权威金融资料为准",
+            "freshnessRequirement": "每年更新一次，以反映市场变化"
+          },
+          "interactionPolicy": {
+            "pacing": "循序渐进，每周安排一个主题，逐步深入",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "完成前一阶段测试并达到80分以上可进入下一阶段"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "完成所有练习题",
+              "参与所有课堂讨论"
+            ],
+            "masteryEvidence": [
+              "在模拟交易中实现盈利",
+              "能独立分析期货合约并制定交易计划"
+            ],
+            "reviewTrigger": "阶段测试得分低于80%时触发复习",
+            "promotionRule": "通过阶段测试且模拟交易达到一定准确率后晋升"
+          }
+        }
+      },
+      "output": {
+        "previousSummaries": []
+      },
+      "inputHash": "3df62db79d66471519c06023834be797d39e14a8fd2ca8bb30572fced2649325",
+      "outputHash": "568eb06e28e757e2e3a11338e14f390bb03b07fd12bbca79c301c4fa6427d884",
+      "changes": [
+        {
+          "target": "previousSummaries",
+          "source": "empty-summaries",
+          "pointer": "",
+          "value": [],
+          "valueHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "requiredSources": [],
+      "warnings": []
+    },
+    {
+      "templateStepId": "slot-select",
+      "status": "deferred",
+      "input": {
+        "seed": {
+          "userBrief": "能够解释期货基本概念，演示交易流程，并应用风险管理原则。",
+          "references": []
+        },
+        "seedHistory": {
+          "previousSummaries": [],
+          "history": []
+        },
+        "seedHistorySource": "empty",
+        "contract": {
+          "courseMode": "期货基础知识教学",
+          "learnerLevel": "beginner",
+          "competencyGoal": "能够解释期货基本概念，演示交易流程，并应用风险管理原则。",
+          "competencyVerbs": [
+            "解释",
+            "演示",
+            "应用"
+          ],
+          "progression": [
+            {
+              "stage": "基础概念",
+              "purpose": "建立期货市场的基本认知，理解期货的定义、功能和市场结构",
+              "expectedEvidence": [
+                "能解释期货的定义和功能",
+                "能识别期货市场的基本参与者"
+              ]
+            },
+            {
+              "stage": "合约与交易",
+              "purpose": "掌握期货合约的要素、交易规则和流程",
+              "expectedEvidence": [
+                "能说明期货合约的主要条款",
+                "能演示交易下单流程"
+              ]
+            },
+            {
+              "stage": "风险管理",
+              "purpose": "理解期货交易中的风险，并学会基本的风险管理方法",
+              "expectedEvidence": [
+                "能识别期货交易的主要风险",
+                "能应用基本的风险管理策略"
+              ]
+            },
+            {
+              "stage": "模拟实践",
+              "purpose": "通过模拟交易巩固知识，提升实际操作能力",
+              "expectedEvidence": [
+                "能在模拟环境中完成交易",
+                "能分析模拟交易结果并调整策略"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "期货入门单元",
+            "rationale": "为零基础学习者提供系统的期货知识框架，从概念到实践逐步深入",
+            "expectedScope": "涵盖期货基本概念、交易机制、风险管理和模拟实践"
+          },
+          "assessment": {
+            "purpose": "评估学习效果，检测知识掌握和应用能力",
+            "formats": [
+              "single-choice",
+              "multiple-choice",
+              "short-answer",
+              "self-check",
+              "recall-prompt"
+            ],
+            "relationshipPattern": "形成性评估与总结性评估相结合",
+            "feedbackMode": "即时反馈与延迟反馈结合"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "引入",
+              "讲解",
+              "示范",
+              "练习",
+              "小结"
+            ],
+            "optionalSections": [
+              "案例分析",
+              "小组讨论",
+              "拓展阅读"
+            ],
+            "excludedSections": [
+              "高级交易策略",
+              "实盘交易",
+              "市场预测"
+            ],
+            "loadRules": [
+              {
+                "metric": "每次课时长",
+                "target": "45分钟",
+                "maximum": 60,
+                "unit": "分钟"
+              },
+              {
+                "metric": "每周学习次数",
+                "target": "3次",
+                "maximum": 5,
+                "unit": "次"
+              }
+            ]
+          },
+          "grounding": {
+            "userSources": [],
+            "authorityBoundary": "以标准期货教材和权威金融资料为准",
+            "freshnessRequirement": "每年更新一次，以反映市场变化"
+          },
+          "interactionPolicy": {
+            "pacing": "循序渐进，每周安排一个主题，逐步深入",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "完成前一阶段测试并达到80分以上可进入下一阶段"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "完成所有练习题",
+              "参与所有课堂讨论"
+            ],
+            "masteryEvidence": [
+              "在模拟交易中实现盈利",
+              "能独立分析期货合约并制定交易计划"
+            ],
+            "reviewTrigger": "阶段测试得分低于80%时触发复习",
+            "promotionRule": "通过阶段测试且模拟交易达到一定准确率后晋升"
+          }
+        }
+      },
+      "output": null,
+      "inputHash": "3df62db79d66471519c06023834be797d39e14a8fd2ca8bb30572fced2649325",
+      "outputHash": null,
+      "changes": [],
+      "requiredSources": [
+        "flow.plan.slots"
+      ],
+      "warnings": []
+    },
+    {
+      "templateStepId": "activity-context-transfer",
+      "status": "computed",
+      "input": {
+        "seed": {
+          "userBrief": "能够解释期货基本概念，演示交易流程，并应用风险管理原则。",
+          "references": []
+        },
+        "seedHistory": {
+          "previousSummaries": [],
+          "history": []
+        },
+        "seedHistorySource": "empty",
+        "contract": {
+          "courseMode": "期货基础知识教学",
+          "learnerLevel": "beginner",
+          "competencyGoal": "能够解释期货基本概念，演示交易流程，并应用风险管理原则。",
+          "competencyVerbs": [
+            "解释",
+            "演示",
+            "应用"
+          ],
+          "progression": [
+            {
+              "stage": "基础概念",
+              "purpose": "建立期货市场的基本认知，理解期货的定义、功能和市场结构",
+              "expectedEvidence": [
+                "能解释期货的定义和功能",
+                "能识别期货市场的基本参与者"
+              ]
+            },
+            {
+              "stage": "合约与交易",
+              "purpose": "掌握期货合约的要素、交易规则和流程",
+              "expectedEvidence": [
+                "能说明期货合约的主要条款",
+                "能演示交易下单流程"
+              ]
+            },
+            {
+              "stage": "风险管理",
+              "purpose": "理解期货交易中的风险，并学会基本的风险管理方法",
+              "expectedEvidence": [
+                "能识别期货交易的主要风险",
+                "能应用基本的风险管理策略"
+              ]
+            },
+            {
+              "stage": "模拟实践",
+              "purpose": "通过模拟交易巩固知识，提升实际操作能力",
+              "expectedEvidence": [
+                "能在模拟环境中完成交易",
+                "能分析模拟交易结果并调整策略"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "期货入门单元",
+            "rationale": "为零基础学习者提供系统的期货知识框架，从概念到实践逐步深入",
+            "expectedScope": "涵盖期货基本概念、交易机制、风险管理和模拟实践"
+          },
+          "assessment": {
+            "purpose": "评估学习效果，检测知识掌握和应用能力",
+            "formats": [
+              "single-choice",
+              "multiple-choice",
+              "short-answer",
+              "self-check",
+              "recall-prompt"
+            ],
+            "relationshipPattern": "形成性评估与总结性评估相结合",
+            "feedbackMode": "即时反馈与延迟反馈结合"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "引入",
+              "讲解",
+              "示范",
+              "练习",
+              "小结"
+            ],
+            "optionalSections": [
+              "案例分析",
+              "小组讨论",
+              "拓展阅读"
+            ],
+            "excludedSections": [
+              "高级交易策略",
+              "实盘交易",
+              "市场预测"
+            ],
+            "loadRules": [
+              {
+                "metric": "每次课时长",
+                "target": "45分钟",
+                "maximum": 60,
+                "unit": "分钟"
+              },
+              {
+                "metric": "每周学习次数",
+                "target": "3次",
+                "maximum": 5,
+                "unit": "次"
+              }
+            ]
+          },
+          "grounding": {
+            "userSources": [],
+            "authorityBoundary": "以标准期货教材和权威金融资料为准",
+            "freshnessRequirement": "每年更新一次，以反映市场变化"
+          },
+          "interactionPolicy": {
+            "pacing": "循序渐进，每周安排一个主题，逐步深入",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "完成前一阶段测试并达到80分以上可进入下一阶段"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "完成所有练习题",
+              "参与所有课堂讨论"
+            ],
+            "masteryEvidence": [
+              "在模拟交易中实现盈利",
+              "能独立分析期货合约并制定交易计划"
+            ],
+            "reviewTrigger": "阶段测试得分低于80%时触发复习",
+            "promotionRule": "通过阶段测试且模拟交易达到一定准确率后晋升"
+          }
+        }
+      },
+      "output": {
+        "history": []
+      },
+      "inputHash": "3df62db79d66471519c06023834be797d39e14a8fd2ca8bb30572fced2649325",
+      "outputHash": "adeb1d788c20fe0b851633ab4462cd3cb93563ba03374c2301104f8fc27d0714",
+      "changes": [
+        {
+          "target": "history",
+          "source": "empty-history",
+          "pointer": "",
+          "value": [],
+          "valueHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "requiredSources": [],
+      "warnings": []
+    }
+  ],
+  "warnings": [
+    "证据未知；未读取正式学员历史；semantic not-run",
+    "局部门范围：单 Activity，未核验已发布历史",
+    "前置结构来自显式用户 seed，不是本次 AI 上游结果"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "codeSha": "224b71f71b8047350fc71504671a19d010f7a6ec",
+  "pipelineVersion": "adaptive-ai-editor-v1",
+  "providerModel": "dots3-note-prev",
+  "route": "wrong-only",
+  "purpose": "controlled supplement after iteration-7 editor network timeout; same code and teaching requirements",
+  "expectedMaxRequests": 5,
+  "scriptGlobalCap": 12,
+  "timeoutMs": 180000,
+  "bootstrapWaitMs": 570000,
+  "subsequentWaitMs": 390000,
+  "humanInputs": "manual public CFA teaching contract and outline; synthetic answers, not real learner evidence",
+  "realOutputs": "provider plan/draft/editor; no manual content replacement",
+  "priorGenerationRequests": 46,
+  "priorRawResponses": 44,
+  "priorTimeouts": 2,
+  "modelsReadOnlyRequests": 1,
+  "previousNormalizationEvents": 0,
+  "createdAt": "2026-10-08T13:22:35.1300541Z"
+}

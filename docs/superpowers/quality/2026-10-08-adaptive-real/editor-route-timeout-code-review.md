@@ -1,0 +1,9 @@
+# 活动数与adaptive默认超时：独立代码gate
+
+范围057ba813→7a7c9867228625b8ea9cffb2f9a6a6faba89593c，3文件。**通过，Critical/Important无。** 未重新跑全套测试、未真实外呼。
+
+工厂在timeout缺失/空白时复制config并设360000，不修改caller env；显式非空保留既有解析语义，0/invalid仍按公共parser返回30000。缺provider返回null，显式fake直接离线；共享gateway及其他生成器的30秒默认未改。测试stub只替换外部HTTP边界，实际穿过factory和gateway观察三个phase的传输timeout/setTimeout，不靠文字断言。文档明确socket inactivity并非总wall-clock截止，未虚构保证。
+
+PLAN只把globalgoal明确放进scope允许的既有最后教学slot，禁止为整合/总结额外增加活动并要求尊重显式活动数。没有改publicschema、冻结真实plan、调用次数、raw或semantic状态。作者报告81聚焦测试/type/严格脚本TS/diff通过。
+
+本次是实现gate，不代表模型已遵守活动数；下一轮须读真实plan和最终教材。父任务拟另收口实际错因误诊及条件跳转的单选歧义，随后再定向审相应commit。历史iteration13的第三槽scope失败及诊断发现保留，不追认通过。

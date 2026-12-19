@@ -1,0 +1,12 @@
+Captured output from actual final run, with command and exit annotations.
+Command: pnpm exec vitest run tests/adaptive/adaptive-failure-diagnostics.test.ts tests/adaptive/adaptive-generation.test.ts tests/adaptive/adaptive-provider.test.ts tests/adaptive/assessment-question-formats.test.ts
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+
+ Test Files  4 passed (4)
+      Tests  71 passed (71)
+   Start at  03:25:26
+   Duration  4.64s (transform 486ms, setup 0ms, import 947ms, tests 6.35s, environment 0ms)
+
+Exit code: 0

@@ -1,0 +1,21 @@
+{
+  "codeSha": "14351418f91633ca3aed90da115aeafce683f4a1",
+  "mode": "wrong-only",
+  "maxGenerationCalls": 5,
+  "model": "dots3-note-prev",
+  "timeoutMs": 360000,
+  "runtimeRoot": "C:\\Users\\juemuel\\AppData\\Local\\Temp\\adaptive-real-quality-fYN0b3",
+  "base": "http://127.0.0.1:4444",
+  "rubric": "fixed existing seven-dimension rubric",
+  "publicSyntheticInputs": true,
+  "realLearnerData": false,
+  "internalRetries": 0,
+  "contentAcceptance": "independent reviewer pending",
+  "priorTotals": {
+    "generation": 84,
+    "raw": 80,
+    "timeouts": 4,
+    "modelsGET": 1,
+    "normalization": 0
+  }
+}

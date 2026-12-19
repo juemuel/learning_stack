@@ -1,0 +1,150 @@
+{
+  "activity": {
+    "id": "slot-0",
+    "title": "十干与阴阳五行基础",
+    "kind": "teaching",
+    "purpose": "理解十干的阴阳划分、五行属性及基本象意，掌握天干的分类与符号编码。",
+    "contentBlocks": [
+      {
+        "type": "heading",
+        "blockId": "slot-0-block-1",
+        "level": 2,
+        "text": "概念讲解"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-0-block-2",
+        "paragraphs": [
+          "十干是传统符号系统中用来编码时间、方位和状态的基本符号。它们分别是甲、乙、丙、丁、戊、己、庚、辛、壬、癸。",
+          "十干首先分为阴阳两类：奇数位的甲、丙、戊、庚、壬为阳干，代表主动、外向、扩张的趋势；偶数位的乙、丁、己、辛、癸为阴干，代表被动、内向、收敛的趋势。",
+          "在五行属性上，十干按顺序两两一组，对应木、火、土、金、水五种变化趋势：甲乙属木，主生发；丙丁属火，主显现；戊己属土，主承载；庚辛属金，主边界；壬癸属水，主滋养。"
+        ]
+      },
+      {
+        "type": "list",
+        "blockId": "slot-0-block-3",
+        "ordered": false,
+        "items": [
+          "阳干：甲、丙、戊、庚、壬",
+          "阴干：乙、丁、己、辛、癸",
+          "木：甲、乙",
+          "火：丙、丁",
+          "土：戊、己",
+          "金：庚、辛",
+          "水：壬、癸"
+        ]
+      },
+      {
+        "type": "callout",
+        "blockId": "slot-0-block-4",
+        "tone": "info",
+        "text": "注意：天干的阴阳五行属性是固定的符号约定，不等同于现实中的物质或命运预测。"
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-0-block-5",
+        "level": 2,
+        "text": "示例"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-0-block-6",
+        "paragraphs": [
+          "虚构人物小明正在学习符号编码。他拿到一个天干‘甲’，需要判断它的阴阳和五行。",
+          "第一步：看位置。甲是第一个天干，属阳。",
+          "第二步：看五行。甲乙一组，属木。",
+          "结论：甲是阳木，代表生发、主动的趋势。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-0-block-7",
+        "level": 2,
+        "text": "小实验"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-0-block-8",
+        "paragraphs": [
+          "现在请你改变一个条件，观察分类的变化：",
+          "原组合：甲（阳木）。",
+          "操作：将天干换成‘乙’。",
+          "请独立完成分类，并记录变化：",
+          "阴阳：从阳变为阴。",
+          "五行：仍属木，但由阳木变为阴木，趋势从主动生发转为被动舒展。",
+          "不变：五行属性仍为木。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-0-block-9",
+        "level": 2,
+        "text": "小结"
+      },
+      {
+        "type": "summary",
+        "blockId": "slot-0-block-10",
+        "points": [
+          "十干分阴阳：甲丙戊庚壬为阳，乙丁己辛癸为阴。",
+          "十干配五行：甲乙木、丙丁火、戊己土、庚辛金、壬癸水。",
+          "分类时先看位置判断阴阳，再看组别判断五行。",
+          "阴阳五行是符号约定，用于观察趋势，不构成现实预测。"
+        ]
+      }
+    ],
+    "questionBindings": [
+      {
+        "bindingId": "slot-0-binding-1",
+        "questionId": "slot-0-q1",
+        "placement": "activity-end",
+        "required": true,
+        "order": 0
+      }
+    ],
+    "completionRule": {
+      "type": "required-questions-correct"
+    }
+  },
+  "questions": [
+    {
+      "id": "slot-0-q1",
+      "prompt": "请问‘己’的五行属性是什么？",
+      "type": "single-choice",
+      "choices": [
+        {
+          "id": "slot-0-q1-c1",
+          "text": "木"
+        },
+        {
+          "id": "slot-0-q1-c2",
+          "text": "火"
+        },
+        {
+          "id": "slot-0-q1-c3",
+          "text": "土"
+        },
+        {
+          "id": "slot-0-q1-c4",
+          "text": "金"
+        },
+        {
+          "id": "slot-0-q1-c5",
+          "text": "水"
+        }
+      ],
+      "correctChoiceId": "slot-0-q1-c3",
+      "feedback": {
+        "correct": "正确。己在十干中排第六位，与戊同组，属土。戊己为阳土阴土，己为阴土，主承载与调理。",
+        "incorrect": "请再确认一下十干的五行分组：甲乙木、丙丁火、戊己土、庚辛金、壬癸水。己与戊同属土，别与其他五行混淆。"
+      },
+      "knowledgePointIds": [
+        "slot-0-kg-1"
+      ],
+      "reviewable": true
+    }
+  ],
+  "coveredGoals": [
+    "独立符号分类或编码"
+  ],
+  "teachingSummary": "本活动讲解了十干的阴阳划分（甲丙戊庚壬为阳，乙丁己辛癸为阴）与五行属性（甲乙木、丙丁火、戊己土、庚辛金、壬癸水），通过虚构人物小明的示例演示了分类步骤，并以改变天干的小实验观察了阴阳变化而五行不变的规律。小结部分强调了符号约定的性质，不构成现实预测。"
+}

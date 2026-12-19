@@ -1,0 +1,13 @@
+$ tsc --noEmit && tsc -p tsconfig.server.json --noEmit
+tests/web/flow-test-fixtures.ts(19,351): error TS2322: Type 'Mock<(input: any) => Promise<{ templateStepId: any; status: string; input: {}; output: { userBrief: string; }; inputHash: string; outputHash: string; changes: never[]; requiredSources: never[]; warnings: never[]; }>>' is not assignable to type '(input: FlowProcessingPreviewInput) => Promise<FlowProcessingResult>'.
+  Type 'Promise<{ templateStepId: any; status: string; input: {}; output: { userBrief: string; }; inputHash: string; outputHash: string; changes: never[]; requiredSources: never[]; warnings: never[]; }>' is not assignable to type 'Promise<FlowProcessingResult>'.
+    Type '{ templateStepId: any; status: string; input: {}; output: { userBrief: string; }; inputHash: string; outputHash: string; changes: never[]; requiredSources: never[]; warnings: never[]; }' is not assignable to type 'FlowProcessingResult'.
+      Types of property 'status' are incompatible.
+        Type 'string' is not assignable to type '"computed" | "deferred"'.
+tests/web/prompt-flow-client.test.ts(8,344): error TS2493: Tuple type '[]' of length '0' has no element at index '0'.
+tests/web/prompt-flow-client.test.ts(8,496): error TS2352: Conversion of type 'undefined' to type 'RequestInit' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+tests/web/prompt-flow-client.test.ts(8,498): error TS2493: Tuple type '[]' of length '0' has no element at index '1'.
+tests/web/prompt-flow-run-panel.test.tsx(13,186): error TS2322: Type 'Mock<() => Promise<unknown>>' is not assignable to type '(input: FlowStartInput) => Promise<FlowRun>'.
+  Type 'Promise<unknown>' is not assignable to type 'Promise<FlowRun>'.
+    Type 'unknown' is not assignable to type 'FlowRun'.
+[ELIFECYCLE] Command failed with exit code 1.

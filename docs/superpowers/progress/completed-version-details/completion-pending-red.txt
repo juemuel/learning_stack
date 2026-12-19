@@ -1,0 +1,35 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/learning/completed-details-recovery-http.test.ts (2 tests | 2 failed) 1215ms
+   × read-only completed status preserves pending completion recovery after review failure 766ms
+   × read-only completed status preserves pending completion recovery after next-run failure 449ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/learning/completed-details-recovery-http.test.ts > read-only completed status preserves pending completion recovery after review failure
+ FAIL  tests/learning/completed-details-recovery-http.test.ts > read-only completed status preserves pending completion recovery after next-run failure
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/learning/completed-details-recovery-http.test.ts:18:113
+     16|  await h.request('/api/learning/sessions/'+sessionId+'/complete-versio…
+     17|  const before=await h.store.readSession(sessionId);const runsBefore=aw…
+     18|  const states=await h.request('/api/courses/'+h.courseId+'/versions');…
+       |                                                                                                                 ^
+     19|  const detail=await h.request('/api/courses/'+h.courseId+'/versions/v1…
+     20|  expect(await h.store.readSession(sessionId)).toEqual(before);expect(a…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  10:50:01
+   Duration  2.00s (transform 378ms, setup 0ms, import 647ms, tests 1.22s, environment 0ms)
+

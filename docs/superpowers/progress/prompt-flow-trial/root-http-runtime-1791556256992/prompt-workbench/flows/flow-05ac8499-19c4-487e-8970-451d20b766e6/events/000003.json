@@ -1,0 +1,10 @@
+{
+  "eventId": "cb95a8df-c4ff-45a0-869e-e89a60e5227d",
+  "seq": 3,
+  "edgeId": "decode:course-contract->contract-materialize-and-gate",
+  "fromStepId": "flow-05ac8499-19c4-487e-8970-451d20b766e6-step-001",
+  "toStepId": "flow-05ac8499-19c4-487e-8970-451d20b766e6-step-002",
+  "status": "entered",
+  "at": "2026-10-09T14:30:57.265Z",
+  "reason": null
+}

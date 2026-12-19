@@ -1,0 +1,12 @@
+{
+  "platform": "win32",
+  "reads": 62712,
+  "writes": 0,
+  "readErrors": [],
+  "writeErrors": [
+    {
+      "code": "EPERM",
+      "message": "EPERM: operation not permitted, rename 'C:\\Users\\juemuel\\AppData\\Local\\Temp\\learning-flow-rename-read-YB9Onh\\run.1.tmp' -> 'C:\\Users\\juemuel\\AppData\\Local\\Temp\\learning-flow-rename-read-YB9Onh\\run.json'"
+    }
+  ]
+}

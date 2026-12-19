@@ -1,0 +1,9 @@
+[
+  {
+    "path": "learningDesign.contentPolicy.loadRules.0.target",
+    "before": "1000",
+    "after": 1000,
+    "beforeType": "string",
+    "afterType": "number"
+  }
+]

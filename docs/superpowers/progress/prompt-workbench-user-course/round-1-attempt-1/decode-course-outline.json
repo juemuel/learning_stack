@@ -1,0 +1,274 @@
+{
+  "flowId": "flow-63b3e1fd-bb06-4d23-8669-0f6c0f49c8ba",
+  "stepId": "flow-63b3e1fd-bb06-4d23-8669-0f6c0f49c8ba-step-005",
+  "record": {
+    "stepId": "flow-63b3e1fd-bb06-4d23-8669-0f6c0f49c8ba-step-005",
+    "templateStepId": "decode:course-outline",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:course-outline",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-10T22:42:14.862Z",
+    "finishedAt": "2026-10-10T22:42:15.020Z",
+    "durationMilliseconds": 158,
+    "callStarted": null,
+    "inputHash": "f18a1a49e25faf79fab440dac0454d96f57cb44bb4e0ed1b0b281b617cfbe4b1",
+    "outputHash": "e4894b71653721e110abff01e541e0e4c42455bcec5e673e124f02309e3e92d5",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\n  \"title\": \"从零学会做清晰的工作汇报\",\n  \"description\": \"本课程面向零基础职场学习者，通过五个循序渐进的阶段，系统教授工作汇报的准备、组织、呈现与表达技巧。学员将从建立基础认知开始，逐步掌握结构化思维、内容撰写、视觉设计与呈现技巧，最终独立完成一份结构清晰、重点突出的完整汇报作品。\",\n  \"teachingNorms\": {\n    \"languageStyle\": \"专业、简洁、实用的职场沟通语言\",\n    \"learningDesign\": {\n      \"courseMode\": \"workplace-communication-training\",\n      \"learnerLevel\": \"beginner\",\n      \"competencyGoal\": \"能够独立准备并呈现结构清晰、重点突出的工作汇报\",\n      \"competencyVerbs\": [\n        \"准备\",\n        \"呈现\",\n        \"组织\",\n        \"表达\"\n      ],\n      \"progression\": [\n        {\n          \"stage\": \"建立基础认知\",\n          \"purpose\": \"理解工作汇报的定义、目的和常见类型\",\n          \"expectedEvidence\": [\n            \"完成自检问卷\",\n            \"能列举三种汇报类型\"\n          ]\n        },\n        {\n          \"stage\": \"结构化思维\",\n          \"purpose\": \"掌握汇报的通用结构（如背景-问题-方案-结果）\",\n          \"expectedEvidence\": [\n            \"完成一份大纲练习\"\n          ]\n        },\n        {\n          \"stage\": \"内容撰写\",\n          \"purpose\": \"学会撰写简洁、逻辑清晰的汇报正文\",\n          \"expectedEvidence\": [\n            \"完成一份短报告草稿\"\n          ]\n        },\n        {\n          \"stage\": \"视觉与呈现\",\n          \"purpose\": \"学习设计简洁的幻灯片和口头表达技巧\",\n          \"expectedEvidence\": [\n            \"完成一份PPT草稿并模拟讲述\"\n          ]\n        },\n        {\n          \"stage\": \"综合演练\",\n          \"purpose\": \"整合所学，完成一份完整汇报并获取反馈\",\n          \"expectedEvidence\": [\n            \"提交最终汇报作品\"\n          ]\n        }\n      ],\n      \"learningUnit\": {\n        \"label\": \"工作汇报基础\",\n        \"rationale\": \"建立共同概念，为后续学习打下基础\",\n        \"expectedScope\": \"涵盖汇报定义、类型、核心原则\"\n      },\n      \"assessment\": {\n        \"purpose\": \"检验学习成果，确保学员能独立制作清晰的工作汇报\",\n        \"formats\": [\n          \"short-answer\",\n          \"self-check\"\n        ],\n        \"relationshipPattern\": \"形成性评估与总结性评估结合，每个模块有自检，最终有综合练习\",\n        \"feedbackMode\": \"提供详细评语和改进建议\"\n      },\n      \"contentPolicy\": {\n        \"requiredSections\": [\n          \"汇报基础\",\n          \"结构设计\",\n          \"内容撰写\",\n          \"视觉辅助\",\n          \"呈现技巧\",\n          \"综合练习\"\n        ],\n        \"optionalSections\": [\n          \"行业案例分析\",\n          \"高级表达技巧\"\n        ],\n        \"excludedSections\": [\n          \"学术论文写作\",\n          \"公众演讲技巧\"\n        ],\n        \"loadRules\": [\n          {\n            \"metric\": \"单模块阅读材料字数\",\n            \"target\": 1000,\n            \"maximum\": 2000,\n            \"unit\": \"字\"\n          }\n        ]\n      },\n      \"grounding\": {\n        \"userSources\": [],\n        \"authorityBoundary\": \"内容基于通用职场沟通实践，非官方标准\",\n        \"freshnessRequirement\": \"无特殊时效性要求\"\n      },\n      \"interactionPolicy\": {\n        \"pacing\": \"每周一个模块，包含学习、练习、反馈\",\n        \"attemptBeforeFeedback\": true,\n        \"progressionRule\": \"完成前一模块练习并通过自检后方可进入下一模块\"\n      },\n      \"masteryPolicy\": {\n        \"completionEvidence\": [\n          \"完成所有模块练习\",\n          \"通过所有自检\"\n        ],\n        \"masteryEvidence\": [\n          \"独立完成一份符合标准的汇报作品\"\n        ],\n        \"reviewTrigger\": \"当学员在后续模块中遇到相关任务时，提示复习先前内容\",\n        \"promotionRule\": \"提交最终汇报作品并达到评分标准（如结构清晰、语言简洁）\"\n      }\n    },\n    \"interactionRules\": [\n      \"每周推进一个模块，包含学习、练习、反馈三个环节\",\n      \"学员必须先尝试完成练习，再获取反馈\",\n      \"完成前一模块练习并通过自检后，方可进入下一模块\",\n      \"评估采用短答案与自检形式，形成性与总结性评估相结合\",\n      \"每次反馈均提供详细评语和具体改进建议\"\n    ],\n    \"requiredContentSections\": [\n      \"汇报基础\",\n      \"结构设计\",\n      \"内容撰写\",\n      \"视觉辅助\",\n      \"呈现技巧\",\n      \"综合练习\"\n    ]\n  },\n  \"versionBlueprints\": [\n    {\n      \"id\": \"v1\",\n      \"title\": \"建立基础认知\",\n      \"introduction\": \"了解工作汇报的基本概念、目的与常见类型，建立共同认知，为后续学习奠定基础。\",\n      \"learningGoal\": \"理解工作汇报的定义、目的和常见类型，完成自检问卷，能列举三种汇报类型。\",\n      \"scope\": \"汇报基础：涵盖汇报定义、类型（如周报、项目进展汇报、年度总结等）、核心原则（清晰、简洁、重点突出）。\",\n      \"estimatedStudyTime\": \"2-3 小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"内容基于通用职场沟通实践，非官方标准\",\n          \"不涉及特定公司内部机密或敏感数据\"\n        ],\n        \"safety\": [\n          \"内容仅用于学习目的，不构成专业职场建议\",\n          \"避免绝对化或宿命论表达\"\n        ],\n        \"copyright\": [\n          \"使用原创示例，避免抄袭\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v2\",\n      \"title\": \"结构化思维\",\n      \"introduction\": \"学习工作汇报的通用结构，如背景-问题-方案-结果，提升汇报的逻辑性与条理性。\",\n      \"learningGoal\": \"掌握汇报的通用结构（如背景-问题-方案-结果），完成一份大纲练习。\",\n      \"scope\": \"结构设计：学习并实践背景-问题-方案-结果等通用结构，完成一份汇报大纲。\",\n      \"estimatedStudyTime\": \"3-4 小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"内容基于通用职场沟通实践，非官方标准\",\n          \"不涉及特定公司内部机密或敏感数据\"\n        ],\n        \"safety\": [\n          \"内容仅用于学习目的，不构成专业职场建议\",\n          \"避免绝对化或宿命论表达\"\n        ],\n        \"copyright\": [\n          \"使用原创示例，避免抄袭\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v3\",\n      \"title\": \"内容撰写\",\n      \"introduction\": \"学习如何撰写简洁、逻辑清晰的汇报正文，突出重点，避免冗长。\",\n      \"learningGoal\": \"学会撰写简洁、逻辑清晰的汇报正文，完成一份短报告草稿。\",\n      \"scope\": \"内容撰写：聚焦汇报正文的写作技巧，包括重点提炼、语言简洁性、逻辑衔接。\",\n      \"estimatedStudyTime\": \"4-5 小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"内容基于通用职场沟通实践，非官方标准\",\n          \"不涉及特定公司内部机密或敏感数据\"\n        ],\n        \"safety\": [\n          \"内容仅用于学习目的，不构成专业职场建议\",\n          \"避免绝对化或宿命论表达\"\n        ],\n        \"copyright\": [\n          \"使用原创示例，避免抄袭\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v4\",\n      \"title\": \"视觉与呈现\",\n      \"introduction\": \"学习设计简洁的幻灯片和口头表达技巧，提升汇报的视觉效果与现场感染力。\",\n      \"learningGoal\": \"学习设计简洁的幻灯片和口头表达技巧，完成一份PPT草稿并模拟讲述。\",\n      \"scope\": \"视觉辅助与呈现技巧：涵盖幻灯片设计原则（版式、图表、配色）、口头表达技巧（语速、停顿、眼神）。\",\n      \"estimatedStudyTime\": \"5-6 小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"内容基于通用职场沟通实践，非官方标准\",\n          \"不涉及特定公司内部机密或敏感数据\"\n        ],\n        \"safety\": [\n          \"内容仅用于学习目的，不构成专业职场建议\",\n          \"避免绝对化或宿命论表达\"\n        ],\n        \"copyright\": [\n          \"使用原创示例，避免抄袭\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v5\",\n      \"title\": \"综合演练\",\n      \"introduction\": \"整合所学知识与技能，完成一份完整汇报作品，并通过反馈持续改进。\",\n      \"learningGoal\": \"整合所学，完成一份完整汇报作品，达到结构清晰、语言简洁的标准。\",\n      \"scope\": \"综合练习：整合汇报基础、结构设计、内容撰写、视觉辅助与呈现技巧，提交一份完整汇报并获取反馈。\",\n      \"estimatedStudyTime\": \"8-10 小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"内容基于通用职场沟通实践，非官方标准\",\n          \"不涉及特定公司内部机密或敏感数据\"\n        ],\n        \"safety\": [\n          \"内容仅用于学习目的，不构成专业职场建议\",\n          \"避免绝对化或宿命论表达\"\n        ],\n        \"copyright\": [\n          \"使用原创示例，避免抄袭\"\n        ]\n      }\n    }\n  ]\n}"
+  },
+  "output": {
+    "title": "从零学会做清晰的工作汇报",
+    "description": "本课程面向零基础职场学习者，通过五个循序渐进的阶段，系统教授工作汇报的准备、组织、呈现与表达技巧。学员将从建立基础认知开始，逐步掌握结构化思维、内容撰写、视觉设计与呈现技巧，最终独立完成一份结构清晰、重点突出的完整汇报作品。",
+    "teachingNorms": {
+      "languageStyle": "专业、简洁、实用的职场沟通语言",
+      "learningDesign": {
+        "courseMode": "workplace-communication-training",
+        "learnerLevel": "beginner",
+        "competencyGoal": "能够独立准备并呈现结构清晰、重点突出的工作汇报",
+        "competencyVerbs": [
+          "准备",
+          "呈现",
+          "组织",
+          "表达"
+        ],
+        "progression": [
+          {
+            "stage": "建立基础认知",
+            "purpose": "理解工作汇报的定义、目的和常见类型",
+            "expectedEvidence": [
+              "完成自检问卷",
+              "能列举三种汇报类型"
+            ]
+          },
+          {
+            "stage": "结构化思维",
+            "purpose": "掌握汇报的通用结构（如背景-问题-方案-结果）",
+            "expectedEvidence": [
+              "完成一份大纲练习"
+            ]
+          },
+          {
+            "stage": "内容撰写",
+            "purpose": "学会撰写简洁、逻辑清晰的汇报正文",
+            "expectedEvidence": [
+              "完成一份短报告草稿"
+            ]
+          },
+          {
+            "stage": "视觉与呈现",
+            "purpose": "学习设计简洁的幻灯片和口头表达技巧",
+            "expectedEvidence": [
+              "完成一份PPT草稿并模拟讲述"
+            ]
+          },
+          {
+            "stage": "综合演练",
+            "purpose": "整合所学，完成一份完整汇报并获取反馈",
+            "expectedEvidence": [
+              "提交最终汇报作品"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "工作汇报基础",
+          "rationale": "建立共同概念，为后续学习打下基础",
+          "expectedScope": "涵盖汇报定义、类型、核心原则"
+        },
+        "assessment": {
+          "purpose": "检验学习成果，确保学员能独立制作清晰的工作汇报",
+          "formats": [
+            "short-answer",
+            "self-check"
+          ],
+          "relationshipPattern": "形成性评估与总结性评估结合，每个模块有自检，最终有综合练习",
+          "feedbackMode": "提供详细评语和改进建议"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "汇报基础",
+            "结构设计",
+            "内容撰写",
+            "视觉辅助",
+            "呈现技巧",
+            "综合练习"
+          ],
+          "optionalSections": [
+            "行业案例分析",
+            "高级表达技巧"
+          ],
+          "excludedSections": [
+            "学术论文写作",
+            "公众演讲技巧"
+          ],
+          "loadRules": [
+            {
+              "metric": "单模块阅读材料字数",
+              "target": 1000,
+              "maximum": 2000,
+              "unit": "字"
+            }
+          ]
+        },
+        "grounding": {
+          "userSources": [],
+          "authorityBoundary": "内容基于通用职场沟通实践，非官方标准",
+          "freshnessRequirement": "无特殊时效性要求"
+        },
+        "interactionPolicy": {
+          "pacing": "每周一个模块，包含学习、练习、反馈",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "完成前一模块练习并通过自检后方可进入下一模块"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "完成所有模块练习",
+            "通过所有自检"
+          ],
+          "masteryEvidence": [
+            "独立完成一份符合标准的汇报作品"
+          ],
+          "reviewTrigger": "当学员在后续模块中遇到相关任务时，提示复习先前内容",
+          "promotionRule": "提交最终汇报作品并达到评分标准（如结构清晰、语言简洁）"
+        }
+      },
+      "interactionRules": [
+        "每周推进一个模块，包含学习、练习、反馈三个环节",
+        "学员必须先尝试完成练习，再获取反馈",
+        "完成前一模块练习并通过自检后，方可进入下一模块",
+        "评估采用短答案与自检形式，形成性与总结性评估相结合",
+        "每次反馈均提供详细评语和具体改进建议"
+      ],
+      "requiredContentSections": [
+        "汇报基础",
+        "结构设计",
+        "内容撰写",
+        "视觉辅助",
+        "呈现技巧",
+        "综合练习"
+      ]
+    },
+    "versionBlueprints": [
+      {
+        "id": "v1",
+        "title": "建立基础认知",
+        "introduction": "了解工作汇报的基本概念、目的与常见类型，建立共同认知，为后续学习奠定基础。",
+        "learningGoal": "理解工作汇报的定义、目的和常见类型，完成自检问卷，能列举三种汇报类型。",
+        "scope": "汇报基础：涵盖汇报定义、类型（如周报、项目进展汇报、年度总结等）、核心原则（清晰、简洁、重点突出）。",
+        "estimatedStudyTime": "2-3 小时",
+        "boundaries": {
+          "professional": [
+            "内容基于通用职场沟通实践，非官方标准",
+            "不涉及特定公司内部机密或敏感数据"
+          ],
+          "safety": [
+            "内容仅用于学习目的，不构成专业职场建议",
+            "避免绝对化或宿命论表达"
+          ],
+          "copyright": [
+            "使用原创示例，避免抄袭"
+          ]
+        }
+      },
+      {
+        "id": "v2",
+        "title": "结构化思维",
+        "introduction": "学习工作汇报的通用结构，如背景-问题-方案-结果，提升汇报的逻辑性与条理性。",
+        "learningGoal": "掌握汇报的通用结构（如背景-问题-方案-结果），完成一份大纲练习。",
+        "scope": "结构设计：学习并实践背景-问题-方案-结果等通用结构，完成一份汇报大纲。",
+        "estimatedStudyTime": "3-4 小时",
+        "boundaries": {
+          "professional": [
+            "内容基于通用职场沟通实践，非官方标准",
+            "不涉及特定公司内部机密或敏感数据"
+          ],
+          "safety": [
+            "内容仅用于学习目的，不构成专业职场建议",
+            "避免绝对化或宿命论表达"
+          ],
+          "copyright": [
+            "使用原创示例，避免抄袭"
+          ]
+        }
+      },
+      {
+        "id": "v3",
+        "title": "内容撰写",
+        "introduction": "学习如何撰写简洁、逻辑清晰的汇报正文，突出重点，避免冗长。",
+        "learningGoal": "学会撰写简洁、逻辑清晰的汇报正文，完成一份短报告草稿。",
+        "scope": "内容撰写：聚焦汇报正文的写作技巧，包括重点提炼、语言简洁性、逻辑衔接。",
+        "estimatedStudyTime": "4-5 小时",
+        "boundaries": {
+          "professional": [
+            "内容基于通用职场沟通实践，非官方标准",
+            "不涉及特定公司内部机密或敏感数据"
+          ],
+          "safety": [
+            "内容仅用于学习目的，不构成专业职场建议",
+            "避免绝对化或宿命论表达"
+          ],
+          "copyright": [
+            "使用原创示例，避免抄袭"
+          ]
+        }
+      },
+      {
+        "id": "v4",
+        "title": "视觉与呈现",
+        "introduction": "学习设计简洁的幻灯片和口头表达技巧，提升汇报的视觉效果与现场感染力。",
+        "learningGoal": "学习设计简洁的幻灯片和口头表达技巧，完成一份PPT草稿并模拟讲述。",
+        "scope": "视觉辅助与呈现技巧：涵盖幻灯片设计原则（版式、图表、配色）、口头表达技巧（语速、停顿、眼神）。",
+        "estimatedStudyTime": "5-6 小时",
+        "boundaries": {
+          "professional": [
+            "内容基于通用职场沟通实践，非官方标准",
+            "不涉及特定公司内部机密或敏感数据"
+          ],
+          "safety": [
+            "内容仅用于学习目的，不构成专业职场建议",
+            "避免绝对化或宿命论表达"
+          ],
+          "copyright": [
+            "使用原创示例，避免抄袭"
+          ]
+        }
+      },
+      {
+        "id": "v5",
+        "title": "综合演练",
+        "introduction": "整合所学知识与技能，完成一份完整汇报作品，并通过反馈持续改进。",
+        "learningGoal": "整合所学，完成一份完整汇报作品，达到结构清晰、语言简洁的标准。",
+        "scope": "综合练习：整合汇报基础、结构设计、内容撰写、视觉辅助与呈现技巧，提交一份完整汇报并获取反馈。",
+        "estimatedStudyTime": "8-10 小时",
+        "boundaries": {
+          "professional": [
+            "内容基于通用职场沟通实践，非官方标准",
+            "不涉及特定公司内部机密或敏感数据"
+          ],
+          "safety": [
+            "内容仅用于学习目的，不构成专业职场建议",
+            "避免绝对化或宿命论表达"
+          ],
+          "copyright": [
+            "使用原创示例，避免抄袭"
+          ]
+        }
+      }
+    ]
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "f18a1a49e25faf79fab440dac0454d96f57cb44bb4e0ed1b0b281b617cfbe4b1",
+  "outputHash": "e4894b71653721e110abff01e541e0e4c42455bcec5e673e124f02309e3e92d5",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

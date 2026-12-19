@@ -1,0 +1,4 @@
+{"probe":"formal-source-label-freezing","requestContainsOriginal":true,"requestContainsMutated":false,"resultSourceLabels":["MUTATED_AFTER_CALL"]}
+{"probe":"preview-full-seed","contextKeys":["originalRequest","draft"],"previewIsArray":true,"previewContainsOriginalRequest":false,"previewContainsDraft":false}
+{"probe":"compat-conflicting-contract","accepted":true}
+{"probe":"compat-conflicting-contract-execution","actualAICalls":1,"recordedCalls":1,"status":"succeeded","validation":{"scope":"one-version","structural":"passed","deterministic":"passed","semantic":"not-run","issues":[],"gateVersion":"sb-mvp-1","checkedAt":"2026-10-09T14:17:14.465Z"}}

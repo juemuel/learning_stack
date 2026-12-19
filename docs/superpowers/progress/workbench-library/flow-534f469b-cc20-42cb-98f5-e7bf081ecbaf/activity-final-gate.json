@@ -1,0 +1,888 @@
+{
+  "flowId": "flow-534f469b-cc20-42cb-98f5-e7bf081ecbaf",
+  "stepId": "flow-534f469b-cc20-42cb-98f5-e7bf081ecbaf-step-024",
+  "record": {
+    "stepId": "flow-534f469b-cc20-42cb-98f5-e7bf081ecbaf-step-024",
+    "templateStepId": "activity-final-gate",
+    "kind": "gate",
+    "nodeId": null,
+    "operationId": "activity-final-gate",
+    "status": "failed",
+    "reason": "Invalid string: must match pattern /^[A-Za-z0-9][A-Za-z0-9._:-]*$/; Invalid string: must match pattern /^[A-Za-z0-9][A-Za-z0-9._:-]*$/; Invalid string: must match pattern /^[A-Za-z0-9][A-Za-z0-9._:-]*$/",
+    "startedAt": "2026-10-11T17:54:44.325Z",
+    "finishedAt": "2026-10-11T17:54:44.339Z",
+    "durationMilliseconds": 14,
+    "callStarted": null,
+    "inputHash": "3638bf811200dac3011b3bc978d916af1e0fd0c2c82ad39c2123c4261068e802",
+    "outputHash": "bf365934e7c531e78236bd2b9f465aa1988b27e26bbc492d3fe3dc6934900c74",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": [
+      "Invalid string: must match pattern /^[A-Za-z0-9][A-Za-z0-9._:-]*$/",
+      "Invalid string: must match pattern /^[A-Za-z0-9][A-Za-z0-9._:-]*$/",
+      "Invalid string: must match pattern /^[A-Za-z0-9][A-Za-z0-9._:-]*$/"
+    ]
+  },
+  "input": {
+    "context": {
+      "identity": {
+        "courseId": "chinese-metaphysics",
+        "syllabusRevisionId": "syl-850eb684b4c04cf3",
+        "blueprintId": "v1",
+        "learnerId": "default"
+      },
+      "contractRevisionId": "ctr-4a36c785c6c54dea",
+      "learningDesign": {
+        "courseMode": "traditional-symbolic-learning",
+        "learnerLevel": "基础入门并逐步进阶",
+        "competencyGoal": "解释传统符号、比较结构关系、独立分类和编码，并区分象征性解释与现实证据。",
+        "competencyVerbs": [
+          "解释",
+          "分类",
+          "比较",
+          "编码",
+          "判断边界"
+        ],
+        "progression": [
+          {
+            "stage": "逐主题结构学习",
+            "purpose": "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。",
+            "expectedEvidence": [
+              "独立符号分类或编码",
+              "结构关系解释",
+              "理性边界判断"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "Activity",
+          "rationale": "每个活动聚焦当前目标，承接有来源的旧背景和本系统真实学习证据。",
+          "expectedScope": "整版冻结路线覆盖全部原目标和知识标签，单步聚焦一个适量目标。v2先十干，再十二支、六十甲子及时间/季节/方位编码，再刑冲合害破与边界，不强行单步全包。"
+        },
+        "assessment": {
+          "purpose": "检验独立迁移和结构理解，使用虚构案例，不能复用已显示例子的答案。",
+          "formats": [
+            "short-answer",
+            "single-choice"
+          ],
+          "relationshipPattern": "activity-end",
+          "feedbackMode": "actual-attempt-feedback"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ],
+          "optionalSections": [
+            "跨步联系"
+          ],
+          "excludedSections": [
+            "未提交检查点答案泄漏",
+            "恐吓、宿命论和绝对预测",
+            "编造典籍出处",
+            "把象征性解释包装成科学预测或重大决策建议"
+          ],
+          "loadRules": []
+        },
+        "grounding": {
+          "userSources": [
+            "原课程12版本标题、目标和全部知识标签",
+            "旧总结背景来源：D:\\proj\\learning_stack\\data\\chinese-metaphysics\\docs\\v1_summary.md；SHA256=2648d3c3507a0d226acc3e749046ff8a61647b859b926cf245cae94294451afc；仅历史教学材料，非新作答、评分或当前掌握证据。",
+            "Traditional culture learning, symbolic systems, structured self-reflection, and critical comparison.",
+            "medical",
+            "legal",
+            "financial",
+            "marriage or relationship decision",
+            "career or life-changing decision",
+            "Use non-absolute wording such as 传统解释中倾向于, 可作为自我观察线索, 需要结合现实证据.",
+            "Do not request or retain personal birth data, addresses, floor plans, or family details unless the learner explicitly provides them for a specific analysis.",
+            "旧总结背景（历史教学材料，非新作答或当前掌握证据）：# V1 总结：阴阳五行，先看关系，不急背结论\n\n课程 ID：`@chinese-metaphysics`\n\n\n\n## 核心目标\n\n建立第一套命理学结构语言：用阴阳观察状态，用五行观察趋势，用生克观察支持与制约，用旺相休囚死观察力量是否足够。\n\n## 核心概念\n\n| 概念 | 一句话理解 |\n|---|---|\n| 阴阳 | 观察动静、内外、收放等相对状态 |\n| 五行 | 五种变化趋势：木生发，火显现，土承载，金边界，水滋养 |\n| ",
+            "旧总结背景（历史教学材料，非新作答或当前掌握证据）：相生 | 一种趋势支持、孕育、转化为下一种趋势 |\n| 相克 | 一种趋势提供约束、降温、边界或疏通 |\n| 旺相休囚死 | 判断某一五行在特定季节语境中有没有力量 |\n\n## 关键结构\n\n相生：\n\n```text\n木 -> 火 -> 土 -> 金 -> 水 -> 木\n```\n\n相克：\n\n```text\n木克土\n土克水\n水克火\n火克金\n金克木\n```\n\n旺相休囚死规则：\n\n```text\n当季五行 = 旺\n当季所生 = 相\n生当季者 =",
+            "旧总结背景（历史教学材料，非新作答或当前掌握证据）： 休\n当季所克 = 囚\n克当季者 = 死\n```\n\n四季主线：\n\n| 季节 | 旺 | 相 | 休 | 囚 | 死 |\n|---|---|---|---|---|---|\n| 春 | 木 | 火 | 水 | 土 | 金 |\n| 夏 | 火 | 土 | 木 | 金 | 水 |\n| 秋 | 金 | 水 | 土 | 木 | 火 |\n| 冬 | 水 | 木 | 金 | 火 | 土 |\n\n## 最重要的理解\n\n1. 阴阳五行不是物质标签，而是关系",
+            "旧总结背景（历史教学材料，非新作答或当前掌握证据）：语言。\n2. 相生不等于永远吉利，它描述支持和转化。\n3. 相克不等于坏事，它描述调节和平衡。\n4. “能克”不等于“克得动”，还要看旺相休囚死。\n5. 分析现实问题时，要看状态、趋势、关系和力量四层。\n## 常见误区\n| 误区 | 修正 |\n|---|---|\n| 把五行当成固定物质 | 五行先理解为趋势和关系 |\n| 认为相生一定好 | 相生过度也会失衡 |\n| 认为相克一定坏 | 相克也可以是边界、降温和调节 |\n| 只看谁克谁 ",
+            "旧总结背景（历史教学材料，非新作答或当前掌握证据）：| 还要看有没有力量克得动 |\n| 用五行替代现实判断 | 五行只能作为观察语言，不替代证据和专业意见 |\n\n## 伦理与理性边界\n\n本版本内容属于传统文化学习与象征性分析。它不构成医学、法律、财务、婚恋或人生重大决策建议。后续涉及八字、风水、占卜时，也必须保持非绝对化表达，结合现实证据、专业意见和个人选择。"
+          ],
+          "authorityBoundary": "传统文化、符号系统、结构化自我观察与批判比较。所有练习使用虚构案例，不请求出生信息、住址、户型或家庭资料。避免恐吓、宿命论或绝对化表达；不构成医学、法律、财务、婚恋、职业或人生重大决策建议。流派差异必须明确约定，结合现实证据、专业意见和个人选择。旧掌握/回忆仅保留为有来源历史记录，不能充当本系统当前能力证据。",
+          "freshnessRequirement": "干支历法、节气和流派规则教学前核对可查来源，不能编造经典出处；象征关联不能作为科学预测。"
+        },
+        "interactionPolicy": {
+          "pacing": "stepwise",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "每步包含故事或实际问题、关系表或图示、逐步完整例子、可执行分类或编码实验、新检查点和小结。实际涉及计算才引入公式和单位。流派差异标注约定，不把历史掌握记录当成新作答。"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "activity-completion"
+          ],
+          "masteryEvidence": [
+            "independent-transfer",
+            "explicit-review"
+          ],
+          "reviewTrigger": "incorrect-or-low-confidence",
+          "promotionRule": "completion-does-not-imply-mastery"
+        }
+      },
+      "teachingNorms": {
+        "languageStyle": "中文清晰讲解；传统符号学习，优先结构关系和非绝对化表达",
+        "learningDesign": {
+          "courseMode": "traditional-symbolic-learning",
+          "learnerLevel": "基础入门并逐步进阶",
+          "competencyGoal": "解释传统符号、比较结构关系、独立分类和编码，并区分象征性解释与现实证据。",
+          "competencyVerbs": [
+            "解释",
+            "分类",
+            "比较",
+            "编码",
+            "判断边界"
+          ],
+          "progression": [
+            {
+              "stage": "逐主题结构学习",
+              "purpose": "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。",
+              "expectedEvidence": [
+                "独立符号分类或编码",
+                "结构关系解释",
+                "理性边界判断"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "Activity",
+            "rationale": "每个活动聚焦当前目标，承接有来源的旧背景和本系统真实学习证据。",
+            "expectedScope": "整版冻结路线覆盖全部原目标和知识标签，单步聚焦一个适量目标。v2先十干，再十二支、六十甲子及时间/季节/方位编码，再刑冲合害破与边界，不强行单步全包。"
+          },
+          "assessment": {
+            "purpose": "检验独立迁移和结构理解，使用虚构案例，不能复用已显示例子的答案。",
+            "formats": [
+              "short-answer",
+              "single-choice"
+            ],
+            "relationshipPattern": "activity-end",
+            "feedbackMode": "actual-attempt-feedback"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ],
+            "optionalSections": [
+              "跨步联系"
+            ],
+            "excludedSections": [
+              "未提交检查点答案泄漏",
+              "恐吓、宿命论和绝对预测",
+              "编造典籍出处",
+              "把象征性解释包装成科学预测或重大决策建议"
+            ],
+            "loadRules": []
+          },
+          "grounding": {
+            "userSources": [
+              "原课程12版本标题、目标和全部知识标签",
+              "旧总结背景来源：D:\\proj\\learning_stack\\data\\chinese-metaphysics\\docs\\v1_summary.md；SHA256=2648d3c3507a0d226acc3e749046ff8a61647b859b926cf245cae94294451afc；仅历史教学材料，非新作答、评分或当前掌握证据。",
+              "Traditional culture learning, symbolic systems, structured self-reflection, and critical comparison.",
+              "medical",
+              "legal",
+              "financial",
+              "marriage or relationship decision",
+              "career or life-changing decision",
+              "Use non-absolute wording such as 传统解释中倾向于, 可作为自我观察线索, 需要结合现实证据.",
+              "Do not request or retain personal birth data, addresses, floor plans, or family details unless the learner explicitly provides them for a specific analysis.",
+              "旧总结背景（历史教学材料，非新作答或当前掌握证据）：# V1 总结：阴阳五行，先看关系，不急背结论\n\n课程 ID：`@chinese-metaphysics`\n\n\n\n## 核心目标\n\n建立第一套命理学结构语言：用阴阳观察状态，用五行观察趋势，用生克观察支持与制约，用旺相休囚死观察力量是否足够。\n\n## 核心概念\n\n| 概念 | 一句话理解 |\n|---|---|\n| 阴阳 | 观察动静、内外、收放等相对状态 |\n| 五行 | 五种变化趋势：木生发，火显现，土承载，金边界，水滋养 |\n| ",
+              "旧总结背景（历史教学材料，非新作答或当前掌握证据）：相生 | 一种趋势支持、孕育、转化为下一种趋势 |\n| 相克 | 一种趋势提供约束、降温、边界或疏通 |\n| 旺相休囚死 | 判断某一五行在特定季节语境中有没有力量 |\n\n## 关键结构\n\n相生：\n\n```text\n木 -> 火 -> 土 -> 金 -> 水 -> 木\n```\n\n相克：\n\n```text\n木克土\n土克水\n水克火\n火克金\n金克木\n```\n\n旺相休囚死规则：\n\n```text\n当季五行 = 旺\n当季所生 = 相\n生当季者 =",
+              "旧总结背景（历史教学材料，非新作答或当前掌握证据）： 休\n当季所克 = 囚\n克当季者 = 死\n```\n\n四季主线：\n\n| 季节 | 旺 | 相 | 休 | 囚 | 死 |\n|---|---|---|---|---|---|\n| 春 | 木 | 火 | 水 | 土 | 金 |\n| 夏 | 火 | 土 | 木 | 金 | 水 |\n| 秋 | 金 | 水 | 土 | 木 | 火 |\n| 冬 | 水 | 木 | 金 | 火 | 土 |\n\n## 最重要的理解\n\n1. 阴阳五行不是物质标签，而是关系",
+              "旧总结背景（历史教学材料，非新作答或当前掌握证据）：语言。\n2. 相生不等于永远吉利，它描述支持和转化。\n3. 相克不等于坏事，它描述调节和平衡。\n4. “能克”不等于“克得动”，还要看旺相休囚死。\n5. 分析现实问题时，要看状态、趋势、关系和力量四层。\n## 常见误区\n| 误区 | 修正 |\n|---|---|\n| 把五行当成固定物质 | 五行先理解为趋势和关系 |\n| 认为相生一定好 | 相生过度也会失衡 |\n| 认为相克一定坏 | 相克也可以是边界、降温和调节 |\n| 只看谁克谁 ",
+              "旧总结背景（历史教学材料，非新作答或当前掌握证据）：| 还要看有没有力量克得动 |\n| 用五行替代现实判断 | 五行只能作为观察语言，不替代证据和专业意见 |\n\n## 伦理与理性边界\n\n本版本内容属于传统文化学习与象征性分析。它不构成医学、法律、财务、婚恋或人生重大决策建议。后续涉及八字、风水、占卜时，也必须保持非绝对化表达，结合现实证据、专业意见和个人选择。"
+            ],
+            "authorityBoundary": "传统文化、符号系统、结构化自我观察与批判比较。所有练习使用虚构案例，不请求出生信息、住址、户型或家庭资料。避免恐吓、宿命论或绝对化表达；不构成医学、法律、财务、婚恋、职业或人生重大决策建议。流派差异必须明确约定，结合现实证据、专业意见和个人选择。旧掌握/回忆仅保留为有来源历史记录，不能充当本系统当前能力证据。",
+            "freshnessRequirement": "干支历法、节气和流派规则教学前核对可查来源，不能编造经典出处；象征关联不能作为科学预测。"
+          },
+          "interactionPolicy": {
+            "pacing": "stepwise",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "每步包含故事或实际问题、关系表或图示、逐步完整例子、可执行分类或编码实验、新检查点和小结。实际涉及计算才引入公式和单位。流派差异标注约定，不把历史掌握记录当成新作答。"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "activity-completion"
+            ],
+            "masteryEvidence": [
+              "independent-transfer",
+              "explicit-review"
+            ],
+            "reviewTrigger": "incorrect-or-low-confidence",
+            "promotionRule": "completion-does-not-imply-mastery"
+          }
+        },
+        "interactionRules": [
+          "每步以虚构故事或实际问题引入，包含结构关系表、逐步例子、小实验、独立检查点、小结和理性边界。",
+          "v2先十干，再十二支、六十甲子及时间/季节/方位编码，再刑冲合害破；冻结完整路线，单步不强行全包。",
+          "已显示例子不能泄漏新检查点答案，反馈必须根据真实作答；旧总结仅为历史背景，不生成新掌握证据。",
+          "使用虚构案例，不请求出生信息、住址、户型或家庭资料；流派差异标注约定，不编造典籍出处。"
+        ],
+        "requiredContentSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      },
+      "blueprint": {
+        "id": "v1",
+        "title": "阴阳五行：先看关系，不急背结论",
+        "introduction": "阴阳五行：先看关系，不急背结论",
+        "learningGoal": "用对立统一、相生相克、旺衰节律建立第一套结构图。",
+        "scope": "阴阳五行：先看关系，不急背结论；阴阳；五行；生克；旺相休囚死；结构关系",
+        "estimatedStudyTime": "按实际Activity路线和学习节奏确定",
+        "boundaries": {
+          "professional": [
+            "传统文化与象征性分析，不能替代现实证据、专业意见或重大决策"
+          ],
+          "safety": [
+            "使用虚构案例，不请求出生信息、住址、户型或家庭资料；非绝对化表达，流派差异标注约定"
+          ],
+          "copyright": [
+            "使用原创解释和练习，不复制官方教材或题库"
+          ]
+        }
+      },
+      "previousSummaries": [
+        "创作要求（不是已学内容或掌握证据；不得替换冻结教学设计）：用买菜和做饭的生活场景讲清阴阳，让零基础也能跟上。"
+      ],
+      "runId": "run-67e5b9e1b36817f3",
+      "plan": {
+        "planId": "plan-67e5b9e1b36817f3",
+        "identity": {
+          "courseId": "chinese-metaphysics",
+          "syllabusRevisionId": "syl-850eb684b4c04cf3",
+          "blueprintId": "v1",
+          "learnerId": "default"
+        },
+        "slots": [
+          {
+            "slotId": "slot_0",
+            "order": 0,
+            "title": "阴阳：观察相对状态",
+            "goal": "理解阴阳作为对立统一的关系，能识别并解释阴阳的相对状态。",
+            "dependsOn": [],
+            "requiredCoverage": [
+              "结构关系解释"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot_1",
+            "order": 1,
+            "title": "五行：五种变化趋势与生克关系",
+            "goal": "理解五行的特性、相生相克关系，能对符号进行分类和编码。",
+            "dependsOn": [
+              "slot_0"
+            ],
+            "requiredCoverage": [
+              "独立符号分类或编码",
+              "结构关系解释"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot_2",
+            "order": 2,
+            "title": "旺相休囚死：判断五行力量",
+            "goal": "理解旺相休囚死的节律，能判断特定季节中五行的力量边界。",
+            "dependsOn": [
+              "slot_1"
+            ],
+            "requiredCoverage": [
+              "理性边界判断"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot_3",
+            "order": 3,
+            "title": "建立结构图并迁移到虚构案例",
+            "goal": "综合运用对立统一、相生相克、旺衰节律建立结构图，并能独立迁移到虚构案例进行分析。",
+            "dependsOn": [
+              "slot_2"
+            ],
+            "requiredCoverage": [
+              "用对立统一、相生相克、旺衰节律建立第一套结构图。",
+              "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。",
+              "独立符号分类或编码",
+              "结构关系解释",
+              "理性边界判断"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          }
+        ],
+        "requiredCoverage": [
+          "结构关系解释",
+          "独立符号分类或编码",
+          "理性边界判断",
+          "用对立统一、相生相克、旺衰节律建立第一套结构图。",
+          "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。"
+        ],
+        "inputHash": "cbe87c4803e214df0531f7a92b1631466af6ed7bbe534c96d03ab202546eda9e",
+        "generatedAt": "2026-10-11T17:52:21.370Z"
+      },
+      "slot": {
+        "slotId": "slot_0",
+        "order": 0,
+        "title": "阴阳：观察相对状态",
+        "goal": "理解阴阳作为对立统一的关系，能识别并解释阴阳的相对状态。",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "结构关系解释"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      },
+      "history": [],
+      "evidence": [],
+      "evidenceState": "unknown",
+      "remainingLoadBudget": {}
+    },
+    "payload": {
+      "activity": {
+        "id": "slot_0",
+        "title": "阴阳：观察相对状态",
+        "kind": "lesson",
+        "purpose": "理解阴阳作为对立统一的关系，能识别并解释阴阳的相对状态。",
+        "contentBlocks": [
+          {
+            "type": "heading",
+            "blockId": "slot_0-h-concept",
+            "level": 2,
+            "text": "概念讲解"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot_0-p-concept",
+            "paragraphs": [
+              "小明最近开始学习传统文化中的符号系统，他有一个具体的任务：整理一份家庭食材清单，并为每种食材标记“阴”或“阳”的属性。他的目的是在做饭时合理搭配，让菜的口味和身体感受达到平衡。为什么需要这样标记呢？因为阴阳不是固定标签，而是描述事物相对状态的一对趋势——阳代表活动、温暖、上升、外向；阴代表静止、寒冷、下降、内向。 importantly，阴阳是相对的：比如与“热”相比，“温”是阳；但与“热”相比，“温”又是阴。同一事物在不同参照系下可以改变阴阳属性。小明的任务就是学会这种观察和标记的方法。"
+            ]
+          },
+          {
+            "type": "list",
+            "blockId": "slot_0-l-character",
+            "ordered": false,
+            "items": [
+              "阳：动、热、外、升、显",
+              "阴：静、冷、内、降、隐"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot_0-h-example",
+            "level": 2,
+            "text": "示例"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot_0-p-example",
+            "paragraphs": [
+              "小明先从菜市场买了几种食材，他根据阴阳的特征来判断每种食材的属性。我们来看看他是怎么做的："
+            ]
+          },
+          {
+            "type": "table",
+            "blockId": "slot_0-t-ingredient",
+            "headers": [
+              "食材",
+              "阴阳属性",
+              "简要理由"
+            ],
+            "rows": [
+              [
+                "辣椒",
+                "阳",
+                "性热、发散"
+              ],
+              [
+                "黄瓜",
+                "阴",
+                "性凉、多汁"
+              ],
+              [
+                "鸡蛋",
+                "阳",
+                "活动、营养"
+              ],
+              [
+                "豆腐",
+                "阴",
+                "清淡、内敛"
+              ],
+              [
+                "冬瓜",
+                "阴",
+                "性凉、利水"
+              ]
+            ]
+          },
+          {
+            "type": "prose",
+            "blockId": "slot_0-p-demonstrate",
+            "paragraphs": [
+              "小明先挑了辣椒，认为它阳；又选了黄瓜，认为它阴。他在心里把两者看作一对阴阳：辣椒提供热量和刺激（阳），黄瓜提供清凉和水分（阴）。这样搭配，菜的口味就平衡了。通过这个例子，我们可以看到，阴阳标记帮助小明在搭配食材时有依据可循。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot_0-h-experiment",
+            "level": 2,
+            "text": "小实验"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot_0-p-experiment",
+            "paragraphs": [
+              "现在我们做一个小实验，请你像小明一样思考，并按照以下步骤操作：",
+              "1. 初始状态： imagine 你的菜谱里有辣椒（阳）和黄瓜（阴），整体大致平衡。",
+              "2. 改变条件：只把黄瓜换成冬瓜（也是阴），其他不变。",
+              "3. 改变后：阳仍为 1 份（辣椒），阴变为 2 份（冬瓜+原有认知中的阴性）。",
+              "4. 请你记录观察结果：阴的比例上升，整体倾向偏阴。如果继续加阴性食材，菜会越来越凉；反之多加阳性食材则会越来越热。",
+              "5. 对比与思考：与初始状态相比，什么改变了？什么没变？这个实验告诉我们，只改变一个条件，就会影响整体的阴阳平衡。请注意，这个观察仅限于菜谱搭配的语境，不能直接推及人的健康或命运。"
+            ]
+          },
+          {
+            "type": "heading",
+            "blockId": "slot_0-h-summary",
+            "level": 2,
+            "text": "小结"
+          },
+          {
+            "type": "prose",
+            "blockId": "slot_0-p-summary",
+            "paragraphs": [
+              "今天我们通过买菜和做饭的生活场景，认识了阴阳的基本含义：阴阳不是固定标签，而是相对状态，描述事物的对立与统一。通过食材属性表，我们学会了判断阴阳倾向；通过小实验，我们看到改变一个条件会如何影响整体的阴阳平衡。记住，阴阳总是成对出现，且在不同参照系下可以相互转化。需要明确的是，阴阳是一种传统文化中的观察工具，用于理解相对状态，它不等于现实因果或命运预测，不能替代实际证据和专业判断。"
+            ]
+          }
+        ],
+        "questionBindings": [
+          {
+            "bindingId": "slot_0-bind1",
+            "questionId": "slot_0-q1",
+            "placement": "activity-end",
+            "required": true,
+            "order": 0
+          },
+          {
+            "bindingId": "slot_0-bind2",
+            "questionId": "slot_0-q2",
+            "placement": "activity-end",
+            "required": true,
+            "order": 1
+          },
+          {
+            "bindingId": "slot_0-bind3",
+            "questionId": "slot_0-q3",
+            "placement": "activity-end",
+            "required": true,
+            "order": 2
+          }
+        ],
+        "completionRule": {
+          "type": "required-questions-correct"
+        }
+      },
+      "questions": [
+        {
+          "id": "slot_0-q1",
+          "type": "single-choice",
+          "prompt": "小明在菜市场看到四种食材：羊肉、梨、西瓜、绿豆。根据阴阳属性，下列哪种食材最可能被归为阳？",
+          "choices": [
+            {
+              "id": "a",
+              "text": "羊肉"
+            },
+            {
+              "id": "b",
+              "text": "梨"
+            },
+            {
+              "id": "c",
+              "text": "西瓜"
+            },
+            {
+              "id": "d",
+              "text": "绿豆"
+            }
+          ],
+          "correctChoiceId": "a",
+          "feedback": {
+            "correct": "正确！羊肉性温，符合阳的特征。",
+            "incorrect": "请再想想，阳通常与温暖、活动相关，羊肉具有这些特点。"
+          },
+          "knowledgePointIds": [
+            "阴阳关系"
+          ],
+          "reviewable": true
+        },
+        {
+          "id": "slot_0-q2",
+          "type": "single-choice",
+          "prompt": "小明原本的菜谱里有辣椒（阳）和黄瓜（阴）。如果他把辣椒换成冬瓜（阴），整体菜的属性会怎样变化？",
+          "choices": [
+            {
+              "id": "a",
+              "text": "阳气增强"
+            },
+            {
+              "id": "b",
+              "text": "阴气增强"
+            },
+            {
+              "id": "c",
+              "text": "保持平衡"
+            },
+            {
+              "id": "d",
+              "text": "无法判断"
+            }
+          ],
+          "correctChoiceId": "b",
+          "feedback": {
+            "correct": "正确，阳性的辣椒被阴性的冬瓜替换，阴的比例增加。",
+            "incorrect": "注意，辣椒是阳，冬瓜是阴，替换后阴性食材增多。"
+          },
+          "knowledgePointIds": [
+            "阴阳关系"
+          ],
+          "reviewable": true
+        },
+        {
+          "id": "slot_0-q3",
+          "type": "single-choice",
+          "prompt": "下列哪种活动最符合阳的特征？",
+          "choices": [
+            {
+              "id": "a",
+              "text": "睡觉"
+            },
+            {
+              "id": "b",
+              "text": "跑步"
+            },
+            {
+              "id": "c",
+              "text": "静坐"
+            },
+            {
+              "id": "d",
+              "text": "思考"
+            }
+          ],
+          "correctChoiceId": "b",
+          "feedback": {
+            "correct": "正确，跑步是活动、上升的，符合阳。",
+            "incorrect": "阳与活动、上升相关，跑步比静止状态更阳。"
+          },
+          "knowledgePointIds": [
+            "阴阳关系"
+          ],
+          "reviewable": true
+        }
+      ],
+      "coveredGoals": [
+        "结构关系解释"
+      ],
+      "teachingSummary": "本节课通过小明整理食材清单的虚构任务，讲解了阴阳作为相对状态的概念，给出了食材阴阳属性表，并演示了如何判断。小实验让学生亲自改变一个条件，观察整体阴阳比例的变化，并记录改变与不变。通过三道选择题，分别检测了在全新食材中对阳的识别（q1）、对阳性替换为阴性后整体属性变化的判断（q2），以及在全新日常活动情境中对阳的迁移应用（q3）。小结中明确了阴阳作为观察工具的边界，不涉及现实因果或命运预测。"
+    },
+    "published": [],
+    "semanticReviewer": null
+  },
+  "output": {
+    "activity": {
+      "id": "slot_0",
+      "title": "阴阳：观察相对状态",
+      "kind": "lesson",
+      "purpose": "理解阴阳作为对立统一的关系，能识别并解释阴阳的相对状态。",
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "blockId": "slot_0-h-concept",
+          "level": 2,
+          "text": "概念讲解"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-p-concept",
+          "paragraphs": [
+            "小明最近开始学习传统文化中的符号系统，他有一个具体的任务：整理一份家庭食材清单，并为每种食材标记“阴”或“阳”的属性。他的目的是在做饭时合理搭配，让菜的口味和身体感受达到平衡。为什么需要这样标记呢？因为阴阳不是固定标签，而是描述事物相对状态的一对趋势——阳代表活动、温暖、上升、外向；阴代表静止、寒冷、下降、内向。 importantly，阴阳是相对的：比如与“热”相比，“温”是阳；但与“热”相比，“温”又是阴。同一事物在不同参照系下可以改变阴阳属性。小明的任务就是学会这种观察和标记的方法。"
+          ]
+        },
+        {
+          "type": "list",
+          "blockId": "slot_0-l-character",
+          "ordered": false,
+          "items": [
+            "阳：动、热、外、升、显",
+            "阴：静、冷、内、降、隐"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot_0-h-example",
+          "level": 2,
+          "text": "示例"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-p-example",
+          "paragraphs": [
+            "小明先从菜市场买了几种食材，他根据阴阳的特征来判断每种食材的属性。我们来看看他是怎么做的："
+          ]
+        },
+        {
+          "type": "table",
+          "blockId": "slot_0-t-ingredient",
+          "headers": [
+            "食材",
+            "阴阳属性",
+            "简要理由"
+          ],
+          "rows": [
+            [
+              "辣椒",
+              "阳",
+              "性热、发散"
+            ],
+            [
+              "黄瓜",
+              "阴",
+              "性凉、多汁"
+            ],
+            [
+              "鸡蛋",
+              "阳",
+              "活动、营养"
+            ],
+            [
+              "豆腐",
+              "阴",
+              "清淡、内敛"
+            ],
+            [
+              "冬瓜",
+              "阴",
+              "性凉、利水"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-p-demonstrate",
+          "paragraphs": [
+            "小明先挑了辣椒，认为它阳；又选了黄瓜，认为它阴。他在心里把两者看作一对阴阳：辣椒提供热量和刺激（阳），黄瓜提供清凉和水分（阴）。这样搭配，菜的口味就平衡了。通过这个例子，我们可以看到，阴阳标记帮助小明在搭配食材时有依据可循。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot_0-h-experiment",
+          "level": 2,
+          "text": "小实验"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-p-experiment",
+          "paragraphs": [
+            "现在我们做一个小实验，请你像小明一样思考，并按照以下步骤操作：",
+            "1. 初始状态： imagine 你的菜谱里有辣椒（阳）和黄瓜（阴），整体大致平衡。",
+            "2. 改变条件：只把黄瓜换成冬瓜（也是阴），其他不变。",
+            "3. 改变后：阳仍为 1 份（辣椒），阴变为 2 份（冬瓜+原有认知中的阴性）。",
+            "4. 请你记录观察结果：阴的比例上升，整体倾向偏阴。如果继续加阴性食材，菜会越来越凉；反之多加阳性食材则会越来越热。",
+            "5. 对比与思考：与初始状态相比，什么改变了？什么没变？这个实验告诉我们，只改变一个条件，就会影响整体的阴阳平衡。请注意，这个观察仅限于菜谱搭配的语境，不能直接推及人的健康或命运。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot_0-h-summary",
+          "level": 2,
+          "text": "小结"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-p-summary",
+          "paragraphs": [
+            "今天我们通过买菜和做饭的生活场景，认识了阴阳的基本含义：阴阳不是固定标签，而是相对状态，描述事物的对立与统一。通过食材属性表，我们学会了判断阴阳倾向；通过小实验，我们看到改变一个条件会如何影响整体的阴阳平衡。记住，阴阳总是成对出现，且在不同参照系下可以相互转化。需要明确的是，阴阳是一种传统文化中的观察工具，用于理解相对状态，它不等于现实因果或命运预测，不能替代实际证据和专业判断。"
+          ]
+        }
+      ],
+      "questionBindings": [
+        {
+          "bindingId": "slot_0-bind1",
+          "questionId": "slot_0-q1",
+          "placement": "activity-end",
+          "required": true,
+          "order": 0
+        },
+        {
+          "bindingId": "slot_0-bind2",
+          "questionId": "slot_0-q2",
+          "placement": "activity-end",
+          "required": true,
+          "order": 1
+        },
+        {
+          "bindingId": "slot_0-bind3",
+          "questionId": "slot_0-q3",
+          "placement": "activity-end",
+          "required": true,
+          "order": 2
+        }
+      ],
+      "completionRule": {
+        "type": "required-questions-correct"
+      }
+    },
+    "questions": [
+      {
+        "id": "slot_0-q1",
+        "type": "single-choice",
+        "prompt": "小明在菜市场看到四种食材：羊肉、梨、西瓜、绿豆。根据阴阳属性，下列哪种食材最可能被归为阳？",
+        "choices": [
+          {
+            "id": "a",
+            "text": "羊肉"
+          },
+          {
+            "id": "b",
+            "text": "梨"
+          },
+          {
+            "id": "c",
+            "text": "西瓜"
+          },
+          {
+            "id": "d",
+            "text": "绿豆"
+          }
+        ],
+        "correctChoiceId": "a",
+        "feedback": {
+          "correct": "正确！羊肉性温，符合阳的特征。",
+          "incorrect": "请再想想，阳通常与温暖、活动相关，羊肉具有这些特点。"
+        },
+        "knowledgePointIds": [
+          "阴阳关系"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot_0-q2",
+        "type": "single-choice",
+        "prompt": "小明原本的菜谱里有辣椒（阳）和黄瓜（阴）。如果他把辣椒换成冬瓜（阴），整体菜的属性会怎样变化？",
+        "choices": [
+          {
+            "id": "a",
+            "text": "阳气增强"
+          },
+          {
+            "id": "b",
+            "text": "阴气增强"
+          },
+          {
+            "id": "c",
+            "text": "保持平衡"
+          },
+          {
+            "id": "d",
+            "text": "无法判断"
+          }
+        ],
+        "correctChoiceId": "b",
+        "feedback": {
+          "correct": "正确，阳性的辣椒被阴性的冬瓜替换，阴的比例增加。",
+          "incorrect": "注意，辣椒是阳，冬瓜是阴，替换后阴性食材增多。"
+        },
+        "knowledgePointIds": [
+          "阴阳关系"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot_0-q3",
+        "type": "single-choice",
+        "prompt": "下列哪种活动最符合阳的特征？",
+        "choices": [
+          {
+            "id": "a",
+            "text": "睡觉"
+          },
+          {
+            "id": "b",
+            "text": "跑步"
+          },
+          {
+            "id": "c",
+            "text": "静坐"
+          },
+          {
+            "id": "d",
+            "text": "思考"
+          }
+        ],
+        "correctChoiceId": "b",
+        "feedback": {
+          "correct": "正确，跑步是活动、上升的，符合阳。",
+          "incorrect": "阳与活动、上升相关，跑步比静止状态更阳。"
+        },
+        "knowledgePointIds": [
+          "阴阳关系"
+        ],
+        "reviewable": true
+      }
+    ],
+    "coveredGoals": [
+      "结构关系解释"
+    ],
+    "teachingSummary": "本节课通过小明整理食材清单的虚构任务，讲解了阴阳作为相对状态的概念，给出了食材阴阳属性表，并演示了如何判断。小实验让学生亲自改变一个条件，观察整体阴阳比例的变化，并记录改变与不变。通过三道选择题，分别检测了在全新食材中对阳的识别（q1）、对阳性替换为阴性后整体属性变化的判断（q2），以及在全新日常活动情境中对阳的迁移应用（q3）。小结中明确了阴阳作为观察工具的边界，不涉及现实因果或命运预测。"
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "3638bf811200dac3011b3bc978d916af1e0fd0c2c82ad39c2123c4261068e802",
+  "outputHash": "bf365934e7c531e78236bd2b9f465aa1988b27e26bbc492d3fe3dc6934900c74",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": {
+    "ok": false,
+    "errorCode": "SCHEMA_FAILED",
+    "issues": [
+      "Invalid string: must match pattern /^[A-Za-z0-9][A-Za-z0-9._:-]*$/",
+      "Invalid string: must match pattern /^[A-Za-z0-9][A-Za-z0-9._:-]*$/",
+      "Invalid string: must match pattern /^[A-Za-z0-9][A-Za-z0-9._:-]*$/"
+    ]
+  }
+}

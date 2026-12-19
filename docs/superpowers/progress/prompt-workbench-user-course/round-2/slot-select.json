@@ -1,0 +1,224 @@
+{
+  "flowId": "flow-6d5c4be1-0739-4fff-ba69-40ce3de1c064",
+  "stepId": "flow-6d5c4be1-0739-4fff-ba69-40ce3de1c064-step-012",
+  "record": {
+    "stepId": "flow-6d5c4be1-0739-4fff-ba69-40ce3de1c064-step-012",
+    "templateStepId": "slot-select",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "slot-select",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-10T23:28:58.069Z",
+    "finishedAt": "2026-10-10T23:28:58.076Z",
+    "durationMilliseconds": 7,
+    "callStarted": null,
+    "inputHash": "e81b9a84ef50096fb7df287a8d0abec84d32350b5287b0cc647c37385bac8200",
+    "outputHash": "023057818d124e819ab698568ab6e936100c155dd9bbd541feb499dd6c382411",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "plan": {
+      "planId": "plan-19d6a7790e6db4de",
+      "identity": {
+        "courseId": "flow-trial",
+        "syllabusRevisionId": "syl-flowtrial",
+        "blueprintId": "v1",
+        "learnerId": "default"
+      },
+      "slots": [
+        {
+          "slotId": "slot-0",
+          "order": 0,
+          "title": "工作汇报的定义与基本结构",
+          "goal": "建立对工作汇报的基本认识，理解其核心结构和要素，能列出汇报的基本组成部分",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "建立对工作汇报的基本认识，理解其结构和要素",
+            "能列出汇报的基本组成部分"
+          ],
+          "requiredSections": [
+            "问题引入",
+            "当前规则讲解"
+          ]
+        },
+        {
+          "slotId": "slot-1",
+          "order": 1,
+          "title": "汇报的常见类型与识别",
+          "goal": "理解并掌握常见的汇报类型，能够识别不同类型的汇报",
+          "dependsOn": [
+            "slot-0"
+          ],
+          "requiredCoverage": [
+            "能识别不同类型的汇报"
+          ],
+          "requiredSections": [
+            "示范",
+            "独立练习"
+          ]
+        },
+        {
+          "slotId": "slot-2",
+          "order": 2,
+          "title": "汇报基础综合总结与评估",
+          "goal": "整合所学内容，总结汇报的基本组成部分和常见类型，达成整体学习目标",
+          "dependsOn": [
+            "slot-1"
+          ],
+          "requiredCoverage": [
+            "能列出汇报的基本组成部分",
+            "能识别不同类型的汇报",
+            "能列出汇报的基本组成部分，能识别不同类型的汇报",
+            "建立对工作汇报的基本认识，理解其结构和要素"
+          ],
+          "requiredSections": [
+            "小结",
+            "独立练习"
+          ]
+        }
+      ],
+      "requiredCoverage": [
+        "建立对工作汇报的基本认识，理解其结构和要素",
+        "能列出汇报的基本组成部分",
+        "能识别不同类型的汇报",
+        "能列出汇报的基本组成部分，能识别不同类型的汇报"
+      ],
+      "inputHash": "581de5777983d025c044ac1c97c1486ee0d3cb38d7aa848b9af1cccb7b4dfda1",
+      "generatedAt": "2026-10-10T23:28:58.042Z"
+    }
+  },
+  "output": {
+    "templateStepId": "slot-select",
+    "status": "computed",
+    "input": {
+      "plan": {
+        "planId": "plan-19d6a7790e6db4de",
+        "identity": {
+          "courseId": "flow-trial",
+          "syllabusRevisionId": "syl-flowtrial",
+          "blueprintId": "v1",
+          "learnerId": "default"
+        },
+        "slots": [
+          {
+            "slotId": "slot-0",
+            "order": 0,
+            "title": "工作汇报的定义与基本结构",
+            "goal": "建立对工作汇报的基本认识，理解其核心结构和要素，能列出汇报的基本组成部分",
+            "dependsOn": [],
+            "requiredCoverage": [
+              "建立对工作汇报的基本认识，理解其结构和要素",
+              "能列出汇报的基本组成部分"
+            ],
+            "requiredSections": [
+              "问题引入",
+              "当前规则讲解"
+            ]
+          },
+          {
+            "slotId": "slot-1",
+            "order": 1,
+            "title": "汇报的常见类型与识别",
+            "goal": "理解并掌握常见的汇报类型，能够识别不同类型的汇报",
+            "dependsOn": [
+              "slot-0"
+            ],
+            "requiredCoverage": [
+              "能识别不同类型的汇报"
+            ],
+            "requiredSections": [
+              "示范",
+              "独立练习"
+            ]
+          },
+          {
+            "slotId": "slot-2",
+            "order": 2,
+            "title": "汇报基础综合总结与评估",
+            "goal": "整合所学内容，总结汇报的基本组成部分和常见类型，达成整体学习目标",
+            "dependsOn": [
+              "slot-1"
+            ],
+            "requiredCoverage": [
+              "能列出汇报的基本组成部分",
+              "能识别不同类型的汇报",
+              "能列出汇报的基本组成部分，能识别不同类型的汇报",
+              "建立对工作汇报的基本认识，理解其结构和要素"
+            ],
+            "requiredSections": [
+              "小结",
+              "独立练习"
+            ]
+          }
+        ],
+        "requiredCoverage": [
+          "建立对工作汇报的基本认识，理解其结构和要素",
+          "能列出汇报的基本组成部分",
+          "能识别不同类型的汇报",
+          "能列出汇报的基本组成部分，能识别不同类型的汇报"
+        ],
+        "inputHash": "581de5777983d025c044ac1c97c1486ee0d3cb38d7aa848b9af1cccb7b4dfda1",
+        "generatedAt": "2026-10-10T23:28:58.042Z"
+      }
+    },
+    "output": {
+      "selected": {
+        "slotId": "slot-0",
+        "order": 0,
+        "title": "工作汇报的定义与基本结构",
+        "goal": "建立对工作汇报的基本认识，理解其核心结构和要素，能列出汇报的基本组成部分",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "建立对工作汇报的基本认识，理解其结构和要素",
+          "能列出汇报的基本组成部分"
+        ],
+        "requiredSections": [
+          "问题引入",
+          "当前规则讲解"
+        ]
+      },
+      "index": 0,
+      "total": 3
+    },
+    "inputHash": "e81b9a84ef50096fb7df287a8d0abec84d32350b5287b0cc647c37385bac8200",
+    "outputHash": "fd8c37d47a62abbf1a037da73af9d133a1f032c871a7bcfe9277d9c9c686e0ce",
+    "changes": [
+      {
+        "target": "selected",
+        "source": "flow.plan",
+        "pointer": "/0",
+        "value": {
+          "slotId": "slot-0",
+          "order": 0,
+          "title": "工作汇报的定义与基本结构",
+          "goal": "建立对工作汇报的基本认识，理解其核心结构和要素，能列出汇报的基本组成部分",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "建立对工作汇报的基本认识，理解其结构和要素",
+            "能列出汇报的基本组成部分"
+          ],
+          "requiredSections": [
+            "问题引入",
+            "当前规则讲解"
+          ]
+        },
+        "valueHash": "3f443537ac3a85c3c9b4ffffaf15acfe96bf0306e76cbcddb418aa0ed39648a8"
+      }
+    ],
+    "requiredSources": [],
+    "warnings": []
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "e81b9a84ef50096fb7df287a8d0abec84d32350b5287b0cc647c37385bac8200",
+  "outputHash": "023057818d124e819ab698568ab6e936100c155dd9bbd541feb499dd6c382411",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

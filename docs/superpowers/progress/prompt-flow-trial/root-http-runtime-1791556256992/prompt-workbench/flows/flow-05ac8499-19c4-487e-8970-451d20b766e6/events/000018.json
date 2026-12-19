@@ -1,0 +1,10 @@
+{
+  "eventId": "08b4d8f2-697d-40fb-9e56-710bdea4da49",
+  "seq": 18,
+  "edgeId": "plan-context-transfer->ai:activity-plan",
+  "fromStepId": "flow-05ac8499-19c4-487e-8970-451d20b766e6-step-008",
+  "toStepId": "flow-05ac8499-19c4-487e-8970-451d20b766e6-step-009",
+  "status": "completed",
+  "at": "2026-10-09T14:30:57.553Z",
+  "reason": null
+}

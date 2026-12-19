@@ -1,0 +1,31 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+const path = 'C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/src/modules/adaptive/ai-adaptive-generator.ts';
+let source = readFileSync(path, 'utf8');
+function replace(before, after) {
+  if (!source.includes(before)) throw new Error('Missing replacement: ' + before.slice(0, 60));
+  source = source.replace(before, after);
+}
+replace('Build a complete teaching segment appropriate to its goal: start with a concrete decision or situation and its intuitive meaning, then the rule/formula, a parameter table with symbol, meaning, value and unit, a self-contained worked example with every intermediate substitution and its economic/practical interpretation, then independent transfer checks and a compact summary.', 'Build a complete teaching segment appropriate to its goal. Only when the current goal or actual evidence involves arithmetic, apply the following numerical requirements to those relevant portions: start with a concrete decision or situation and its intuitive meaning, then the rule/formula, a parameter table with symbol, meaning, value and unit where applicable, a self-contained worked example with every intermediate substitution and its economic/practical interpretation appropriate to the actual domain, then independent transfer checks and a compact summary. For conceptual or symbolic goals, start with a concrete story and question, explain relationships and rules in a relationship/structure table, give a complete stepwise classification or encoding example, then an executable small experiment changing a symbol, order or scenario with observable consequences, independent transfer checks in a new unsolved scenario, and a compact summary. Do not invent financial formulas, units or personal predictions to fill the format. Domain-specific numerical checks apply only to the expressions and processes actually involved, not to unrelated goals.');
+replace('Numerical processes need a stepwise table', 'When actual numerical processes are involved, they need a stepwise table');
+replace('In transfer checks use different numeric inputs from the fully solved examples;', 'In numerical transfer checks use different numeric inputs from the fully solved examples; conceptual checks use different unsolved symbols, combinations or scenarios;');
+replace('Correct feedback explains the computation and meaning;', 'Correct feedback explains the computation and meaning for numerical questions, or the classification, relationship and reasoning for conceptual questions;');
+replace('quote the actual answer or selected choice text and show a correct contrasting calculation before bridging to the new goal.', 'quote the actual answer or selected choice text and show a correct contrasting calculation only for an actual numerical error; for conceptual errors contrast the relevant rules and relationships before bridging to the new goal.');
+replace('按以下优先顺序实际核对：', '教学结构按冻结当前目标及实际证据确定：数值目标或实际数值证据才对相关部分要求公式、参数单位、数值代入和计算对照；各数值规则仅核对实际涉及的表达式与过程，金融计息规则不扩展到无关目标。概念或符号目标采用具体故事问题、关系/结构表、逐步完整分类或编码例子、改变符号、顺序或情境且有可观察结果的可执行小实验、独立迁移检测与小结，不为凑格式添加金融公式、单位或个人预测。\n按以下优先顺序实际核对：');
+replace('3. 逐个独立复算', '3. 仅对实际出现的数值或算式逐个独立复算');
+replace('核实正文实际展开对应能力和内容：情境和直觉、规则/公式、参数含义值单位、逐步代入及解释、该范围需要的过程和公平对照、实际参数变化实验、迁移检测及小结。不得用迁移题替代实验，实验须有变化参数及可观察计算结果。', '核实正文实际展开对应能力和内容：数值目标须有情境和直觉、规则/公式、适用的参数含义值单位、逐步代入及解释、该范围需要的过程和公平对照、实际参数变化实验、迁移检测及小结；概念或符号目标须有故事问题、关系/结构表、逐步完整分类或编码例子、实际符号/顺序/情境变化实验、独立迁移检测及小结。不得用迁移题替代实验；数值实验须有变化参数及可观察计算结果，概念实验须明确改变的符号、顺序或情境，逐步执行并解释可观察的分类、编码或关系变化。');
+replace('5. 检查题与已解示例/实验使用不同参数组合；', '5. 数值检查题与已解示例/实验使用不同参数组合；概念或符号检查题使用未解答的新符号组合、分类/编码对象或情境，独立检测目标能力，不能强制改为数值题；');
+replace('正确反馈解释计算与含义，错误反馈', '正确反馈按题目解释计算与含义或分类、编码与关系推理，错误反馈');
+replace('用对应正确计算/对照修复，再完整教授当前新目标。', '仅实际数值错误要求正确计算对照；概念错误用规则与关系对照修复，再完整教授当前新目标。');
+replace('teachingSummary只总结真正教过的参数、数值过程、概念与误区。', 'teachingSummary只总结真正教过的内容：数值部分保留参数与数值过程，概念部分保留分类、编码步骤、关系和实验观察；均保留术语与实际误区。');
+replace('      rules: [', '      rules: [\n        "仅当当前目标或实际证据涉及数值计算，才对相关部分要求公式、参数单位、数值代入及计算对照；数值规则按实际涉及的表达式与过程适用，金融计息要求不扩展到无关目标。概念或符号目标按具体故事问题、关系/结构表、逐步完整分类或编码例子、改变符号、顺序或情境且有可观察结果的可执行小实验、独立迁移检测与小结展开；不为凑格式添加金融公式、单位或个人预测。",');
+replace('"先具体情境和直觉并简短列明必要假设，再公式', '"涉及数值计算的部分，先具体情境和直觉并简短列明必要假设，再公式');
+replace('参数表明确符号、含义、本例值和单位；必须明确百分比转小数', '实际数值参数表明确符号、含义、本例值和适用单位；涉及百分比时必须明确百分比转小数');
+replace('，以及N为多少个计息期间，利率和期间口径一致。', '；涉及计息时明确N为多少个计息期间，利率和期间口径一致。');
+replace('"有正反向换算时', '"以下数值核验仅对实际涉及的表达式与过程适用：有正反向换算时');
+replace('"契约范围包含参数变化实验时', '"数值目标的契约范围包含参数变化实验时');
+replace('实验仍不可提前解答检查点同组参数。', '实验仍不可提前解答检查点同组参数。概念或符号目标的小实验改变符号、顺序或情境，展示可执行的分类/编码步骤和关系观察，对照原例解释改变与不变之处；不得以迁移题替代实验，也不能解答检查点同一情境。');
+replace('"检查点不得使用已完整解答示例的同一组数值；', '"数值检查点不得使用已完整解答示例的同一组数值；');
+replace('计算能力与原因理解需要分别检测。', '计算能力与原因理解需要分别检测。概念或符号检查点另选未解答的符号组合、分类/编码对象或情境，独立检测所要求的操作能力与原因理解，不强制使用数值。');
+replace('"有先错后对证据：准确引用实际选项或作答，用正确对比修复再推进新目标；', '"有先错后对证据：准确引用实际选项或作答，用正确对比修复再推进新目标；仅实际数值错误要求正确计算对照，概念错误用规则与关系对照，不凭空增加数值错例；');
+replace('"teachingSummary保留实际教过的参数、关键数值过程、术语和误区，', '"teachingSummary保留实际教过的内容：数值部分保留参数、关键数值过程，概念部分保留分类/编码步骤、关系与实验观察；均保留术语和实际误区，');
+writeFileSync(path, source);

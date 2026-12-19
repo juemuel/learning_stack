@@ -1,0 +1,8 @@
+{
+  "bundleHash": "b6d27a21da7133533aa9dad0ee233834fc541f02bd1a8d6305be21d22bc5b894",
+  "changedPart": "activity-plan.system.guidance",
+  "actualDifference": "AI omitted final Chinese full stop in blueprint coverage key",
+  "canonicalGoal": "能够解释期货的定义和功能，识别期货市场的基本参与者。",
+  "priorFlow": "flow-e53a678b-ed3c-4917-b32a-e8dc25354dde",
+  "inputSource": "actual upstream plan context; no synthesized plan"
+}

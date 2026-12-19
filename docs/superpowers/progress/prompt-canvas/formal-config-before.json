@@ -1,0 +1,42 @@
+{
+  "activeRevisionId": "a8e58378066564619be3217d7c165c6d22d357e249db4d159b7dff1323bbf0a8",
+  "draftRevisionId": null,
+  "nodeCount": 9,
+  "edges": [
+    {
+      "from": "course-contract",
+      "to": "course-outline",
+      "condition": "用户批准契约后"
+    },
+    {
+      "from": "learning-design",
+      "to": "course-outline",
+      "condition": "旧接口缺批准契约"
+    },
+    {
+      "from": "course-outline",
+      "to": "version-content",
+      "condition": "兼容整版本生成"
+    },
+    {
+      "from": "course-outline",
+      "to": "activity-plan",
+      "condition": "自适应版本"
+    },
+    {
+      "from": "activity-plan",
+      "to": "activity-draft",
+      "condition": "当前冻结槽"
+    },
+    {
+      "from": "activity-draft",
+      "to": "activity-editor",
+      "condition": "始终第二阶段"
+    },
+    {
+      "from": "activity-editor",
+      "to": "activity-assessment",
+      "condition": "传统符号且相关目标"
+    }
+  ]
+}

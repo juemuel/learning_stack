@@ -1,0 +1,184 @@
+{
+  "codeSha": "224b71f71b8047350fc71504671a19d010f7a6ec",
+  "currentRound": {
+    "round": "iteration-8",
+    "calls": 5,
+    "rawFiles": 5,
+    "received": 5,
+    "failed": 0,
+    "normalizationEvents": 0,
+    "phaseCounts": {
+      "plan": 1,
+      "draft": 2,
+      "editor": 2
+    },
+    "requestLedger": [
+      {
+        "n": 1,
+        "phase": "plan",
+        "model": "dots3-note-prev",
+        "hash": "0ec6685166d5bc32188bd83a6ea08ae9272c516afd6f42368e778b3f4eecffde",
+        "milliseconds": 49925,
+        "status": "received",
+        "bytes": 2388,
+        "requestHash": "0ec6685166d5bc32188bd83a6ea08ae9272c516afd6f42368e778b3f4eecffde",
+        "rawHash": "16a452b73b796fe58945b9a3d10a171c48a71584b6745e65a87eef7a5ef868bf",
+        "privateBindings": [],
+        "rawPresent": true
+      },
+      {
+        "n": 2,
+        "phase": "draft",
+        "model": "dots3-note-prev",
+        "hash": "38bbc84bf1d8a55405bf4df8947a44f29bbc7c7599813c4229bdb58f5bfa470e",
+        "milliseconds": 79492,
+        "status": "received",
+        "bytes": 8439,
+        "requestHash": "38bbc84bf1d8a55405bf4df8947a44f29bbc7c7599813c4229bdb58f5bfa470e",
+        "rawHash": "fa362860e85771eef27f85f732ae61e155d26bda11ecb3d565e038274a078085",
+        "privateBindings": [
+          {
+            "path": "C:\\Users\\juemuel\\AppData\\Local\\Temp\\adaptive-real-quality-oFAoJh\\adaptive-diagnostics\\adapt-job-d5703942e6794534\\1.draft.json",
+            "truncated": false,
+            "originalBytes": 8439,
+            "savedBytes": 8439,
+            "jobId": "adapt-job-d5703942e6794534",
+            "attemptNo": 1,
+            "phase": "draft",
+            "inputHash": "89e3a96ced90f210377ce7f7fab1d5d09ea9248ecea0817d3b6e1891f1618abc",
+            "requestHash": "38bbc84bf1d8a55405bf4df8947a44f29bbc7c7599813c4229bdb58f5bfa470e",
+            "rawHash": "fa362860e85771eef27f85f732ae61e155d26bda11ecb3d565e038274a078085",
+            "pipelineVersion": "adaptive-ai-editor-v1"
+          }
+        ],
+        "rawPresent": true
+      },
+      {
+        "n": 3,
+        "phase": "editor",
+        "model": "dots3-note-prev",
+        "hash": "de241f6a1890c50b7043b1fb69df237502f6e95ce1346a298af7505c546d5373",
+        "milliseconds": 129006,
+        "status": "received",
+        "bytes": 8446,
+        "requestHash": "de241f6a1890c50b7043b1fb69df237502f6e95ce1346a298af7505c546d5373",
+        "rawHash": "0ba52e103937534d4d01f3df2bb7c4d3cd210a55b59bb103dd7c3448fb419b59",
+        "privateBindings": [
+          {
+            "path": "C:\\Users\\juemuel\\AppData\\Local\\Temp\\adaptive-real-quality-oFAoJh\\adaptive-diagnostics\\adapt-job-d5703942e6794534\\1.json",
+            "truncated": false,
+            "originalBytes": 8446,
+            "savedBytes": 8446,
+            "jobId": "adapt-job-d5703942e6794534",
+            "attemptNo": 1,
+            "phase": "final",
+            "inputHash": "89e3a96ced90f210377ce7f7fab1d5d09ea9248ecea0817d3b6e1891f1618abc",
+            "requestHash": "de241f6a1890c50b7043b1fb69df237502f6e95ce1346a298af7505c546d5373",
+            "rawHash": "0ba52e103937534d4d01f3df2bb7c4d3cd210a55b59bb103dd7c3448fb419b59",
+            "pipelineVersion": "adaptive-ai-editor-v1"
+          }
+        ],
+        "rawPresent": true
+      },
+      {
+        "n": 4,
+        "phase": "draft",
+        "model": "dots3-note-prev",
+        "hash": "ad5e4209cb7dd596616612cf373a15423c7a96d1eee7f92ed855869ff056f285",
+        "milliseconds": 130445,
+        "status": "received",
+        "bytes": 9626,
+        "requestHash": "ad5e4209cb7dd596616612cf373a15423c7a96d1eee7f92ed855869ff056f285",
+        "rawHash": "ec88ae70dcf0a7fc9988d6c8a34c14dba584bf695949394d7a3b2a1c97179392",
+        "privateBindings": [
+          {
+            "path": "C:\\Users\\juemuel\\AppData\\Local\\Temp\\adaptive-real-quality-oFAoJh\\adaptive-diagnostics\\adapt-job-223ed90e892241b7\\1.draft.json",
+            "truncated": false,
+            "originalBytes": 9626,
+            "savedBytes": 9626,
+            "jobId": "adapt-job-223ed90e892241b7",
+            "attemptNo": 1,
+            "phase": "draft",
+            "inputHash": "2c653023eee0812dc24f53c63a0e0e694db027624d897b84ca95a60327e8dd77",
+            "requestHash": "ad5e4209cb7dd596616612cf373a15423c7a96d1eee7f92ed855869ff056f285",
+            "rawHash": "ec88ae70dcf0a7fc9988d6c8a34c14dba584bf695949394d7a3b2a1c97179392",
+            "pipelineVersion": "adaptive-ai-editor-v1"
+          }
+        ],
+        "rawPresent": true
+      },
+      {
+        "n": 5,
+        "phase": "editor",
+        "model": "dots3-note-prev",
+        "hash": "0aa6f8232362ca5dc42c14f14f37374818c4ecfc7309160e82b0689ab1738e45",
+        "milliseconds": 110600,
+        "status": "received",
+        "bytes": 10322,
+        "requestHash": "0aa6f8232362ca5dc42c14f14f37374818c4ecfc7309160e82b0689ab1738e45",
+        "rawHash": "aba2d06b9a6f6f94d3283622c2c25d86a8b794dc993b0e1447734325cf1d8f8f",
+        "privateBindings": [
+          {
+            "path": "C:\\Users\\juemuel\\AppData\\Local\\Temp\\adaptive-real-quality-oFAoJh\\adaptive-diagnostics\\adapt-job-223ed90e892241b7\\1.json",
+            "truncated": false,
+            "originalBytes": 10322,
+            "savedBytes": 10322,
+            "jobId": "adapt-job-223ed90e892241b7",
+            "attemptNo": 1,
+            "phase": "final",
+            "inputHash": "2c653023eee0812dc24f53c63a0e0e694db027624d897b84ca95a60327e8dd77",
+            "requestHash": "0aa6f8232362ca5dc42c14f14f37374818c4ecfc7309160e82b0689ab1738e45",
+            "rawHash": "aba2d06b9a6f6f94d3283622c2c25d86a8b794dc993b0e1447734325cf1d8f8f",
+            "pipelineVersion": "adaptive-ai-editor-v1"
+          }
+        ],
+        "rawPresent": true
+      }
+    ]
+  },
+  "equalityChecks": [
+    {
+      "snapshot": "wrong-then-correct-step1",
+      "request": 3,
+      "sourcePhase": "editor",
+      "normalizationEvents": 0,
+      "equal": {
+        "activity": true,
+        "questions": true,
+        "coveredGoals": true,
+        "teachingSummary": true
+      },
+      "jobId": "adapt-job-d5703942e6794534",
+      "inputHash": "89e3a96ced90f210377ce7f7fab1d5d09ea9248ecea0817d3b6e1891f1618abc",
+      "runId": "run-b1d931a644dd4d2f",
+      "slotId": "slot-1",
+      "activitySnapshotId": "act-snap-f19688a43aa74339"
+    },
+    {
+      "snapshot": "wrong-then-correct-step2",
+      "request": 5,
+      "sourcePhase": "editor",
+      "normalizationEvents": 0,
+      "equal": {
+        "activity": true,
+        "questions": true,
+        "coveredGoals": true,
+        "teachingSummary": true
+      },
+      "jobId": "adapt-job-223ed90e892241b7",
+      "inputHash": "2c653023eee0812dc24f53c63a0e0e694db027624d897b84ca95a60327e8dd77",
+      "runId": "run-b1d931a644dd4d2f",
+      "slotId": "slot-2",
+      "activitySnapshotId": "act-snap-71143a3e42c64321"
+    }
+  ],
+  "privatePlanMetadataCompatibility": [
+    {
+      "path": "C:\\Users\\juemuel\\AppData\\Local\\Temp\\adaptive-real-quality-oFAoJh\\adaptive-diagnostics\\adapt-job-2e29aa1c79f74319\\1.json",
+      "truncated": false,
+      "originalBytes": 2388,
+      "savedBytes": 2388
+    }
+  ],
+  "normalizations": []
+}

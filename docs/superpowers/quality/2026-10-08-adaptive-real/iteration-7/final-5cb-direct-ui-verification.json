@@ -1,0 +1,30 @@
+{
+  "codeSha": "5cbca22b2540500dacf08d8bbdeddb8d2eab745f",
+  "url": "http://127.0.0.1:4443/learn/courses/c861919d9a76e1a31/versions/v2",
+  "sourceRound": "iteration-7",
+  "additionalAiCalls": 0,
+  "desktop": {
+    "clientWidth": 1215,
+    "scrollWidth": 1215
+  },
+  "mobile": {
+    "requestedWidth": 390,
+    "clientWidth": 390,
+    "scrollWidth": 390
+  },
+  "history": {
+    "expanded": true,
+    "math": 4,
+    "fraction": 1,
+    "pvReversePresent": true
+  },
+  "interaction": {
+    "numericPreviouslySubmittedCorrect": true,
+    "causeRadioSelected": true,
+    "submitEnabled": true,
+    "causeNotSubmitted": true
+  },
+  "consoleErrorsOrWarnings": [],
+  "screenshotsActuallyViewed": true,
+  "verifiedAt": "2026-10-08T15:06:30.332Z"
+}

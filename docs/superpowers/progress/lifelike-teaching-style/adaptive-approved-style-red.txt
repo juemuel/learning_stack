@@ -1,0 +1,27 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/adaptive/adaptive-assessment-review.test.ts (33 tests | 2 failed) 1457ms
+   × actual gateway stages carry approachable language without weakening frozen constraints (symbolic=true) 46ms
+   × actual gateway stages carry approachable language without weakening frozen constraints (symbolic=false) 42ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > actual gateway stages carry approachable language without weakening frozen constraints (symbolic=true)
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > actual gateway stages carry approachable language without weakening frozen constraints (symbolic=false)
+AssertionError: expected '教学正文、题干、选项和反馈都像老师面对面讲解：先说清学习者眼前要做什么，再…' to contain 'teachingNorms.languageStyle'
+
+Expected: "teachingNorms.languageStyle"
+Received: "教学正文、题干、选项和反馈都像老师面对面讲解：先说清学习者眼前要做什么，再带着问题解释为什么。生活情境参与推理，情境中的任务、条件、选择与后果应帮助理解当前目标，而不只是开头装饰；不硬套故事，不编花哨角色，不为生动而过度幼稚。用自然、具体的短句直问，减少教材腔，不机械套用‘关于……以下正确的是……’；题干直接请学习者判断、计算、比较或解释眼前的问题。第一次出现的术语在当下语境中自然解释，再沿用准确术语，不能只换成含糊口语。选项简洁、平行、语义明确，错误选项仍须对应题内真实误区；反馈像老师指出应回看的具体条件或步骤，正确反馈解释依据，错误反馈给可执行提示但不能泄露答案。亲切表达不删必要时点、风险与可兑现条件、计息口径、单位、精度及专业边界；不得用故事补造题外前提或弱化精确含义。不改变题型、评分规则或冻结coverage，不改身份与必需章节标题，不删完整推理、实际检测或必要条件。"
+
+ ❯ tests/adaptive/adaptive-assessment-review.test.ts:153:22
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 31 passed (33)
+   Start at  11:21:55
+   Duration  1.83s (transform 140ms, setup 0ms, import 242ms, tests 1.46s, environment 0ms)
+

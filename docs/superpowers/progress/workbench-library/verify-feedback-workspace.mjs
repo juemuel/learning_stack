@@ -1,0 +1,18 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const root='D:/proj/learning_stack/docs/superpowers/progress/workbench-library';
+const before=JSON.parse(await readFile(root+'/prompt-workspace-after.json','utf8'));
+const current=await fetch('http://127.0.0.1:4450/api/prompt-workbench').then(r=>{assert.ok(r.ok);return r.json();});
+assert.deepEqual(current.active,before.active);
+const a=before.draft.bundle,b=current.draft.bundle;
+assert.deepEqual(Object.keys(a).sort(),Object.keys(b).sort());
+for(const key of Object.keys(a).filter(k=>k!=='texts'))assert.deepEqual(a[key],b[key]);
+assert.deepEqual(Object.keys(a.texts).sort(),Object.keys(b.texts).sort());
+const changed=Object.keys(a.texts).filter(k=>a.texts[k]!==b.texts[k]);
+assert.deepEqual(changed,['activity-editor.system.guidance']);
+const original=await readFile(root+'/editor-feedback-before.txt','utf8');
+const edited=await readFile(root+'/editor-feedback-after.txt','utf8');
+assert.equal(a.texts[changed[0]],original);assert.equal(b.texts[changed[0]],edited);
+const report={activeUnchanged:true,changed,activeHash:current.active.bundleHash,draftHash:current.draft.bundleHash,requestLayout:b.requestLayout,schemasAndOtherFieldsUnchanged:true};
+await writeFile(root+'/editor-feedback-verification.json',JSON.stringify(report,null,2));
+console.log(JSON.stringify(report));

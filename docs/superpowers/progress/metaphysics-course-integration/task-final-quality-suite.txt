@@ -1,0 +1,10 @@
+$ vitest run "--maxWorkers=1" "--fileParallelism=false"
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+
+ Test Files  112 passed | 1 skipped (113)
+      Tests  969 passed | 5 skipped (974)
+   Start at  04:23:41
+   Duration  97.06s (transform 1.82s, setup 0ms, import 17.17s, tests 51.78s, environment 14.99s)
+

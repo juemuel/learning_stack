@@ -1,0 +1,259 @@
+{
+  "courses": [
+    {
+      "courseId": "cc77b8e8a893c08d8",
+      "title": "CFA Level 2 渐进式备考课程",
+      "available": true,
+      "reason": null,
+      "versions": [
+        {
+          "blueprintId": "v1",
+          "title": "基础复习与测验"
+        },
+        {
+          "blueprintId": "v2",
+          "title": "伦理与职业标准"
+        },
+        {
+          "blueprintId": "v3",
+          "title": "量化方法"
+        },
+        {
+          "blueprintId": "v4",
+          "title": "经济学"
+        },
+        {
+          "blueprintId": "v5",
+          "title": "财务报表分析"
+        },
+        {
+          "blueprintId": "v6",
+          "title": "公司发行人"
+        },
+        {
+          "blueprintId": "v7",
+          "title": "权益投资"
+        },
+        {
+          "blueprintId": "v8",
+          "title": "固定收益"
+        },
+        {
+          "blueprintId": "v9",
+          "title": "衍生品"
+        },
+        {
+          "blueprintId": "v10",
+          "title": "另类投资"
+        },
+        {
+          "blueprintId": "v11",
+          "title": "投资组合管理"
+        },
+        {
+          "blueprintId": "v12",
+          "title": "综合应用练习"
+        },
+        {
+          "blueprintId": "v13",
+          "title": "模拟考试"
+        }
+      ]
+    },
+    {
+      "courseId": "cfa--level-1",
+      "title": "CFA Level I 渐进式学习课程",
+      "available": true,
+      "reason": null,
+      "versions": [
+        {
+          "blueprintId": "v1",
+          "title": "Ethics：准则识别与案例判断"
+        },
+        {
+          "blueprintId": "v2",
+          "title": "Quantitative Methods：TVM、收益率、统计描述"
+        },
+        {
+          "blueprintId": "v3",
+          "title": "Financial Statement Analysis：三表与比率"
+        },
+        {
+          "blueprintId": "v4",
+          "title": "Economics：微观、宏观、国际经济"
+        },
+        {
+          "blueprintId": "v5",
+          "title": "Corporate Issuers：企业财务与治理"
+        },
+        {
+          "blueprintId": "v6",
+          "title": "Equity Investments：市场、行业与估值"
+        },
+        {
+          "blueprintId": "v7",
+          "title": "Fixed Income：债券定价与风险"
+        },
+        {
+          "blueprintId": "v8",
+          "title": "Derivatives：基础合约与风险管理"
+        },
+        {
+          "blueprintId": "v9",
+          "title": "Alternative Investments：另类资产"
+        },
+        {
+          "blueprintId": "v10",
+          "title": "Portfolio Management：组合与风险"
+        }
+      ]
+    },
+    {
+      "courseId": "chinese-metaphysics",
+      "title": "中华术数渐进式学习课程：命理学 / 八字 / 风水 / 易经占卜",
+      "available": true,
+      "reason": null,
+      "versions": [
+        {
+          "blueprintId": "v1",
+          "title": "阴阳五行：先看关系，不急背结论"
+        },
+        {
+          "blueprintId": "v2",
+          "title": "天干地支：时间、方位与符号系统"
+        },
+        {
+          "blueprintId": "v3",
+          "title": "四柱八字入门：一张命盘如何组成"
+        },
+        {
+          "blueprintId": "v4",
+          "title": "十神、藏干与神煞：关系语言"
+        },
+        {
+          "blueprintId": "v5",
+          "title": "日主旺衰与用神：分析框架初成"
+        },
+        {
+          "blueprintId": "v6",
+          "title": "格局与案例：从零散信息到命局叙事"
+        },
+        {
+          "blueprintId": "v7",
+          "title": "大运流年：时间中的互动"
+        },
+        {
+          "blueprintId": "v8",
+          "title": "风水基础：环境、动线与心理感受"
+        },
+        {
+          "blueprintId": "v9",
+          "title": "风水流派与现代空间：八宅、玄空与思辨"
+        },
+        {
+          "blueprintId": "v10",
+          "title": "八卦与易经占卜入门：象征性决策工具"
+        },
+        {
+          "blueprintId": "v11",
+          "title": "AI 辅助学习工作流：记忆、排盘、案例库"
+        },
+        {
+          "blueprintId": "v12",
+          "title": "综合实战与伦理边界：案例库成型"
+        }
+      ]
+    },
+    {
+      "courseId": "wce0997457ad5d66cf",
+      "title": "工作台学习预览验收 · 阴阳入门",
+      "available": true,
+      "reason": null,
+      "versions": [
+        {
+          "blueprintId": "v1",
+          "title": "阴阳五行：先看关系，不急背结论"
+        },
+        {
+          "blueprintId": "v2",
+          "title": "天干地支：时间、方位与符号系统"
+        },
+        {
+          "blueprintId": "v3",
+          "title": "四柱八字入门：一张命盘如何组成"
+        },
+        {
+          "blueprintId": "v4",
+          "title": "十神、藏干与神煞：关系语言"
+        },
+        {
+          "blueprintId": "v5",
+          "title": "日主旺衰与用神：分析框架初成"
+        },
+        {
+          "blueprintId": "v6",
+          "title": "格局与案例：从零散信息到命局叙事"
+        },
+        {
+          "blueprintId": "v7",
+          "title": "大运流年：时间中的互动"
+        },
+        {
+          "blueprintId": "v8",
+          "title": "风水基础：环境、动线与心理感受"
+        },
+        {
+          "blueprintId": "v9",
+          "title": "风水流派与现代空间：八宅、玄空与思辨"
+        },
+        {
+          "blueprintId": "v10",
+          "title": "八卦与易经占卜入门：象征性决策工具"
+        },
+        {
+          "blueprintId": "v11",
+          "title": "AI 辅助学习工作流：记忆、排盘、案例库"
+        },
+        {
+          "blueprintId": "v12",
+          "title": "综合实战与伦理边界：案例库成型"
+        }
+      ]
+    },
+    {
+      "courseId": "bitcoin--v1_core_chain",
+      "title": "从零实现一个渐进式区块链 / 比特币核心概念项目",
+      "available": false,
+      "reason": "旧教材尚无可验证的已批准教学设计与已激活大纲；仅可查看旧教材，不能用作候选生成来源",
+      "versions": []
+    },
+    {
+      "courseId": "languages--japanese--jlpt-n4",
+      "title": "JLPT N4 日语渐进式学习课程",
+      "available": false,
+      "reason": "旧教材尚无可验证的已批准教学设计与已激活大纲；仅可查看旧教材，不能用作候选生成来源",
+      "versions": []
+    },
+    {
+      "courseId": "languages--japanese--jlpt-n5",
+      "title": "JLPT N5 日语渐进式学习课程",
+      "available": false,
+      "reason": "旧教材尚无可验证的已批准教学设计与已激活大纲；仅可查看旧教材，不能用作候选生成来源",
+      "versions": []
+    },
+    {
+      "courseId": "opencv-course",
+      "title": "OpenCV 信用卡数字识别",
+      "available": false,
+      "reason": "旧教材尚无可验证的已批准教学设计与已激活大纲；仅可查看旧教材，不能用作候选生成来源",
+      "versions": []
+    },
+    {
+      "courseId": "quant--quant-101",
+      "title": "Quant 101",
+      "available": false,
+      "reason": "旧教材尚无可验证的已批准教学设计与已激活大纲；仅可查看旧教材，不能用作候选生成来源",
+      "versions": []
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "activity": {
+    "id": "slot0",
+    "title": "今天存多少，一年后够用",
+    "kind": "teaching",
+    "purpose": "用一期计息和折现比较今天与一年后的钱。",
+    "contentBlocks": [
+      {
+        "type": "heading",
+        "blockId": "slot0-concept-heading",
+        "level": 1,
+        "text": "概念讲解"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot0-concept-prose",
+        "paragraphs": [
+          "想象你一年后想买一台笔记本电脑，需要1000元。你现在有一笔钱，可以存进银行，银行每年给你5%的利息。那么，你现在需要存多少钱，才能在一年后刚好拿到1000元呢？这就引出了现值（Present Value，简称PV）的概念：PV指的是未来一笔钱在今天值多少钱。因为银行会付利息，你今天存的钱一年后会变多，所以为了未来有1000元，今天不需要存1000元，而是存少一些。这个过程就叫折现。",
+          "反过来，如果你今天存了钱，一年后能拿到多少钱，那叫终值（Future Value，FV）。利率（r）就是银行承诺的利息比例，通常用小数表示，比如5%写作0.05。理解PV和FV的换算，就能帮你在今天和一年后之间比较钱的多少。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot0-example-heading",
+        "level": 1,
+        "text": "示例"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot0-example-prose",
+        "paragraphs": [
+          "我们来算一下。假设一年后的目标FV是1000元，年利率r是5%，也就是0.05。那么今天需要存的钱PV可以用公式计算：PV = FV ÷ (1 + r)。代入数字：PV = 1000 ÷ (1 + 0.05) = 1000 ÷ 1.05 ≈ 952.38元。也就是说，今天存约952.38元，一年后连本带息约为1000元。",
+          "反过来验证：如果今天存952.38元，一年后FV = 952.38 × 1.05 ≈ 1000元。这就是一期换算的基本方法——正向计息和反向折现。"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot0-param-table",
+        "headers": [
+          "符号",
+          "含义",
+          "本例值",
+          "单位"
+        ],
+        "rows": [
+          [
+            "PV",
+            "现值（今天需要存的钱）",
+            "952.38",
+            "元"
+          ],
+          [
+            "FV",
+            "终值（一年后的目标金额）",
+            "1000",
+            "元"
+          ],
+          [
+            "r",
+            "年利率（小数形式）",
+            "0.05",
+            "无单位"
+          ]
+        ]
+      },
+      {
+        "type": "formula",
+        "blockId": "slot0-formula-pv",
+        "latex": "PV = \\frac{FV}{1 + r}"
+      },
+      {
+        "type": "formula",
+        "blockId": "slot0-formula-fv",
+        "latex": "FV = PV \\times (1 + r)"
+      },
+      {
+        "type": "heading",
+        "blockId": "slot0-experiment-heading",
+        "level": 1,
+        "text": "小实验"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot0-experiment-prose",
+        "paragraphs": [
+          "现在我们做个实验：如果银行的年利率涨到了10%，也就是0.10，其他条件不变，一年后还是想要1000元，今天需要存多少呢？同样用公式：PV = 1000 ÷ (1 + 0.10) = 1000 ÷ 1.10 ≈ 909.09元。",
+          "对比之前的952.38元，今天需要存的钱更少了。为什么？因为利率更高，今天存的钱产生的利息更多，所以只需要存更少的钱就能达到同样的未来目标。注意，这里我们只改变了利率，未来目标1000元和时间一年都没变。这个实验帮你直观感受利率对现值的影响。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot0-summary-heading",
+        "level": 1,
+        "text": "小结"
+      },
+      {
+        "type": "summary",
+        "blockId": "slot0-summary-block",
+        "points": [
+          "现值PV是未来钱在今天的价值，终值FV是今天钱在未来价值。",
+          "一期换算公式：PV = FV ÷ (1 + r)，FV = PV × (1 + r)。",
+          "正利率下，PV < FV；利率越高，达到相同未来目标所需的现值越小。",
+          "比较不同时间点的钱，必须折现到同一时间点。",
+          "本内容为教学计算，不构成投资建议。"
+        ]
+      }
+    ],
+    "questionBindings": [
+      {
+        "bindingId": "slot0-bind-q1",
+        "questionId": "slot0-q1",
+        "placement": "activity-end",
+        "required": true,
+        "order": 0
+      },
+      {
+        "bindingId": "slot0-bind-q2",
+        "questionId": "slot0-q2",
+        "placement": "activity-end",
+        "required": true,
+        "order": 1
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "slot0-q1",
+      "type": "single-choice",
+      "prompt": "为什么为了在一年后得到1000元，在年利率5%的情况下今天只需要存约952.38元？",
+      "choices": [
+        {
+          "id": "slot0-q1-a",
+          "text": "因为今天存的钱会产生利息，所以今天只需要存少于未来目标的钱。"
+        },
+        {
+          "id": "slot0-q1-b",
+          "text": "因为一年后的1000元比今天的1000元更值钱。"
+        },
+        {
+          "id": "slot0-q1-c",
+          "text": "因为银行会收取手续费，导致实际得到的钱变少。"
+        },
+        {
+          "id": "slot0-q1-d",
+          "text": "因为利率是负的，钱会贬值。"
+        }
+      ],
+      "correctChoiceId": "slot0-q1-a",
+      "feedback": {
+        "correct": "正确：因为今天存的钱在一年后会加上利息，所以今天只需要存少于1000元就能达到1000元的目标。这体现了折现的原因：正利率下，今天的钱比未来的钱更值钱。",
+        "incorrect": "请回看概念讲解中关于折现和利率的解释，思考今天存的钱如何随时间变化。"
+      },
+      "knowledgePointIds": [
+        "slot0-kp1"
+      ],
+      "reviewable": true
+    },
+    {
+      "id": "slot0-q2",
+      "type": "short-answer",
+      "prompt": "如果一年后的目标是1500元，年利率为4%，今天需要存多少钱？请只输入数字，保留两位小数，不写单位或千分位。",
+      "accepted": {
+        "normalize": "trim",
+        "values": [
+          "1442.31"
+        ]
+      },
+      "aiEnhanceFeedback": false,
+      "feedback": {
+        "correct": "正确：今天需要存约1442.31元。计算方法是：1500 ÷ (1 + 0.04) = 1442.30769...，四舍五入保留两位小数得1442.31。",
+        "incorrect": "请检查你的计算：是否用了正确的公式 PV = FV ÷ (1 + r)？利率是否转换成了小数？四舍五入是否正确？"
+      },
+      "knowledgePointIds": [
+        "slot0-kp2"
+      ],
+      "reviewable": true
+    }
+  ],
+  "coveredGoals": [
+    "用一期计息和折现比较今天与一年后的钱。",
+    "用不同于例题的新参数独立计算一期现值，并判断折现原因。"
+  ],
+  "teachingSummary": "本活动通过储蓄情境讲解了现值PV和终值FV的概念，演示了一期换算公式 PV = FV ÷ (1 + r) 和 FV = PV × (1 + r)，并给出参数表和具体计算示例。通过利率从5%升至10%的小实验，展示了利率变化对现值的影响。最后总结了折现原因和比较原则，并声明不构成投资建议。问题部分检测了原因理解（单选题）和独立计算能力（简答题）。"
+}

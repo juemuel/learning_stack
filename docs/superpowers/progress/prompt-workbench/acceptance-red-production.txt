@@ -1,0 +1,113 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/acceptance/prompt-workbench.test.ts (5 tests | 5 failed) 189ms
+   × real HTTP exposes all nine actual nodes and previews without AI or course changes 134ms
+   × real HTTP persists draft separately, detects concurrent saves and activates only the saved revision 15ms
+   × explicit isolated trial sends the previewed request exactly once and preserves actual response bytes 13ms
+   × real HTTP retains the active configuration across a server restart without regenerating anything 13ms
+   × real production HTTP freezes configuration through contract self-correction and hot-loads it for the next operation 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/acceptance/prompt-workbench.test.ts > real HTTP exposes all nine actual nodes and previews without AI or course changes
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/acceptance/prompt-workbench.test.ts:63:26
+     61|   const before = await courseHashes(h.root);
+     62|   const initial = await h.http();
+     63|   expect(initial.status).toBe(200);
+       |                          ^
+     64|   const workspace = initial.body;
+     65|   expect(workspace.active.bundle.baseProfile).toBe("accepted");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/acceptance/prompt-workbench.test.ts > real HTTP persists draft separately, detects concurrent saves and activates only the saved revision
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/acceptance/prompt-workbench.test.ts:85:26
+     83|   const before = await courseHashes(h.root);
+     84|   const initial = await h.http();
+     85|   expect(initial.status).toBe(200);
+       |                          ^
+     86|   const workspace = initial.body;
+     87|   const part = workspace.parts.find((value: any) => value.editable && …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/acceptance/prompt-workbench.test.ts > explicit isolated trial sends the previewed request exactly once and preserves actual response bytes
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/acceptance/prompt-workbench.test.ts:114:26
+    112|   const before = await courseHashes(h.root);
+    113|   const initial = await h.http();
+    114|   expect(initial.status).toBe(200);
+       |                          ^
+    115|   const workspace = initial.body;
+    116|   const part = workspace.parts.find((value: any) => value.editable && …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/acceptance/prompt-workbench.test.ts > real HTTP retains the active configuration across a server restart without regenerating anything
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/acceptance/prompt-workbench.test.ts:154:26
+    152|   const before = await courseHashes(h.root);
+    153|   const initial = await h.http();
+    154|   expect(initial.status).toBe(200);
+       |                          ^
+    155|   const workspace = initial.body;
+    156|   const part = workspace.parts.find((value: any) => value.editable && …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/acceptance/prompt-workbench.test.ts > real production HTTP freezes configuration through contract self-correction and hot-loads it for the next operation
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/acceptance/prompt-workbench.test.ts:191:27
+    189|   const base = await app.listen({ host: "127.0.0.1", port: 0 });
+    190|   const response = await fetch(base + "/api/prompt-workbench");
+    191|   expect(response.status).toBe(200);
+       |                           ^
+    192|   const workspace = await response.json() as any;
+    193|   expect(workspace.active.bundle.baseProfile).toBe("accepted");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  15:08:20
+   Duration  999ms (transform 395ms, setup 0ms, import 676ms, tests 189ms, environment 0ms)
+

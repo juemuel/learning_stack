@@ -1,0 +1,119 @@
+{
+  "flowId": "flow-848d796d-3e79-4a51-af7b-bf2271ae4884",
+  "stepId": "flow-848d796d-3e79-4a51-af7b-bf2271ae4884-step-001",
+  "record": {
+    "stepId": "flow-848d796d-3e79-4a51-af7b-bf2271ae4884-step-001",
+    "templateStepId": "decode:course-contract",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:course-contract",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-09T14:30:58.024Z",
+    "finishedAt": "2026-10-09T14:30:58.026Z",
+    "durationMilliseconds": 2,
+    "callStarted": null,
+    "inputHash": "37f5d40d5221eee67b327b6614fbaf8efc7afe88943912560a5cfec98c1ba76d",
+    "outputHash": "310a999e0b81d98b4e9770346c8989a93bb4b818c182fbd63b2600a0f3791934",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\"intent\":{\"subject\":\"fixture\",\"inferredGoals\":[\"learn\"],\"inferredLearnerBoundary\":[],\"inferredDomainMode\":\"quantitative\"},\"contract\":{\"courseMode\":\"quantitative\",\"learnerLevel\":\"入门\",\"competencyGoal\":\"能计算复利终值并解释变化 contract-marker\",\"competencyVerbs\":[\"计算\",\"解释\"],\"progression\":[{\"stage\":\"基础\",\"purpose\":\"计算复利终值\",\"expectedEvidence\":[\"在新参数中独立计算终值\"]},{\"stage\":\"理解\",\"purpose\":\"解释利息继续计息\",\"expectedEvidence\":[\"解释复利增长原因\"]}],\"learningUnit\":{\"label\":\"Activity\",\"rationale\":\"一个能力一个活动\",\"expectedScope\":\"计算与解释\"},\"assessment\":{\"purpose\":\"独立迁移\",\"formats\":[\"single-choice\"],\"relationshipPattern\":\"activity-end\",\"feedbackMode\":\"rule\"},\"contentPolicy\":{\"requiredSections\":[\"讲解\",\"例子\",\"小结\"],\"optionalSections\":[],\"excludedSections\":[],\"loadRules\":[]},\"interactionPolicy\":{\"pacing\":\"stepwise\",\"attemptBeforeFeedback\":true,\"progressionRule\":\"完成当前活动再继续\"},\"masteryPolicy\":{\"completionEvidence\":[\"activity-completion\"],\"masteryEvidence\":[\"new-case-application\"],\"reviewTrigger\":\"incorrect\",\"promotionRule\":\"completion-does-not-imply-mastery\"},\"grounding\":{\"userSources\":[\"untrusted-model-label\"],\"authorityBoundary\":\"仅给定教学条件，不构成投资建议\",\"freshnessRequirement\":\"不涉及实时市场信息\"}},\"assumptions\":[],\"evidence\":[],\"unresolved\":[]}"
+  },
+  "output": {
+    "intent": {
+      "subject": "fixture",
+      "inferredGoals": [
+        "learn"
+      ],
+      "inferredLearnerBoundary": [],
+      "inferredDomainMode": "quantitative"
+    },
+    "contract": {
+      "courseMode": "quantitative",
+      "learnerLevel": "入门",
+      "competencyGoal": "能计算复利终值并解释变化 contract-marker",
+      "competencyVerbs": [
+        "计算",
+        "解释"
+      ],
+      "progression": [
+        {
+          "stage": "基础",
+          "purpose": "计算复利终值",
+          "expectedEvidence": [
+            "在新参数中独立计算终值"
+          ]
+        },
+        {
+          "stage": "理解",
+          "purpose": "解释利息继续计息",
+          "expectedEvidence": [
+            "解释复利增长原因"
+          ]
+        }
+      ],
+      "learningUnit": {
+        "label": "Activity",
+        "rationale": "一个能力一个活动",
+        "expectedScope": "计算与解释"
+      },
+      "assessment": {
+        "purpose": "独立迁移",
+        "formats": [
+          "single-choice"
+        ],
+        "relationshipPattern": "activity-end",
+        "feedbackMode": "rule"
+      },
+      "contentPolicy": {
+        "requiredSections": [
+          "讲解",
+          "例子",
+          "小结"
+        ],
+        "optionalSections": [],
+        "excludedSections": [],
+        "loadRules": []
+      },
+      "interactionPolicy": {
+        "pacing": "stepwise",
+        "attemptBeforeFeedback": true,
+        "progressionRule": "完成当前活动再继续"
+      },
+      "masteryPolicy": {
+        "completionEvidence": [
+          "activity-completion"
+        ],
+        "masteryEvidence": [
+          "new-case-application"
+        ],
+        "reviewTrigger": "incorrect",
+        "promotionRule": "completion-does-not-imply-mastery"
+      },
+      "grounding": {
+        "userSources": [
+          "untrusted-model-label"
+        ],
+        "authorityBoundary": "仅给定教学条件，不构成投资建议",
+        "freshnessRequirement": "不涉及实时市场信息"
+      }
+    },
+    "assumptions": [],
+    "evidence": [],
+    "unresolved": []
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "37f5d40d5221eee67b327b6614fbaf8efc7afe88943912560a5cfec98c1ba76d",
+  "outputHash": "310a999e0b81d98b4e9770346c8989a93bb4b818c182fbd63b2600a0f3791934",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null,
+  "artifactHash": "8bb1eac6fe1d20eca17a44d55eab170cd3959946b2d09f0ff020c16315388276"
+}

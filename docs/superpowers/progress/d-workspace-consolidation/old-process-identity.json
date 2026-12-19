@@ -1,0 +1,14 @@
+[
+  {
+    "ProcessId": 47220,
+    "ParentProcessId": 64824,
+    "ExecutablePath": "D:\\Dev\\runtimes\\node\\current\\node.exe",
+    "CommandLine": "\"D:\\Dev\\runtimes\\node\\current\\node.exe\" node_modules/tsx/dist/cli.mjs scripts/start-cfa-learning.ts D:/proj/learning_stack/data D:/proj/learning_stack/.learning-studio/cfa-adaptive cfa--level-1 D:/proj/learning_stack/apps/learning-studio/.env 4450"
+  },
+  {
+    "ProcessId": 59500,
+    "ParentProcessId": 47220,
+    "ExecutablePath": "D:\\Dev\\runtimes\\node\\current\\node.exe",
+    "CommandLine": "D:\\Dev\\runtimes\\node\\current\\node.exe --require D:\\proj\\learning_stack\\apps\\learning-studio\\node_modules\\.pnpm\\tsx@4.23.13\\node_modules\\tsx\\dist\\preflight.cjs --import file:///D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/tsx@4.23.13/node_modules/tsx/dist/loader.mjs scripts/start-cfa-learning.ts D:/proj/learning_stack/data D:/proj/learning_stack/.learning-studio/cfa-adaptive cfa--level-1 D:/proj/learning_stack/apps/learning-studio/.env 4450"
+  }
+]

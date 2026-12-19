@@ -1,0 +1,5 @@
+{"n":1,"phase":"plan","model":"dots3-note-prev","hash":"519b9e6985d2bab4cc3b3489770c4a8ca30c435ff4c8ba7967fe0a18b4a52e6b","milliseconds":33833,"status":"received","bytes":1794}
+{"n":2,"phase":"draft","model":"dots3-note-prev","hash":"d2d90da15dbf892d61df12ebb4a0f242e38b4de269bd560aee42b45a35fd6751","milliseconds":108963,"status":"received","bytes":10892}
+{"n":3,"phase":"editor","model":"dots3-note-prev","hash":"08a359780cd08c9aab1f03b35c80a88d56a1466a3de259aec152eebd86e1fc52","milliseconds":109839,"status":"received","bytes":11418}
+{"n":4,"phase":"draft","model":"dots3-note-prev","hash":"125306ef58d312fd051eeaa2ee8022ba2bcbd9e563de9506846a0684b32fc9cf","milliseconds":110788,"status":"received","bytes":11671}
+{"n":5,"phase":"editor","model":"dots3-note-prev","hash":"d19fd475983d9057d324b653f22edf6022da3e83289adfa48107b670b1492348","milliseconds":180004,"status":"failed","reason":"AIGatewayError: AI 请求失败：AI 请求超时（180000ms）"}

@@ -1,0 +1,125 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/adaptive/adaptive-symbolic-quality.test.ts (16 tests | 11 failed) 724ms
+   × failed metaphysics encoding question reports the real leak instead of a negated explanation 67ms
+   × rejects exact fixed-token format examples: 写出属性。格式示例：阳。 44ms
+   × rejects exact fixed-token format examples: Write the class. Format example: wood. 42ms
+   × rejects exact fixed-token format examples: 输入分类，输入示例：“火”。 41ms
+   × rejects exact fixed-token format examples: 写出属性，格式如：阳土。 45ms
+   × rejects exact fixed-token format examples: 写出编码，格式如：5,阳,土。 46ms
+   × allows objective classification with negative explanation instructions: 写出戊的编码，格式如：序数,阴阳,五行。不写多余解释。 46ms
+   × allows objective classification with negative explanation instructions: 只写戊的阴阳，不要解释。 46ms
+   × allows objective classification with negative explanation instructions: 填写戊的属性，无需说明理由。 48ms
+   × allows objective classification with negative explanation instructions: Give the class; do not explain. 42ms
+   × still rejects a bare keyword for positive explanation requests: 为什么戊属阳土？ 42ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/adaptive/adaptive-symbolic-quality.test.ts > failed metaphysics encoding question reports the real leak instead of a negated explanation
+AssertionError: expected { ok: false, …(2) } to match object { ok: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "issues": [
+-     "answer format example reveals accepted answer",
++     "accepted answer is empty or a bare keyword for explanation",
+    ],
+    "ok": false,
+  }
+
+ ❯ tests/adaptive/adaptive-symbolic-quality.test.ts:21:18
+     19| it("failed metaphysics encoding question reports the real leak instead…
+     20|   const result = await candidate("写出戊的序数、阴阳、五行，格式如：5,阳,土。不写多余解释。", ["5…
+     21|   expect(result).toMatchObject({ ok: false, issues: expect.arrayContai…
+       |                  ^
+     22|   if (!result.ok) expect(result.issues).not.toContain("accepted answer…
+     23| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  tests/adaptive/adaptive-symbolic-quality.test.ts > rejects exact fixed-token format examples: 写出属性。格式示例：阳。
+ FAIL  tests/adaptive/adaptive-symbolic-quality.test.ts > rejects exact fixed-token format examples: Write the class. Format example: wood.
+ FAIL  tests/adaptive/adaptive-symbolic-quality.test.ts > rejects exact fixed-token format examples: 输入分类，输入示例：“火”。
+ FAIL  tests/adaptive/adaptive-symbolic-quality.test.ts > rejects exact fixed-token format examples: 写出属性，格式如：阳土。
+ FAIL  tests/adaptive/adaptive-symbolic-quality.test.ts > rejects exact fixed-token format examples: 写出编码，格式如：5,阳,土。
+AssertionError: expected { ok: true, value: { …(4) }, …(3) } to match object { ok: false, …(1) }
+(8 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "issues": ArrayContaining [
+-     "answer format example reveals accepted answer",
+-   ],
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ tests/adaptive/adaptive-symbolic-quality.test.ts:32:43
+     30|   ["写出编码，格式如：5,阳,土。", ["5,阳,土"]],
+     31| ])("rejects exact fixed-token format examples: %s", async (prompt, val…
+     32|   expect(await candidate(prompt, values)).toMatchObject({ ok: false, i…
+       |                                           ^
+     33| });
+     34|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  tests/adaptive/adaptive-symbolic-quality.test.ts > allows objective classification with negative explanation instructions: 写出戊的编码，格式如：序数,阴阳,五行。不写多余解释。
+ FAIL  tests/adaptive/adaptive-symbolic-quality.test.ts > allows objective classification with negative explanation instructions: 只写戊的阴阳，不要解释。
+ FAIL  tests/adaptive/adaptive-symbolic-quality.test.ts > allows objective classification with negative explanation instructions: 填写戊的属性，无需说明理由。
+ FAIL  tests/adaptive/adaptive-symbolic-quality.test.ts > allows objective classification with negative explanation instructions: Give the class; do not explain.
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/adaptive/adaptive-symbolic-quality.test.ts:42:47
+     40|   "Give the class; do not explain.",
+     41| ])("allows objective classification with negative explanation instruct…
+     42|   expect((await candidate(prompt, ["阳"])).ok).toBe(true);
+       |                                               ^
+     43| });
+     44|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  tests/adaptive/adaptive-symbolic-quality.test.ts > still rejects a bare keyword for positive explanation requests: 为什么戊属阳土？
+AssertionError: expected { ok: true, value: { …(4) }, …(3) } to match object { ok: false, …(1) }
+(8 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "issues": ArrayContaining [
+-     "accepted answer is empty or a bare keyword for explanation",
+-   ],
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ tests/adaptive/adaptive-symbolic-quality.test.ts:52:42
+     50|   "请推导这一关系。",
+     51| ])("still rejects a bare keyword for positive explanation requests: %s…
+     52|   expect(await candidate(prompt, ["阳"])).toMatchObject({ ok: false, is…
+       |                                          ^
+     53| });
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  11 failed | 5 passed (16)
+   Start at  03:59:50
+   Duration  1.08s (transform 129ms, setup 0ms, import 225ms, tests 724ms, environment 0ms)
+

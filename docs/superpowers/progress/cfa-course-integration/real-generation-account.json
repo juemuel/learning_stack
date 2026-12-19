@@ -1,0 +1,11 @@
+{
+  "calls": 3,
+  "responses": 3,
+  "timeouts": 0,
+  "manualContractAndSyllabusImport": true,
+  "simulatedAnswers": 0,
+  "additionalCallsOnRestart": 0,
+  "generationSource": "5b076564",
+  "finalReaderSource": "c74f2fa45983eb50848bee3c36c0f3603e217fbd",
+  "port": 4450
+}

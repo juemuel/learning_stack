@@ -1,0 +1,306 @@
+```json
+{
+  "activity": {
+    "id": "slot_0",
+    "title": "Step 1：货币时间价值",
+    "kind": "teaching",
+    "purpose": "理解货币时间价值基本概念，能够计算一期现值与未来值",
+    "contentBlocks": [
+      {
+        "type": "heading",
+        "blockId": "slot_0-h1",
+        "level": 1,
+        "text": "概念讲解"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot_0-p1",
+        "paragraphs": [
+          "货币时间价值（Time Value of Money, TVM）指出，不同时间点的货币价值不同。今天的100元可以投资，一年后可能变成105元，因此今天的100元比一年后的100元更值钱。这一概念的核心是资金具有增值能力。",
+          "在比较不同时间点的现金流时，我们通常假设：现金流具有相同的风险；资金可以按给定利率自由投资或借贷；市场利率在期间内保持不变。"
+        ]
+      },
+      {
+        "type": "list",
+        "blockId": "slot_0-l1",
+        "ordered": false,
+        "items": [
+          "现金流具有相同的风险",
+          "资金可按给定利率自由投资或借贷",
+          "利率在期间内保持不变"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot_0-h2",
+        "level": 2,
+        "text": "参数表"
+      },
+      {
+        "type": "table",
+        "blockId": "slot_0-t1",
+        "headers": [
+          "符号",
+          "含义",
+          "本例值",
+          "单位"
+        ],
+        "rows": [
+          [
+            "PV",
+            "现值（今天价值）",
+            "100",
+            "元"
+          ],
+          [
+            "FV",
+            "未来值（一年后价值）",
+            "105",
+            "元"
+          ],
+          [
+            "r",
+            "每期利率",
+            "5%（0.05）",
+            "无单位"
+          ],
+          [
+            "N",
+            "计息期数",
+            "1",
+            "期"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot_0-h3",
+        "level": 1,
+        "text": "示例"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot_0-p2",
+        "paragraphs": [
+          "以今天100元、年利率5%、投资一年为例，说明一期未来值与现值的计算。"
+        ]
+      },
+      {
+        "type": "formula",
+        "blockId": "slot_0-f1",
+        "latex": "FV = PV \\times (1 + r)^N"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot_0-p3",
+        "paragraphs": [
+          "将数值代入：FV = 100 × (1 + 0.05)^1 = 100 × 1.05 = 105（元）。指数 N 表示连续乘 (1+r) 的次数，这里 N=1，即乘一次。"
+        ]
+      },
+      {
+        "type": "formula",
+        "blockId": "slot_0-f2",
+        "latex": "PV = \\frac{FV}{(1 + r)^N}"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot_0-p4",
+        "paragraphs": [
+          "反过来，若一年后有一笔105元，折现到今天：PV = 105 / (1.05)^1 = 100（元）。这说明一期未来值与现值互为逆运算。",
+          "折现（discounting）就是将未来金额按利率换算到今天的价值。正利率下，现值总是小于未来名义金额。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot_0-h4",
+        "level": 1,
+        "text": "小实验"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot_0-p5",
+        "paragraphs": [
+          "将利率从5%提高到6%，其他条件不变，重新计算一期未来值："
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot_0-t2",
+        "headers": [
+          "项目",
+          "原参数",
+          "新参数"
+        ],
+        "rows": [
+          [
+            "利率 r",
+            "5%",
+            "6%"
+          ],
+          [
+            "未来值 FV",
+            "105 元",
+            "106 元"
+          ]
+        ]
+      },
+      {
+        "type": "prose",
+        "blockId": "slot_0-p6",
+        "paragraphs": [
+          "利率上升1个百分点，未来值增加1元，说明利率越高，资金增值越快。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot_0-h5",
+        "level": 1,
+        "text": "小结"
+      },
+      {
+        "type": "summary",
+        "blockId": "slot_0-s1",
+        "points": [
+          "货币时间价值的核心是资金增值",
+          "一期未来值公式：FV = PV(1+r)^N",
+          "一期现值公式：PV = FV/(1+r)^N",
+          "利率与期数单位必须一致",
+          "正利率下现值小于未来值"
+        ]
+      }
+    ],
+    "questionBindings": [
+      {
+        "bindingId": "slot_0-b1",
+        "questionId": "slot_0-q1",
+        "placement": {
+          "anchorBlockId": "slot_0-p3"
+        },
+        "required": true,
+        "order": 0
+      },
+      {
+        "bindingId": "slot_0-b2",
+        "questionId": "slot_0-q2",
+        "placement": {
+          "anchorBlockId": "slot_0-p4"
+        },
+        "required": true,
+        "order": 1
+      },
+      {
+        "bindingId": "slot_0-b3",
+        "questionId": "slot_0-q3",
+        "placement": "activity-end",
+        "required": true,
+        "order": 2
+      }
+    ],
+    "completionRule": {
+      "type": "required-questions-correct"
+    }
+  },
+  "questions": [
+    {
+      "id": "slot_0-q1",
+      "prompt": "假设你今天投资 120 元，年利率 4%，按年复利，一年后的未来值是多少？",
+      "type": "single-choice",
+      "choices": [
+        {
+          "id": "a",
+          "text": "124.8元"
+        },
+        {
+          "id": "b",
+          "text": "125元"
+        },
+        {
+          "id": "c",
+          "text": "124元"
+        },
+        {
+          "id": "d",
+          "text": "120.48元"
+        }
+      ],
+      "correctChoiceId": "a",
+      "feedback": {
+        "correct": "计算正确：120 × (1 + 0.04) = 124.8 元。一期未来值等于现值乘以 (1+利率)。",
+        "incorrect": "请检查是否将利率 4% 转换为小数 0.04，再乘以本金 120 元。"
+      },
+      "knowledgePointIds": [
+        "tvm-fv-calc"
+      ],
+      "reviewable": true
+    },
+    {
+      "id": "slot_0-q2",
+      "prompt": "一年后有一笔 210 元，年利率 5%，今天的现值是多少？",
+      "type": "single-choice",
+      "choices": [
+        {
+          "id": "a",
+          "text": "200元"
+        },
+        {
+          "id": "b",
+          "text": "210元"
+        },
+        {
+          "id": "c",
+          "text": "220.5元"
+        },
+        {
+          "id": "d",
+          "text": "199.5元"
+        }
+      ],
+      "correctChoiceId": "a",
+      "feedback": {
+        "correct": "计算正确：210 ÷ (1 + 0.05) = 200 元。折现是未来值除以 (1+利率)。",
+        "incorrect": "请检查折现方向：现值等于未来值除以 (1+利率)，而不是乘以或直接使用未来值。"
+      },
+      "knowledgePointIds": [
+        "tvm-pv-calc"
+      ],
+      "reviewable": true
+    },
+    {
+      "id": "slot_0-q3",
+      "prompt": "以下关于折现（discounting）的说法，哪一项正确？",
+      "type": "single-choice",
+      "choices": [
+        {
+          "id": "a",
+          "text": "折现是把未来金额按利率换算到今天的价值"
+        },
+        {
+          "id": "b",
+          "text": "折现是把今天的金额换算到未来"
+        },
+        {
+          "id": "c",
+          "text": "折现只考虑通货膨胀，不考虑利息"
+        },
+        {
+          "id": "d",
+          "text": "折现后的现值总是大于未来金额"
+        }
+      ],
+      "correctChoiceId": "a",
+      "feedback": {
+        "correct": "正确，折现就是将未来现金流按利率换算到今天的价值，是求现值的过程。",
+        "incorrect": "请回顾折现的定义：它是从未来金额出发，除以 (1+利率) 得到今天的价值，与求未来值的方向相反。"
+      },
+      "knowledgePointIds": [
+        "tvm-discount"
+      ],
+      "reviewable": true
+    }
+  ],
+  "coveredGoals": [
+    "理解货币时间价值基本概念，能够计算一期现值与未来值"
+  ],
+  "teachingSummary": "本活动介绍了货币时间价值的基本概念：今天的钱可以投资增值，因此不同时间点的现金流需要换算到同一时点比较。通过 100 元、5% 利率、一年期的示例，演示了一期未来值 FV = 100 × 1.05 = 105 元，以及一期现值 PV = 105 ÷ 1.05 = 100 元，说明两者互为逆运算。小实验将利率从 5% 提高到 6%，未来值从 105 元变为 106 元，展示利率对增值速度的影响。关键术语：现值、未来值、折现、利率、期数。常见误区：忽略百分比转小数、混淆折现与求未来值、误用单利减法。迁移检查点使用新参数独立计算：120 元 4% 一年期 FV = 124.8 元；210 元 5% 一年期折现 PV = 200 元；并检测折现概念理解。"
+}
+```

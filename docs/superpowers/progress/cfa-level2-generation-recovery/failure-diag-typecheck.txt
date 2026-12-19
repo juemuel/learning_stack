@@ -1,0 +1,4 @@
+Captured output from actual final run, with command and exit annotations.
+Command: pnpm typecheck
+$ tsc --noEmit && tsc -p tsconfig.server.json --noEmit
+Exit code: 0

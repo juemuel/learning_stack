@@ -1,0 +1,593 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/web/prompt-flow-run-panel.test.tsx (23 tests | 1 failed) 2089ms
+   × review minor: compat selector shortcuts address only actual graph steps 59ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/web/prompt-flow-run-panel.test.tsx > review minor: compat selector shortcuts address only actual graph steps
+TestingLibraryElementError: Unable to find an element with the role "button" and name "编辑版本选择器"
+
+Here are the available roles:
+
+  region:
+
+  Name "流程试跑工作区":
+  <section
+    aria-label="流程试跑工作区"
+    class="flow-run-panel"
+  />
+
+  Name "流程执行无限画布":
+  <div
+    aria-label="流程执行无限画布"
+    class="prompt-canvas-viewport"
+    role="region"
+    tabindex="0"
+  />
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  <details
+    class="flow-controls"
+    open=""
+  />
+
+  Name "":
+  <details />
+
+  Name "":
+  <details />
+
+  --------------------------------------------------
+  combobox:
+
+  Name "流程分支":
+  <select />
+
+  Name "流程起点":
+  <select />
+
+  Name "流程输入来源":
+  <select />
+
+  Name "后续槽策略":
+  <select />
+
+  --------------------------------------------------
+  option:
+
+  Name "逐 Activity（单 Activity 局部门）":
+  <option
+    value="adaptive-activity"
+  />
+
+  Name "兼容整版生成":
+  <option
+    value="compat-version"
+  />
+
+  Name "learning-design":
+  <option
+    value="learning-design"
+  />
+
+  Name "course-outline":
+  <option
+    value="course-outline"
+  />
+
+  Name "version-content":
+  <option
+    value="version-content"
+  />
+
+  Name "原创流程示例":
+  <option
+    value="example"
+  />
+
+  Name "完整自定义 JSON":
+  <option
+    value="custom"
+  />
+
+  Name "仅首槽":
+  <option
+    value="first-slot-only"
+  />
+
+  Name "孤立生成后槽；前置学习未发生":
+  <option
+    value="independent-seed"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="muted"
+  />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="prompt-canvas-hint"
+  />
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "使用用户明确提供的摘要（不表示完成或掌握）":
+  <input
+    type="checkbox"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "编辑 版本选择器":
+  <button
+    class="button secondary"
+    type="button"
+  />
+
+  Name "预览流程范围（0 AI）":
+  <button
+    class="button secondary"
+    type="button"
+  />
+
+  Name "运行流程试跑":
+  <button
+    class="button"
+    type="button"
+  />
+
+  Name "放大流程画布":
+  <button
+    aria-label="放大流程画布"
+    type="button"
+  />
+
+  Name "缩小流程画布":
+  <button
+    aria-label="缩小流程画布"
+    type="button"
+  />
+
+  Name "适应流程全图":
+  <button
+    type="button"
+  />
+
+  Name "居中流程画布":
+  <button
+    type="button"
+  />
+
+  Name "AI · learning-design":
+  <button
+    aria-label="AI · learning-design"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-ai "
+    data-flow-template="ai:learning-design"
+    data-step-status="pending"
+    style="left: 45px; top: 40px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "结构处理 · decode:learning-design":
+  <button
+    aria-label="结构处理 · decode:learning-design"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-process "
+    data-flow-template="decode:learning-design"
+    data-step-status="pending"
+    style="left: 395px; top: 40px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "结构处理 · learning-design-materialize":
+  <button
+    aria-label="结构处理 · learning-design-materialize"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-process "
+    data-flow-template="learning-design-materialize"
+    data-step-status="pending"
+    style="left: 745px; top: 40px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "结构处理 · outline-input-transfer":
+  <button
+    aria-label="结构处理 · outline-input-transfer"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-process "
+    data-flow-template="outline-input-transfer"
+    data-step-status="pending"
+    style="left: 1095px; top: 40px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "AI · course-outline":
+  <button
+    aria-label="AI · course-outline"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-ai "
+    data-flow-template="ai:course-outline"
+    data-step-status="pending"
+    style="left: 1095px; top: 210px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "结构处理 · decode:course-outline":
+  <button
+    aria-label="结构处理 · decode:course-outline"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-process "
+    data-flow-template="decode:course-outline"
+    data-step-status="pending"
+    style="left: 745px; top: 210px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "质量门 · outline-check":
+  <button
+    aria-label="质量门 · outline-check"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-gate "
+    data-flow-template="outline-check"
+    data-step-status="pending"
+    style="left: 395px; top: 210px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "结构处理 · version-select":
+  <button
+    aria-label="结构处理 · version-select"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-process "
+    data-flow-template="version-select"
+    data-step-status="pending"
+    style="left: 45px; top: 210px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "结构处理 · plan-context-transfer":
+  <button
+    aria-label="结构处理 · plan-context-transfer"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-process "
+    data-flow-template="plan-context-transfer"
+    data-step-status="pending"
+    style="left: 45px; top: 380px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "AI · version-content":
+  <button
+    aria-label="AI · version-content"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-ai "
+    data-flow-template="ai:version-content"
+    data-step-status="pending"
+    style="left: 395px; top: 380px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "结构处理 · decode:version-content":
+  <button
+    aria-label="结构处理 · decode:version-content"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-process "
+    data-flow-template="decode:version-content"
+    data-step-status="pending"
+    style="left: 745px; top: 380px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  Name "质量门 · compat-payload-and-gate":
+  <button
+    aria-label="质量门 · compat-payload-and-gate"
+    aria-pressed="false"
+    class="prompt-canvas-node flow-canvas-node flow-kind-gate "
+    data-flow-template="compat-payload-and-gate"
+    data-step-status="pending"
+    style="left: 1095px; top: 380px; width: 280px; height: 110px;"
+    type="button"
+  />
+
+  --------------------------------------------------
+  status:
+
+  Name "":
+  <span
+    aria-atomic="true"
+    aria-live="polite"
+    role="status"
+  />
+
+  Name "流程画布缩放比例":
+  <output
+    aria-label="流程画布缩放比例"
+  />
+
+  --------------------------------------------------
+  toolbar:
+
+  Name "流程画布视角工具":
+  <div
+    aria-label="流程画布视角工具"
+    class="prompt-canvas-toolbar"
+    role="toolbar"
+  />
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="流程试跑工作区"
+      class="flow-run-panel"
+    >
+      <details
+        class="flow-controls"
+        open=""
+      >
+        <summary>
+          流程控制 · 
+          兼容整版生成
+        </summary>
+        <div
+          class="flow-control-fields"
+        >
+          <label>
+            流程分支
+            <select>
+              <option
+                value="adaptive-activity"
+              >
+                逐 Activity（单 Activity 局部门）
+              </option>
+              <option
+                value="compat-version"
+              >
+                兼容整版生成
+              </option>
+            </select>
+          </label>
+          <label>
+            流程起点
+            <select>
+              <option
+                value="learning-design"
+              >
+                learning-design
+              </option>
+              <option
+                value="course-outline"
+              >
+                course-outline
+              </option>
+              <option
+                value="version-content"
+              >
+                version-content
+              </option>
+            </select>
+          </label>
+          <label>
+            流程输入来源
+            <select>
+              <option
+                value="example"
+              >
+                原创流程示例
+              </option>
+              <option
+                value="custom"
+              >
+                完整自定义 JSON
+              </option>
+            </select>
+          </label>
+          <label>
+            后续槽策略
+            <select>
+              <option
+                value="first-slot-only"
+              >
+                仅首槽
+              </option>
+              <option
+                value="independent-seed"
+              >
+                孤立生成后槽；前置学习未发生
+              </option>
+            </select>
+          </label>
+        </div>
+        <p
+          class="muted"
+        >
+          前置结构来自示例，不是本次 AI 上游结果。
+           学习证据未知；没有读取正式作答历史。
+        </p>
+        <details>
+          <summary>
+            可选显式教学摘要 / 历史
+          </summary>
+          <label>
+            <input
+              type="checkbox"
+            />
+            使用用户明确提供的摘要（不表示完成或掌握）
+          </label>
+        </details>
+        <details>
+          <summary>
+            版本 / 槽选择器（实际处理配置）
+          </summary>
+          <p>
+            索引默认 0；ID 与数量以实际上游产物为准，越界由服务端真实失败。
+          </p>
+          <button
+            class="button secondary"
+            type="button"
+          >
+            编辑 
+            版本
+            选择器
+          </button>
+        </details>
+        <div
+          class="prompt-actions"
+        >
+          <button
+            class="button secondary"
+            type="button"
+          >
+            预览流程范围（0 AI）
+          </button>
+          <button
+            class="button"
+            type="button"
+          >
+            运行流程试跑
+          </button>
+        </div>
+      </details>
+      <div
+        class="flow-phase"
+      >
+        <span
+          aria-atomic="true"
+          aria-live="polite"
+          role="status"
+        >
+          尚未运行流程
+        </span>
+      </div>
+      <div
+        class="prompt-canvas-workspace flow-canvas-workspace "
+        style="--prompt-sidebar-width: 420px;"
+      >
+        <div
+          class="prompt-canvas-shell flow-execution-canvas"
+        >
+          <div
+            aria-label="流程画布视角工具"
+            class="prompt-canvas-toolbar"
+            role="toolbar"
+          >
+            <button
+              aria-label="放大流程画布"
+              type="button"
+            >
+              +
+            </button>
+            <button
+              aria-label="缩小流程画布"
+              type="button"
+            >
+              −
+            </button>
+            <output
+              aria-label="流程画布缩放比例"
+            >
+              60
+              %
+            </output>
+            <button
+              type="button"
+            >
+              适应流程全图
+            </button>
+            <button
+              type="button"
+            >
+              居中流程画布
+            </button>
+          </div>
+          <div
+            aria-label="流程执行无限画布"
+            class="prompt-canvas-viewport"
+            role="region"
+            tabindex="0"
+          >
+            <div
+              class="prompt-canvas-layer flow-canvas-layer"
+              data-pan-x="24"
+              data-pan-y="24"
+              data-testid="flow-canvas-layer"
+              data-zoom="0.6"
+              style="width: 1440px; height: 590px; transform: translate(24px, 24px) scale(0.6);"
+            >
+              <svg...
+ ❯ Object.getElementError D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/web/prompt-flow-run-panel.test.tsx:105:17
+    103| it('review minor: compat selector shortcuts address only actual graph …
+    104|   mount(); fireEvent.change(await screen.findByLabelText('流程分支'), { ta…
+    105|   expect(screen.getByRole('button', { name: '编辑版本选择器', hidden: true })…
+       |                 ^
+    106|   fireEvent.click(screen.getByRole('button', { name: '编辑版本选择器', hidden…
+    107| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 48 passed (49)
+   Start at  23:05:02
+   Duration  6.02s (transform 274ms, setup 0ms, import 1.30s, tests 6.11s, environment 2.39s)
+

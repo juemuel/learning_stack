@@ -1,0 +1,316 @@
+{
+  "flowId": "flow-750ab0d0-5219-40ce-8740-61cb18e04e43",
+  "stepId": "flow-750ab0d0-5219-40ce-8740-61cb18e04e43-step-018",
+  "record": {
+    "stepId": "flow-750ab0d0-5219-40ce-8740-61cb18e04e43-step-018",
+    "templateStepId": "decode:activity-editor",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:activity-editor",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T17:43:59.594Z",
+    "finishedAt": "2026-10-11T17:43:59.599Z",
+    "durationMilliseconds": 5,
+    "callStarted": null,
+    "inputHash": "00526c2a0f7426f1572316f7cd598225101e592e336c3030dbc33cc3c990f782",
+    "outputHash": "f0359b912c31c6ad0152670b8ed4b407db736592162bcb206424377be75f24a1",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\n  \"activity\": {\n    \"id\": \"slot_yin_yang\",\n    \"title\": \"阴阳对立统一\",\n    \"kind\": \"concept-lesson\",\n    \"purpose\": \"通过买菜和做饭的生活场景，理解阴阳作为观察相对状态的工具，学会对日常事物进行独立的阴阳分类和编码。\",\n    \"contentBlocks\": [\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot_yin_yang-intro\",\n        \"level\": 1,\n        \"text\": \"概念讲解：从买菜到做饭的阴阳\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot_yin_yang-prose-1\",\n        \"paragraphs\": [\n          \"想象一个虚构的教学场景：小明今天下班后要去菜市场买菜，然后回家做饭。他面对着一堆食材和厨具，需要理清先做什么、后做什么。在这个过程中，我们可以用“阴阳”来观察事物的相对状态。\",\n          \"阴阳不是两种固定的物质，而是一对用来描述相对状态的符号。简单来说，我们可以把“动”与“静”、“外”与“内”、“放”与“收”这些相对的方面分别归为阳和阴。阳倾向于代表主动、外显、释放的一面，而阴倾向于代表被动、内守、收敛的一面。重要的是，阴阳是相对的，必须在具体的对比中才能确定。\"\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot_yin_yang-example\",\n        \"level\": 2,\n        \"text\": \"示例：买菜与做饭中的阴阳编码\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot_yin_yang-prose-2\",\n        \"paragraphs\": [\n          \"我们来一步步看小明的买菜和做饭过程，并尝试用阴阳符号进行编码。假设我们用“阳”表示活动、向外、释放的状态，用“阴”表示静止、向内、收纳的状态。\",\n          \"首先，小明在菜市场“挑选”西红柿。挑选是一个主动的、向外的动作，我们可以把它编码为“阳”。当他把西红柿放进篮子里“装好”时，这个收纳的动作是向内、收敛的，我们可以编码为“阴”。\",\n          \"接着，他把菜篮子“提回家”。提着菜走动是活动的、向外的状态，属于“阳”；而到了家里，把菜“放进”冰箱，这个收纳和存放的动作属于“阴”。\",\n          \"最后是做饭。小明“切菜”是改变食材形状的主动动作，属于“阳”；切好后“静置”在盘子里，属于“阴”。他“开火”炒菜，火是主动发热、向外的，是“阳”；炒好后“盖上”锅盖保温，盖子是覆盖、向内的，是“阴”。\"\n        ]\n      },\n      {\n        \"type\": \"table\",\n        \"blockId\": \"slot_yin_yang-table-1\",\n        \"headers\": [\n          \"场景动作\",\n          \"状态描述\",\n          \"阴阳编码\"\n        ],\n        \"rows\": [\n          [\n            \"挑选西红柿\",\n            \"主动、向外\",\n            \"阳\"\n          ],\n          [\n            \"装进篮子\",\n            \"收纳、向内\",\n            \"阴\"\n          ],\n          [\n            \"提菜回家\",\n            \"活动、向外\",\n            \"阳\"\n          ],\n          [\n            \"放入冰箱\",\n            \"存放、向内\",\n            \"阴\"\n          ],\n          [\n            \"切菜\",\n            \"改变形状、主动\",\n            \"阳\"\n          ],\n          [\n            \"静置盘中\",\n            \"静止、收纳\",\n            \"阴\"\n          ],\n          [\n            \"开火炒菜\",\n            \"发热、向外\",\n            \"阳\"\n          ],\n          [\n            \"盖上锅盖\",\n            \"覆盖、向内\",\n            \"阴\"\n          ]\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot_yin_yang-experiment\",\n        \"level\": 2,\n        \"text\": \"小实验：改变状态，观察阴阳转换\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot_yin_yang-prose-3\",\n        \"paragraphs\": [\n          \"现在我们做一个小实验，看看改变一个条件后，阴阳编码会怎么变化。我们回到小明做饭的场景，这次我们只改变一个动作：把“切菜后静置”改为“切菜后直接下锅”。\",\n          \"原步骤：切菜（阳） -> 静置（阴） -> 下锅（阳）。\",\n          \"改变后：切菜（阳） -> 直接下锅（阳）。\",\n          \"在这个小实验中，我们只改变了“静置”这个中间状态，去掉了“阴”的收纳和停顿环节。请读者观察：去掉“阴”的环节后，整个流程的节奏有什么变化？从编码上看，连续两个“阳”动作之间缺少了“阴”的缓冲，这在传统解释中通常倾向于描述为一种连续、急促、不收纳的状态。这就是阴阳对立统一的表现：阴与阳相互依存，缺了阴，阳的节奏也会改变。\",\n          \"请读者尝试自己记录：如果小明在炒菜后，不“盖上锅盖”（阴），而是直接“盛出来”（阳），那么从炒菜到盛盘的过程中，阴阳是如何分布和变化的？\"\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot_yin_yang-summary\",\n        \"level\": 2,\n        \"text\": \"小结\"\n      },\n      {\n        \"type\": \"summary\",\n        \"blockId\": \"slot_yin_yang-summary-points\",\n        \"points\": [\n          \"阴阳是用来观察事物相对状态的符号，不是固定标签，通常与动静、内外、收放等状态相关。\",\n          \"在买菜和做饭的场景中，我们可以通过“主动/被动”、“向外/向内”、“释放/收纳”等维度对动作进行独立的阴阳分类和编码。\",\n          \"阴阳具有相对性，必须在具体的对比和关系中才能确定，不同情境下同一动作的阴阳属性可能不同。\",\n          \"阴阳相互依存，改变其中一个环节（如去掉“阴”的缓冲），会影响整体的节奏和状态描述，这体现了对立统一的关系。\"\n        ]\n      }\n    ],\n    \"questionBindings\": [\n      {\n        \"bindingId\": \"slot_yin_yang-binding-1\",\n        \"questionId\": \"slot_yin_yang-q1\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 0\n      },\n      {\n        \"bindingId\": \"slot_yin_yang-binding-2\",\n        \"questionId\": \"slot_yin_yang-q2\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 1\n      },\n      {\n        \"bindingId\": \"slot_yin_yang-binding-3\",\n        \"questionId\": \"slot_yin_yang-q3\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 2\n      },\n      {\n        \"bindingId\": \"slot_yin_yang-binding-4\",\n        \"questionId\": \"slot_yin_yang-q4\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 3\n      }\n    ],\n    \"completionRule\": {\n      \"type\": \"required-questions-correct\"\n    }\n  },\n  \"questions\": [\n    {\n      \"id\": \"slot_yin_yang-q1\",\n      \"prompt\": \"小丽在厨房里做饭时，以下哪个动作最符合“阴”的编码特征？\",\n      \"type\": \"single-choice\",\n      \"feedback\": {\n        \"correct\": \"正确。把洗好的菜放进沥水篮是一个收纳、向内的动作，符合“阴”的特征。题目问的是“阴”，所以需要选择收纳、向内或静止的动作。选项B正是这样的动作。\",\n        \"incorrect\": \"请再观察一下。题目要求找出最符合“阴”编码特征的动作。“阴”通常对应收纳、向内、静止或被动的状态。你可以对照表格中的“装进篮子”、“放入冰箱”等动作来理解。\"\n      },\n      \"knowledgePointIds\": [\n        \"slot_yin_yang-yin-yang-definition\"\n      ],\n      \"reviewable\": true,\n      \"choices\": [\n        {\n          \"id\": \"slot_yin_yang-q1-a\",\n          \"text\": \"洗菜\"\n        },\n        {\n          \"id\": \"slot_yin_yang-q1-b\",\n          \"text\": \"把洗好的菜放进沥水篮\"\n        },\n        {\n          \"id\": \"slot_yin_yang-q1-c\",\n          \"text\": \"提着锅走动\"\n        },\n        {\n          \"id\": \"slot_yin_yang-q1-d\",\n          \"text\": \"点燃灶台\"\n        }\n      ],\n      \"correctChoiceId\": \"slot_yin_yang-q1-b\"\n    },\n    {\n      \"id\": \"slot_yin_yang-q2\",\n      \"prompt\": \"小明在厨房里先“切土豆丝”（阳），然后“把切好的土豆丝放进冷水里浸泡”（阴）。根据本课的编码规则，这两个连续动作主要体现了阴阳的什么关系？\",\n      \"type\": \"single-choice\",\n      \"feedback\": {\n        \"correct\": \"正确。切土豆丝是主动改变形状的“阳”动作，而“放进冷水里浸泡”是一个收纳、静止、向内收敛的“阴”动作。这两个连续的动作展示了从“阳”到“阴”的转换和配合，体现了阴阳对立统一、相互依存的关系。\",\n        \"incorrect\": \"请回顾一下阴阳对立统一的含义。题目中的动作包含“切”（阳）和“浸泡”（阴），两个不同性质的符号在同一个流程中先后出现并相互配合，这正是阴阳对立统一的体现。注意不要只看其中一个动作。\"\n      },\n      \"knowledgePointIds\": [\n        \"slot_yin_yang-yin-yang-opposites\"\n      ],\n      \"reviewable\": true,\n      \"choices\": [\n        {\n          \"id\": \"slot_yin_yang-q2-a\",\n          \"text\": \"阴阳相互排斥，无法共存\"\n        },\n        {\n          \"id\": \"slot_yin_yang-q2-b\",\n          \"text\": \"阴阳对立统一，相互依存和转换\"\n        },\n        {\n          \"id\": \"slot_yin_yang-q2-c\",\n          \"text\": \"阴阳永远不变，始终处于同一状态\"\n        },\n        {\n          \"id\": \"slot_yin_yang-q2-d\",\n          \"text\": \"阴和阳是两种互不相关的物质\"\n        }\n      ],\n      \"correctChoiceId\": \"slot_yin_yang-q2-b\"\n    },\n    {\n      \"id\": \"slot_yin_yang-q3\",\n      \"prompt\": \"请使用本课的编码规则，对以下新情境进行独立分类和编码：小丽在办公室里“打开电脑开始工作”和“下班后关闭电脑离开”。请分别写出这两个动作对应的阴阳符号（用“阳”或“阴”回答）。\",\n      \"type\": \"short-answer\",\n      \"feedback\": {\n        \"correct\": \"正确。打开电脑开始工作是主动、向外、释放能量的状态，编码为“阳”；关闭电脑离开是收纳、静止、向内收敛的状态，编码为“阴”。你的分类符合本课关于动静、内外、收放的编码规则。\",\n        \"incorrect\": \"请对照本课的编码规则再思考一下。“打开电脑开始工作”是一个启动和活动的向外状态，应编码为“阳”；“关闭电脑离开”是一个结束和收纳的向内状态，应编码为“阴”。注意区分动作的开始与结束、活动与静止的相对状态。\"\n      },\n      \"knowledgePointIds\": [\n        \"slot_yin_yang-independent-classification\"\n      ],\n      \"reviewable\": true,\n      \"accepted\": {\n        \"normalize\": \"trim\",\n        \"values\": [\n          \"阳，阴\",\n          \"阳, 阴\",\n          \"阳、阴\"\n        ]\n      },\n      \"aiEnhanceFeedback\": false\n    },\n    {\n      \"id\": \"slot_yin_yang-q4\",\n      \"prompt\": \"在一个未演示过的新情境中：小张在图书馆里“借阅书籍”和“归还书籍”。根据本课的编码规则，以下关于这两个动作阴阳属性的描述，哪一项是正确的？\",\n      \"type\": \"single-choice\",\n      \"feedback\": {\n        \"correct\": \"正确。“借阅书籍”是把书从馆内带到馆外，是一个向外、获取、释放的过程，编码为“阳”；“归还书籍”是把书送回馆内，是一个向内、收纳、收敛的过程，编码为“阴”。这与本课中“挑选/装篮”、“提回家/放冰箱”的编码逻辑完全一致。\",\n        \"incorrect\": \"请回顾本课的编码规则。判断阴阳要看动作的方向是向外还是向内，是释放还是收纳。“借阅”是拿走，属于向外、获取，是“阳”；“归还”是送回，属于向内、收纳，是“阴”。注意不要把“借”和“还”的日常因果逻辑与阴阳符号混淆。\"\n      },\n      \"knowledgePointIds\": [\n        \"slot_yin_yang-transfer-new-context\"\n      ],\n      \"reviewable\": true,\n      \"choices\": [\n        {\n          \"id\": \"slot_yin_yang-q4-a\",\n          \"text\": \"借阅是阳，归还是阴\"\n        },\n        {\n          \"id\": \"slot_yin_yang-q4-b\",\n          \"text\": \"借阅是阴，归还是阳\"\n        },\n        {\n          \"id\": \"slot_yin_yang-q4-c\",\n          \"text\": \"借阅和归还都属于阳\"\n        },\n        {\n          \"id\": \"slot_yin_yang-q4-d\",\n          \"text\": \"借阅和归还都属于阴\"\n        }\n      ],\n      \"correctChoiceId\": \"slot_yin_yang-q4-a\"\n    }\n  ],\n  \"coveredGoals\": [\n    \"独立符号分类或编码\"\n  ],\n  \"teachingSummary\": \"本节课通过小明买菜和做饭的虚构教学场景，引入了阴阳作为观察相对状态的符号工具。我们详细讲解了阴阳在动静、内外、收放等维度的编码规则，并通过表格对挑选、装篮、提菜、切菜、炒菜等具体动作进行了完整的独立分类和编码示范。在小实验中，我们通过改变“静置”环节，观察了阴阳相互依存、缺一不可的对立统一关系。最后通过四道渐进检查题，从识别、理解到在新情境（办公室、图书馆）中的独立迁移应用，检验了学习者对阴阳符号的分类和编码能力。需要注意的是，阴阳仅作为传统文化中的结构观察语言，不构成对现实命运或吉凶的预测，不能替代现实证据和专业意见。\"\n}"
+  },
+  "output": {
+    "activity": {
+      "id": "slot_yin_yang",
+      "title": "阴阳对立统一",
+      "kind": "concept-lesson",
+      "purpose": "通过买菜和做饭的生活场景，理解阴阳作为观察相对状态的工具，学会对日常事物进行独立的阴阳分类和编码。",
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "blockId": "slot_yin_yang-intro",
+          "level": 1,
+          "text": "概念讲解：从买菜到做饭的阴阳"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_yin_yang-prose-1",
+          "paragraphs": [
+            "想象一个虚构的教学场景：小明今天下班后要去菜市场买菜，然后回家做饭。他面对着一堆食材和厨具，需要理清先做什么、后做什么。在这个过程中，我们可以用“阴阳”来观察事物的相对状态。",
+            "阴阳不是两种固定的物质，而是一对用来描述相对状态的符号。简单来说，我们可以把“动”与“静”、“外”与“内”、“放”与“收”这些相对的方面分别归为阳和阴。阳倾向于代表主动、外显、释放的一面，而阴倾向于代表被动、内守、收敛的一面。重要的是，阴阳是相对的，必须在具体的对比中才能确定。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot_yin_yang-example",
+          "level": 2,
+          "text": "示例：买菜与做饭中的阴阳编码"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_yin_yang-prose-2",
+          "paragraphs": [
+            "我们来一步步看小明的买菜和做饭过程，并尝试用阴阳符号进行编码。假设我们用“阳”表示活动、向外、释放的状态，用“阴”表示静止、向内、收纳的状态。",
+            "首先，小明在菜市场“挑选”西红柿。挑选是一个主动的、向外的动作，我们可以把它编码为“阳”。当他把西红柿放进篮子里“装好”时，这个收纳的动作是向内、收敛的，我们可以编码为“阴”。",
+            "接着，他把菜篮子“提回家”。提着菜走动是活动的、向外的状态，属于“阳”；而到了家里，把菜“放进”冰箱，这个收纳和存放的动作属于“阴”。",
+            "最后是做饭。小明“切菜”是改变食材形状的主动动作，属于“阳”；切好后“静置”在盘子里，属于“阴”。他“开火”炒菜，火是主动发热、向外的，是“阳”；炒好后“盖上”锅盖保温，盖子是覆盖、向内的，是“阴”。"
+          ]
+        },
+        {
+          "type": "table",
+          "blockId": "slot_yin_yang-table-1",
+          "headers": [
+            "场景动作",
+            "状态描述",
+            "阴阳编码"
+          ],
+          "rows": [
+            [
+              "挑选西红柿",
+              "主动、向外",
+              "阳"
+            ],
+            [
+              "装进篮子",
+              "收纳、向内",
+              "阴"
+            ],
+            [
+              "提菜回家",
+              "活动、向外",
+              "阳"
+            ],
+            [
+              "放入冰箱",
+              "存放、向内",
+              "阴"
+            ],
+            [
+              "切菜",
+              "改变形状、主动",
+              "阳"
+            ],
+            [
+              "静置盘中",
+              "静止、收纳",
+              "阴"
+            ],
+            [
+              "开火炒菜",
+              "发热、向外",
+              "阳"
+            ],
+            [
+              "盖上锅盖",
+              "覆盖、向内",
+              "阴"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot_yin_yang-experiment",
+          "level": 2,
+          "text": "小实验：改变状态，观察阴阳转换"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_yin_yang-prose-3",
+          "paragraphs": [
+            "现在我们做一个小实验，看看改变一个条件后，阴阳编码会怎么变化。我们回到小明做饭的场景，这次我们只改变一个动作：把“切菜后静置”改为“切菜后直接下锅”。",
+            "原步骤：切菜（阳） -> 静置（阴） -> 下锅（阳）。",
+            "改变后：切菜（阳） -> 直接下锅（阳）。",
+            "在这个小实验中，我们只改变了“静置”这个中间状态，去掉了“阴”的收纳和停顿环节。请读者观察：去掉“阴”的环节后，整个流程的节奏有什么变化？从编码上看，连续两个“阳”动作之间缺少了“阴”的缓冲，这在传统解释中通常倾向于描述为一种连续、急促、不收纳的状态。这就是阴阳对立统一的表现：阴与阳相互依存，缺了阴，阳的节奏也会改变。",
+            "请读者尝试自己记录：如果小明在炒菜后，不“盖上锅盖”（阴），而是直接“盛出来”（阳），那么从炒菜到盛盘的过程中，阴阳是如何分布和变化的？"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot_yin_yang-summary",
+          "level": 2,
+          "text": "小结"
+        },
+        {
+          "type": "summary",
+          "blockId": "slot_yin_yang-summary-points",
+          "points": [
+            "阴阳是用来观察事物相对状态的符号，不是固定标签，通常与动静、内外、收放等状态相关。",
+            "在买菜和做饭的场景中，我们可以通过“主动/被动”、“向外/向内”、“释放/收纳”等维度对动作进行独立的阴阳分类和编码。",
+            "阴阳具有相对性，必须在具体的对比和关系中才能确定，不同情境下同一动作的阴阳属性可能不同。",
+            "阴阳相互依存，改变其中一个环节（如去掉“阴”的缓冲），会影响整体的节奏和状态描述，这体现了对立统一的关系。"
+          ]
+        }
+      ],
+      "questionBindings": [
+        {
+          "bindingId": "slot_yin_yang-binding-1",
+          "questionId": "slot_yin_yang-q1",
+          "placement": "activity-end",
+          "required": true,
+          "order": 0
+        },
+        {
+          "bindingId": "slot_yin_yang-binding-2",
+          "questionId": "slot_yin_yang-q2",
+          "placement": "activity-end",
+          "required": true,
+          "order": 1
+        },
+        {
+          "bindingId": "slot_yin_yang-binding-3",
+          "questionId": "slot_yin_yang-q3",
+          "placement": "activity-end",
+          "required": true,
+          "order": 2
+        },
+        {
+          "bindingId": "slot_yin_yang-binding-4",
+          "questionId": "slot_yin_yang-q4",
+          "placement": "activity-end",
+          "required": true,
+          "order": 3
+        }
+      ],
+      "completionRule": {
+        "type": "required-questions-correct"
+      }
+    },
+    "questions": [
+      {
+        "id": "slot_yin_yang-q1",
+        "prompt": "小丽在厨房里做饭时，以下哪个动作最符合“阴”的编码特征？",
+        "type": "single-choice",
+        "feedback": {
+          "correct": "正确。把洗好的菜放进沥水篮是一个收纳、向内的动作，符合“阴”的特征。题目问的是“阴”，所以需要选择收纳、向内或静止的动作。选项B正是这样的动作。",
+          "incorrect": "请再观察一下。题目要求找出最符合“阴”编码特征的动作。“阴”通常对应收纳、向内、静止或被动的状态。你可以对照表格中的“装进篮子”、“放入冰箱”等动作来理解。"
+        },
+        "knowledgePointIds": [
+          "slot_yin_yang-yin-yang-definition"
+        ],
+        "reviewable": true,
+        "choices": [
+          {
+            "id": "slot_yin_yang-q1-a",
+            "text": "洗菜"
+          },
+          {
+            "id": "slot_yin_yang-q1-b",
+            "text": "把洗好的菜放进沥水篮"
+          },
+          {
+            "id": "slot_yin_yang-q1-c",
+            "text": "提着锅走动"
+          },
+          {
+            "id": "slot_yin_yang-q1-d",
+            "text": "点燃灶台"
+          }
+        ],
+        "correctChoiceId": "slot_yin_yang-q1-b"
+      },
+      {
+        "id": "slot_yin_yang-q2",
+        "prompt": "小明在厨房里先“切土豆丝”（阳），然后“把切好的土豆丝放进冷水里浸泡”（阴）。根据本课的编码规则，这两个连续动作主要体现了阴阳的什么关系？",
+        "type": "single-choice",
+        "feedback": {
+          "correct": "正确。切土豆丝是主动改变形状的“阳”动作，而“放进冷水里浸泡”是一个收纳、静止、向内收敛的“阴”动作。这两个连续的动作展示了从“阳”到“阴”的转换和配合，体现了阴阳对立统一、相互依存的关系。",
+          "incorrect": "请回顾一下阴阳对立统一的含义。题目中的动作包含“切”（阳）和“浸泡”（阴），两个不同性质的符号在同一个流程中先后出现并相互配合，这正是阴阳对立统一的体现。注意不要只看其中一个动作。"
+        },
+        "knowledgePointIds": [
+          "slot_yin_yang-yin-yang-opposites"
+        ],
+        "reviewable": true,
+        "choices": [
+          {
+            "id": "slot_yin_yang-q2-a",
+            "text": "阴阳相互排斥，无法共存"
+          },
+          {
+            "id": "slot_yin_yang-q2-b",
+            "text": "阴阳对立统一，相互依存和转换"
+          },
+          {
+            "id": "slot_yin_yang-q2-c",
+            "text": "阴阳永远不变，始终处于同一状态"
+          },
+          {
+            "id": "slot_yin_yang-q2-d",
+            "text": "阴和阳是两种互不相关的物质"
+          }
+        ],
+        "correctChoiceId": "slot_yin_yang-q2-b"
+      },
+      {
+        "id": "slot_yin_yang-q3",
+        "prompt": "请使用本课的编码规则，对以下新情境进行独立分类和编码：小丽在办公室里“打开电脑开始工作”和“下班后关闭电脑离开”。请分别写出这两个动作对应的阴阳符号（用“阳”或“阴”回答）。",
+        "type": "short-answer",
+        "feedback": {
+          "correct": "正确。打开电脑开始工作是主动、向外、释放能量的状态，编码为“阳”；关闭电脑离开是收纳、静止、向内收敛的状态，编码为“阴”。你的分类符合本课关于动静、内外、收放的编码规则。",
+          "incorrect": "请对照本课的编码规则再思考一下。“打开电脑开始工作”是一个启动和活动的向外状态，应编码为“阳”；“关闭电脑离开”是一个结束和收纳的向内状态，应编码为“阴”。注意区分动作的开始与结束、活动与静止的相对状态。"
+        },
+        "knowledgePointIds": [
+          "slot_yin_yang-independent-classification"
+        ],
+        "reviewable": true,
+        "accepted": {
+          "normalize": "trim",
+          "values": [
+            "阳，阴",
+            "阳, 阴",
+            "阳、阴"
+          ]
+        },
+        "aiEnhanceFeedback": false
+      },
+      {
+        "id": "slot_yin_yang-q4",
+        "prompt": "在一个未演示过的新情境中：小张在图书馆里“借阅书籍”和“归还书籍”。根据本课的编码规则，以下关于这两个动作阴阳属性的描述，哪一项是正确的？",
+        "type": "single-choice",
+        "feedback": {
+          "correct": "正确。“借阅书籍”是把书从馆内带到馆外，是一个向外、获取、释放的过程，编码为“阳”；“归还书籍”是把书送回馆内，是一个向内、收纳、收敛的过程，编码为“阴”。这与本课中“挑选/装篮”、“提回家/放冰箱”的编码逻辑完全一致。",
+          "incorrect": "请回顾本课的编码规则。判断阴阳要看动作的方向是向外还是向内，是释放还是收纳。“借阅”是拿走，属于向外、获取，是“阳”；“归还”是送回，属于向内、收纳，是“阴”。注意不要把“借”和“还”的日常因果逻辑与阴阳符号混淆。"
+        },
+        "knowledgePointIds": [
+          "slot_yin_yang-transfer-new-context"
+        ],
+        "reviewable": true,
+        "choices": [
+          {
+            "id": "slot_yin_yang-q4-a",
+            "text": "借阅是阳，归还是阴"
+          },
+          {
+            "id": "slot_yin_yang-q4-b",
+            "text": "借阅是阴，归还是阳"
+          },
+          {
+            "id": "slot_yin_yang-q4-c",
+            "text": "借阅和归还都属于阳"
+          },
+          {
+            "id": "slot_yin_yang-q4-d",
+            "text": "借阅和归还都属于阴"
+          }
+        ],
+        "correctChoiceId": "slot_yin_yang-q4-a"
+      }
+    ],
+    "coveredGoals": [
+      "独立符号分类或编码"
+    ],
+    "teachingSummary": "本节课通过小明买菜和做饭的虚构教学场景，引入了阴阳作为观察相对状态的符号工具。我们详细讲解了阴阳在动静、内外、收放等维度的编码规则，并通过表格对挑选、装篮、提菜、切菜、炒菜等具体动作进行了完整的独立分类和编码示范。在小实验中，我们通过改变“静置”环节，观察了阴阳相互依存、缺一不可的对立统一关系。最后通过四道渐进检查题，从识别、理解到在新情境（办公室、图书馆）中的独立迁移应用，检验了学习者对阴阳符号的分类和编码能力。需要注意的是，阴阳仅作为传统文化中的结构观察语言，不构成对现实命运或吉凶的预测，不能替代现实证据和专业意见。"
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "00526c2a0f7426f1572316f7cd598225101e592e336c3030dbc33cc3c990f782",
+  "outputHash": "f0359b912c31c6ad0152670b8ed4b407db736592162bcb206424377be75f24a1",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

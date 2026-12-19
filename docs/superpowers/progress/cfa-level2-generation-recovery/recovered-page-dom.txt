@@ -1,0 +1,194 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - paragraph: Learning Studio
+  - navigation "工作区切换":
+    - link "学习":
+      - /url: /learn/courses
+    - link "制作":
+      - /url: /author/courses
+- navigation "工作区导航":
+  - paragraph: 学习
+  - link "课程":
+    - /url: /learn/courses
+  - paragraph: 制作
+  - link "课程库":
+    - /url: /author/courses
+  - link "用 AI 创建课程":
+    - /url: /author/syllabus/new
+- main:
+  - link "← 返回课程总览":
+    - /url: /learn/courses/cc77b8e8a893c08d8
+  - heading "v1 · 学习中" [level=1]
+  - paragraph: 进度：0/10 个活动已完成
+  - navigation:
+    - list "学习步骤":
+      - generic: 当前 · 伦理与职业标准复习
+      - generic: 量化方法复习
+      - generic: 经济学复习
+      - generic: 财务报表分析复习
+      - generic: 公司发行人复习
+      - generic: 权益投资复习
+      - generic: 固定收益复习
+      - generic: 衍生品复习
+      - generic: 另类投资复习
+      - generic: 投资组合管理复习与整体测验
+  - heading "伦理与职业标准复习 slot_0" [level=2]
+  - paragraph: 回顾伦理与职业标准的核心概念，掌握适当性标准与夏普比率的量化应用，完成复习测验。
+  - heading "伦理与职业标准" [level=3]
+  - paragraph: 在资产管理与投资顾问业务中，伦理与职业标准（Ethics and Professional Standards）是保护投资者利益的基石。本节课我们以 CFA 协会《伦理与职业标准》中的标准 III(C) 适当性（Suitability）和标准 V(A) 审慎与合理依据（Diligence and Reasonable Basis）为核心，通过一个具体的量化决策情境，复习并应用这些核心概念。
+  - paragraph: 情境：一位投资顾问正在为一位风险承受能力有限的客户评估一个高增长投资组合。直觉上，高收益往往伴随高风险，顾问不能只顾追求业绩而忽视客户的风险偏好，必须通过量化指标确保推荐的适当性。
+  - region "教学公式":
+    - 'math "SR = \\frac{E(R_p) - R_f}{\\sigma_p}"':
+      - generic: SR
+      - generic: =
+      - generic: E
+      - generic: (
+      - generic: R
+      - generic: p
+      - generic: )
+      - generic: "-"
+      - generic: R
+      - generic: f
+      - generic: σ
+      - generic: p
+  - paragraph: 在伦理与职业标准框架下，标准 III(C) 适当性（Suitability）要求投资建议必须适合客户的具体情况，包括客户的财务目标和风险承受能力。其中，投资组合的整体风险（通常以波动率 σ_p 衡量）不得超过客户预设的最大风险承受上限（Max_σ_c）。同时，标准 V(A) 审慎与合理依据（Diligence and Reasonable Basis）要求投资推荐必须基于充分的研究和合理的依据，常用夏普比率（Sharpe Ratio, SR）来衡量每单位风险所获得的超额回报。在实际推荐中，必须同时满足适当性要求和合理依据要求：组合波动率需在客户限制之内，且夏普比率合理，推荐才符合伦理与职业标准。
+  - region "教学表格":
+    - table:
+      - rowgroup:
+        - row "符号 含义 本例数值 单位":
+          - columnheader "符号"
+          - columnheader "含义"
+          - columnheader "本例数值"
+          - columnheader "单位"
+      - rowgroup:
+        - row "E(R_p) 高增长组合的预期收益率 12.0 %":
+          - cell "E(R_p)"
+          - cell "高增长组合的预期收益率"
+          - cell "12.0"
+          - cell "%"
+        - row "σ_p 高增长组合的波动率（风险） 18.0 %":
+          - cell "σ_p"
+          - cell "高增长组合的波动率（风险）"
+          - cell "18.0"
+          - cell "%"
+        - row "R_f 无风险利率 3.0 %":
+          - cell "R_f"
+          - cell "无风险利率"
+          - cell "3.0"
+          - cell "%"
+        - row "Max_σ_c 客户最大可承受波动率限制 15.0 %":
+          - cell "Max_σ_c"
+          - cell "客户最大可承受波动率限制"
+          - cell "15.0"
+          - cell "%"
+        - row "RTS_c 客户风险承受评分 7 /10 (中高)":
+          - cell "RTS_c"
+          - cell "客户风险承受评分"
+          - cell "7"
+          - cell "/10 (中高)"
+  - paragraph: 我们将数值代入公式进行完整计算，并分析其伦理与实践含义。首先计算该组合的夏普比率（SR），然后进行适当性风险约束检查。
+  - region "教学表格":
+    - table:
+      - rowgroup:
+        - row "步骤 计算与代入过程 中间结果 伦理与实践含义":
+          - columnheader "步骤"
+          - columnheader "计算与代入过程"
+          - columnheader "中间结果"
+          - columnheader "伦理与实践含义"
+      - rowgroup:
+        - row "1. 计算超额收益 E(R_p) - R_f = 12.0% - 3.0% 9.0% 组合相比无风险资产的超额回报。":
+          - cell "1. 计算超额收益"
+          - cell "E(R_p) - R_f = 12.0% - 3.0%"
+          - cell "9.0%"
+          - cell "组合相比无风险资产的超额回报。"
+        - row "2. 计算夏普比率 (SR) SR = 9.0% / 18.0% 0.50 每单位风险带来 0.50 单位的超额收益，属于合理水平。":
+          - cell "2. 计算夏普比率 (SR)"
+          - cell "SR = 9.0% / 18.0%"
+          - cell "0.50"
+          - cell "每单位风险带来 0.50 单位的超额收益，属于合理水平。"
+        - row "3. 检查风险约束 σ_p (18.0%) vs Max_σ_c (15.0%) 超出 3.0% 组合实际风险（18%）大于客户最大承受力（15%）。":
+          - cell "3. 检查风险约束"
+          - cell "σ_p (18.0%) vs Max_σ_c (15.0%)"
+          - cell "超出 3.0%"
+          - cell "组合实际风险（18%）大于客户最大承受力（15%）。"
+        - row "4. 伦理与适当性结论 比较 σ_p 与 Max_σ_c 不满足适当性 直接推荐该组合违反了标准 III(C)，存在合规与伦理风险。":
+          - cell "4. 伦理与适当性结论"
+          - cell "比较 σ_p 与 Max_σ_c"
+          - cell "不满足适当性"
+          - cell "直接推荐该组合违反了标准 III(C)，存在合规与伦理风险。"
+  - note: 常见误区：部分顾问可能认为该组合夏普比率高达 0.50，且预期收益 12% 很具吸引力，从而推荐给客户。然而，伦理与职业标准明确规定，适当性检查是首要前提。当组合波动率（18%）超出客户风险上限（15%）时，无论夏普比率多高，直接推荐都是不适当的。必须通过调整资产配置权重来降低组合整体风险。
+  - paragraph: 为了解决这一伦理冲突，顾问需要计算该高增长组合在客户组合中的最大配置比例 w。假设其余资金（1-w）配置于无风险资产（波动率为 0%），则调整后组合的整体波动率 σ_adjusted = w * σ_p。要满足适当性要求，需满足：
+  - paragraph: w * 18.0% <= 15.0%
+  - paragraph: 求解可得：w <= 83.33%。这意味着顾问最多可将 83.33% 的资金配置于该高增长组合，其余配置于无风险资产，从而使整体波动率降至 15% 以内，此时推荐才符合伦理与职业标准。
+  - paragraph: 为了深化理解，我们进行一个小的参数变化实验：假设客户的个人风险承受评分（RTS_c）从 7 提高到 8，其最大可承受波动率限制（Max_σ_c）相应从 15.0% 上调至 18.0%。其他参数保持不变（高增长组合波动率 σ_p = 18.0%，预期收益率 E(R_p) = 12.0%，无风险利率 R_f = 3.0%）。
+  - region "教学表格":
+    - table:
+      - rowgroup:
+        - row "参数变化 原参数值 新参数值 计算与约束检查 伦理与适当性结论":
+          - columnheader "参数变化"
+          - columnheader "原参数值"
+          - columnheader "新参数值"
+          - columnheader "计算与约束检查"
+          - columnheader "伦理与适当性结论"
+      - rowgroup:
+        - row "客户最大波动率限制 (Max_σ_c) 15.0% 18.0% σ_p (18.0%) <= Max_σ_c (18.0%) 满足适当性，可全额 (100%) 配置该组合。":
+          - cell "客户最大波动率限制 (Max_σ_c)"
+          - cell "15.0%"
+          - cell "18.0%"
+          - cell "σ_p (18.0%) <= Max_σ_c (18.0%)"
+          - cell "满足适当性，可全额 (100%) 配置该组合。"
+        - row "夏普比率 (SR) 0.50 0.50 (未变) SR = (12% - 3%) / 18% = 0.50 风险调整后收益依然合理，推荐完全合规。":
+          - cell "夏普比率 (SR)"
+          - cell "0.50"
+          - cell "0.50 (未变)"
+          - cell "SR = (12% - 3%) / 18% = 0.50"
+          - cell "风险调整后收益依然合理，推荐完全合规。"
+  - paragraph: 实验结论：当客户的风险承受能力提升，使得其最大波动率限制等于或大于组合波动率时，原本不适当的全额投资建议变得完全适当。这说明伦理与适当性不是静态的，而是高度依赖于客户个体特征参数的动态匹配过程。
+  - term:
+    - text: Suitability
+    - generic: （适当性）
+  - definition: 投资建议必须适合客户的具体情况、财务目标和风险承受能力。
+  - term:
+    - text: Diligence and Reasonable Basis
+    - generic: （审慎与合理依据）
+  - definition: 投资分析和推荐必须基于充分的研究、合理的依据和 diligent 的调查。
+  - term:
+    - text: Sharpe Ratio
+    - generic: （夏普比率）
+  - definition: 衡量投资组合每承受一单位总风险所获得的超额回报的指标。
+  - term:
+    - text: Volatility
+    - generic: （波动率）
+  - definition: 衡量投资组合收益率波动程度的风险指标，通常用标准差表示。
+  - paragraph: 现在进行迁移检查。请使用以下独立的新参数进行计算，以检验你对伦理与职业标准中适当性、夏普比率及配置比例计算的理解。（请注意：以下检查题的数值与前面的示例不同，请独立计算）。
+  - paragraph: 新参数：某客户的风险上限为 12.0%，无风险利率为 4.0%。顾问推荐的组合预期收益率为 15.0%，波动率为 20.0%。
+  - complementary "活动检查点":
+    - heading "检查点" [level=3]
+    - paragraph: 完成本活动要求的作答后继续。
+    - paragraph:
+      - strong: 在上述新参数下（客户风险上限 12.0%，推荐组合波动率 20.0%），关于该投资建议的适当性，以下说法哪项是正确的？
+    - radio "推荐是适当的，因为组合预期收益率高达 15.0%"
+    - text: 推荐是适当的，因为组合预期收益率高达 15.0%
+    - radio "推荐不适当，因为组合波动率（20.0%）超过了客户的风险上限（12.0%），违反了标准 III(C) 的适当性要求"
+    - text: 推荐不适当，因为组合波动率（20.0%）超过了客户的风险上限（12.0%），违反了标准 III(C) 的适当性要求
+    - radio "只要客户口头同意，波动率超限也是适当的"
+    - text: 只要客户口头同意，波动率超限也是适当的
+    - radio "适当性只看预期收益，不看波动率"
+    - text: 适当性只看预期收益，不看波动率
+    - button "提交答案"
+    - paragraph:
+      - strong: 请计算新参数下推荐组合的夏普比率（Sharpe Ratio）。（提示：预期收益率 15.0%，波动率 20.0%，无风险利率 4.0%）
+    - radio "0.55"
+    - text: "0.55"
+    - radio "0.60"
+    - text: "0.60"
+    - radio "0.45"
+    - text: "0.45"
+    - radio "0.50"
+    - text: "0.50"
+    - button "提交答案"
+    - paragraph:
+      - strong: 在新参数下（组合波动率 20.0%，客户最大风险上限 12.0%），为了使推荐满足伦理适当性要求，假设其余资金配置于无风险资产（波动率为 0%），该高增长组合的最大配置比例是多少？只输入数字，不写单位或千分位，精确到小数点后一位。
+    - textbox
+    - button "提交答案"

@@ -1,0 +1,173 @@
+[
+  {
+    "source": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\plan.json",
+    "evidence": "D:\\proj\\learning_stack\\docs\\superpowers\\progress\\metaphysics-course-integration\\run-4\\adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\plan.json",
+    "relativePath": "adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\plan.json",
+    "sha256": "726c2eb0dec701177477433e600b8e1f7d0488343a7707bea4e524f3cb1b7845",
+    "copiedSha256": "726c2eb0dec701177477433e600b8e1f7d0488343a7707bea4e524f3cb1b7845",
+    "bytes": 3302,
+    "identical": true
+  },
+  {
+    "source": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\run.json",
+    "evidence": "D:\\proj\\learning_stack\\docs\\superpowers\\progress\\metaphysics-course-integration\\run-4\\adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\run.json",
+    "relativePath": "adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\run.json",
+    "sha256": "8ca92891f539ea12e4ca535ee2172888210ed3fa17bc169acced1b0ba6cf265d",
+    "copiedSha256": "8ca92891f539ea12e4ca535ee2172888210ed3fa17bc169acced1b0ba6cf265d",
+    "bytes": 633,
+    "identical": true
+  },
+  {
+    "source": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\session.json",
+    "evidence": "D:\\proj\\learning_stack\\docs\\superpowers\\progress\\metaphysics-course-integration\\run-4\\adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\session.json",
+    "relativePath": "adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\session.json",
+    "sha256": "ebe9f3b140356b56bd8739df7e1e1befd7716f69ca4988e1719e75671e70aab0",
+    "copiedSha256": "ebe9f3b140356b56bd8739df7e1e1befd7716f69ca4988e1719e75671e70aab0",
+    "bytes": 359,
+    "identical": true
+  },
+  {
+    "source": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\activities\\act-snap-9be29ca7ecd64b96\\content.json",
+    "evidence": "D:\\proj\\learning_stack\\docs\\superpowers\\progress\\metaphysics-course-integration\\run-4\\adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\activities\\act-snap-9be29ca7ecd64b96\\content.json",
+    "relativePath": "adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\activities\\act-snap-9be29ca7ecd64b96\\content.json",
+    "sha256": "bf640884762bf69effb72d1a18a668c16243a14c06b510e02f42cf37feb159af",
+    "copiedSha256": "bf640884762bf69effb72d1a18a668c16243a14c06b510e02f42cf37feb159af",
+    "bytes": 4329,
+    "identical": true
+  },
+  {
+    "source": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\activities\\act-snap-9be29ca7ecd64b96\\manifest.json",
+    "evidence": "D:\\proj\\learning_stack\\docs\\superpowers\\progress\\metaphysics-course-integration\\run-4\\adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\activities\\act-snap-9be29ca7ecd64b96\\manifest.json",
+    "relativePath": "adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\activities\\act-snap-9be29ca7ecd64b96\\manifest.json",
+    "sha256": "700b9e2a6e98ac01fc17974e550a69bad22a0b2619c8c5aa73895dcc4ee2a65b",
+    "copiedSha256": "700b9e2a6e98ac01fc17974e550a69bad22a0b2619c8c5aa73895dcc4ee2a65b",
+    "bytes": 1578,
+    "identical": true
+  },
+  {
+    "source": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\activities\\act-snap-9be29ca7ecd64b96\\questions.json",
+    "evidence": "D:\\proj\\learning_stack\\docs\\superpowers\\progress\\metaphysics-course-integration\\run-4\\adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\activities\\act-snap-9be29ca7ecd64b96\\questions.json",
+    "relativePath": "adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\activities\\act-snap-9be29ca7ecd64b96\\questions.json",
+    "sha256": "84fd0b0319e1f8ed28c3383c4eb3d4466b65ef164c5304a6c5876c1307355a00",
+    "copiedSha256": "84fd0b0319e1f8ed28c3383c4eb3d4466b65ef164c5304a6c5876c1307355a00",
+    "bytes": 861,
+    "identical": true
+  },
+  {
+    "source": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\inputs\\adapt-job-2e43023dec3647a2.json",
+    "evidence": "D:\\proj\\learning_stack\\docs\\superpowers\\progress\\metaphysics-course-integration\\run-4\\adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\inputs\\adapt-job-2e43023dec3647a2.json",
+    "relativePath": "adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\inputs\\adapt-job-2e43023dec3647a2.json",
+    "sha256": "5c445a86be582e686427f150bc3b16d6c0a9b32c13b1cc30204e2bf929e53912",
+    "copiedSha256": "5c445a86be582e686427f150bc3b16d6c0a9b32c13b1cc30204e2bf929e53912",
+    "bytes": 21213,
+    "identical": true
+  },
+  {
+    "source": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\inputs\\adapt-job-399d98537c7e4f10.json",
+    "evidence": "D:\\proj\\learning_stack\\docs\\superpowers\\progress\\metaphysics-course-integration\\run-4\\adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\inputs\\adapt-job-399d98537c7e4f10.json",
+    "relativePath": "adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\inputs\\adapt-job-399d98537c7e4f10.json",
+    "sha256": "ff2eeabd7b1fa3de46a62975f93a8311d53c0c7624681f790e78c74e0b0ce2fd",
+    "copiedSha256": "ff2eeabd7b1fa3de46a62975f93a8311d53c0c7624681f790e78c74e0b0ce2fd",
+    "bytes": 16710,
+    "identical": true
+  },
+  {
+    "source": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\jobs\\adapt-job-2e43023dec3647a2.json",
+    "evidence": "D:\\proj\\learning_stack\\docs\\superpowers\\progress\\metaphysics-course-integration\\run-4\\adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\jobs\\adapt-job-2e43023dec3647a2.json",
+    "relativePath": "adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\jobs\\adapt-job-2e43023dec3647a2.json",
+    "sha256": "b203947c692975812c1301a9fbd64cda29abf9ad1460c355d4b1bdb72a8841a4",
+    "copiedSha256": "b203947c692975812c1301a9fbd64cda29abf9ad1460c355d4b1bdb72a8841a4",
+    "bytes": 574,
+    "identical": true
+  },
+  {
+    "source": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\jobs\\adapt-job-399d98537c7e4f10.json",
+    "evidence": "D:\\proj\\learning_stack\\docs\\superpowers\\progress\\metaphysics-course-integration\\run-4\\adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\jobs\\adapt-job-399d98537c7e4f10.json",
+    "relativePath": "adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\jobs\\adapt-job-399d98537c7e4f10.json",
+    "sha256": "31e2d3c254c1a6e358220073d18639ddd90d29761c219905a20db9ecd2860d47",
+    "copiedSha256": "31e2d3c254c1a6e358220073d18639ddd90d29761c219905a20db9ecd2860d47",
+    "bytes": 562,
+    "identical": true
+  },
+  {
+    "source": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive-diagnostics\\adapt-job-399d98537c7e4f10\\1.json",
+    "evidence": "D:\\proj\\learning_stack\\docs\\superpowers\\progress\\metaphysics-course-integration\\run-4\\adaptive-diagnostics\\adapt-job-399d98537c7e4f10\\1.json",
+    "relativePath": "adaptive-diagnostics\\adapt-job-399d98537c7e4f10\\1.json",
+    "sha256": "15b9c73f604a16122b43f7009ff4c0579055e742772769772c72243f46afffa9",
+    "copiedSha256": "15b9c73f604a16122b43f7009ff4c0579055e742772769772c72243f46afffa9",
+    "bytes": 71,
+    "identical": true
+  },
+  {
+    "source": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive-diagnostics\\adapt-job-399d98537c7e4f10\\1.txt",
+    "evidence": "D:\\proj\\learning_stack\\docs\\superpowers\\progress\\metaphysics-course-integration\\run-4\\adaptive-diagnostics\\adapt-job-399d98537c7e4f10\\1.txt",
+    "relativePath": "adaptive-diagnostics\\adapt-job-399d98537c7e4f10\\1.txt",
+    "sha256": "95d51f7de067b6a5de1003d1a74df4097fe66c5e7a015009f38fa4d65ed09b35",
+    "copiedSha256": "95d51f7de067b6a5de1003d1a74df4097fe66c5e7a015009f38fa4d65ed09b35",
+    "bytes": 2987,
+    "identical": true
+  },
+  {
+    "source": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive-diagnostics\\adapt-job-2e43023dec3647a2\\1.draft.json",
+    "evidence": "D:\\proj\\learning_stack\\docs\\superpowers\\progress\\metaphysics-course-integration\\run-4\\adaptive-diagnostics\\adapt-job-2e43023dec3647a2\\1.draft.json",
+    "relativePath": "adaptive-diagnostics\\adapt-job-2e43023dec3647a2\\1.draft.json",
+    "sha256": "ebbee909070169ad972d23e06840771b68426ec33ed8b7dfbea7c6601d00106b",
+    "copiedSha256": "ebbee909070169ad972d23e06840771b68426ec33ed8b7dfbea7c6601d00106b",
+    "bytes": 449,
+    "identical": true
+  },
+  {
+    "source": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive-diagnostics\\adapt-job-2e43023dec3647a2\\1.draft.txt",
+    "evidence": "D:\\proj\\learning_stack\\docs\\superpowers\\progress\\metaphysics-course-integration\\run-4\\adaptive-diagnostics\\adapt-job-2e43023dec3647a2\\1.draft.txt",
+    "relativePath": "adaptive-diagnostics\\adapt-job-2e43023dec3647a2\\1.draft.txt",
+    "sha256": "3b1d78d14284e92d7cd6da7475769ed680d875e5d45292b57f08f3947cdea582",
+    "copiedSha256": "3b1d78d14284e92d7cd6da7475769ed680d875e5d45292b57f08f3947cdea582",
+    "bytes": 4540,
+    "identical": true
+  },
+  {
+    "source": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive-diagnostics\\adapt-job-2e43023dec3647a2\\1.editor.json",
+    "evidence": "D:\\proj\\learning_stack\\docs\\superpowers\\progress\\metaphysics-course-integration\\run-4\\adaptive-diagnostics\\adapt-job-2e43023dec3647a2\\1.editor.json",
+    "relativePath": "adaptive-diagnostics\\adapt-job-2e43023dec3647a2\\1.editor.json",
+    "sha256": "20cb5c2021a5f103a6324ed5950618a9f5e25e63c486fd2afac22be115aabe08",
+    "copiedSha256": "20cb5c2021a5f103a6324ed5950618a9f5e25e63c486fd2afac22be115aabe08",
+    "bytes": 450,
+    "identical": true
+  },
+  {
+    "source": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive-diagnostics\\adapt-job-2e43023dec3647a2\\1.editor.txt",
+    "evidence": "D:\\proj\\learning_stack\\docs\\superpowers\\progress\\metaphysics-course-integration\\run-4\\adaptive-diagnostics\\adapt-job-2e43023dec3647a2\\1.editor.txt",
+    "relativePath": "adaptive-diagnostics\\adapt-job-2e43023dec3647a2\\1.editor.txt",
+    "sha256": "38ec3fb30df1ea826ca2b2d7266189a4e9421464912f3e1853320c860a01b5fe",
+    "copiedSha256": "38ec3fb30df1ea826ca2b2d7266189a4e9421464912f3e1853320c860a01b5fe",
+    "bytes": 6198,
+    "identical": true
+  },
+  {
+    "source": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive-diagnostics\\adapt-job-2e43023dec3647a2\\1.json",
+    "evidence": "D:\\proj\\learning_stack\\docs\\superpowers\\progress\\metaphysics-course-integration\\run-4\\adaptive-diagnostics\\adapt-job-2e43023dec3647a2\\1.json",
+    "relativePath": "adaptive-diagnostics\\adapt-job-2e43023dec3647a2\\1.json",
+    "sha256": "f4400ac728d257babd84dc2087eacf0bc2739f8a08fc659d6bc693af07140ed1",
+    "copiedSha256": "f4400ac728d257babd84dc2087eacf0bc2739f8a08fc659d6bc693af07140ed1",
+    "bytes": 449,
+    "identical": true
+  },
+  {
+    "source": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\adaptive-diagnostics\\adapt-job-2e43023dec3647a2\\1.txt",
+    "evidence": "D:\\proj\\learning_stack\\docs\\superpowers\\progress\\metaphysics-course-integration\\run-4\\adaptive-diagnostics\\adapt-job-2e43023dec3647a2\\1.txt",
+    "relativePath": "adaptive-diagnostics\\adapt-job-2e43023dec3647a2\\1.txt",
+    "sha256": "4a21d689648e3a0c096227346e5c43feda848e61cb510149046d821137662160",
+    "copiedSha256": "4a21d689648e3a0c096227346e5c43feda848e61cb510149046d821137662160",
+    "bytes": 6222,
+    "identical": true
+  },
+  {
+    "source": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive\\learning\\progress\\chinese-metaphysics.json",
+    "evidence": "D:\\proj\\learning_stack\\docs\\superpowers\\progress\\metaphysics-course-integration\\run-4\\learning\\progress\\chinese-metaphysics.json",
+    "relativePath": "learning\\progress\\chinese-metaphysics.json",
+    "sha256": "c5031c76ae0845b9fb01b213ef2566638aca7ad409553063103cee430d2bec79",
+    "copiedSha256": "c5031c76ae0845b9fb01b213ef2566638aca7ad409553063103cee430d2bec79",
+    "bytes": 220,
+    "identical": true
+  }
+]

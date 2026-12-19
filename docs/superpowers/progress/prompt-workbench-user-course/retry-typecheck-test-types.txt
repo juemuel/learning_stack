@@ -1,0 +1,8 @@
+$ tsc --noEmit && tsc -p tsconfig.server.json --noEmit
+tests/web/prompt-flow-editor-retry.test.tsx(21,51): error TS2322: Type 'null' is not assignable to type '{ system: string; user: string; }'.
+tests/web/prompt-flow-editor-retry.test.tsx(21,121): error TS2322: Type 'null' is not assignable to type '{ activity: { title: string; }; questions: never[]; coveredGoals: string[]; teachingSummary: string; }'.
+tests/web/prompt-flow-editor-retry.test.tsx(21,187): error TS2739: Type '{}' is missing the following properties from type '{ activity: { title: string; }; questions: never[]; coveredGoals: string[]; teachingSummary: string; }': activity, questions, coveredGoals, teachingSummary
+tests/web/prompt-flow-editor-retry.test.tsx(25,172): error TS2322: Type 'Mock<(_id: any, _step: any, abort: any) => Promise<unknown>>' is not assignable to type '(flowId: string, stepId: string, signal?: AbortSignal | undefined) => Promise<FlowStepDetail>'.
+  Type 'Promise<unknown>' is not assignable to type 'Promise<FlowStepDetail>'.
+    Type 'unknown' is not assignable to type 'FlowStepDetail'.
+[ELIFECYCLE] Command failed with exit code 1.

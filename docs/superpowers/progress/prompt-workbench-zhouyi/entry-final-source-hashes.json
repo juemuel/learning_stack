@@ -1,0 +1,42 @@
+{
+  "status": "ALL SOURCE STOP",
+  "checks": {
+    "typecheck": 0,
+    "green": "6 files, 118 passed, exit 0",
+    "newWhitespace": 0,
+    "buildWarning": "Existing Vite advisory chunk size >500 kB",
+    "trackedDiffcheck": 0,
+    "red": "6 failed",
+    "build": 0
+  },
+  "source": [
+    {
+      "sha256": "9314b4d97387bec82652f6ee3f939943446ecf305315ff30f2ad7b79e7d84df2",
+      "path": "src/web/components/PromptFlowRunPanel.tsx"
+    },
+    {
+      "sha256": "5d6b55b66bfd68ad4bd1118854fff6e1fa70ab58d53f14b998c35296d2ec3ae9",
+      "path": "src/web/styles.css"
+    },
+    {
+      "sha256": "efd37eaee5c970f4773ebd1dfe46e7f254d25af7aa11035ac4fccd40af31032d",
+      "path": "tests/web/prompt-flow-new-topic.test.tsx"
+    }
+  ],
+  "sourceHead": "e9245a185054deb1aa03d659b4b336e24c68b6d8",
+  "assets": [
+    {
+      "sha256": "b13d7f3d4ab24fa966d822873644d10ad1efb9d9b3d83f97fafd3f429f05bd35",
+      "path": "index.html"
+    },
+    {
+      "sha256": "1fcebd8087828f384e9c762082e123fde36d5c35da07df22658c025840e28d83",
+      "path": "assets/index-BGkw-vCA.js"
+    },
+    {
+      "sha256": "188cdb3ed89a8ea16b7c065c799aa909799e0352d7b8ea5c27a7e5790a273e7b",
+      "path": "assets/index-B51mYinO.css"
+    }
+  ],
+  "isolatedOutput": "D:/proj/learning_stack/docs/superpowers/progress/prompt-workbench-zhouyi/web-entry"
+}

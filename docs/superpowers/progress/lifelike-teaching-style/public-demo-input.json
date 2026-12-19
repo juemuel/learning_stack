@@ -1,0 +1,31 @@
+{
+  "kind": "activity",
+  "source": "Wholly original public-math demonstration. No formal course data, learner records, legacy textbook or production frozen context.",
+  "context": {
+    "identity": { "courseId": "public-style-demo", "syllabusRevisionId": "syl-1111111111111111", "blueprintId": "v1", "learnerId": "demo" },
+    "contractRevisionId": "ctr-1111111111111111",
+    "learningDesign": {
+      "courseMode": "generic-course",
+      "learnerLevel": "成年人入门，懂四则运算",
+      "competencyGoal": "用一期计息和折现比较今天与一年后的钱。",
+      "competencyVerbs": ["计算", "解释", "比较"],
+      "progression": [{ "stage": "一期时间价值", "purpose": "用一期计息和折现比较今天与一年后的钱。", "expectedEvidence": ["用不同于例题的新参数独立计算一期现值，并判断折现原因。"] }],
+      "learningUnit": { "label": "Activity", "rationale": "独立原创风格演示", "expectedScope": "仅一个活动，一期PV/FV换算，不讲多期复利或投资建议" },
+      "assessment": { "purpose": "检测独立计算与原因理解", "formats": ["single-choice", "short-answer"], "relationshipPattern": "activity-end", "feedbackMode": "actual-attempt-feedback" },
+      "contentPolicy": { "requiredSections": ["概念讲解", "示例", "小实验", "小结"], "optionalSections": [], "excludedSections": ["未提交检查点答案泄漏"], "loadRules": [] },
+      "grounding": { "userSources": [], "authorityBoundary": "原创虚构储蓄情境，只用于数学教学，不引用真实产品、官方考试或课程资料，不构成投资建议。", "freshnessRequirement": "稳定数学，不涉及变化中的产品或考试规则" },
+      "interactionPolicy": { "pacing": "stepwise", "attemptBeforeFeedback": true, "progressionRule": "先回答检查点，再反馈；不编造学习记录" },
+      "masteryPolicy": { "completionEvidence": ["activity-completion"], "masteryEvidence": ["independent-transfer"], "reviewTrigger": "incorrect-or-low-confidence", "promotionRule": "completion-does-not-imply-mastery" }
+    },
+    "teachingNorms": { "languageStyle": "简体中文，面向成年入门学习者，专业术语首次自然解释", "interactionRules": ["提供完整双向数值代入、参数单位表和利率变化实验；迁移检查点不能使用例题参数。"], "requiredContentSections": ["概念讲解", "示例", "小实验", "小结"] },
+    "blueprint": { "id": "v1", "title": "今天存多少，一年后够用", "introduction": "独立原创生活化数学教学演示", "learningGoal": "用一期计息和折现比较今天与一年后的钱。", "scope": "只讲一期PV/FV双向换算与利率变化，不含多期复利、年金、统计或真实产品", "estimatedStudyTime": "10分钟", "boundaries": { "professional": ["虚构情境，不构成投资建议"], "safety": [], "copyright": ["独立原创内容"] } },
+    "previousSummaries": [],
+    "runId": "run-1111111111111111",
+    "plan": { "planId": "plan-1111111111111111", "identity": { "courseId": "public-style-demo", "syllabusRevisionId": "syl-1111111111111111", "blueprintId": "v1", "learnerId": "demo" }, "slots": [{ "slotId": "slot0", "order": 0, "title": "今天存多少，一年后够用", "goal": "完整教授一期PV与FV双向计算、单位与必要条件；通过利率改变观察结果，再检测独立迁移和原因理解。", "dependsOn": [], "requiredCoverage": ["用一期计息和折现比较今天与一年后的钱。", "用不同于例题的新参数独立计算一期现值，并判断折现原因。"], "requiredSections": ["概念讲解", "示例", "小实验", "小结"] }], "requiredCoverage": ["用一期计息和折现比较今天与一年后的钱。", "用不同于例题的新参数独立计算一期现值，并判断折现原因。"], "inputHash": "1111111111111111111111111111111111111111111111111111111111111111", "generatedAt": "2026-10-09T00:00:00.000Z" },
+    "slot": { "slotId": "slot0", "order": 0, "title": "今天存多少，一年后够用", "goal": "完整教授一期PV与FV双向计算、单位与必要条件；通过利率改变观察结果，再检测独立迁移和原因理解。", "dependsOn": [], "requiredCoverage": ["用一期计息和折现比较今天与一年后的钱。", "用不同于例题的新参数独立计算一期现值，并判断折现原因。"], "requiredSections": ["概念讲解", "示例", "小实验", "小结"] },
+    "history": [],
+    "evidence": [],
+    "evidenceState": "unknown",
+    "remainingLoadBudget": {}
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "flowId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8",
+  "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-012",
+  "record": {
+    "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-012",
+    "templateStepId": "slot-select",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "slot-select",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T17:56:55.454Z",
+    "finishedAt": "2026-10-11T17:56:55.460Z",
+    "durationMilliseconds": 6,
+    "callStarted": null,
+    "inputHash": "db15d8534a91ea03f042d2d50e10ea9b8c8e4266c9d506c9dd75c26b8b7ac09e",
+    "outputHash": "e77c226611d40f0f66c388021c909e8d789748cce93e23f2a35ff333ecedf735",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "plan": {
+      "planId": "plan-f65c19eef8119ecc",
+      "identity": {
+        "courseId": "chinese-metaphysics",
+        "syllabusRevisionId": "syl-850eb684b4c04cf3",
+        "blueprintId": "v1",
+        "learnerId": "default"
+      },
+      "slots": [
+        {
+          "slotId": "slot_0",
+          "order": 0,
+          "title": "阴阳",
+          "goal": "理解阴阳对立统一的基本概念",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "独立符号分类或编码",
+            "区分阴阳属性"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot_1",
+          "order": 1,
+          "title": "五行",
+          "goal": "掌握五行的分类与基本特性",
+          "dependsOn": [
+            "slot_0"
+          ],
+          "requiredCoverage": [
+            "结构关系解释"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot_2",
+          "order": 2,
+          "title": "生克",
+          "goal": "理解五行之间的相生相克关系",
+          "dependsOn": [
+            "slot_1"
+          ],
+          "requiredCoverage": [
+            "解释五行生克关系"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot_3",
+          "order": 3,
+          "title": "旺相休囚死",
+          "goal": "掌握旺相休囚死的力量判断",
+          "dependsOn": [
+            "slot_2"
+          ],
+          "requiredCoverage": [
+            "理性边界判断"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot_4",
+          "order": 4,
+          "title": "综合结构",
+          "goal": "综合运用阴阳五行建立结构图",
+          "dependsOn": [
+            "slot_3"
+          ],
+          "requiredCoverage": [
+            "用对立统一、相生相克、旺衰节律建立第一套结构图。",
+            "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        }
+      ],
+      "requiredCoverage": [
+        "独立符号分类或编码",
+        "区分阴阳属性",
+        "结构关系解释",
+        "解释五行生克关系",
+        "理性边界判断",
+        "用对立统一、相生相克、旺衰节律建立第一套结构图。",
+        "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。"
+      ],
+      "inputHash": "e6f0e1ca3088ab25a997d057451742de9505a81ad19d31b35de0451eb4686e6e",
+      "generatedAt": "2026-10-11T17:56:55.435Z"
+    }
+  },
+  "output": {
+    "templateStepId": "slot-select",
+    "status": "computed",
+    "input": {
+      "plan": {
+        "planId": "plan-f65c19eef8119ecc",
+        "identity": {
+          "courseId": "chinese-metaphysics",
+          "syllabusRevisionId": "syl-850eb684b4c04cf3",
+          "blueprintId": "v1",
+          "learnerId": "default"
+        },
+        "slots": [
+          {
+            "slotId": "slot_0",
+            "order": 0,
+            "title": "阴阳",
+            "goal": "理解阴阳对立统一的基本概念",
+            "dependsOn": [],
+            "requiredCoverage": [
+              "独立符号分类或编码",
+              "区分阴阳属性"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot_1",
+            "order": 1,
+            "title": "五行",
+            "goal": "掌握五行的分类与基本特性",
+            "dependsOn": [
+              "slot_0"
+            ],
+            "requiredCoverage": [
+              "结构关系解释"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot_2",
+            "order": 2,
+            "title": "生克",
+            "goal": "理解五行之间的相生相克关系",
+            "dependsOn": [
+              "slot_1"
+            ],
+            "requiredCoverage": [
+              "解释五行生克关系"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot_3",
+            "order": 3,
+            "title": "旺相休囚死",
+            "goal": "掌握旺相休囚死的力量判断",
+            "dependsOn": [
+              "slot_2"
+            ],
+            "requiredCoverage": [
+              "理性边界判断"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot_4",
+            "order": 4,
+            "title": "综合结构",
+            "goal": "综合运用阴阳五行建立结构图",
+            "dependsOn": [
+              "slot_3"
+            ],
+            "requiredCoverage": [
+              "用对立统一、相生相克、旺衰节律建立第一套结构图。",
+              "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          }
+        ],
+        "requiredCoverage": [
+          "独立符号分类或编码",
+          "区分阴阳属性",
+          "结构关系解释",
+          "解释五行生克关系",
+          "理性边界判断",
+          "用对立统一、相生相克、旺衰节律建立第一套结构图。",
+          "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。"
+        ],
+        "inputHash": "e6f0e1ca3088ab25a997d057451742de9505a81ad19d31b35de0451eb4686e6e",
+        "generatedAt": "2026-10-11T17:56:55.435Z"
+      }
+    },
+    "output": {
+      "selected": {
+        "slotId": "slot_0",
+        "order": 0,
+        "title": "阴阳",
+        "goal": "理解阴阳对立统一的基本概念",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "独立符号分类或编码",
+          "区分阴阳属性"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      },
+      "index": 0,
+      "total": 5
+    },
+    "inputHash": "db15d8534a91ea03f042d2d50e10ea9b8c8e4266c9d506c9dd75c26b8b7ac09e",
+    "outputHash": "9e2393d2e9a9260c7be9feccb2f39b90f6ebe86004a183831d77613b76322414",
+    "changes": [
+      {
+        "target": "selected",
+        "source": "flow.plan",
+        "pointer": "/0",
+        "value": {
+          "slotId": "slot_0",
+          "order": 0,
+          "title": "阴阳",
+          "goal": "理解阴阳对立统一的基本概念",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "独立符号分类或编码",
+            "区分阴阳属性"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        "valueHash": "91b9343846934c58c93fa6313e2366e109c716c6ef68fdb70859d4364de84294"
+      }
+    ],
+    "requiredSources": [],
+    "warnings": []
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "db15d8534a91ea03f042d2d50e10ea9b8c8e4266c9d506c9dd75c26b8b7ac09e",
+  "outputHash": "e77c226611d40f0f66c388021c909e8d789748cce93e23f2a35ff333ecedf735",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

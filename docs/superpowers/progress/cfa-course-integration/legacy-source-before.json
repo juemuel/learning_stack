@@ -1,0 +1,38 @@
+[
+  {
+    "path": "D:\\proj\\learning_stack\\data\\cfa\\level-1\\README.md",
+    "sha256": "bec12f62a6e7180e14868c343662e46ca12940d4e088c0f48f4221481906283f"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\cfa\\level-1\\docs\\course-state.json",
+    "sha256": "ce1261f16e185a2838e25e90916c2568d87a114e654303d2a9eb4a0d2afbd667"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\cfa\\level-1\\docs\\progress.html",
+    "sha256": "b43e52397ea1140ef86f568d170be49e4ae5e116838b400e7967c4fd03e81b09"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\cfa\\level-1\\docs\\v1_learn.html",
+    "sha256": "62d768baace0186f5a0190cc46e10e709459bf235f89a32f235f2e432ef7f5b7"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\cfa\\level-1\\docs\\v1_learn.md",
+    "sha256": "ffecc6c951293e11ac1f37029e0f2cda621439bdd7c5068c5e526d996493dd80"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\cfa\\level-1\\docs\\v1_summary.html",
+    "sha256": "1243eacc6fb71dfffd61071761cd9ae4bc4c8dde27f1a7ff3553a76748e01158"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\cfa\\level-1\\docs\\v1_summary.md",
+    "sha256": "988ede85d22b195edfd7f2fd033e0353d5d181531aea57ab645d7958212339b9"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\cfa\\level-1\\docs\\v2_learn.html",
+    "sha256": "57ff44762f16dff0d9f924a0195e1a7f32d2a782090a6ff7bb1b1920ab34be50"
+  },
+  {
+    "path": "D:\\proj\\learning_stack\\data\\cfa\\level-1\\docs\\v2_learn.md",
+    "sha256": "913f9bfb0c3b82d40f6b762b25c307df9729a193c219798f3635f3e2031205af"
+  }
+]

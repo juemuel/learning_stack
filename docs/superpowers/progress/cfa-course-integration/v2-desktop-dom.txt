@@ -1,0 +1,144 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - paragraph: Learning Studio
+  - navigation "工作区切换":
+    - link "学习":
+      - /url: /learn/courses
+    - link "制作":
+      - /url: /author/courses
+- navigation "工作区导航":
+  - paragraph: 学习
+  - link "课程":
+    - /url: /learn/courses
+  - paragraph: 制作
+  - link "课程库":
+    - /url: /author/courses
+  - link "用 AI 创建课程":
+    - /url: /author/syllabus/new
+- main:
+  - link "← 返回课程总览":
+    - /url: /learn/courses/cfa--level-1
+  - heading "v2 · 学习中" [level=1]
+  - paragraph: 进度：0/5 个活动已完成
+  - navigation:
+    - list "学习步骤":
+      - generic: 当前 · 货币时间价值基础：PV与FV
+      - generic: 复利机制与参数实验
+      - generic: 收益率的概念与计算
+      - generic: 基础统计描述
+      - generic: 概率基础与综合整合
+  - heading "货币时间价值基础：PV与FV slot0" [level=2]
+  - paragraph: 解释现值(PV)与终值(FV)的含义、单位及适用条件，掌握双向一期代入计算，建立计算器逻辑基础。
+  - heading "概念讲解" [level=3]
+  - paragraph: 在金融和日常生活中，我们常常面临一个选择：是今天收到一笔钱，还是在未来某个时刻收到同样一笔钱？由于货币具有时间价值（Time Value of Money, TVM），今天的钱通常比未来的钱更值钱。为什么呢？因为今天的钱可以立即用于投资，从而在未来的日子里产生利息；同时，未来还存在着通货膨胀和不确定性风险。
+  - paragraph: 现值（Present Value, PV）是指未来某笔资金在今天的价值，它是将未来的现金流通过一定的利率折算到今天的结果。终值（Future Value, FV）是指现在的一笔资金在未来某个时刻的价值，它是现在的资金经过一定期间和利率增值后的结果。
+  - paragraph: 在进行PV与FV的换算时，有一个基本前提：我们假设资金是在无风险且无通货膨胀的环境下，或者两笔资金具有相同的可兑现性和风险水平。只有在同风险、可直接比较的条件下，现值与终值的换算才有意义。
+  - region "教学公式":
+    - math "FV = PV \\times (1 + r)":
+      - generic: FV
+      - generic: =
+      - generic: PV
+      - generic: ×
+      - generic: (
+      - generic: "1"
+      - generic: +
+      - generic: r
+      - generic: )
+  - region "教学公式":
+    - 'math "PV = \\frac{FV}{1 + r}"':
+      - generic: PV
+      - generic: =
+      - generic: FV
+      - generic: "1"
+      - generic: +
+      - generic: r
+  - region "教学表格":
+    - table:
+      - rowgroup:
+        - row "符号 含义 本例数值 单位":
+          - columnheader "符号"
+          - columnheader "含义"
+          - columnheader "本例数值"
+          - columnheader "单位"
+      - rowgroup:
+        - row "PV 现值（初始本金） 1000 元":
+          - cell "PV"
+          - cell "现值（初始本金）"
+          - cell "1000"
+          - cell "元"
+        - row "FV 终值（一年后本息和） 1050 元":
+          - cell "FV"
+          - cell "终值（一年后本息和）"
+          - cell "1050"
+          - cell "元"
+        - row "r 期利率（单期） 5% 或 0.05 无单位（或%）":
+          - cell "r"
+          - cell "期利率（单期）"
+          - cell "5% 或 0.05"
+          - cell "无单位（或%）"
+        - row "N 计息期数 1 期/年":
+          - cell "N"
+          - cell "计息期数"
+          - cell "1"
+          - cell "期/年"
+  - heading "示例" [level=3]
+  - paragraph: 假设你今天在银行存入1000元，年利率为5%，存期为1年。我们来计算一年后你能取回的终值（FV）。
+  - paragraph: 正向代入：将公式中的每个符号替换为具体数值。FV = 1000 x (1 + 0.05) = 1000 x 1.05 = 1050元。这意味着，今天的1000元在一年后变成了1050元，其中50元是利息。
+  - paragraph: 反过来，如果你知道一年后你需要1050元，年利率为5%，那么今天你需要存入多少现值（PV）呢？
+  - paragraph: 反向代入：将公式中的符号替换为已知数值。PV = 1050 / (1 + 0.05) = 1050 / 1.05 = 1000元。这说明，一年后的1050元在今天只值1000元，两者的差额50元就是资金在这一年中产生的机会成本（利息）。
+  - region "教学表格":
+    - table:
+      - rowgroup:
+        - row "阶段 期初价值 本期利息/变化 期末价值":
+          - columnheader "阶段"
+          - columnheader "期初价值"
+          - columnheader "本期利息/变化"
+          - columnheader "期末价值"
+      - rowgroup:
+        - row "第0期（今天） 0 存入本金 +1000元 1000元":
+          - cell "第0期（今天）"
+          - cell "0"
+          - cell "存入本金 +1000元"
+          - cell "1000元"
+        - row "第1期（1年后） 1000元 利息 +50元 (1000 x 5%) 1050元":
+          - cell "第1期（1年后）"
+          - cell "1000元"
+          - cell "利息 +50元 (1000 x 5%)"
+          - cell "1050元"
+  - heading "小实验" [level=3]
+  - paragraph: 让我们做一个小实验：如果年利率从5%提高到10%，而本金（PV）保持1000元不变，一年后的终值（FV）会发生什么变化？
+  - paragraph: 保持不变的输入：现值 PV = 1000元，期数 N = 1年。改变的参数：利率 r = 10%（即0.10）。
+  - paragraph: 我们重新代入公式进行计算：FV_new = 1000 x (1 + 0.10) = 1000 x 1.10 = 1100元。
+  - paragraph: 观察与解释：当利率从5%上升到10%时，一年后的终值从1050元增加到了1100元，增加了50元。这表明，在本金和期限固定的情况下，终值与利率成正向变动关系。利率越高，资金的时间价值增长得越快。
+  - heading "小结" [level=3]
+  - list:
+    - listitem: 现值（PV）是未来的钱在今天的价值，终值（FV）是今天的钱在未来的价值。
+    - listitem: 核心公式为 FV = PV x (1 + r) 和 PV = FV / (1 + r)，计算时需注意将百分比利率转换为小数（如5%转换为0.05）。
+    - listitem: 现值小于未来名义金额的结论仅在给定的正利率下成立。
+    - listitem: 在进行比较时，必须确保两笔资金的风险和可兑现性相同。
+  - complementary "活动检查点":
+    - heading "检查点" [level=3]
+    - paragraph: 完成本活动要求的作答后继续。
+    - paragraph:
+      - strong: 关于现值(PV)与终值(FV)的关系及应用条件，以下说法正确的是：
+    - radio "终值总是大于现值，因为时间总是增加价值。"
+    - text: 终值总是大于现值，因为时间总是增加价值。
+    - radio "在正利率下，今天的100元比一年后的100元更值钱，因为今天的100元可以投资产生利息。"
+    - text: 在正利率下，今天的100元比一年后的100元更值钱，因为今天的100元可以投资产生利息。
+    - radio "现值是未来资金在今天的价值，它不需要考虑利率的变化。"
+    - text: 现值是未来资金在今天的价值，它不需要考虑利率的变化。
+    - radio "如果利率为零，现值与终值不相等，因为通货膨胀依然存在。"
+    - text: 如果利率为零，现值与终值不相等，因为通货膨胀依然存在。
+    - button "提交答案"
+    - paragraph:
+      - strong: 假设你计划在一年后获得一笔1200元的终值(FV)。已知年利率为8%（按单期计算）。请问这笔资金在今天的现值(PV)是多少？（结果保留两位小数）
+    - radio "1111.11元"
+    - text: 1111.11元
+    - radio "1104.00元"
+    - text: 1104.00元
+    - radio "1296.00元"
+    - text: 1296.00元
+    - radio "1120.00元"
+    - text: 1120.00元
+    - button "提交答案"

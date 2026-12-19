@@ -1,0 +1,260 @@
+{
+  "activitySnapshotId": "act-snap-40f2b0d87ecf4959",
+  "identity": {
+    "courseId": "c861919d9a76e1a31",
+    "syllabusRevisionId": "syl-14e68b32660146b6",
+    "blueprintId": "v2",
+    "learnerId": "default"
+  },
+  "runId": "run-90095d2df27841aa",
+  "planId": "plan-a02d471682e3496c",
+  "slotId": "slot-tvm",
+  "activity": {
+    "id": "slot-tvm",
+    "title": "货币时间价值基础",
+    "kind": "teaching-activity",
+    "purpose": "掌握现值与终值的概念，理解一期折现与终值互逆，能独立计算一期现值",
+    "contentBlocks": [
+      {
+        "type": "heading",
+        "blockId": "slot-tvm-heading-concept",
+        "level": 1,
+        "text": "概念讲解"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-tvm-prose-intro",
+        "paragraphs": [
+          "想象一下，你今天手里有 100 元，而你的朋友告诉你，他一年后会还你 105 元。在银行一年期存款利率为 5% 的情况下，你应该选择哪一个？",
+          "表面上看，105 元比 100 元多，但它们发生在不同的时间。今天的 100 元可以立即存入银行，一年后你会拿到 100 + 100 × 5% = 105 元。这意味着，一年后的 105 元在今天实际上只值 100 元。这种在不同时间点之间进行价值换算的金融概念，就是货币时间价值（Time Value of Money, TVM）。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-tvm-heading-params",
+        "level": 2,
+        "text": "参数表"
+      },
+      {
+        "type": "table",
+        "blockId": "slot-tvm-table-params",
+        "headers": [
+          "符号",
+          "含义",
+          "本例值",
+          "单位"
+        ],
+        "rows": [
+          [
+            "PV",
+            "现值 (Present Value)，即资金在今天的价值",
+            "100",
+            "元"
+          ],
+          [
+            "FV",
+            "终值 (Future Value)，即资金在未来某一时点的价值",
+            "105",
+            "元"
+          ],
+          [
+            "r",
+            "每期利率 (Interest Rate)，这里为年利率",
+            "5% 或 0.05",
+            "% 或 无"
+          ],
+          [
+            "N",
+            "计息期数 (Number of Periods)，这里为 1 年",
+            "1",
+            "年"
+          ]
+        ]
+      },
+      {
+        "type": "formula",
+        "blockId": "slot-tvm-formula-fv",
+        "latex": "FV = PV \\times (1 + r)^N"
+      },
+      {
+        "type": "formula",
+        "blockId": "slot-tvm-formula-pv",
+        "latex": "PV = \\frac{FV}{(1 + r)^N}"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-tvm-prose-formula-explanation",
+        "paragraphs": [
+          "公式中的指数 N 代表计息期数。当 N = 1 时，公式简化为一期计算。",
+          "将未来金额换算为现值的过程称为折现（Discounting）。折现的逻辑很直观：因为未来的钱不能用于现在的消费，而且在等待的过程中，这笔钱本可以用于投资并赚取利息（即机会成本），所以未来的钱在今天必然“打折”。这个折扣由利率 r 决定，利率越高，未来钱的现值就越低。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-tvm-heading-example",
+        "level": 1,
+        "text": "示例"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-tvm-prose-example-desc",
+        "paragraphs": [
+          "假设你面临一个投资选择：今天一次性收到 1,000 元，或者一年后收到 1,080 元。当前的年利率为 6%。为了做出明智的财务决策，我们需要将这两个选项换算到同一个时点进行比较。"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot-tvm-table-example-steps",
+        "headers": [
+          "步骤",
+          "计算过程",
+          "结果",
+          "经济含义"
+        ],
+        "rows": [
+          [
+            "计算未来现金流的现值 (PV)",
+            "PV = 1080 / (1 + 0.06)",
+            "约 1018.87 元",
+            "一年后的 1080 元，折算到今天相当于 1018.87 元"
+          ],
+          [
+            "计算当前现金流的终值 (FV)",
+            "FV = 1000 × (1 + 0.06)",
+            "1060.00 元",
+            "今天的 1000 元，存入银行一年后会变成 1060 元"
+          ],
+          [
+            "比较现值大小",
+            "1018.87 元 > 1000.00 元",
+            "未来 1080 元更优",
+            "未来现金流的现值高于今天拿到的现金"
+          ],
+          [
+            "比较终值大小",
+            "1080.00 元 > 1060.00 元",
+            "未来 1080 元更优",
+            "未来现金流高于今天现金的投资终值"
+          ]
+        ]
+      },
+      {
+        "type": "callout",
+        "blockId": "slot-tvm-callout-mistake",
+        "tone": "warning",
+        "text": "常见误区：直接比较名义金额。有人因为 1080 > 1000 就直接选择了未来的 1080 元。虽然本例中这个选择碰巧是正确的，但其逻辑是错误的！如果未来金额是 1050 元，直接比大小依然会选 1050，但实际上 1050 元的现值只有 1050 / 1.06 ≈ 990.57 元，低于今天的 1000 元。不进行折现或终值换算，无法在不同时间点的现金流之间做出正确比较。"
+      },
+      {
+        "type": "callout",
+        "blockId": "slot-tvm-callout-experiment",
+        "tone": "tip",
+        "text": "小实验：如果利率从 6% 变为 7%，未来 1080 元的现值会如何变化？代入公式：PV = 1080 / (1 + 0.07) ≈ 1009.35 元。虽然依然大于 1000 元，但现值降低了。这说明利率（折现率）越高，未来现金流折算到今天的价值就越低。反之，如果未来金额降为 1020 元，其现值为 1020 / 1.06 ≈ 962.26 元，低于今天的 1000 元，此时应选择今天拿钱。通过调整参数，我们可以清晰地看到现值对利率和未来金额的敏感度。"
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-tvm-heading-practice",
+        "level": 1,
+        "text": "迁移练习"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-tvm-prose-practice-desc",
+        "paragraphs": [
+          "现在，请你使用全新且未在示例中出现过的参数，独立完成以下计算和概念检验。"
+        ]
+      }
+    ],
+    "questionBindings": [
+      {
+        "bindingId": "slot-tvm-binding-calc",
+        "questionId": "slot-tvm-q-calc",
+        "placement": "activity-end",
+        "required": true,
+        "order": 0
+      },
+      {
+        "bindingId": "slot-tvm-binding-concept",
+        "questionId": "slot-tvm-q-concept",
+        "placement": "activity-end",
+        "required": true,
+        "order": 1
+      }
+    ],
+    "completionRule": {
+      "type": "required-questions-correct"
+    }
+  },
+  "questions": [
+    {
+      "type": "short-answer",
+      "id": "slot-tvm-q-calc",
+      "prompt": "如果你希望一年后收到 5,000 元，年利率为 4%，你现在需要存入多少元（现值）？请写出计算结果，保留两位小数，单位为元。",
+      "feedback": {
+        "correct": "正确！你计算的现值是 4807.69 元。计算过程为：PV = 5000 / (1 + 0.04) = 4807.69 元。这说明在 4% 的利率下，一年后的 5000 元在今天只值 4807.69 元。",
+        "incorrect": "计算有误。请回顾现值公式：PV = FV / (1 + r)。这里 FV = 5000 元，r = 4% = 0.04。请将数值代入公式重新计算，并注意保留两位小数。"
+      },
+      "knowledgePointIds": [
+        "tvm-pv-calc"
+      ],
+      "reviewable": true,
+      "accepted": {
+        "normalize": "trim",
+        "values": [
+          "4807.69",
+          "4807.69元",
+          "4807.69 元"
+        ]
+      },
+      "aiEnhanceFeedback": false
+    },
+    {
+      "type": "single-choice",
+      "id": "slot-tvm-q-concept",
+      "prompt": "关于折现（Discounting），以下哪项描述最准确地解释了为什么未来的钱要比等额的今天钱“不值钱”？",
+      "feedback": {
+        "correct": "正确！折现的核心在于货币的时间价值：今天的钱可以立即用于消费或投资赚取利息，而未来的钱只能等待，在等待期间放弃了投资收益（机会成本），因此其现值必然低于名义金额。",
+        "incorrect": "理解有误。折现并不直接等同于通货膨胀（选项 A 错）；折现是用除法而非乘法（选项 C 错）；利率（折现率）越高，现值越低，呈反比关系（选项 D 错）。请重新理解机会成本和折现公式中分母的作用。"
+      },
+      "knowledgePointIds": [
+        "tvm-discounting-concept"
+      ],
+      "reviewable": true,
+      "choices": [
+        {
+          "id": "choice-a",
+          "text": "折现是因为通货膨胀导致货币购买力下降，所以未来的钱必然缩水。"
+        },
+        {
+          "id": "choice-b",
+          "text": "折现是因为未来的钱不能用于现在的消费，且损失了期间将钱用于投资赚取利息的机会，所以需要用利率将未来金额折算到现在。"
+        },
+        {
+          "id": "choice-c",
+          "text": "折现是将未来的钱乘以 (1 + 利率) 得到现在的钱。"
+        },
+        {
+          "id": "choice-d",
+          "text": "折现率越高，未来的钱折算到现在的价值就越高。"
+        }
+      ],
+      "correctChoiceId": "choice-b"
+    }
+  ],
+  "coveredGoals": [
+    "理解PV、FV、r、N定义",
+    "能计算一期现值并解释折现"
+  ],
+  "teachingSummary": "在本活动中，我们引入了货币时间价值（TVM）的概念，通过今天 100 元与一年后 105 元（利率 5%）的对比，解释了现值（PV）、终值（FV）、利率（r）和期数（N）的定义。我们学习了一期终值公式 FV = PV * (1 + r) 和一期现值公式 PV = FV / (1 + r)，并理解了折现（Discounting）是由于机会成本和消费延迟，未来金额在今天的价值会“打折”。在示例中，我们对 1000 元和一年后 1080 元（利率 6%）进行了双向换算：折现得到 1080 元的现值为 1018.87 元，终值换算得到 1000 元的终值为 1060 元，从而选出更优选项。我们强调了不能直接比较不同时间点的名义金额，并通过 5000 元（利率 4%）的迁移练习检验了独立计算一期现值的能力（结果为 4807.69 元）以及对折现概念的经济含义理解。",
+  "provenance": {
+    "jobId": "adapt-job-9a608b1a30c84214",
+    "inputHash": "767cd988d1d8ceceae62f3232a95d141c540bf2442d8990eb644c1089b9c34d4",
+    "strategy": "adaptive-injected-v1",
+    "generatedAt": "2026-10-08T11:38:17.065Z",
+    "validation": {
+      "gateVersion": "adaptive-activity-v1",
+      "structural": "passed",
+      "semantic": "not-run",
+      "checkedAt": "2026-10-08T11:38:17.065Z"
+    }
+  }
+}

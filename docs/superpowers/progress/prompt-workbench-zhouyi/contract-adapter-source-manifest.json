@@ -1,0 +1,67 @@
+[
+  {
+    "path": "src\\modules\\prompts\\prompt-flow-executor.ts",
+    "sha256": "9c42d698e4d09d3e43b6d15919d8c8c489ceffac738e73251538dd85d69ec533",
+    "matchesLive": true
+  },
+  {
+    "path": "src\\modules\\syllabus\\ai-contract-generator.ts",
+    "sha256": "b045c229a4e1654fccf21f63dabfd7220367f2e8499f5e787ca5751b0937ca42",
+    "matchesLive": true
+  },
+  {
+    "path": "src\\modules\\syllabus\\contract-evidence-paths.ts",
+    "sha256": "cf5a670c877fe209e3e3cd6d3f551f3e682c3d8041618603f290abef0ba30ca5",
+    "matchesLive": true
+  },
+  {
+    "path": "src\\modules\\syllabus\\contract-quality-gate.ts",
+    "sha256": "35a8e9aa1d604d7eb0668866b20427b8cde2df783a28464c2dc756bcc342961f",
+    "matchesLive": true
+  },
+  {
+    "path": "src\\modules\\syllabus\\syllabus-schema.ts",
+    "sha256": "5b2197d11c63d80015a8995be5a044dba888c83d47c471b55b8743b544107249",
+    "matchesLive": true
+  },
+  {
+    "path": "src\\modules\\syllabus\\syllabus-service.ts",
+    "sha256": "d39ecc64f31e546c4ae03f6c821ef198ac581c2a18b813bdfed624c91753832e",
+    "matchesLive": true
+  },
+  {
+    "path": "src\\shared\\syllabus-contracts.ts",
+    "sha256": "42bf4f7b5c9b8de27db6b122f884cbc1f4ad28697f073014b163d7b13633979d",
+    "matchesLive": true
+  },
+  {
+    "path": "tests\\syllabus\\contract-evidence-integration.test.ts",
+    "sha256": "22c87cfb7e21aac20f8dca1dd7ec33329f320b38cd3c1ac9a243692ed13f0980",
+    "matchesLive": true
+  },
+  {
+    "path": "tests\\syllabus\\contract-evidence-paths.test.ts",
+    "sha256": "688b7de10f4908829126644a0c4c91ff196a97e20a8052fbcd598df6baae9250",
+    "matchesLive": true
+  },
+  {
+    "path": "tests\\syllabus\\contract-store.test.ts",
+    "sha256": "4256d15400b149c87aeaec0c2373d90df2d3b70248860f380133b6e32febfa0d",
+    "matchesLive": true
+  },
+  {
+    "path": "tests\\syllabus\\syllabus-service.test.ts",
+    "sha256": "992a25834bc5c3e82398a2a677c48821205110f27479f95af6f97ac4de14749a",
+    "matchesLive": true
+  },
+  {
+    "path": "tests\\syllabus\\fixtures\\contract-prefix-latest-failure.json",
+    "sha256": "9f3d15565286e88e77cea74193fb4b51ed80ad3e870b41e0f060fa5f5b23452a",
+    "matchesLive": true
+  },
+  {
+    "path": "tests\\syllabus\\fixtures\\contract-prefix-real-failure.json",
+    "sha256": "cc25f77307d7b41a668eeccbd698e45ba11328447a2a3b095cf714efc94d0bdf",
+    "matchesLive": true
+  }
+]

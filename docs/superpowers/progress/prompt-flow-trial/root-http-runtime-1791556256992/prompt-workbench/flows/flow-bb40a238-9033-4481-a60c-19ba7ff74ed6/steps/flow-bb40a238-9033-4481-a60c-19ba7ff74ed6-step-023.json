@@ -1,0 +1,95 @@
+{
+  "flowId": "flow-bb40a238-9033-4481-a60c-19ba7ff74ed6",
+  "stepId": "flow-bb40a238-9033-4481-a60c-19ba7ff74ed6-step-023",
+  "record": {
+    "stepId": "flow-bb40a238-9033-4481-a60c-19ba7ff74ed6-step-023",
+    "templateStepId": "activity-normalize",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "activity-normalize",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-09T14:30:57.959Z",
+    "finishedAt": "2026-10-09T14:30:57.963Z",
+    "durationMilliseconds": 4,
+    "callStarted": null,
+    "inputHash": "5e222b364ae02fd874c0b3742035ee56027198574230e0b11c00eb378b6fbfef",
+    "outputHash": "86bd04141aa9b4de36dfa4eb59b203760ad1e54f1f9ea10d529f028c08e9fc15",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "payload": {
+      "activity": {
+        "id": "demo-slot",
+        "title": "复利计算",
+        "kind": "reading",
+        "purpose": "计算复利终值并解释变化",
+        "contentBlocks": [
+          {
+            "type": "prose",
+            "blockId": "demo-slot-body",
+            "paragraphs": [
+              "editor-marker",
+              "讲解",
+              "例子",
+              "小结",
+              "计算复利终值并解释变化"
+            ]
+          }
+        ],
+        "questionBindings": [],
+        "completionRule": {
+          "type": "content-read"
+        }
+      },
+      "questions": [],
+      "coveredGoals": [
+        "计算复利终值并解释变化"
+      ],
+      "teachingSummary": "editor-marker"
+    }
+  },
+  "output": {
+    "activity": {
+      "id": "demo-slot",
+      "title": "复利计算",
+      "kind": "reading",
+      "purpose": "计算复利终值并解释变化",
+      "contentBlocks": [
+        {
+          "type": "prose",
+          "blockId": "demo-slot-body",
+          "paragraphs": [
+            "editor-marker",
+            "讲解",
+            "例子",
+            "小结",
+            "计算复利终值并解释变化"
+          ]
+        }
+      ],
+      "questionBindings": [],
+      "completionRule": {
+        "type": "content-read"
+      }
+    },
+    "questions": [],
+    "coveredGoals": [
+      "计算复利终值并解释变化"
+    ],
+    "teachingSummary": "editor-marker"
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "5e222b364ae02fd874c0b3742035ee56027198574230e0b11c00eb378b6fbfef",
+  "outputHash": "86bd04141aa9b4de36dfa4eb59b203760ad1e54f1f9ea10d529f028c08e9fc15",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null,
+  "artifactHash": "2c17448c58998926ced251149b9445e819419dba4b6afe356a6ba0fd230b0fed"
+}

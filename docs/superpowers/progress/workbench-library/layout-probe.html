@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>工作台真实视口布局验收</title>
+<style>body{margin:0;font:14px system-ui;background:#eee}h1,h2,p{margin:12px}iframe{display:block;border:0;margin:12px;background:white}section{margin-bottom:24px}</style>
+<h1>工作台真实视口布局验收</h1><p>以下同源 iframe 加载真实应用；只读取已保存记录，不生成、不发布。尺寸为 iframe 的浏览器视口，并非操作系统窗口。</p>
+<section><h2>1280 × 800</h2><iframe id="desktop1280" title="真实工作台 1280×800" width="1280" height="800" src="/author/prompts?flowId=flow-d06a3e11-de9f-4fdb-beb7-ddf7469418de"></iframe></section>
+<section><h2>1440 × 900</h2><iframe id="desktop1440" title="真实工作台 1440×900" width="1440" height="900" src="/author/prompts?flowId=flow-d06a3e11-de9f-4fdb-beb7-ddf7469418de"></iframe></section>
+<section><h2>520 × 800</h2><iframe id="narrow520" title="真实工作台 520×800" width="520" height="800" src="/author/prompts?flowId=flow-d06a3e11-de9f-4fdb-beb7-ddf7469418de"></iframe></section>
+<section><h2>只读测量结果</h2><p>脚本等待各 iframe 画布与所选记录 GET 完成并连续两次布局稳定后读取；最多等待60秒。以下不会点击任何控件或修改应用状态。</p><pre id="layout-results" style="margin:12px;padding:16px;background:#fff;white-space:pre-wrap;overflow-wrap:anywhere">等待真实画布加载…</pre></section>
+<script>
+(() => {
+  const output = document.getElementById('layout-results');
+  const states = {};
+  const round = value => Math.round(value * 100) / 100;
+  const rect = element => {
+    if (!element) return null;
+    const r = element.getBoundingClientRect();
+    return { x:round(r.x), y:round(r.y), top:round(r.top), bottom:round(r.bottom), left:round(r.left), right:round(r.right), width:round(r.width), height:round(r.height) };
+  };
+  const render = () => { output.textContent = JSON.stringify({ method:'同源真实应用 iframe 视口的只读 DOM 测量；不是 OS 窗口尺寸', capturedAt:new Date().toISOString(), frames:states },null,2); };
+  for (const frame of document.querySelectorAll('iframe')) {
+    states[frame.id] = { status:'waiting', requestedViewport:{width:Number(frame.width),height:Number(frame.height)} };
+    let attempts = 0, previous = null, stable = 0;
+    const measure = () => {
+      attempts++;
+      try {
+        const win = frame.contentWindow, doc = frame.contentDocument;
+        const canvas = doc?.querySelector('[aria-label="流程执行无限画布"]');
+        const phase = doc?.querySelector('.flow-phase');
+        const phaseText = phase?.textContent?.trim() ?? '';
+        const loaded = canvas && canvas.getBoundingClientRect().height > 0 && phase && !phaseText.includes('正在读取所选记录') && !phaseText.includes('正在读取流程配置');
+        if (!win || !doc || !loaded) {
+          states[frame.id] = {...states[frame.id],status:attempts>=240?'timeout':'waiting',attempts,phase:phaseText};
+        } else {
+          const root = doc.documentElement, body = doc.body, canvasRect = rect(canvas);
+          const signature = JSON.stringify([win.innerWidth,win.innerHeight,canvasRect,root.scrollWidth,root.scrollHeight,phaseText]);
+          stable = signature === previous ? stable + 1 : 0; previous = signature;
+          const viewStyle = win.getComputedStyle(canvas), bodyStyle = win.getComputedStyle(body), page = doc.querySelector('.prompt-unified-page');
+          states[frame.id] = {
+            status:stable>=2?'measured':attempts>=240?'unstable-timeout':'stabilizing',attempts,
+            requestedViewport:{width:Number(frame.width),height:Number(frame.height)},
+            actualIframeViewport:{innerWidth:win.innerWidth,innerHeight:win.innerHeight,documentClientWidth:root.clientWidth,documentClientHeight:root.clientHeight},
+            canvasViewport:canvasRect,
+            canvasHeightRatio:round(canvasRect.height/win.innerHeight),canvasHeightPercent:round(canvasRect.height/win.innerHeight*100),desktopHeightTargetPassed:win.innerWidth>=1000?canvasRect.height/win.innerHeight>=0.7:null,
+            page:rect(page),main:rect(doc.querySelector('.workbench-main')),library:rect(doc.querySelector('.workbench-library-panel')),rightSidebar:rect(doc.querySelector('.prompt-node-sidebar')),
+            overflow:{documentScrollWidth:root.scrollWidth,documentScrollHeight:root.scrollHeight,bodyScrollWidth:body.scrollWidth,bodyScrollHeight:body.scrollHeight,horizontal:root.scrollWidth>root.clientWidth,vertical:root.scrollHeight>win.innerHeight,canvasOverflowX:viewStyle.overflowX,canvasOverflowY:viewStyle.overflowY,bodyOverflowX:bodyStyle.overflowX,bodyOverflowY:bodyStyle.overflowY},
+            selectedRecord:doc.querySelector('.workbench-viewing-bar')?.textContent?.trim()??null,phase:phaseText,
+            url:win.location.pathname+win.location.search
+          };
+        }
+      } catch(error) { states[frame.id] = {...states[frame.id],status:'error',message:error instanceof Error?error.message:String(error)}; }
+      render();
+      if (attempts<240 && !['measured','error'].includes(states[frame.id].status)) setTimeout(measure,250);
+    };
+    setTimeout(measure,250);
+  }
+  render();
+})();
+</script>
+</html>

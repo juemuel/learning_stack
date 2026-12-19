@@ -1,0 +1,12 @@
+{
+  "truncated": false,
+  "originalBytes": 6742,
+  "savedBytes": 6742,
+  "jobId": "adapt-job-681935d78ef04172",
+  "attemptNo": 2,
+  "phase": "draft",
+  "inputHash": "2412c37c0ff7dd557db29f25c101f81c5d10db97af66ab38240832f43b3824f2",
+  "requestHash": "c531672d3e9ad510b48561b62da7680c76548469d2fc18164d1d6a53ce779cbc",
+  "rawHash": "dee367d30af2b83d3f05efb43701a7df02c2c8f0d4e339a83e6180d25bc03353",
+  "pipelineVersion": "adaptive-ai-editor-v1"
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "path": "",
+    "method": "GET",
+    "status": 200,
+    "active": "16f6702929693d654a2938fe7d669704cebe78a9e09c1c73ba40403ca7090c60",
+    "draft": "ce129818f5466ecc9f0e04cc935c62c9b0215411c860cf540adae62d2f1a5728"
+  },
+  {
+    "path": "/draft",
+    "method": "PUT",
+    "status": 200,
+    "active": "16f6702929693d654a2938fe7d669704cebe78a9e09c1c73ba40403ca7090c60",
+    "draft": "e50610f1884cec42c44dd4e4c38b9b5dcebb3ec5fcc6c811b80b899649769fa6"
+  },
+  {
+    "path": "/activate",
+    "method": "POST",
+    "status": 200,
+    "active": "e50610f1884cec42c44dd4e4c38b9b5dcebb3ec5fcc6c811b80b899649769fa6",
+    "draft": "e50610f1884cec42c44dd4e4c38b9b5dcebb3ec5fcc6c811b80b899649769fa6"
+  },
+  {
+    "path": "/draft",
+    "method": "PUT",
+    "status": 200,
+    "active": "e50610f1884cec42c44dd4e4c38b9b5dcebb3ec5fcc6c811b80b899649769fa6",
+    "draft": "d4d93260375ab299406f3088587f15d4799c06b3085bc46ca15f955c68de23bf"
+  }
+]

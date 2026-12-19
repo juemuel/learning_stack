@@ -1,0 +1,8 @@
+{
+  "reviewRepair": "Fail closed when the learning route cannot establish authoritative completion status",
+  "red": { "failedTests": 3, "passedTests": 5, "actualFailure": "HTTP error, network error, and missing-version status each performed POST /api/learning/sessions after GET /versions" },
+  "green": { "passedFiles": 5, "passedTests": 52, "durationSeconds": 13.19, "exitCode": 0 },
+  "typecheck": { "command": "pnpm exec tsc --noEmit", "exitCode": 0 },
+  "changes": ["missing version shows controlled error and returns", "status GET failure shows controlled error and returns", "no session or generation mutation until authoritative status is known", "normal incomplete-version flow unchanged"],
+  "recordKind": "observed tool output summary, not a verbatim command transcript"
+}

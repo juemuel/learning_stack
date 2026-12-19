@@ -1,0 +1,676 @@
+$ vitest run "--maxWorkers=2"
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/web/adaptive-http-pages.test.tsx (4 tests | 1 failed) 32201ms
+   × actual React mode selection, activation, course entry, anchored checkpoint, read-only step, final checkpoint and original review use real HTTP 18610ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/web/adaptive-http-pages.test.tsx > actual React mode selection, activation, course entry, anchored checkpoint, read-only step, final checkpoint and original review use real HTTP
+TestingLibraryElementError: Unable to find role="button" and name "完成本版本"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="version-learning"
+    >
+      <a
+        class="back-link"
+        data-discover="true"
+        href="/learn/courses/cd728668d88c54fe3"
+      >
+        ← 返回课程总览
+      </a>
+      <h1>
+        v1
+         · 
+        学习中
+      </h1>
+      <p
+        class="page-meta"
+      >
+        进度：
+        2
+        /
+        3
+         个活动已完成
+      </p>
+      <div
+        aria-live="polite"
+        class="adaptive-generation"
+      />
+      <div
+        class="version-learning-body"
+      >
+        <nav
+          class="version-learning-rail"
+        >
+          <ul
+            aria-label="学习步骤"
+          >
+            <li>
+              <button
+                class="rail-done"
+                type="button"
+              >
+                ✓ 
+                协议夹具步骤 1
+              </button>
+            </li>
+            <li>
+              <button
+                class="rail-done"
+                type="button"
+              >
+                ✓ 
+                协议夹具步骤 2
+              </button>
+            </li>
+            <li>
+              <span
+                class="rail-current"
+              >
+                当前 · 
+                协议夹具步骤 3
+              </span>
+            </li>
+          </ul>
+        </nav>
+        <div
+          class="version-learning-content"
+        >
+          <div
+            class="version-learning-activity activity-done"
+            id="step-0"
+          >
+            <h2>
+              协议夹具步骤 1
+               
+              <span
+                class="muted"
+              >
+                step-0
+                 · 已完成
+              </span>
+              <button
+                aria-expanded="false"
+                class="button secondary activity-review-toggle"
+                type="button"
+              >
+                展开回看
+              </button>
+            </h2>
+          </div>
+          <div
+            class="version-learning-activity activity-done"
+            id="step-1"
+          >
+            <h2>
+              协议夹具步骤 2
+               
+              <span
+                class="muted"
+              >
+                step-1
+                 · 已完成
+              </span>
+              <button
+                aria-expanded="false"
+                class="button secondary activity-review-toggle"
+                type="button"
+              >
+                展开回看
+              </button>
+            </h2>
+          </div>
+          <div
+            class="version-learning-activity"
+            id="step-2"
+          >
+            <h2>
+              协议夹具步骤 3
+               
+              <span
+                class="muted"
+              >
+                step-2
+              </span>
+            </h2>
+            <p
+              class="muted"
+            >
+              能用自己的话复述本课程核心概念与术语，并说明它们之间的主要关系。
+            </p>
+            <div>
+              <div
+                class="activity-teaching-layout"
+              >
+                <div
+                  class="activity-teaching-main"
+                >
+                  <div
+                    class="teaching-sections"
+                  >
+                    <section
+                      class="teaching-section"
+                    >
+                      <p>
+                        Explicit fake protocol fixture
+                      </p>
+                      <p>
+                        余额表修复：第二年按 110 计息，余额 121。
+                      </p>
+                      <div
+                        aria-label="教学表格"
+                        class="teaching-table-scroll"
+                        role="region"
+                        tabindex="0"
+                      >
+                        <table>
+                          <thead>
+                            <tr>
+                              <th
+                                scope="col"
+                              >
+                                年份
+                              </th>
+                              <th
+                                scope="col"
+                              >
+                                余额
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td>
+                                0
+                              </td>
+                              <td>
+                                100
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                1
+                              </td>
+                              <td>
+                                110
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                2
+                              </td>
+                              <td>
+                                121
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div
+                        aria-label="教学公式"
+                        class="teaching-formula"
+                        role="region"
+                        tabindex="0"
+                      >
+                        <math
+                          aria-label="B_n = 100(1+0.1)^n"
+                          display="block"
+                        >
+                          <mrow>
+                            <msub>
+                              <mi>
+                                B
+                              </mi>
+                              <mi>
+                                n
+                              </mi>
+                            </msub>
+                            <mo>
+                              =
+                            </mo>
+                            <mn>
+                              100
+                            </mn>
+                            <msup>
+                              <mrow>
+                                <mo>
+                                  (
+                                </mo>
+                                <mrow>
+                                  <mn>
+                                    1
+                                  </mn>
+                                  <mo>
+                                    +
+                                  </mo>
+                                  <mn>
+                                    0.1
+                                  </mn>
+                                </mrow>
+                                <mo>
+                                  )
+                                </mo>
+                              </mrow>
+                              <mi>
+                                n
+                              </mi>
+                            </msup>
+                          </mrow>
+                        </math>
+                      </div>
+                      <p
+                        class="teaching-callout teaching-callout-tip"
+                        role="note"
+                      >
+                        利息也会产生利息。
+                      </p>
+                    </section>
+                  </div>
+                </div>
+                <aside
+                  aria-label="活动检查点"
+                  class="activity-teaching-practice"
+                >
+                  <h3>
+                    检查点
+                  </h3>
+                  <p
+                    class="muted"
+                  >
+                    完成本活动要求的作答后继续。
+                  </p>
+                  <div
+                    class="teaching-checkpoint"
+                  >
+                    <p>
+                      <strong>
+                        100 元年利率 10%，两年后余额？
+                      </strong>
+                    </p>
+                    <div>
+                      <label>
+                        <input
+                          name="step-2-binding"
+                          type="radio"
+                        />
+                        121 元
+                      </label>
+                      <label>
+                        <input
+                          name="step-2-binding"
+                          type="radio"
+                        />
+                        120 元：仍按初始本金计息
+                      </label>
+                    </div>
+                    <button
+                      class="button secondary"
+                      disabled=""
+                      type="button"
+                    >
+                      提交答案
+                    </button>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="version-learning"
+    >
+      <a
+        class="back-link"
+        data-discover="true"
+        href="/learn/courses/cd728668d88c54fe3"
+      >
+        ← 返回课程总览
+      </a>
+      <h1>
+        v1
+         · 
+        学习中
+      </h1>
+      <p
+        class="page-meta"
+      >
+        进度：
+        2
+        /
+        3
+         个活动已完成
+      </p>
+      <div
+        aria-live="polite"
+        class="adaptive-generation"
+      />
+      <div
+        class="version-learning-body"
+      >
+        <nav
+          class="version-learning-rail"
+        >
+          <ul
+            aria-label="学习步骤"
+          >
+            <li>
+              <button
+                class="rail-done"
+                type="button"
+              >
+                ✓ 
+                协议夹具步骤 1
+              </button>
+            </li>
+            <li>
+              <button
+                class="rail-done"
+                type="button"
+              >
+                ✓ 
+                协议夹具步骤 2
+              </button>
+            </li>
+            <li>
+              <span
+                class="rail-current"
+              >
+                当前 · 
+                协议夹具步骤 3
+              </span>
+            </li>
+          </ul>
+        </nav>
+        <div
+          class="version-learning-content"
+        >
+          <div
+            class="version-learning-activity activity-done"
+            id="step-0"
+          >
+            <h2>
+              协议夹具步骤 1
+               
+              <span
+                class="muted"
+              >
+                step-0
+                 · 已完成
+              </span>
+              <button
+                aria-expanded="false"
+                class="button secondary activity-review-toggle"
+                type="button"
+              >
+                展开回看
+              </button>
+            </h2>
+          </div>
+          <div
+            class="version-learning-activity activity-done"
+            id="step-1"
+          >
+            <h2>
+              协议夹具步骤 2
+               
+              <span
+                class="muted"
+              >
+                step-1
+                 · 已完成
+              </span>
+              <button
+                aria-expanded="false"
+                class="button secondary activity-review-toggle"
+                type="button"
+              >
+                展开回看
+              </button>
+            </h2>
+          </div>
+          <div
+            class="version-learning-activity"
+            id="step-2"
+          >
+            <h2>
+              协议夹具步骤 3
+               
+              <span
+                class="muted"
+              >
+                step-2
+              </span>
+            </h2>
+            <p
+              class="muted"
+            >
+              能用自己的话复述本课程核心概念与术语，并说明它们之间的主要关系。
+            </p>
+            <div>
+              <div
+                class="activity-teaching-layout"
+              >
+                <div
+                  class="activity-teaching-main"
+                >
+                  <div
+                    class="teaching-sections"
+                  >
+                    <section
+                      class="teaching-section"
+                    >
+                      <p>
+                        Explicit fake protocol fixture
+                      </p>
+                      <p>
+                        余额表修复：第二年按 110 计息，余额 121。
+                      </p>
+                      <div
+                        aria-label="教学表格"
+                        class="teaching-table-scroll"
+                        role="region"
+                        tabindex="0"
+                      >
+                        <table>
+                          <thead>
+                            <tr>
+                              <th
+                                scope="col"
+                              >
+                                年份
+                              </th>
+                              <th
+                                scope="col"
+                              >
+                                余额
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td>
+                                0
+                              </td>
+                              <td>
+                                100
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                1
+                              </td>
+                              <td>
+                                110
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                2
+                              </td>
+                              <td>
+                                121
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div
+                        aria-label="教学公式"
+                        class="teaching-formula"
+                        role="region"
+                        tabindex="0"
+                      >
+                        <math
+                          aria-label="B_n = 100(1+0.1)^n"
+                          display="block"
+                        >
+                          <mrow>
+                            <msub>
+                              <mi>
+                                B
+                              </mi>
+                              <mi>
+                                n
+                              </mi>
+                            </msub>
+                            <mo>
+                              =
+                            </mo>
+                            <mn>
+                              100
+                            </mn>
+                            <msup>
+                              <mrow>
+                                <mo>
+                                  (
+                                </mo>
+                                <mrow>
+                                  <mn>
+                                    1
+                                  </mn>
+                                  <mo>
+                                    +
+                                  </mo>
+                                  <mn>
+                                    0.1
+                                  </mn>
+                                </mrow>
+                                <mo>
+                                  )
+                                </mo>
+                              </mrow>
+                              <mi>
+                                n
+                              </mi>
+                            </msup>
+                          </mrow>
+                        </math>
+                      </div>
+                      <p
+                        class="teaching-callout teaching-callout-tip"
+                        role="note"
+                      >
+                        利息也会产生利息。
+                      </p>
+                    </section>
+                  </div>
+                </div>
+                <aside
+                  aria-label="活动检查点"
+                  class="activity-teaching-practice"
+                >
+                  <h3>
+                    检查点
+                  </h3>
+                  <p
+                    class="muted"
+                  >
+                    完成本活动要求的作答后继续。
+                  </p>
+                  <div
+                    class="teaching-checkpoint"
+                  >
+                    <p>
+                      <strong>
+                        100 元年利率 10%，两年后余额？
+                      </strong>
+                    </p>
+                    <div>
+                      <label>
+                        <input
+                          name="step-2-binding"
+                          type="radio"
+                        />
+                        121 元
+                      </label>
+                      <label>
+                        <input
+                          name="step-2-binding"
+                          type="radio"
+                        />
+                        120 元：仍按初始本金计息
+                      </label>
+                    </div>
+                    <button
+                      class="button secondary"
+                      disabled=""
+                      type="button"
+                    >
+                      提交答案
+                    </button>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/web/adaptive-http-pages.test.tsx:52:33
+     50|   await user.click(screen.getByRole("radio", { name: "121 元" }));
+     51|   await user.click(screen.getByRole("button", { name: "提交答案" }));
+     52|   await user.click(await screen.findByRole("button", { name: "完成本版本" }…
+       |                                 ^
+     53|   expect(await screen.findByText("版本完成 🎉")).toBeInTheDocument();
+     54|   const run = (await h.store.listRuns()).find(run => run.blueprintId =…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/web/adaptive-http-pages.test.tsx > actual React mode selection, activation, course entry, anchored checkpoint, read-only step, final checkpoint and original review use real HTTP
+Error: Hook timed out in 10000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ tests/acceptance/adaptive-http-fixture.ts:24:1
+     22| import { observeGenerationExecutions } from "./adaptive-generation-tra…
+     23| const cleanups: Array<() => Promise<void>> = [];
+     24| afterEach(async () => { for (const cleanup of cleanups.splice(0).rever…
+       | ^
+     25| export async function httpHarness(provider: ProtocolProvider | null = …
+     26|   const root = await mkdtemp(join(tmpdir(), "adaptive-acceptance-"));
+ ❯ tests/web/adaptive-http-pages.test.tsx:15:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 103 passed | 1 skipped (105)
+      Tests  1 failed | 883 passed | 5 skipped (889)
+   Start at  00:25:59
+   Duration  215.37s (transform 8.44s, setup 0ms, import 72.53s, tests 244.96s, environment 61.08s)
+
+[ELIFECYCLE] Test failed. See above for more details.

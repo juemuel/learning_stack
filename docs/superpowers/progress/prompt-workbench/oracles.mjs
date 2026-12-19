@@ -1,0 +1,4 @@
+import fs from 'node:fs';import path from 'node:path';
+const app='C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio';const evidence='D:/proj/learning_stack/docs/superpowers/progress/prompt-workbench';
+const files={contract:'syllabus/ai-contract-generator.ts',design:'syllabus/ai-learning-design-generator.ts',outline:'syllabus/ai-outline-generator.ts',version:'generation/oneshot-version-generator.ts',adaptive:'adaptive/ai-adaptive-generator.ts',judge:'learning/answer-judge.ts'};
+for(const profile of ['accepted','development'])for(const [name,file]of Object.entries(files)){let s=fs.readFileSync(evidence+'/original/'+profile+'/'+name+'.ts','utf8');s=s.replace(/from "(\.[^\"]+)"/g,(_,p)=>'from "'+path.resolve(app+'/src/modules/'+path.dirname(file),p).replaceAll('\\','/').replace(/\.js$/,'.ts')+'"');fs.writeFileSync(evidence+'/original/'+profile+'/'+name+'-oracle.ts',s);}

@@ -1,0 +1,270 @@
+{
+  "flowId": "flow-750ab0d0-5219-40ce-8740-61cb18e04e43",
+  "stepId": "flow-750ab0d0-5219-40ce-8740-61cb18e04e43-step-012",
+  "record": {
+    "stepId": "flow-750ab0d0-5219-40ce-8740-61cb18e04e43-step-012",
+    "templateStepId": "slot-select",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "slot-select",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T17:42:03.430Z",
+    "finishedAt": "2026-10-11T17:42:03.437Z",
+    "durationMilliseconds": 7,
+    "callStarted": null,
+    "inputHash": "caa7add1a5f554b730bd38df1954f27cd94bf829cd4f9d7da624dfe6c41f8f35",
+    "outputHash": "0368bde254986fcf621af8a0b9e46f8359a2ffc041d3bab721ca00ba41eceeaf",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "plan": {
+      "planId": "plan-edea9e635aab7bbe",
+      "identity": {
+        "courseId": "chinese-metaphysics",
+        "syllabusRevisionId": "syl-850eb684b4c04cf3",
+        "blueprintId": "v1",
+        "learnerId": "default"
+      },
+      "slots": [
+        {
+          "slotId": "slot_yin_yang",
+          "order": 0,
+          "title": "阴阳对立统一",
+          "goal": "理解阴阳概念及其对立统一关系",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "独立符号分类或编码"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot_wuxing",
+          "order": 1,
+          "title": "五行生克关系",
+          "goal": "掌握五行相生相克结构",
+          "dependsOn": [
+            "slot_yin_yang"
+          ],
+          "requiredCoverage": [
+            "结构关系解释"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot_wangxiang",
+          "order": 2,
+          "title": "旺相休囚死与边界判断",
+          "goal": "理解旺衰节律并判断力量边界",
+          "dependsOn": [
+            "slot_wuxing"
+          ],
+          "requiredCoverage": [
+            "理性边界判断"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot_integration",
+          "order": 3,
+          "title": "综合结构图建立",
+          "goal": "整合阴阳五行生克旺衰，建立结构图",
+          "dependsOn": [
+            "slot_wangxiang"
+          ],
+          "requiredCoverage": [
+            "用对立统一、相生相克、旺衰节律建立第一套结构图。",
+            "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        }
+      ],
+      "requiredCoverage": [
+        "独立符号分类或编码",
+        "结构关系解释",
+        "理性边界判断",
+        "用对立统一、相生相克、旺衰节律建立第一套结构图。",
+        "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。"
+      ],
+      "inputHash": "cbe87c4803e214df0531f7a92b1631466af6ed7bbe534c96d03ab202546eda9e",
+      "generatedAt": "2026-10-11T17:42:03.413Z"
+    }
+  },
+  "output": {
+    "templateStepId": "slot-select",
+    "status": "computed",
+    "input": {
+      "plan": {
+        "planId": "plan-edea9e635aab7bbe",
+        "identity": {
+          "courseId": "chinese-metaphysics",
+          "syllabusRevisionId": "syl-850eb684b4c04cf3",
+          "blueprintId": "v1",
+          "learnerId": "default"
+        },
+        "slots": [
+          {
+            "slotId": "slot_yin_yang",
+            "order": 0,
+            "title": "阴阳对立统一",
+            "goal": "理解阴阳概念及其对立统一关系",
+            "dependsOn": [],
+            "requiredCoverage": [
+              "独立符号分类或编码"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot_wuxing",
+            "order": 1,
+            "title": "五行生克关系",
+            "goal": "掌握五行相生相克结构",
+            "dependsOn": [
+              "slot_yin_yang"
+            ],
+            "requiredCoverage": [
+              "结构关系解释"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot_wangxiang",
+            "order": 2,
+            "title": "旺相休囚死与边界判断",
+            "goal": "理解旺衰节律并判断力量边界",
+            "dependsOn": [
+              "slot_wuxing"
+            ],
+            "requiredCoverage": [
+              "理性边界判断"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot_integration",
+            "order": 3,
+            "title": "综合结构图建立",
+            "goal": "整合阴阳五行生克旺衰，建立结构图",
+            "dependsOn": [
+              "slot_wangxiang"
+            ],
+            "requiredCoverage": [
+              "用对立统一、相生相克、旺衰节律建立第一套结构图。",
+              "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          }
+        ],
+        "requiredCoverage": [
+          "独立符号分类或编码",
+          "结构关系解释",
+          "理性边界判断",
+          "用对立统一、相生相克、旺衰节律建立第一套结构图。",
+          "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。"
+        ],
+        "inputHash": "cbe87c4803e214df0531f7a92b1631466af6ed7bbe534c96d03ab202546eda9e",
+        "generatedAt": "2026-10-11T17:42:03.413Z"
+      }
+    },
+    "output": {
+      "selected": {
+        "slotId": "slot_yin_yang",
+        "order": 0,
+        "title": "阴阳对立统一",
+        "goal": "理解阴阳概念及其对立统一关系",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "独立符号分类或编码"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      },
+      "index": 0,
+      "total": 4
+    },
+    "inputHash": "caa7add1a5f554b730bd38df1954f27cd94bf829cd4f9d7da624dfe6c41f8f35",
+    "outputHash": "0dce19f1d2d17ba97a7850232664817f5cc9ff2144693fad0442724ab88e683e",
+    "changes": [
+      {
+        "target": "selected",
+        "source": "flow.plan",
+        "pointer": "/0",
+        "value": {
+          "slotId": "slot_yin_yang",
+          "order": 0,
+          "title": "阴阳对立统一",
+          "goal": "理解阴阳概念及其对立统一关系",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "独立符号分类或编码"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        "valueHash": "08c55fe48ebf423311ba1d15105a3b574729824da15fc6166865aaadf1cd3d71"
+      }
+    ],
+    "requiredSources": [],
+    "warnings": []
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "caa7add1a5f554b730bd38df1954f27cd94bf829cd4f9d7da624dfe6c41f8f35",
+  "outputHash": "0368bde254986fcf621af8a0b9e46f8359a2ffc041d3bab721ca00ba41eceeaf",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

@@ -1,0 +1,20 @@
+warning: in the working copy of 'apps/learning-studio/src/web/styles.css', LF will be replaced by CRLF the next time Git touches it
+diff --git a/apps/learning-studio/src/web/styles.css b/apps/learning-studio/src/web/styles.css
+index 290e3370..b665d571 100644
+--- a/apps/learning-studio/src/web/styles.css
++++ b/apps/learning-studio/src/web/styles.css
+@@ -1134,3 +1134,14 @@ h2 {
+ .flow-execution-canvas .prompt-canvas-toolbar button { font-size: 12px; min-height: 30px; padding: 3px 7px; }
+ @media (max-width: 1000px) { .flow-controls > .flow-control-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); } .flow-controls .flow-start-actions { grid-column: 1 / -1; } }
+ @media (max-width: 700px) { .flow-controls > .flow-control-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flow-controls > .flow-control-fields > label:nth-child(3) { grid-column: 1 / -1; } .flow-advanced-scroll { max-height: 130px; } }
++
++/* Mobile flow content scrolls with the page; toolbar wrapping cannot consume its camera. */
++@media (max-width: 700px) {
++  .prompt-canvas-page:has(> .prompt-flow-mode-host:not([hidden])) { height: auto; min-height: 0; }
++  .prompt-flow-mode-host:not([hidden]) { flex: 0 0 auto; }
++  .flow-run-panel { flex: 0 0 auto; width: 100%; overflow: visible; }
++  .flow-canvas-workspace { flex: 0 0 auto; min-height: 0; }
++  .flow-execution-canvas { height: auto; min-height: 0; }
++  .flow-execution-canvas .prompt-canvas-viewport { flex: 0 0 280px; min-height: 280px; }
++  .flow-execution-canvas .prompt-canvas-toolbar, .flow-execution-canvas .prompt-canvas-hint { flex: 0 0 auto; }
++}

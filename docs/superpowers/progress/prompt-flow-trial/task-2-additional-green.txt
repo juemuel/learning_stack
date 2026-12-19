@@ -1,0 +1,288 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/web/prompt-flow-run-panel.test.tsx (18 tests | 1 failed) 983ms
+   × working transfer edits during a run affect only the next submission and keep frozen hashes visible 58ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/web/prompt-flow-run-panel.test.tsx > working transfer edits during a run affect only the next submission and keep frozen hashes visible
+TestingLibraryElementError: Found multiple elements with the role "button" and name `/outline-input-transfer/`
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+<button
+  aria-label="结构处理 · outline-input-transfer"
+  aria-pressed="false"
+  class="prompt-canvas-node flow-canvas-node flow-kind-process "
+  data-flow-step="running-3"
+  data-flow-template="outline-input-transfer"
+  data-step-status="succeeded"
+  style="left: 1095px; top: 40px; width: 280px; height: 110px;"
+  type="button"
+>
+  <span>
+    结构处理
+     · 
+    已执行
+     · 可配置
+  </span>
+  <strong>
+    outline-input-transfer
+  </strong>
+  <small>
+    正式纯 helper / typed transfer 实际结果
+  </small>
+</button>
+
+Ignored nodes: comments, script, style
+<button
+  type="button"
+>
+  结构处理
+   · 
+  outline-input-transfer
+   · 
+  已执行
+</button>
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="流程试跑工作区"
+      class="flow-run-panel"
+    >
+      <details
+        class="flow-controls"
+        open=""
+      >
+        <summary>
+          流程控制 · 
+          单 Activity
+        </summary>
+        <div
+          class="flow-control-fields"
+        >
+          <label>
+            流程分支
+            <select>
+              <option
+                value="adaptive-activity"
+              >
+                逐 Activity（单 Activity 局部门）
+              </option>
+              <option
+                value="compat-version"
+              >
+                兼容整版生成
+              </option>
+            </select>
+          </label>
+          <label>
+            流程起点
+            <select>
+              <option
+                value="course-contract"
+              >
+                course-contract
+              </option>
+              <option
+                value="course-outline"
+              >
+                course-outline
+              </option>
+              <option
+                value="activity-plan"
+              >
+                activity-plan
+              </option>
+              <option
+                value="activity-draft"
+              >
+                activity-draft
+              </option>
+              <option
+                value="activity-editor"
+              >
+                activity-editor
+              </option>
+              <option
+                value="activity-assessment"
+              >
+                activity-assessment
+              </option>
+            </select>
+          </label>
+          <label>
+            流程输入来源
+            <select>
+              <option
+                value="example"
+              >
+                原创流程示例
+              </option>
+              <option
+                value="custom"
+              >
+                完整自定义 JSON
+              </option>
+            </select>
+          </label>
+          <label>
+            后续槽策略
+            <select>
+              <option
+                value="first-slot-only"
+              >
+                仅首槽
+              </option>
+              <option
+                value="independent-seed"
+              >
+                孤立生成后槽；前置学习未发生
+              </option>
+            </select>
+          </label>
+        </div>
+        <p
+          class="muted"
+        >
+          前置结构来自示例，不是本次 AI 上游结果。
+           学习证据未知；没有读取正式作答历史。
+        </p>
+        <details>
+          <summary>
+            可选显式教学摘要 / 历史
+          </summary>
+          <label>
+            <input
+              type="checkbox"
+            />
+            使用用户明确提供的摘要（不表示完成或掌握）
+          </label>
+        </details>
+        <details>
+          <summary>
+            版本 / 槽选择器（实际处理配置）
+          </summary>
+          <p>
+            索引默认 0；ID 与数量以实际上游产物为准，越界由服务端真实失败。
+          </p>
+          <button
+            class="button secondary"
+            type="button"
+          >
+            编辑 
+            版本
+            选择器
+          </button>
+          <button
+            class="button secondary"
+            type="button"
+          >
+            编辑 
+            槽
+            选择器
+          </button>
+        </details>
+        <div
+          class="prompt-actions"
+        >
+          <button
+            class="button secondary"
+            type="button"
+          >
+            预览流程范围（0 AI）
+          </button>
+          <button
+            class="button"
+            disabled=""
+            type="button"
+          >
+            运行流程试跑
+          </button>
+        </div>
+      </details>
+      <div
+        class="flow-phase"
+      >
+        <span
+          aria-atomic="true"
+          aria-live="polite"
+          role="status"
+        >
+          流程执行中 · ai:course-contract
+        </span>
+        <span
+          aria-live="off"
+          class="flow-elapsed"
+        >
+          53350 秒
+        </span>
+        <span>
+          已调用 
+          5
+           / 最多 
+          6
+        </span>
+        <button
+          class="button secondary"
+          type="button"
+        >
+          重新读取流程状态（GET）
+        </button>
+      </div>
+      <details
+        class="flow-run-summary"
+      >
+        <summary>
+          本次冻结快照、选择与局部门
+        </summary>
+        <p>
+          flow：
+          <code>
+            running
+          </code>
+           · 
+          单 Activity
+           · 
+          示例前置
+        </p>
+        <p>
+          冻结 prompt hash：
+          <code>
+            frozen-prompt
+          </code>
+           · 冻结 transfer hash：
+          <code>
+            frozen-transfer
+          </code>
+        </p>
+        <p>
+          execution hash：
+         ...
+ ❯ Object.getElementError D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getElementError D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:20:35
+ ❯ getMultipleElementsFoundError D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:23:10
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:55:13
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/web/prompt-flow-run-panel.test.tsx:66:26
+     64|   const c = client(); c.start = vi.fn(async () => run('running', 'runn…
+     65|   fireEvent.click(await screen.findByRole('button', { name: '运行流程试跑' }…
+     66|   fireEvent.click(screen.getByRole('button', { name: /outline-input-tr…
+       |                          ^
+     67|   fireEvent.change(screen.getByLabelText('userBrief 来源'), { target: { …
+     68|   expect(screen.getByText('frozen-transfer')).toBeInTheDocument(); exp…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  22:49:06
+   Duration  2.71s (transform 157ms, setup 0ms, import 536ms, tests 983ms, environment 1.04s)
+

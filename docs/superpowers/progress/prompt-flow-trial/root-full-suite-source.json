@@ -1,0 +1,7 @@
+{
+  "sourceHead": "d5fa277e",
+  "frontendSnapshot": "task-2-source-hashes.json",
+  "frontendStagedReview": "task-2-review-package.txt",
+  "command": "pnpm exec vitest run --maxWorkers=2",
+  "sourceStopped": true
+}

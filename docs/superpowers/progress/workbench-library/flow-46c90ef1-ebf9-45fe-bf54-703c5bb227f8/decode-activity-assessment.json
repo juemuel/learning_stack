@@ -1,0 +1,294 @@
+{
+  "flowId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8",
+  "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-021",
+  "record": {
+    "stepId": "flow-46c90ef1-ebf9-45fe-bf54-703c5bb227f8-step-021",
+    "templateStepId": "decode:activity-assessment",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:activity-assessment",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T17:59:56.520Z",
+    "finishedAt": "2026-10-11T17:59:56.525Z",
+    "durationMilliseconds": 5,
+    "callStarted": null,
+    "inputHash": "f9e83eed78a2ae2d12f7b453b2ca5f435e72b5553ba3cb5808ae381df3ed5a71",
+    "outputHash": "3ecf54c0fd0bba6b8bbd41ef7b9a19c09892bccf84b82ae08ac1b1175c1c855c",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\n  \"activity\": {\n    \"id\": \"slot_0\",\n    \"title\": \"阴阳\",\n    \"kind\": \"concept-lesson\",\n    \"purpose\": \"理解阴阳对立统一的基本概念，能独立区分阴阳属性并完成分类编码\",\n    \"contentBlocks\": [\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot_0-block-01\",\n        \"level\": 1,\n        \"text\": \"概念讲解\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot_0-block-02\",\n        \"paragraphs\": [\n          \"虚构教学场景：小明在厨房里学做菜。他把一壶冷水放在灶上，打开火。不一会儿，壶里的水开始冒热气，水面微微晃动。小明想：同样是水，为什么刚放上去时是安静的，过一会儿又动又烫？他需要摸清火候，才能把菜炒得不生不糊。\",\n          \"这其实就是古人最早观察到的「阴阳」。阴和阳不是两种东西，而是同一事物在不同状态下的两种相对表现。我们可以用四组最简单的对比来把握：动静、内外、收放、冷热。\",\n          \"阴，倾向于安静、向内、收敛、偏冷；阳，倾向于运动、向外、发散、偏热。关键不是给每个东西贴标签，而是先看见一对相反的状态，再理解它们可以互相转化。水被加热时，从安静偏冷走向运动偏热，这就是阴转阳的过程。\"\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot_0-block-03\",\n        \"level\": 1,\n        \"text\": \"示例\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot_0-block-04\",\n        \"paragraphs\": [\n          \"我们用厨房里的场景走一遍，看看阴阳是怎么被「看」出来的。以下每个例子都只描述可观察的状态对比，不涉及任何现实预测或命运判断。\"\n        ]\n      },\n      {\n        \"type\": \"table\",\n        \"blockId\": \"slot_0-block-05\",\n        \"headers\": [\n          \"观察对象\",\n          \"偏阴的表现\",\n          \"偏阳的表现\"\n        ],\n        \"rows\": [\n          [\n            \"一壶水\",\n            \"安静、无气、偏凉\",\n            \"沸腾、冒气、滚烫\"\n          ],\n          [\n            \"灶火\",\n            \"熄灭状态\",\n            \"燃烧状态\"\n          ],\n          [\n            \"菜（从冰箱取出）\",\n            \"刚取出时：硬、冷、收缩\",\n            \"放置一段时间后：软、温、舒展\"\n          ],\n          [\n            \"人的动作\",\n            \"坐着不动\",\n            \"站着走动\"\n          ],\n          [\n            \"一天的光线\",\n            \"夜晚、无光\",\n            \"白天、有光\"\n          ]\n        ]\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot_0-block-06\",\n        \"paragraphs\": [\n          \"注意看上表：同一个「水」，可以是安静偏凉的阴，也可以是沸腾偏热的阳。所以阴阳不是固定的标签，而是状态的描述。判断时先问：此刻这个对象是偏向安静还是偏向运动？偏向向内还是偏向向外？\",\n          \"另外，阴阳永远成对出现。没有「绝对的阴」，也没有「绝对的阳」。一壶水的「安静」是相对于「沸腾」才成立的；灶火的「燃烧」也是相对于「熄灭」才被注意到。这就是对立统一：两股相反的力量互为参照，又可以在一定条件下互相转化。\"\n        ]\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot_0-block-07\",\n        \"level\": 1,\n        \"text\": \"小实验\"\n      },\n      {\n        \"type\": \"prose\",\n        \"blockId\": \"slot_0-block-08\",\n        \"paragraphs\": [\n          \"现在请你和小明一起做一个小实验，用刚才的方法观察一杯水的状态变化。\"\n        ]\n      },\n      {\n        \"type\": \"list\",\n        \"blockId\": \"slot_0-block-09\",\n        \"ordered\": true,\n        \"items\": [\n          \"准备一杯热水和一杯凉水，放在同一张桌子上。先只看热水杯：它是安静的还是运动的？冒气多还是少？用手背靠近杯口感受一下温度，记录你的判断：偏阴还是偏阳？\",\n          \"把热水杯放着不动，每隔两分钟看一次。你会发现热气慢慢变少，水面从晃动变平静，杯口的温度也降下来了。记录每次观察到的「动静」「冷热」变化：水在往哪个方向走？\",\n          \"现在把凉水杯也拿出来。对比两杯水：热水杯偏阳，凉水杯偏阴。往凉水杯里倒一些热水，会发生什么？观察冒气、晃动和温度的变化，记录这个混合过程中出现了什么新状态。\",\n          \"想一想：凉水加热水之后，那杯水是偏阴还是偏阳？如果继续加热水，它会不会完全变成一开始那杯热水的状态？这个过程中，什么条件改变了水的状态？\"\n        ]\n      },\n      {\n        \"type\": \"callout\",\n        \"blockId\": \"slot_0-block-10\",\n        \"tone\": \"tip\",\n        \"text\": \"实验要点：这个实验只做一次条件改变——往凉水里加热水。你不需要同时改变水的量、杯子的材质或房间的温度。只改变一个条件，观察状态怎么跟着变，这就是阴阳转化的可追踪之处。\"\n      },\n      {\n        \"type\": \"heading\",\n        \"blockId\": \"slot_0-block-11\",\n        \"level\": 1,\n        \"text\": \"小结\"\n      },\n      {\n        \"type\": \"summary\",\n        \"blockId\": \"slot_0-block-12\",\n        \"points\": [\n          \"阴阳不是两种东西，而是同一事物的两种相对状态，永远成对出现\",\n          \"四组基本对比：动静、内外、收放、冷热；阴偏静、内、收、冷，阳偏动、外、放、热\",\n          \"判断时先看状态偏向哪一边，不给物体贴固定标签\",\n          \"对立统一：没有绝对的阴也没有绝对的阳，两方互为参照\",\n          \"转化条件：温度变化可以让水从偏阴走向偏阳，反过来也可以\",\n          \"本小课只教观察语言，不涉及任何现实预测或命运判断\"\n        ]\n      }\n    ],\n    \"questionBindings\": [\n      {\n        \"bindingId\": \"slot_0-binding-01\",\n        \"questionId\": \"slot_0-q-01\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 0\n      },\n      {\n        \"bindingId\": \"slot_0-binding-02\",\n        \"questionId\": \"slot_0-q-02\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 1\n      },\n      {\n        \"bindingId\": \"slot_0-binding-03\",\n        \"questionId\": \"slot_0-q-03\",\n        \"placement\": \"activity-end\",\n        \"required\": true,\n        \"order\": 2\n      }\n    ],\n    \"completionRule\": {\n      \"type\": \"required-questions-correct\"\n    }\n  },\n  \"questions\": [\n    {\n      \"id\": \"slot_0-q-01\",\n      \"type\": \"single-choice\",\n      \"prompt\": \"小明把一壶刚烧开的水从灶上拿下来，放在台面上。过一会儿，这壶水会更接近哪种状态？\",\n      \"choices\": [\n        {\n          \"id\": \"slot_0-q-01-a\",\n          \"text\": \"安静、无气、偏凉\"\n        },\n        {\n          \"id\": \"slot_0-q-01-b\",\n          \"text\": \"沸腾、冒气、滚烫\"\n        },\n        {\n          \"id\": \"slot_0-q-01-c\",\n          \"text\": \"半沸腾、时冒气时停\"\n        },\n        {\n          \"id\": \"slot_0-q-01-d\",\n          \"text\": \"结冰、硬、安静\"\n        }\n      ],\n      \"correctChoiceId\": \"slot_0-q-01-a\",\n      \"feedback\": {\n        \"correct\": \"对。刚拿下来的水原本是沸腾偏阳的，放在台面上会慢慢降温、减少冒气、恢复安静，这就是阳转阴的过程。你用动静和冷热两组对比就能判断出来。\",\n        \"incorrect\": \"再想一想：把滚烫的水从火上拿开，等于撤掉了持续加热的条件。没有了热源，水的运动状态会慢慢减弱，温度会下降。你可以回忆小实验里热水放凉的过程，观察动静和冷热是怎么变的。\"\n      },\n      \"knowledgePointIds\": [\n        \"slot_0-yin-yang-state-change\"\n      ],\n      \"reviewable\": true\n    },\n    {\n      \"id\": \"slot_0-q-02\",\n      \"type\": \"single-choice\",\n      \"prompt\": \"小明在厨房里同时做两件事：一锅水在灶上烧着（正在沸腾），另一锅水放在台面上慢慢变凉。这两锅水分别更接近哪种状态？\",\n      \"choices\": [\n        {\n          \"id\": \"slot_0-q-02-a\",\n          \"text\": \"灶上的偏阳，台面上的偏阴\"\n        },\n        {\n          \"id\": \"slot_0-q-02-b\",\n          \"text\": \"灶上的偏阴，台面上的偏阳\"\n        },\n        {\n          \"id\": \"slot_0-q-02-c\",\n          \"text\": \"两锅都偏阳\"\n        },\n        {\n          \"id\": \"slot_0-q-02-d\",\n          \"text\": \"两锅都偏阴\"\n        }\n      ],\n      \"correctChoiceId\": \"slot_0-q-02-a\",\n      \"feedback\": {\n        \"correct\": \"对。灶上沸腾的水运动强、温度高，偏阳；台面上变凉的水安静、温度降，偏阴。同一时间不同条件下的两锅水，正好形成一对对比。\",\n        \"incorrect\": \"再比较一下：灶上的水在持续加热，冒气、翻滚，是运动和发散的状态；台面上的水在散热，冒气减少、水面平静，是收敛和安静的状态。注意不要把两边的状态弄反了。\"\n      },\n      \"knowledgePointIds\": [\n        \"slot_0-yin-yang-relative-comparison\"\n      ],\n      \"reviewable\": true\n    },\n    {\n      \"id\": \"slot_0-q-03\",\n      \"type\": \"single-choice\",\n      \"prompt\": \"小明把一杯温水放在阳光下晒，过一会儿，这杯水与原来相比，更接近哪种状态？\",\n      \"choices\": [\n        {\n          \"id\": \"slot_0-q-03-a\",\n          \"text\": \"偏阳\"\n        },\n        {\n          \"id\": \"slot_0-q-03-b\",\n          \"text\": \"偏阴\"\n        },\n        {\n          \"id\": \"slot_0-q-03-c\",\n          \"text\": \"既不偏阴也不偏阳\"\n        },\n        {\n          \"id\": \"slot_0-q-03-d\",\n          \"text\": \"和原来完全一样\"\n        }\n      ],\n      \"correctChoiceId\": \"slot_0-q-03-a\",\n      \"feedback\": {\n        \"correct\": \"对。温水在阳光下吸收热量，温度升高，运动增强，所以向偏阳的方向移动。你用冷热和动静的对比就能判断出来。\",\n        \"incorrect\": \"想一想：阳光照射相当于给水加热，水的温度会上升，状态会从安静偏凉走向运动偏热。你可以回忆一下小实验里凉水加热水的变化，看看温度升高后状态往哪边走。\"\n      },\n      \"knowledgePointIds\": [\n        \"slot_0-yin-yang-transformation-condition\"\n      ],\n      \"reviewable\": true\n    }\n  ],\n  \"coveredGoals\": [\n    \"独立符号分类或编码\",\n    \"区分阴阳属性\"\n  ],\n  \"teachingSummary\": \"本小课通过小明在厨房学做菜的虚构场景，让零基础学习者用动静、内外、收放、冷热四组对比来理解阴阳。阴阳不是固定标签而是相对状态，永远成对出现，且可在条件改变时互相转化。示例表给出了五组日常观察对象在阴阳两端的表现，小实验让学习者只改变一个条件（凉水加热水）来观察状态变化。三道检查题分别考察状态变化方向判断、同一时间不同条件下的状态对比、以及条件改变后的状态迁移（阳光晒温水），均基于已教规则在新情境中独立应用。\"\n}"
+  },
+  "output": {
+    "activity": {
+      "id": "slot_0",
+      "title": "阴阳",
+      "kind": "concept-lesson",
+      "purpose": "理解阴阳对立统一的基本概念，能独立区分阴阳属性并完成分类编码",
+      "contentBlocks": [
+        {
+          "type": "heading",
+          "blockId": "slot_0-block-01",
+          "level": 1,
+          "text": "概念讲解"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-block-02",
+          "paragraphs": [
+            "虚构教学场景：小明在厨房里学做菜。他把一壶冷水放在灶上，打开火。不一会儿，壶里的水开始冒热气，水面微微晃动。小明想：同样是水，为什么刚放上去时是安静的，过一会儿又动又烫？他需要摸清火候，才能把菜炒得不生不糊。",
+            "这其实就是古人最早观察到的「阴阳」。阴和阳不是两种东西，而是同一事物在不同状态下的两种相对表现。我们可以用四组最简单的对比来把握：动静、内外、收放、冷热。",
+            "阴，倾向于安静、向内、收敛、偏冷；阳，倾向于运动、向外、发散、偏热。关键不是给每个东西贴标签，而是先看见一对相反的状态，再理解它们可以互相转化。水被加热时，从安静偏冷走向运动偏热，这就是阴转阳的过程。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot_0-block-03",
+          "level": 1,
+          "text": "示例"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-block-04",
+          "paragraphs": [
+            "我们用厨房里的场景走一遍，看看阴阳是怎么被「看」出来的。以下每个例子都只描述可观察的状态对比，不涉及任何现实预测或命运判断。"
+          ]
+        },
+        {
+          "type": "table",
+          "blockId": "slot_0-block-05",
+          "headers": [
+            "观察对象",
+            "偏阴的表现",
+            "偏阳的表现"
+          ],
+          "rows": [
+            [
+              "一壶水",
+              "安静、无气、偏凉",
+              "沸腾、冒气、滚烫"
+            ],
+            [
+              "灶火",
+              "熄灭状态",
+              "燃烧状态"
+            ],
+            [
+              "菜（从冰箱取出）",
+              "刚取出时：硬、冷、收缩",
+              "放置一段时间后：软、温、舒展"
+            ],
+            [
+              "人的动作",
+              "坐着不动",
+              "站着走动"
+            ],
+            [
+              "一天的光线",
+              "夜晚、无光",
+              "白天、有光"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-block-06",
+          "paragraphs": [
+            "注意看上表：同一个「水」，可以是安静偏凉的阴，也可以是沸腾偏热的阳。所以阴阳不是固定的标签，而是状态的描述。判断时先问：此刻这个对象是偏向安静还是偏向运动？偏向向内还是偏向向外？",
+            "另外，阴阳永远成对出现。没有「绝对的阴」，也没有「绝对的阳」。一壶水的「安静」是相对于「沸腾」才成立的；灶火的「燃烧」也是相对于「熄灭」才被注意到。这就是对立统一：两股相反的力量互为参照，又可以在一定条件下互相转化。"
+          ]
+        },
+        {
+          "type": "heading",
+          "blockId": "slot_0-block-07",
+          "level": 1,
+          "text": "小实验"
+        },
+        {
+          "type": "prose",
+          "blockId": "slot_0-block-08",
+          "paragraphs": [
+            "现在请你和小明一起做一个小实验，用刚才的方法观察一杯水的状态变化。"
+          ]
+        },
+        {
+          "type": "list",
+          "blockId": "slot_0-block-09",
+          "ordered": true,
+          "items": [
+            "准备一杯热水和一杯凉水，放在同一张桌子上。先只看热水杯：它是安静的还是运动的？冒气多还是少？用手背靠近杯口感受一下温度，记录你的判断：偏阴还是偏阳？",
+            "把热水杯放着不动，每隔两分钟看一次。你会发现热气慢慢变少，水面从晃动变平静，杯口的温度也降下来了。记录每次观察到的「动静」「冷热」变化：水在往哪个方向走？",
+            "现在把凉水杯也拿出来。对比两杯水：热水杯偏阳，凉水杯偏阴。往凉水杯里倒一些热水，会发生什么？观察冒气、晃动和温度的变化，记录这个混合过程中出现了什么新状态。",
+            "想一想：凉水加热水之后，那杯水是偏阴还是偏阳？如果继续加热水，它会不会完全变成一开始那杯热水的状态？这个过程中，什么条件改变了水的状态？"
+          ]
+        },
+        {
+          "type": "callout",
+          "blockId": "slot_0-block-10",
+          "tone": "tip",
+          "text": "实验要点：这个实验只做一次条件改变——往凉水里加热水。你不需要同时改变水的量、杯子的材质或房间的温度。只改变一个条件，观察状态怎么跟着变，这就是阴阳转化的可追踪之处。"
+        },
+        {
+          "type": "heading",
+          "blockId": "slot_0-block-11",
+          "level": 1,
+          "text": "小结"
+        },
+        {
+          "type": "summary",
+          "blockId": "slot_0-block-12",
+          "points": [
+            "阴阳不是两种东西，而是同一事物的两种相对状态，永远成对出现",
+            "四组基本对比：动静、内外、收放、冷热；阴偏静、内、收、冷，阳偏动、外、放、热",
+            "判断时先看状态偏向哪一边，不给物体贴固定标签",
+            "对立统一：没有绝对的阴也没有绝对的阳，两方互为参照",
+            "转化条件：温度变化可以让水从偏阴走向偏阳，反过来也可以",
+            "本小课只教观察语言，不涉及任何现实预测或命运判断"
+          ]
+        }
+      ],
+      "questionBindings": [
+        {
+          "bindingId": "slot_0-binding-01",
+          "questionId": "slot_0-q-01",
+          "placement": "activity-end",
+          "required": true,
+          "order": 0
+        },
+        {
+          "bindingId": "slot_0-binding-02",
+          "questionId": "slot_0-q-02",
+          "placement": "activity-end",
+          "required": true,
+          "order": 1
+        },
+        {
+          "bindingId": "slot_0-binding-03",
+          "questionId": "slot_0-q-03",
+          "placement": "activity-end",
+          "required": true,
+          "order": 2
+        }
+      ],
+      "completionRule": {
+        "type": "required-questions-correct"
+      }
+    },
+    "questions": [
+      {
+        "id": "slot_0-q-01",
+        "type": "single-choice",
+        "prompt": "小明把一壶刚烧开的水从灶上拿下来，放在台面上。过一会儿，这壶水会更接近哪种状态？",
+        "choices": [
+          {
+            "id": "slot_0-q-01-a",
+            "text": "安静、无气、偏凉"
+          },
+          {
+            "id": "slot_0-q-01-b",
+            "text": "沸腾、冒气、滚烫"
+          },
+          {
+            "id": "slot_0-q-01-c",
+            "text": "半沸腾、时冒气时停"
+          },
+          {
+            "id": "slot_0-q-01-d",
+            "text": "结冰、硬、安静"
+          }
+        ],
+        "correctChoiceId": "slot_0-q-01-a",
+        "feedback": {
+          "correct": "对。刚拿下来的水原本是沸腾偏阳的，放在台面上会慢慢降温、减少冒气、恢复安静，这就是阳转阴的过程。你用动静和冷热两组对比就能判断出来。",
+          "incorrect": "再想一想：把滚烫的水从火上拿开，等于撤掉了持续加热的条件。没有了热源，水的运动状态会慢慢减弱，温度会下降。你可以回忆小实验里热水放凉的过程，观察动静和冷热是怎么变的。"
+        },
+        "knowledgePointIds": [
+          "slot_0-yin-yang-state-change"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot_0-q-02",
+        "type": "single-choice",
+        "prompt": "小明在厨房里同时做两件事：一锅水在灶上烧着（正在沸腾），另一锅水放在台面上慢慢变凉。这两锅水分别更接近哪种状态？",
+        "choices": [
+          {
+            "id": "slot_0-q-02-a",
+            "text": "灶上的偏阳，台面上的偏阴"
+          },
+          {
+            "id": "slot_0-q-02-b",
+            "text": "灶上的偏阴，台面上的偏阳"
+          },
+          {
+            "id": "slot_0-q-02-c",
+            "text": "两锅都偏阳"
+          },
+          {
+            "id": "slot_0-q-02-d",
+            "text": "两锅都偏阴"
+          }
+        ],
+        "correctChoiceId": "slot_0-q-02-a",
+        "feedback": {
+          "correct": "对。灶上沸腾的水运动强、温度高，偏阳；台面上变凉的水安静、温度降，偏阴。同一时间不同条件下的两锅水，正好形成一对对比。",
+          "incorrect": "再比较一下：灶上的水在持续加热，冒气、翻滚，是运动和发散的状态；台面上的水在散热，冒气减少、水面平静，是收敛和安静的状态。注意不要把两边的状态弄反了。"
+        },
+        "knowledgePointIds": [
+          "slot_0-yin-yang-relative-comparison"
+        ],
+        "reviewable": true
+      },
+      {
+        "id": "slot_0-q-03",
+        "type": "single-choice",
+        "prompt": "小明把一杯温水放在阳光下晒，过一会儿，这杯水与原来相比，更接近哪种状态？",
+        "choices": [
+          {
+            "id": "slot_0-q-03-a",
+            "text": "偏阳"
+          },
+          {
+            "id": "slot_0-q-03-b",
+            "text": "偏阴"
+          },
+          {
+            "id": "slot_0-q-03-c",
+            "text": "既不偏阴也不偏阳"
+          },
+          {
+            "id": "slot_0-q-03-d",
+            "text": "和原来完全一样"
+          }
+        ],
+        "correctChoiceId": "slot_0-q-03-a",
+        "feedback": {
+          "correct": "对。温水在阳光下吸收热量，温度升高，运动增强，所以向偏阳的方向移动。你用冷热和动静的对比就能判断出来。",
+          "incorrect": "想一想：阳光照射相当于给水加热，水的温度会上升，状态会从安静偏凉走向运动偏热。你可以回忆一下小实验里凉水加热水的变化，看看温度升高后状态往哪边走。"
+        },
+        "knowledgePointIds": [
+          "slot_0-yin-yang-transformation-condition"
+        ],
+        "reviewable": true
+      }
+    ],
+    "coveredGoals": [
+      "独立符号分类或编码",
+      "区分阴阳属性"
+    ],
+    "teachingSummary": "本小课通过小明在厨房学做菜的虚构场景，让零基础学习者用动静、内外、收放、冷热四组对比来理解阴阳。阴阳不是固定标签而是相对状态，永远成对出现，且可在条件改变时互相转化。示例表给出了五组日常观察对象在阴阳两端的表现，小实验让学习者只改变一个条件（凉水加热水）来观察状态变化。三道检查题分别考察状态变化方向判断、同一时间不同条件下的状态对比、以及条件改变后的状态迁移（阳光晒温水），均基于已教规则在新情境中独立应用。"
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "f9e83eed78a2ae2d12f7b453b2ca5f435e72b5553ba3cb5808ae381df3ed5a71",
+  "outputHash": "3ecf54c0fd0bba6b8bbd41ef7b9a19c09892bccf84b82ae08ac1b1175c1c855c",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

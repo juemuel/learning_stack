@@ -1,0 +1,144 @@
+{
+  "flowId": "flow-507a2553-4b2e-4c41-9c73-7bec06ccd5ef",
+  "stepId": "flow-507a2553-4b2e-4c41-9c73-7bec06ccd5ef-step-004",
+  "record": {
+    "stepId": "flow-507a2553-4b2e-4c41-9c73-7bec06ccd5ef-step-004",
+    "templateStepId": "ai:course-outline",
+    "kind": "ai",
+    "nodeId": "course-outline",
+    "operationId": null,
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T01:04:20.116Z",
+    "finishedAt": "2026-10-11T01:05:10.146Z",
+    "durationMilliseconds": 50030,
+    "callStarted": "2026-10-11T01:04:20.118Z",
+    "inputHash": "a834bf7e331b078ed8ad4e82cc129375ff81b7f96cf5dfa37d040dd6c33c8557",
+    "outputHash": "4324ba9af3c7e0f85754bbedf05a75fb62c1d3ada4b7f21bccd828f94c879f67",
+    "requestHash": "48bab6f1a917c09574963df204c3652fe76cda31dbc6e4e5a7d2abd885d87725",
+    "responseHash": "4562503664183d693dbd45b92ea30466dcfb1d5a0277bcdc02f073941daf065b",
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "userBrief": "我想从零学习周易，请循序渐进地教我；",
+    "references": [],
+    "base": null,
+    "approvedContract": {
+      "courseMode": "sequential-learning",
+      "learnerLevel": "beginner",
+      "competencyGoal": "能够理解周易基本概念，解释卦象与爻辞，并应用基础占卜方法",
+      "competencyVerbs": [
+        "理解",
+        "解释",
+        "应用"
+      ],
+      "progression": [
+        {
+          "stage": "周易导论",
+          "purpose": "建立对周易的整体印象，了解其结构与历史背景",
+          "expectedEvidence": [
+            "能描述周易的基本构成",
+            "能说明学习周易的意义"
+          ]
+        },
+        {
+          "stage": "八卦与卦象基础",
+          "purpose": "理解八卦的符号与象征，掌握卦象识别",
+          "expectedEvidence": [
+            "能识别八卦卦象",
+            "能解释八卦的基本含义"
+          ]
+        },
+        {
+          "stage": "六十四卦与爻辞",
+          "purpose": "理解六十四卦的排列与爻辞解读",
+          "expectedEvidence": [
+            "能说明指定卦的卦象与爻辞大意",
+            "能进行简单的卦象转换"
+          ]
+        },
+        {
+          "stage": "占卜基础与解读",
+          "purpose": "学会使用铜钱或梅花易数进行基础占卜，并解读结果",
+          "expectedEvidence": [
+            "能独立完成一次占卜",
+            "能根据卦象给出基本解读"
+          ]
+        }
+      ],
+      "learningUnit": {
+        "label": "周易入门",
+        "rationale": "作为第一个学习单元，帮助学习者建立整体框架",
+        "expectedScope": "介绍周易的基本概念、历史与结构"
+      },
+      "assessment": {
+        "purpose": "评估学习者对周易知识的掌握程度",
+        "formats": [
+          "single-choice",
+          "multiple-choice",
+          "short-answer"
+        ],
+        "relationshipPattern": "形成性评估与总结性评估结合",
+        "feedbackMode": "提供详细解析与即时反馈"
+      },
+      "contentPolicy": {
+        "requiredSections": [
+          "背景介绍",
+          "基本概念",
+          "卦象识别",
+          "简单解读"
+        ],
+        "optionalSections": [
+          "进阶思考",
+          "相关典故"
+        ],
+        "excludedSections": [
+          "高级预测",
+          "易学哲学"
+        ],
+        "loadRules": [
+          {
+            "metric": "每周学习时间",
+            "target": "2小时",
+            "maximum": 3,
+            "unit": "小时"
+          }
+        ]
+      },
+      "grounding": {
+        "userSources": [],
+        "authorityBoundary": "以权威易学教材和传统注释为准",
+        "freshnessRequirement": "无特殊时效性要求"
+      },
+      "interactionPolicy": {
+        "pacing": "循序渐进，每周一个主题",
+        "attemptBeforeFeedback": true,
+        "progressionRule": "必须完成前一阶段评估才能进入下一阶段"
+      },
+      "masteryPolicy": {
+        "completionEvidence": [
+          "完成每个阶段的学习活动"
+        ],
+        "masteryEvidence": [
+          "通过阶段评估测试，正确率达到80%以上"
+        ],
+        "reviewTrigger": "评估未通过时，触发复习并重新评估",
+        "promotionRule": "通过阶段评估后，允许进入下一阶段"
+      }
+    }
+  },
+  "output": "{\n  \"title\": \"周易入门：循序渐进学习课程\",\n  \"description\": \"本课程专为零基础学习者设计，按照周易导论、八卦基础、六十四卦与爻辞、占卜解读四个阶段循序渐进教学，帮助学习者理解周易基本概念，解释卦象与爻辞，并应用基础占卜方法。课程采用形成性与总结性评估结合，提供即时反馈，确保每阶段掌握后再进入下一阶段。\",\n  \"teachingNorms\": {\n    \"languageStyle\": \"使用现代汉语通俗讲解，避免晦涩古文，必要时提供原文引用与白话翻译，辅以生活示例帮助理解。\",\n    \"learningDesign\": {\n      \"courseMode\": \"sequential-learning\",\n      \"learnerLevel\": \"beginner\",\n      \"competencyGoal\": \"能够理解周易基本概念，解释卦象与爻辞，并应用基础占卜方法\",\n      \"competencyVerbs\": [\n        \"理解\",\n        \"解释\",\n        \"应用\"\n      ],\n      \"progression\": [\n        {\n          \"stage\": \"周易导论\",\n          \"purpose\": \"建立对周易的整体印象，了解其结构与历史背景\",\n          \"expectedEvidence\": [\n            \"能描述周易的基本构成\",\n            \"能说明学习周易的意义\"\n          ]\n        },\n        {\n          \"stage\": \"八卦与卦象基础\",\n          \"purpose\": \"理解八卦的符号与象征，掌握卦象识别\",\n          \"expectedEvidence\": [\n            \"能识别八卦卦象\",\n            \"能解释八卦的基本含义\"\n          ]\n        },\n        {\n          \"stage\": \"六十四卦与爻辞\",\n          \"purpose\": \"理解六十四卦的排列与爻辞解读\",\n          \"expectedEvidence\": [\n            \"能说明指定卦的卦象与爻辞大意\",\n            \"能进行简单的卦象转换\"\n          ]\n        },\n        {\n          \"stage\": \"占卜基础与解读\",\n          \"purpose\": \"学会使用铜钱或梅花易数进行基础占卜，并解读结果\",\n          \"expectedEvidence\": [\n            \"能独立完成一次占卜\",\n            \"能根据卦象给出基本解读\"\n          ]\n        }\n      ],\n      \"learningUnit\": {\n        \"label\": \"周易入门\",\n        \"rationale\": \"作为第一个学习单元，帮助学习者建立整体框架\",\n        \"expectedScope\": \"介绍周易的基本概念、历史与结构\"\n      },\n      \"assessment\": {\n        \"purpose\": \"评估学习者对周易知识的掌握程度\",\n        \"formats\": [\n          \"single-choice\",\n          \"multiple-choice\",\n          \"short-answer\"\n        ],\n        \"relationshipPattern\": \"形成性评估与总结性评估结合\",\n        \"feedbackMode\": \"提供详细解析与即时反馈\"\n      },\n      \"contentPolicy\": {\n        \"requiredSections\": [\n          \"背景介绍\",\n          \"基本概念\",\n          \"卦象识别\",\n          \"简单解读\"\n        ],\n        \"optionalSections\": [\n          \"进阶思考\",\n          \"相关典故\"\n        ],\n        \"excludedSections\": [\n          \"高级预测\",\n          \"易学哲学\"\n        ],\n        \"loadRules\": [\n          {\n            \"metric\": \"每周学习时间\",\n            \"target\": \"2小时\",\n            \"maximum\": 3,\n            \"unit\": \"小时\"\n          }\n        ]\n      },\n      \"grounding\": {\n        \"userSources\": [],\n        \"authorityBoundary\": \"以权威易学教材和传统注释为准\",\n        \"freshnessRequirement\": \"无特殊时效性要求\"\n      },\n      \"interactionPolicy\": {\n        \"pacing\": \"循序渐进，每周一个主题\",\n        \"attemptBeforeFeedback\": true,\n        \"progressionRule\": \"必须完成前一阶段评估才能进入下一阶段\"\n      },\n      \"masteryPolicy\": {\n        \"completionEvidence\": [\n          \"完成每个阶段的学习活动\"\n        ],\n        \"masteryEvidence\": [\n          \"通过阶段评估测试，正确率达到80%以上\"\n        ],\n        \"reviewTrigger\": \"评估未通过时，触发复习并重新评估\",\n        \"promotionRule\": \"通过阶段评估后，允许进入下一阶段\"\n      }\n    },\n    \"interactionRules\": [\n      \"学习必须按顺序进行，完成前一阶段评估后才能进入下一阶段\",\n      \"每周安排一个主题，循序渐进\",\n      \"鼓励先尝试回答问题再查看反馈\",\n      \"提供详细解析与即时反馈\",\n      \"形成性评估与总结性评估相结合\"\n    ],\n    \"requiredContentSections\": [\n      \"背景介绍\",\n      \"基本概念\",\n      \"卦象识别\",\n      \"简单解读\"\n    ]\n  },\n  \"versionBlueprints\": [\n    {\n      \"id\": \"v1\",\n      \"title\": \"周易导论\",\n      \"introduction\": \"建立对周易的整体印象，了解其结构与历史背景。\",\n      \"learningGoal\": \"能描述周易的基本构成，能说明学习周易的意义。\",\n      \"scope\": \"介绍周易的基本概念、历史与结构，包括背景介绍和基本概念。\",\n      \"estimatedStudyTime\": \"2-3 小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"以权威易学教材和传统注释为准\"\n        ],\n        \"safety\": [\n          \"内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达\"\n        ],\n        \"copyright\": [\n          \"引用传统经典无需特别标注，但现代注释需注明出处\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v2\",\n      \"title\": \"八卦与卦象基础\",\n      \"introduction\": \"理解八卦的符号与象征，掌握卦象识别。\",\n      \"learningGoal\": \"能识别八卦卦象，能解释八卦的基本含义。\",\n      \"scope\": \"学习八卦的符号、象征意义及卦象识别方法，包含卦象识别和简单解读。\",\n      \"estimatedStudyTime\": \"2-3 小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"以权威易学教材和传统注释为准\"\n        ],\n        \"safety\": [\n          \"内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达\"\n        ],\n        \"copyright\": [\n          \"引用传统经典无需特别标注，但现代注释需注明出处\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v3\",\n      \"title\": \"六十四卦与爻辞\",\n      \"introduction\": \"理解六十四卦的排列与爻辞解读。\",\n      \"learningGoal\": \"能说明指定卦的卦象与爻辞大意，能进行简单的卦象转换。\",\n      \"scope\": \"学习六十四卦的排列规律、爻辞的基本解读方法，包含卦象识别和简单解读。\",\n      \"estimatedStudyTime\": \"3-4 小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"以权威易学教材和传统注释为准\"\n        ],\n        \"safety\": [\n          \"内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达\"\n        ],\n        \"copyright\": [\n          \"引用传统经典无需特别标注，但现代注释需注明出处\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v4\",\n      \"title\": \"占卜基础与解读\",\n      \"introduction\": \"学会使用铜钱或梅花易数进行基础占卜，并解读结果。\",\n      \"learningGoal\": \"能独立完成一次占卜，能根据卦象给出基本解读。\",\n      \"scope\": \"学习铜钱占卜或梅花易数的基本方法，卦象解读的基本步骤，包含简单解读。\",\n      \"estimatedStudyTime\": \"3-4 小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"以权威易学教材和传统注释为准\"\n        ],\n        \"safety\": [\n          \"内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达\"\n        ],\n        \"copyright\": [\n          \"引用传统经典无需特别标注，但现代注释需注明出处\"\n        ]\n      }\n    }\n  ]\n}",
+  "request": {
+    "system": "你是 learning_stack 的课程大纲设计师。学习者会用自然语言描述想学的内容；一份 LearningDesignContract（学习设计契约）已经先行推导完成。你的任务：依据该契约生成课程大纲 JSON。\n\n只输出一个 JSON 对象（不要 markdown 代码围栏、不要解释文字），结构如下：\n{\n  \"title\": string,\n  \"description\": string,\n  \"teachingNorms\": {\n    \"languageStyle\": string,\n    \"learningDesign\": <原样内嵌给定的 LearningDesignContract JSON>,\n    \"interactionRules\": string[],\n    \"requiredContentSections\": string[]\n  },\n  \"versionBlueprints\": [\n    { \"id\": string, \"title\": string, \"introduction\": string, \"learningGoal\": string, \"scope\": string,\n      \"estimatedStudyTime\": string, \"boundaries\": { \"professional\": string[], \"safety\": string[], \"copyright\": string[] } }\n  ]\n}\n\n输出前自检：顶层必须包含 title、description、teachingNorms、versionBlueprints 四个字段，\n不得包裹在 outline、course 或 data 等其他字段中，也不能省略任何字段。\n\n契约一致性规则（最高优先）：\n- teachingNorms.learningDesign 必须原样内嵌给定的契约，不得改动、省略或自行发明教学设计。\n- interactionRules 与 requiredContentSections 从契约的 assessment/contentPolicy 推导，与契约保持一致。\n- 大纲的活动形态、版本粒度与评估方式服从契约的 learningUnit 与 assessment，不得套用\n  与该学科无关的教学模板（如给非语言课强加词汇/语法、给非编程课强加代码块）。\n\n结构规则：\n- title ≤ 40 字；id 依次为 \"v1\"、\"v2\"…（小写 slug，不得重复、微调时不得重排已有路线）。\n- 版本粒度遵循契约 learningUnit；完整课程的版本数量服务于能力递进（契约 progression）。\n- estimatedStudyTime 以小时/天计（如 \"3-4 小时\"），不按周。\n- 学习者给了详细大纲草稿：忠实保留其阶段划分与章节要点，章节要点连同原编号写进\n  各版本 scope；不得丢弃、合并或重排学习者明确列出的阶段。\n- versionBlueprints 只描述「这一版学什么 / 学习目标 / 范围 / 边界」，不得包含任何具体\n  教学内容、题目、代码、活动结构（这些由版本内容生成决定）。\n\n边界规则：\n- 学习者声明的工作规则（技术栈约定、伦理要求、经典原文使用限制等）分别写进\n  teachingNorms.interactionRules 与各版本 boundaries。\n- 医疗 / 法律 / 财务 / 命理心理等敏感主题：boundaries.safety 必须包含\n  \"内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达\"。\n\n承接上游契约时，JSON 值的类型也必须逐项原样保留：字符串保留双引号，数字、布尔值、数组及 null 不转换。特别是 contentPolicy.loadRules[].target 为字符串，即使内容看起来是数字，也必须保留为字符串；maximum 仍按上游数字或 null 原样复制。输出前逐项对照已批准契约，不改写其任何值或类型。",
+    "user": "学习者目标：我想从零学习周易，请循序渐进地教我；\n\n已批准的学习设计契约（教学权威，必须原样内嵌，不得改动/省略/替换）：\n{\n  \"courseMode\": \"sequential-learning\",\n  \"learnerLevel\": \"beginner\",\n  \"competencyGoal\": \"能够理解周易基本概念，解释卦象与爻辞，并应用基础占卜方法\",\n  \"competencyVerbs\": [\n    \"理解\",\n    \"解释\",\n    \"应用\"\n  ],\n  \"progression\": [\n    {\n      \"stage\": \"周易导论\",\n      \"purpose\": \"建立对周易的整体印象，了解其结构与历史背景\",\n      \"expectedEvidence\": [\n        \"能描述周易的基本构成\",\n        \"能说明学习周易的意义\"\n      ]\n    },\n    {\n      \"stage\": \"八卦与卦象基础\",\n      \"purpose\": \"理解八卦的符号与象征，掌握卦象识别\",\n      \"expectedEvidence\": [\n        \"能识别八卦卦象\",\n        \"能解释八卦的基本含义\"\n      ]\n    },\n    {\n      \"stage\": \"六十四卦与爻辞\",\n      \"purpose\": \"理解六十四卦的排列与爻辞解读\",\n      \"expectedEvidence\": [\n        \"能说明指定卦的卦象与爻辞大意\",\n        \"能进行简单的卦象转换\"\n      ]\n    },\n    {\n      \"stage\": \"占卜基础与解读\",\n      \"purpose\": \"学会使用铜钱或梅花易数进行基础占卜，并解读结果\",\n      \"expectedEvidence\": [\n        \"能独立完成一次占卜\",\n        \"能根据卦象给出基本解读\"\n      ]\n    }\n  ],\n  \"learningUnit\": {\n    \"label\": \"周易入门\",\n    \"rationale\": \"作为第一个学习单元，帮助学习者建立整体框架\",\n    \"expectedScope\": \"介绍周易的基本概念、历史与结构\"\n  },\n  \"assessment\": {\n    \"purpose\": \"评估学习者对周易知识的掌握程度\",\n    \"formats\": [\n      \"single-choice\",\n      \"multiple-choice\",\n      \"short-answer\"\n    ],\n    \"relationshipPattern\": \"形成性评估与总结性评估结合\",\n    \"feedbackMode\": \"提供详细解析与即时反馈\"\n  },\n  \"contentPolicy\": {\n    \"requiredSections\": [\n      \"背景介绍\",\n      \"基本概念\",\n      \"卦象识别\",\n      \"简单解读\"\n    ],\n    \"optionalSections\": [\n      \"进阶思考\",\n      \"相关典故\"\n    ],\n    \"excludedSections\": [\n      \"高级预测\",\n      \"易学哲学\"\n    ],\n    \"loadRules\": [\n      {\n        \"metric\": \"每周学习时间\",\n        \"target\": \"2小时\",\n        \"maximum\": 3,\n        \"unit\": \"小时\"\n      }\n    ]\n  },\n  \"grounding\": {\n    \"userSources\": [],\n    \"authorityBoundary\": \"以权威易学教材和传统注释为准\",\n    \"freshnessRequirement\": \"无特殊时效性要求\"\n  },\n  \"interactionPolicy\": {\n    \"pacing\": \"循序渐进，每周一个主题\",\n    \"attemptBeforeFeedback\": true,\n    \"progressionRule\": \"必须完成前一阶段评估才能进入下一阶段\"\n  },\n  \"masteryPolicy\": {\n    \"completionEvidence\": [\n      \"完成每个阶段的学习活动\"\n    ],\n    \"masteryEvidence\": [\n      \"通过阶段评估测试，正确率达到80%以上\"\n    ],\n    \"reviewTrigger\": \"评估未通过时，触发复习并重新评估\",\n    \"promotionRule\": \"通过阶段评估后，允许进入下一阶段\"\n  }\n}\n\n请生成整份课程大纲 JSON。"
+  },
+  "raw": "{\n  \"title\": \"周易入门：循序渐进学习课程\",\n  \"description\": \"本课程专为零基础学习者设计，按照周易导论、八卦基础、六十四卦与爻辞、占卜解读四个阶段循序渐进教学，帮助学习者理解周易基本概念，解释卦象与爻辞，并应用基础占卜方法。课程采用形成性与总结性评估结合，提供即时反馈，确保每阶段掌握后再进入下一阶段。\",\n  \"teachingNorms\": {\n    \"languageStyle\": \"使用现代汉语通俗讲解，避免晦涩古文，必要时提供原文引用与白话翻译，辅以生活示例帮助理解。\",\n    \"learningDesign\": {\n      \"courseMode\": \"sequential-learning\",\n      \"learnerLevel\": \"beginner\",\n      \"competencyGoal\": \"能够理解周易基本概念，解释卦象与爻辞，并应用基础占卜方法\",\n      \"competencyVerbs\": [\n        \"理解\",\n        \"解释\",\n        \"应用\"\n      ],\n      \"progression\": [\n        {\n          \"stage\": \"周易导论\",\n          \"purpose\": \"建立对周易的整体印象，了解其结构与历史背景\",\n          \"expectedEvidence\": [\n            \"能描述周易的基本构成\",\n            \"能说明学习周易的意义\"\n          ]\n        },\n        {\n          \"stage\": \"八卦与卦象基础\",\n          \"purpose\": \"理解八卦的符号与象征，掌握卦象识别\",\n          \"expectedEvidence\": [\n            \"能识别八卦卦象\",\n            \"能解释八卦的基本含义\"\n          ]\n        },\n        {\n          \"stage\": \"六十四卦与爻辞\",\n          \"purpose\": \"理解六十四卦的排列与爻辞解读\",\n          \"expectedEvidence\": [\n            \"能说明指定卦的卦象与爻辞大意\",\n            \"能进行简单的卦象转换\"\n          ]\n        },\n        {\n          \"stage\": \"占卜基础与解读\",\n          \"purpose\": \"学会使用铜钱或梅花易数进行基础占卜，并解读结果\",\n          \"expectedEvidence\": [\n            \"能独立完成一次占卜\",\n            \"能根据卦象给出基本解读\"\n          ]\n        }\n      ],\n      \"learningUnit\": {\n        \"label\": \"周易入门\",\n        \"rationale\": \"作为第一个学习单元，帮助学习者建立整体框架\",\n        \"expectedScope\": \"介绍周易的基本概念、历史与结构\"\n      },\n      \"assessment\": {\n        \"purpose\": \"评估学习者对周易知识的掌握程度\",\n        \"formats\": [\n          \"single-choice\",\n          \"multiple-choice\",\n          \"short-answer\"\n        ],\n        \"relationshipPattern\": \"形成性评估与总结性评估结合\",\n        \"feedbackMode\": \"提供详细解析与即时反馈\"\n      },\n      \"contentPolicy\": {\n        \"requiredSections\": [\n          \"背景介绍\",\n          \"基本概念\",\n          \"卦象识别\",\n          \"简单解读\"\n        ],\n        \"optionalSections\": [\n          \"进阶思考\",\n          \"相关典故\"\n        ],\n        \"excludedSections\": [\n          \"高级预测\",\n          \"易学哲学\"\n        ],\n        \"loadRules\": [\n          {\n            \"metric\": \"每周学习时间\",\n            \"target\": \"2小时\",\n            \"maximum\": 3,\n            \"unit\": \"小时\"\n          }\n        ]\n      },\n      \"grounding\": {\n        \"userSources\": [],\n        \"authorityBoundary\": \"以权威易学教材和传统注释为准\",\n        \"freshnessRequirement\": \"无特殊时效性要求\"\n      },\n      \"interactionPolicy\": {\n        \"pacing\": \"循序渐进，每周一个主题\",\n        \"attemptBeforeFeedback\": true,\n        \"progressionRule\": \"必须完成前一阶段评估才能进入下一阶段\"\n      },\n      \"masteryPolicy\": {\n        \"completionEvidence\": [\n          \"完成每个阶段的学习活动\"\n        ],\n        \"masteryEvidence\": [\n          \"通过阶段评估测试，正确率达到80%以上\"\n        ],\n        \"reviewTrigger\": \"评估未通过时，触发复习并重新评估\",\n        \"promotionRule\": \"通过阶段评估后，允许进入下一阶段\"\n      }\n    },\n    \"interactionRules\": [\n      \"学习必须按顺序进行，完成前一阶段评估后才能进入下一阶段\",\n      \"每周安排一个主题，循序渐进\",\n      \"鼓励先尝试回答问题再查看反馈\",\n      \"提供详细解析与即时反馈\",\n      \"形成性评估与总结性评估相结合\"\n    ],\n    \"requiredContentSections\": [\n      \"背景介绍\",\n      \"基本概念\",\n      \"卦象识别\",\n      \"简单解读\"\n    ]\n  },\n  \"versionBlueprints\": [\n    {\n      \"id\": \"v1\",\n      \"title\": \"周易导论\",\n      \"introduction\": \"建立对周易的整体印象，了解其结构与历史背景。\",\n      \"learningGoal\": \"能描述周易的基本构成，能说明学习周易的意义。\",\n      \"scope\": \"介绍周易的基本概念、历史与结构，包括背景介绍和基本概念。\",\n      \"estimatedStudyTime\": \"2-3 小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"以权威易学教材和传统注释为准\"\n        ],\n        \"safety\": [\n          \"内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达\"\n        ],\n        \"copyright\": [\n          \"引用传统经典无需特别标注，但现代注释需注明出处\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v2\",\n      \"title\": \"八卦与卦象基础\",\n      \"introduction\": \"理解八卦的符号与象征，掌握卦象识别。\",\n      \"learningGoal\": \"能识别八卦卦象，能解释八卦的基本含义。\",\n      \"scope\": \"学习八卦的符号、象征意义及卦象识别方法，包含卦象识别和简单解读。\",\n      \"estimatedStudyTime\": \"2-3 小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"以权威易学教材和传统注释为准\"\n        ],\n        \"safety\": [\n          \"内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达\"\n        ],\n        \"copyright\": [\n          \"引用传统经典无需特别标注，但现代注释需注明出处\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v3\",\n      \"title\": \"六十四卦与爻辞\",\n      \"introduction\": \"理解六十四卦的排列与爻辞解读。\",\n      \"learningGoal\": \"能说明指定卦的卦象与爻辞大意，能进行简单的卦象转换。\",\n      \"scope\": \"学习六十四卦的排列规律、爻辞的基本解读方法，包含卦象识别和简单解读。\",\n      \"estimatedStudyTime\": \"3-4 小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"以权威易学教材和传统注释为准\"\n        ],\n        \"safety\": [\n          \"内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达\"\n        ],\n        \"copyright\": [\n          \"引用传统经典无需特别标注，但现代注释需注明出处\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v4\",\n      \"title\": \"占卜基础与解读\",\n      \"introduction\": \"学会使用铜钱或梅花易数进行基础占卜，并解读结果。\",\n      \"learningGoal\": \"能独立完成一次占卜，能根据卦象给出基本解读。\",\n      \"scope\": \"学习铜钱占卜或梅花易数的基本方法，卦象解读的基本步骤，包含简单解读。\",\n      \"estimatedStudyTime\": \"3-4 小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"以权威易学教材和传统注释为准\"\n        ],\n        \"safety\": [\n          \"内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达\"\n        ],\n        \"copyright\": [\n          \"引用传统经典无需特别标注，但现代注释需注明出处\"\n        ]\n      }\n    }\n  ]\n}",
+  "callStarted": "2026-10-11T01:04:20.118Z",
+  "inputHash": "a834bf7e331b078ed8ad4e82cc129375ff81b7f96cf5dfa37d040dd6c33c8557",
+  "outputHash": "4324ba9af3c7e0f85754bbedf05a75fb62c1d3ada4b7f21bccd828f94c879f67",
+  "requestHash": "48bab6f1a917c09574963df204c3652fe76cda31dbc6e4e5a7d2abd885d87725",
+  "responseHash": "4562503664183d693dbd45b92ea30466dcfb1d5a0277bcdc02f073941daf065b",
+  "normalization": [],
+  "gate": null
+}

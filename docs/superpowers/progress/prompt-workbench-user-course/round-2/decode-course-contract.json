@@ -1,0 +1,258 @@
+{
+  "flowId": "flow-6d5c4be1-0739-4fff-ba69-40ce3de1c064",
+  "stepId": "flow-6d5c4be1-0739-4fff-ba69-40ce3de1c064-step-001",
+  "record": {
+    "stepId": "flow-6d5c4be1-0739-4fff-ba69-40ce3de1c064-step-001",
+    "templateStepId": "decode:course-contract",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:course-contract",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-10T23:27:20.947Z",
+    "finishedAt": "2026-10-10T23:27:20.952Z",
+    "durationMilliseconds": 5,
+    "callStarted": null,
+    "inputHash": "0a919f0b9533dfd41686401daff85313cebb336f04e7e646fa87c25c5b8312dc",
+    "outputHash": "78aa8d0ed4c53ece6ab1f8353401391000fc58a2f6f59a0e02dafdb39449b514",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\n  \"intent\": {\n    \"subject\": \"掌握清晰工作汇报的技能\",\n    \"inferredGoals\": [\n      \"理解工作汇报的基本结构和要素\",\n      \"学会组织汇报内容，突出重点\",\n      \"掌握清晰表达和视觉辅助的技巧\",\n      \"能够针对不同受众和场景调整汇报\"\n    ],\n    \"inferredLearnerBoundary\": [\n      \"不涉及高级演讲技巧（如TED演讲级别）\",\n      \"不涉及特定行业专业知识（如财务、技术汇报的 specifics）\",\n      \"不涉及长期的沟通能力提升，仅限汇报场景\"\n    ],\n    \"inferredDomainMode\": \"business-communication\"\n  },\n  \"contract\": {\n    \"courseMode\": \"work-report-training\",\n    \"learnerLevel\": \"beginner\",\n    \"competencyGoal\": \"能够独立准备并呈现一份结构清晰、重点突出的工作汇报\",\n    \"competencyVerbs\": [\"准备\", \"呈现\", \"评估\"],\n    \"progression\": [\n      {\n        \"stage\": \"基础阶段\",\n        \"purpose\": \"建立对工作汇报的基本认识，理解其结构和要素\",\n        \"expectedEvidence\": [\"能列出汇报的基本组成部分\", \"能识别不同类型的汇报\"]\n      },\n      {\n        \"stage\": \"进阶阶段\",\n        \"purpose\": \"学习组织汇报内容和有效表达的技巧\",\n        \"expectedEvidence\": [\"能编写逻辑清晰的汇报大纲\", \"能制作简洁的视觉辅助材料\"]\n      },\n      {\n        \"stage\": \"高级阶段\",\n        \"purpose\": \"应对不同场景和反馈，提升汇报适应性\",\n        \"expectedEvidence\": [\"能针对不同受众调整汇报内容\", \"能根据反馈改进汇报\"]\n      }\n    ],\n    \"learningUnit\": {\n      \"label\": \"工作汇报基础\",\n      \"rationale\": \"帮助学习者建立对汇报的基本认识，为后续技能学习打下基础\",\n      \"expectedScope\": \"涵盖汇报定义、结构、常见类型及重要性\"\n    },\n    \"assessment\": {\n      \"purpose\": \"评估学习者是否掌握汇报技能，并提供改进反馈\",\n      \"formats\": [\"short-answer\", \"self-check\"],\n      \"relationshipPattern\": \"形成性评估与总结性评估结合，每个阶段后有小测验，课程结束有最终项目\",\n      \"feedbackMode\": \"提供详细书面反馈和改进建议\"\n    },\n    \"contentPolicy\": {\n      \"requiredSections\": [\"问题引入\", \"当前规则讲解\", \"示范\", \"独立练习\", \"小结\"],\n      \"optionalSections\": [\"额外资源\", \"案例分析\"],\n      \"excludedSections\": [\"高级演讲技巧\", \"特定行业知识\"],\n      \"loadRules\": [\n        {\n          \"metric\": \"每个单元练习数量\",\n          \"target\": \"3-5个\",\n          \"maximum\": 5,\n          \"unit\": \"个\"\n        },\n        {\n          \"metric\": \"每个单元字数\",\n          \"target\": \"1000-2000字\",\n          \"maximum\": 2000,\n          \"unit\": \"字\"\n        }\n      ]\n    },\n    \"interactionPolicy\": {\n      \"pacing\": \"每周一个学习单元，循序渐进\",\n      \"attemptBeforeFeedback\": true,\n      \"progressionRule\": \"完成当前阶段所有活动并通过评估后，方可进入下一阶段\"\n    },\n    \"masteryPolicy\": {\n      \"completionEvidence\": [\"完成所有单元的学习\", \"提交所有练习作业\"],\n      \"masteryEvidence\": [\"在最终评估中达到80%以上\", \"成功完成一次模拟汇报并获得正面评价\"],\n      \"reviewTrigger\": \"当阶段评估未通过时，触发复习和重做练习\",\n      \"promotionRule\": \"满足掌握证据后，允许进入下一阶段或获得课程完成证书\"\n    },\n    \"grounding\": {\n      \"userSources\": [],\n      \"authorityBoundary\": \"课程内容基于通用职场沟通原则，不涉及特定公司政策或行业标准\",\n      \"freshnessRequirement\": \"内容需定期更新以反映现代职场实践和技术发展\"\n    }\n  },\n  \"assumptions\": [\n    {\n      \"key\": \"learnerBackground\",\n      \"value\": \"学习者为职场新人，缺乏正式汇报经验\",\n      \"source\": \"ai-inferred\",\n      \"confidence\": \"medium\",\n      \"userCorrectionImpact\": \"syllabus-wide\"\n    },\n    {\n      \"key\": \"reportType\",\n      \"value\": \"课程聚焦于一般性工作汇报，如项目进展、工作总结等，不涉及特定类型如销售汇报\",\n      \"source\": \"ai-inferred\",\n      \"confidence\": \"high\",\n      \"userCorrectionImpact\": \"local\"\n    },\n    {\n      \"key\": \"deliveryMode\",\n      \"value\": \"课程采用在线自学模式，包含视频讲解和在线练习\",\n      \"source\": \"ai-inferred\",\n      \"confidence\": \"low\",\n      \"userCorrectionImpact\": \"contract-wide\"\n    },\n    {\n      \"key\": \"courseDuration\",\n      \"value\": \"课程设计为4周完成，每周一个单元\",\n      \"source\": \"ai-inferred\",\n      \"confidence\": \"low\",\n      \"userCorrectionImpact\": \"syllabus-wide\"\n    },\n    {\n      \"key\": \"assessmentMethod\",\n      \"value\": \"主要采用短答案和自我检查作为评估方式\",\n      \"source\": \"ai-inferred\",\n      \"confidence\": \"medium\",\n      \"userCorrectionImpact\": \"contract-wide\"\n    },\n    {\n      \"key\": \"contentDepth\",\n      \"value\": \"课程内容深度适中，适合零基础学习者，不涉及过于专业的表达理论\",\n      \"source\": \"ai-inferred\",\n      \"confidence\": \"high\",\n      \"userCorrectionImpact\": \"local\"\n    }\n  ],\n  \"evidence\": [\n    {\n      \"rulePath\": \"competencyGoal\",\n      \"source\": \"seed\",\n      \"note\": \"用户要求'学会做清晰的工作汇报'，推导出能力目标为独立准备并呈现汇报\"\n    },\n    {\n      \"rulePath\": \"progression\",\n      \"source\": \"seed\",\n      \"note\": \"用户要求'循序渐进'，因此设计为基础、进阶、高级三个阶段\"\n    },\n    {\n      \"rulePath\": \"learningUnit\",\n      \"source\": \"ai-inferred\",\n      \"note\": \"基于常见课程设计模式，设置第一个学习单元为工作汇报基础\"\n    },\n    {\n      \"rulePath\": \"assessment.formats\",\n      \"source\": \"ai-inferred\",\n      \"note\": \"根据技能评估需要，选择short-answer和self-check作为主要评估格式\"\n    },\n    {\n      \"rulePath\": \"contentPolicy.requiredSections\",\n      \"source\": \"ai-inferred\",\n      \"note\": \"参考通用教学设计原则，设置问题引入、规则讲解、示范、练习、小结为跨版本必需栏目\"\n    },\n    {\n      \"rulePath\": \"interactionPolicy.pacing\",\n      \"source\": \"ai-inferred\",\n      \"note\": \"假设课程为短期集中式，设定每周一个单元的节奏\"\n    },\n    {\n      \"rulePath\": \"masteryPolicy.completionEvidence\",\n      \"source\": \"ai-inferred\",\n      \"note\": \"完成证据定义为课程活动参与和作业提交，掌握证据定义为评估达标和模拟汇报成功\"\n    }\n  ],\n  \"unresolved\": [\n    {\n      \"key\": \"deliveryMode\",\n      \"reason\": \"用户未指定交付方式，在线或面授影响学习活动和互动设计\",\n      \"severity\": \"needs-confirmation\"\n    },\n    {\n      \"key\": \"courseDuration\",\n      \"reason\": \"用户未指定课程时长，无法确定具体周期和进度安排\",\n      \"severity\": \"needs-confirmation\"\n    },\n    {\n      \"key\": \"learnerBackground\",\n      \"reason\": \"学习者 prior knowledge 未知，可能影响起点和内容深度\",\n      \"severity\": \"needs-confirmation\"\n    },\n    {\n      \"key\": \"reportScenarios\",\n      \"reason\": \"用户未明确需要覆盖哪些具体汇报场景（如周报、项目汇报、会议发言等）\",\n      \"severity\": \"needs-confirmation\"\n    }\n  ]\n}"
+  },
+  "output": {
+    "intent": {
+      "subject": "掌握清晰工作汇报的技能",
+      "inferredGoals": [
+        "理解工作汇报的基本结构和要素",
+        "学会组织汇报内容，突出重点",
+        "掌握清晰表达和视觉辅助的技巧",
+        "能够针对不同受众和场景调整汇报"
+      ],
+      "inferredLearnerBoundary": [
+        "不涉及高级演讲技巧（如TED演讲级别）",
+        "不涉及特定行业专业知识（如财务、技术汇报的 specifics）",
+        "不涉及长期的沟通能力提升，仅限汇报场景"
+      ],
+      "inferredDomainMode": "business-communication"
+    },
+    "contract": {
+      "courseMode": "work-report-training",
+      "learnerLevel": "beginner",
+      "competencyGoal": "能够独立准备并呈现一份结构清晰、重点突出的工作汇报",
+      "competencyVerbs": [
+        "准备",
+        "呈现",
+        "评估"
+      ],
+      "progression": [
+        {
+          "stage": "基础阶段",
+          "purpose": "建立对工作汇报的基本认识，理解其结构和要素",
+          "expectedEvidence": [
+            "能列出汇报的基本组成部分",
+            "能识别不同类型的汇报"
+          ]
+        },
+        {
+          "stage": "进阶阶段",
+          "purpose": "学习组织汇报内容和有效表达的技巧",
+          "expectedEvidence": [
+            "能编写逻辑清晰的汇报大纲",
+            "能制作简洁的视觉辅助材料"
+          ]
+        },
+        {
+          "stage": "高级阶段",
+          "purpose": "应对不同场景和反馈，提升汇报适应性",
+          "expectedEvidence": [
+            "能针对不同受众调整汇报内容",
+            "能根据反馈改进汇报"
+          ]
+        }
+      ],
+      "learningUnit": {
+        "label": "工作汇报基础",
+        "rationale": "帮助学习者建立对汇报的基本认识，为后续技能学习打下基础",
+        "expectedScope": "涵盖汇报定义、结构、常见类型及重要性"
+      },
+      "assessment": {
+        "purpose": "评估学习者是否掌握汇报技能，并提供改进反馈",
+        "formats": [
+          "short-answer",
+          "self-check"
+        ],
+        "relationshipPattern": "形成性评估与总结性评估结合，每个阶段后有小测验，课程结束有最终项目",
+        "feedbackMode": "提供详细书面反馈和改进建议"
+      },
+      "contentPolicy": {
+        "requiredSections": [
+          "问题引入",
+          "当前规则讲解",
+          "示范",
+          "独立练习",
+          "小结"
+        ],
+        "optionalSections": [
+          "额外资源",
+          "案例分析"
+        ],
+        "excludedSections": [
+          "高级演讲技巧",
+          "特定行业知识"
+        ],
+        "loadRules": [
+          {
+            "metric": "每个单元练习数量",
+            "target": "3-5个",
+            "maximum": 5,
+            "unit": "个"
+          },
+          {
+            "metric": "每个单元字数",
+            "target": "1000-2000字",
+            "maximum": 2000,
+            "unit": "字"
+          }
+        ]
+      },
+      "interactionPolicy": {
+        "pacing": "每周一个学习单元，循序渐进",
+        "attemptBeforeFeedback": true,
+        "progressionRule": "完成当前阶段所有活动并通过评估后，方可进入下一阶段"
+      },
+      "masteryPolicy": {
+        "completionEvidence": [
+          "完成所有单元的学习",
+          "提交所有练习作业"
+        ],
+        "masteryEvidence": [
+          "在最终评估中达到80%以上",
+          "成功完成一次模拟汇报并获得正面评价"
+        ],
+        "reviewTrigger": "当阶段评估未通过时，触发复习和重做练习",
+        "promotionRule": "满足掌握证据后，允许进入下一阶段或获得课程完成证书"
+      },
+      "grounding": {
+        "userSources": [],
+        "authorityBoundary": "课程内容基于通用职场沟通原则，不涉及特定公司政策或行业标准",
+        "freshnessRequirement": "内容需定期更新以反映现代职场实践和技术发展"
+      }
+    },
+    "assumptions": [
+      {
+        "key": "learnerBackground",
+        "value": "学习者为职场新人，缺乏正式汇报经验",
+        "source": "ai-inferred",
+        "confidence": "medium",
+        "userCorrectionImpact": "syllabus-wide"
+      },
+      {
+        "key": "reportType",
+        "value": "课程聚焦于一般性工作汇报，如项目进展、工作总结等，不涉及特定类型如销售汇报",
+        "source": "ai-inferred",
+        "confidence": "high",
+        "userCorrectionImpact": "local"
+      },
+      {
+        "key": "deliveryMode",
+        "value": "课程采用在线自学模式，包含视频讲解和在线练习",
+        "source": "ai-inferred",
+        "confidence": "low",
+        "userCorrectionImpact": "contract-wide"
+      },
+      {
+        "key": "courseDuration",
+        "value": "课程设计为4周完成，每周一个单元",
+        "source": "ai-inferred",
+        "confidence": "low",
+        "userCorrectionImpact": "syllabus-wide"
+      },
+      {
+        "key": "assessmentMethod",
+        "value": "主要采用短答案和自我检查作为评估方式",
+        "source": "ai-inferred",
+        "confidence": "medium",
+        "userCorrectionImpact": "contract-wide"
+      },
+      {
+        "key": "contentDepth",
+        "value": "课程内容深度适中，适合零基础学习者，不涉及过于专业的表达理论",
+        "source": "ai-inferred",
+        "confidence": "high",
+        "userCorrectionImpact": "local"
+      }
+    ],
+    "evidence": [
+      {
+        "rulePath": "competencyGoal",
+        "source": "seed",
+        "note": "用户要求'学会做清晰的工作汇报'，推导出能力目标为独立准备并呈现汇报"
+      },
+      {
+        "rulePath": "progression",
+        "source": "seed",
+        "note": "用户要求'循序渐进'，因此设计为基础、进阶、高级三个阶段"
+      },
+      {
+        "rulePath": "learningUnit",
+        "source": "ai-inferred",
+        "note": "基于常见课程设计模式，设置第一个学习单元为工作汇报基础"
+      },
+      {
+        "rulePath": "assessment.formats",
+        "source": "ai-inferred",
+        "note": "根据技能评估需要，选择short-answer和self-check作为主要评估格式"
+      },
+      {
+        "rulePath": "contentPolicy.requiredSections",
+        "source": "ai-inferred",
+        "note": "参考通用教学设计原则，设置问题引入、规则讲解、示范、练习、小结为跨版本必需栏目"
+      },
+      {
+        "rulePath": "interactionPolicy.pacing",
+        "source": "ai-inferred",
+        "note": "假设课程为短期集中式，设定每周一个单元的节奏"
+      },
+      {
+        "rulePath": "masteryPolicy.completionEvidence",
+        "source": "ai-inferred",
+        "note": "完成证据定义为课程活动参与和作业提交，掌握证据定义为评估达标和模拟汇报成功"
+      }
+    ],
+    "unresolved": [
+      {
+        "key": "deliveryMode",
+        "reason": "用户未指定交付方式，在线或面授影响学习活动和互动设计",
+        "severity": "needs-confirmation"
+      },
+      {
+        "key": "courseDuration",
+        "reason": "用户未指定课程时长，无法确定具体周期和进度安排",
+        "severity": "needs-confirmation"
+      },
+      {
+        "key": "learnerBackground",
+        "reason": "学习者 prior knowledge 未知，可能影响起点和内容深度",
+        "severity": "needs-confirmation"
+      },
+      {
+        "key": "reportScenarios",
+        "reason": "用户未明确需要覆盖哪些具体汇报场景（如周报、项目汇报、会议发言等）",
+        "severity": "needs-confirmation"
+      }
+    ]
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "0a919f0b9533dfd41686401daff85313cebb336f04e7e646fa87c25c5b8312dc",
+  "outputHash": "78aa8d0ed4c53ece6ab1f8353401391000fc58a2f6f59a0e02dafdb39449b514",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

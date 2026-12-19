@@ -1,0 +1,394 @@
+{
+  "generationRequests": 38,
+  "generatedAt": "2026-10-08T12:37:26.0160183+00:00",
+  "rawResponses": 37,
+  "normalizationEvents": 0,
+  "rounds": [
+    {
+      "calls": 3,
+      "rawFiles": 3,
+      "failed": 0,
+      "received": 3,
+      "round": "baseline",
+      "requestLedger": [
+        {
+          "n": 1,
+          "model": "dots3-note-prev",
+          "hash": "2bfc7859e8ea8f6552384e2162d7da2edc75d20bc3e498e31e49610d8a5fd29d",
+          "milliseconds": 28196,
+          "status": "received",
+          "bytes": 1636
+        },
+        {
+          "n": 2,
+          "model": "dots3-note-prev",
+          "hash": "1544f0d344c69974a74bd7c37fdc95b584c9331b34f78c0d2fe07343af858dde",
+          "milliseconds": 15879,
+          "status": "received",
+          "bytes": 1383
+        },
+        {
+          "n": 3,
+          "model": "dots3-note-prev",
+          "hash": "5be754a0a3478b99568f527f1d5a98d3e9e54f5d3009a04e3c6c6cbe0b07f131",
+          "milliseconds": 76602,
+          "status": "received",
+          "bytes": 8235
+        }
+      ],
+      "normalizationEvents": 0
+    },
+    {
+      "calls": 6,
+      "rawFiles": 6,
+      "failed": 0,
+      "received": 6,
+      "round": "iteration-1",
+      "requestLedger": [
+        {
+          "n": 1,
+          "model": "dots3-note-prev",
+          "hash": "441bdd51e1eb5c71ee8b934d5a0ebe44e546ebcc3181362dd3ddb1ac3d2311a7",
+          "milliseconds": 24764,
+          "status": "received",
+          "bytes": 1489
+        },
+        {
+          "n": 2,
+          "model": "dots3-note-prev",
+          "hash": "b89d017f63776ac6aee59b5b748e1c8be12742a7deb3707c019e788b009b629b",
+          "milliseconds": 45314,
+          "status": "received",
+          "bytes": 6285
+        },
+        {
+          "n": 3,
+          "model": "dots3-note-prev",
+          "hash": "e10e01919ce6d130d75426d0fcb2fbc4c45817503c208ab63fe7b427b1262ad9",
+          "milliseconds": 48660,
+          "status": "received",
+          "bytes": 6851
+        },
+        {
+          "n": 4,
+          "model": "dots3-note-prev",
+          "hash": "e2f71442e8e7e810f9c361f694ada00b774e7461f23a1e626d53a9b6fce68a32",
+          "milliseconds": 24770,
+          "status": "received",
+          "bytes": 1993
+        },
+        {
+          "n": 5,
+          "model": "dots3-note-prev",
+          "hash": "746c5d627b32f9610c299d2e09fee6065eca60a62abface8da8125d130bbe73c",
+          "milliseconds": 47341,
+          "status": "received",
+          "bytes": 4488
+        },
+        {
+          "n": 6,
+          "model": "dots3-note-prev",
+          "hash": "bc57250e697a2cb36a0fd7153fc4f7facff01bcd14dce5ce571f2d1b2619e792",
+          "milliseconds": 35367,
+          "status": "received",
+          "bytes": 3934
+        }
+      ],
+      "normalizationEvents": 0
+    },
+    {
+      "calls": 6,
+      "rawFiles": 6,
+      "failed": 0,
+      "received": 6,
+      "round": "iteration-2",
+      "requestLedger": [
+        {
+          "n": 1,
+          "model": "dots3-note-prev",
+          "hash": "265b732beeefae57ed6e5d76f1a6fcb1a02f15bb44eef9b5de705818836cc8bb",
+          "milliseconds": 28687,
+          "status": "received",
+          "bytes": 1412
+        },
+        {
+          "n": 2,
+          "model": "dots3-note-prev",
+          "hash": "2ec699b4c0fd3175271abaab0e7995b12bdc416738d988c9a5407b9f4353ad33",
+          "milliseconds": 117134,
+          "status": "received",
+          "bytes": 9900
+        },
+        {
+          "n": 3,
+          "model": "dots3-note-prev",
+          "hash": "370c4dcf02ae94bb3a4aeefd269984ddcff72f2750ca2b7741e8b0dbf94cd613",
+          "milliseconds": 76972,
+          "status": "received",
+          "bytes": 8373
+        },
+        {
+          "n": 4,
+          "model": "dots3-note-prev",
+          "hash": "97d4d5545c0d6349acbaeba99c32208165894a5a88f86aa9f0c9ba00bd2a0fdb",
+          "milliseconds": 32366,
+          "status": "received",
+          "bytes": 1720
+        },
+        {
+          "n": 5,
+          "model": "dots3-note-prev",
+          "hash": "bb66ad8c28713190e167a891e8a70fe88b3065589f82aea0f43acff994e4724a",
+          "milliseconds": 102988,
+          "status": "received",
+          "bytes": 9062
+        },
+        {
+          "n": 6,
+          "model": "dots3-note-prev",
+          "hash": "2bb4da3d2321de868ab6421e675b8610915a7439339fcb52969ce7e8203ca5cf",
+          "milliseconds": 109936,
+          "status": "received",
+          "bytes": 10134
+        }
+      ],
+      "normalizationEvents": 0
+    },
+    {
+      "calls": 2,
+      "rawFiles": 1,
+      "failed": 1,
+      "received": 1,
+      "round": "iteration-2-meaningful-wrong",
+      "requestLedger": [
+        {
+          "n": 1,
+          "model": "dots3-note-prev",
+          "hash": "34b6940fb74a449e56bf003c0a086ba5254cd61ca3d23ef754e3504449778892",
+          "milliseconds": 32986,
+          "status": "received",
+          "bytes": 2223
+        },
+        {
+          "n": 2,
+          "model": "dots3-note-prev",
+          "hash": "2c6f8432eb8d0ea3f59c9e5ff401e733db5cdd64e772bdab54ed79e3dda89c78",
+          "milliseconds": 120003,
+          "status": "failed",
+          "reason": "AIGatewayError: AI 请求失败：AI 请求超时（120000ms）"
+        }
+      ],
+      "normalizationEvents": 0
+    },
+    {
+      "calls": 5,
+      "rawFiles": 5,
+      "failed": 0,
+      "received": 5,
+      "round": "iteration-3",
+      "requestLedger": [
+        {
+          "n": 1,
+          "model": "dots3-note-prev",
+          "hash": "4bea566878b81504ecc507d6dfbfe4d9b9b6133b479d7bb0ca03e872c3d11452",
+          "milliseconds": 32087,
+          "status": "received",
+          "bytes": 1402
+        },
+        {
+          "n": 2,
+          "model": "dots3-note-prev",
+          "hash": "85af77c5d470e5156d1c5fa0624c4fad3604d6833b2a8dfe275e27eae00d7245",
+          "milliseconds": 93982,
+          "status": "received",
+          "bytes": 9783
+        },
+        {
+          "n": 3,
+          "model": "dots3-note-prev",
+          "hash": "22517165a1d8033082647dd7827127b616e1f81e8b4deffbd0bf9b0d86d26e3b",
+          "milliseconds": 44504,
+          "status": "received",
+          "bytes": 2154
+        },
+        {
+          "n": 4,
+          "model": "dots3-note-prev",
+          "hash": "ba99f21103a1a3bb026e0b48386efcb5de42f8c181542d5b7b1c0d9a100f1ea9",
+          "milliseconds": 123125,
+          "status": "received",
+          "bytes": 9988
+        },
+        {
+          "n": 5,
+          "model": "dots3-note-prev",
+          "hash": "2b23b793ac741f0ee04ef4d77296b6bfc3c01c8713b5d0e2e83ee65fab559107",
+          "milliseconds": 138846,
+          "status": "received",
+          "bytes": 13076
+        }
+      ],
+      "normalizationEvents": 0
+    },
+    {
+      "calls": 5,
+      "rawFiles": 5,
+      "failed": 0,
+      "received": 5,
+      "round": "iteration-4",
+      "requestLedger": [
+        {
+          "n": 1,
+          "model": "dots3-note-prev",
+          "hash": "fca14f49dfe0e00b0b3aa4ac4e5454d9675b6eaec9198aa24d4d7108e2101e4c",
+          "milliseconds": 37403,
+          "status": "received",
+          "bytes": 2300
+        },
+        {
+          "n": 2,
+          "model": "dots3-note-prev",
+          "hash": "d2be1f78a970c087882b0190a721540f5b46370918e496ea7ff9de142767db0b",
+          "milliseconds": 78697,
+          "status": "received",
+          "bytes": 6207
+        },
+        {
+          "n": 3,
+          "model": "dots3-note-prev",
+          "hash": "f8e5799990e48179395d1115ac60896d449af20cd46f85510e0cd1074fbd88c2",
+          "milliseconds": 72560,
+          "status": "received",
+          "bytes": 8352
+        },
+        {
+          "n": 4,
+          "model": "dots3-note-prev",
+          "hash": "92c6ba33a78185772efdf8f0a4df3c6b5567d1934370d609bc6ada09e6efa9b8",
+          "milliseconds": 24758,
+          "status": "received",
+          "bytes": 1274
+        },
+        {
+          "n": 5,
+          "model": "dots3-note-prev",
+          "hash": "1d9f5b29dec7ec4d3bb8de8ea3151d4cf3d307f108f3d0fbe4a8b030364e8083",
+          "milliseconds": 109882,
+          "status": "received",
+          "bytes": 9837
+        }
+      ],
+      "normalizationEvents": 0
+    },
+    {
+      "calls": 6,
+      "rawFiles": 6,
+      "failed": 0,
+      "received": 6,
+      "round": "iteration-5",
+      "requestLedger": [
+        {
+          "n": 1,
+          "model": "dots3-note-prev",
+          "hash": "1f6fa14ab93b85603364b13271c84924625ac51780ca0444f7aae52ee9642795",
+          "milliseconds": 25134,
+          "status": "received",
+          "bytes": 1825
+        },
+        {
+          "n": 2,
+          "model": "dots3-note-prev",
+          "hash": "33e05e79781a15f6bc206f76b0b3a3899fdb20be047ad69a9d5cd0ae1d8778b9",
+          "milliseconds": 61644,
+          "status": "received",
+          "bytes": 5852
+        },
+        {
+          "n": 3,
+          "model": "dots3-note-prev",
+          "hash": "7c874179217ef5e3f57592ec0527e7ee179ca2360bb41363b92388d4a50abdfd",
+          "milliseconds": 129292,
+          "status": "received",
+          "bytes": 8912
+        },
+        {
+          "n": 4,
+          "model": "dots3-note-prev",
+          "hash": "9efbb9167359950d1643a158cda721192a7e6e5cd1f9c37b3f442f33aa70b7fc",
+          "milliseconds": 32001,
+          "status": "received",
+          "bytes": 2136
+        },
+        {
+          "n": 5,
+          "model": "dots3-note-prev",
+          "hash": "c66f2208b975936f3ebaa3c39706bdc9d0a48453f28e6a14b82bd32c8533df9c",
+          "milliseconds": 81936,
+          "status": "received",
+          "bytes": 6867
+        },
+        {
+          "n": 6,
+          "model": "dots3-note-prev",
+          "hash": "5008d2695acb73480f51566977093df8112c1f3c5c1a6241f2070b39adda0f88",
+          "milliseconds": 80916,
+          "status": "received",
+          "bytes": 9939
+        }
+      ],
+      "normalizationEvents": 0
+    },
+    {
+      "calls": 5,
+      "rawFiles": 5,
+      "failed": 0,
+      "received": 5,
+      "round": "iteration-6",
+      "requestLedger": [
+        {
+          "n": 1,
+          "model": "dots3-note-prev",
+          "hash": "77af74a8812e2c31920f975c2ec0d88c9496514784df7cd215f9e4a6414c3ef6",
+          "milliseconds": 28405,
+          "status": "received",
+          "bytes": 1357
+        },
+        {
+          "n": 2,
+          "model": "dots3-note-prev",
+          "hash": "19f13768477f446ced895ce46922154be5a6b78980d21991a2592a20494bac16",
+          "milliseconds": 93291,
+          "status": "received",
+          "bytes": 9942
+        },
+        {
+          "n": 3,
+          "model": "dots3-note-prev",
+          "hash": "b1c7350ade320becea26fe50efbe65ff4a7ff91a18a4025cee0c5fbfb854ff11",
+          "milliseconds": 68461,
+          "status": "received",
+          "bytes": 8716
+        },
+        {
+          "n": 4,
+          "model": "dots3-note-prev",
+          "hash": "b8c1f7420e3a8d9612f7c2ef695e83dca4126a84a11bec7dc18ea2ca84885ae1",
+          "milliseconds": 22801,
+          "status": "received",
+          "bytes": 1145
+        },
+        {
+          "n": 5,
+          "model": "dots3-note-prev",
+          "hash": "63c662b7f244a5d2906ea50046675163d28d3a9c111f3cf9ba396d944124132e",
+          "milliseconds": 76248,
+          "status": "received",
+          "bytes": 8126
+        }
+      ],
+      "normalizationEvents": 0
+    }
+  ],
+  "modelsReadOnlyRequests": 1,
+  "source": "actual request ledgers; transformations are not new AI responses"
+}

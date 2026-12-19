@@ -1,0 +1,95 @@
+{
+  "flowId": "flow-05ac8499-19c4-487e-8970-451d20b766e6",
+  "stepId": "flow-05ac8499-19c4-487e-8970-451d20b766e6-step-023",
+  "record": {
+    "stepId": "flow-05ac8499-19c4-487e-8970-451d20b766e6-step-023",
+    "templateStepId": "activity-normalize",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "activity-normalize",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-09T14:30:57.764Z",
+    "finishedAt": "2026-10-09T14:30:57.767Z",
+    "durationMilliseconds": 3,
+    "callStarted": null,
+    "inputHash": "64f6eb4c9f479a5ff25e3a53fb9ce845a344ab5f009cc10fb73d487f5bc7fffd",
+    "outputHash": "9980d3129478ac7ea43024385ce029d221de8d3842bdb8d49ff1a64ed1c13ff4",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "payload": {
+      "activity": {
+        "id": "fixture-slot",
+        "title": "plan-marker",
+        "kind": "reading",
+        "purpose": "能计算复利终值并解释变化 contract-marker",
+        "contentBlocks": [
+          {
+            "type": "prose",
+            "blockId": "fixture-slot-body",
+            "paragraphs": [
+              "editor-marker",
+              "讲解",
+              "例子",
+              "小结",
+              "能计算复利终值并解释变化 contract-marker"
+            ]
+          }
+        ],
+        "questionBindings": [],
+        "completionRule": {
+          "type": "content-read"
+        }
+      },
+      "questions": [],
+      "coveredGoals": [
+        "能计算复利终值并解释变化 contract-marker"
+      ],
+      "teachingSummary": "editor-marker"
+    }
+  },
+  "output": {
+    "activity": {
+      "id": "fixture-slot",
+      "title": "plan-marker",
+      "kind": "reading",
+      "purpose": "能计算复利终值并解释变化 contract-marker",
+      "contentBlocks": [
+        {
+          "type": "prose",
+          "blockId": "fixture-slot-body",
+          "paragraphs": [
+            "editor-marker",
+            "讲解",
+            "例子",
+            "小结",
+            "能计算复利终值并解释变化 contract-marker"
+          ]
+        }
+      ],
+      "questionBindings": [],
+      "completionRule": {
+        "type": "content-read"
+      }
+    },
+    "questions": [],
+    "coveredGoals": [
+      "能计算复利终值并解释变化 contract-marker"
+    ],
+    "teachingSummary": "editor-marker"
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "64f6eb4c9f479a5ff25e3a53fb9ce845a344ab5f009cc10fb73d487f5bc7fffd",
+  "outputHash": "9980d3129478ac7ea43024385ce029d221de8d3842bdb8d49ff1a64ed1c13ff4",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null,
+  "artifactHash": "883b29abcf6da90bb248b128fa19b4a5594afea6e43cf8c768aa4b43fc480c3a"
+}

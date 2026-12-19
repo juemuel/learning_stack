@@ -1,0 +1,16 @@
+[
+  {
+    "path": "",
+    "method": "GET",
+    "status": 200,
+    "active": "23582469ac009174f7cbe1c3e5da7a3b7d4c4f7b2499c3db2ab3a51424661140",
+    "draft": "3c88ef4841d38cbaf5086831e4d22ff7684a9bfd23538503edb87eac0045233c"
+  },
+  {
+    "path": "/draft",
+    "method": "PUT",
+    "status": 200,
+    "active": "23582469ac009174f7cbe1c3e5da7a3b7d4c4f7b2499c3db2ab3a51424661140",
+    "draft": "a81e5cd631b9e6f3623fd633f105266a7b7404bab59c89b736f5edeee971914c"
+  }
+]

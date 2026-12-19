@@ -1,0 +1,271 @@
+{
+  "flowId": "flow-d30eeb36-476d-4d89-b0ca-4243353a2483",
+  "stepId": "flow-d30eeb36-476d-4d89-b0ca-4243353a2483-step-005",
+  "record": {
+    "stepId": "flow-d30eeb36-476d-4d89-b0ca-4243353a2483-step-005",
+    "templateStepId": "decode:course-outline",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:course-outline",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-10T23:15:02.454Z",
+    "finishedAt": "2026-10-10T23:15:02.459Z",
+    "durationMilliseconds": 5,
+    "callStarted": null,
+    "inputHash": "8f96c1ae50cb281ec4de942e67f6c6b513f25f88c2b405b049c00d44ba2b9897",
+    "outputHash": "d02d9f8fafb37733c78b30eaa54506c9303be3f301b6b581d635cd0f6a5d63fc",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\n  \"title\": \"工作汇报技能入门\",\n  \"description\": \"本课程旨在帮助零基础学习者掌握工作汇报的核心技能，从建立认知到综合应用，循序渐进地提升汇报能力，能够独立分析工作内容、组织清晰结构并制作重点突出的汇报。\",\n  \"teachingNorms\": {\n    \"languageStyle\": \"专业清晰、鼓励引导、适合初学者\",\n    \"learningDesign\": {\n      \"courseMode\": \"work-report-skills\",\n      \"learnerLevel\": \"beginner\",\n      \"competencyGoal\": \"能够独立分析工作内容，组织清晰结构，并制作出重点突出的工作汇报。\",\n      \"competencyVerbs\": [\n        \"分析\",\n        \"组织\",\n        \"制作\"\n      ],\n      \"progression\": [\n        {\n          \"stage\": \"建立认知\",\n          \"purpose\": \"理解工作汇报的核心要素与价值\",\n          \"expectedEvidence\": [\n            \"能列出汇报的关键要素\",\n            \"能区分汇报类型\"\n          ]\n        },\n        {\n          \"stage\": \"结构化思维\",\n          \"purpose\": \"掌握金字塔原理，学会搭建汇报框架\",\n          \"expectedEvidence\": [\n            \"能运用金字塔原理搭建框架\",\n            \"能识别逻辑漏洞\"\n          ]\n        },\n        {\n          \"stage\": \"书面汇报\",\n          \"purpose\": \"学习撰写简洁有力的书面报告\",\n          \"expectedEvidence\": [\n            \"能独立撰写一份结构完整的书面汇报\"\n          ]\n        },\n        {\n          \"stage\": \"口头汇报\",\n          \"purpose\": \"提升口头表达与演示技巧\",\n          \"expectedEvidence\": [\n            \"能流畅进行5-10分钟的口头汇报\"\n          ]\n        },\n        {\n          \"stage\": \"综合应用\",\n          \"purpose\": \"整合所学，应对复杂汇报场景\",\n          \"expectedEvidence\": [\n            \"能在模拟场景中完成一次综合汇报\"\n          ]\n        }\n      ],\n      \"learningUnit\": {\n        \"label\": \"工作汇报基础\",\n        \"rationale\": \"作为课程起点，建立对汇报的整体认识\",\n        \"expectedScope\": \"了解汇报定义、常见类型、核心要素\"\n      },\n      \"assessment\": {\n        \"purpose\": \"评估学习者对工作汇报知识与技能的掌握程度，包括理解、应用和创造\",\n        \"formats\": [\n          \"single-choice\",\n          \"multiple-choice\",\n          \"short-answer\"\n        ],\n        \"relationshipPattern\": \"形成性评价与总结性评价相结合，每个阶段后设置小测验，课程末设置综合评估\",\n        \"feedbackMode\": \"提供答案解析与个性化改进建议\"\n      },\n      \"contentPolicy\": {\n        \"requiredSections\": [\n          \"汇报概念与类型\",\n          \"结构化框架\",\n          \"书面撰写技巧\",\n          \"口头表达技巧\",\n          \"案例与实践\"\n        ],\n        \"optionalSections\": [\n          \"高级演讲技巧\",\n          \"跨文化沟通\",\n          \"数字化工具应用\"\n        ],\n        \"excludedSections\": [\n          \"特定行业专业知识\",\n          \"高级修辞学\",\n          \"过于复杂的视觉设计\"\n        ],\n        \"loadRules\": [\n          {\n            \"metric\": \"每单元核心概念数量\",\n            \"target\": \"3-5\",\n            \"maximum\": 5,\n            \"unit\": \"个\"\n          }\n        ]\n      },\n      \"grounding\": {\n        \"userSources\": [],\n        \"authorityBoundary\": \"基于通用职场沟通理论，不涉及特定公司文化或行业标准\",\n        \"freshnessRequirement\": \"建议每两年更新案例与模板\"\n      },\n      \"interactionPolicy\": {\n        \"pacing\": \"循序渐进，每阶段包含学习、练习、反馈环节\",\n        \"attemptBeforeFeedback\": true,\n        \"progressionRule\": \"完成前一阶段练习且正确率达到80%方可解锁下一阶段\"\n      },\n      \"masteryPolicy\": {\n        \"completionEvidence\": [\n          \"完成所有阶段练习\",\n          \"提交最终汇报作品\"\n        ],\n        \"masteryEvidence\": [\n          \"在模拟评估中获得85分以上\",\n          \"能独立完成一份结构完整、逻辑清晰的汇报\"\n        ],\n        \"reviewTrigger\": \"当某阶段评估正确率低于80%时，触发复习推荐\",\n        \"promotionRule\": \"通过最终综合评估即可结业\"\n      }\n    },\n    \"interactionRules\": [\n      \"循序渐进：每阶段包含学习、练习、反馈三个环节\",\n      \"先尝试后反馈：学习者须完成练习才能查看答案解析与改进建议\",\n      \"进度解锁：完成前一阶段练习且正确率达到80%方可解锁下一阶段\",\n      \"评估方式：采用单选题、多选题和简答题进行形成性与总结性评价\",\n      \"综合评估：课程末设置综合汇报作品评估，通过即可结业\"\n    ],\n    \"requiredContentSections\": [\n      \"汇报概念与类型\",\n      \"结构化框架\",\n      \"书面撰写技巧\",\n      \"口头表达技巧\",\n      \"案例与实践\"\n    ]\n  },\n  \"versionBlueprints\": [\n    {\n      \"id\": \"v1\",\n      \"title\": \"建立认知\",\n      \"introduction\": \"了解工作汇报的基本概念、类型和核心要素，认识汇报的价值。\",\n      \"learningGoal\": \"能列出汇报的关键要素，能区分汇报类型。\",\n      \"scope\": \"汇报的定义与重要性；常见汇报类型（如周报、月报、项目报告等）；汇报的核心要素（目标、受众、内容、结构等）。\",\n      \"estimatedStudyTime\": \"2小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"基于通用职场沟通理论\",\n          \"不涉及特定公司文化或行业标准\"\n        ],\n        \"safety\": [\n          \"避免涉及公司机密与个人隐私\"\n        ],\n        \"copyright\": [\n          \"引用案例需注明出处\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v2\",\n      \"title\": \"结构化思维\",\n      \"introduction\": \"学习金字塔原理，掌握搭建汇报框架的方法，提升逻辑性。\",\n      \"learningGoal\": \"能运用金字塔原理搭建框架，能识别逻辑漏洞。\",\n      \"scope\": \"金字塔原理的核心概念与应用；汇报框架的搭建步骤；常见逻辑漏洞及避免方法。\",\n      \"estimatedStudyTime\": \"3小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"基于通用职场沟通理论\",\n          \"不涉及特定公司文化或行业标准\"\n        ],\n        \"safety\": [\n          \"避免涉及公司机密与个人隐私\"\n        ],\n        \"copyright\": [\n          \"引用案例需注明出处\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v3\",\n      \"title\": \"书面汇报\",\n      \"introduction\": \"学习撰写简洁有力的书面报告，掌握书面表达技巧。\",\n      \"learningGoal\": \"能独立撰写一份结构完整的书面汇报。\",\n      \"scope\": \"书面汇报的撰写流程；内容组织与语言表达技巧；常见书面问题及修改。\",\n      \"estimatedStudyTime\": \"3小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"基于通用职场沟通理论\",\n          \"不涉及特定公司文化或行业标准\"\n        ],\n        \"safety\": [\n          \"避免涉及公司机密与个人隐私\"\n        ],\n        \"copyright\": [\n          \"引用案例需注明出处\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v4\",\n      \"title\": \"口头汇报\",\n      \"introduction\": \"提升口头表达与演示技巧，学习如何进行有效的口头汇报。\",\n      \"learningGoal\": \"能流畅进行5-10分钟的口头汇报。\",\n      \"scope\": \"口头汇报的特点与要求；演示技巧（如PPT使用、语言表达、肢体语言）；常见问题与应对。\",\n      \"estimatedStudyTime\": \"3小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"基于通用职场沟通理论\",\n          \"不涉及特定公司文化或行业标准\"\n        ],\n        \"safety\": [\n          \"避免涉及公司机密与个人隐私\"\n        ],\n        \"copyright\": [\n          \"引用案例需注明出处\"\n        ]\n      }\n    },\n    {\n      \"id\": \"v5\",\n      \"title\": \"综合应用\",\n      \"introduction\": \"整合所学知识与技能，应对复杂汇报场景，完成综合汇报。\",\n      \"learningGoal\": \"能在模拟场景中完成一次综合汇报。\",\n      \"scope\": \"综合运用分析、组织、制作技巧；模拟真实汇报场景；汇报作品的评估与反馈。\",\n      \"estimatedStudyTime\": \"4小时\",\n      \"boundaries\": {\n        \"professional\": [\n          \"基于通用职场沟通理论\",\n          \"不涉及特定公司文化或行业标准\"\n        ],\n        \"safety\": [\n          \"避免涉及公司机密与个人隐私\"\n        ],\n        \"copyright\": [\n          \"引用案例需注明出处\"\n        ]\n      }\n    }\n  ]\n}"
+  },
+  "output": {
+    "title": "工作汇报技能入门",
+    "description": "本课程旨在帮助零基础学习者掌握工作汇报的核心技能，从建立认知到综合应用，循序渐进地提升汇报能力，能够独立分析工作内容、组织清晰结构并制作重点突出的汇报。",
+    "teachingNorms": {
+      "languageStyle": "专业清晰、鼓励引导、适合初学者",
+      "learningDesign": {
+        "courseMode": "work-report-skills",
+        "learnerLevel": "beginner",
+        "competencyGoal": "能够独立分析工作内容，组织清晰结构，并制作出重点突出的工作汇报。",
+        "competencyVerbs": [
+          "分析",
+          "组织",
+          "制作"
+        ],
+        "progression": [
+          {
+            "stage": "建立认知",
+            "purpose": "理解工作汇报的核心要素与价值",
+            "expectedEvidence": [
+              "能列出汇报的关键要素",
+              "能区分汇报类型"
+            ]
+          },
+          {
+            "stage": "结构化思维",
+            "purpose": "掌握金字塔原理，学会搭建汇报框架",
+            "expectedEvidence": [
+              "能运用金字塔原理搭建框架",
+              "能识别逻辑漏洞"
+            ]
+          },
+          {
+            "stage": "书面汇报",
+            "purpose": "学习撰写简洁有力的书面报告",
+            "expectedEvidence": [
+              "能独立撰写一份结构完整的书面汇报"
+            ]
+          },
+          {
+            "stage": "口头汇报",
+            "purpose": "提升口头表达与演示技巧",
+            "expectedEvidence": [
+              "能流畅进行5-10分钟的口头汇报"
+            ]
+          },
+          {
+            "stage": "综合应用",
+            "purpose": "整合所学，应对复杂汇报场景",
+            "expectedEvidence": [
+              "能在模拟场景中完成一次综合汇报"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "工作汇报基础",
+          "rationale": "作为课程起点，建立对汇报的整体认识",
+          "expectedScope": "了解汇报定义、常见类型、核心要素"
+        },
+        "assessment": {
+          "purpose": "评估学习者对工作汇报知识与技能的掌握程度，包括理解、应用和创造",
+          "formats": [
+            "single-choice",
+            "multiple-choice",
+            "short-answer"
+          ],
+          "relationshipPattern": "形成性评价与总结性评价相结合，每个阶段后设置小测验，课程末设置综合评估",
+          "feedbackMode": "提供答案解析与个性化改进建议"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "汇报概念与类型",
+            "结构化框架",
+            "书面撰写技巧",
+            "口头表达技巧",
+            "案例与实践"
+          ],
+          "optionalSections": [
+            "高级演讲技巧",
+            "跨文化沟通",
+            "数字化工具应用"
+          ],
+          "excludedSections": [
+            "特定行业专业知识",
+            "高级修辞学",
+            "过于复杂的视觉设计"
+          ],
+          "loadRules": [
+            {
+              "metric": "每单元核心概念数量",
+              "target": "3-5",
+              "maximum": 5,
+              "unit": "个"
+            }
+          ]
+        },
+        "grounding": {
+          "userSources": [],
+          "authorityBoundary": "基于通用职场沟通理论，不涉及特定公司文化或行业标准",
+          "freshnessRequirement": "建议每两年更新案例与模板"
+        },
+        "interactionPolicy": {
+          "pacing": "循序渐进，每阶段包含学习、练习、反馈环节",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "完成前一阶段练习且正确率达到80%方可解锁下一阶段"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "完成所有阶段练习",
+            "提交最终汇报作品"
+          ],
+          "masteryEvidence": [
+            "在模拟评估中获得85分以上",
+            "能独立完成一份结构完整、逻辑清晰的汇报"
+          ],
+          "reviewTrigger": "当某阶段评估正确率低于80%时，触发复习推荐",
+          "promotionRule": "通过最终综合评估即可结业"
+        }
+      },
+      "interactionRules": [
+        "循序渐进：每阶段包含学习、练习、反馈三个环节",
+        "先尝试后反馈：学习者须完成练习才能查看答案解析与改进建议",
+        "进度解锁：完成前一阶段练习且正确率达到80%方可解锁下一阶段",
+        "评估方式：采用单选题、多选题和简答题进行形成性与总结性评价",
+        "综合评估：课程末设置综合汇报作品评估，通过即可结业"
+      ],
+      "requiredContentSections": [
+        "汇报概念与类型",
+        "结构化框架",
+        "书面撰写技巧",
+        "口头表达技巧",
+        "案例与实践"
+      ]
+    },
+    "versionBlueprints": [
+      {
+        "id": "v1",
+        "title": "建立认知",
+        "introduction": "了解工作汇报的基本概念、类型和核心要素，认识汇报的价值。",
+        "learningGoal": "能列出汇报的关键要素，能区分汇报类型。",
+        "scope": "汇报的定义与重要性；常见汇报类型（如周报、月报、项目报告等）；汇报的核心要素（目标、受众、内容、结构等）。",
+        "estimatedStudyTime": "2小时",
+        "boundaries": {
+          "professional": [
+            "基于通用职场沟通理论",
+            "不涉及特定公司文化或行业标准"
+          ],
+          "safety": [
+            "避免涉及公司机密与个人隐私"
+          ],
+          "copyright": [
+            "引用案例需注明出处"
+          ]
+        }
+      },
+      {
+        "id": "v2",
+        "title": "结构化思维",
+        "introduction": "学习金字塔原理，掌握搭建汇报框架的方法，提升逻辑性。",
+        "learningGoal": "能运用金字塔原理搭建框架，能识别逻辑漏洞。",
+        "scope": "金字塔原理的核心概念与应用；汇报框架的搭建步骤；常见逻辑漏洞及避免方法。",
+        "estimatedStudyTime": "3小时",
+        "boundaries": {
+          "professional": [
+            "基于通用职场沟通理论",
+            "不涉及特定公司文化或行业标准"
+          ],
+          "safety": [
+            "避免涉及公司机密与个人隐私"
+          ],
+          "copyright": [
+            "引用案例需注明出处"
+          ]
+        }
+      },
+      {
+        "id": "v3",
+        "title": "书面汇报",
+        "introduction": "学习撰写简洁有力的书面报告，掌握书面表达技巧。",
+        "learningGoal": "能独立撰写一份结构完整的书面汇报。",
+        "scope": "书面汇报的撰写流程；内容组织与语言表达技巧；常见书面问题及修改。",
+        "estimatedStudyTime": "3小时",
+        "boundaries": {
+          "professional": [
+            "基于通用职场沟通理论",
+            "不涉及特定公司文化或行业标准"
+          ],
+          "safety": [
+            "避免涉及公司机密与个人隐私"
+          ],
+          "copyright": [
+            "引用案例需注明出处"
+          ]
+        }
+      },
+      {
+        "id": "v4",
+        "title": "口头汇报",
+        "introduction": "提升口头表达与演示技巧，学习如何进行有效的口头汇报。",
+        "learningGoal": "能流畅进行5-10分钟的口头汇报。",
+        "scope": "口头汇报的特点与要求；演示技巧（如PPT使用、语言表达、肢体语言）；常见问题与应对。",
+        "estimatedStudyTime": "3小时",
+        "boundaries": {
+          "professional": [
+            "基于通用职场沟通理论",
+            "不涉及特定公司文化或行业标准"
+          ],
+          "safety": [
+            "避免涉及公司机密与个人隐私"
+          ],
+          "copyright": [
+            "引用案例需注明出处"
+          ]
+        }
+      },
+      {
+        "id": "v5",
+        "title": "综合应用",
+        "introduction": "整合所学知识与技能，应对复杂汇报场景，完成综合汇报。",
+        "learningGoal": "能在模拟场景中完成一次综合汇报。",
+        "scope": "综合运用分析、组织、制作技巧；模拟真实汇报场景；汇报作品的评估与反馈。",
+        "estimatedStudyTime": "4小时",
+        "boundaries": {
+          "professional": [
+            "基于通用职场沟通理论",
+            "不涉及特定公司文化或行业标准"
+          ],
+          "safety": [
+            "避免涉及公司机密与个人隐私"
+          ],
+          "copyright": [
+            "引用案例需注明出处"
+          ]
+        }
+      }
+    ]
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "8f96c1ae50cb281ec4de942e67f6c6b513f25f88c2b405b049c00d44ba2b9897",
+  "outputHash": "d02d9f8fafb37733c78b30eaa54506c9303be3f301b6b581d635cd0f6a5d63fc",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

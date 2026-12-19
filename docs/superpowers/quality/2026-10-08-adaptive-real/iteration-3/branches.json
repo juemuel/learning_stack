@@ -1,0 +1,16 @@
+[
+  {
+    "name": "correct-first",
+    "status": "failed",
+    "reason": "Generation {\"status\":\"failed\",\"jobId\":\"adapt-job-13c27ba526f846ff\",\"slotId\":\"slot0\",\"errorCode\":\"SCHEMA_FAILED\"}"
+  },
+  {
+    "name": "wrong-then-correct",
+    "courseId": "c7c5b76a5291691f3",
+    "sessionId": "sess-94e9cac486b64ff9",
+    "runId": "run-400ee3a96ccd4fd6",
+    "url": "http://127.0.0.1:4423/learn/courses/c7c5b76a5291691f3/versions/v2",
+    "status": "generated",
+    "planned": 2
+  }
+]

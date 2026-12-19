@@ -1,0 +1,73 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/acceptance/prompt-workbench.test.ts (3 tests | 3 failed) 163ms
+   × real HTTP exposes all nine actual nodes and previews without AI or course changes 132ms
+   × real HTTP persists draft separately, detects concurrent saves and activates only the saved revision 13ms
+   × explicit isolated trial sends the previewed request exactly once and preserves actual response bytes 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/acceptance/prompt-workbench.test.ts > real HTTP exposes all nine actual nodes and previews without AI or course changes
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/acceptance/prompt-workbench.test.ts:61:26
+     59|   const before = await courseHashes(h.root);
+     60|   const initial = await h.http();
+     61|   expect(initial.status).toBe(200);
+       |                          ^
+     62|   const workspace = initial.body;
+     63|   expect(workspace.active.bundle.baseProfile).toBe("accepted");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/acceptance/prompt-workbench.test.ts > real HTTP persists draft separately, detects concurrent saves and activates only the saved revision
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/acceptance/prompt-workbench.test.ts:83:26
+     81|   const before = await courseHashes(h.root);
+     82|   const initial = await h.http();
+     83|   expect(initial.status).toBe(200);
+       |                          ^
+     84|   const workspace = initial.body;
+     85|   const part = workspace.parts.find((value: any) => value.editable && …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/acceptance/prompt-workbench.test.ts > explicit isolated trial sends the previewed request exactly once and preserves actual response bytes
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/acceptance/prompt-workbench.test.ts:112:26
+    110|   const before = await courseHashes(h.root);
+    111|   const initial = await h.http();
+    112|   expect(initial.status).toBe(200);
+       |                          ^
+    113|   const workspace = initial.body;
+    114|   const part = workspace.parts.find((value: any) => value.editable && …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  14:58:05
+   Duration  903ms (transform 351ms, setup 0ms, import 604ms, tests 163ms, environment 0ms)
+

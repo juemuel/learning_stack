@@ -1,0 +1,54 @@
+{
+  "kind": "offline-real-response-replay",
+  "aiCalls": 0,
+  "originalFlowId": "flow-a7769846-7074-4f31-972d-af5266ccde80",
+  "gate": {
+    "ok": true,
+    "issues": [],
+    "unresolved": [
+      {
+        "key": "学习侧重点确认",
+        "reason": "用户未明确说明学习周易的侧重点，是偏向哲学思想阐释还是偏向象数推演",
+        "severity": "needs-confirmation"
+      },
+      {
+        "key": "预计学习周期",
+        "reason": "用户未提供期望的学习时间或进度安排",
+        "severity": "informational"
+      }
+    ]
+  },
+  "changes": [
+    {
+      "index": 0,
+      "from": "contract.progression",
+      "to": "progression",
+      "reason": "verified-contract-prefix"
+    },
+    {
+      "index": 1,
+      "from": "contract.contentPolicy.requiredSections",
+      "to": "contentPolicy.requiredSections",
+      "reason": "verified-contract-prefix"
+    },
+    {
+      "index": 2,
+      "from": "contract.assessment.formats",
+      "to": "assessment.formats",
+      "reason": "verified-contract-prefix"
+    },
+    {
+      "index": 3,
+      "from": "contract.masteryPolicy",
+      "to": "masteryPolicy",
+      "reason": "verified-contract-prefix"
+    }
+  ],
+  "originalUnchanged": true,
+  "unknownFieldGate": {
+    "ok": false,
+    "issues": [
+      "evidence.rulePath 锚点非法（contract.contentPolicy.nonexistent）：必须指向 Contract 顶层字段"
+    ]
+  }
+}

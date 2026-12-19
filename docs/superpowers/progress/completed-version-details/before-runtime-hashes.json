@@ -1,0 +1,582 @@
+{
+  "runtimeRoot": "D:\\proj\\learning_stack\\.learning-studio\\cfa-adaptive",
+  "capturedAt": "2026-10-09T10:38:16.0846562+08:00",
+  "files": [
+    {
+      "path": "adaptive-diagnostics\\adapt-job-055778fe488d446c\\1.json",
+      "sha256": "506345391C42B95490E274FB68EB29A815AA68FEB080B7B5DB7B7055A9E128D2"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-055778fe488d446c\\1.txt",
+      "sha256": "C62103697F8FA1CAEC32B9241CF2BD64E82451BAE9133039215C44D768020C41"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-2e43023dec3647a2\\1.draft.json",
+      "sha256": "EBBEE909070169AD972D23E06840771B68426EC33ED8B7DFBEA7C6601D00106B"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-2e43023dec3647a2\\1.draft.txt",
+      "sha256": "3B1D78D14284E92D7CD6DA7475769ED680D875E5D45292B57F08F3947CDEA582"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-2e43023dec3647a2\\1.editor.json",
+      "sha256": "20CB5C2021A5F103A6324ED5950618A9F5E25E63C486FD2AFAC22BE115AABE08"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-2e43023dec3647a2\\1.editor.txt",
+      "sha256": "38EC3FB30DF1EA826CA2B2D7266189A4E9421464912F3E1853320C860A01B5FE"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-2e43023dec3647a2\\1.json",
+      "sha256": "F4400AC728D257BABD84DC2087EACF0BC2739F8A08FC659D6BC693AF07140ED1"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-2e43023dec3647a2\\1.txt",
+      "sha256": "4A21D689648E3A0C096227346E5C43FEDA848E61CB510149046D821137662160"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-399d98537c7e4f10\\1.json",
+      "sha256": "15B9C73F604A16122B43F7009FF4C0579055E742772769772C72243F46AFFFA9"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-399d98537c7e4f10\\1.txt",
+      "sha256": "95D51F7DE067B6A5DE1003D1A74DF4097FE66C5E7A015009F38FA4D65ED09B35"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-681935d78ef04172\\1.failure.json",
+      "sha256": "ADBEE03E1408FDAFD0D3682BB907F75DFF2F434249E800C54A986D8931D023E5"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-681935d78ef04172\\2.draft.json",
+      "sha256": "9378A8E91B79C03B0C4B208E16728F508874E987D9D9966E71DE4C0550ED654D"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-681935d78ef04172\\2.draft.txt",
+      "sha256": "DEE367D30AF2B83D3F05EFB43701A7DF02C2C8F0D4E339A83E6180D25BC03353"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-681935d78ef04172\\2.failure.json",
+      "sha256": "5CD4F24ACBE620AAFFE3BBF3F6E8BAA5D1BC7EB21C7CD23E54E84BE1FC9E4594"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-681935d78ef04172\\2.json",
+      "sha256": "A73370075086D59049109011FC1CBF6FEDFD7B6B2450E8FFD0C8DB95C0AB4323"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-681935d78ef04172\\2.txt",
+      "sha256": "AFD5A7DE80C248E162AB6349089642FF2D0D0035DAEA969802355D19AEDA6664"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-681935d78ef04172\\3.draft.json",
+      "sha256": "74AC57C11D3F45B7812D171B8E5DB73E9C696184133A279DDE247BA684DC32E4"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-681935d78ef04172\\3.draft.txt",
+      "sha256": "471431E3FA021AA353AD54C3840445D5ECD134B420FCA6CADFD8695F976015FC"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-681935d78ef04172\\3.json",
+      "sha256": "1D977F928CE18E8B4014EF8A7FF615855A7D6BAD1560521D7E07C41F3958A909"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-681935d78ef04172\\3.txt",
+      "sha256": "BA1C952A33356B4766F04BF666FDB8EC98F2F031851DDA1708FEEF51AA5B3E98"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-6a4df58372204b1f\\1.json",
+      "sha256": "D070D61EDD17C9DD7136E193FD597EEAA75D424B2EC3AB3C66614D6480BC21F9"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-6a4df58372204b1f\\1.txt",
+      "sha256": "125E40A1053E749D9A7B0F17871CA5A597597FBDEA48F739472E2C1149C7E2DB"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-6cf65b0295424ba2\\1.draft.json",
+      "sha256": "B918B960CCC7601A83C3F8EE89297C92257E0E0F6411FC8BA6FCE45136D5E464"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-6cf65b0295424ba2\\1.draft.txt",
+      "sha256": "2A7A76F9A31413FE8B80CDB61F2CDEB362C83D5ECA9336ABAC488C93059A5EC6"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-6cf65b0295424ba2\\1.json",
+      "sha256": "DB80E2AE25F277B0A5FE3EA63B7520B0017DB486ECF536B0304C0268C5F66D7E"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-6cf65b0295424ba2\\1.txt",
+      "sha256": "57D9B2906180C7AC7D8BB39CB754799430306F25537DFAF4097DBFD5439317EF"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-752c1262400b4b33\\1.draft.json",
+      "sha256": "85AE70D1A0E6A6562728417CF9C6327109AB15FD1D387F4D6572463DB84F7A03"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-752c1262400b4b33\\1.draft.txt",
+      "sha256": "F8A2211D1E178A27F768E838C14F55A14AF4EA6EE4798C278FBDD47008831DD1"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-752c1262400b4b33\\1.failure.json",
+      "sha256": "A6CF9F531A938955E9A7559EA3407B2508C72EE3395D0205946256A84F9A59E9"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-752c1262400b4b33\\1.json",
+      "sha256": "E4FCE905C480830E9A116F733BC05F891D3E5BB6FCDE7893B7280E4857FA2E8B"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-752c1262400b4b33\\1.txt",
+      "sha256": "05FA965B020B2CC1A92230A34F7022CCA98B4EF661D91B5BDF2A7548C28B560A"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-752c1262400b4b33\\2.draft.json",
+      "sha256": "29A81CD8EA488BDABA9D24F9C10DDA6358717BE1C1CC1256A2DB37ACE664B777"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-752c1262400b4b33\\2.draft.txt",
+      "sha256": "A51CD3D131A01D39262F9C1B5FB51D20A2A8F0ECF4273B7E0FF41904DBD75452"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-752c1262400b4b33\\2.json",
+      "sha256": "AF2102A376F93CD6FD7D59C4B6BDD2EFF1CC297844C1BBC32E292A11A4F5D2BA"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-752c1262400b4b33\\2.txt",
+      "sha256": "C805B24613AB6219C47E5D16CAB4B9EB68973B22FF95A61EEF5EB761CB1299AB"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-7a31597c08a64e87\\2.draft.json",
+      "sha256": "F9BEF045A010A8B5CB7F750DE9E9E443C2C95C20268392E7CA8321D2FA79CBBE"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-7a31597c08a64e87\\2.draft.txt",
+      "sha256": "7642CA4753046194AEABA3241BB84073CF74C0AC738EF8A8D738A4F8B61B482B"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-7a31597c08a64e87\\2.json",
+      "sha256": "C14C6E1FBA0D66FA67CCCD3460887FBE6E1935B8A5E2DD21828FC928F16A872C"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-7a31597c08a64e87\\2.txt",
+      "sha256": "8E072A228892FD7D9FE422FF8A9D333503CCD0062DF7F4A43FE0E0AA390B781B"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-7a31597c08a64e87\\3.draft.json",
+      "sha256": "94F4D1A26C4ED4EEFF10BACD6E227C540A5EA331A77D039B625B6F6A7303FE3B"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-7a31597c08a64e87\\3.draft.txt",
+      "sha256": "C39E69C53912118FBF1F0EE8A00D14328258C1F499D9D43FC1341C317A2287B4"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-7a31597c08a64e87\\4.draft.json",
+      "sha256": "06898A1F480654213DC3DEF64093ABB2213BBD6C53706E06F149B4F695794F87"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-7a31597c08a64e87\\4.draft.txt",
+      "sha256": "F39E3C7C62FD116BC442D8BD4EFCC4F31ADC9EC627C634AB2A0EA55974341F04"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-7a31597c08a64e87\\4.json",
+      "sha256": "ECA00D196087F84B6FA6484B0014CBD3903D00EB73AB4B5C3E2B63ECDB0A8CEA"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-7a31597c08a64e87\\4.txt",
+      "sha256": "BA1BAC6BE61A771DB352D6D6E2783C2A8FC9D6F543B3A19CD49370DC0681B652"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-7b78ea18965144cb\\1.draft.json",
+      "sha256": "8F54AB769A01152F7F40E91F32D0CA97B48353B1B74800EF7C40511EC0193616"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-7b78ea18965144cb\\1.draft.txt",
+      "sha256": "5EC559922772A4A0022F010AF9B4701953566D863849860E652C714977540F08"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-7b78ea18965144cb\\1.json",
+      "sha256": "E8A06547A103418969E01E9694D8E113E7D90A7D7F6BE0934616916951C74CA7"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-7b78ea18965144cb\\1.txt",
+      "sha256": "354EAD83B654721304A48AD23DEC880383EF1A9B9F46DA2D7400BA5069CABA44"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-be5c871380654f43\\1.json",
+      "sha256": "443145E79B60F2A9BE5A013A54F6DCDF7D918D5F502D91E89F54981C86385BE5"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-be5c871380654f43\\1.txt",
+      "sha256": "86D3B3C3551DEECD46C46D81E60BD589DB34076A8D8005CBCA33D4701B45DF13"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-c681dd2beb8140db\\1.json",
+      "sha256": "D85D65CD96B592DD274C14ECFCB24D74E0B756011ED66FDD1B2C010B5965CFA1"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-c681dd2beb8140db\\1.txt",
+      "sha256": "36EF2BACF177A18EA61393B4BF5F3B03F51D4E374458EF1B4E2E1E29E3C3369E"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-d7524a1749954b3a\\1.json",
+      "sha256": "ECA25BDE0D1FA9858FE83BC7F16B29081A6DB5DEA728DA4C5ED930D1FBD0209B"
+    },
+    {
+      "path": "adaptive-diagnostics\\adapt-job-d7524a1749954b3a\\1.txt",
+      "sha256": "565080B2764A9D96B2D1CF307B01D7F21DE3874DE160879CF0F30D2965C54BC0"
+    },
+    {
+      "path": "adaptive\\cc77b8e8a893c08d8\\syl-8d9edb550aff494a\\v1\\run-59ecdabea99e451a\\activities\\act-snap-e9e9442cb30b4343\\content.json",
+      "sha256": "840D48C5F5FBD8F8095BA28849C021EEB41E3947DBDDD589DA43F4163D79F039"
+    },
+    {
+      "path": "adaptive\\cc77b8e8a893c08d8\\syl-8d9edb550aff494a\\v1\\run-59ecdabea99e451a\\activities\\act-snap-e9e9442cb30b4343\\manifest.json",
+      "sha256": "636CBD64EFC92D98236B081CFD3186F20187833FAF8392F568E87AFC2521A466"
+    },
+    {
+      "path": "adaptive\\cc77b8e8a893c08d8\\syl-8d9edb550aff494a\\v1\\run-59ecdabea99e451a\\activities\\act-snap-e9e9442cb30b4343\\questions.json",
+      "sha256": "EF8C7287742EA84DDAE32712A82D312CDB7530F0173BEDDBD41D809E4EF3921C"
+    },
+    {
+      "path": "adaptive\\cc77b8e8a893c08d8\\syl-8d9edb550aff494a\\v1\\run-59ecdabea99e451a\\inputs\\adapt-job-7a31597c08a64e87.json",
+      "sha256": "0801390CFD3D00F1CE19717748B82038AAC10446BDA872180C66F1ED0C6640F0"
+    },
+    {
+      "path": "adaptive\\cc77b8e8a893c08d8\\syl-8d9edb550aff494a\\v1\\run-59ecdabea99e451a\\inputs\\adapt-job-be5c871380654f43.json",
+      "sha256": "69934A031C1F3F10B915CAAD40B29B793E38DD4840E6B4B637458B15BC032A60"
+    },
+    {
+      "path": "adaptive\\cc77b8e8a893c08d8\\syl-8d9edb550aff494a\\v1\\run-59ecdabea99e451a\\jobs\\adapt-job-7a31597c08a64e87.json",
+      "sha256": "9D33463EDED59E3076C46A23E867AA20231C302E3EAE923F719986448D93671F"
+    },
+    {
+      "path": "adaptive\\cc77b8e8a893c08d8\\syl-8d9edb550aff494a\\v1\\run-59ecdabea99e451a\\jobs\\adapt-job-be5c871380654f43.json",
+      "sha256": "DD1CD08732103DB93076CC59071C2687D555F3ECAE682F4A4B2999C74538FAA1"
+    },
+    {
+      "path": "adaptive\\cc77b8e8a893c08d8\\syl-8d9edb550aff494a\\v1\\run-59ecdabea99e451a\\plan.json",
+      "sha256": "3B1613E56F9CEBFA92F6E5471282D800EC8A801CDE4D98456F4FBD0864DBC865"
+    },
+    {
+      "path": "adaptive\\cc77b8e8a893c08d8\\syl-8d9edb550aff494a\\v1\\run-59ecdabea99e451a\\run.json",
+      "sha256": "6895866609F1C0201FE11174C9B4A445D0E95CB6E66CB87DA92F07C036F4E773"
+    },
+    {
+      "path": "adaptive\\cc77b8e8a893c08d8\\syl-8d9edb550aff494a\\v1\\run-59ecdabea99e451a\\session.json",
+      "sha256": "BCECB6F426CB26064DBF51DA28A2F756DCBC2DCDEBD9144B350B9476CD0CE466"
+    },
+    {
+      "path": "adaptive\\cfa--level-1\\syl-00b188c8058340e3\\v2\\run-afce7e7ad2ee4728\\activities\\act-snap-f2453ed4f4464aa5\\content.json",
+      "sha256": "9561515E3616BFC9A3DB54A5A931B8A4A90AE5D09E15D319F832936AFC6C3373"
+    },
+    {
+      "path": "adaptive\\cfa--level-1\\syl-00b188c8058340e3\\v2\\run-afce7e7ad2ee4728\\activities\\act-snap-f2453ed4f4464aa5\\manifest.json",
+      "sha256": "D9A7819C9A48CC3BDA56876AAB97A140C0CFB76C7DE693D12EC5E91B09CBB41F"
+    },
+    {
+      "path": "adaptive\\cfa--level-1\\syl-00b188c8058340e3\\v2\\run-afce7e7ad2ee4728\\activities\\act-snap-f2453ed4f4464aa5\\questions.json",
+      "sha256": "97F6AB502EA2BAD0016E2000360A3D3E0E547764951EB31EEF828C2E75EE501F"
+    },
+    {
+      "path": "adaptive\\cfa--level-1\\syl-00b188c8058340e3\\v2\\run-afce7e7ad2ee4728\\inputs\\adapt-job-7b78ea18965144cb.json",
+      "sha256": "45431012EAD40D282A8C1363E5A32984CCD971934177A1E38CC9FE76B551BF28"
+    },
+    {
+      "path": "adaptive\\cfa--level-1\\syl-00b188c8058340e3\\v2\\run-afce7e7ad2ee4728\\inputs\\adapt-job-c681dd2beb8140db.json",
+      "sha256": "2CFC6E022B4A5EE2FEDCE7A08A3875838706C6FF32980B2505CAAEBDEA338427"
+    },
+    {
+      "path": "adaptive\\cfa--level-1\\syl-00b188c8058340e3\\v2\\run-afce7e7ad2ee4728\\jobs\\adapt-job-7b78ea18965144cb.json",
+      "sha256": "C2B3B07D7B4E9D27C30BF1D16154A56E61F0B354CAE08757DBFA764A788BEC93"
+    },
+    {
+      "path": "adaptive\\cfa--level-1\\syl-00b188c8058340e3\\v2\\run-afce7e7ad2ee4728\\jobs\\adapt-job-c681dd2beb8140db.json",
+      "sha256": "FEE9CB1921CDA871B47FB554524E915A33D7CA2099E7E8A1177BE66F773FC03F"
+    },
+    {
+      "path": "adaptive\\cfa--level-1\\syl-00b188c8058340e3\\v2\\run-afce7e7ad2ee4728\\plan.json",
+      "sha256": "D7EC6DE9488147F9A8A1444D585F95C36BCCD8D39223ECC221BA61E22B40E64D"
+    },
+    {
+      "path": "adaptive\\cfa--level-1\\syl-00b188c8058340e3\\v2\\run-afce7e7ad2ee4728\\run.json",
+      "sha256": "F707C6BC852FB1FB9E3CC5251CDED73FDBA319DA5B08D2E7CB0718D412FBE70D"
+    },
+    {
+      "path": "adaptive\\cfa--level-1\\syl-00b188c8058340e3\\v2\\run-afce7e7ad2ee4728\\session.json",
+      "sha256": "AA1B5D4720EE0C819946D4A5CAD80830EC44623AA633BCEBF30FF13C2EA2DF89"
+    },
+    {
+      "path": "adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\activities\\act-snap-9be29ca7ecd64b96\\content.json",
+      "sha256": "BF640884762BF69EFFB72D1A18A668C16243A14C06B510E02F42CF37FEB159AF"
+    },
+    {
+      "path": "adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\activities\\act-snap-9be29ca7ecd64b96\\manifest.json",
+      "sha256": "700B9E2A6E98AC01FC17974E550A69BAD22A0B2619C8C5AA73895DCC4EE2A65B"
+    },
+    {
+      "path": "adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\activities\\act-snap-9be29ca7ecd64b96\\questions.json",
+      "sha256": "84FD0B0319E1F8ED28C3383C4EB3D4466B65EF164C5304A6C5876C1307355A00"
+    },
+    {
+      "path": "adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\inputs\\adapt-job-2e43023dec3647a2.json",
+      "sha256": "5C445A86BE582E686427F150BC3B16D6C0A9B32C13B1CC30204E2BF929E53912"
+    },
+    {
+      "path": "adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\inputs\\adapt-job-399d98537c7e4f10.json",
+      "sha256": "FF2EEABD7B1FA3DE46A62975F93A8311D53C0C7624681F790E78C74E0B0CE2FD"
+    },
+    {
+      "path": "adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\jobs\\adapt-job-2e43023dec3647a2.json",
+      "sha256": "B203947C692975812C1301A9FBD64CDA29ABF9AD1460C355D4B1BDB72A8841A4"
+    },
+    {
+      "path": "adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\jobs\\adapt-job-399d98537c7e4f10.json",
+      "sha256": "31E2D3C254C1A6E358220073D18639DDD90D29761C219905A20DB9ECD2860D47"
+    },
+    {
+      "path": "adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\plan.json",
+      "sha256": "726C2EB0DEC701177477433E600B8E1F7D0488343A7707BEA4E524F3CB1B7845"
+    },
+    {
+      "path": "adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\run.json",
+      "sha256": "8CA92891F539EA12E4CA535EE2172888210ED3FA17BC169ACCED1B0BA6CF265D"
+    },
+    {
+      "path": "adaptive\\chinese-metaphysics\\syl-850eb684b4c04cf3\\v2\\run-c7a88d143d2e47e3\\session.json",
+      "sha256": "EBE9F3B140356B56BD8739DF7E1E1BEFD7716F69CA4988E1719E75671E70AAB0"
+    },
+    {
+      "path": "authoring\\events.jsonl",
+      "sha256": "772B4BA4D04CE09B8C2318CFF9CA10822B4EABFCB80E8185BD641AB5006E6054"
+    },
+    {
+      "path": "learning\\progress\\cfa--level-1.json",
+      "sha256": "DE31166A31EB4DDC420D8C8EDD360C6C31FC46D33FD8EB946C16AC6FFF17AEDD"
+    },
+    {
+      "path": "learning\\progress\\chinese-metaphysics.json",
+      "sha256": "C5031C76AE0845B9FB01B213EF2566638ACA7AD409553063103CEE430D2BEC79"
+    },
+    {
+      "path": "legacy-adaptive-import.json",
+      "sha256": "68C154A21DE8AB329E599A07B977E340915E876849CA3E4873F0EB1FA49F92C2"
+    },
+    {
+      "path": "legacy-imports\\chinese-metaphysics.json",
+      "sha256": "90DE8206BAE88ED344A8FBF5125F7B7B267ED8ABBE14FABFD7639D913E6F06A5"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-0173ede5f8d04036\\activities\\act-snap-a3103e501c3f4ac7\\content.json",
+      "sha256": "36CF99F25F90C7BAC97EDD793E2F476C1F6B1545A38141FB42BD68EB9429492F"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-0173ede5f8d04036\\activities\\act-snap-a3103e501c3f4ac7\\manifest.json",
+      "sha256": "9424E76631A13221329CE9333A392B6C3BA723A5E42EB6CABB10A2B688DD5970"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-0173ede5f8d04036\\activities\\act-snap-a3103e501c3f4ac7\\questions.json",
+      "sha256": "05DD77011243808E0F5BFB6A52E732094EDADCABE751DEDAA362DDF8871E7BB5"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-0173ede5f8d04036\\inputs\\adapt-job-6a4df58372204b1f.json",
+      "sha256": "FF2EEABD7B1FA3DE46A62975F93A8311D53C0C7624681F790E78C74E0B0CE2FD"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-0173ede5f8d04036\\inputs\\adapt-job-752c1262400b4b33.json",
+      "sha256": "669068D8CC475FE38F64098B0FDA7890CCC7284BDD25D2A52FC90B567B6AECA9"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-0173ede5f8d04036\\jobs\\adapt-job-6a4df58372204b1f.json",
+      "sha256": "E00E8E682E21A3221C2E2A4837BD6F8C26C08FC0B4922A767DC878AACF85CF7F"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-0173ede5f8d04036\\jobs\\adapt-job-752c1262400b4b33.json",
+      "sha256": "7AF5AE2D0AFB986EA280B0B253B0F6719E13192311B03A4F1CE7077D359B79AB"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-0173ede5f8d04036\\plan.json",
+      "sha256": "FA0E54BBB95190E6B8327B480370308BD94F314C083FCCEA446A0444B5E21398"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-0173ede5f8d04036\\run.json",
+      "sha256": "2D6AD2DFD0464063C2710585EE62C2FAC8A7EA1582A2526FFFC135C43E96B926"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-0173ede5f8d04036\\session.json",
+      "sha256": "E07280F067D905AD1E7F103B4F73938F41DFC0C0ACCDF5BF5D9CC43FBEDEAB81"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-1eb7452d9fb94884\\activities\\act-snap-44217f5e865c4adf\\content.json",
+      "sha256": "5EF1BAD69438F4666504EC3705E118A156995442FC5595A5BC2604F4A7315D9E"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-1eb7452d9fb94884\\activities\\act-snap-44217f5e865c4adf\\manifest.json",
+      "sha256": "1D12F23D134A081B28E2D4E436D488198CE2402035472FB3DF9A8CEB12BC5684"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-1eb7452d9fb94884\\activities\\act-snap-44217f5e865c4adf\\questions.json",
+      "sha256": "85ADFFE468E17C98F3FE3B4C0A0ECEC23A2C7A75934AB5646C4B1A2D252C21E3"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-1eb7452d9fb94884\\inputs\\adapt-job-6cf65b0295424ba2.json",
+      "sha256": "84A6153800BA165D4949DC07F25079F0CCD9FEC904A6488A23CAD28359685148"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-1eb7452d9fb94884\\inputs\\adapt-job-d7524a1749954b3a.json",
+      "sha256": "FF2EEABD7B1FA3DE46A62975F93A8311D53C0C7624681F790E78C74E0B0CE2FD"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-1eb7452d9fb94884\\jobs\\adapt-job-6cf65b0295424ba2.json",
+      "sha256": "EF676D7FD08AF92BFFFE05333C382B8A0FF4090ED79B39A4DCBA2945E634AF77"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-1eb7452d9fb94884\\jobs\\adapt-job-d7524a1749954b3a.json",
+      "sha256": "51F244301B7CDC0488BB7AA427D194E55510E39136866421E791BF2A5A32A19C"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-1eb7452d9fb94884\\plan.json",
+      "sha256": "C56B8E31D4A10258587E7C7CEB329C08A86139CCBE57E257C9115319A323B507"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-1eb7452d9fb94884\\run.json",
+      "sha256": "17B0B53C076EC510515D5F1B278CF65C34C073F41EFBAAD04CD37A66995AF277"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-1eb7452d9fb94884\\session.json",
+      "sha256": "32CD2007FA277D0D7884029180CE50EF3291863D778696B8C4808F6C5722F029"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-bed39c17721b468f\\activities\\act-snap-bd9ca3a74adf4a7b\\content.json",
+      "sha256": "9FDE77096C6D8D2AB8E2EA784ACE6DB543812835A2982480B070E47034119B42"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-bed39c17721b468f\\activities\\act-snap-bd9ca3a74adf4a7b\\manifest.json",
+      "sha256": "93B61367EAB1ABF6AA70B816CE7ADFBEE933F6194C671DA9FA1F899FD1880A95"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-bed39c17721b468f\\activities\\act-snap-bd9ca3a74adf4a7b\\questions.json",
+      "sha256": "54D31A00A8C9ADF430F88DD05122E44F26C362E3382550F3DC99A5CF6B639990"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-bed39c17721b468f\\inputs\\adapt-job-055778fe488d446c.json",
+      "sha256": "FF2EEABD7B1FA3DE46A62975F93A8311D53C0C7624681F790E78C74E0B0CE2FD"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-bed39c17721b468f\\inputs\\adapt-job-681935d78ef04172.json",
+      "sha256": "C56AF3DAFF7AAAFD43B0BD660CC42C4C84939F3D1B16D7631C0867DC2D87C9B6"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-bed39c17721b468f\\jobs\\adapt-job-055778fe488d446c.json",
+      "sha256": "EFFB2999BBCD6CC3E329005406FDB159EAFD7D634B152FD6CE9D45ED536D5172"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-bed39c17721b468f\\jobs\\adapt-job-681935d78ef04172.json",
+      "sha256": "D3D965FD41BEA8D8825577D088E732DC6A337E549BEF735D760013EF009AEAB0"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-bed39c17721b468f\\plan.json",
+      "sha256": "4ECC672AD206CEEEAE21C98DFA9FBEFDC8A1BA0A164B1AE56C57C168E059130B"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-bed39c17721b468f\\run.json",
+      "sha256": "48BB41882451CDBACE091CB471A0D50E5325132E01B8314F7530C67152CE3916"
+    },
+    {
+      "path": "quarantine\\quality-rejected\\chinese-metaphysics\\run-bed39c17721b468f\\session.json",
+      "sha256": "45D1777A2113E03CD1017624F5EC6701154FF35AFB06BDD1C3809715410E592F"
+    },
+    {
+      "path": "syllabus\\cc77b8e8a893c08d8\\contract\\approve.json",
+      "sha256": "FE677DD7C76BC269DDB13222B063C6F56B7B33460D04E198BC3B125715E02070"
+    },
+    {
+      "path": "syllabus\\cc77b8e8a893c08d8\\contract\\current.json",
+      "sha256": "48C0604CDE89FB3BD0F4BCC3E8447CF8667A44D20FA0E965CBF8E941EA136887"
+    },
+    {
+      "path": "syllabus\\cc77b8e8a893c08d8\\contract\\rev-1\\content.json",
+      "sha256": "04F668948EB513E839FDF150847DC706EB7B659D2B96D96B122055F07D9320B3"
+    },
+    {
+      "path": "syllabus\\cc77b8e8a893c08d8\\contract\\rev-1\\manifest.json",
+      "sha256": "F255392A608A24F6987BBFA694390E4099AF16D17EABA225A85A7659E6712942"
+    },
+    {
+      "path": "syllabus\\cc77b8e8a893c08d8\\course.json",
+      "sha256": "5988FE979C92FD1C90981910A6A90F6822623729603BAFE36AD75D86DFCD3064"
+    },
+    {
+      "path": "syllabus\\cc77b8e8a893c08d8\\current.json",
+      "sha256": "11269616DCB30AC96C7018E28512769F0153012F3E64267B520FBBD776FE1C45"
+    },
+    {
+      "path": "syllabus\\cc77b8e8a893c08d8\\rev-1\\content.json",
+      "sha256": "A4F0AB41647CA770C2303F1BC6C8CA60D009F504D0D804ABE322204786B518C8"
+    },
+    {
+      "path": "syllabus\\cc77b8e8a893c08d8\\rev-1\\manifest.json",
+      "sha256": "F9CCD5BA97B573819FFEB73515FAFADB267B3C22C56AFDD2ED01DDA7BFE4BD4B"
+    },
+    {
+      "path": "syllabus\\cfa--level-1\\contract\\approve.json",
+      "sha256": "AA5B0739AF300C1868F4F99BB8904F7AD499EA4A18C590623518478D80643D25"
+    },
+    {
+      "path": "syllabus\\cfa--level-1\\contract\\current.json",
+      "sha256": "00EAB73CABA7F71B9679A5453456B96E5ECB99CBA2EDEE8EE770B68C3B4842FA"
+    },
+    {
+      "path": "syllabus\\cfa--level-1\\contract\\rev-1\\content.json",
+      "sha256": "EEE5995C1BBF0FA592DDEA642D6BC70294FD69C2235760AFC9D645A3FB8017D2"
+    },
+    {
+      "path": "syllabus\\cfa--level-1\\contract\\rev-1\\manifest.json",
+      "sha256": "329269164AD151E023485C23E9C9E2B25675B7536660EB54F68A33FF1A6FDE07"
+    },
+    {
+      "path": "syllabus\\cfa--level-1\\course.json",
+      "sha256": "4F02C31D99E1CC8CD30160BB62F0C482440D0AC37D5C0FC15A687F33BEDA83C5"
+    },
+    {
+      "path": "syllabus\\cfa--level-1\\current.json",
+      "sha256": "4111EF8B9FDF93539D24194F5D6356603532F808615604AEC747E3F9D8FA8B95"
+    },
+    {
+      "path": "syllabus\\cfa--level-1\\rev-1\\content.json",
+      "sha256": "A0213B0BE5D5ACEA0C583DCAB4C5CFC3BF1CAC6C63D105A9E1007C8C0B075F2B"
+    },
+    {
+      "path": "syllabus\\cfa--level-1\\rev-1\\manifest.json",
+      "sha256": "1973212B3C4A5892258DB35B5482BD5B702A174E781C9DED81C52925B6D8D344"
+    },
+    {
+      "path": "syllabus\\chinese-metaphysics\\contract\\approve.json",
+      "sha256": "7DCB4DF50718BD5D6AF4301F14DBC0EFB8C1BFB74E14426DC631B11D4F9860D8"
+    },
+    {
+      "path": "syllabus\\chinese-metaphysics\\contract\\current.json",
+      "sha256": "36027F6517B85785B7851AE038A8B253EEE9418A337091FFFE59DE0048E740E4"
+    },
+    {
+      "path": "syllabus\\chinese-metaphysics\\contract\\rev-1\\content.json",
+      "sha256": "461116A459D1BB3EB8B71050A5ECDFF061122A9504E0F722BCB394AA6F29F123"
+    },
+    {
+      "path": "syllabus\\chinese-metaphysics\\contract\\rev-1\\manifest.json",
+      "sha256": "060E6E2FEB05DD790C26E126D2A3EDE2E656B983A307CAF3CB547AF1712E0D0A"
+    },
+    {
+      "path": "syllabus\\chinese-metaphysics\\course.json",
+      "sha256": "85785D79F1900C49E82E463128372F51F5041D595B74CD8A7AE29FEB0775CD3F"
+    },
+    {
+      "path": "syllabus\\chinese-metaphysics\\current.json",
+      "sha256": "AE7EDB538CA8D5FA4A3C49E6FFE0EAA348A4A8D15D084BB76A7601312E95FDFF"
+    },
+    {
+      "path": "syllabus\\chinese-metaphysics\\rev-1\\content.json",
+      "sha256": "3F3378A81F96FA4AF02ADA606D7E1DF2D7AAA5DB3C9D068BDAB553339AC462C4"
+    },
+    {
+      "path": "syllabus\\chinese-metaphysics\\rev-1\\manifest.json",
+      "sha256": "6B3F96CADD66223EF3272F0BB5A303696456D8308B2055FA2BB9FB712B1139DC"
+    }
+  ]
+}

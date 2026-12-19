@@ -1,0 +1,1375 @@
+03d22bf8 docs: review prompt flow trial design and execution plan
+ .../src/modules/adaptive/ai-adaptive-generator.ts  |   6 +-
+ .../generation/oneshot-version-generator.ts        |  36 +++---
+ .../modules/prompts/defaults/flow-transfers.json   |  68 +++++++++++
+ .../src/modules/prompts/prompt-flow-executor.ts    | 126 +++++++++++++++++++++
+ .../src/modules/prompts/prompt-flow-input.ts       |  83 ++++++++++++++
+ .../src/modules/prompts/prompt-flow-registry.ts    |  19 ++++
+ .../src/modules/prompts/prompt-flow-routes.ts      |  23 ++++
+ .../src/modules/prompts/prompt-flow-service.ts     |  37 ++++++
+ .../src/modules/prompts/prompt-flow-store.ts       |  61 ++++++++++
+ .../modules/prompts/prompt-flow-transfer-config.ts |  28 +++++
+ .../src/modules/prompts/prompt-flow-transfers.ts   |  50 ++++++++
+ .../src/modules/syllabus/ai-contract-generator.ts  |  52 +++++----
+ .../syllabus/ai-learning-design-generator.ts       |  40 ++++---
+ .../src/modules/syllabus/ai-outline-generator.ts   |  30 ++---
+ apps/learning-studio/src/server/app.ts             |   4 +
+ .../src/shared/prompt-flow-contracts.ts            |  33 ++++++
+ .../tests/prompts/fixtures/prompt-flow-fixtures.ts |  38 +++++++
+ .../tests/prompts/prompt-flow-checksums.test.ts    |   8 ++
+ .../tests/prompts/prompt-flow-faults.test.ts       |  49 ++++++++
+ .../tests/prompts/prompt-flow-invariants.test.ts   |  72 ++++++++++++
+ .../tests/prompts/prompt-flow-preflight.test.ts    |  11 ++
+ .../tests/prompts/prompt-flow-routes.test.ts       |  21 ++++
+ .../tests/prompts/prompt-flow-service.test.ts      |  25 ++++
+ .../tests/prompts/prompt-flow-store.test.ts        |  41 +++++++
+ .../tests/prompts/prompt-flow-transfers.test.ts    |   9 ++
+ .../tests/web/PromptWorkbenchPage.test.tsx         |   2 +-
+ 26 files changed, 897 insertions(+), 75 deletions(-)
+diff --git a/apps/learning-studio/src/modules/adaptive/ai-adaptive-generator.ts b/apps/learning-studio/src/modules/adaptive/ai-adaptive-generator.ts
+index 06917fd7..92251406 100644
+--- a/apps/learning-studio/src/modules/adaptive/ai-adaptive-generator.ts
++++ b/apps/learning-studio/src/modules/adaptive/ai-adaptive-generator.ts
+@@ -11,26 +11,26 @@ import type { DraftDiagnostics } from "../prompts/adaptive-request-layouts.js";
+ import type { PromptNodeId } from "../../shared/prompt-contracts.js";
+ import { FakeAdaptiveGenerator, type AdaptiveGenerationStrategy, type PlanContext, type ActivityContext, type GeneratedPlan, type GeneratedActivity, type AdaptiveNormalizationChange, type AdaptiveRawCaptureMetadata } from "./adaptive-generator.js";
+ 
+ export const PLAN_SYSTEM_PROMPT = promptText(createPromptSnapshot(DEVELOPMENT_PROMPTS), "activity-plan.system.guidance");
+ export const ACTIVITY_SYSTEM_PROMPT = promptText(createPromptSnapshot(DEVELOPMENT_PROMPTS), "activity-draft.system.guidance");
+ export const ACTIVITY_EDITOR_SYSTEM_PROMPT = promptText(createPromptSnapshot(DEVELOPMENT_PROMPTS), "activity-editor.system.guidance");
+ export function buildPlanRequest(context: PlanContext, snapshot = createPromptSnapshot(DEVELOPMENT_PROMPTS)): AIGatewayRequest { return compilePromptRequest("activity-plan",context,snapshot); }
+ export function buildActivityRequest(context: ActivityContext, snapshot = createPromptSnapshot(DEVELOPMENT_PROMPTS)): AIGatewayRequest { return compilePromptRequest("activity-draft",context,snapshot); }
+ export function buildActivityEditorRequest(context: ActivityContext,draft:unknown,originalRequest:AIGatewayRequest,draftDiagnostics?: DraftDiagnostics,snapshot=createPromptSnapshot(DEVELOPMENT_PROMPTS)):AIGatewayRequest { return compilePromptRequest("activity-editor",{originalRequest,draft,draftDiagnostics},snapshot); }
+ export function buildActivityAssessmentReviewRequest(originalRequest:AIGatewayRequest,edited:unknown,snapshot=createPromptSnapshot(DEVELOPMENT_PROMPTS)):AIGatewayRequest { return compilePromptRequest("activity-assessment",{originalRequest,edited},snapshot); }
+-function needsAssessmentReview(originalRequest: AIGatewayRequest): boolean {
++export function needsAssessmentReview(originalRequest: AIGatewayRequest): boolean {
+   const frozen = JSON.parse(originalRequest.user);
+   return frozen.learningDesign.courseMode === "traditional-symbolic-learning" &&
+     [frozen.slot.goal, ...frozen.slot.requiredCoverage].some((text: string) => /分类|编码|关系/.test(text));
+ }
+-function conservedAssessmentFinal(edited: unknown, final: unknown): void {
++export function conservedAssessmentFinal(edited: unknown, final: unknown): void {
+   const object = (value: unknown): value is Record<string, unknown> => !!value && typeof value === "object" && !Array.isArray(value);
+   const fields = ["activity", "questions", "coveredGoals", "teachingSummary"];
+   const closed = (value: unknown): value is Record<string, unknown> => object(value) && Object.keys(value).length === fields.length && fields.every(field => Object.hasOwn(value, field));
+   const invalid = "Assessment review changed preserved activity, coverage or question identities, or returned an invalid root";
+   if (!closed(edited) || !closed(final) || !Array.isArray(edited.questions) || !Array.isArray(final.questions)) {
+     throw new AIGatewayError("INVALID_RESPONSE", invalid);
+   }
+   const questionIds = (questions: unknown[]): string[] | null => {
+     const ids: string[] = [];
+     for (const question of questions) {
+@@ -46,21 +46,21 @@ function conservedAssessmentFinal(edited: unknown, final: unknown): void {
+     throw new AIGatewayError("INVALID_RESPONSE", invalid);
+   }
+ }
+ /** Unlike narrative JSON extraction, malformed outer objects must not yield nested candidates. */
+ export function parseAdaptiveJson(raw: string): unknown {
+   const normalized = raw.replace(/^\uFEFF/, "").trim();
+   const fenced = /^```(?:json)?\s*([\s\S]*?)\s*```$/i.exec(normalized);
+   return JSON.parse((fenced ? fenced[1]! : normalized).replace(/^\uFEFF/, "").trim());
+ }
+ /** Compile only safe omitted grading metadata; content and grading answers remain untouched. */
+-function normalizeActivityOutput(output: unknown): { payload: unknown; changes: AdaptiveNormalizationChange[] } {
++export function normalizeActivityOutput(output: unknown): { payload: unknown; changes: AdaptiveNormalizationChange[] } {
+   if (!output || typeof output !== "object" || Array.isArray(output)) return { payload: output, changes: [] };
+   const object = output as Record<string, unknown>;
+   if (!Array.isArray(object.questions)) return { payload: output, changes: [] };
+   const changes: AdaptiveNormalizationChange[] = [];
+   const questions = object.questions.map((question: unknown, index) => {
+     if (!question || typeof question !== "object" || Array.isArray(question)) return question;
+     const fields = question as Record<string, unknown>;
+     if (fields.type !== "short-answer" || Object.hasOwn(fields, "aiEnhanceFeedback")) return question;
+     changes.push({ path: `questions[${index}].aiEnhanceFeedback`, from: "missing", to: false });
+     return { ...fields, aiEnhanceFeedback: false };
+diff --git a/apps/learning-studio/src/modules/generation/oneshot-version-generator.ts b/apps/learning-studio/src/modules/generation/oneshot-version-generator.ts
+index 3dbbeeee..e59938d2 100644
+--- a/apps/learning-studio/src/modules/generation/oneshot-version-generator.ts
++++ b/apps/learning-studio/src/modules/generation/oneshot-version-generator.ts
+@@ -1,17 +1,36 @@
+ import { compilePromptRequest } from "../prompts/prompt-compiler.js";
+ import { createPromptSnapshot, DEVELOPMENT_PROMPTS, promptText, staticPromptSource, freezePromptSource, type PromptSource, type PromptSnapshot } from "../prompts/prompt-bundle.js";
+ import { randomUUID } from "node:crypto";
+ import { AIGatewayError, type AIGateway } from "../ai/ai-gateway.js";
+ import { extractJson } from "../ai/extract-json.js";
+ import type { GeneratedVersionPayload, VersionGenerationStrategy, VersionGenerationContext } from "./version-generator.js";
+ 
++export function materializeVersionPayload(parsed:unknown):GeneratedVersionPayload {
++    if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
++      throw new AIGatewayError("INVALID_RESPONSE", "AI Version 输出不是 JSON 对象");
++    }
++    const candidate = parsed as { activities?: unknown; questions?: unknown; summaryForNextVersion?: unknown };
++    if (!Array.isArray(candidate.activities) || !Array.isArray(candidate.questions)) {
++      throw new AIGatewayError("INVALID_RESPONSE", "AI Version 输出缺少 activities/questions 数组");
++    }
++    if (typeof candidate.summaryForNextVersion !== "string" || candidate.summaryForNextVersion.trim() === "") {
++      throw new AIGatewayError("INVALID_RESPONSE", "AI Version 输出缺少非空 summaryForNextVersion 字符串");
++    }
++    // 拆成三文件布局的形状（spec §14.2）：content.json = { activities[] }，questions.json = { questions[] }
++    return {
++      content: { activities: candidate.activities },
++      questions: { questions: candidate.questions },
++      summaryForNextVersion: candidate.summaryForNextVersion
++    };
++}
++
+ /**
+  * 导出供提示词契约测试锁定：真实 provider 的输出必须精确落进 contentSchema 的
+  * 判别联合——提示词若不枚举全部合法 type 与必填字段，模型必然自造形状并被质量门
+  * 拒绝（2026-09-15 真实主链验收发现，SCHEMA_FAILED）。
+  */
+ export const SYSTEM_PROMPT = promptText(createPromptSnapshot(DEVELOPMENT_PROMPTS), "version-content.system.guidance");
+ 
+ 
+ 
+ /**
+@@ -31,28 +50,13 @@ export class OneShotVersionGenerator implements VersionGenerationStrategy {
+     const operationId = randomUUID();
+     await this.promptSource.recordUse(snapshot, "version-content", request, operationId);
+     const content = await this.gateway.complete(request);
+ 
+     let parsed: unknown;
+     try {
+       parsed = extractJson(content);
+     } catch {
+       throw new AIGatewayError("INVALID_RESPONSE", "AI Version 输出不是合法 JSON");
+     }
+-    if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+-      throw new AIGatewayError("INVALID_RESPONSE", "AI Version 输出不是 JSON 对象");
+-    }
+-    const candidate = parsed as { activities?: unknown; questions?: unknown; summaryForNextVersion?: unknown };
+-    if (!Array.isArray(candidate.activities) || !Array.isArray(candidate.questions)) {
+-      throw new AIGatewayError("INVALID_RESPONSE", "AI Version 输出缺少 activities/questions 数组");
+-    }
+-    if (typeof candidate.summaryForNextVersion !== "string" || candidate.summaryForNextVersion.trim() === "") {
+-      throw new AIGatewayError("INVALID_RESPONSE", "AI Version 输出缺少非空 summaryForNextVersion 字符串");
+-    }
+-    // 拆成三文件布局的形状（spec §14.2）：content.json = { activities[] }，questions.json = { questions[] }
+-    return {
+-      content: { activities: candidate.activities },
+-      questions: { questions: candidate.questions },
+-      summaryForNextVersion: candidate.summaryForNextVersion
+-    };
++    return materializeVersionPayload(parsed);
+   }
+ }
+diff --git a/apps/learning-studio/src/modules/prompts/defaults/flow-transfers.json b/apps/learning-studio/src/modules/prompts/defaults/flow-transfers.json
+new file mode 100644
+index 00000000..54968591
+--- /dev/null
++++ b/apps/learning-studio/src/modules/prompts/defaults/flow-transfers.json
+@@ -0,0 +1,68 @@
++{
++  "schemaVersion": 1,
++  "steps": {
++    "outline-input-transfer": {
++      "label": "大纲输入映射",
++      "safeOps": [
++        {
++          "op": "map-field",
++          "target": "userBrief",
++          "source": "flow.seed",
++          "pointer": "/userBrief"
++        },
++        {
++          "op": "map-field",
++          "target": "references",
++          "source": "flow.seed",
++          "pointer": "/references"
++        }
++      ]
++    },
++    "version-select": {
++      "label": "选择版本",
++      "safeOps": [
++        {
++          "op": "select-version",
++          "selector": {
++            "kind": "index",
++            "value": 0
++          }
++        }
++      ]
++    },
++    "plan-context-transfer": {
++      "label": "计划摘要映射",
++      "safeOps": [
++        {
++          "op": "map-field",
++          "target": "previousSummaries",
++          "source": "flow.seedHistory",
++          "pointer": "/previousSummaries"
++        }
++      ]
++    },
++    "slot-select": {
++      "label": "选择活动槽",
++      "safeOps": [
++        {
++          "op": "select-slot",
++          "selector": {
++            "kind": "index",
++            "value": 0
++          }
++        }
++      ]
++    },
++    "activity-context-transfer": {
++      "label": "教学历史映射",
++      "safeOps": [
++        {
++          "op": "map-field",
++          "target": "history",
++          "source": "flow.seedHistory",
++          "pointer": "/history"
++        }
++      ]
++    }
++  }
++}
+diff --git a/apps/learning-studio/src/modules/prompts/prompt-flow-executor.ts b/apps/learning-studio/src/modules/prompts/prompt-flow-executor.ts
+new file mode 100644
+index 00000000..cadedd3d
+--- /dev/null
++++ b/apps/learning-studio/src/modules/prompts/prompt-flow-executor.ts
+@@ -0,0 +1,126 @@
++import { randomUUID } from "node:crypto";
++import type { AIGateway,AIGatewayRequest } from "../ai/ai-gateway.js";
++import type { FlowRun,FlowStepDetail,FlowStepRecord,FlowStepTemplate,FlowTransition } from "../../shared/prompt-flow-contracts.js";
++import type { ActivityContext,PlanContext } from "../adaptive/adaptive-generator.js";
++import { parseAdaptiveJson,needsAssessmentReview,conservedAssessmentFinal,normalizeActivityOutput } from "../adaptive/ai-adaptive-generator.js";
++import { materializeContractDraft } from "../syllabus/ai-contract-generator.js";
++import { materializeLearningDesign } from "../syllabus/ai-learning-design-generator.js";
++import { checkOutlineDraft } from "../syllabus/ai-outline-generator.js";
++import { materializeVersionPayload } from "../generation/oneshot-version-generator.js";
++import { runContractQualityGate } from "../syllabus/contract-quality-gate.js";
++import { runLearningDesignQualityGate } from "../syllabus/learning-design-quality-gate.js";
++import { runQualityGate } from "../generation/quality-gate.js";
++import { validatePlan,validateActivity,remainingLoadBudget } from "../adaptive/adaptive-quality-gate.js";
++import { versionTeachingPlanSchema } from "../../shared/adaptive-contracts.js";
++import { contentHash } from "./prompt-bundle.js";
++import { requestHash,rawHash } from "./prompt-store.js";
++import { compilePromptRequest } from "./prompt-compiler.js";
++import { FLOW_REGISTRY } from "./prompt-flow-registry.js";
++import { processFlowTransfer } from "./prompt-flow-transfers.js";
++import { checkFlowActivityContext,type PreparedFlow } from "./prompt-flow-input.js";
++import { PromptFlowStore } from "./prompt-flow-store.js";
++interface Result {output:unknown;gate?:any;normalization?:unknown[];issues?:string[];failure?:string;}
++interface State {context:any;contract:any;outlineInput:any;outline:any;planContext:PlanContext|null;plan:any;activityContext:ActivityContext|null;originalRequest:AIGatewayRequest|null;draft:unknown;edited:unknown;final:unknown;raw:string;decoded:unknown;review:boolean;diagnostics:any;}
++export function initialFlowRun(flowId:string,p:PreparedFlow,model:string|null,executionHash:string):FlowRun {
++ return {flowId,flowKind:p.input.flowKind,startNodeId:p.input.startNodeId,status:"queued",promptHash:p.prompt.bundleHash,transferHash:p.transferHash,executionHash,model,activeStepId:null,activeEdgeId:null,revision:0,maxAICalls:p.maxAICalls,actualAICalls:0,
++ steps:FLOW_REGISTRY[p.input.flowKind].steps.map((s,i)=>({stepId:flowId+"-step-"+String(i).padStart(3,"0"),templateStepId:s.templateStepId,kind:s.kind,nodeId:s.nodeId,operationId:s.operationId,status:i<p.startIndex?"seeded":"pending",reason:i<p.startIndex?"前置结构来自显式 "+p.input.contextSource+" seed；本次未调用 AI":null,startedAt:null,finishedAt:null,durationMilliseconds:null,callStarted:null,inputHash:null,outputHash:null,requestHash:null,responseHash:null,artifactAvailable:false,issues:[]})),
++ transitions:[],contextSource:p.input.contextSource,selections:structuredClone(p.selections),startedAt:null,finishedAt:null,durationMilliseconds:null,validation:{scope:p.input.flowKind==="adaptive-activity"?"single-activity":"one-version",structural:"not-run",deterministic:"not-run",semantic:"not-run",issues:[],gateVersion:null,checkedAt:null},error:null};
++}
++export class FlowExecutor {
++ private readonly state:State;
++ constructor(private readonly store:PromptFlowStore,private readonly gateway:AIGateway,private readonly p:PreparedFlow,private readonly run:FlowRun){
++ const context=structuredClone(p.context),activity=context.originalRequest?JSON.parse(context.originalRequest.user):context;
++ this.state={context,contract:context.approvedContract??context.contract??activity.learningDesign??null,outlineInput:p.input.startNodeId==="course-outline"?context:null,outline:null,planContext:activity.identity?activity:null,plan:activity.plan??null,activityContext:activity.plan?activity:null,originalRequest:context.originalRequest??null,draft:context.draft??null,edited:context.edited??null,final:null,raw:"",decoded:null,review:false,diagnostics:context.draftDiagnostics};
++ }
++ private async checkpoint():Promise<void>{this.run.revision++;await this.store.write(this.run);}
++ private async transition(index:number,status:FlowTransition["status"],reason:string|null=null):Promise<void>{
++ if(index===0)return;const before=this.run.steps[index-1]!,after=this.run.steps[index]!,edgeId=before.templateStepId+"->"+after.templateStepId;
++ const event:FlowTransition={eventId:randomUUID(),seq:this.run.transitions.length+1,edgeId,fromStepId:before.stepId,toStepId:after.stepId,status,at:new Date().toISOString(),reason};
++ await this.store.event(this.run.flowId,event);this.run.transitions.push(event);this.run.activeEdgeId=status==="entered"?edgeId:null;await this.checkpoint();
++ }
++ private aiContext(template:FlowStepTemplate):unknown {
++ const s=this.state;switch(template.nodeId){
++ case "course-contract":case "learning-design":return s.context;
++ case "course-outline":return s.outlineInput;
++ case "activity-plan":case "version-content":return s.planContext??s.context;
++ case "activity-draft":return s.activityContext;
++ case "activity-editor":return {originalRequest:s.originalRequest,draft:s.draft,...(this.p.prompt.bundle.baseProfile==="development"&&s.diagnostics?{draftDiagnostics:s.diagnostics}:{})};
++ case "activity-assessment":return {originalRequest:s.originalRequest,edited:s.edited};
++ default:throw new Error("AI node is outside fixed flow registry");
++ }}
++ private processInput(id:string):unknown {const s=this.state;if(id.startsWith("decode:"))return {raw:s.raw};switch(id){
++ case "contract-materialize-and-gate":case "learning-design-materialize":return {decoded:s.decoded,context:s.context,promptHash:this.p.prompt.bundleHash};
++ case "outline-input-transfer":return {seed:this.p.seed,contract:s.contract,seedHistory:this.p.seedHistory,seedHistorySource:this.p.seedHistorySource};
++ case "outline-check":return {decoded:s.decoded,contract:s.contract};
++ case "version-select":return {outline:s.outline};
++ case "plan-context-transfer":return {seedHistory:this.p.seedHistory,seedHistorySource:this.p.seedHistorySource,outline:s.outline,blueprint:s.planContext?.blueprint};
++ case "plan-gate":return {context:s.planContext,output:s.decoded};
++ case "slot-select":return {plan:s.plan};
++ case "activity-context-transfer":return {seedHistory:this.p.seedHistory,seedHistorySource:this.p.seedHistorySource,context:s.planContext,plan:s.plan,slot:s.activityContext?.slot};
++ case "draft-diagnostics":return {context:s.activityContext,draft:s.decoded};
++ case "assessment-condition":return {originalRequest:s.originalRequest};
++ case "assessment-conservation":return {edited:s.edited,final:s.decoded};
++ case "activity-normalize":return {payload:s.final};
++ case "activity-final-gate":return {context:s.activityContext,payload:s.final,published:[],semanticReviewer:null};
++ case "compat-payload-and-gate":return {context:s.planContext??s.context,decoded:s.decoded};
++ default:throw new Error("Unknown fixed processing operation");
++ }}
++ private gateResult(output:unknown,gate:any):Result{return {output,gate,issues:gate.ok?[]:gate.issues,failure:gate.ok?undefined:gate.issues.join("; ")};}
++ private async process(id:string,input:any):Promise<Result> {
++ const s=this.state,p=this.p;
++ if(id.startsWith("decode:")){s.decoded=parseAdaptiveJson(s.raw);if(id==="decode:activity-editor")s.edited=s.decoded;return {output:s.decoded};}
++ switch(id){
++ case "contract-materialize-and-gate":{const draft=materializeContractDraft(s.decoded,s.context);const gate=runContractQualityGate({draft});s.contract=draft.contract;return this.gateResult(draft,gate);}
++ case "learning-design-materialize":s.contract=materializeLearningDesign(s.decoded,s.context,p.prompt);return {output:s.contract};
++ case "outline-input-transfer":{const result=processFlowTransfer(id,p.input.transferBundle,input),mapped=result.output as any;s.outlineInput={...mapped,base:null,approvedContract:s.contract};return {output:{...result,outlineInput:s.outlineInput}};}
++ case "outline-check":{s.outline=checkOutlineDraft(s.decoded,s.contract);const gate=runLearningDesignQualityGate({learningDesign:s.contract,teachingNorms:s.outline.teachingNorms,blueprints:s.outline.versionBlueprints});return this.gateResult(s.outline,gate);}
++ case "version-select":{const result=processFlowTransfer(id,p.input.transferBundle,input),out=result.output as any;const blueprint=out.selected;
++  this.run.selections.version={...this.run.selections.version,id:blueprint.id,index:out.index,total:out.total,source:"generated"};
++  s.planContext={identity:{courseId:"flow-trial",syllabusRevisionId:"syl-flowtrial",blueprintId:blueprint.id,learnerId:"default"},contractRevisionId:"ctr-flowtrial",learningDesign:s.contract,teachingNorms:s.outline.teachingNorms,blueprint,previousSummaries:[]};return {output:result};}
++ case "plan-context-transfer":{const result=processFlowTransfer(id,p.input.transferBundle,{...input,seedHistory:p.seedHistory,seedHistorySource:p.seedHistorySource}),mapped=result.output as any;s.planContext={...s.planContext!,previousSummaries:mapped.previousSummaries};return {output:{...result,context:s.planContext}};}
++ case "plan-gate":{const gate=validatePlan(s.planContext!,s.decoded);if(!gate.ok)return this.gateResult(s.decoded,gate);
++  s.plan=versionTeachingPlanSchema.parse({...gate.value,planId:"plan-"+contentHash(this.run.flowId).slice(0,16),identity:s.planContext!.identity,inputHash:contentHash(s.planContext),generatedAt:new Date().toISOString()});return this.gateResult(s.plan,gate);}
++ case "slot-select":{const result=processFlowTransfer(id,p.input.transferBundle,input),out=result.output as any,slot=out.selected;
++  if(slot.order>0&&slot.dependsOn.length&&p.input.continuationMode!=="independent-seed")throw new Error("Dependent later slot requires explicit independent-seed; prerequisite learning has not occurred");
++  this.run.selections.slot={...this.run.selections.slot,id:slot.slotId,index:out.index,total:out.total,source:"generated"};
++  s.activityContext={...s.planContext!,runId:"run-"+contentHash(this.run.flowId).slice(0,16),plan:s.plan,slot,history:[],evidence:[],evidenceState:"unknown",remainingLoadBudget:remainingLoadBudget(s.planContext!,[],s.plan.slots.length-slot.order-1)};return {output:result};}
++ case "activity-context-transfer":{const result=processFlowTransfer(id,p.input.transferBundle,input),mapped=result.output as any;s.activityContext={...s.activityContext!,history:mapped.history};checkFlowActivityContext(s.activityContext,"generated.activityContext",p.input.continuationMode);return {output:{...result,context:s.activityContext}};}
++ case "draft-diagnostics":{if(!s.decoded||typeof s.decoded!=="object"||Array.isArray(s.decoded)||Object.keys(s.decoded).length===0)throw new Error("Draft must be a nonempty repairable object");
++  s.draft=s.decoded;const gate=p.prompt.bundle.baseProfile==="development"?await validateActivity(s.activityContext!,s.draft,{published:[],semanticReviewer:null}):null;
++  s.diagnostics=gate===null?undefined:{scope:"local-structure-only",semantic:"not-run",publishedSnapshotsChecked:0,ok:gate.ok,...(gate.ok?{}:{errorCode:gate.errorCode,issues:gate.issues})};
++  return {output:{draft:s.draft,diagnostics:s.diagnostics??null,warning:gate&&!gate.ok?"发现问题，交编辑器修复；教材尚未合格":null},gate,issues:gate&&!gate.ok?gate.issues:[]};}
++ case "assessment-condition":s.review=needsAssessmentReview(s.originalRequest!);s.final=s.edited;return {output:{required:s.review,reason:s.review?"正式固定符号复核条件成立":"固定复核条件不成立；无需 assessment AI"}};
++ case "assessment-conservation":conservedAssessmentFinal(s.edited,s.decoded);s.final=s.decoded;return {output:s.final};
++ case "activity-normalize":{if(p.input.startNodeId==="activity-assessment")s.final=s.decoded;const normalized=normalizeActivityOutput(s.final);s.final=normalized.payload;return {output:normalized.payload,normalization:normalized.changes};}
++ case "activity-final-gate":{const gate=await validateActivity(s.activityContext!,s.final,{published:[],semanticReviewer:null});this.run.validation={...this.run.validation,structural:gate.ok?"passed":gate.errorCode==="SCHEMA_FAILED"?"failed":"passed",deterministic:gate.ok?"passed":"failed",issues:gate.ok?[]:gate.issues,gateVersion:gate.ok?gate.gateVersion:"adaptive-activity-v1",checkedAt:gate.ok?gate.checkedAt:new Date().toISOString()};return this.gateResult(s.final,gate);}
++ case "compat-payload-and-gate":{const payload=materializeVersionPayload(s.decoded),context=s.planContext??s.context;const gate=runQualityGate({...payload,blueprint:context.blueprint,teachingNorms:context.teachingNorms,learningDesign:context.learningDesign});this.run.validation={...this.run.validation,structural:gate.ok?"passed":gate.errorCode==="SCHEMA_FAILED"?"failed":"passed",deterministic:gate.ok?"passed":"failed",issues:gate.ok?[]:gate.issues,gateVersion:gate.gateVersion,checkedAt:gate.ok?gate.checkedAt:new Date().toISOString()};return this.gateResult(payload,gate);}
++ default:throw new Error("Unknown processing operation");
++ }}
++ async execute():Promise<void>{
++ const began=Date.now();this.run.status="running";this.run.startedAt=new Date(began).toISOString();
++ try{await this.checkpoint();const templates=FLOW_REGISTRY[this.p.input.flowKind].steps;
++ for(let index=this.p.startIndex;index<templates.length;index++){const template=templates[index]!,record=this.run.steps[index]!;
++  if(this.p.input.startNodeId!=="activity-assessment"&&!this.state.review&&["ai:activity-assessment","decode:activity-assessment","assessment-conservation"].includes(template.templateStepId)){
++   record.status="skipped";record.reason="固定复核条件不成立；没有 AI 调用";await this.transition(index,"skipped",record.reason);continue;
++  }
++  await this.transition(index,"entered");const started=Date.now(),input=structuredClone(template.kind==="ai"?this.aiContext(template):this.processInput(template.templateStepId));
++  record.status="running";record.startedAt=new Date(started).toISOString();record.inputHash=contentHash(input);this.run.activeStepId=record.stepId;
++  const detail:FlowStepDetail={flowId:this.run.flowId,stepId:record.stepId,record:structuredClone(record),input,output:null,request:null,raw:null,callStarted:null,inputHash:record.inputHash,outputHash:null,requestHash:null,responseHash:null,normalization:[],gate:null};
++  await this.store.writeDetail(detail);await this.checkpoint();
++  let result:Result;
++  try{if(template.kind==="ai"){const request=compilePromptRequest(template.nodeId!,input,this.p.prompt);
++   if(template.nodeId==="activity-draft")this.state.originalRequest=structuredClone(request);
++   const at=new Date().toISOString(),hash=requestHash(request);detail.request=request;detail.requestHash=hash;record.requestHash=hash;detail.record=structuredClone(record);await this.store.writeDetail(detail);await this.checkpoint();
++   await this.store.callStarted(this.run.flowId,record.stepId,request,hash,at);detail.callStarted=at;record.callStarted=at;detail.record=structuredClone(record);await this.store.writeDetail(detail);this.run.actualAICalls++;await this.checkpoint();
++   const raw=await this.gateway.complete(structuredClone(request));await this.store.raw(this.run.flowId,record.stepId,raw);this.state.raw=raw;detail.raw=raw;detail.responseHash=rawHash(raw);record.responseHash=detail.responseHash;result={output:raw};
++  }else result=await this.process(template.templateStepId,input);
++  detail.output=result.output;detail.outputHash=contentHash(result.output);detail.normalization=result.normalization??[];detail.gate=result.gate??null;
++  record.outputHash=detail.outputHash;record.issues=result.issues??[];record.status=result.failure?"failed":"succeeded";record.reason=result.failure??null;record.finishedAt=new Date().toISOString();record.durationMilliseconds=Date.now()-started;record.artifactAvailable=true;detail.record=structuredClone(record);
++  await this.store.writeDetail(detail);await this.checkpoint();if(result.failure)throw new Error(result.failure);
++  await this.transition(index,"completed");this.run.activeStepId=null;await this.checkpoint();
++  }catch(error){record.status="failed";record.reason=(error as Error).message;record.issues=record.issues.length?record.issues:[record.reason];record.finishedAt=new Date().toISOString();record.durationMilliseconds=Date.now()-started;detail.record=structuredClone(record);await this.store.writeDetail(detail);await this.checkpoint();throw error;}
++ }
++ this.run.status="succeeded";this.run.activeStepId=null;this.run.activeEdgeId=null;this.run.finishedAt=new Date().toISOString();this.run.durationMilliseconds=Date.now()-began;await this.checkpoint();
++ }catch(error){const message=(error as Error).message;this.run.status="failed";this.run.error={code:"FLOW_EXECUTION_FAILED",stepId:this.run.activeStepId,message};this.run.activeStepId=null;this.run.activeEdgeId=null;this.run.finishedAt=new Date().toISOString();this.run.durationMilliseconds=Date.now()-began;await this.checkpoint();}
++ }
++}
+diff --git a/apps/learning-studio/src/modules/prompts/prompt-flow-input.ts b/apps/learning-studio/src/modules/prompts/prompt-flow-input.ts
+new file mode 100644
+index 00000000..e2ff315e
+--- /dev/null
++++ b/apps/learning-studio/src/modules/prompts/prompt-flow-input.ts
+@@ -0,0 +1,83 @@
++import { z } from "zod";
++import { isDeepStrictEqual } from "node:util";
++import type { FlowPreviewInput,FlowSelections,FlowSeedHistory } from "../../shared/prompt-flow-contracts.js";
++import type { PromptSnapshot } from "./prompt-bundle.js";
++import { createPromptSnapshot,contentHash } from "./prompt-bundle.js";
++import { examplePromptContext } from "./prompt-examples.js";
++import { compilePromptRequest } from "./prompt-compiler.js";
++import { validateCustomPromptContext } from "./prompt-custom-context.js";
++import { FLOW_ALLOWED_STARTS,FLOW_REGISTRY,FLOW_WORKFLOW_VERSION } from "./prompt-flow-registry.js";
++import { validateFlowTransferBundle,processFlowTransfer,selectFlowItem,flowSeedHistorySchema } from "./prompt-flow-transfers.js";
++import { PromptWorkbenchError } from "./prompt-store.js";
++import { needsAssessmentReview } from "../adaptive/ai-adaptive-generator.js";
++import { validatePlan } from "../adaptive/adaptive-quality-gate.js";
++import { runIdentitySchema,versionTeachingPlanSchema,runIdSchema } from "../../shared/adaptive-contracts.js";
++import { activitySchema,questionSchema } from "../../shared/version-contracts.js";
++import { contractRevisionIdSchema } from "../syllabus/syllabus-schema.js";
++export const flowPreviewInputSchema=z.object({flowKind:z.enum(["adaptive-activity","compat-version"]),startNodeId:z.string(),promptBundle:z.unknown(),transferBundle:z.unknown(),contextSource:z.enum(["example","custom"]),startContext:z.unknown().optional(),seedHistory:flowSeedHistorySchema.optional(),continuationMode:z.enum(["first-slot-only","independent-seed"])}).strict();
++export interface PreparedFlow {input:FlowPreviewInput;prompt:PromptSnapshot;transferHash:string;context:any;seed:{userBrief:string;references:unknown[]};seedHistory:FlowSeedHistory;seedHistorySource:"provided"|"start-context"|"empty";selections:FlowSelections;startIndex:number;minAICalls:number;maxAICalls:number;warnings:string[];workflowVersion:string;gateVersions:string[];}
++function invalid(message:string):never{throw new PromptWorkbenchError(400,"INVALID_FLOW_CONTEXT",message);}
++function check(schema:z.ZodType,value:unknown,path:string):void {const r=schema.safeParse(value);if(!r.success)invalid(r.error.issues.map(i=>path+"."+i.path.join(".")+": "+i.message).join("; "));}
++export function flowExample(nodeId:FlowPreviewInput["startNodeId"],snapshot:PromptSnapshot):any {
++ if(nodeId==="activity-editor"||nodeId==="activity-assessment"){const ctx=flowExample("activity-draft",snapshot);if(nodeId==="activity-assessment"){ctx.learningDesign.courseMode="traditional-symbolic-learning";ctx.learningDesign.competencyGoal="能解释分类编码关系";ctx.learningDesign.competencyVerbs=["解释"];ctx.blueprint.learningGoal=ctx.learningDesign.competencyGoal;ctx.slot.goal=ctx.blueprint.learningGoal;ctx.slot.requiredCoverage=[ctx.slot.goal];ctx.plan.requiredCoverage=[ctx.slot.goal];}
++  const example:any=examplePromptContext("activity-editor",snapshot);const draft=example.draft;draft.activity.id=ctx.slot.slotId;draft.coveredGoals=ctx.slot.requiredCoverage;draft.activity.contentBlocks[0].paragraphs.push(...ctx.slot.requiredSections);
++  return {originalRequest:compilePromptRequest("activity-draft",ctx,snapshot),...(nodeId==="activity-editor"?{draft}:{edited:draft})};
++ }
++ const context:any=structuredClone(examplePromptContext(nodeId,snapshot));
++ if(nodeId==="course-contract"){context.courseId="flow-example";context.seed.source="user";}
++ if(context.identity){context.identity.courseId="flow-example";context.identity.syllabusRevisionId="syl-flowexample";context.contractRevisionId="ctr-flowexample";}
++ if(context.plan){context.runId="run-0000000000000001";context.plan.planId="plan-0000000000000001";context.plan.identity=structuredClone(context.identity);}
++ return context;
++}
++export function checkFlowActivityContext(context:any,path="startContext",continuationMode:FlowPreviewInput["continuationMode"]="first-slot-only"):void {
++ check(runIdentitySchema,context.identity,path+".identity");check(contractRevisionIdSchema,context.contractRevisionId,path+".contractRevisionId");
++ if(context.identity.blueprintId!==context.blueprint.id)invalid(path+".identity.blueprintId: must equal blueprint.id");
++ if(!isDeepStrictEqual(context.learningDesign,context.teachingNorms.learningDesign))invalid(path+".learningDesign: must equal teachingNorms.learningDesign");
++ if(context.plan){check(versionTeachingPlanSchema,context.plan,path+".plan");check(runIdSchema,context.runId,path+".runId");
++  if(!isDeepStrictEqual(context.plan.identity,context.identity))invalid(path+".plan.identity: must equal context.identity");
++  if(!isDeepStrictEqual(context.slot,context.plan.slots.find((s:any)=>s.slotId===context.slot.slotId)))invalid(path+".slot: must equal the actual complete plan slot");
++  const gate=validatePlan(context,{slots:context.plan.slots,requiredCoverage:context.plan.requiredCoverage});if(!gate.ok)invalid(path+".plan: "+gate.issues.join("; "));
++  if(context.evidenceState!=="unknown"||context.evidence.length!==0)invalid(path+".evidenceState/evidence: first release requires unknown and empty evidence");
++  if(context.slot.order>0&&context.slot.dependsOn.length>0&&continuationMode!=="independent-seed")invalid(path+".slot: dependent later slot requires independent-seed");
++ }
++}
++export function prepareFlow(value:FlowPreviewInput):PreparedFlow {
++ const copied=structuredClone(value);const parsed=flowPreviewInputSchema.safeParse(copied);if(!parsed.success)invalid(parsed.error.issues.map(i=>i.path.join(".")+": "+i.message).join("; "));
++ const input=copied;const starts=FLOW_ALLOWED_STARTS[input.flowKind];if(!starts.includes(input.startNodeId))invalid("startNodeId: not a permitted start for flowKind");
++ if(input.contextSource==="custom"&&!Object.hasOwn(input,"startContext"))invalid("startContext: required for custom");
++ if(input.contextSource==="example"&&Object.hasOwn(input,"startContext"))invalid("startContext: example cannot include custom context");
++ let prompt:PromptSnapshot;try{prompt=createPromptSnapshot(input.promptBundle);}catch(e){invalid("promptBundle: "+(e as Error).message);}
++ input.transferBundle=validateFlowTransferBundle(input.transferBundle);
++ const context:any=input.contextSource==="example"?flowExample(input.startNodeId,prompt):structuredClone(input.startContext);
++ try{validateCustomPromptContext(input.startNodeId,context);}catch(e){invalid((e as Error).message);}
++ if(context.originalRequest)check(z.object({system:z.string().min(1),user:z.string().min(1),providerThinking:z.boolean().optional()}).strict(),context.originalRequest,"startContext.originalRequest");
++ if(input.startNodeId==="activity-assessment")check(z.object({activity:activitySchema,questions:z.array(questionSchema).max(500),coveredGoals:z.array(z.string().min(1)),teachingSummary:z.string().trim().min(1).max(20000)}).strict(),context.edited,"startContext.edited");
++ if(input.startNodeId==="course-outline"&&context.approvedContract&&context.contract&&!isDeepStrictEqual(context.approvedContract,context.contract))invalid("startContext.contract: conflicts with approvedContract");
++ const activity=context.originalRequest?JSON.parse(context.originalRequest.user):context;
++ if(activity.identity)checkFlowActivityContext(activity,context.originalRequest?"startContext.originalRequest.user":"startContext",input.continuationMode);
++ if(input.startNodeId==="activity-assessment"&&!needsAssessmentReview(context.originalRequest))invalid("startContext.originalRequest: assessment condition is false");
++ const history:FlowSeedHistory={previousSummaries:structuredClone(activity.previousSummaries??[]),history:structuredClone(activity.history??[])};
++ if(input.seedHistory){if(activity.previousSummaries!==undefined&&!isDeepStrictEqual(history.previousSummaries,input.seedHistory.previousSummaries))invalid("seedHistory.previousSummaries: conflicts with startContext");if(activity.history!==undefined&&!isDeepStrictEqual(history.history,input.seedHistory.history))invalid("seedHistory.history: conflicts with startContext");Object.assign(history,structuredClone(input.seedHistory));}
++ check(flowSeedHistorySchema,history,"seedHistory");
++ const versionSelector=(input.transferBundle.steps["version-select"].safeOps[0] as any).selector;
++ const slotSelector=(input.transferBundle.steps["slot-select"].safeOps[0] as any).selector;
++ const source=input.contextSource==="example"?"example-seed":"custom-seed";
++ const selections:FlowSelections={version:{requested:versionSelector,id:null,index:null,total:null,source},slot:{requested:slotSelector,id:null,index:null,total:null,source},continuationMode:input.continuationMode};
++ if(activity.blueprint){const selected=selectFlowItem([activity.blueprint],versionSelector);selections.version={...selections.version,id:selected.item.id,index:selected.index,total:1};}
++ if(activity.plan){const selected=selectFlowItem(activity.plan.slots,slotSelector);if(!isDeepStrictEqual(selected.item,activity.slot))invalid("startContext.slot: does not equal configured selected slot");selections.slot={...selections.slot,id:(selected.item as any).slotId,index:selected.index,total:activity.plan.slots.length};}
++ const seed={userBrief:context.seed?.seed??context.userBrief??activity.learningDesign?.competencyGoal??"",references:structuredClone(context.seed?.references??context.references??[])};
++ const steps=FLOW_REGISTRY[input.flowKind].steps,startIndex=steps.findIndex(s=>s.nodeId===input.startNodeId&&s.kind==="ai");
++ const possible=steps.slice(startIndex).filter(s=>s.kind==="ai").length;
++ const knownReview=activity.plan?needsAssessmentReview(context.originalRequest??compilePromptRequest("activity-draft",activity,prompt)):null;
++ const maxAICalls=input.flowKind==="compat-version"?possible:knownReview===false?possible-1:possible;
++ const minAICalls=input.flowKind==="compat-version"?possible:knownReview===true||input.startNodeId==="activity-assessment"?possible:possible-1;
++ const warnings=["证据未知；未读取正式学员历史；semantic not-run","局部门范围："+(input.flowKind==="adaptive-activity"?"单 Activity，未核验已发布历史":"兼容整版生成")];
++ if(startIndex>0)warnings.push("前置结构来自"+(input.contextSource==="example"?"原创流程示例":"显式用户 seed")+"，不是本次 AI 上游结果");
++ if(input.continuationMode==="independent-seed")warnings.push("孤立生成此槽；前置学习未发生，证据未知");
++ return {input,prompt,transferHash:contentHash(input.transferBundle),context,seed,seedHistory:history,seedHistorySource:input.seedHistory?"provided":history.previousSummaries.length||history.history.length?"start-context":"empty",selections,startIndex,minAICalls,maxAICalls,warnings,workflowVersion:FLOW_WORKFLOW_VERSION,gateVersions:["adaptive-activity-v1","sb-mvp-1"]};
++}
++export function previewTransfers(prepared:PreparedFlow):unknown {
++ const ctx=prepared.context.originalRequest?JSON.parse(prepared.context.originalRequest.user):prepared.context;
++ const sources={seed:prepared.seed,seedHistory:prepared.seedHistory,seedHistorySource:prepared.seedHistorySource,contract:prepared.context.approvedContract??prepared.context.contract??ctx.learningDesign,plan:ctx.plan};
++ return Object.keys(prepared.input.transferBundle.steps).map(id=>processFlowTransfer(id as any,prepared.input.transferBundle,sources,true));
++}
+diff --git a/apps/learning-studio/src/modules/prompts/prompt-flow-registry.ts b/apps/learning-studio/src/modules/prompts/prompt-flow-registry.ts
+new file mode 100644
+index 00000000..30a1542c
+--- /dev/null
++++ b/apps/learning-studio/src/modules/prompts/prompt-flow-registry.ts
+@@ -0,0 +1,19 @@
++import type { FlowKind,FlowStepTemplate,FlowEdgeTemplate,FlowAllowlist } from "../../shared/prompt-flow-contracts.js";
++import type { PromptNodeId } from "../../shared/prompt-contracts.js";
++export const FLOW_WORKFLOW_VERSION="prompt-flow-v1";
++export const FLOW_ALLOWED_STARTS:Record<FlowKind,PromptNodeId[]>={"adaptive-activity":["course-contract","course-outline","activity-plan","activity-draft","activity-editor","activity-assessment"],"compat-version":["learning-design","course-outline","version-content"]};
++const ai=(nodeId:PromptNodeId):FlowStepTemplate=>({templateStepId:"ai:"+nodeId,kind:"ai",nodeId,operationId:null,label:nodeId,readonly:true,inputDescription:"冻结生产上下文与同一 compiler 的 request",outputDescription:"provider 原始原文"});
++const process=(operationId:string,kind:FlowStepTemplate["kind"]="process"):FlowStepTemplate=>({templateStepId:operationId,kind,nodeId:null,operationId,label:operationId,readonly:!["outline-input-transfer","version-select","plan-context-transfer","slot-select","activity-context-transfer"].includes(operationId),inputDescription:"此次执行真实上游或显式起点 seed",outputDescription:"正式纯 helper / typed transfer 实际结果"});
++const node=(id:PromptNodeId)=>[ai(id),process("decode:"+id)];
++const adaptive=[...node("course-contract"),process("contract-materialize-and-gate","gate"),process("outline-input-transfer"),...node("course-outline"),process("outline-check","gate"),process("version-select"),process("plan-context-transfer"),...node("activity-plan"),process("plan-gate","gate"),process("slot-select"),process("activity-context-transfer"),...node("activity-draft"),process("draft-diagnostics"),...node("activity-editor"),process("assessment-condition","condition"),...node("activity-assessment"),process("assessment-conservation","gate"),process("activity-normalize"),process("activity-final-gate","gate")];
++const compat=[...node("learning-design"),process("learning-design-materialize"),process("outline-input-transfer"),...node("course-outline"),process("outline-check","gate"),process("version-select"),process("plan-context-transfer"),...node("version-content"),process("compat-payload-and-gate","gate")];
++function registry(steps:FlowStepTemplate[]):{steps:FlowStepTemplate[];edges:FlowEdgeTemplate[]}{return {steps,edges:steps.slice(1).map((s,i)=>({edgeId:steps[i]!.templateStepId+"->"+s.templateStepId,fromTemplateStepId:steps[i]!.templateStepId,toTemplateStepId:s.templateStepId}))};}
++export const FLOW_REGISTRY:Record<FlowKind,ReturnType<typeof registry>>={"adaptive-activity":registry(adaptive),"compat-version":registry(compat)};
++export const FLOW_SAFE_OPS:FlowAllowlist[]=[
++ {templateStepId:"outline-input-transfer",target:"userBrief",op:"map-field",sources:[{source:"flow.seed",pointer:"/userBrief",type:"string"},{source:"flow.contract",pointer:"/competencyGoal",type:"string"}]},
++ {templateStepId:"outline-input-transfer",target:"references",op:"map-field",sources:[{source:"flow.seed",pointer:"/references",type:"references"},{source:"empty-reference-set",pointer:"",type:"references"}]},
++ {templateStepId:"version-select",target:null,op:"select-version",sources:[]},
++ {templateStepId:"plan-context-transfer",target:"previousSummaries",op:"map-field",sources:[{source:"flow.seedHistory",pointer:"/previousSummaries",type:"summaries"},{source:"empty-summaries",pointer:"",type:"summaries"}]},
++ {templateStepId:"slot-select",target:null,op:"select-slot",sources:[]},
++ {templateStepId:"activity-context-transfer",target:"history",op:"map-field",sources:[{source:"flow.seedHistory",pointer:"/history",type:"history"},{source:"empty-history",pointer:"",type:"history"}]}
++];
+diff --git a/apps/learning-studio/src/modules/prompts/prompt-flow-routes.ts b/apps/learning-studio/src/modules/prompts/prompt-flow-routes.ts
+new file mode 100644
+index 00000000..180f3e6a
+--- /dev/null
++++ b/apps/learning-studio/src/modules/prompts/prompt-flow-routes.ts
+@@ -0,0 +1,23 @@
++import type { FastifyInstance,FastifyReply } from "fastify";
++import { z } from "zod";
++import type { PromptFlowService } from "./prompt-flow-service.js";
++import type { FlowPreviewInput,FlowStartInput,FlowSaveDraftInput,FlowProcessingPreviewInput } from "../../shared/prompt-flow-contracts.js";
++import { PromptWorkbenchError } from "./prompt-store.js";
++import { flowPreviewInputSchema } from "./prompt-flow-input.js";
++const revision=z.string().min(1).max(128),draft=z.object({expectedDraftRevisionId:revision.nullable(),bundle:z.unknown()}).strict(),activate=z.object({expectedDraftRevisionId:revision,expectedActiveRevisionId:revision}).strict(),restore=z.object({expectedDraftRevisionId:revision.nullable(),revisionId:revision}).strict();
++const start=flowPreviewInputSchema.extend({clientRequestId:z.string().trim().min(1).max(255)}).strict();
++const processing=z.object({transferBundle:z.unknown(),templateStepId:z.enum(["outline-input-transfer","version-select","plan-context-transfer","slot-select","activity-context-transfer"]),inputSource:z.enum(["example","custom"]),input:z.unknown().optional()}).strict();
++function parse<T>(schema:z.ZodType<T>,value:unknown):T{const r=schema.safeParse(value);if(!r.success)throw new PromptWorkbenchError(400,"INVALID_FLOW_REQUEST",r.error.issues.map(i=>i.path.join(".")+": "+i.message).join("; "));return r.data;}
++export async function registerPromptFlowRoutes(app:FastifyInstance,service:PromptFlowService):Promise<void>{
++ const guard=async(reply:FastifyReply,fn:()=>Promise<unknown>)=>{try{return await fn();}catch(e){if(e instanceof PromptWorkbenchError)return reply.code(e.status).send({code:e.code,message:e.message});return reply.code(409).send({code:"RECOVERY_REQUIRED",message:(e as Error).message});}};
++ const prefix="/api/prompt-workbench";
++ app.get(prefix+"/flow-workspace",async(_r,reply)=>guard(reply,()=>service.workspace()));
++ app.put(prefix+"/flow-config/draft",async(r,reply)=>guard(reply,()=>service.saveDraft(parse(draft,r.body) as FlowSaveDraftInput)));
++ app.post(prefix+"/flow-config/activate",async(r,reply)=>guard(reply,()=>service.activate(parse(activate,r.body))));
++ app.post(prefix+"/flow-config/restore",async(r,reply)=>guard(reply,()=>service.restore(parse(restore,r.body))));
++ app.post(prefix+"/flow-preview",async(r,reply)=>guard(reply,()=>service.preview(parse(flowPreviewInputSchema,r.body) as FlowPreviewInput)));
++ app.post(prefix+"/flow-processing-preview",async(r,reply)=>guard(reply,()=>service.processingPreview(parse(processing,r.body) as FlowProcessingPreviewInput)));
++ app.post(prefix+"/flows",async(r,reply)=>guard(reply,async()=>reply.code(202).send(await service.start(parse(start,r.body) as FlowStartInput))));
++ app.get(prefix+"/flows/:flowId",async(r,reply)=>guard(reply,()=>service.get((r.params as {flowId:string}).flowId)));
++ app.get(prefix+"/flows/:flowId/steps/:stepId",async(r,reply)=>guard(reply,()=>{const {flowId,stepId}=r.params as {flowId:string;stepId:string};return service.step(flowId,stepId);}));
++}
+diff --git a/apps/learning-studio/src/modules/prompts/prompt-flow-service.ts b/apps/learning-studio/src/modules/prompts/prompt-flow-service.ts
+new file mode 100644
+index 00000000..4209870c
+--- /dev/null
++++ b/apps/learning-studio/src/modules/prompts/prompt-flow-service.ts
+@@ -0,0 +1,37 @@
++import { randomUUID } from "node:crypto";
++import { join } from "node:path";
++import type { AIGateway } from "../ai/ai-gateway.js";
++import type { FlowWorkspace,FlowPreviewInput,FlowPreview,FlowStartInput,FlowRun,FlowStepDetail,FlowSaveDraftInput,FlowActivateInput,FlowRestoreInput,FlowProcessingPreviewInput,FlowProcessingResult } from "../../shared/prompt-flow-contracts.js";
++import { contentHash } from "./prompt-bundle.js";
++import { PromptWorkbenchError } from "./prompt-store.js";
++import { FLOW_REGISTRY,FLOW_ALLOWED_STARTS,FLOW_SAFE_OPS,FLOW_WORKFLOW_VERSION } from "./prompt-flow-registry.js";
++import { FlowTransferConfig } from "./prompt-flow-transfer-config.js";
++import { processFlowTransfer } from "./prompt-flow-transfers.js";
++import { prepareFlow,previewTransfers } from "./prompt-flow-input.js";
++import { PromptFlowStore } from "./prompt-flow-store.js";
++import { initialFlowRun,FlowExecutor } from "./prompt-flow-executor.js";
++interface OpenOptions {root:string;gateway:AIGateway|null;model:string|null;}
++export class PromptFlowService {
++ private constructor(private readonly config:FlowTransferConfig,private readonly store:PromptFlowStore,private readonly gateway:AIGateway|null,private readonly model:string|null){}
++ static async open(options:OpenOptions):Promise<PromptFlowService>{const config=new FlowTransferConfig(join(options.root,"flow-config"));await config.workspace();const store=new PromptFlowStore(join(options.root,"flows"));await store.recover();return new PromptFlowService(config,store,options.gateway,options.model);}
++ async workspace():Promise<FlowWorkspace>{return structuredClone({registry:FLOW_REGISTRY,allowedStarts:FLOW_ALLOWED_STARTS,...await this.config.workspace(),safeOps:FLOW_SAFE_OPS,provider:{configured:this.gateway!==null,model:this.model},workflowVersion:FLOW_WORKFLOW_VERSION});}
++ async saveDraft(input:FlowSaveDraftInput):Promise<FlowWorkspace>{await this.config.saveDraft(structuredClone(input));return this.workspace();}
++ async activate(input:FlowActivateInput):Promise<FlowWorkspace>{await this.config.activate(structuredClone(input));return this.workspace();}
++ async restore(input:FlowRestoreInput):Promise<FlowWorkspace>{await this.config.restore(structuredClone(input));return this.workspace();}
++ async preview(input:FlowPreviewInput):Promise<FlowPreview>{const p=prepareFlow(input);return {flowKind:p.input.flowKind,startNodeId:p.input.startNodeId,promptHash:p.prompt.bundleHash,transferHash:p.transferHash,contextSource:p.input.contextSource,...structuredClone(FLOW_REGISTRY[p.input.flowKind]),maxAICalls:p.maxAICalls,minAICalls:p.minAICalls,versionCount:p.selections.version.total,slotCount:p.selections.slot.total,selections:p.selections,processedSeed:previewTransfers(p),warnings:p.warnings};}
++ async processingPreview(input:FlowProcessingPreviewInput):Promise<FlowProcessingResult>{
++ const copy=structuredClone(input);if(!["outline-input-transfer","version-select","plan-context-transfer","slot-select","activity-context-transfer"].includes(copy.templateStepId))throw new PromptWorkbenchError(400,"INVALID_FLOW_PROCESS","Only editable fixed transfer steps support processing preview");
++ if(copy.inputSource==="custom"&&!Object.hasOwn(copy,"input"))throw new PromptWorkbenchError(400,"INVALID_FLOW_PROCESS","input: required custom input");if(copy.inputSource==="example"&&Object.hasOwn(copy,"input"))throw new PromptWorkbenchError(400,"INVALID_FLOW_PROCESS","input: example cannot carry custom input");
++ const example={seed:{userBrief:"明确原创处理预览示例",references:[]},contract:{competencyGoal:"解释原创处理映射"},seedHistory:{previousSummaries:[],history:[]},outline:{versionBlueprints:[{id:"example-version"}]},plan:{slots:[{slotId:"example-slot"}]}};
++ return processFlowTransfer(copy.templateStepId,copy.transferBundle,copy.inputSource==="example"?example:copy.input);
++ }
++ async start(input:FlowStartInput):Promise<FlowRun>{const copied=structuredClone(input);
++ if(typeof copied.clientRequestId!=="string"||!copied.clientRequestId.trim()||copied.clientRequestId.length>255)throw new PromptWorkbenchError(400,"INVALID_FLOW_REQUEST_ID");
++ const {clientRequestId,...previewInput}=copied;const prepared=prepareFlow(previewInput),payloadHash=contentHash(copied),executionHash=contentHash(prepared),flowId="flow-"+randomUUID(),run=initialFlowRun(flowId,prepared,this.model,executionHash);
++ const outcome=await this.store.reserve(clientRequestId,{prepared,payloadHash,executionHash},run,this.gateway!==null);
++ if(outcome.created)queueMicrotask(()=>{void new FlowExecutor(this.store,this.gateway!,prepared,outcome.run).execute().catch(()=>{});});
++ return structuredClone(outcome.run);
++ }
++ get(flowId:string):Promise<FlowRun>{return this.store.read(flowId);}
++ step(flowId:string,stepId:string):Promise<FlowStepDetail>{return this.store.detail(flowId,stepId);}
++}
+diff --git a/apps/learning-studio/src/modules/prompts/prompt-flow-store.ts b/apps/learning-studio/src/modules/prompts/prompt-flow-store.ts
+new file mode 100644
+index 00000000..8af00ad5
+--- /dev/null
++++ b/apps/learning-studio/src/modules/prompts/prompt-flow-store.ts
+@@ -0,0 +1,61 @@
++import { readFile,readdir,mkdir,writeFile,unlink,link } from "node:fs/promises";
++import { join } from "node:path";
++import { randomUUID } from "node:crypto";
++import type { FlowRun,FlowStepDetail,FlowTransition } from "../../shared/prompt-flow-contracts.js";
++import { contentHash,createPromptSnapshot } from "./prompt-bundle.js";
++import { rawHash,requestHash,atomicPromptWrite,PromptWorkbenchError } from "./prompt-store.js";
++import { optionalFlowJson,publishImmutableFlowJson } from "./prompt-flow-transfer-config.js";
++import { validateFlowTransferBundle } from "./prompt-flow-transfers.js";
++import type { PreparedFlow } from "./prompt-flow-input.js";
++const flowPattern=/^flow-[a-f0-9-]{36}$/;
++export interface FlowSnapshot {payloadHash:string;prepared:PreparedFlow;executionHash:string;}
++function recovery(message:string):never{throw new PromptWorkbenchError(409,"RECOVERY_REQUIRED",message);}
++export class PromptFlowStore {
++ private tail:Promise<unknown>=Promise.resolve();
++ constructor(readonly root:string){}
++ async locked<T>(fn:()=>Promise<T>):Promise<T>{const result=this.tail.then(fn,fn);this.tail=result.then(()=>{},()=>{});return result;}
++ dir(flowId:string):string {if(!flowPattern.test(flowId))throw new PromptWorkbenchError(404,"FLOW_NOT_FOUND");return join(this.root,flowId);}
++ private stepFile(flowId:string,stepId:string):string {if(!new RegExp("^"+flowId+"-step-[0-9]{3}$").test(stepId))throw new PromptWorkbenchError(404,"FLOW_STEP_NOT_FOUND");return join(this.dir(flowId),"steps",stepId+".json");}
++ async reserve(key:string,snapshot:FlowSnapshot,run:FlowRun,provider:boolean):Promise<{run:FlowRun;created:boolean}>{return this.locked(async()=>{const reservationFile=join(this.root,"reservations",rawHash(key)+".json"),old=await optionalFlowJson<{flowId:string;payloadHash:string}>(reservationFile);
++ if(old){if(old.payloadHash!==snapshot.payloadHash)throw new PromptWorkbenchError(409,"FLOW_KEY_REUSED");return {run:await this.read(old.flowId),created:false};}
++ if(!provider)throw new PromptWorkbenchError(503,"AI_UNAVAILABLE","No AI provider configured");
++ await publishImmutableFlowJson(join(this.dir(run.flowId),"snapshot.json"),snapshot);await this.write(run);
++ await publishImmutableFlowJson(reservationFile,{flowId:run.flowId,payloadHash:snapshot.payloadHash});return {run,created:true};});}
++ async snapshot(id:string):Promise<FlowSnapshot>{const s=await optionalFlowJson<FlowSnapshot>(join(this.dir(id),"snapshot.json"));if(!s)recovery("Missing execution snapshot");
++ try{const p=s.prepared;if(s.executionHash!==contentHash(p)||p.prompt.bundleHash!==createPromptSnapshot(p.prompt.bundle).bundleHash||p.transferHash!==contentHash(validateFlowTransferBundle(p.input.transferBundle)))recovery("Execution snapshot hash mismatch");}catch(e){if(e instanceof PromptWorkbenchError&&e.code==="RECOVERY_REQUIRED")throw e;recovery("Invalid execution snapshot");}return s;}
++ async read(id:string):Promise<FlowRun>{const stored=await optionalFlowJson<FlowRun & {ledgerHash:string}>(join(this.dir(id),"run.json"));if(!stored)throw new PromptWorkbenchError(404,"FLOW_NOT_FOUND");const {ledgerHash,...run}=stored;if(contentHash(run)!==ledgerHash)recovery("Flow ledger checksum mismatch");const s=await this.snapshot(id);if(run.flowId!==id||run.executionHash!==s.executionHash||run.promptHash!==s.prepared.prompt.bundleHash||run.transferHash!==s.prepared.transferHash||!Array.isArray(run.steps)||!Array.isArray(run.transitions)||!Number.isInteger(run.revision))recovery("Flow ledger identity/hash mismatch");
++ const ids=new Set(run.steps.map(step=>step.stepId));if(ids.size!==run.steps.length||run.steps.some(step=>!new RegExp("^"+id+"-step-[0-9]{3}$").test(step.stepId)))recovery("Invalid flow step identity");
++ let calls=0;await Promise.all(run.steps.filter(step=>step.requestHash!==null||step.artifactAvailable).map(async step=>{
++ const detail=await this.readDetail(id,step.stepId);
++ if(step.requestHash!==null){if(step.callStarted){calls++;if(!detail.callStarted)recovery("Missing committed callStarted");}if(detail.requestHash!==step.requestHash)recovery("Request hash mismatch");}
++ if(step.artifactAvailable&&(detail.outputHash!==step.outputHash||detail.inputHash!==step.inputHash||detail.responseHash!==step.responseHash))recovery("Required artifact hash mismatch");
++ }));
++ if(calls!==run.actualAICalls)recovery("Durable callStarted count mismatch");return run;}
++ async write(run:FlowRun):Promise<void>{await atomicPromptWrite(join(this.dir(run.flowId),"run.json"),{...run,ledgerHash:contentHash(run)});}
++ async detail(flowId:string,stepId:string):Promise<FlowStepDetail>{const run=await this.read(flowId),record=run.steps.find(s=>s.stepId===stepId);if(!record)throw new PromptWorkbenchError(404,"FLOW_STEP_NOT_FOUND");if(record.status==="pending"||record.status==="seeded")throw new PromptWorkbenchError(404,"FLOW_STEP_NOT_READY","Step has no executed artifact");return this.readDetail(flowId,stepId);}
++ async readDetail(flowId:string,stepId:string):Promise<FlowStepDetail>{const stored=await optionalFlowJson<FlowStepDetail & {artifactHash:string}>(this.stepFile(flowId,stepId));if(!stored)recovery("Missing required step artifact");const {artifactHash,...d}=stored;if(contentHash(d)!==artifactHash)recovery("Flow step metadata checksum mismatch");
++ if(d.flowId!==flowId||d.stepId!==stepId||d.record.stepId!==stepId||contentHash(d.input)!==d.inputHash||(d.outputHash!==null&&contentHash(d.output)!==d.outputHash)||(d.requestHash!==null&&(!d.request||requestHash(d.request)!==d.requestHash)))recovery("Step artifact identity/hash mismatch");
++ if(d.callStarted!==null){const call=await optionalFlowJson<{flowId:string;stepId:string;request:any;requestHash:string;at:string}>(join(this.dir(flowId),"steps",stepId+".call-started.json"));if(!call||call.flowId!==flowId||call.stepId!==stepId||call.at!==d.callStarted||call.requestHash!==d.requestHash||requestHash(call.request)!==call.requestHash)recovery("Durable callStarted identity/hash mismatch");}
++ if(d.responseHash!==null){let raw:string;try{raw=await readFile(join(this.dir(flowId),"steps",stepId+".raw.txt"),"utf8");}catch{return recovery("Missing required provider raw");}if(rawHash(raw)!==d.responseHash||d.raw!==raw)recovery("Provider raw hash mismatch");}
++ return d;}
++ async writeDetail(detail:FlowStepDetail):Promise<void>{await atomicPromptWrite(this.stepFile(detail.flowId,detail.stepId),{...detail,artifactHash:contentHash(detail)});}
++ async callStarted(flowId:string,stepId:string,request:unknown,hash:string,at:string):Promise<void>{await publishImmutableFlowJson(join(this.dir(flowId),"steps",stepId+".call-started.json"),{flowId,stepId,request,requestHash:hash,at});}
++ async raw(flowId:string,stepId:string,raw:string):Promise<void>{const file=join(this.dir(flowId),"steps",stepId+".raw.txt"),temp=file+"."+randomUUID()+".tmp";await mkdir(join(file,".."),{recursive:true});try{await writeFile(temp,raw,{encoding:"utf8",flag:"wx"});try{await link(temp,file);}catch(e){if((e as NodeJS.ErrnoException).code!=="EEXIST")throw e;const existing=await readFile(file,"utf8");if(existing!==raw)recovery("Immutable raw collision");}}finally{await unlink(temp).catch(()=>{});}}
++ async event(flowId:string,event:FlowTransition):Promise<void>{await publishImmutableFlowJson(join(this.dir(flowId),"events",String(event.seq).padStart(6,"0")+".json"),event);}
++ async recover():Promise<void>{let entries:string[];try{entries=await readdir(join(this.root,"reservations"));}catch(e){if((e as NodeJS.ErrnoException).code==="ENOENT")return;throw e;}
++ for(const name of entries.filter(n=>/^[a-f0-9]{64}\.json$/.test(n))){const reservation=await optionalFlowJson<{flowId:string;payloadHash:string}>(join(this.root,"reservations",name));if(!reservation)recovery("Missing reservation");const run=await this.read(reservation.flowId);if(run.status==="queued"||run.status==="running"){
++ let calls=0;
++ for(const step of run.steps){
++ const call=await optionalFlowJson<{flowId:string;stepId:string;request:any;requestHash:string;at:string}>(join(this.dir(run.flowId),"steps",step.stepId+".call-started.json"));
++ if(!call)continue;
++ if(call.flowId!==run.flowId||call.stepId!==step.stepId||requestHash(call.request)!==call.requestHash)recovery("Interrupted callStarted hash mismatch");
++ const detail=await this.readDetail(run.flowId,step.stepId);
++ if(detail.requestHash!==null&&detail.requestHash!==call.requestHash)recovery("Interrupted request mismatch");
++ detail.request=call.request;detail.requestHash=call.requestHash;detail.callStarted=call.at;step.requestHash=call.requestHash;step.callStarted=call.at;calls++;
++ try{const raw=await readFile(join(this.dir(run.flowId),"steps",step.stepId+".raw.txt"),"utf8");detail.raw=raw;detail.responseHash=rawHash(raw);step.responseHash=detail.responseHash;}catch(e){if((e as NodeJS.ErrnoException).code!=="ENOENT")throw e;}
++ detail.record=structuredClone(step);await this.writeDetail(detail);
++ }
++ run.actualAICalls=calls;
++ run.status="interrupted";run.activeStepId=null;run.activeEdgeId=null;run.finishedAt=new Date().toISOString();run.durationMilliseconds=run.startedAt?Date.now()-Date.parse(run.startedAt):null;run.error={code:"FLOW_INTERRUPTED",stepId:null,message:"Execution interrupted; no automatic resume or provider retry"};run.revision++;await this.write(run);}}
++ }
++}
+diff --git a/apps/learning-studio/src/modules/prompts/prompt-flow-transfer-config.ts b/apps/learning-studio/src/modules/prompts/prompt-flow-transfer-config.ts
+new file mode 100644
+index 00000000..2b7f119c
+--- /dev/null
++++ b/apps/learning-studio/src/modules/prompts/prompt-flow-transfer-config.ts
+@@ -0,0 +1,28 @@
++import { readFile,readdir,mkdir,writeFile,link,unlink } from "node:fs/promises";
++import { join } from "node:path";
++import { randomUUID } from "node:crypto";
++import type { FlowTransferRevision,FlowTransferHistory,FlowSaveDraftInput,FlowActivateInput,FlowRestoreInput } from "../../shared/prompt-flow-contracts.js";
++import { contentHash } from "./prompt-bundle.js";
++import { DEFAULT_FLOW_TRANSFERS,validateFlowTransferBundle } from "./prompt-flow-transfers.js";
++import { atomicPromptWrite,PromptWorkbenchError } from "./prompt-store.js";
++const hash=/^[a-f0-9]{64}$/;
++type Pointer={schemaVersion:1;activeRevisionId:string|null;draftRevisionId:string|null};
++const recovery=(message:string):never=>{throw new PromptWorkbenchError(409,"RECOVERY_REQUIRED",message);};
++export async function optionalFlowJson<T>(file:string):Promise<T|null>{try{return JSON.parse(await readFile(file,"utf8")) as T;}catch(e){if((e as NodeJS.ErrnoException).code==="ENOENT")return null;return recovery("Unreadable flow state: "+(e as Error).message);}}
++export async function publishImmutableFlowJson(file:string,value:unknown):Promise<void>{const temp=file+"."+randomUUID()+".tmp";await mkdir(join(file,".."),{recursive:true});try{await writeFile(temp,JSON.stringify(value,null,2)+"\n",{encoding:"utf8",flag:"wx"});try{await link(temp,file);}catch(e){if((e as NodeJS.ErrnoException).code!=="EEXIST")throw e;const existing=await optionalFlowJson(file);if(contentHash(existing)!==contentHash(value))recovery("Immutable flow artifact collision");}}finally{await unlink(temp).catch(()=>{});}}
++export function transferRevision(bundle:unknown):FlowTransferRevision{const checked=validateFlowTransferBundle(bundle);const transferHash=contentHash(checked);return {revisionId:transferHash,transferHash,bundle:checked};}
++export class FlowTransferConfig {
++ private tail:Promise<unknown>=Promise.resolve();
++ constructor(readonly root:string){}
++ async locked<T>(action:()=>Promise<T>):Promise<T>{const next=this.tail.then(action,action);this.tail=next.then(()=>{},()=>{});return next;}
++ async pointer():Promise<Pointer>{const p=await optionalFlowJson<Pointer>(join(this.root,"pointer.json"));if(p===null)return {schemaVersion:1,activeRevisionId:null,draftRevisionId:null};if(p.schemaVersion!==1||Object.keys(p).sort().join()!=="activeRevisionId,draftRevisionId,schemaVersion"||[p.activeRevisionId,p.draftRevisionId].some(id=>id!==null&&(typeof id!=="string"||!hash.test(id))))recovery("Invalid flow configuration pointer");return p;}
++ async read(id:string):Promise<FlowTransferRevision>{const builtin=transferRevision(DEFAULT_FLOW_TRANSFERS);if(id==="builtin-flow-default"||id===builtin.revisionId)return builtin;if(!hash.test(id))throw new PromptWorkbenchError(404,"FLOW_REVISION_NOT_FOUND");const r=await optionalFlowJson<FlowTransferRevision & {createdAt:string}>(join(this.root,"revisions",id+".json"));if(!r)throw new PromptWorkbenchError(404,"FLOW_REVISION_NOT_FOUND");let checked:FlowTransferRevision;try{checked=transferRevision(r.bundle);}catch{return recovery("Invalid frozen transfer revision");}if(r.revisionId!==id||r.transferHash!==checked.transferHash||checked.revisionId!==id||typeof r.createdAt!=="string")recovery("Flow transfer revision hash mismatch");return checked;}
++ async workspace():Promise<{defaults:FlowTransferRevision;active:FlowTransferRevision;draft:FlowTransferRevision|null;history:FlowTransferHistory[]}>{const p=await this.pointer(),defaults=transferRevision(DEFAULT_FLOW_TRANSFERS),active=p.activeRevisionId?await this.read(p.activeRevisionId):defaults,draft=p.draftRevisionId?await this.read(p.draftRevisionId):null;
++ const history:FlowTransferHistory[]=[{revisionId:"builtin-flow-default",transferHash:defaults.transferHash,createdAt:null,builtin:true}];let names:string[]=[];try{names=await readdir(join(this.root,"revisions"));}catch(e){if((e as NodeJS.ErrnoException).code!=="ENOENT")throw e;}
++ for(const name of names.filter(n=>/^[a-f0-9]{64}\.json$/.test(n))){const r=await this.read(name.slice(0,-5)),stored=await optionalFlowJson<{createdAt:string}>(join(this.root,"revisions",name));history.push({revisionId:r.revisionId,transferHash:r.transferHash,createdAt:stored!.createdAt,builtin:false});}
++ return {defaults,active,draft,history};}
++ private async save(revision:FlowTransferRevision):Promise<void>{const file=join(this.root,"revisions",revision.revisionId+".json");const existing=await optionalFlowJson(file);if(existing){await this.read(revision.revisionId);return;}await publishImmutableFlowJson(file,{...revision,createdAt:new Date().toISOString()});}
++ async saveDraft(input:FlowSaveDraftInput):Promise<void>{const r=transferRevision(structuredClone(input.bundle));await this.locked(async()=>{const p=await this.pointer();if(p.draftRevisionId!==input.expectedDraftRevisionId)throw new PromptWorkbenchError(409,"FLOW_DRAFT_CONFLICT");await this.save(r);await atomicPromptWrite(join(this.root,"pointer.json"),{...p,draftRevisionId:r.revisionId});});}
++ async activate(input:FlowActivateInput):Promise<void>{await this.locked(async()=>{const p=await this.pointer(),active=p.activeRevisionId??transferRevision(DEFAULT_FLOW_TRANSFERS).revisionId;if(!p.draftRevisionId||p.draftRevisionId!==input.expectedDraftRevisionId||active!==input.expectedActiveRevisionId)throw new PromptWorkbenchError(409,"FLOW_ACTIVATION_CONFLICT");await this.read(p.draftRevisionId);await atomicPromptWrite(join(this.root,"pointer.json"),{...p,activeRevisionId:p.draftRevisionId});});}
++ async restore(input:FlowRestoreInput):Promise<void>{await this.locked(async()=>{const p=await this.pointer();if(p.draftRevisionId!==input.expectedDraftRevisionId)throw new PromptWorkbenchError(409,"FLOW_DRAFT_CONFLICT");const r=await this.read(input.revisionId);await this.save(r);await atomicPromptWrite(join(this.root,"pointer.json"),{...p,draftRevisionId:r.revisionId});});}
++}
+diff --git a/apps/learning-studio/src/modules/prompts/prompt-flow-transfers.ts b/apps/learning-studio/src/modules/prompts/prompt-flow-transfers.ts
+new file mode 100644
+index 00000000..9cb253f2
+--- /dev/null
++++ b/apps/learning-studio/src/modules/prompts/prompt-flow-transfers.ts
+@@ -0,0 +1,50 @@
++import { z } from "zod";
++import defaults from "./defaults/flow-transfers.json" with {type:"json"};
++import { contentHash } from "./prompt-bundle.js";
++import { PromptWorkbenchError } from "./prompt-store.js";
++import { userReferencesSchema } from "../syllabus/syllabus-schema.js";
++import { contentSourceSchema } from "../../shared/adaptive-contracts.js";
++import { FLOW_SAFE_OPS } from "./prompt-flow-registry.js";
++import type { FlowTransferBundle,TransferTemplateId,FlowSelector,FlowProcessingResult } from "../../shared/prompt-flow-contracts.js";
++export const DEFAULT_FLOW_TRANSFERS=defaults as FlowTransferBundle;
++export const flowSelectorSchema=z.discriminatedUnion("kind",[z.object({kind:z.literal("index"),value:z.number().int().min(0)}).strict(),z.object({kind:z.literal("id"),value:z.string().min(1).max(128)}).strict()]);
++export const flowSeedHistorySchema=z.object({previousSummaries:z.array(z.string()),history:z.array(z.object({source:contentSourceSchema,summary:z.string(),coveredGoals:z.array(z.string().min(1))}).strict())}).strict();
++const operationSchema=z.union([z.object({op:z.literal("map-field"),target:z.string(),source:z.string(),pointer:z.string()}).strict(),z.object({op:z.enum(["select-version","select-slot"]),selector:flowSelectorSchema}).strict()]);
++const configSchema=z.object({schemaVersion:z.literal(1),steps:z.record(z.string(),z.object({label:z.string().trim().min(1).max(200),safeOps:z.array(operationSchema)}).strict())}).strict();
++export function validateFlowTransferBundle(value:unknown):FlowTransferBundle {
++ const parsed=configSchema.safeParse(value);if(!parsed.success)throw new PromptWorkbenchError(400,"INVALID_FLOW_TRANSFERS",parsed.error.issues.map(i=>i.path.join(".")+": "+i.message).join("; "));
++ const bundle=parsed.data;const keys=Object.keys(DEFAULT_FLOW_TRANSFERS.steps);
++ if(Object.keys(bundle.steps).sort().join()!==keys.sort().join())throw new PromptWorkbenchError(400,"INVALID_FLOW_TRANSFERS","steps: fixed transfer key set required");
++ for(const id of keys){const rules=FLOW_SAFE_OPS.filter(r=>r.templateStepId===id),ops=bundle.steps[id]!.safeOps;
++  if(ops.length!==rules.length)throw new PromptWorkbenchError(400,"INVALID_FLOW_TRANSFERS","steps."+id+".safeOps: fixed operation count required");
++  ops.forEach((op,index)=>{const rule=rules[index]!,path="steps."+id+".safeOps."+index;
++   if(op.op!==rule.op)throw new PromptWorkbenchError(400,"INVALID_FLOW_TRANSFERS",path+".op: protected operation/order");
++   if(op.op==="map-field"&&(op.target!==rule.target||!rule.sources.some(s=>s.source===op.source&&s.pointer===op.pointer)))throw new PromptWorkbenchError(400,"INVALID_FLOW_TRANSFERS",path+": unknown target/source/pointer");
++  });
++ }return structuredClone(bundle) as FlowTransferBundle;
++}
++export function selectFlowItem<T extends {id?:string;slotId?:string}>(items:T[],selector:FlowSelector):{item:T;index:number} {
++ const index=selector.kind==="index"?selector.value:items.findIndex(i=>(i.id??i.slotId)===selector.value);
++ if(index<0||index>=items.length)throw new PromptWorkbenchError(400,"FLOW_SELECTION_OUT_OF_RANGE","selector: selection is outside actual output");
++ return {item:items[index]!,index};
++}
++export function processFlowTransfer(id:TransferTemplateId,bundle:FlowTransferBundle,input:unknown,deferred=false):FlowProcessingResult {
++ const checked=validateFlowTransferBundle(bundle);const data=(input??{}) as Record<string,any>,output:Record<string,unknown>={},changes:FlowProcessingResult["changes"]=[],requiredSources:string[]=[];
++ for(const op of checked.steps[id].safeOps){
++  if(op.op==="map-field"){
++   const rule=FLOW_SAFE_OPS.find(r=>r.templateStepId===id&&r.target===op.target)!,sourceRule=rule.sources.find(s=>s.source===op.source&&s.pointer===op.pointer)!;
++   const source=op.source==="flow.seed"?data.seed:op.source==="flow.contract"?data.contract:op.source==="flow.seedHistory"?data.seedHistory:[];
++   const value=op.pointer===""?source:source?.[op.pointer.slice(1)];
++   if(value===undefined){if(deferred){requiredSources.push(op.source+op.pointer);continue;}throw new PromptWorkbenchError(400,"FLOW_TRANSFER_SOURCE_MISSING",id+": "+op.source+op.pointer);}
++   const schema=sourceRule.type==="string"?z.string().min(1):sourceRule.type==="references"?userReferencesSchema:sourceRule.type==="summaries"?flowSeedHistorySchema.shape.previousSummaries:flowSeedHistorySchema.shape.history;
++   const parsed=schema.safeParse(value);if(!parsed.success)throw new PromptWorkbenchError(400,"FLOW_TRANSFER_TYPE_FAILED",id+"."+op.target+": "+parsed.error.message);
++   const explicitEmpty=op.source==="flow.seedHistory"&&data.seedHistorySource==="empty";
++   const actualSource=explicitEmpty?(op.target==="previousSummaries"?"empty-summaries":"empty-history"):op.source;
++   output[op.target]=structuredClone(value);changes.push({target:op.target,source:actualSource,pointer:explicitEmpty?"":op.pointer,value:structuredClone(value),valueHash:contentHash(value)});
++  }else {const items=op.op==="select-version"?data.outline?.versionBlueprints:data.plan?.slots;
++   if(!items){if(deferred){requiredSources.push(op.op==="select-version"?"flow.outline.versionBlueprints":"flow.plan.slots");continue;}throw new PromptWorkbenchError(400,"FLOW_TRANSFER_SOURCE_MISSING",id);}
++   const selected=selectFlowItem(items,op.selector);output.selected=selected.item;output.index=selected.index;output.total=items.length;
++   changes.push({target:"selected",source:op.op==="select-version"?"flow.outline":"flow.plan",pointer:"/"+selected.index,value:selected.item,valueHash:contentHash(selected.item)});
++  }
++ }return {templateStepId:id,status:requiredSources.length?"deferred":"computed",input:structuredClone(input),output:requiredSources.length?null:output,inputHash:contentHash(input),outputHash:requiredSources.length?null:contentHash(output),changes,requiredSources,warnings:[]};
++}
+diff --git a/apps/learning-studio/src/modules/syllabus/ai-contract-generator.ts b/apps/learning-studio/src/modules/syllabus/ai-contract-generator.ts
+index d27e47d3..99d63895 100644
+--- a/apps/learning-studio/src/modules/syllabus/ai-contract-generator.ts
++++ b/apps/learning-studio/src/modules/syllabus/ai-contract-generator.ts
+@@ -4,44 +4,21 @@ import { randomUUID } from "node:crypto";
+ import { AIGatewayError, type AIGateway } from "../ai/ai-gateway.js";
+ import { extractJson } from "../ai/extract-json.js";
+ import { domainModeUnresolved } from "./course-intent.js";
+ import type { ContractGenerateInput, ContractGenerator } from "./contract-generator.js";
+ import { formatGroundingForPrompt } from "./grounding.js";
+ import { contractGeneratorEnvelopeSchema } from "./syllabus-schema.js";
+ import type { ContractDraftRecord } from "../../shared/syllabus-contracts.js";
+ 
+ export const SYSTEM_PROMPT = promptText(createPromptSnapshot(DEVELOPMENT_PROMPTS), "course-contract.system.guidance");
+ 
+-/**
+- * AI Contract 推导适配器（Task 2 / spec §7.1）：单次 Chat Completions 输出完整
+- * 信封；JSON/Schema 失败映射 AIGatewayError(INVALID_RESPONSE)，provider 失败
+- * 原样上抛（服务层映射 AI_UNAVAILABLE）。intent 与 contract 的 mode 差异在
+- * 适配器内折叠为 informational unresolved（spec §13.4），不失败、不分支。
+- */
+-export class AiContractGenerator implements ContractGenerator {
+-  constructor(private readonly gateway: AIGateway, private readonly promptSource: PromptSource = staticPromptSource()) {}
+-  freezePrompts(snapshot = this.promptSource.capture()): AiContractGenerator { return new AiContractGenerator(this.gateway, freezePromptSource(this.promptSource,snapshot,randomUUID())); }
+-
+-  retryFeedback(message:string):string { return promptText(this.promptSource.capture(),"shared.contract-retry.guidance",{message}); }
+-  async generate(input: ContractGenerateInput): Promise<ContractDraftRecord> {
+-    const snapshot = this.promptSource.capture();
+-    input = structuredClone(input);
+-    const request = compilePromptRequest("course-contract", structuredClone(input), snapshot);
+-    const operationId = randomUUID();
+-    await this.promptSource.recordUse(snapshot, "course-contract", request, operationId);
+-    const raw = await this.gateway.complete(request);
+-    let parsed: unknown;
+-    try {
+-      parsed = extractJson(raw);
+-    } catch {
+-      throw new AIGatewayError("INVALID_RESPONSE", "AI Contract Draft 输出不是合法 JSON");
+-    }
++export function materializeContractDraft(parsed:unknown,input:ContractGenerateInput):ContractDraftRecord {
+     const envelope = contractGeneratorEnvelopeSchema.safeParse(parsed);
+     if (!envelope.success) {
+       const issue = envelope.error.issues[0];
+       throw new AIGatewayError(
+         "INVALID_RESPONSE",
+         `AI Contract Draft 输出未通过 Schema 校验：${issue?.path.join(".")} ${issue?.message ?? ""}`
+       );
+     }
+ 
+     const { intent, contract, assumptions, evidence, unresolved } = envelope.data;
+@@ -52,12 +29,39 @@ export class AiContractGenerator implements ContractGenerator {
+     return {
+       courseId: input.courseId,
+       seed: input.seed,
+       draftRevision: input.draftRevision,
+       contract,
+       assumptions,
+       evidence,
+       unresolved: mergedUnresolved,
+       updatedAt: new Date().toISOString()
+     };
++}
++
++/**
++ * AI Contract 推导适配器（Task 2 / spec §7.1）：单次 Chat Completions 输出完整
++ * 信封；JSON/Schema 失败映射 AIGatewayError(INVALID_RESPONSE)，provider 失败
++ * 原样上抛（服务层映射 AI_UNAVAILABLE）。intent 与 contract 的 mode 差异在
++ * 适配器内折叠为 informational unresolved（spec §13.4），不失败、不分支。
++ */
++export class AiContractGenerator implements ContractGenerator {
++  constructor(private readonly gateway: AIGateway, private readonly promptSource: PromptSource = staticPromptSource()) {}
++  freezePrompts(snapshot = this.promptSource.capture()): AiContractGenerator { return new AiContractGenerator(this.gateway, freezePromptSource(this.promptSource,snapshot,randomUUID())); }
++
++  retryFeedback(message:string):string { return promptText(this.promptSource.capture(),"shared.contract-retry.guidance",{message}); }
++  async generate(input: ContractGenerateInput): Promise<ContractDraftRecord> {
++    const snapshot = this.promptSource.capture();
++    input = structuredClone(input);
++    const request = compilePromptRequest("course-contract", structuredClone(input), snapshot);
++    const operationId = randomUUID();
++    await this.promptSource.recordUse(snapshot, "course-contract", request, operationId);
++    const raw = await this.gateway.complete(request);
++    let parsed: unknown;
++    try {
++      parsed = extractJson(raw);
++    } catch {
++      throw new AIGatewayError("INVALID_RESPONSE", "AI Contract Draft 输出不是合法 JSON");
++    }
++    return materializeContractDraft(parsed,input);
+   }
+ }
+diff --git a/apps/learning-studio/src/modules/syllabus/ai-learning-design-generator.ts b/apps/learning-studio/src/modules/syllabus/ai-learning-design-generator.ts
+index cafe175e..38fba66f 100644
+--- a/apps/learning-studio/src/modules/syllabus/ai-learning-design-generator.ts
++++ b/apps/learning-studio/src/modules/syllabus/ai-learning-design-generator.ts
+@@ -3,51 +3,55 @@ import { createPromptSnapshot, DEVELOPMENT_PROMPTS, promptText, staticPromptSour
+ import { randomUUID } from "node:crypto";
+ import { z } from "zod";
+ import type { LearningDesignContract } from "../../shared/syllabus-contracts.js";
+ import { AIGatewayError, type AIGateway } from "../ai/ai-gateway.js";
+ import { extractJson } from "../ai/extract-json.js";
+ import { formatGroundingForPrompt } from "./grounding.js";
+ import type { LearningDesignGenerateInput, LearningDesignGenerator } from "./learning-design-generator.js";
+ import { learningDesignContractSchema } from "./teaching-norms.js";
+ export const SYSTEM_PROMPT = promptText(createPromptSnapshot(DEVELOPMENT_PROMPTS), "learning-design.system.guidance");
+ 
++export function materializeLearningDesign(parsed:unknown,input:LearningDesignGenerateInput,snapshot:PromptSnapshot):LearningDesignContract {
++ const grounding=formatGroundingForPrompt(input.references,snapshot);
++    // 顶层必须是 Contract 本体（不包裹 contract/data 等外层字段）
++    if (typeof parsed === "object" && parsed !== null && "contract" in parsed) {
++      throw new AIGatewayError("INVALID_RESPONSE", "AI Contract 输出不得包裹在 contract 等外层字段中");
++    }
++    const contract = learningDesignContractSchema.safeParse(parsed);
++    if (!contract.success) {
++      const issue = contract.error.issues[0];
++      throw new AIGatewayError(
++        "INVALID_RESPONSE",
++        `AI Contract 输出未通过 Schema 校验：${issue?.path.join(".")} ${issue?.message ?? ""}`
++      );
++    }
++    // 来源标签回填：把本次实际使用的资料标签写入 grounding（微调时保持同一 grounding 上下文）
++    return {
++      ...contract.data,
++      grounding: { ...contract.data.grounding, userSources: grounding.sourceLabels }
++    };
++}
++
+ /**
+  * 第一阶段 AI 适配器（spec §6.1）：单次 Chat Completions 推导 Contract；输出过
+  * Contract Schema——JSON/Schema 失败映射 AIGatewayError(INVALID_RESPONSE)，provider
+  * 失败原样上抛（服务层映射 AI_UNAVAILABLE）。参考资料只经 grounding 边界进入 prompt。
+  */
+ export class AiLearningDesignGenerator implements LearningDesignGenerator {
+   constructor(private readonly gateway: AIGateway, private readonly promptSource: PromptSource = staticPromptSource()) {}
+   freezePrompts(snapshot = this.promptSource.capture(), operationId?:string): AiLearningDesignGenerator { return new AiLearningDesignGenerator(this.gateway, freezePromptSource(this.promptSource,snapshot,operationId)); }
+ 
+   async generate(input: LearningDesignGenerateInput): Promise<LearningDesignContract> {
+     const snapshot = this.promptSource.capture();
+     const request = compilePromptRequest("learning-design", structuredClone(input), snapshot);
+     const operationId = randomUUID();
+-    const grounding = formatGroundingForPrompt(input.references,snapshot);
+     await this.promptSource.recordUse(snapshot, "learning-design", request, operationId);
+     const raw = await this.gateway.complete(request);
+     let parsed: unknown;
+     try {
+       parsed = extractJson(raw);
+     } catch {
+       throw new AIGatewayError("INVALID_RESPONSE", "AI Contract 输出不是合法 JSON");
+     }
+-    // 顶层必须是 Contract 本体（不包裹 contract/data 等外层字段）
+-    if (typeof parsed === "object" && parsed !== null && "contract" in parsed) {
+-      throw new AIGatewayError("INVALID_RESPONSE", "AI Contract 输出不得包裹在 contract 等外层字段中");
+-    }
+-    const contract = learningDesignContractSchema.safeParse(parsed);
+-    if (!contract.success) {
+-      const issue = contract.error.issues[0];
+-      throw new AIGatewayError(
+-        "INVALID_RESPONSE",
+-        `AI Contract 输出未通过 Schema 校验：${issue?.path.join(".")} ${issue?.message ?? ""}`
+-      );
+-    }
+-    // 来源标签回填：把本次实际使用的资料标签写入 grounding（微调时保持同一 grounding 上下文）
+-    return {
+-      ...contract.data,
+-      grounding: { ...contract.data.grounding, userSources: grounding.sourceLabels }
+-    };
++    return materializeLearningDesign(parsed,input,snapshot);
+   }
+ }
+diff --git a/apps/learning-studio/src/modules/syllabus/ai-outline-generator.ts b/apps/learning-studio/src/modules/syllabus/ai-outline-generator.ts
+index b916e905..4dc2a626 100644
+--- a/apps/learning-studio/src/modules/syllabus/ai-outline-generator.ts
++++ b/apps/learning-studio/src/modules/syllabus/ai-outline-generator.ts
+@@ -16,20 +16,36 @@ export const SYSTEM_PROMPT = promptText(createPromptSnapshot(DEVELOPMENT_PROMPTS
+ 
+ function topLevelShape(value: unknown): string {
+   if (Array.isArray(value)) return "数组";
+   if (value !== null && typeof value === "object") {
+     const keys = Object.keys(value).slice(0, 12);
+     return keys.length > 0 ? keys.join(", ") : "空对象";
+   }
+   return typeof value;
+ }
+ 
++export function checkOutlineDraft(parsed:unknown,approvedContract?:OutlineGenerateInput['approvedContract']):OutlineDraft {
++    const draft = outlineDraftSchema.safeParse(parsed);
++    if (!draft.success) {
++      const issue = draft.error.issues[0];
++      throw new AIGatewayError(
++        "INVALID_RESPONSE",
++        `AI 大纲输出未通过 Schema 校验：${issue?.path.join(".")} ${issue?.message ?? ""}（返回字段：${topLevelShape(parsed)}）`
++      );
++    }
++    // 绑定纪律的确定性闭环：大纲必须原样内嵌已批准 Contract（差异 = 模型漂移，拒绝）
++    if (approvedContract !== undefined && !isDeepStrictEqual(draft.data.teachingNorms.learningDesign, approvedContract)) {
++      throw new AIGatewayError("INVALID_RESPONSE", "大纲未原样内嵌已批准的 LearningDesignContract（教学规则不得被替换）");
++    }
++    return draft.data;
++}
++
+ /**
+  * 真实 provider 适配（spec §6.1 两阶段，2026-09-14）：第一阶段经同一 AIGateway 推导
+  * LearningDesignContract（失败即整体失败，零大纲阶段调用）；第二阶段以完整
+  * brief + 契约 + 有界参考资料 + 现行大纲生成整份大纲，输出过 outlineDraftSchema。
+  */
+ export class AiOutlineGenerator implements OutlineGenerator {
+   private readonly learningDesign: LearningDesignGenerator;
+ 
+   constructor(
+     private readonly gateway: AIGateway,
+@@ -62,25 +78,13 @@ export class AiOutlineGenerator implements OutlineGenerator {
+     const request = compilePromptRequest("course-outline", {...input,contract}, snapshot);
+     await this.promptSource.recordUse(snapshot,"course-outline",request,operationId);
+     const content = await this.gateway.complete(request);
+ 
+     let parsed: unknown;
+     try {
+       parsed = extractJson(content);
+     } catch {
+       throw new AIGatewayError("INVALID_RESPONSE", "AI 大纲输出不是合法 JSON");
+     }
+-    const draft = outlineDraftSchema.safeParse(parsed);
+-    if (!draft.success) {
+-      const issue = draft.error.issues[0];
+-      throw new AIGatewayError(
+-        "INVALID_RESPONSE",
+-        `AI 大纲输出未通过 Schema 校验：${issue?.path.join(".")} ${issue?.message ?? ""}（返回字段：${topLevelShape(parsed)}）`
+-      );
+-    }
+-    // 绑定纪律的确定性闭环：大纲必须原样内嵌已批准 Contract（差异 = 模型漂移，拒绝）
+-    if (input.approvedContract !== undefined && !isDeepStrictEqual(draft.data.teachingNorms.learningDesign, input.approvedContract)) {
+-      throw new AIGatewayError("INVALID_RESPONSE", "大纲未原样内嵌已批准的 LearningDesignContract（教学规则不得被替换）");
+-    }
+-    return draft.data;
++    return checkOutlineDraft(parsed,input.approvedContract);
+   }
+ }
+diff --git a/apps/learning-studio/src/server/app.ts b/apps/learning-studio/src/server/app.ts
+index e17b9e71..63a5b44a 100644
+--- a/apps/learning-studio/src/server/app.ts
++++ b/apps/learning-studio/src/server/app.ts
+@@ -1,11 +1,13 @@
+ import { PromptWorkbenchService } from "../modules/prompts/prompt-workbench-service.js";
++import { PromptFlowService } from "../modules/prompts/prompt-flow-service.js";
++import { registerPromptFlowRoutes } from "../modules/prompts/prompt-flow-routes.js";
+ import { registerPromptRoutes } from "../modules/prompts/prompt-routes.js";
+ import { HttpAIGateway, aiGatewayConfigFromEnv, type AIGateway } from "../modules/ai/ai-gateway.js";
+ import { recoverAdaptiveRuntime } from "../modules/adaptive/adaptive-recovery.js";
+ import { ReviewSourceResolver } from "../modules/review/source-resolver.js";
+ import { AdaptiveLearningService } from "../modules/adaptive/adaptive-learning-service.js";
+ import { AdaptiveStore } from "../modules/adaptive/adaptive-store.js";
+ import { AdaptiveGenerationService } from "../modules/adaptive/adaptive-generation-service.js";
+ import { createAdaptiveGeneratorFromEnv } from "../modules/adaptive/ai-adaptive-generator.js";
+ import type { AdaptiveGenerationStrategy } from "../modules/adaptive/adaptive-generator.js";
+ import { existsSync, readFileSync } from "node:fs";
+@@ -73,20 +75,22 @@ export async function buildServer(options: BuildServerOptions): Promise<FastifyI
+ 
+   const registry = options.runtimeRoot ? new CourseRegistry(options.catalog, options.runtimeRoot) : undefined;
+   await registerCatalogRoutes(app, { catalog: options.catalog, registry });
+   await registerLegacyRoutes(app, { catalog: options.catalog });
+ 
+   if (options.runtimeRoot) {
+     const trialConfig = aiGatewayConfigFromEnv(process.env);
+     const trialGateway = options.promptTrialGateway !== undefined ? options.promptTrialGateway : trialConfig === null ? null : new HttpAIGateway(trialConfig);
+     const prompts = await PromptWorkbenchService.open({ root: join(options.runtimeRoot,"prompt-config"), trialsRoot: join(options.runtimeRoot,"prompt-workbench","trials"), gateway: trialGateway, model: trialGateway === null ? null : options.promptTrialModel ?? trialConfig?.model ?? null });
+     await registerPromptRoutes(app,prompts);
++    const flows = await PromptFlowService.open({ root: join(options.runtimeRoot,"prompt-workbench"), gateway: trialGateway, model: trialGateway === null ? null : options.promptTrialModel ?? trialConfig?.model ?? null });
++    await registerPromptFlowRoutes(app,flows);
+     const published = new PublishedStore(join(options.runtimeRoot, "published"));
+     // S-A：AuthoringService 与 SyllabusService 共享同一 EventLog / CourseLock（架构决定 #5），
+     // 使未来 S-B 的版本生成与大纲激活在同一把锁上串行化。启动依次跑各自 recovery（各对账自己的 action）。
+     const events = new EventLog(join(options.runtimeRoot, "authoring", "events.jsonl"));
+     const lock = new CourseLock();
+     const authoring = new AuthoringService({
+       catalog: options.catalog,
+       drafts: new DraftStore(join(options.runtimeRoot, "drafts")),
+       published,
+       events,
+diff --git a/apps/learning-studio/src/shared/prompt-flow-contracts.ts b/apps/learning-studio/src/shared/prompt-flow-contracts.ts
+new file mode 100644
+index 00000000..ff3f53d3
+--- /dev/null
++++ b/apps/learning-studio/src/shared/prompt-flow-contracts.ts
+@@ -0,0 +1,33 @@
++import type { PromptBundle, PromptNodeId } from "./prompt-contracts.js";
++import type { ContentSource } from "./adaptive-contracts.js";
++export type FlowKind="adaptive-activity"|"compat-version";
++export type FlowStatus="queued"|"running"|"succeeded"|"failed"|"interrupted";
++export type StepStatus="pending"|"running"|"succeeded"|"failed"|"skipped"|"seeded";
++export type FlowSelector={kind:"index";value:number}|{kind:"id";value:string};
++export type TransferTemplateId="outline-input-transfer"|"version-select"|"plan-context-transfer"|"slot-select"|"activity-context-transfer";
++export type FlowMapTarget="userBrief"|"references"|"previousSummaries"|"history";
++export type FlowMapSource="flow.seed"|"flow.contract"|"flow.seedHistory"|"empty-reference-set"|"empty-summaries"|"empty-history";
++export type SafeOp={op:"map-field";target:FlowMapTarget;source:FlowMapSource;pointer:string}|{op:"select-version"|"select-slot";selector:FlowSelector};
++export interface FlowTransferBundle {schemaVersion:1;steps:Record<TransferTemplateId,{label:string;safeOps:SafeOp[]}>;}
++export interface FlowTransferRevision {revisionId:string;transferHash:string;bundle:FlowTransferBundle;}
++export interface FlowTransferHistory {revisionId:string;transferHash:string;createdAt:string|null;builtin:boolean;}
++export interface FlowSeedHistory {previousSummaries:string[];history:Array<{source:ContentSource;summary:string;coveredGoals:string[]}>;}
++export interface FlowStartInput {clientRequestId:string;flowKind:FlowKind;startNodeId:PromptNodeId;promptBundle:PromptBundle;transferBundle:FlowTransferBundle;contextSource:"example"|"custom";startContext?:unknown;seedHistory?:FlowSeedHistory;continuationMode:"first-slot-only"|"independent-seed";}
++export type FlowPreviewInput=Omit<FlowStartInput,"clientRequestId">;
++export interface FlowStepTemplate {templateStepId:string;kind:"ai"|"process"|"condition"|"gate";nodeId:PromptNodeId|null;operationId:string|null;label:string;readonly:boolean;inputDescription:string;outputDescription:string;}
++export interface FlowEdgeTemplate {edgeId:string;fromTemplateStepId:string;toTemplateStepId:string;}
++export interface FlowSelected {requested:FlowSelector;id:string|null;index:number|null;total:number|null;source:"generated"|"example-seed"|"custom-seed";}
++export interface FlowSelections {version:FlowSelected;slot:FlowSelected;continuationMode:FlowStartInput["continuationMode"];}
++export interface FlowProcessingResult {templateStepId:TransferTemplateId;status:"computed"|"deferred";input:unknown;output:unknown;inputHash:string;outputHash:string|null;changes:Array<{target:string;source:string;pointer:string;value:unknown;valueHash:string}>;requiredSources:string[];warnings:string[];}
++export interface FlowPreview {flowKind:FlowKind;startNodeId:PromptNodeId;promptHash:string;transferHash:string;contextSource:"example"|"custom";steps:FlowStepTemplate[];edges:FlowEdgeTemplate[];maxAICalls:number;minAICalls:number;versionCount:number|null;slotCount:number|null;selections:FlowSelections;processedSeed:unknown;warnings:string[];}
++export interface FlowStepRecord {stepId:string;templateStepId:string;kind:FlowStepTemplate["kind"];nodeId:PromptNodeId|null;operationId:string|null;status:StepStatus;reason:string|null;startedAt:string|null;finishedAt:string|null;durationMilliseconds:number|null;callStarted:string|null;inputHash:string|null;outputHash:string|null;requestHash:string|null;responseHash:string|null;artifactAvailable:boolean;issues:string[];}
++export interface FlowTransition {eventId:string;seq:number;edgeId:string;fromStepId:string;toStepId:string;status:"entered"|"completed"|"skipped";at:string;reason:string|null;}
++export interface FlowValidation {scope:"single-activity"|"one-version";structural:"passed"|"failed"|"not-run";deterministic:"passed"|"failed"|"not-run";semantic:"not-run";issues:string[];gateVersion:string|null;checkedAt:string|null;}
++export interface FlowRun {flowId:string;flowKind:FlowKind;startNodeId:PromptNodeId;status:FlowStatus;promptHash:string;transferHash:string;executionHash:string;model:string|null;activeStepId:string|null;activeEdgeId:string|null;revision:number;maxAICalls:number;actualAICalls:number;steps:FlowStepRecord[];transitions:FlowTransition[];contextSource:"example"|"custom";selections:FlowSelections;startedAt:string|null;finishedAt:string|null;durationMilliseconds:number|null;validation:FlowValidation;error:{code:string;stepId:string|null;message:string}|null;}
++export interface FlowStepDetail {flowId:string;stepId:string;record:FlowStepRecord;input:unknown;output:unknown;request:{system:string;user:string;providerThinking?:boolean}|null;raw:string|null;callStarted:string|null;inputHash:string;outputHash:string|null;requestHash:string|null;responseHash:string|null;normalization:unknown[];gate:unknown|null;}
++export interface FlowAllowlist {templateStepId:TransferTemplateId;target:FlowMapTarget|null;op:SafeOp["op"];sources:Array<{source:FlowMapSource;pointer:string;type:"string"|"references"|"summaries"|"history"}>;}
++export interface FlowWorkspace {registry:Record<FlowKind,{steps:FlowStepTemplate[];edges:FlowEdgeTemplate[]}>;allowedStarts:Record<FlowKind,PromptNodeId[]>;defaults:FlowTransferRevision;active:FlowTransferRevision;draft:FlowTransferRevision|null;history:FlowTransferHistory[];safeOps:FlowAllowlist[];provider:{configured:boolean;model:string|null};workflowVersion:string;}
++export interface FlowSaveDraftInput {expectedDraftRevisionId:string|null;bundle:FlowTransferBundle;}
++export interface FlowActivateInput {expectedDraftRevisionId:string;expectedActiveRevisionId:string;}
++export interface FlowRestoreInput {expectedDraftRevisionId:string|null;revisionId:string;}
++export interface FlowProcessingPreviewInput {transferBundle:FlowTransferBundle;templateStepId:TransferTemplateId;inputSource:"example"|"custom";input?:unknown;}
+diff --git a/apps/learning-studio/tests/prompts/fixtures/prompt-flow-fixtures.ts b/apps/learning-studio/tests/prompts/fixtures/prompt-flow-fixtures.ts
+new file mode 100644
+index 00000000..5b1953b7
+--- /dev/null
++++ b/apps/learning-studio/tests/prompts/fixtures/prompt-flow-fixtures.ts
+@@ -0,0 +1,38 @@
++import { examplePromptContext } from "../../../src/modules/prompts/prompt-examples.js";
++import { createPromptSnapshot, DEVELOPMENT_PROMPTS, ACCEPTED_PROMPTS } from "../../../src/modules/prompts/prompt-bundle.js";
++import { compilePromptRequest } from "../../../src/modules/prompts/prompt-compiler.js";
++import { DEFAULT_FLOW_TRANSFERS } from "../../../src/modules/prompts/prompt-flow-transfers.js";
++import type { AIGatewayRequest } from "../../../src/modules/ai/ai-gateway.js";
++import { PROMPT_NODE_IDS } from "../../../src/shared/prompt-contracts.js";
++export const fixtureDesign:any=structuredClone((examplePromptContext("activity-plan") as any).learningDesign);
++fixtureDesign.competencyGoal+=" contract-marker";
++export function firstJson(text:string):any {
++ for(let start=0;start<text.length;start++){if(text[start]!=="{")continue;let depth=0,quoted=false,escaped=false;
++  for(let i=start;i<text.length;i++){const ch=text[i];if(quoted){if(escaped)escaped=false;else if(ch==="\\")escaped=true;else if(ch==='"')quoted=false;}else if(ch==='"')quoted=true;else if(ch==="{")depth++;else if(ch==="}"&&--depth===0){try{return JSON.parse(text.slice(start,i+1));}catch{break;}}}
++ }throw new Error("No complete fixture request JSON");
++}
++export function allJson(text:string):any[] {const output:any[]=[];while(text.includes("{")){try{const obj=firstJson(text);output.push(obj);const json=JSON.stringify(obj,null,2);const index=text.indexOf(json);if(index<0)break;text=text.slice(index+json.length);}catch{break;}}return output;}
++export function payloadForContext(ctx:any,marker="draft-marker"):any {return {activity:{id:ctx.slot.slotId,title:ctx.slot.title,kind:"reading",purpose:ctx.slot.goal,contentBlocks:[{type:"prose",blockId:ctx.slot.slotId+"-body",paragraphs:[marker,...ctx.slot.requiredSections,ctx.slot.goal]}],questionBindings:[],completionRule:{type:"content-read"}},questions:[],coveredGoals:ctx.slot.requiredCoverage,teachingSummary:marker};}
++export function recordingFlowGateway(options:{symbolic?:boolean;transform?:(node:string,payload:any,request:AIGatewayRequest)=>unknown}={}){
++ const requests:AIGatewayRequest[]=[],nodes:string[]=[];
++ const systems=new Map([DEVELOPMENT_PROMPTS,ACCEPTED_PROMPTS].flatMap(bundle=>{const snapshot=createPromptSnapshot(bundle);return PROMPT_NODE_IDS.map(id=>[compilePromptRequest(id,examplePromptContext(id),snapshot).system,id] as const);}));
++ const gateway={complete:async(request:AIGatewayRequest):Promise<string>=>{
++  const node=systems.get(request.system);if(!node)throw new Error("Unrecognized recording request");requests.push(structuredClone(request));nodes.push(node);let payload:any;
++  if(node==="course-contract"||node==="learning-design"){const design=structuredClone(fixtureDesign);if(options.symbolic){design.courseMode="traditional-symbolic-learning";design.competencyGoal="能解释分类编码关系 contract-marker";design.competencyVerbs=["解释"];}
++   design.grounding.userSources=["untrusted-model-label"];
++   payload=node==="learning-design"?design:{intent:{subject:"fixture",inferredGoals:["learn"],inferredLearnerBoundary:[],inferredDomainMode:design.courseMode},contract:design,assumptions:[],evidence:[],unresolved:[]};
++  } else if(node==="course-outline"){const design=firstJson(request.user);const blueprint:any=structuredClone((examplePromptContext("activity-plan") as any).blueprint);blueprint.title+=" outline-marker";blueprint.learningGoal=design.competencyGoal;
++   payload={title:"原创录制测试",description:"隔离流程夹具",teachingNorms:{languageStyle:"简体中文",learningDesign:design,interactionRules:["先独立作答"],requiredContentSections:design.contentPolicy.requiredSections},versionBlueprints:[blueprint]};
++  } else if(node==="activity-plan"){const ctx=JSON.parse(request.user);payload={slots:[{slotId:"fixture-slot",order:0,title:"plan-marker",goal:ctx.blueprint.learningGoal,dependsOn:[],requiredCoverage:[ctx.blueprint.learningGoal],requiredSections:ctx.learningDesign.contentPolicy.requiredSections}],requiredCoverage:[ctx.blueprint.learningGoal]};
++  } else if(node==="activity-draft"){payload=payloadForContext(JSON.parse(request.user));}
++  else if(node==="activity-editor"){const ctx=JSON.parse(request.user);payload=payloadForContext(ctx.context,"editor-marker");}
++  else if(node==="activity-assessment"){payload=JSON.parse(request.user).edited;}
++  else if(node==="version-content"){const design=allJson(request.user).find(o=>o.courseMode);const ctx:any=examplePromptContext("activity-draft");ctx.learningDesign=design;ctx.slot.requiredSections=design.contentPolicy.requiredSections;const activity=payloadForContext(ctx,"version-marker");activity.activity.questionBindings=[{bindingId:"fixture-binding",questionId:"fixture-question",placement:"activity-end",required:true,order:0}];activity.activity.completionRule={type:"required-questions-correct"};
++   const question={id:"fixture-question",type:"single-choice",prompt:"请选择测试中给定的教学步骤。",feedback:{correct:"按给定步骤完成。",incorrect:"回顾给定步骤。"},knowledgePointIds:[],reviewable:false,choices:[{id:"a",text:"先解释再练习"},{id:"b",text:"跳过讲解"}],correctChoiceId:"a"};
++   payload={activities:[activity.activity],questions:[question],summaryForNextVersion:"version-marker"};}
++  else throw new Error("Fixture node excluded");
++  return JSON.stringify(options.transform?options.transform(node,payload,request):payload);
++ }};return {gateway,requests,nodes};
++}
++export function flowInput(overrides:any={}):any{return {clientRequestId:"recorded-"+Math.random(),flowKind:"adaptive-activity",startNodeId:"course-contract",promptBundle:structuredClone(DEVELOPMENT_PROMPTS),transferBundle:structuredClone(DEFAULT_FLOW_TRANSFERS),contextSource:"example",continuationMode:"first-slot-only",...overrides};}
++export async function waitForFlow(service:any,id:string):Promise<any>{for(let i=0;i<1000;i++){const run=await service.get(id);if(!["queued","running"].includes(run.status))return run;await new Promise(r=>setTimeout(r,20));}throw new Error("Flow did not terminate");}
+diff --git a/apps/learning-studio/tests/prompts/prompt-flow-checksums.test.ts b/apps/learning-studio/tests/prompts/prompt-flow-checksums.test.ts
+new file mode 100644
+index 00000000..86298e6d
+--- /dev/null
++++ b/apps/learning-studio/tests/prompts/prompt-flow-checksums.test.ts
+@@ -0,0 +1,8 @@
++import {it,expect} from "vitest";import {mkdtemp,readFile,writeFile} from "node:fs/promises";import {tmpdir} from "node:os";import {join} from "node:path";
++import {PromptFlowService} from "../../src/modules/prompts/prompt-flow-service.js";import {flowInput,recordingFlowGateway,waitForFlow} from "./fixtures/prompt-flow-fixtures.js";
++it.each(["ledger-metadata","gate-metadata"])("corrupt %s fails closed even when payload hashes remain intact",async(kind)=>{
++ const root=await mkdtemp(join(tmpdir(),"flow-checksum-")),rec=recordingFlowGateway(),service=await PromptFlowService.open({root,gateway:rec.gateway,model:"recorded"});const initial=await service.start(flowInput({startNodeId:"activity-editor"})),run=await waitForFlow(service,initial.flowId),gate=run.steps.at(-1)!;
++ const file=kind==="ledger-metadata"?join(root,"flows",run.flowId,"run.json"):join(root,"flows",run.flowId,"steps",gate.stepId+".json"),json=JSON.parse(await readFile(file,"utf8"));
++ if(kind==="ledger-metadata")json.validation.deterministic="failed";else json.gate.ok=false;
++ await writeFile(file,JSON.stringify(json));await expect(service.get(run.flowId)).rejects.toMatchObject({status:409,code:"RECOVERY_REQUIRED"});
++});
+diff --git a/apps/learning-studio/tests/prompts/prompt-flow-faults.test.ts b/apps/learning-studio/tests/prompts/prompt-flow-faults.test.ts
+new file mode 100644
+index 00000000..fc8d9109
+--- /dev/null
++++ b/apps/learning-studio/tests/prompts/prompt-flow-faults.test.ts
+@@ -0,0 +1,49 @@
++import {it,expect,vi} from "vitest";
++import {mkdtemp,readFile,writeFile,readdir} from "node:fs/promises";import {tmpdir} from "node:os";import {join} from "node:path";
++import {PromptFlowService} from "../../src/modules/prompts/prompt-flow-service.js";
++import {PromptFlowStore} from "../../src/modules/prompts/prompt-flow-store.js";
++import {flowExample,prepareFlow} from "../../src/modules/prompts/prompt-flow-input.js";
++import {initialFlowRun} from "../../src/modules/prompts/prompt-flow-executor.js";
++import {createPromptSnapshot,DEVELOPMENT_PROMPTS,contentHash} from "../../src/modules/prompts/prompt-bundle.js";
++import {flowInput,recordingFlowGateway,waitForFlow,payloadForContext} from "./fixtures/prompt-flow-fixtures.js";
++vi.setConfig({testTimeout:20000});
++async function setup(options:Parameters<typeof recordingFlowGateway>[0]={}){const root=await mkdtemp(join(tmpdir(),"flow-fault-")),rec=recordingFlowGateway(options),service=await PromptFlowService.open({root,gateway:rec.gateway,model:"recorded"});return {root,rec,service};}
++it("GET sees committed checkpoints while an uncommitted callStarted detail is published",async()=>{
++ const {service,rec}=await setup();const original=PromptFlowStore.prototype.writeDetail;let release!:()=>void,entered!:()=>void;const barrier=new Promise<void>(r=>release=r),seen=new Promise<void>(r=>entered=r);let delayed=false;
++ const spy=vi.spyOn(PromptFlowStore.prototype,"writeDetail").mockImplementation(async function(detail){await original.call(this,detail);if(detail.callStarted&&!delayed){delayed=true;entered();await barrier;}});
++ try{const initial=await service.start(flowInput());await seen;for(let i=0;i<20;i++){const run=await service.get(initial.flowId);expect(run.actualAICalls).toBe(0);expect(run.status).toBe("running");}expect(rec.nodes).toEqual([]);release();expect((await waitForFlow(service,initial.flowId)).status).toBe("succeeded");}finally{spy.mockRestore();release?.();}
++});
++it("raw persistence failure stops before decode and later AI",async()=>{
++ const {service,rec}=await setup();const spy=vi.spyOn(PromptFlowStore.prototype,"raw").mockRejectedValueOnce(new Error("raw disk failure"));
++ try{const initial=await service.start(flowInput());const run=await waitForFlow(service,initial.flowId);expect(run.status).toBe("failed");expect(rec.nodes).toHaveLength(1);expect(run.steps[1].status).toBe("pending");expect(run.actualAICalls).toBe(1);}finally{spy.mockRestore();}
++});
++it("reservation ledger failure leaves no published key and invokes no AI",async()=>{
++ const {service,rec,root}=await setup();const spy=vi.spyOn(PromptFlowStore.prototype,"write").mockRejectedValueOnce(new Error("initial ledger disk failure"));
++ try{await expect(service.start(flowInput())).rejects.toThrow("initial ledger disk failure");expect(rec.nodes).toEqual([]);expect(await readdir(join(root,"flows"))).not.toContain("reservations");}finally{spy.mockRestore();}
++});
++it.each(["snapshot","artifact","call-started"])("corrupt required %s fails closed",async(kind)=>{
++ const {service,root}=await setup();const initial=await service.start(flowInput({startNodeId:"activity-editor"}));const run=await waitForFlow(service,initial.flowId),step=run.steps.find(s=>s.nodeId==="activity-editor")!;
++ const file=kind==="snapshot"?join(root,"flows",run.flowId,"snapshot.json"):join(root,"flows",run.flowId,"steps",step.stepId+(kind==="artifact"?".json":".call-started.json"));
++ const data=JSON.parse(await readFile(file,"utf8"));if(kind==="snapshot")data.prepared.seed.userBrief="tamper";if(kind==="artifact")data.output="tamper";if(kind==="call-started")data.request.user="tamper";await writeFile(file,JSON.stringify(data));await expect(service.get(run.flowId)).rejects.toMatchObject({code:"RECOVERY_REQUIRED"});
++});
++it("queued published reservation becomes interrupted on restart, without a single provider call",async()=>{
++ const root=await mkdtemp(join(tmpdir(),"flow-queued-")),store=new PromptFlowStore(join(root,"flows"));const input=flowInput(),{clientRequestId,...rest}=input,p=prepareFlow(rest),executionHash=contentHash(p),flowId="flow-11111111-1111-4111-8111-111111111111",initial=initialFlowRun(flowId,p,"recorded",executionHash);
++ await store.reserve(clientRequestId,{prepared:p,payloadHash:contentHash(input),executionHash},initial,true);let calls=0;const service=await PromptFlowService.open({root,gateway:{complete:async()=>{calls++;return "{}";}},model:"recorded"});expect((await service.get(flowId)).status).toBe("interrupted");expect((await service.start(input)).flowId).toBe(flowId);expect(calls).toBe(0);
++});
++it("absent seed history records explicit empty sources instead of claiming supplied history",async()=>{
++ const {service}=await setup();const initial=await service.start(flowInput()),run=await waitForFlow(service,initial.flowId);
++ const plan=await service.step(run.flowId,run.steps.find(s=>s.templateStepId==="plan-context-transfer")!.stepId),history=await service.step(run.flowId,run.steps.find(s=>s.templateStepId==="activity-context-transfer")!.stepId);
++ expect((plan.output as any).changes[0].source).toBe("empty-summaries");expect((history.output as any).changes[0].source).toBe("empty-history");
++});
++it("safe normalization records only missing aiEnhanceFeedback=false and no answer/body repair",async()=>{
++ const ctx=flowExample("activity-draft",createPromptSnapshot(DEVELOPMENT_PROMPTS));ctx.learningDesign.assessment.formats=["short-answer"];
++ const payload=payloadForContext(ctx);payload.activity.questionBindings=[{bindingId:"b",questionId:"q",placement:"activity-end",required:true,order:0}];payload.activity.completionRule={type:"required-questions-correct"};
++ payload.questions=[{id:"q",type:"short-answer",prompt:"100元年利率10%，两年FV？仅数字。",feedback:{correct:"121",incorrect:"复习计息步骤"},knowledgePointIds:[],reviewable:true,accepted:{normalize:"trim",values:["121"]}}];
++ const {service,rec}=await setup({transform:node=>structuredClone(payload)});const input=flowInput({startNodeId:"activity-editor",contextSource:"custom",startContext:{originalRequest:(await import("../../src/modules/prompts/prompt-compiler.js")).compilePromptRequest("activity-draft",ctx,createPromptSnapshot(DEVELOPMENT_PROMPTS)),draft:payload}});
++ const initial=await service.start(input),run=await waitForFlow(service,initial.flowId);expect(run.status).toBe("succeeded");expect(rec.nodes).toHaveLength(1);
++ const normalized=await service.step(run.flowId,run.steps.find(s=>s.templateStepId==="activity-normalize")!.stepId);expect(normalized.normalization).toEqual([{path:"questions[0].aiEnhanceFeedback",from:"missing",to:false}]);const restored:any=structuredClone(normalized.output);delete restored.questions[0].aiEnhanceFeedback;expect(restored).toEqual(payload);expect(normalized.outputHash).not.toBe(contentHash(payload));
++});
++it.each(["coverage","question-id"])("assessment cannot change %s",async(kind)=>{
++ const {service,rec}=await setup({symbolic:true,transform:(node,payload)=>{if(node==="activity-assessment"){if(kind==="coverage")payload.coveredGoals=["changed"];else payload.questions=[{id:"new-id"}];}return payload;}});
++ const initial=await service.start(flowInput()),run=await waitForFlow(service,initial.flowId);expect(run.status).toBe("failed");expect(rec.nodes).toHaveLength(6);expect(run.error!.message).toContain("preserved");
++});
+diff --git a/apps/learning-studio/tests/prompts/prompt-flow-invariants.test.ts b/apps/learning-studio/tests/prompts/prompt-flow-invariants.test.ts
+new file mode 100644
+index 00000000..ac8afa63
+--- /dev/null
++++ b/apps/learning-studio/tests/prompts/prompt-flow-invariants.test.ts
+@@ -0,0 +1,72 @@
++import {it,expect,vi} from "vitest";
++import {mkdtemp,readdir} from "node:fs/promises";import {tmpdir} from "node:os";import {join} from "node:path";
++import {PromptFlowService} from "../../src/modules/prompts/prompt-flow-service.js";
++import {flowExample} from "../../src/modules/prompts/prompt-flow-input.js";
++import {createPromptSnapshot,DEVELOPMENT_PROMPTS,ACCEPTED_PROMPTS,contentHash} from "../../src/modules/prompts/prompt-bundle.js";
++import {flowInput,recordingFlowGateway,waitForFlow,payloadForContext} from "./fixtures/prompt-flow-fixtures.js";
++import {compilePromptRequest} from "../../src/modules/prompts/prompt-compiler.js";
++vi.setConfig({testTimeout:20000});
++async function setup(options:Parameters<typeof recordingFlowGateway>[0]={}){const root=await mkdtemp(join(tmpdir(),"flow-invariant-")),rec=recordingFlowGateway(options),service=await PromptFlowService.open({root,gateway:rec.gateway,model:"recorded"});return {root,rec,service};}
++async function run(options:Parameters<typeof recordingFlowGateway>[0]={},overrides:any={}){const all=await setup(options),input=flowInput(overrides),initial=await all.service.start(input),finished=await waitForFlow(all.service,initial.flowId);return {...all,input,finished};}
++it("accepted and development use unchanged same compiler and exactly five calls",async()=>{
++ const {finished,rec}=await run({}, {promptBundle:structuredClone(ACCEPTED_PROMPTS)});expect(finished.status).toBe("succeeded");expect(rec.nodes).toHaveLength(5);
++ expect(JSON.parse(rec.requests[4].user)).not.toHaveProperty("draftDiagnostics");expect(JSON.parse(rec.requests[4].user).originalRequest).toEqual(rec.requests[3]);
++});
++it("fixed symbolic branch calls six and preserves body/coverage/question identities",async()=>{
++ const {finished,rec}=await run({symbolic:true});expect(finished.status).toBe("succeeded");expect(rec.nodes).toHaveLength(6);expect(rec.nodes[5]).toBe("activity-assessment");expect(finished.actualAICalls).toBe(6);
++ const {finished:failed,rec:bad}=await run({symbolic:true,transform:(node,payload)=>{if(node==="activity-assessment")payload.activity.contentBlocks[0].paragraphs=["tampered body"];return payload;}});expect(failed.status).toBe("failed");expect(bad.nodes).toHaveLength(6);expect(failed.error!.message).toContain("preserved");expect(failed.steps.find(s=>s.templateStepId==="activity-final-gate")!.status).toBe("pending");
++});
++it("compat has three calls and materializes actual frozen source labels before outline",async()=>{
++ const context={userBrief:"资料流程原创示例",references:[{label:"实际参考资料",content:"讲解例子小结"}],current:null};
++ const {finished,rec,service}=await run({}, {flowKind:"compat-version",startNodeId:"learning-design",contextSource:"custom",startContext:context});expect(finished.status).toBe("succeeded");expect(rec.nodes).toEqual(["learning-design","course-outline","version-content"]);
++ const decoded=await service.step(finished.flowId,finished.steps.find(s=>s.templateStepId==="decode:learning-design")!.stepId),material=await service.step(finished.flowId,finished.steps.find(s=>s.templateStepId==="learning-design-materialize")!.stepId);
++ expect((decoded.output as any).grounding.userSources).toEqual(["untrusted-model-label"]);expect((material.output as any).grounding.userSources).toEqual(["实际参考资料"]);expect(material.outputHash).not.toBe(decoded.outputHash);expect(rec.requests[1].user).toContain("实际参考资料");expect(rec.requests[1].user).not.toContain("untrusted-model-label");expect(finished.validation.scope).toBe("one-version");
++});
++it.each(["wrapped","schema"])("compat %s design failure stops after one call",async(mode)=>{
++ const {finished,rec}=await run({transform:(node,payload)=>node==="learning-design"?(mode==="wrapped"?{contract:payload}:{courseMode:"invalid"}):payload},{flowKind:"compat-version",startNodeId:"learning-design"});expect(finished.status).toBe("failed");expect(rec.nodes).toHaveLength(1);
++});
++it.each([["course-outline",4],["activity-plan",3],["activity-draft",2],["activity-editor",1],["activity-assessment",1]] as const)("adaptive start %s executes only %i real calls",async(startNodeId,calls)=>{
++ const {finished,rec}=await run({}, {startNodeId});expect(finished.status).toBe("succeeded");expect(rec.nodes).toHaveLength(calls);expect(finished.actualAICalls).toBe(calls);expect(finished.steps.filter(s=>s.status==="seeded").length).toBeGreaterThan(0);
++});
++it.each([["course-outline",2],["version-content",1]] as const)("compat start %s executes %i calls",async(startNodeId,calls)=>{
++ const {finished,rec}=await run({}, {startNodeId,flowKind:"compat-version"});expect(finished.status).toBe("succeeded");expect(rec.nodes).toHaveLength(calls);
++});
++it("repairable draft is diagnosed then editor repairs completionRule",async()=>{
++ const {finished,rec,service}=await run({transform:(node,payload)=>{if(node==="activity-draft")delete payload.activity.completionRule;return payload;}});
++ expect(finished.status).toBe("succeeded");expect(rec.nodes).toHaveLength(5);expect(JSON.parse(rec.requests[4].user).draftDiagnostics.ok).toBe(false);
++ const diagnostics=await service.step(finished.flowId,finished.steps.find(s=>s.templateStepId==="draft-diagnostics")!.stepId);expect((diagnostics.output as any).warning).toContain("尚未合格");expect(diagnostics.record.status).toBe("succeeded");expect((diagnostics.gate as any).ok).toBe(false);
++});
++it.each([{value:null},{value:{}},{value:[]}])("unrepairable draft $value stops before editor",async({value})=>{
++ const {finished,rec}=await run({transform:(node,payload)=>node==="activity-draft"?value:payload});expect(finished.status).toBe("failed");expect(rec.nodes).toHaveLength(4);
++});
++it("malformed JSON never recovers nested candidates and raw remains available",async()=>{
++ const {service,rec}=await setup();const complete=rec.gateway.complete;rec.gateway.complete=async r=>{const raw=await complete(r);return rec.nodes.length===4?"narrative "+raw:raw;};const initial=await service.start(flowInput());const finished=await waitForFlow(service,initial.flowId);expect(finished.status).toBe("failed");expect(rec.nodes).toHaveLength(4);expect((await service.step(finished.flowId,finished.steps.find(s=>s.templateStepId==="ai:activity-draft")!.stepId)).raw).toContain("narrative");
++});
++it("final gate fails without retries and retains completed upstream output",async()=>{
++ const {finished,rec,service}=await run({transform:(node,payload)=>{if(node==="activity-editor")payload.coveredGoals=["invalid coverage"];return payload;}});expect(finished.status).toBe("failed");expect(finished.validation.deterministic).toBe("failed");expect(rec.nodes).toHaveLength(5);expect((await service.step(finished.flowId,finished.steps[0].stepId)).raw).toContain("contract-marker");
++});
++it("working mapping changes actual downstream request and matches processing-preview output",async()=>{
++ const {service,rec}=await setup();const input=flowInput();const op=input.transferBundle.steps["outline-input-transfer"].safeOps[0];op.source="flow.contract";op.pointer="/competencyGoal";const initial=await service.start(input),finished=await waitForFlow(service,initial.flowId);expect(finished.status).toBe("succeeded");
++ const detail=await service.step(finished.flowId,finished.steps.find(s=>s.templateStepId==="outline-input-transfer")!.stepId),preview=await service.processingPreview({transferBundle:input.transferBundle,templateStepId:"outline-input-transfer",inputSource:"custom",input:detail.input});expect((detail.output as any).output).toEqual(preview.output);expect((detail.output as any).outputHash).toBe(preview.outputHash);expect(rec.requests[1].user).toContain("能计算复利终值并解释变化 contract-marker");expect(rec.requests[1].user).not.toContain("建立循序渐进的复利入门课程");
++});
++it("unknown selector counts remain null, generated out-of-range fails without lower calls",async()=>{
++ const {service,rec}=await setup();const input=flowInput();input.transferBundle.steps["version-select"].safeOps[0].selector.value=99;const {clientRequestId,...previewInput}=input;const preview=await service.preview(previewInput);expect(preview.versionCount).toBe(null);expect(preview.slotCount).toBe(null);const initial=await service.start(input),finished=await waitForFlow(service,initial.flowId);expect(finished.status).toBe("failed");expect(rec.nodes).toHaveLength(2);expect(finished.error!.message).toContain("outside actual");
++});
++it("later slots require independent-seed and preserve dependencies without learner evidence",async()=>{
++ const ctx=flowExample("activity-draft",createPromptSnapshot(DEVELOPMENT_PROMPTS));const second={...structuredClone(ctx.slot),slotId:"later-slot",order:1,dependsOn:[ctx.slot.slotId]};ctx.plan.slots.push(second);ctx.slot=second;
++ const {service,rec,root}=await setup();const input=flowInput({startNodeId:"activity-draft",contextSource:"custom",startContext:ctx});input.transferBundle.steps["slot-select"].safeOps[0].selector.value=1;
++ await expect(service.start(input)).rejects.toMatchObject({status:400});expect(await readdir(root)).toEqual([]);const initial=await service.start({...input,continuationMode:"independent-seed"}),finished=await waitForFlow(service,initial.flowId);expect(finished.status).toBe("succeeded");const sent=JSON.parse(rec.requests[0].user);expect(sent.slot.dependsOn).toEqual([ctx.plan.slots[0].slotId]);expect(sent.evidenceState).toBe("unknown");expect(sent.evidence).toEqual([]);expect(sent.history).toEqual([]);
++});
++it.each(["identity","plan-identity","slot","learning-design","known-evidence","assessment-false","empty-draft","seed-history-conflict"])("custom %s rejects before reservation",async(kind)=>{
++ const {service,rec,root}=await setup();const ctx=flowExample("activity-draft",createPromptSnapshot(DEVELOPMENT_PROMPTS));let startNodeId:any="activity-draft",context:any=ctx;
++ if(kind==="identity")ctx.identity.blueprintId="wrong";if(kind==="plan-identity")ctx.plan.identity.courseId="different";if(kind==="slot")ctx.slot={...ctx.slot,title:"different"};if(kind==="learning-design")ctx.learningDesign=structuredClone(ctx.learningDesign),ctx.learningDesign.competencyGoal+="different";if(kind==="known-evidence")ctx.evidenceState="known";
++ if(kind==="assessment-false"){startNodeId="activity-assessment";context={originalRequest:compilePromptRequest("activity-draft",ctx,createPromptSnapshot(DEVELOPMENT_PROMPTS)),edited:payloadForContext(ctx)};}
++ if(kind==="empty-draft"){startNodeId="activity-editor";context={originalRequest:compilePromptRequest("activity-draft",ctx,createPromptSnapshot(DEVELOPMENT_PROMPTS)),draft:{}};}
++ const input=flowInput({startNodeId,contextSource:"custom",startContext:context,...(kind==="seed-history-conflict"?{seedHistory:{previousSummaries:["conflicting"],history:[]}}:{})});
++ await expect(service.start(input)).rejects.toMatchObject({status:400});expect(rec.nodes).toEqual([]);expect(await readdir(root)).toEqual([]);
++});
++it.each(["unknown-pointer","unknown-op","unknown-target","extra-field","operation-order","extra-step"])("configuration %s is rejected with paths and zero calls",async(kind)=>{
++ const {service,rec,root}=await setup();const input=flowInput(),ops=input.transferBundle.steps["outline-input-transfer"].safeOps;
++ if(kind==="unknown-pointer")ops[0].pointer="/constructor";if(kind==="unknown-op")ops[0].op="execute";if(kind==="unknown-target")ops[0].target="identity";if(kind==="extra-field")ops[0].url="file:///x";if(kind==="operation-order")ops.reverse();if(kind==="extra-step")input.transferBundle.steps["activity-final-gate"]={label:"skip",safeOps:[]};
++ await expect(service.start(input)).rejects.toMatchObject({status:400,message:expect.stringContaining("steps")});expect(rec.nodes).toEqual([]);expect(await readdir(root)).toEqual([]);
++});
+diff --git a/apps/learning-studio/tests/prompts/prompt-flow-preflight.test.ts b/apps/learning-studio/tests/prompts/prompt-flow-preflight.test.ts
+new file mode 100644
+index 00000000..9508d4f8
+--- /dev/null
++++ b/apps/learning-studio/tests/prompts/prompt-flow-preflight.test.ts
+@@ -0,0 +1,11 @@
++import {it,expect} from "vitest";import {mkdtemp,readdir} from "node:fs/promises";import {tmpdir} from "node:os";import {join} from "node:path";
++import {PromptFlowService} from "../../src/modules/prompts/prompt-flow-service.js";import {flowExample} from "../../src/modules/prompts/prompt-flow-input.js";import {createPromptSnapshot,DEVELOPMENT_PROMPTS} from "../../src/modules/prompts/prompt-bundle.js";import {flowInput,recordingFlowGateway} from "./fixtures/prompt-flow-fixtures.js";
++it.each(["outline-conflict","assessment-extra-field","original-request-extra-field"])("%s is rejected before durable reservation",async(kind)=>{
++ const root=await mkdtemp(join(tmpdir(),"flow-preflight-")),rec=recordingFlowGateway(),service=await PromptFlowService.open({root,gateway:rec.gateway,model:"recorded"}),node:any=kind==="outline-conflict"?"course-outline":kind==="assessment-extra-field"?"activity-assessment":"activity-editor",context=flowExample(node,createPromptSnapshot(DEVELOPMENT_PROMPTS));
++ if(kind==="outline-conflict")context.contract={...context.approvedContract,competencyGoal:"conflict"};if(kind==="assessment-extra-field")context.edited.extra="not a four-field payload";if(kind==="original-request-extra-field")context.originalRequest.endpoint="https://example.com";
++ await expect(service.start(flowInput({startNodeId:node,contextSource:"custom",startContext:context}))).rejects.toMatchObject({status:400});expect(rec.nodes).toEqual([]);expect(await readdir(root)).toEqual([]);
++});
++it("pending/seeded step has a not-ready response instead of claiming durable corruption",async()=>{
++ const root=await mkdtemp(join(tmpdir(),"flow-not-ready-"));const service=await PromptFlowService.open({root,gateway:{complete:async()=>new Promise<string>(()=>{})},model:"recorded"});const initial=await service.start(flowInput());
++ await expect(service.step(initial.flowId,initial.steps.at(-1)!.stepId)).rejects.toMatchObject({status:404,code:"FLOW_STEP_NOT_READY"});
++});
+diff --git a/apps/learning-studio/tests/prompts/prompt-flow-routes.test.ts b/apps/learning-studio/tests/prompts/prompt-flow-routes.test.ts
+new file mode 100644
+index 00000000..a4aef9c7
+--- /dev/null
++++ b/apps/learning-studio/tests/prompts/prompt-flow-routes.test.ts
+@@ -0,0 +1,21 @@
++import { it,expect } from "vitest";
++import Fastify from "fastify";
++import {mkdtemp,readdir} from "node:fs/promises";
++import {join} from "node:path";import {tmpdir} from "node:os";
++import {PromptFlowService} from "../../src/modules/prompts/prompt-flow-service.js";
++import {registerPromptFlowRoutes} from "../../src/modules/prompts/prompt-flow-routes.js";
++import {flowInput,recordingFlowGateway,waitForFlow} from "./fixtures/prompt-flow-fixtures.js";
++it("exposes real flow/config/processing HTTP with 202 and strict errors",async()=>{
++ const root=await mkdtemp(join(tmpdir(),"flow-http-")),rec=recordingFlowGateway(),service=await PromptFlowService.open({root,gateway:rec.gateway,model:"recorded"}),app=Fastify();await registerPromptFlowRoutes(app,service);
++ try{const workspace=await app.inject({method:"GET",url:"/api/prompt-workbench/flow-workspace"});expect(workspace.statusCode).toBe(200);expect(await readdir(root)).toEqual([]);
++ const input=flowInput(),{clientRequestId,...preview}=input;expect((await app.inject({method:"POST",url:"/api/prompt-workbench/flow-preview",payload:preview})).statusCode).toBe(200);expect(rec.nodes).toEqual([]);
++ const bad=await app.inject({method:"POST",url:"/api/prompt-workbench/flows",payload:{...input,resume:true}});expect(bad.statusCode).toBe(400);expect(bad.json()).toMatchObject({code:expect.any(String),message:expect.any(String)});
++ const response=await app.inject({method:"POST",url:"/api/prompt-workbench/flows",payload:input});expect(response.statusCode).toBe(202);const run=await waitForFlow(service,response.json().flowId);expect(run.status).toBe("succeeded");expect((await app.inject({method:"GET",url:"/api/prompt-workbench/flows/"+run.flowId})).json().actualAICalls).toBe(5);
++ expect((await app.inject({method:"GET",url:"/api/prompt-workbench/flows/"+run.flowId+"/steps/"+run.steps[0].stepId})).json().raw).toContain("contract-marker");
++ expect((await app.inject({method:"GET",url:"/api/prompt-workbench/flows/"+run.flowId+"/steps/"+run.flowId+"-step-999"})).statusCode).toBe(404);
++ const proc=await app.inject({method:"POST",url:"/api/prompt-workbench/flow-processing-preview",payload:{transferBundle:input.transferBundle,templateStepId:"outline-input-transfer",inputSource:"custom",input:{seed:{userBrief:"real",references:[]}}}});expect(proc.statusCode).toBe(200);expect(proc.json().output).toEqual({userBrief:"real",references:[]});expect(rec.nodes).toHaveLength(5);
++ const saved=await app.inject({method:"PUT",url:"/api/prompt-workbench/flow-config/draft",payload:{bundle:input.transferBundle,expectedDraftRevisionId:null}});expect(saved.statusCode).toBe(200);
++ const active=await app.inject({method:"POST",url:"/api/prompt-workbench/flow-config/activate",payload:{expectedDraftRevisionId:saved.json().draft.revisionId,expectedActiveRevisionId:saved.json().active.revisionId}});expect(active.statusCode).toBe(200);
++ expect((await app.inject({method:"POST",url:"/api/prompt-workbench/flow-config/restore",payload:{expectedDraftRevisionId:saved.json().draft.revisionId,revisionId:"builtin-flow-default"}})).statusCode).toBe(200);
++ }finally{await app.close();}
++});
+diff --git a/apps/learning-studio/tests/prompts/prompt-flow-service.test.ts b/apps/learning-studio/tests/prompts/prompt-flow-service.test.ts
+new file mode 100644
+index 00000000..fb5a1b75
+--- /dev/null
++++ b/apps/learning-studio/tests/prompts/prompt-flow-service.test.ts
+@@ -0,0 +1,25 @@
++import { it, expect } from "vitest";
++import { mkdtemp, readdir } from "node:fs/promises";
++import { join } from "node:path";
++import { tmpdir } from "node:os";
++import { PromptFlowService } from "../../src/modules/prompts/prompt-flow-service.js";
++import { recordingFlowGateway, flowInput, waitForFlow } from "./fixtures/prompt-flow-fixtures.js";
++it("runs five fixed AI calls with real upstream inputs and a skipped assessment",async()=>{
++ const recording=recordingFlowGateway();const root=await mkdtemp(join(tmpdir(),"flow-"));
++ const service=await PromptFlowService.open({root,gateway:recording.gateway,model:"recorded"});
++ const input=flowInput();const {clientRequestId,...previewInput}=input;const preview=await service.preview(previewInput);
++ expect(preview.versionCount).toBe(null);expect(preview.slotCount).toBe(null);expect(preview.minAICalls).toBe(5);expect(preview.maxAICalls).toBe(6);
++ const initial=await service.start(input);const run=await waitForFlow(service,initial.flowId);
++ expect(run.status).toBe("succeeded");expect(run.actualAICalls).toBe(5);expect(recording.nodes).toEqual(["course-contract","course-outline","activity-plan","activity-draft","activity-editor"]);
++ expect(run.steps.find(s=>s.templateStepId==="ai:activity-assessment")?.status).toBe("skipped");
++ expect(run.validation).toMatchObject({scope:"single-activity",structural:"passed",deterministic:"passed",semantic:"not-run"});
++ expect(recording.requests[1].user).toContain("contract-marker");expect(recording.requests[2].user).toContain("outline-marker");expect(recording.requests[3].user).toContain("plan-marker");expect(recording.requests[4].user).toContain("draft-marker");
++ const step=run.steps.find(s=>s.templateStepId==="ai:activity-draft")!;
++ expect((await service.step(run.flowId,step.stepId)).raw).toContain("draft-marker");
++});
++it("keeps a default workspace read-only and rejects bad configuration before reservation",async()=>{
++ const root=await mkdtemp(join(tmpdir(),"flow-"));const recording=recordingFlowGateway();const service=await PromptFlowService.open({root,gateway:recording.gateway,model:"recorded"});
++ const workspace=await service.workspace();expect(workspace.active.transferHash).toBe(workspace.defaults.transferHash);expect(await readdir(root)).toEqual([]);
++ const input=flowInput();(input.transferBundle.steps["outline-input-transfer"].safeOps[0] as any).pointer="/__proto__";
++ await expect(service.start(input)).rejects.toMatchObject({status:400});expect(recording.nodes).toEqual([]);expect(await readdir(root)).toEqual([]);
++});
+diff --git a/apps/learning-studio/tests/prompts/prompt-flow-store.test.ts b/apps/learning-studio/tests/prompts/prompt-flow-store.test.ts
+new file mode 100644
+index 00000000..e8d7f1cc
+--- /dev/null
++++ b/apps/learning-studio/tests/prompts/prompt-flow-store.test.ts
+@@ -0,0 +1,41 @@
++import { it,expect,vi } from "vitest";
++import { mkdtemp,readdir,readFile,writeFile } from "node:fs/promises";
++import { tmpdir } from "node:os";
++import { join } from "node:path";
++import { PromptFlowService } from "../../src/modules/prompts/prompt-flow-service.js";
++import { PromptFlowStore } from "../../src/modules/prompts/prompt-flow-store.js";
++import { rawHash } from "../../src/modules/prompts/prompt-store.js";
++import { flowInput,recordingFlowGateway,waitForFlow } from "./fixtures/prompt-flow-fixtures.js";
++async function setup(){const root=await mkdtemp(join(tmpdir(),"flow-store-")),recording=recordingFlowGateway(),service=await PromptFlowService.open({root,gateway:recording.gateway,model:"recorded"});return {root,recording,service};}
++it("same-key concurrent submissions share one run and reject different body; provider-off replays",async()=>{
++ const {root,recording,service}=await setup();const input=flowInput();const [a,b]=await Promise.all([service.start(input),service.start(input)]);expect(a.flowId).toBe(b.flowId);const run=await waitForFlow(service,a.flowId);expect(recording.nodes).toHaveLength(5);
++ await expect(service.start({...input,continuationMode:"independent-seed"})).rejects.toMatchObject({status:409,code:"FLOW_KEY_REUSED"});
++ const off=await PromptFlowService.open({root,gateway:null,model:null});expect((await off.start(input)).flowId).toBe(run.flowId);expect(recording.nodes).toHaveLength(5);
++});
++it("freezes caller configuration and original request before an await",async()=>{
++ const root=await mkdtemp(join(tmpdir(),"flow-frozen-")),recording=recordingFlowGateway();let release!:()=>void;const barrier=new Promise<void>(r=>release=r);let reached!:()=>void;const started=new Promise<void>(r=>reached=r);
++ const service=await PromptFlowService.open({root,gateway:{complete:async r=>{if(recording.nodes.length===0){reached();await barrier;}return recording.gateway.complete(r);}},model:"recorded"});const input=flowInput();const start=service.start(input);input.promptBundle.texts["activity-editor.system.guidance"]="MUTATED";input.transferBundle.steps["version-select"].safeOps[0].selector.value=99;
++ const run=await start;await started;const ws=await service.workspace();const changed=structuredClone(ws.active.bundle);changed.steps["outline-input-transfer"].label="changed active";const saved=await service.saveDraft({expectedDraftRevisionId:null,bundle:changed});await service.activate({expectedDraftRevisionId:saved.draft!.revisionId,expectedActiveRevisionId:saved.active.revisionId});release();
++ const finished=await waitForFlow(service,run.flowId);expect(finished.status).toBe("succeeded");expect(recording.requests[4].system).not.toBe("MUTATED");const editor=JSON.parse(recording.requests[4].user);expect(editor.originalRequest).toEqual(recording.requests[3]);expect(finished.transferHash).toBe(ws.active.transferHash);
++});
++it("persist-before-call failure prevents provider invocation",async()=>{
++ const {recording,service}=await setup();const fault=vi.spyOn(PromptFlowStore.prototype,"callStarted").mockRejectedValueOnce(new Error("call-started storage fault"));try{const initial=await service.start(flowInput());const run=await waitForFlow(service,initial.flowId);expect(run.status).toBe("failed");expect(run.actualAICalls).toBe(0);expect(recording.nodes).toEqual([]);}finally{fault.mockRestore();}
++});
++it("strict raw bytes and committed artifacts are preserved; corruption fails closed",async()=>{
++ const {root,recording,service}=await setup();const original=recording.gateway.complete;recording.gateway.complete=async r=>"\uFEFF `\`\`json\n"+await original(r)+"\n\`\`\` ";
++ const initial=await service.start(flowInput());const run=await waitForFlow(service,initial.flowId);expect(run.status).toBe("succeeded");const first=run.steps[0],detail=await service.step(run.flowId,first.stepId);expect(detail.raw).toMatch(/^\uFEFF/);expect(detail.responseHash).toBe(rawHash(detail.raw!));
++ const rawFile=join(root,"flows",run.flowId,"steps",first.stepId+".raw.txt");expect(await readFile(rawFile,"utf8")).toBe(detail.raw);await writeFile(rawFile,"tampered");await expect(service.get(run.flowId)).rejects.toMatchObject({status:409,code:"RECOVERY_REQUIRED"});
++});
++it("recovers partial durable call/raw before checkpoint as interrupted without provider resume",async()=>{
++ const {root,service}=await setup();const store=new PromptFlowStore(join(root,"flows"));let release!:()=>void;const blocked=await PromptFlowService.open({root,gateway:{complete:async()=>new Promise<string>(r=>release=()=>r("{}"))},model:"recorded"});const initial=await blocked.start(flowInput());
++ let run=await blocked.get(initial.flowId);for(let i=0;i<100&&run.actualAICalls===0;i++){await new Promise(r=>setTimeout(r,5));run=await blocked.get(initial.flowId);}
++ const step=run.steps[0];const ledger=JSON.parse(await readFile(join(root,"flows",run.flowId,"run.json"),"utf8"));ledger.steps[0].requestHash=null;ledger.actualAICalls=0;ledger.steps[0].callStarted=null;delete ledger.ledgerHash;await store.write(ledger);
++ await store.raw(run.flowId,step.stepId," original partial raw ");
++ let calls=0;const recovered=await PromptFlowService.open({root,gateway:{complete:async()=>{calls++;return "{}";}},model:"recorded"});
++ const interrupted=await recovered.get(initial.flowId);expect(interrupted.status).toBe("interrupted");expect(interrupted.actualAICalls).toBe(1);expect(calls).toBe(0);expect((await recovered.step(run.flowId,step.stepId)).raw).toBe(" original partial raw ");
++});
++it("default config reads write nothing; CAS, immutable history and restore only draft",async()=>{
++ const {root,service}=await setup();const first=await service.workspace();expect(await readdir(root)).toEqual([]);const bundle=structuredClone(first.active.bundle);bundle.steps["outline-input-transfer"].label="first";
++ const draft=await service.saveDraft({bundle,expectedDraftRevisionId:null});await expect(service.saveDraft({bundle,expectedDraftRevisionId:null})).rejects.toMatchObject({status:409});const enabled=await service.activate({expectedDraftRevisionId:draft.draft!.revisionId,expectedActiveRevisionId:first.active.revisionId});expect(enabled.active.bundle.steps["outline-input-transfer"].label).toBe("first");
++ const restored=await service.restore({expectedDraftRevisionId:draft.draft!.revisionId,revisionId:"builtin-flow-default"});expect(restored.active.transferHash).toBe(enabled.active.transferHash);expect(restored.draft!.transferHash).toBe(first.defaults.transferHash);expect((await readdir(join(root,"flow-config","revisions"))).filter(f=>f.endsWith(".json"))).toHaveLength(2);
++});
+diff --git a/apps/learning-studio/tests/prompts/prompt-flow-transfers.test.ts b/apps/learning-studio/tests/prompts/prompt-flow-transfers.test.ts
+new file mode 100644
+index 00000000..931c218b
+--- /dev/null
++++ b/apps/learning-studio/tests/prompts/prompt-flow-transfers.test.ts
+@@ -0,0 +1,9 @@
++import {it,expect} from "vitest";
++import { DEFAULT_FLOW_TRANSFERS, validateFlowTransferBundle, processFlowTransfer } from "../../src/modules/prompts/prompt-flow-transfers.js";
++it("executes the same typed mapping in preview and execution and rejects protected fields",()=>{
++ const bundle=structuredClone(DEFAULT_FLOW_TRANSFERS);const input={seed:{userBrief:"seed",references:[]},contract:{competencyGoal:"goal"},seedHistory:{previousSummaries:[],history:[]}};
++ expect(processFlowTransfer("outline-input-transfer",bundle,input).output).toEqual({userBrief:"seed",references:[]});
++ (bundle.steps["outline-input-transfer"].safeOps[0] as any).source="flow.contract";(bundle.steps["outline-input-transfer"].safeOps[0] as any).pointer="/competencyGoal";
++ expect(processFlowTransfer("outline-input-transfer",bundle,input).output).toEqual({userBrief:"goal",references:[]});
++ (bundle.steps["outline-input-transfer"].safeOps[0] as any).target="originalRequest";expect(()=>validateFlowTransferBundle(bundle)).toThrow();
++});
+diff --git a/apps/learning-studio/tests/web/PromptWorkbenchPage.test.tsx b/apps/learning-studio/tests/web/PromptWorkbenchPage.test.tsx
+index 08ce77e9..89aa71aa 100644
+--- a/apps/learning-studio/tests/web/PromptWorkbenchPage.test.tsx
++++ b/apps/learning-studio/tests/web/PromptWorkbenchPage.test.tsx
+@@ -152,21 +152,21 @@ it('GET interruption is explicitly retryable with GET only and never looks like
+   await screen.findAllByText('AI 生成中，等待模型返回');
+   expect(c.getTrial).toHaveBeenCalledTimes(2);expect(c.startTrial).not.toHaveBeenCalled();
+ });
+ it.each([['succeeded','shape-failed','已返回，格式未通过'],['failed','not-run','生成失败']])('trial %s/%s has an honest visible terminal status',async(status,shape,label)=>{
+  const c=client();c.getTrial=vi.fn(async()=>({...terminal,status:status as PromptTrial['status'],validation:{status:shape as PromptTrial['validation']['status'],issues:['问题']},error:status==='failed'?'gateway failed':null}));
+  mount(c,'/author/prompts?trialId=trial-1');expect((await screen.findAllByText(label)).length).toBeGreaterThan(0);expect(c.startTrial).not.toHaveBeenCalled();
+ });
+ 
+ it('a delayed preview for A cannot appear in B sidebar after selecting a different node',async()=>{
+  const c=client();let resolve!: (value:Awaited<ReturnType<PromptClient['preview']>>)=>void;
+- c.preview=vi.fn(()=>new Promise(done=>{resolve=done;})); await open(c);const user=userEvent.setup();
++ c.preview=vi.fn(()=>new Promise<Awaited<ReturnType<PromptClient['preview']>>>(done=>{resolve=done;})); await open(c);const user=userEvent.setup();
+  await user.click(screen.getByRole('tab',{name:'上下文与效果'}));
+  await user.click(screen.getByRole('button',{name:'预览实际请求'}));
+  await user.click(screen.getByRole('button',{name:'activity-editor'}));
+  await user.click(screen.getByRole('tab',{name:'上下文与效果'}));
+  await act(async()=>resolve({nodeId:'course-contract',bundleHash:'hash1',request:{system:'stale A system',user:'stale A user'},contextSource:'example',warnings:[]}));
+  expect(screen.queryByText('stale A system')).not.toBeInTheDocument();
+  expect(screen.queryByText('stale A user')).not.toBeInTheDocument();
+  expect(screen.getByRole('button',{name:'activity-editor'})).toHaveAttribute('aria-pressed','true');
+  expect(c.startTrial).not.toHaveBeenCalled();
+ });

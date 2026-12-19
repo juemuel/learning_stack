@@ -1,0 +1,12 @@
+{
+  "realRequests": 5,
+  "model": "dots3-note-prev",
+  "branches": [
+    {
+      "name": "wrong-then-correct",
+      "status": "failed",
+      "reason": "Generation {\"status\":\"failed\",\"jobId\":\"adapt-job-7323a22545ce49ae\",\"slotId\":\"slot-compounding\",\"errorCode\":\"AI_UNAVAILABLE\"}"
+    }
+  ],
+  "updatedAt": "2026-10-08T13:46:53.973Z"
+}

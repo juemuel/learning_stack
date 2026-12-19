@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>真实页面宽屏和窄屏检查</title>
+<style>body{font:14px system-ui}iframe{border:1px solid #ddd;display:block;margin:12px 0}pre{white-space:pre-wrap}</style>
+<h1>真实页面尺寸检查</h1><p>只读加载正式应用，不生成、不提交。不代表操作系统窗口尺寸。</p>
+<iframe title="工作台1280" width="1280" height="800" src="/author/prompts?flowId=flow-296e7ed7-758f-464c-9767-30c0e45ed00c"></iframe>
+<iframe title="工作台1440" width="1440" height="900" src="/author/prompts?flowId=flow-296e7ed7-758f-464c-9767-30c0e45ed00c"></iframe>
+<iframe title="工作台520" width="520" height="800" src="/author/prompts?flowId=flow-296e7ed7-758f-464c-9767-30c0e45ed00c"></iframe>
+<iframe title="课程1440" width="1440" height="900" src="/learn/courses/cfa--level-1"></iframe>
+<iframe title="课程520" width="520" height="800" src="/learn/courses/cfa--level-1"></iframe>
+<pre id="results">等待页面加载</pre>
+<script>
+let n=0;const timer=setInterval(()=>{const result=[...document.querySelectorAll('iframe')].map(f=>{const d=f.contentDocument,w=f.contentWindow,main=d?.querySelector('main'),canvas=d?.querySelector('[aria-label="流程执行无限画布"]'),bar=d?.querySelector('.workbench-run-notices');return {title:f.title,width:w?.innerWidth,height:w?.innerHeight,mainWidth:main?.getBoundingClientRect().width,maxWidth:main?w.getComputedStyle(main).maxWidth:null,canvasHeight:canvas?.getBoundingClientRect().height,canvasPercent:canvas?canvas.getBoundingClientRect().height/w.innerHeight*100:null,barBottom:bar?.getBoundingClientRect().bottom,canvasTop:canvas?.getBoundingClientRect().top,overflow:d?.documentElement.scrollWidth>w?.innerWidth};});document.querySelector('#results').textContent=JSON.stringify(result,null,2);if(++n>=20)clearInterval(timer);},1000);
+</script>

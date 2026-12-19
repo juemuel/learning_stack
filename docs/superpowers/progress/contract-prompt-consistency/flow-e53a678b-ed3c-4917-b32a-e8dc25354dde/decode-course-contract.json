@@ -1,0 +1,244 @@
+{
+  "flowId": "flow-e53a678b-ed3c-4917-b32a-e8dc25354dde",
+  "stepId": "flow-e53a678b-ed3c-4917-b32a-e8dc25354dde-step-001",
+  "record": {
+    "stepId": "flow-e53a678b-ed3c-4917-b32a-e8dc25354dde-step-001",
+    "templateStepId": "decode:course-contract",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:course-contract",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T09:35:27.899Z",
+    "finishedAt": "2026-10-11T09:35:27.902Z",
+    "durationMilliseconds": 3,
+    "callStarted": null,
+    "inputHash": "6bb469072170d744dc62e9c59e12bd1d8eed50e16c0fb7a5b94cabcf920b6b9e",
+    "outputHash": "6c46f44a15e4f68af48e4e9def23b232f7f97859012a5d8a51fe9d576d7b39cc",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\n  \"intent\": {\n    \"subject\": \"期货知识入门课程\",\n    \"inferredGoals\": [\n      \"掌握期货市场的基本概念和运作机制\",\n      \"理解期货合约的要素和交易流程\",\n      \"学会基本的风险管理方法\",\n      \"能够进行简单的模拟交易\"\n    ],\n    \"inferredLearnerBoundary\": [\n      \"不涉及复杂的衍生品定价\",\n      \"不涉及高级交易策略和算法\",\n      \"不涉及具体的市场预测和分析\"\n    ],\n    \"inferredDomainMode\": \"theory\"\n  },\n  \"contract\": {\n    \"courseMode\": \"期货基础知识教学\",\n    \"learnerLevel\": \"beginner\",\n    \"competencyGoal\": \"能够解释期货基本概念，演示交易流程，并应用风险管理原则。\",\n    \"competencyVerbs\": [\"解释\", \"演示\", \"应用\"],\n    \"progression\": [\n      {\n        \"stage\": \"基础概念\",\n        \"purpose\": \"建立期货市场的基本认知，理解期货的定义、功能和市场结构\",\n        \"expectedEvidence\": [\"能解释期货的定义和功能\", \"能识别期货市场的基本参与者\"]\n      },\n      {\n        \"stage\": \"合约与交易\",\n        \"purpose\": \"掌握期货合约的要素、交易规则和流程\",\n        \"expectedEvidence\": [\"能说明期货合约的主要条款\", \"能演示交易下单流程\"]\n      },\n      {\n        \"stage\": \"风险管理\",\n        \"purpose\": \"理解期货交易中的风险，并学会基本的风险管理方法\",\n        \"expectedEvidence\": [\"能识别期货交易的主要风险\", \"能应用基本的风险管理策略\"]\n      },\n      {\n        \"stage\": \"模拟实践\",\n        \"purpose\": \"通过模拟交易巩固知识，提升实际操作能力\",\n        \"expectedEvidence\": [\"能在模拟环境中完成交易\", \"能分析模拟交易结果并调整策略\"]\n      }\n    ],\n    \"learningUnit\": {\n      \"label\": \"期货入门单元\",\n      \"rationale\": \"为零基础学习者提供系统的期货知识框架，从概念到实践逐步深入\",\n      \"expectedScope\": \"涵盖期货基本概念、交易机制、风险管理和模拟实践\"\n    },\n    \"assessment\": {\n      \"purpose\": \"评估学习效果，检测知识掌握和应用能力\",\n      \"formats\": [\"single-choice\", \"multiple-choice\", \"short-answer\", \"self-check\", \"recall-prompt\"],\n      \"relationshipPattern\": \"形成性评估与总结性评估相结合\",\n      \"feedbackMode\": \"即时反馈与延迟反馈结合\"\n    },\n    \"contentPolicy\": {\n      \"requiredSections\": [\"引入\", \"讲解\", \"示范\", \"练习\", \"小结\"],\n      \"optionalSections\": [\"案例分析\", \"小组讨论\", \"拓展阅读\"],\n      \"excludedSections\": [\"高级交易策略\", \"实盘交易\", \"市场预测\"],\n      \"loadRules\": [\n        {\n          \"metric\": \"每次课时长\",\n          \"target\": \"45分钟\",\n          \"maximum\": 60,\n          \"unit\": \"分钟\"\n        },\n        {\n          \"metric\": \"每周学习次数\",\n          \"target\": \"3次\",\n          \"maximum\": 5,\n          \"unit\": \"次\"\n        }\n      ]\n    },\n    \"interactionPolicy\": {\n      \"pacing\": \"循序渐进，每周安排一个主题，逐步深入\",\n      \"attemptBeforeFeedback\": true,\n      \"progressionRule\": \"完成前一阶段测试并达到80分以上可进入下一阶段\"\n    },\n    \"masteryPolicy\": {\n      \"completionEvidence\": [\"完成所有练习题\", \"参与所有课堂讨论\"],\n      \"masteryEvidence\": [\"在模拟交易中实现盈利\", \"能独立分析期货合约并制定交易计划\"],\n      \"reviewTrigger\": \"阶段测试得分低于80%时触发复习\",\n      \"promotionRule\": \"通过阶段测试且模拟交易达到一定准确率后晋升\"\n    },\n    \"grounding\": {\n      \"userSources\": [],\n      \"authorityBoundary\": \"以标准期货教材和权威金融资料为准\",\n      \"freshnessRequirement\": \"每年更新一次，以反映市场变化\"\n    }\n  },\n  \"assumptions\": [\n    {\n      \"key\": \"basic_comprehension\",\n      \"value\": \"用户具备基本的阅读和理解能力，能够学习书面材料\",\n      \"source\": \"ai-inferred\",\n      \"confidence\": \"high\",\n      \"userCorrectionImpact\": \"local\"\n    },\n    {\n      \"key\": \"study_time\",\n      \"value\": \"用户每周有固定的学习时间，可以安排3次学习\",\n      \"source\": \"ai-inferred\",\n      \"confidence\": \"low\",\n      \"userCorrectionImpact\": \"syllabus-wide\"\n    },\n    {\n      \"key\": \"learning_preference\",\n      \"value\": \"用户偏好通过阅读和练习来学习，而不是视频或口头讲解\",\n      \"source\": \"ai-inferred\",\n      \"confidence\": \"low\",\n      \"userCorrectionImpact\": \"local\"\n    },\n    {\n      \"key\": \"math_background\",\n      \"value\": \"用户具备基本的数学计算能力，能够理解期货价格计算\",\n      \"source\": \"ai-inferred\",\n      \"confidence\": \"medium\",\n      \"userCorrectionImpact\": \"local\"\n    },\n    {\n      \"key\": \"market_relevance\",\n      \"value\": \"用户学习的期货市场为国内或国际通用市场，不特定于某个具体交易所\",\n      \"source\": \"ai-inferred\",\n      \"confidence\": \"high\",\n      \"userCorrectionImpact\": \"contract-wide\"\n    }\n  ],\n  \"evidence\": [\n    {\n      \"rulePath\": \"learnerLevel\",\n      \"source\": \"seed\",\n      \"note\": \"用户明确要求从零学习，因此设置为beginner\"\n    },\n    {\n      \"rulePath\": \"progression\",\n      \"source\": \"seed\",\n      \"note\": \"用户要求循序渐进，因此设计多阶段递进\"\n    },\n    {\n      \"rulePath\": \"contentPolicy.requiredSections\",\n      \"source\": \"ai-inferred\",\n      \"note\": \"根据通用教学原则，设置引入、讲解等环节\"\n    },\n    {\n      \"rulePath\": \"assessment.formats\",\n      \"source\": \"ai-inferred\",\n      \"note\": \"根据系统允许的格式，选择了多种评估形式\"\n    },\n    {\n      \"rulePath\": \"interactionPolicy.pacing\",\n      \"source\": \"ai-inferred\",\n      \"note\": \"基于用户对循序渐进的要求，推导出每周主题式节奏\"\n    }\n  ],\n  \"unresolved\": [\n    {\n      \"key\": \"study_time\",\n      \"reason\": \"用户未提供具体的学习时间安排，当前节奏是暂定的\",\n      \"severity\": \"needs-confirmation\"\n    },\n    {\n      \"key\": \"learning_preference\",\n      \"reason\": \"用户未说明偏好哪种学习方式，当前假设为阅读和练习\",\n      \"severity\": \"needs-confirmation\"\n    }\n  ]\n}"
+  },
+  "output": {
+    "intent": {
+      "subject": "期货知识入门课程",
+      "inferredGoals": [
+        "掌握期货市场的基本概念和运作机制",
+        "理解期货合约的要素和交易流程",
+        "学会基本的风险管理方法",
+        "能够进行简单的模拟交易"
+      ],
+      "inferredLearnerBoundary": [
+        "不涉及复杂的衍生品定价",
+        "不涉及高级交易策略和算法",
+        "不涉及具体的市场预测和分析"
+      ],
+      "inferredDomainMode": "theory"
+    },
+    "contract": {
+      "courseMode": "期货基础知识教学",
+      "learnerLevel": "beginner",
+      "competencyGoal": "能够解释期货基本概念，演示交易流程，并应用风险管理原则。",
+      "competencyVerbs": [
+        "解释",
+        "演示",
+        "应用"
+      ],
+      "progression": [
+        {
+          "stage": "基础概念",
+          "purpose": "建立期货市场的基本认知，理解期货的定义、功能和市场结构",
+          "expectedEvidence": [
+            "能解释期货的定义和功能",
+            "能识别期货市场的基本参与者"
+          ]
+        },
+        {
+          "stage": "合约与交易",
+          "purpose": "掌握期货合约的要素、交易规则和流程",
+          "expectedEvidence": [
+            "能说明期货合约的主要条款",
+            "能演示交易下单流程"
+          ]
+        },
+        {
+          "stage": "风险管理",
+          "purpose": "理解期货交易中的风险，并学会基本的风险管理方法",
+          "expectedEvidence": [
+            "能识别期货交易的主要风险",
+            "能应用基本的风险管理策略"
+          ]
+        },
+        {
+          "stage": "模拟实践",
+          "purpose": "通过模拟交易巩固知识，提升实际操作能力",
+          "expectedEvidence": [
+            "能在模拟环境中完成交易",
+            "能分析模拟交易结果并调整策略"
+          ]
+        }
+      ],
+      "learningUnit": {
+        "label": "期货入门单元",
+        "rationale": "为零基础学习者提供系统的期货知识框架，从概念到实践逐步深入",
+        "expectedScope": "涵盖期货基本概念、交易机制、风险管理和模拟实践"
+      },
+      "assessment": {
+        "purpose": "评估学习效果，检测知识掌握和应用能力",
+        "formats": [
+          "single-choice",
+          "multiple-choice",
+          "short-answer",
+          "self-check",
+          "recall-prompt"
+        ],
+        "relationshipPattern": "形成性评估与总结性评估相结合",
+        "feedbackMode": "即时反馈与延迟反馈结合"
+      },
+      "contentPolicy": {
+        "requiredSections": [
+          "引入",
+          "讲解",
+          "示范",
+          "练习",
+          "小结"
+        ],
+        "optionalSections": [
+          "案例分析",
+          "小组讨论",
+          "拓展阅读"
+        ],
+        "excludedSections": [
+          "高级交易策略",
+          "实盘交易",
+          "市场预测"
+        ],
+        "loadRules": [
+          {
+            "metric": "每次课时长",
+            "target": "45分钟",
+            "maximum": 60,
+            "unit": "分钟"
+          },
+          {
+            "metric": "每周学习次数",
+            "target": "3次",
+            "maximum": 5,
+            "unit": "次"
+          }
+        ]
+      },
+      "interactionPolicy": {
+        "pacing": "循序渐进，每周安排一个主题，逐步深入",
+        "attemptBeforeFeedback": true,
+        "progressionRule": "完成前一阶段测试并达到80分以上可进入下一阶段"
+      },
+      "masteryPolicy": {
+        "completionEvidence": [
+          "完成所有练习题",
+          "参与所有课堂讨论"
+        ],
+        "masteryEvidence": [
+          "在模拟交易中实现盈利",
+          "能独立分析期货合约并制定交易计划"
+        ],
+        "reviewTrigger": "阶段测试得分低于80%时触发复习",
+        "promotionRule": "通过阶段测试且模拟交易达到一定准确率后晋升"
+      },
+      "grounding": {
+        "userSources": [],
+        "authorityBoundary": "以标准期货教材和权威金融资料为准",
+        "freshnessRequirement": "每年更新一次，以反映市场变化"
+      }
+    },
+    "assumptions": [
+      {
+        "key": "basic_comprehension",
+        "value": "用户具备基本的阅读和理解能力，能够学习书面材料",
+        "source": "ai-inferred",
+        "confidence": "high",
+        "userCorrectionImpact": "local"
+      },
+      {
+        "key": "study_time",
+        "value": "用户每周有固定的学习时间，可以安排3次学习",
+        "source": "ai-inferred",
+        "confidence": "low",
+        "userCorrectionImpact": "syllabus-wide"
+      },
+      {
+        "key": "learning_preference",
+        "value": "用户偏好通过阅读和练习来学习，而不是视频或口头讲解",
+        "source": "ai-inferred",
+        "confidence": "low",
+        "userCorrectionImpact": "local"
+      },
+      {
+        "key": "math_background",
+        "value": "用户具备基本的数学计算能力，能够理解期货价格计算",
+        "source": "ai-inferred",
+        "confidence": "medium",
+        "userCorrectionImpact": "local"
+      },
+      {
+        "key": "market_relevance",
+        "value": "用户学习的期货市场为国内或国际通用市场，不特定于某个具体交易所",
+        "source": "ai-inferred",
+        "confidence": "high",
+        "userCorrectionImpact": "contract-wide"
+      }
+    ],
+    "evidence": [
+      {
+        "rulePath": "learnerLevel",
+        "source": "seed",
+        "note": "用户明确要求从零学习，因此设置为beginner"
+      },
+      {
+        "rulePath": "progression",
+        "source": "seed",
+        "note": "用户要求循序渐进，因此设计多阶段递进"
+      },
+      {
+        "rulePath": "contentPolicy.requiredSections",
+        "source": "ai-inferred",
+        "note": "根据通用教学原则，设置引入、讲解等环节"
+      },
+      {
+        "rulePath": "assessment.formats",
+        "source": "ai-inferred",
+        "note": "根据系统允许的格式，选择了多种评估形式"
+      },
+      {
+        "rulePath": "interactionPolicy.pacing",
+        "source": "ai-inferred",
+        "note": "基于用户对循序渐进的要求，推导出每周主题式节奏"
+      }
+    ],
+    "unresolved": [
+      {
+        "key": "study_time",
+        "reason": "用户未提供具体的学习时间安排，当前节奏是暂定的",
+        "severity": "needs-confirmation"
+      },
+      {
+        "key": "learning_preference",
+        "reason": "用户未说明偏好哪种学习方式，当前假设为阅读和练习",
+        "severity": "needs-confirmation"
+      }
+    ]
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "6bb469072170d744dc62e9c59e12bd1d8eed50e16c0fb7a5b94cabcf920b6b9e",
+  "outputHash": "6c46f44a15e4f68af48e4e9def23b232f7f97859012a5d8a51fe9d576d7b39cc",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

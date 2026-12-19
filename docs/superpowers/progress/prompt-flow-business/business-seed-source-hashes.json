@@ -1,0 +1,34 @@
+[
+  {
+    "path": "src/web/components/prompt-flow-business.ts",
+    "sha256": "DC4F78A4DFA38D7389999B2C9C1A37302126A94C0B855B9A38745390E1E17AD0"
+  },
+  {
+    "path": "src/web/components/PromptFlowExecutionCanvas.tsx",
+    "sha256": "EBA6ECE28F8DA7FCBA1C3B3618518EAC973D1AD5ACD18F71A46C7D9CE369F3FB"
+  },
+  {
+    "path": "src/web/components/PromptFlowRunPanel.tsx",
+    "sha256": "B54069ABC3B79A1B91441C2C27CFCACB891D2570E220ED8CF2DAEB7CD70DD6F0"
+  },
+  {
+    "path": "src/web/styles.css",
+    "sha256": "103EDDE22F133C4C1BD096451157DB5F5E3DDDD6E124355A1F53AC05A11DAB53"
+  },
+  {
+    "path": "tests/web/prompt-flow-business.test.ts",
+    "sha256": "0F1FEA6CAF85D631D189700EF11C11DB005474062E97CA069E8F8104E3F78991"
+  },
+  {
+    "path": "tests/web/prompt-flow-execution-canvas.test.tsx",
+    "sha256": "0943AE2DB3C05111AF74BBF83190F7B989530422E031A964A727EA51C294B050"
+  },
+  {
+    "path": "tests/web/prompt-flow-run-panel.test.tsx",
+    "sha256": "480CC16F6C5CD59D62247E1E34A2B8ED74FFAFCFF7B69913775D16C843503A71"
+  },
+  {
+    "path": "tests/web/PromptWorkbenchPage.test.tsx",
+    "sha256": "C35C1067AEA253FD54B74ED27923372EAE33BD16B3AF7C813EFEC23F32A6465E"
+  }
+]

@@ -1,0 +1,549 @@
+{
+  "flowId": "flow-a01f3858-dd5e-4f8a-95dc-a23f4aa022f2",
+  "stepId": "flow-a01f3858-dd5e-4f8a-95dc-a23f4aa022f2-step-011",
+  "record": {
+    "stepId": "flow-a01f3858-dd5e-4f8a-95dc-a23f4aa022f2-step-011",
+    "templateStepId": "plan-gate",
+    "kind": "gate",
+    "nodeId": null,
+    "operationId": "plan-gate",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T19:01:02.348Z",
+    "finishedAt": "2026-10-11T19:01:02.353Z",
+    "durationMilliseconds": 5,
+    "callStarted": null,
+    "inputHash": "8afc2a260d44f1065dbab4fe31561d78473ee8d0efb1351893b4fd7e5b332577",
+    "outputHash": "f31df9a9863604c91749ceb2ae1e488b1d3a22e986410e8167a2676182a4bfc3",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "context": {
+      "identity": {
+        "courseId": "cfa--level-1",
+        "syllabusRevisionId": "syl-00b188c8058340e3",
+        "blueprintId": "v2",
+        "learnerId": "default"
+      },
+      "contractRevisionId": "ctr-30d7fd8dbe6e4e10",
+      "learningDesign": {
+        "courseMode": "generic-course",
+        "learnerLevel": "基础入门并逐步进阶",
+        "competencyGoal": "解释各主题概念、计算原创问题并判断应用条件",
+        "competencyVerbs": [
+          "解释",
+          "计算",
+          "判断"
+        ],
+        "progression": [
+          {
+            "stage": "逐主题学习",
+            "purpose": "完成各版本目标并根据真实作答调整下一活动",
+            "expectedEvidence": [
+              "独立迁移练习",
+              "唯一原因判断与实际作答反馈"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "Activity",
+          "rationale": "版本按主题组织，每个活动承接先前真实学习证据",
+          "expectedScope": "每个活动聚焦当前目标，整版冻结路线覆盖全部版本范围"
+        },
+        "assessment": {
+          "purpose": "检验本步独立迁移与因果理解",
+          "formats": [
+            "short-answer",
+            "single-choice"
+          ],
+          "relationshipPattern": "activity-end",
+          "feedbackMode": "actual-attempt-feedback"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ],
+          "optionalSections": [
+            "跨步联系"
+          ],
+          "excludedSections": [
+            "未提交检查点答案泄漏",
+            "未经核实的考试权重和官方规则",
+            "聊天运行指令"
+          ],
+          "loadRules": []
+        },
+        "grounding": {
+          "userSources": [
+            "旧课程已记录的版本标题、目标和主题范围"
+          ],
+          "authorityBoundary": "旧元数据为导入配置，不是AI教学正文，也不是已核验官方规则或投资建议；使用原创解释和练习",
+          "freshnessRequirement": "年份、准则、考试规则等变化事项在教学前核实，不继承未核实权重"
+        },
+        "interactionPolicy": {
+          "pacing": "stepwise",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "依据真实作答修复实际误区，同时完整教授当前目标；不臆造错误"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "activity-completion"
+          ],
+          "masteryEvidence": [
+            "independent-transfer",
+            "explicit-review"
+          ],
+          "reviewTrigger": "incorrect-or-low-confidence",
+          "promotionRule": "completion-does-not-imply-mastery"
+        }
+      },
+      "teachingNorms": {
+        "languageStyle": "中文清晰讲解，保留必要英文术语；原始元数据导入配置",
+        "learningDesign": {
+          "courseMode": "generic-course",
+          "learnerLevel": "基础入门并逐步进阶",
+          "competencyGoal": "解释各主题概念、计算原创问题并判断应用条件",
+          "competencyVerbs": [
+            "解释",
+            "计算",
+            "判断"
+          ],
+          "progression": [
+            {
+              "stage": "逐主题学习",
+              "purpose": "完成各版本目标并根据真实作答调整下一活动",
+              "expectedEvidence": [
+                "独立迁移练习",
+                "唯一原因判断与实际作答反馈"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "Activity",
+            "rationale": "版本按主题组织，每个活动承接先前真实学习证据",
+            "expectedScope": "每个活动聚焦当前目标，整版冻结路线覆盖全部版本范围"
+          },
+          "assessment": {
+            "purpose": "检验本步独立迁移与因果理解",
+            "formats": [
+              "short-answer",
+              "single-choice"
+            ],
+            "relationshipPattern": "activity-end",
+            "feedbackMode": "actual-attempt-feedback"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ],
+            "optionalSections": [
+              "跨步联系"
+            ],
+            "excludedSections": [
+              "未提交检查点答案泄漏",
+              "未经核实的考试权重和官方规则",
+              "聊天运行指令"
+            ],
+            "loadRules": []
+          },
+          "grounding": {
+            "userSources": [
+              "旧课程已记录的版本标题、目标和主题范围"
+            ],
+            "authorityBoundary": "旧元数据为导入配置，不是AI教学正文，也不是已核验官方规则或投资建议；使用原创解释和练习",
+            "freshnessRequirement": "年份、准则、考试规则等变化事项在教学前核实，不继承未核实权重"
+          },
+          "interactionPolicy": {
+            "pacing": "stepwise",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "依据真实作答修复实际误区，同时完整教授当前目标；不臆造错误"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "activity-completion"
+            ],
+            "masteryEvidence": [
+              "independent-transfer",
+              "explicit-review"
+            ],
+            "reviewTrigger": "incorrect-or-low-confidence",
+            "promotionRule": "completion-does-not-imply-mastery"
+          }
+        },
+        "interactionRules": [
+          "每个活动只满足当前目标的适用教学要求，不强制整版全部要求落在每个活动。",
+          "v2先讲货币时间价值：PV/FV含义、单位、条件与双向一期代入；再讲复利：逐期基数、前期利息再生息、指数重复因子、公平单利比较与可观察参数实验；随后收益率、统计和概率按完整目标冻结合理路线。",
+          "检查点使用独立参数及唯一因果题，不在讲解或其他同时显示的题中泄漏答案；反馈须基于真实作答。",
+          "有前误区时承接实际题干、选项含义与反馈，修复误区并完整展开本步新目标；完成不等于长期掌握。"
+        ],
+        "requiredContentSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      },
+      "blueprint": {
+        "id": "v2",
+        "title": "Quantitative Methods：TVM、收益率、统计描述",
+        "introduction": "Quantitative Methods",
+        "learningGoal": "打牢计算器逻辑、货币时间价值和基础统计。",
+        "scope": "Quantitative Methods；time value of money；returns；statistics；probability",
+        "estimatedStudyTime": "按实际Activity路线和学习节奏确定",
+        "boundaries": {
+          "professional": [
+            "课程用于概念训练和原创练习，不构成投资建议"
+          ],
+          "safety": [],
+          "copyright": [
+            "使用原创解释和练习，不复制官方教材或题库"
+          ]
+        }
+      },
+      "previousSummaries": [
+        "创作要求（不是已学内容或掌握证据；不得替换冻结教学设计）：我想从零学一年存钱的现值和终值，用手机普通计算器教我算。先固定利率，只改变存钱金额做小实验；练习用选择题。"
+      ]
+    },
+    "output": {
+      "slots": [
+        {
+          "slotId": "slot0",
+          "order": 0,
+          "title": "货币时间价值基础：现值与终值",
+          "goal": "理解现值与终值的含义、单位与单期代入",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "理解现值与终值含义"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例"
+          ]
+        },
+        {
+          "slotId": "slot1",
+          "order": 1,
+          "title": "复利计算与单利比较",
+          "goal": "掌握复利计算，理解利息再生息与指数因子",
+          "dependsOn": [
+            "slot0"
+          ],
+          "requiredCoverage": [
+            "掌握复利计算"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验"
+          ]
+        },
+        {
+          "slotId": "slot2",
+          "order": 2,
+          "title": "收益率计算与判断",
+          "goal": "理解收益率概念，能计算并判断应用条件",
+          "dependsOn": [
+            "slot1"
+          ],
+          "requiredCoverage": [
+            "理解收益率计算"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot3",
+          "order": 3,
+          "title": "基础统计描述",
+          "goal": "掌握均值、标准差等统计量",
+          "dependsOn": [
+            "slot2"
+          ],
+          "requiredCoverage": [
+            "掌握统计描述"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot4",
+          "order": 4,
+          "title": "概率基础与综合应用",
+          "goal": "理解概率基础，并综合运用所学",
+          "dependsOn": [
+            "slot3"
+          ],
+          "requiredCoverage": [
+            "打牢计算器逻辑、货币时间价值和基础统计。",
+            "完成各版本目标并根据真实作答调整下一活动",
+            "独立迁移练习",
+            "唯一原因判断与实际作答反馈",
+            "理解概率基础"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        }
+      ],
+      "requiredCoverage": [
+        "理解现值与终值含义",
+        "掌握复利计算",
+        "理解收益率计算",
+        "掌握统计描述",
+        "理解概率基础",
+        "打牢计算器逻辑、货币时间价值和基础统计。",
+        "完成各版本目标并根据真实作答调整下一活动",
+        "独立迁移练习",
+        "唯一原因判断与实际作答反馈"
+      ]
+    }
+  },
+  "output": {
+    "planId": "plan-4201daa4db52eb54",
+    "identity": {
+      "courseId": "cfa--level-1",
+      "syllabusRevisionId": "syl-00b188c8058340e3",
+      "blueprintId": "v2",
+      "learnerId": "default"
+    },
+    "slots": [
+      {
+        "slotId": "slot0",
+        "order": 0,
+        "title": "货币时间价值基础：现值与终值",
+        "goal": "理解现值与终值的含义、单位与单期代入",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "理解现值与终值含义"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例"
+        ]
+      },
+      {
+        "slotId": "slot1",
+        "order": 1,
+        "title": "复利计算与单利比较",
+        "goal": "掌握复利计算，理解利息再生息与指数因子",
+        "dependsOn": [
+          "slot0"
+        ],
+        "requiredCoverage": [
+          "掌握复利计算"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小实验"
+        ]
+      },
+      {
+        "slotId": "slot2",
+        "order": 2,
+        "title": "收益率计算与判断",
+        "goal": "理解收益率概念，能计算并判断应用条件",
+        "dependsOn": [
+          "slot1"
+        ],
+        "requiredCoverage": [
+          "理解收益率计算"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小结"
+        ]
+      },
+      {
+        "slotId": "slot3",
+        "order": 3,
+        "title": "基础统计描述",
+        "goal": "掌握均值、标准差等统计量",
+        "dependsOn": [
+          "slot2"
+        ],
+        "requiredCoverage": [
+          "掌握统计描述"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      },
+      {
+        "slotId": "slot4",
+        "order": 4,
+        "title": "概率基础与综合应用",
+        "goal": "理解概率基础，并综合运用所学",
+        "dependsOn": [
+          "slot3"
+        ],
+        "requiredCoverage": [
+          "打牢计算器逻辑、货币时间价值和基础统计。",
+          "完成各版本目标并根据真实作答调整下一活动",
+          "独立迁移练习",
+          "唯一原因判断与实际作答反馈",
+          "理解概率基础"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      }
+    ],
+    "requiredCoverage": [
+      "理解现值与终值含义",
+      "掌握复利计算",
+      "理解收益率计算",
+      "掌握统计描述",
+      "理解概率基础",
+      "打牢计算器逻辑、货币时间价值和基础统计。",
+      "完成各版本目标并根据真实作答调整下一活动",
+      "独立迁移练习",
+      "唯一原因判断与实际作答反馈"
+    ],
+    "inputHash": "eb68d865c86fc619702ea25b55c6865313f77b042dabd0cf0f46316ab2d604d0",
+    "generatedAt": "2026-10-11T19:01:02.353Z"
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "8afc2a260d44f1065dbab4fe31561d78473ee8d0efb1351893b4fd7e5b332577",
+  "outputHash": "f31df9a9863604c91749ceb2ae1e488b1d3a22e986410e8167a2676182a4bfc3",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": {
+    "ok": true,
+    "value": {
+      "slots": [
+        {
+          "slotId": "slot0",
+          "order": 0,
+          "title": "货币时间价值基础：现值与终值",
+          "goal": "理解现值与终值的含义、单位与单期代入",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "理解现值与终值含义"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例"
+          ]
+        },
+        {
+          "slotId": "slot1",
+          "order": 1,
+          "title": "复利计算与单利比较",
+          "goal": "掌握复利计算，理解利息再生息与指数因子",
+          "dependsOn": [
+            "slot0"
+          ],
+          "requiredCoverage": [
+            "掌握复利计算"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验"
+          ]
+        },
+        {
+          "slotId": "slot2",
+          "order": 2,
+          "title": "收益率计算与判断",
+          "goal": "理解收益率概念，能计算并判断应用条件",
+          "dependsOn": [
+            "slot1"
+          ],
+          "requiredCoverage": [
+            "理解收益率计算"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot3",
+          "order": 3,
+          "title": "基础统计描述",
+          "goal": "掌握均值、标准差等统计量",
+          "dependsOn": [
+            "slot2"
+          ],
+          "requiredCoverage": [
+            "掌握统计描述"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot4",
+          "order": 4,
+          "title": "概率基础与综合应用",
+          "goal": "理解概率基础，并综合运用所学",
+          "dependsOn": [
+            "slot3"
+          ],
+          "requiredCoverage": [
+            "打牢计算器逻辑、货币时间价值和基础统计。",
+            "完成各版本目标并根据真实作答调整下一活动",
+            "独立迁移练习",
+            "唯一原因判断与实际作答反馈",
+            "理解概率基础"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        }
+      ],
+      "requiredCoverage": [
+        "理解现值与终值含义",
+        "掌握复利计算",
+        "理解收益率计算",
+        "掌握统计描述",
+        "理解概率基础",
+        "打牢计算器逻辑、货币时间价值和基础统计。",
+        "完成各版本目标并根据真实作答调整下一活动",
+        "独立迁移练习",
+        "唯一原因判断与实际作答反馈"
+      ]
+    },
+    "gateVersion": "adaptive-activity-v1",
+    "checkedAt": "2026-10-11T19:01:02.353Z",
+    "semantic": "not-run"
+  }
+}

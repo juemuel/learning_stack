@@ -1,0 +1,63 @@
+{
+  "flowId": "flow-624c3d78-5fe3-4018-bb43-e5f150a688ac",
+  "stepId": "flow-624c3d78-5fe3-4018-bb43-e5f150a688ac-step-010",
+  "record": {
+    "stepId": "flow-624c3d78-5fe3-4018-bb43-e5f150a688ac-step-010",
+    "templateStepId": "decode:activity-plan",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:activity-plan",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-10T22:47:16.455Z",
+    "finishedAt": "2026-10-10T22:47:16.463Z",
+    "durationMilliseconds": 8,
+    "callStarted": null,
+    "inputHash": "9548154c880efa2c9374ea881b0f5f2f3855247f4152f18b4ad77ba094ea10be",
+    "outputHash": "919433c5cc3a7a6d469290be01ac06d960509501c40369b2e9d08feff76063fe",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\n  \"slots\": [\n    {\n      \"slotId\": \"slot0\",\n      \"order\": 0,\n      \"title\": \"基础认知\",\n      \"goal\": \"能识别汇报结构，能列举汇报要素\",\n      \"dependsOn\": [],\n      \"requiredCoverage\": [\n        \"理解汇报核心要素与常见误区\",\n        \"能识别汇报结构\",\n        \"能列举汇报要素\",\n        \"能识别汇报结构，能列举汇报要素\"\n      ],\n      \"requiredSections\": [\n        \"汇报结构\",\n        \"核心要素\",\n        \"案例分析\"\n      ]\n    }\n  ],\n  \"requiredCoverage\": [\n    \"理解汇报核心要素与常见误区\",\n    \"能识别汇报结构\",\n    \"能列举汇报要素\",\n    \"能识别汇报结构，能列举汇报要素\"\n  ]\n}"
+  },
+  "output": {
+    "slots": [
+      {
+        "slotId": "slot0",
+        "order": 0,
+        "title": "基础认知",
+        "goal": "能识别汇报结构，能列举汇报要素",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "理解汇报核心要素与常见误区",
+          "能识别汇报结构",
+          "能列举汇报要素",
+          "能识别汇报结构，能列举汇报要素"
+        ],
+        "requiredSections": [
+          "汇报结构",
+          "核心要素",
+          "案例分析"
+        ]
+      }
+    ],
+    "requiredCoverage": [
+      "理解汇报核心要素与常见误区",
+      "能识别汇报结构",
+      "能列举汇报要素",
+      "能识别汇报结构，能列举汇报要素"
+    ]
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "9548154c880efa2c9374ea881b0f5f2f3855247f4152f18b4ad77ba094ea10be",
+  "outputHash": "919433c5cc3a7a6d469290be01ac06d960509501c40369b2e9d08feff76063fe",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

@@ -1,0 +1,64 @@
+{
+  "source": "manual enumeration of final published prose/table/formula/question/feedback and summaries, including editor additions; no teaching or answer changes",
+  "checks": [
+    {
+      "location": "slot0 parameter table",
+      "expression": "5% = 0.05",
+      "computed": 0.05,
+      "displayed": 0.05,
+      "agreement": true
+    },
+    {
+      "location": "slot0 worked FV and table",
+      "expression": "100 * (1 + 0.05)",
+      "computed": 105,
+      "displayed": 105,
+      "agreement": true
+    },
+    {
+      "location": "slot0 table interest",
+      "expression": "100 * 0.05",
+      "computed": 5,
+      "displayed": 5,
+      "agreement": true
+    },
+    {
+      "location": "slot0 table balance",
+      "expression": "100 + 5",
+      "computed": 105,
+      "displayed": 105,
+      "agreement": true
+    },
+    {
+      "location": "slot0 worked PV and table",
+      "expression": "105 / (1 + 0.05)",
+      "computed": 100,
+      "displayed": 100,
+      "agreement": true
+    },
+    {
+      "location": "slot0-q1 correct choice and feedback",
+      "expression": "240 / (1 + 0.04)",
+      "computed": 230.76923076923077,
+      "displayed": 230.77,
+      "precision": "currency rounded to cents",
+      "agreement": true
+    },
+    {
+      "location": "slot0-q1 incorrect feedback",
+      "expression": "240 * 1.04",
+      "computed": 249.60000000000002,
+      "displayed": 249.6,
+      "agreement": true
+    },
+    {
+      "location": "slot0-q1 incorrect feedback",
+      "expression": "240 * (1 - 0.04)",
+      "computed": 230.39999999999998,
+      "displayed": 230.4,
+      "agreement": true
+    }
+  ],
+  "scope": "arithmetic only; economic meaning/coverage and full independent rubric remain reviewer responsibility",
+  "allArithmeticAgrees": true
+}

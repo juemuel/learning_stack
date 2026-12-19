@@ -1,0 +1,60 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - paragraph: Learning Studio
+  - navigation "工作区切换":
+    - link "学习":
+      - /url: /learn/courses
+    - link "制作":
+      - /url: /author/courses
+- navigation "工作区导航":
+  - paragraph: 学习
+  - link "课程":
+    - /url: /learn/courses
+  - paragraph: 制作
+  - link "课程库":
+    - /url: /author/courses
+  - link "用 AI 创建课程":
+    - /url: /author/syllabus/new
+  - link "AI 提示词":
+    - /url: /author/prompts
+- main:
+  - link "返回创作工作台":
+    - /url: /author/prompts?flowId=flow-296e7ed7-758f-464c-9767-30c0e45ed00c
+  - link "← 返回课程列表":
+    - /url: /learn/courses
+  - heading "工作台验收 · CFA TVM渐进检查点" [level=1]
+  - paragraph:
+    - generic: 共 9 个版本 · 已完成 0 个 · 已生成 1 个
+  - region "版本路线":
+    - heading "版本路线" [level=2]
+    - paragraph: 版本按顺序解锁；逐 Activity 学习在进入版本后生成当前活动，完成检查点后携带作答信息生成下一步。
+    - list:
+      - generic: v2
+      - link "Quantitative Methods：TVM、收益率、统计描述":
+        - /url: /learn/courses/wcb98d2e1941a6ddf9/versions/v2
+      - generic: 已生成 · 可学习
+      - generic: v3
+      - generic: Financial Statement Analysis：三表与比率
+      - generic: 完成 v2 后解锁
+      - generic: v4
+      - generic: Economics：微观、宏观、国际经济
+      - generic: 完成 v3 后解锁
+      - generic: v5
+      - generic: Corporate Issuers：企业财务与治理
+      - generic: 完成 v4 后解锁
+      - generic: v6
+      - generic: Equity Investments：市场、行业与估值
+      - generic: 完成 v5 后解锁
+      - generic: v7
+      - generic: Fixed Income：债券定价与风险
+      - generic: 完成 v6 后解锁
+      - generic: v8
+      - generic: Derivatives：基础合约与风险管理
+      - generic: 完成 v7 后解锁
+      - generic: v9
+      - generic: Alternative Investments：另类资产
+      - generic: 完成 v8 后解锁
+      - generic: v10
+      - generic: Portfolio Management：组合与风险
+      - generic: 完成 v9 后解锁

@@ -1,0 +1,20 @@
+{
+  "codeSha": "c7fd2dd6587e1c5a6fb8b86e068ad3bc29a74060",
+  "pipelineVersion": "adaptive-ai-editor-v1",
+  "providerModel": "dots3-note-prev",
+  "route": "wrong-only",
+  "purpose": "controlled sample after independent review of generic frozen-goal/purpose coverage prompt fix; iteration-8 rejection preserved",
+  "expectedMaxRequests": 5,
+  "scriptGlobalCap": 12,
+  "timeoutMs": 180000,
+  "bootstrapWaitMs": 570000,
+  "subsequentWaitMs": 390000,
+  "humanInputs": "manual public CFA contract and outline; synthetic script answers, not real learner evidence",
+  "realOutputs": "provider plan/draft/editor; no manual content replacement",
+  "priorGenerationRequests": 51,
+  "priorRawResponses": 49,
+  "priorTimeouts": 2,
+  "modelsReadOnlyRequests": 1,
+  "previousNormalizationEvents": 0,
+  "createdAt": "2026-10-08T13:38:19.0337454Z"
+}

@@ -1,0 +1,225 @@
+{
+  "method": "同源真实应用 iframe 视口的只读 DOM 测量；不是 OS 窗口尺寸",
+  "capturedAt": "2026-10-11T17:37:26.326Z",
+  "frames": {
+    "desktop1280": {
+      "status": "measured",
+      "attempts": 4,
+      "requestedViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "actualIframeViewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "documentClientWidth": 1280,
+        "documentClientHeight": 800
+      },
+      "canvasViewport": {
+        "x": 455,
+        "y": 176,
+        "top": 176,
+        "bottom": 761,
+        "left": 455,
+        "right": 1267,
+        "width": 812,
+        "height": 585
+      },
+      "canvasHeightRatio": 0.73,
+      "canvasHeightPercent": 73.13,
+      "desktopHeightTargetPassed": true,
+      "page": {
+        "x": 228,
+        "y": 62,
+        "top": 62,
+        "bottom": 794,
+        "left": 228,
+        "right": 1268,
+        "width": 1040,
+        "height": 732
+      },
+      "main": {
+        "x": 228,
+        "y": 142,
+        "top": 142,
+        "bottom": 794,
+        "left": 228,
+        "right": 1268,
+        "width": 1040,
+        "height": 652
+      },
+      "library": {
+        "x": 228,
+        "y": 142,
+        "top": 142,
+        "bottom": 794,
+        "left": 228,
+        "right": 446,
+        "width": 218,
+        "height": 652
+      },
+      "rightSidebar": null,
+      "overflow": {
+        "documentScrollWidth": 1280,
+        "documentScrollHeight": 800,
+        "bodyScrollWidth": 1280,
+        "bodyScrollHeight": 800,
+        "horizontal": false,
+        "vertical": false,
+        "canvasOverflowX": "hidden",
+        "canvasOverflowY": "hidden",
+        "bodyOverflowX": "visible",
+        "bodyOverflowY": "visible"
+      },
+      "selectedRecord": "正在查看记录：flow-d06a3e11-de9f-4fdb-beb7-ddf7469418de",
+      "phase": "本次试跑完成流程总耗时：352.094 秒已调用 4 / 最多 4重新读取流程状态（GET）",
+      "url": "/author/prompts?flowId=flow-d06a3e11-de9f-4fdb-beb7-ddf7469418de"
+    },
+    "desktop1440": {
+      "status": "measured",
+      "attempts": 4,
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "actualIframeViewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "documentClientWidth": 1440,
+        "documentClientHeight": 900
+      },
+      "canvasViewport": {
+        "x": 455,
+        "y": 176,
+        "top": 176,
+        "bottom": 861,
+        "left": 455,
+        "right": 1427,
+        "width": 972,
+        "height": 685
+      },
+      "canvasHeightRatio": 0.76,
+      "canvasHeightPercent": 76.11,
+      "desktopHeightTargetPassed": true,
+      "page": {
+        "x": 228,
+        "y": 62,
+        "top": 62,
+        "bottom": 894,
+        "left": 228,
+        "right": 1428,
+        "width": 1200,
+        "height": 832
+      },
+      "main": {
+        "x": 228,
+        "y": 142,
+        "top": 142,
+        "bottom": 894,
+        "left": 228,
+        "right": 1428,
+        "width": 1200,
+        "height": 752
+      },
+      "library": {
+        "x": 228,
+        "y": 142,
+        "top": 142,
+        "bottom": 894,
+        "left": 228,
+        "right": 446,
+        "width": 218,
+        "height": 752
+      },
+      "rightSidebar": null,
+      "overflow": {
+        "documentScrollWidth": 1440,
+        "documentScrollHeight": 900,
+        "bodyScrollWidth": 1440,
+        "bodyScrollHeight": 900,
+        "horizontal": false,
+        "vertical": false,
+        "canvasOverflowX": "hidden",
+        "canvasOverflowY": "hidden",
+        "bodyOverflowX": "visible",
+        "bodyOverflowY": "visible"
+      },
+      "selectedRecord": "正在查看记录：flow-d06a3e11-de9f-4fdb-beb7-ddf7469418de",
+      "phase": "本次试跑完成流程总耗时：352.094 秒已调用 4 / 最多 4重新读取流程状态（GET）",
+      "url": "/author/prompts?flowId=flow-d06a3e11-de9f-4fdb-beb7-ddf7469418de"
+    },
+    "narrow520": {
+      "status": "measured",
+      "attempts": 5,
+      "requestedViewport": {
+        "width": 520,
+        "height": 800
+      },
+      "actualIframeViewport": {
+        "innerWidth": 520,
+        "innerHeight": 800,
+        "documentClientWidth": 520,
+        "documentClientHeight": 800
+      },
+      "canvasViewport": {
+        "x": 13,
+        "y": 176,
+        "top": 176,
+        "bottom": 761,
+        "left": 13,
+        "right": 507,
+        "width": 494,
+        "height": 585
+      },
+      "canvasHeightRatio": 0.73,
+      "canvasHeightPercent": 73.13,
+      "desktopHeightTargetPassed": null,
+      "page": {
+        "x": 12,
+        "y": 62,
+        "top": 62,
+        "bottom": 794,
+        "left": 12,
+        "right": 508,
+        "width": 496,
+        "height": 732
+      },
+      "main": {
+        "x": 12,
+        "y": 142,
+        "top": 142,
+        "bottom": 794,
+        "left": 12,
+        "right": 508,
+        "width": 496,
+        "height": 652
+      },
+      "library": {
+        "x": 12,
+        "y": 156,
+        "top": 156,
+        "bottom": 794,
+        "left": 12,
+        "right": 292,
+        "width": 280,
+        "height": 638
+      },
+      "rightSidebar": null,
+      "overflow": {
+        "documentScrollWidth": 520,
+        "documentScrollHeight": 800,
+        "bodyScrollWidth": 520,
+        "bodyScrollHeight": 800,
+        "horizontal": false,
+        "vertical": false,
+        "canvasOverflowX": "hidden",
+        "canvasOverflowY": "hidden",
+        "bodyOverflowX": "visible",
+        "bodyOverflowY": "visible"
+      },
+      "selectedRecord": "正在查看记录：flow-d06a3e11-de9f-4fdb-beb7-ddf7469418de",
+      "phase": "本次试跑完成流程总耗时：352.094 秒已调用 4 / 最多 4重新读取流程状态（GET）",
+      "url": "/author/prompts?flowId=flow-d06a3e11-de9f-4fdb-beb7-ddf7469418de"
+    }
+  }
+}

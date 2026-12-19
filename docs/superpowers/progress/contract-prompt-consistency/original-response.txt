@@ -1,0 +1,185 @@
+{
+  "intent": {
+    "subject": "期货交易入门与基础技能",
+    "inferredGoals": [
+      "建立期货市场的基本概念框架，理解合约、交易所与参与者",
+      "掌握期货交易机制、订单类型与结算流程",
+      "学会风险管理与保证金管理",
+      "能够运用基本分析和技术分析解读市场",
+      "通过模拟实践形成初步交易决策能力"
+    ],
+    "inferredLearnerBoundary": [
+      "不预设任何金融或投资经验",
+      "不涉及复杂衍生品定价、高频交易或量化策略",
+      "不深入宏观经济与货币政策的专业研究"
+    ],
+    "inferredDomainMode": "finance-trading"
+  },
+  "contract": {
+    "courseMode": "self-paced tutorial",
+    "learnerLevel": "beginner",
+    "competencyGoal": "能够理解期货合约基本要素，并在模拟环境中执行包含风险管理的简单交易策略",
+    "competencyVerbs": ["理解", "应用", "执行"],
+    "progression": [
+      {
+        "stage": "期货市场基础",
+        "purpose": "建立对期货合约、交易所、参与者与基本功能的正确认知",
+        "expectedEvidence": [
+          "能准确列举期货合约的五大基本要素",
+          "能区分期货与现货、期权的核心差异",
+          "完成入门测验并达到80%正确率"
+        ]
+      },
+      {
+        "stage": "交易机制与订单",
+        "purpose": "理解交易流程、订单类型与当日结算机制",
+        "expectedEvidence": [
+          "能描述开仓、平仓、持仓过夜的完整流程",
+          "能根据场景选择正确的订单类型",
+          "能手工计算简单合约的当日盈亏与保证金变动"
+        ]
+      },
+      {
+        "stage": "风险与资金管理",
+        "purpose": "掌握杠杆、保证金、风险度等核心风险概念",
+        "expectedEvidence": [
+          "能解释杠杆倍数与风险的关系",
+          "能根据账户权益与保证金要求计算最大可开仓位",
+          "能识别常见风险事件并说明应对措施"
+        ]
+      },
+      {
+        "stage": "市场分析基础",
+        "purpose": "建立技术分析与基本面分析的基本读图与读数能力",
+        "expectedEvidence": [
+          "能识别K线图的基本形态与常见技术指标",
+          "能结合品种供需数据说出至少两个影响价格的基本因素",
+          "能完成一份简单的分析笔记"
+        ]
+      },
+      {
+        "stage": "模拟交易实践",
+        "purpose": "在模拟环境中综合运用知识完成完整交易",
+        "expectedEvidence": [
+          "能在模拟盘中完成至少3笔包含止损设置的交易",
+          "能为每笔交易记录理由与风险评估",
+          "能复盘交易结果并调整策略"
+        ]
+      }
+    ],
+    "learningUnit": {
+      "label": "期货合约与交易规则",
+      "rationale": "作为零基础入口，首先建立对期货是什么、怎么交易的直观认知，为后续机制与风险学习打下基础",
+      "expectedScope": "覆盖合约要素、交易所、参与者、基本功能，不涉及具体品种深度分析"
+    },
+    "assessment": {
+      "purpose": "检验知识掌握与应用能力，兼顾过程与结果",
+      "formats": ["single-choice", "multiple-choice", "short-answer", "self-check", "recall-prompt"],
+      "relationshipPattern": "每阶段末设置形成性评估，课程结束设置总结性模拟交易评估",
+      "feedbackMode": "即时反馈，附带解析与知识点链接"
+    },
+    "contentPolicy": {
+      "requiredSections": ["引入", "讲解", "示范", "练习", "小结"],
+      "optionalSections": ["拓展阅读", "案例讨论", "工具推荐"],
+      "excludedSections": ["复杂数学模型", "高频交易策略", "宏观经济深度分析"],
+      "loadRules": [
+        { "metric": "每节文字量", "target": "800-1200", "maximum": 1500, "unit": "字" },
+        { "metric": "每节练习题数", "target": "5-8", "maximum": 12, "unit": "题" },
+        { "metric": "每阶段模拟交易次数", "target": "3-5", "maximum": 10, "unit": "次" }
+      ]
+    },
+    "interactionPolicy": {
+      "pacing": "中等节奏，每节建议20-30分钟，阶段间留有复习间隔",
+      "attemptBeforeFeedback": true,
+      "progressionRule": "须通过前一阶段末尾评估（正确率≥80%）方可进入下一阶段"
+    },
+    "masteryPolicy": {
+      "completionEvidence": [
+        "完成所有阶段的练习与测验",
+        "完成所有模拟交易记录",
+        "通过课程总结性评估"
+      ],
+      "masteryEvidence": [
+        "能在无提示下独立完成一笔包含止损的模拟交易",
+        "能口头或书面解释至少三个核心风险概念",
+        "能复盘自己的模拟交易并提出改进点"
+      ],
+      "reviewTrigger": "若阶段评估未达标，自动触发该阶段复习任务",
+      "promotionRule": " masteryEvidence 全部满足且 completionEvidence 完成，视为掌握"
+    },
+    "grounding": {
+      "userSources": [],
+      "authorityBoundary": "以公开教材、交易所官方资料及主流行业常识为准，不引用未核实的预测或推荐",
+      "freshnessRequirement": "合约规则与保证金比例以交易所最新公告为准，学习材料每两年更新"
+    }
+  },
+  "assumptions": [
+    {
+      "key": "learner_background",
+      "value": "学习者无金融基础，但具备基本读写与计算能力",
+      "source": "ai-inferred",
+      "confidence": "high",
+      "userCorrectionImpact": "syllabus-wide"
+    },
+    {
+      "key": "learning_purpose",
+      "value": "学习者目标为兴趣了解与模拟实践，非职业交易员培养",
+      "source": "ai-inferred",
+      "confidence": "medium",
+      "userCorrectionImpact": "contract-wide"
+    },
+    {
+      "key": "time_availability",
+      "value": "学习者每周可投入3-5小时",
+      "source": "ai-inferred",
+      "confidence": "low",
+      "userCorrectionImpact": "local"
+    },
+    {
+      "key": "preferred_media",
+      "value": "学习者偏好图文结合与交互练习，未明确要求视频",
+      "source": "project-default",
+      "confidence": "high",
+      "userCorrectionImpact": "local"
+    }
+  ],
+  "evidence": [
+    {
+      "rulePath": "intent.subject",
+      "source": "seed",
+      "note": "直接从用户输入“学习期货知识”提取"
+    },
+    {
+      "rulePath": "contract.progression",
+      "source": "ai-inferred",
+      "note": "根据“循序渐进”要求推导的五阶段路线"
+    },
+    {
+      "rulePath": "contract.contentPolicy.requiredSections",
+      "source": "ai-inferred",
+      "note": "通用教学环节推导，确保每阶段都有引入、讲解、示范、练习、小结"
+    },
+    {
+      "rulePath": "contract.assessment.formats",
+      "source": "ai-inferred",
+      "note": "根据零基础特点选择适合的评估格式，避免复杂题型"
+    }
+  ],
+  "unresolved": [
+    {
+      "key": "learning_purpose",
+      "reason": "用户未说明是纯知识学习还是包含真实交易意向，影响模拟实践深度",
+      "severity": "needs-confirmation"
+    },
+    {
+      "key": "time_availability",
+      "reason": "未提供可用学习时间，可能影响阶段节奏与负载规则",
+      "severity": "informational"
+    },
+    {
+      "key": "specific_market_focus",
+      "reason": "未指定是国内期货还是国际期货，影响品种举例与规则细节",
+      "severity": "needs-confirmation"
+    }
+  ]
+}

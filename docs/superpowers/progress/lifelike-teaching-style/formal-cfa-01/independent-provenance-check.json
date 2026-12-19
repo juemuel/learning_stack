@@ -1,0 +1,26 @@
+{
+  "generatedEqualsActualFinal": true,
+  "generatedEqualsDocumentedNormalization": true,
+  "sameFormalFrozenInput": true,
+  "frozenMetadataByteHashMatches": true,
+  "originalManifestCanonicalInputHashMatches": true,
+  "emptyLearnerEvidence": true,
+  "activityIdMatchesFrozenSlot": true,
+  "coverageMatchesFrozenSlot": true,
+  "stages": [
+    {
+      "phase": "draft",
+      "requestHashMatches": true,
+      "phaseRawEqualsRequestRaw": true
+    },
+    {
+      "phase": "final",
+      "requestHashMatches": true,
+      "phaseRawEqualsRequestRaw": true
+    }
+  ],
+  "normalizationPresent": false,
+  "normalizations": [],
+  "callCount": 2,
+  "scope": "Authorized real diagnostic of the same formal CFA v2 slot0 frozen input; isolated, not published and no learner answers submitted"
+}

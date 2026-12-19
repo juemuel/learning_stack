@@ -1,0 +1,176 @@
+{
+  "activity": {
+    "id": "slot_0",
+    "title": "周易基本概念讲解",
+    "kind": "teaching",
+    "purpose": "建立对周易整体框架和基本概念的认识，能列举阴阳、八卦、六十四卦的基本含义",
+    "contentBlocks": [
+      {
+        "type": "heading",
+        "blockId": "slot_0-heading-concept",
+        "level": 1,
+        "text": "概念讲解"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot_0-prose-intro",
+        "paragraphs": [
+          "周易，又称《易经》，是中国古代的一部哲学经典，被誉为“群经之首”。它由卦象、卦辞、爻辞组成，用以揭示事物变化的规律。"
+        ]
+      },
+      {
+        "type": "prose",
+        "blockId": "slot_0-prose-yinyang",
+        "paragraphs": [
+          "阴阳是周易的核心概念。阳用一条连续的实线“——”表示，代表刚健、明亮、主动；阴用一条断开的双线“- -”表示，代表柔顺、暗淡、被动。"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot_0-table-bagua",
+        "headers": ["卦名", "符号", "含义"],
+        "rows": [
+          ["乾", "☰", "天"],
+          ["坤", "☷", "地"],
+          ["震", "☳", "雷"],
+          ["坎", "☵", "水"],
+          ["艮", "☶", "山"],
+          ["巽", "☴", "风"],
+          ["离", "☲", "火"],
+          ["兑", "☱", "泽"]
+        ]
+      },
+      {
+        "type": "prose",
+        "blockId": "slot_0-prose-hexagram",
+        "paragraphs": [
+          "八卦是由三个爻（yáo）上下叠加而成的符号。每个卦由三条线组成，从下往上读。例如，乾卦三条都是实线，坤卦三条都是断线。",
+          "六十四卦则是由两个八卦上下组合而成，共有六条线。这样就形成了64种不同的组合，每种组合都有其特定的含义。"
+        ]
+      },
+      {
+        "type": "prose",
+        "blockId": "slot_0-prose-steps",
+        "paragraphs": [
+          "要识读一个卦象，可以先看它的下三爻（内卦）和上三爻（外卦），分别对应一个八卦。例如，卦象“☲”下卦为离，上卦也为离，组合成“离”卦（六十四卦中的离卦）。"
+        ]
+      },
+      {
+        "type": "callout",
+        "blockId": "slot_0-callout-experiment",
+        "tone": "tip",
+        "text": "小实验：请将乾卦（☰）最下面的一条实线改为断线，得到的新卦是什么？观察变化后，它的内卦变成了哪个八卦？"
+      },
+      {
+        "type": "heading",
+        "blockId": "slot_0-heading-case",
+        "level": 1,
+        "text": "案例示范"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot_0-prose-story",
+        "paragraphs": [
+          "小明是一位对古代符号感兴趣的学生。一天，他收到了一张画有六个横线的图，有些是连续的，有些是断开的。他需要解读这些符号的含义。",
+          "他想起刚学的阴阳和八卦知识，于是开始逐爻分析。他先看下面三爻，发现是“离”卦的符号，代表火；再看上面三爻，也是“离”卦。于是他判断整个卦象是“离”卦，象征光明与热情。"
+        ]
+      },
+      {
+        "type": "summary",
+        "blockId": "slot_0-summary",
+        "points": [
+          "周易由卦象、卦辞、爻辞组成。",
+          "阴阳由实线和断线表示。",
+          "八卦有八种，各有含义。",
+          "六十四卦由两个八卦组合而成。",
+          "通过内外卦的识别可以解读卦象。"
+        ]
+      }
+    ],
+    "questionBindings": [
+      {
+        "bindingId": "slot_0-bind-1",
+        "questionId": "slot_0-q1",
+        "placement": "activity-end",
+        "required": true,
+        "order": 0
+      },
+      {
+        "bindingId": "slot_0-bind-2",
+        "questionId": "slot_0-q2",
+        "placement": "activity-end",
+        "required": true,
+        "order": 1
+      },
+      {
+        "bindingId": "slot_0-bind-3",
+        "questionId": "slot_0-q3",
+        "placement": "activity-end",
+        "required": true,
+        "order": 2
+      }
+    ],
+    "completionRule": {
+      "type": "required-questions-correct"
+    }
+  },
+  "questions": [
+    {
+      "id": "slot_0-q1",
+      "prompt": "下列哪个卦的含义是“火”？",
+      "type": "single-choice",
+      "choices": [
+        {"id": "A", "text": "离 (☲)"},
+        {"id": "B", "text": "坎 (☵)"},
+        {"id": "C", "text": "震 (☳)"},
+        {"id": "D", "text": "巽 (☴)"}
+      ],
+      "correctChoiceId": "A",
+      "feedback": {
+        "correct": "正确！离卦象征火，代表光明、热情。",
+        "incorrect": "再想想，离卦对应火，坎卦对应水。"
+      },
+      "knowledgePointIds": ["trigrams"],
+      "reviewable": true
+    },
+    {
+      "id": "slot_0-q2",
+      "prompt": "请写出卦象“☵”的名称（只需写卦名，如“坎”）。",
+      "type": "short-answer",
+      "accepted": {
+        "normalize": "trim",
+        "values": ["坎", "坎卦"]
+      },
+      "aiEnhanceFeedback": false,
+      "feedback": {
+        "correct": "正确，坎卦代表水。",
+        "incorrect": "坎卦的符号是☵，代表水。"
+      },
+      "knowledgePointIds": ["trigrams"],
+      "reviewable": true
+    },
+    {
+      "id": "slot_0-q3",
+      "prompt": "六十四卦是由多少个八卦组合而成的？",
+      "type": "single-choice",
+      "choices": [
+        {"id": "A", "text": "2"},
+        {"id": "B", "text": "4"},
+        {"id": "C", "text": "8"},
+        {"id": "D", "text": "16"}
+      ],
+      "correctChoiceId": "A",
+      "feedback": {
+        "correct": "正确，六十四卦由两个八卦上下组合而成。",
+        "incorrect": "六十四卦是上下两个八卦的组合，所以是2个。"
+      },
+      "knowledgePointIds": ["hexagrams"],
+      "reviewable": true
+    }
+  ],
+  "coveredGoals": [
+    "建立对周易整体框架和基本概念的认识",
+    "能列举阴阳、八卦、六十四卦的基本含义"
+  ],
+  "teachingSummary": "本节课介绍了周易的基本框架，讲解了阴阳、八卦、六十四卦的概念，通过表格列出了八种卦象及其含义，并通过案例示范展示了如何解读卦象。通过练习，学习者能够列举阴阳、八卦、六十四卦的基本含义。"
+}

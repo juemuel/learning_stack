@@ -1,0 +1,66 @@
+{
+  "flowId": "flow-05ac8499-19c4-487e-8970-451d20b766e6",
+  "stepId": "flow-05ac8499-19c4-487e-8970-451d20b766e6-step-015",
+  "record": {
+    "stepId": "flow-05ac8499-19c4-487e-8970-451d20b766e6-step-015",
+    "templateStepId": "decode:activity-draft",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:activity-draft",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-09T14:30:57.666Z",
+    "finishedAt": "2026-10-09T14:30:57.672Z",
+    "durationMilliseconds": 6,
+    "callStarted": null,
+    "inputHash": "e90dbfb2ce67a13a181f345dbcfb106dc667246ec721d7b462b777aa00044382",
+    "outputHash": "3352da9cd39b5e956f34ec79d5d295c49cb0ac60f6de2a4b2f1e16732e602bad",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\"activity\":{\"id\":\"fixture-slot\",\"title\":\"plan-marker\",\"kind\":\"reading\",\"purpose\":\"能计算复利终值并解释变化 contract-marker\",\"contentBlocks\":[{\"type\":\"prose\",\"blockId\":\"fixture-slot-body\",\"paragraphs\":[\"draft-marker\",\"讲解\",\"例子\",\"小结\",\"能计算复利终值并解释变化 contract-marker\"]}],\"questionBindings\":[],\"completionRule\":{\"type\":\"content-read\"}},\"questions\":[],\"coveredGoals\":[\"能计算复利终值并解释变化 contract-marker\"],\"teachingSummary\":\"draft-marker\"}"
+  },
+  "output": {
+    "activity": {
+      "id": "fixture-slot",
+      "title": "plan-marker",
+      "kind": "reading",
+      "purpose": "能计算复利终值并解释变化 contract-marker",
+      "contentBlocks": [
+        {
+          "type": "prose",
+          "blockId": "fixture-slot-body",
+          "paragraphs": [
+            "draft-marker",
+            "讲解",
+            "例子",
+            "小结",
+            "能计算复利终值并解释变化 contract-marker"
+          ]
+        }
+      ],
+      "questionBindings": [],
+      "completionRule": {
+        "type": "content-read"
+      }
+    },
+    "questions": [],
+    "coveredGoals": [
+      "能计算复利终值并解释变化 contract-marker"
+    ],
+    "teachingSummary": "draft-marker"
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "e90dbfb2ce67a13a181f345dbcfb106dc667246ec721d7b462b777aa00044382",
+  "outputHash": "3352da9cd39b5e956f34ec79d5d295c49cb0ac60f6de2a4b2f1e16732e602bad",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null,
+  "artifactHash": "2a555c86379342b62e3dc4bb75d710a67512d577133f17f5444d6278ff2b777e"
+}

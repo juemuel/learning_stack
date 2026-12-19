@@ -1,0 +1,109 @@
+{
+  "flowId": "flow-f363e8a0-3b8f-43b0-8254-004e60339439",
+  "stepId": "flow-f363e8a0-3b8f-43b0-8254-004e60339439-step-010",
+  "record": {
+    "stepId": "flow-f363e8a0-3b8f-43b0-8254-004e60339439-step-010",
+    "templateStepId": "decode:activity-plan",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:activity-plan",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-10T23:24:09.592Z",
+    "finishedAt": "2026-10-10T23:24:09.604Z",
+    "durationMilliseconds": 12,
+    "callStarted": null,
+    "inputHash": "59066b6191fcdd0f296ac9b3a8a9d895e9fcec76f43f9e0cc44bcc53724dee43",
+    "outputHash": "fdebb8d912566e5ec873962054e7d06f6061c622cfb921a93777791afe668cac",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\n  \"slots\": [\n    {\n      \"slotId\": \"slot0\",\n      \"order\": 0,\n      \"title\": \"引入\",\n      \"goal\": \"引导学习者进入工作汇报的学习情境，了解其重要性和应用场景\",\n      \"dependsOn\": [],\n      \"requiredCoverage\": [],\n      \"requiredSections\": [\"引入\"]\n    },\n    {\n      \"slotId\": \"slot1\",\n      \"order\": 1,\n      \"title\": \"概念讲解\",\n      \"goal\": \"详细讲解工作汇报的目的、受众和基本要素\",\n      \"dependsOn\": [\"slot0\"],\n      \"requiredCoverage\": [],\n      \"requiredSections\": [\"概念讲解\"]\n    },\n    {\n      \"slotId\": \"slot2\",\n      \"order\": 2,\n      \"title\": \"示范\",\n      \"goal\": \"通过示例展示工作汇报的结构和内容组织方式\",\n      \"dependsOn\": [\"slot1\"],\n      \"requiredCoverage\": [],\n      \"requiredSections\": [\"示范\"]\n    },\n    {\n      \"slotId\": \"slot3\",\n      \"order\": 3,\n      \"title\": \"练习\",\n      \"goal\": \"学习者练习列出汇报的关键组成部分\",\n      \"dependsOn\": [\"slot2\"],\n      \"requiredCoverage\": [],\n      \"requiredSections\": [\"练习\"]\n    },\n    {\n      \"slotId\": \"slot4\",\n      \"order\": 4,\n      \"title\": \"总结\",\n      \"goal\": \"总结学习内容，确保学习者能列举汇报的关键组成部分\",\n      \"dependsOn\": [\"slot3\"],\n      \"requiredCoverage\": [\n        \"理解工作汇报的目的、受众和基本要素\",\n        \"能列举汇报的关键组成部分\"\n      ],\n      \"requiredSections\": [\"总结\"]\n    }\n  ],\n  \"requiredCoverage\": [\n    \"理解工作汇报的目的、受众和基本要素\",\n    \"能列举汇报的关键组成部分\"\n  ]\n}"
+  },
+  "output": {
+    "slots": [
+      {
+        "slotId": "slot0",
+        "order": 0,
+        "title": "引入",
+        "goal": "引导学习者进入工作汇报的学习情境，了解其重要性和应用场景",
+        "dependsOn": [],
+        "requiredCoverage": [],
+        "requiredSections": [
+          "引入"
+        ]
+      },
+      {
+        "slotId": "slot1",
+        "order": 1,
+        "title": "概念讲解",
+        "goal": "详细讲解工作汇报的目的、受众和基本要素",
+        "dependsOn": [
+          "slot0"
+        ],
+        "requiredCoverage": [],
+        "requiredSections": [
+          "概念讲解"
+        ]
+      },
+      {
+        "slotId": "slot2",
+        "order": 2,
+        "title": "示范",
+        "goal": "通过示例展示工作汇报的结构和内容组织方式",
+        "dependsOn": [
+          "slot1"
+        ],
+        "requiredCoverage": [],
+        "requiredSections": [
+          "示范"
+        ]
+      },
+      {
+        "slotId": "slot3",
+        "order": 3,
+        "title": "练习",
+        "goal": "学习者练习列出汇报的关键组成部分",
+        "dependsOn": [
+          "slot2"
+        ],
+        "requiredCoverage": [],
+        "requiredSections": [
+          "练习"
+        ]
+      },
+      {
+        "slotId": "slot4",
+        "order": 4,
+        "title": "总结",
+        "goal": "总结学习内容，确保学习者能列举汇报的关键组成部分",
+        "dependsOn": [
+          "slot3"
+        ],
+        "requiredCoverage": [
+          "理解工作汇报的目的、受众和基本要素",
+          "能列举汇报的关键组成部分"
+        ],
+        "requiredSections": [
+          "总结"
+        ]
+      }
+    ],
+    "requiredCoverage": [
+      "理解工作汇报的目的、受众和基本要素",
+      "能列举汇报的关键组成部分"
+    ]
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "59066b6191fcdd0f296ac9b3a8a9d895e9fcec76f43f9e0cc44bcc53724dee43",
+  "outputHash": "fdebb8d912566e5ec873962054e7d06f6061c622cfb921a93777791afe668cac",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

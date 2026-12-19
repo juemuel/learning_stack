@@ -1,0 +1,42 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/web/prompt-flow-business.test.ts (9 tests | 2 failed) 7ms
+   × mixed successful materialization and seeded AI preserve unknown preceding provenance 3ms
+   × starting at outline completes its actual AI and checks while preserving seeded input provenance 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/web/prompt-flow-business.test.ts > mixed successful materialization and seeded AI preserve unknown preceding provenance
+AssertionError: expected 'seeded' to be 'succeeded' // Object.is equality
+
+Expected: "succeeded"
+Received: "seeded"
+
+ ❯ tests/web/prompt-flow-business.test.ts:20:61
+     18| it('mixed successful materialization and seeded AI preserve unknown pr…
+     19|   const r = run(); r.steps[0]!.status = 'seeded'; r.steps[1]!.status =…
+     20|   const stage = project(r).stages[0]!; expect(stage.status).toBe('succ…
+       |                                                             ^
+     21|   r.steps[2]!.status = 'seeded'; r.contextSource = 'custom'; expect(pr…
+     22| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/web/prompt-flow-business.test.ts > starting at outline completes its actual AI and checks while preserving seeded input provenance
+AssertionError: expected 'seeded' to be 'succeeded' // Object.is equality
+
+Expected: "succeeded"
+Received: "seeded"
+
+ ❯ tests/web/prompt-flow-business.test.ts:25:61
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 7 passed (9)
+   Start at  01:52:05
+   Duration  317ms (transform 89ms, setup 0ms, import 171ms, tests 7ms, environment 0ms)
+

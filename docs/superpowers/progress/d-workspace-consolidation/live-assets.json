@@ -1,0 +1,17 @@
+[
+  {
+    "url": "http://127.0.0.1:4450/learn/courses/cfa--level-1",
+    "sha256": "93367abe8f7781b1c1b281e8fe89666048b09cf5f588ddcab4a16a3332d91ace",
+    "matchesD": true
+  },
+  {
+    "url": "http://127.0.0.1:4450/assets/index-D8Y5CbI0.js",
+    "sha256": "740e7dbec4208211078fd4642e4fe1663c635963f21cb12e272912285b38ff41",
+    "matchesD": true
+  },
+  {
+    "url": "http://127.0.0.1:4450/assets/index-DLNe-rFw.css",
+    "sha256": "67e8745a9aa448bf45aacc0454950e87cc248b66322120fc9dbd18b67e01d093",
+    "matchesD": true
+  }
+]

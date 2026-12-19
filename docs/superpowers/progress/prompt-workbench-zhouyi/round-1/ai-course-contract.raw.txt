@@ -1,0 +1,206 @@
+{
+  "intent": {
+    "subject": "从零开始系统学习周易",
+    "inferredGoals": [
+      "掌握周易基本概念与符号体系",
+      "理解卦象、卦辞与爻辞",
+      "领悟易理哲学思想",
+      "学会基础占卜方法",
+      "能够应用周易于生活决策"
+    ],
+    "inferredLearnerBoundary": [
+      "不涉及周易历史考据与版本辨伪",
+      "不涉及象数派高深理论",
+      "不涉及与其他哲学的比较",
+      "不涉及专业学术研究"
+    ],
+    "inferredDomainMode": "classics"
+  },
+  "contract": {
+    "courseMode": "structured-tutorial",
+    "learnerLevel": "absolute-beginner",
+    "competencyGoal": "能够独立解读简单卦象，并运用周易基本原理分析生活情境",
+    "competencyVerbs": [
+      "解读",
+      "分析",
+      "运用",
+      "解释"
+    ],
+    "progression": [
+      {
+        "stage": "周易入门",
+        "purpose": "建立对周易整体框架和基本概念的认识",
+        "expectedEvidence": [
+          "能列举阴阳、八卦、六十四卦的基本含义",
+          "能说明周易的结构：卦、爻、卦辞、爻辞"
+        ]
+      },
+      {
+        "stage": "卦象与卦辞",
+        "purpose": "学习卦象、卦辞和爻辞的解读",
+        "expectedEvidence": [
+          "能识别常见卦象并解释其象征",
+          "能背诵部分卦辞和爻辞"
+        ]
+      },
+      {
+        "stage": "易理与哲学",
+        "purpose": "理解周易的核心思想与变化原理",
+        "expectedEvidence": [
+          "能阐述阴阳、五行、变易等概念",
+          "能运用易理解释简单现象"
+        ]
+      },
+      {
+        "stage": "基础占卜",
+        "purpose": "学会起卦和初步断卦",
+        "expectedEvidence": [
+          "能演示起卦过程",
+          "能根据卦象和爻辞进行简单判断"
+        ]
+      },
+      {
+        "stage": "应用与实践",
+        "purpose": "将周易应用于实际生活决策",
+        "expectedEvidence": [
+          "能结合具体问题分析卦象",
+          "能撰写简短的应用心得"
+        ]
+      }
+    ],
+    "learningUnit": {
+      "label": "周易基础单元",
+      "rationale": "帮助学习者从零建立系统认知",
+      "expectedScope": "涵盖周易基本概念、卦象、易理、占卜与应用"
+    },
+    "assessment": {
+      "purpose": "检验学习效果，巩固知识，提供反馈",
+      "formats": [
+        "single-choice",
+        "short-answer",
+        "self-check"
+      ],
+      "relationshipPattern": "形成性评估与总结性评估结合，每阶段有小测验，课程结束有综合测试",
+      "feedbackMode": "即时反馈与延迟反馈结合，提供解析与学习建议"
+    },
+    "contentPolicy": {
+      "requiredSections": [
+        "概念讲解",
+        "案例示范",
+        "课堂练习",
+        "总结回顾"
+      ],
+      "optionalSections": [
+        "拓展阅读",
+        "历史背景",
+        "名家解读"
+      ],
+      "excludedSections": [
+        "深奥象数推演",
+        "学术考据"
+      ],
+      "loadRules": [
+        {
+          "metric": "每课时长",
+          "target": "45分钟",
+          "maximum": 60,
+          "unit": "分钟"
+        },
+        {
+          "metric": "每阶段练习题量",
+          "target": "10题",
+          "maximum": 15,
+          "unit": "题"
+        }
+      ]
+    },
+    "interactionPolicy": {
+      "pacing": "循序渐进，每阶段预留复习时间",
+      "attemptBeforeFeedback": true,
+      "progressionRule": "完成前一阶段评估且正确率达70%以上方可进入下一阶段"
+    },
+    "masteryPolicy": {
+      "completionEvidence": [
+        "完成所有阶段练习",
+        "通过每阶段测验"
+      ],
+      "masteryEvidence": [
+        "能独立解读陌生卦象",
+        "能应用周易分析实际问题"
+      ],
+      "reviewTrigger": "当阶段测验正确率低于70%时，触发复习",
+      "promotionRule": "完成本阶段所有学习任务且测验达标，可晋升下一阶段"
+    },
+    "grounding": {
+      "userSources": [
+        "用户输入：从零学习周易，循序渐进"
+      ],
+      "authorityBoundary": "以通行本《周易》为基准，参考主流注释本",
+      "freshnessRequirement": "使用最新印刷版教材，避免过时解读"
+    }
+  },
+  "assumptions": [
+    {
+      "key": "user_has_no_prior_knowledge",
+      "value": "true",
+      "source": "ai-inferred",
+      "confidence": "high",
+      "userCorrectionImpact": "syllabus-wide"
+    },
+    {
+      "key": "user_wants_divination_practice",
+      "value": "true",
+      "source": "ai-inferred",
+      "confidence": "medium",
+      "userCorrectionImpact": "contract-wide"
+    },
+    {
+      "key": "learning_pacing_weekly",
+      "value": "true",
+      "source": "ai-inferred",
+      "confidence": "low",
+      "userCorrectionImpact": "local"
+    },
+    {
+      "key": "textbook_version",
+      "value": "通行本",
+      "source": "project-default",
+      "confidence": "high",
+      "userCorrectionImpact": "syllabus-wide"
+    }
+  ],
+  "evidence": [
+    {
+      "rulePath": "learnerLevel",
+      "source": "seed",
+      "note": "用户输入‘从零学习’确定为绝对初学者"
+    },
+    {
+      "rulePath": "progression",
+      "source": "ai-inferred",
+      "note": "根据用户要求循序渐进设计阶段"
+    },
+    {
+      "rulePath": "assessment.formats",
+      "source": "ai-inferred",
+      "note": "选择适合初学者的评估形式"
+    },
+    {
+      "rulePath": "contentPolicy.requiredSections",
+      "source": "ai-inferred",
+      "note": "确保每个版本包含通用教学环节"
+    }
+  ],
+  "unresolved": [
+    {
+      "key": "learning_pacing_weekly",
+      "reason": "用户未指定学习频率和时间安排",
+      "severity": "needs-confirmation"
+    },
+    {
+      "key": "user_wants_divination_practice",
+      "reason": "用户未明确是否需要占卜实践部分",
+      "severity": "needs-confirmation"
+    }
+  ]
+}

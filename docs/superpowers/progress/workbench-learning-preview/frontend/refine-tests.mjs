@@ -1,0 +1,3 @@
+import {readFile,writeFile} from 'node:fs/promises';
+const path='D:/proj/learning_stack/docs/superpowers/progress/workbench-learning-preview/frontend/stage/tests/web/workbench-learning-preview.test.tsx';
+let text=await readFile(path,'utf8');text=text.replace("course:{outline:","course:{contractDraft:{contract:{competencyGoal:'Actual design goal'}},outline:");text=text.replace("expect(screen.getByText(/Later activity.*尚未生成/)).toBeInTheDocument();","expect(screen.getByText(/Later activity.*尚未生成/)).toBeInTheDocument();expect(screen.getByText('Actual design goal')).toBeInTheDocument();");await writeFile(path,text);

@@ -1,0 +1,148 @@
+{
+  "activity": {
+    "id": "slot-0",
+    "title": "天干：符号与阴阳五行属性",
+    "kind": "lesson",
+    "purpose": "理解天干的阴阳五行属性及相生相克关系",
+    "contentBlocks": [
+      {
+        "type": "heading",
+        "blockId": "slot-0-h1",
+        "level": 2,
+        "text": "概念讲解"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-0-p1",
+        "paragraphs": [
+          "小明在学习传统文化符号系统时，遇到一个任务：他需要将一组代表时间趋势的符号按阴阳和五行分类，以便后续构建干支组合。这套符号被称为天干，共有十个，每个天干都带有阴阳属性和五行属性。",
+          "阴阳用来描述状态的相对性，如动与静、内与外；五行则概括五种变化趋势：木主生发、火主显现、土主承载、金主边界、水主滋养。"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot-0-t1",
+        "headers": ["天干", "阴阳", "五行"],
+        "rows": [
+          ["甲", "阳", "木"],
+          ["乙", "阴", "木"],
+          ["丙", "阳", "火"],
+          ["丁", "阴", "火"],
+          ["戊", "阳", "土"],
+          ["己", "阴", "土"],
+          ["庚", "阳", "金"],
+          ["辛", "阴", "金"],
+          ["壬", "阳", "水"],
+          ["癸", "阴", "水"]
+        ]
+      },
+      {
+        "type": "list",
+        "blockId": "slot-0-l1",
+        "ordered": false,
+        "items": [
+          "相生关系：木生火，火生土，土生金，金生水，水生木",
+          "相克关系：木克土，土克水，水克火，火克金，金克木"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-0-h2",
+        "level": 2,
+        "text": "示例"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-0-p2",
+        "paragraphs": [
+          "以天干“丙”为例，逐步完成分类：",
+          "1. 查表可知丙的阴阳为阳。",
+          "2. 丙的五行为火。",
+          "3. 因此丙可编码为“阳火”。",
+          "在相生相克网络中，丙（火）受到木的生助，同时克制金。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-0-h3",
+        "level": 2,
+        "text": "小实验"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-0-p3",
+        "paragraphs": [
+          "保持其他条件不变，将天干由丙改为庚，观察分类变化：",
+          "1. 庚的阴阳为阳，五行属金，编码变为“阳金”。",
+          "2. 庚不再被木生，而是去生水，并受到火的克制。",
+          "3. 对比可见，同一阴阳维度下，五行的改变会完全替换生克角色。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-0-h4",
+        "level": 2,
+        "text": "小结"
+      },
+      {
+        "type": "summary",
+        "blockId": "slot-0-s1",
+        "points": [
+          "十天干各具阴阳与五行属性，可双向编码",
+          "相生描述支持与转化，相克描述约束与调节",
+          "阴阳五行是关系语言，不等同于现实因果"
+        ]
+      }
+    ],
+    "questionBindings": [
+      {
+        "bindingId": "slot-0-b1",
+        "questionId": "slot-0-q1",
+        "placement": "activity-end",
+        "required": true,
+        "order": 0
+      }
+    ],
+    "completionRule": {
+      "type": "required-questions-correct"
+    }
+  },
+  "questions": [
+    {
+      "id": "slot-0-q1",
+      "prompt": "下列天干中，哪一个同时属于阳干且五行属金？",
+      "type": "single-choice",
+      "choices": [
+        {
+          "id": "slot-0-q1-a",
+          "text": "庚"
+        },
+        {
+          "id": "slot-0-q1-b",
+          "text": "辛"
+        },
+        {
+          "id": "slot-0-q1-c",
+          "text": "壬"
+        },
+        {
+          "id": "slot-0-q1-d",
+          "text": "癸"
+        }
+      ],
+      "correctChoiceId": "slot-0-q1-a",
+      "feedback": {
+        "correct": "正确。庚为阳干，五行属金。",
+        "incorrect": "请回顾天干的阴阳与五行对应关系，注意区分阳干与阴干。"
+      },
+      "knowledgePointIds": ["slot-0-kp1"],
+      "reviewable": true
+    }
+  ],
+  "coveredGoals": [
+    "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。",
+    "独立符号分类或编码",
+    "结构关系解释"
+  ],
+  "teachingSummary": "本活动通过虚构人物小明的任务引入十天干，系统列出阴阳与五行属性表，并说明相生相克关系。以丙为例演示分类步骤，再通过将丙替换为庚进行可观察的小实验，展示属性变化对生克角色的影响。最后总结双向编码方法及关系语言的非绝对性质。"
+}

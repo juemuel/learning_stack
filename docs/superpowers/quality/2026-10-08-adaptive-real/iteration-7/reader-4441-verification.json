@@ -1,0 +1,26 @@
+{
+  "codeSha": "d52aeafccb29492000b2790e58536d24b382a4cc",
+  "startedLauncherPid": 52908,
+  "sourceRound": "iteration-7",
+  "runtimeRoot": "C:/Users/juemuel/AppData/Local/Temp/adaptive-real-quality-fFZ3Iq",
+  "providers": "all explicitly null",
+  "additionalAiCalls": 0,
+  "assets": [
+    {
+      "url": "http://127.0.0.1:4441/learn/courses/c861919d9a76e1a31/versions/v2",
+      "status": 200,
+      "contentType": "text/html"
+    },
+    {
+      "url": "http://127.0.0.1:4441/assets/index-DEevjrmu.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=utf-8"
+    },
+    {
+      "url": "http://127.0.0.1:4441/assets/index-Dx9eTDfc.css",
+      "status": 200,
+      "contentType": "text/css; charset=utf-8"
+    }
+  ],
+  "verifiedAt": "2026-10-08T14:48:54.3713645Z"
+}

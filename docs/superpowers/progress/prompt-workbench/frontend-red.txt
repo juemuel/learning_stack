@@ -1,0 +1,41 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/web/PromptWorkbenchPage.test.tsx (0 test)
+ ❯ tests/web/prompt-client.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/web/prompt-client.test.ts [ tests/web/prompt-client.test.ts ]
+Error: Cannot find module '../../src/web/api/prompt-client.js' imported from C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/tests/web/prompt-client.test.ts
+ ❯ tests/web/prompt-client.test.ts:2:1
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/web/PromptWorkbenchPage.test.tsx [ tests/web/PromptWorkbenchPage.test.tsx ]
+Error: Failed to resolve import "../../src/web/pages/PromptWorkbenchPage.js" from "tests/web/PromptWorkbenchPage.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/tests/web/PromptWorkbenchPage.test.tsx:7:36
+  5  |  import { MemoryRouter } from "react-router-dom";
+  6  |  import { afterEach, expect, it, vi } from "vitest";
+  7  |  import { PromptWorkbenchPage } from "../../src/web/pages/PromptWorkbenchPage.js";
+     |                                       ^
+  8  |  import { PROMPT_NODE_IDS } from "../../src/shared/prompt-contracts.js";
+  9  |  var _jsxFileName = "C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio/tests/web...
+ ❯ TransformPluginContext._formatLog D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/vite@8.2.2_@types+node@26.4.0_esbuild@0.28.2_tsx@4.23.13/node_modules/vite/dist/node/chunks/node.js:31147:39
+ ❯ TransformPluginContext.error D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/vite@8.2.2_@types+node@26.4.0_esbuild@0.28.2_tsx@4.23.13/node_modules/vite/dist/node/chunks/node.js:31144:14
+ ❯ normalizeUrl D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/vite@8.2.2_@types+node@26.4.0_esbuild@0.28.2_tsx@4.23.13/node_modules/vite/dist/node/chunks/node.js:28083:18
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/vite@8.2.2_@types+node@26.4.0_esbuild@0.28.2_tsx@4.23.13/node_modules/vite/dist/node/chunks/node.js:28153:30
+ ❯ TransformPluginContext.transform D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/vite@8.2.2_@types+node@26.4.0_esbuild@0.28.2_tsx@4.23.13/node_modules/vite/dist/node/chunks/node.js:28119:4
+ ❯ EnvironmentPluginContainer.transform D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/vite@8.2.2_@types+node@26.4.0_esbuild@0.28.2_tsx@4.23.13/node_modules/vite/dist/node/chunks/node.js:30932:14
+ ❯ loadAndTransform D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/vite@8.2.2_@types+node@26.4.0_esbuild@0.28.2_tsx@4.23.13/node_modules/vite/dist/node/chunks/node.js:20671:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  no tests
+   Start at  14:56:02
+   Duration  1.33s (transform 7ms, setup 0ms, import 0ms, tests 0ms, environment 1.01s)
+

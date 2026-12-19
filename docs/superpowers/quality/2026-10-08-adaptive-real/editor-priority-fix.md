@@ -1,0 +1,13 @@
+# Iteration16 已有条件规则未落实：编辑优先顺序修订
+
+独立真实16语义RED：draft02从未给同风险/可兑现的必要比较假设；editor03补充同一时点等价计算、零利率边界和实验对照，但仍缺必要假设并逐字保留原因题及可能同真的通胀/未来违约风险选项。新增正确核心解释不等于所有其它选项为假。
+
+只读量化：editor system5751字符、user35110；compact context8163与originalRequest.user语义完全重复，originalRequest compact18693、draft3007。现有前提/所有选项真值规则已存在，但平铺核对先算式，保留正确完整内容指令在前。这支持尝试先核条件/题干再决定保留的最小改法，不能证明注意力/长提示词是唯一根因，更不能保证下一轮语义成功。
+
+review_final及parent scope Yes：仅重排已有editor检查为比较前提与题干自足、逐选项题内真假→算式/来源期次→完整冻结范围，保留规则移到全部核对满足之后。缺必要前提或合理解释下可真的干扰项明确归实际错误，数学正确或正确项更核心不能触发保留；题干条件不能在反馈事后补足。仅对实际错误/缺项作必要修改，返回完整JSON，不为展示编辑增加推导/错法示例。
+
+请求结构/冻结context/原请求来源保持；没有reviewFocus新字段、critic第三call、数学判定器、程序draft降级、自动semantic证明或网关参数改动。现有gateway/tests只读确认api-key请求形状含stream:false、max_tokens12000及chat_template_kwargs.enable_thinking:false，没有temperature/top_p。未推断provider默认采样参数或将thinking配置当唯一根因；若未来证据充分，adaptive-only推理配置须另行设计审阅，不属本提交。
+
+未修改raw/published或调用真实AI。现有81meaningful回归证实流程保持，不能替代后续真实draft/editor前提与选项是否实际修复的独立验收。
+
+验证：五个聚焦文件81 tests通过（--maxWorkers=4，7.73秒）；项目typecheck、三个实验脚本strict TypeScript及diffcheck通过。提交后交独立codegate，未外呼。

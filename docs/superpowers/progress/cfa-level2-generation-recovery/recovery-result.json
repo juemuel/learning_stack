@@ -1,0 +1,41 @@
+{
+  "attempt": 4,
+  "courseId": "cc77b8e8a893c08d8",
+  "semanticReview": "not-run",
+  "questionCount": 3,
+  "snapshotId": "act-snap-e9e9442cb30b4343",
+  "thirdTransportCause": "unknown; historical detail not retained",
+  "sourceCommits": [
+    "873dfc69",
+    "d5c4a481"
+  ],
+  "tests": {
+    "typecheck": "passed",
+    "assessmentFix": 82,
+    "build": "passed",
+    "diagnosticsFix": 71
+  },
+  "realAiResponsesRetained": [
+    "4.draft.txt",
+    "4.txt"
+  ],
+  "firstTransportCause": "unknown; historical detail not retained",
+  "completedActivities": 0,
+  "immutableChecks": [
+    {
+      "path": "D:/proj/learning_stack/.learning-studio/cfa-adaptive/syllabus/cc77b8e8a893c08d8/contract/rev-1/content.json",
+      "unchanged": true
+    },
+    {
+      "path": "D:/proj/learning_stack/.learning-studio/cfa-adaptive/syllabus/cc77b8e8a893c08d8/rev-1/content.json",
+      "unchanged": true
+    },
+    {
+      "path": "D:/proj/learning_stack/.learning-studio/cfa-adaptive/adaptive/cc77b8e8a893c08d8/syl-8d9edb550aff494a/v1/run-59ecdabea99e451a/inputs/adapt-job-7a31597c08a64e87.json",
+      "unchanged": true
+    }
+  ],
+  "status": "succeeded",
+  "qualityClaim": "generation recovered; CFA accuracy and original HTML parity not established",
+  "plannedActivities": 10
+}

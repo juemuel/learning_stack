@@ -1,0 +1,77 @@
+{
+  "flowId": "flow-460b57f6-6683-40e9-aeeb-e19f7d347557",
+  "stepId": "flow-460b57f6-6683-40e9-aeeb-e19f7d347557-step-010",
+  "record": {
+    "stepId": "flow-460b57f6-6683-40e9-aeeb-e19f7d347557-step-010",
+    "templateStepId": "decode:activity-plan",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:activity-plan",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T01:13:35.745Z",
+    "finishedAt": "2026-10-11T01:13:35.747Z",
+    "durationMilliseconds": 2,
+    "callStarted": null,
+    "inputHash": "b54fe7df3b70e900f3372162e97b862b70f9ea055f577892d72c33af155e9a2e",
+    "outputHash": "5b6e3d00ff94ad2b2bc38e6df3111ee4a8d921142ff727bf853082294b5c3486",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\n  \"slots\": [\n    {\n      \"slotId\": \"slot_0\",\n      \"order\": 0,\n      \"title\": \"周易基本概念讲解\",\n      \"goal\": \"能列举阴阳、八卦、六十四卦的基本含义\",\n      \"dependsOn\": [],\n      \"requiredCoverage\": [\n        \"建立对周易整体框架和基本概念的认识\",\n        \"能列举阴阳、八卦、六十四卦的基本含义\"\n      ],\n      \"requiredSections\": [\n        \"概念讲解\",\n        \"案例示范\"\n      ]\n    },\n    {\n      \"slotId\": \"slot_1\",\n      \"order\": 1,\n      \"title\": \"周易结构解析与综合总结\",\n      \"goal\": \"能列举阴阳、八卦、六十四卦的基本含义，能说明周易的结构：卦、爻、卦辞、爻辞\",\n      \"dependsOn\": [\n        \"slot_0\"\n      ],\n      \"requiredCoverage\": [\n        \"能说明周易的结构：卦、爻、卦辞、爻辞\",\n        \"能列举阴阳、八卦、六十四卦的基本含义，能说明周易的结构：卦、爻、卦辞、爻辞\"\n      ],\n      \"requiredSections\": [\n        \"课堂练习\",\n        \"总结回顾\"\n      ]\n    }\n  ],\n  \"requiredCoverage\": [\n    \"建立对周易整体框架和基本概念的认识\",\n    \"能列举阴阳、八卦、六十四卦的基本含义\",\n    \"能说明周易的结构：卦、爻、卦辞、爻辞\",\n    \"能列举阴阳、八卦、六十四卦的基本含义，能说明周易的结构：卦、爻、卦辞、爻辞\"\n  ]\n}"
+  },
+  "output": {
+    "slots": [
+      {
+        "slotId": "slot_0",
+        "order": 0,
+        "title": "周易基本概念讲解",
+        "goal": "能列举阴阳、八卦、六十四卦的基本含义",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "建立对周易整体框架和基本概念的认识",
+          "能列举阴阳、八卦、六十四卦的基本含义"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "案例示范"
+        ]
+      },
+      {
+        "slotId": "slot_1",
+        "order": 1,
+        "title": "周易结构解析与综合总结",
+        "goal": "能列举阴阳、八卦、六十四卦的基本含义，能说明周易的结构：卦、爻、卦辞、爻辞",
+        "dependsOn": [
+          "slot_0"
+        ],
+        "requiredCoverage": [
+          "能说明周易的结构：卦、爻、卦辞、爻辞",
+          "能列举阴阳、八卦、六十四卦的基本含义，能说明周易的结构：卦、爻、卦辞、爻辞"
+        ],
+        "requiredSections": [
+          "课堂练习",
+          "总结回顾"
+        ]
+      }
+    ],
+    "requiredCoverage": [
+      "建立对周易整体框架和基本概念的认识",
+      "能列举阴阳、八卦、六十四卦的基本含义",
+      "能说明周易的结构：卦、爻、卦辞、爻辞",
+      "能列举阴阳、八卦、六十四卦的基本含义，能说明周易的结构：卦、爻、卦辞、爻辞"
+    ]
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "b54fe7df3b70e900f3372162e97b862b70f9ea055f577892d72c33af155e9a2e",
+  "outputHash": "5b6e3d00ff94ad2b2bc38e6df3111ee4a8d921142ff727bf853082294b5c3486",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

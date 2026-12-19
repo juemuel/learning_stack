@@ -1,0 +1,14 @@
+import {readFile,writeFile} from 'node:fs/promises';import {randomUUID} from 'node:crypto';
+const base='D:/proj/learning_stack/docs/superpowers/progress/compact-activity-creation';
+const prior='D:/proj/learning_stack/.learning-studio/cfa-adaptive/prompt-workbench/flows/flow-99496f6e-fb8a-4106-88ab-586bef42beb7';
+const detail=JSON.parse(await readFile(prior+'/steps/flow-99496f6e-fb8a-4106-88ab-586bef42beb7-step-008.json','utf8'));
+const frozen=JSON.parse(await readFile(prior+'/snapshot.json','utf8'));
+const bundle=JSON.parse(await readFile(base+'/'+(process.argv[2]??'working-bundle.json'),'utf8'));
+const label=process.argv[3]??'trial';
+const input={...frozen.prepared.input,startNodeId:'activity-plan',promptBundle:bundle,startContext:detail.output.context,contextSource:'custom',clientRequestId:'compact-small-activity-'+randomUUID()};
+await writeFile(base+'/'+label+'-request.json',JSON.stringify(input,null,2));
+const {clientRequestId,...previewInput}=input;
+const checked=await fetch('http://127.0.0.1:4450/api/prompt-workbench/flow-preview',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(previewInput)});
+const pre=await checked.json();if(!checked.ok)throw new Error(JSON.stringify(pre));await writeFile(base+'/'+label+'-preview.json',JSON.stringify(pre,null,2));
+const response=await fetch('http://127.0.0.1:4450/api/prompt-workbench/flows',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(input)});const run=await response.json();
+await writeFile(base+'/'+label+'-run.json',JSON.stringify(run,null,2));if(!response.ok)throw new Error(JSON.stringify(run));console.log(JSON.stringify({flowId:run.flowId,status:run.status,expectedCalls:pre.maxAICalls,upstreamSeed:frozen.prepared.seed.userBrief}));

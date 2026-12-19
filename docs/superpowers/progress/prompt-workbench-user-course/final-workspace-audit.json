@@ -1,0 +1,18 @@
+{
+  "capturedAt": "2026-10-11T00:09:05.420Z",
+  "activeHash": "a8e58378066564619be3217d7c165c6d22d357e249db4d159b7dff1323bbf0a8",
+  "draftHash": "92d886a18498b73f0f6ea652f2a6c71ca2e4517ccc472aeb20ffc2b8112a8c75",
+  "changedKeys": [
+    "course-contract.system.guidance",
+    "course-outline.system.guidance",
+    "activity-plan.system.guidance",
+    "activity-draft.system.guidance",
+    "activity-editor.system.guidance"
+  ],
+  "checks": {
+    "activeAcceptedUnchanged": true,
+    "onlyExpectedGuidanceChanged": true,
+    "providerConfigured": true
+  },
+  "ok": true
+}

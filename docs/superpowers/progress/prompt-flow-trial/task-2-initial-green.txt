@@ -1,0 +1,237 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/web/prompt-flow-execution-canvas.test.tsx (3 tests | 1 failed) 180ms
+   × fast completed processing nodes remain selectable with their execution identity 101ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/web/prompt-flow-execution-canvas.test.tsx > fast completed processing nodes remain selectable with their execution identity
+TestingLibraryElementError: Found multiple elements with the role "button" and name `/activity-assessment/`
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+<button
+  aria-label="AI · activity-assessment"
+  aria-pressed="false"
+  class="prompt-canvas-node flow-canvas-node flow-kind-ai "
+  data-flow-step="flow-1-20"
+  data-flow-template="ai:activity-assessment"
+  data-step-status="succeeded"
+  style="left: 1095px; top: 890px; width: 280px; height: 110px;"
+  type="button"
+>
+  <span>
+    AI
+     · 
+    已执行
+     · 代码保护
+  </span>
+  <strong>
+    activity-assessment
+  </strong>
+  <small>
+    provider 原始原文
+  </small>
+</button>
+
+Ignored nodes: comments, script, style
+<button
+  aria-label="结构处理 · decode:activity-assessment"
+  aria-pressed="false"
+  class="prompt-canvas-node flow-canvas-node flow-kind-process "
+  data-flow-step="flow-1-21"
+  data-flow-template="decode:activity-assessment"
+  data-step-status="skipped"
+  style="left: 745px; top: 890px; width: 280px; height: 110px;"
+  type="button"
+>
+  <span>
+    结构处理
+     · 
+    跳过
+     · 代码保护
+  </span>
+  <strong>
+    decode:activity-assessment
+  </strong>
+  <small>
+    复核条件不成立
+  </small>
+</button>
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="prompt-canvas-shell flow-execution-canvas"
+    >
+      <div
+        aria-label="流程画布视角工具"
+        class="prompt-canvas-toolbar"
+        role="toolbar"
+      >
+        <button
+          aria-label="放大流程画布"
+          type="button"
+        >
+          +
+        </button>
+        <button
+          aria-label="缩小流程画布"
+          type="button"
+        >
+          −
+        </button>
+        <output
+          aria-label="流程画布缩放比例"
+        >
+          44
+          %
+        </output>
+        <button
+          type="button"
+        >
+          适应流程全图
+        </button>
+        <button
+          type="button"
+        >
+          居中流程画布
+        </button>
+      </div>
+      <div
+        aria-label="流程执行无限画布"
+        class="prompt-canvas-viewport"
+        role="region"
+        tabindex="0"
+      >
+        <div
+          class="prompt-canvas-layer flow-canvas-layer"
+          data-pan-x="132.51968503937007"
+          data-pan-y="20"
+          data-testid="flow-canvas-layer"
+          data-zoom="0.4409448818897638"
+          style="width: 1440px; height: 1270px; transform: translate(132.51968503937007px, 20px) scale(0.4409448818897638);"
+        >
+          <svg
+            aria-label="固定流程执行关系"
+            class="prompt-canvas-edges flow-canvas-edges"
+            height="1270"
+            width="1440"
+          >
+            <defs>
+              <marker
+                id="_r_1_"
+                markerHeight="8"
+                markerWidth="8"
+                orient="auto"
+                refX="7"
+                refY="4"
+              >
+                <path
+                  d="M0,0 L8,4 L0,8 Z"
+                  fill="currentColor"
+                />
+              </marker>
+            </defs>
+            <path
+              class=" "
+              d="M325,95 C360,95 360,95 395,95"
+              data-flow-edge="ai:course-contract->decode:course-contract"
+              marker-end="url(#_r_1_)"
+            />
+            <path
+              class=" "
+              d="M675,95 C710,95 710,95 745,95"
+              data-flow-edge="decode:course-contract->contract-materialize-and-gate"
+              marker-end="url(#_r_1_)"
+            />
+            <path
+              class=" "
+              d="M1025,95 C1060,95 1060,95 1095,95"
+              data-flow-edge="contract-materialize-and-gate->outline-input-transfer"
+              marker-end="url(#_r_1_)"
+            />
+            <path
+              class=" "
+              d="M1235,150 L1235,210"
+              data-flow-edge="outline-input-transfer->ai:course-outline"
+              marker-end="url(#_r_1_)"
+            />
+            <path
+              class=" "
+              d="M1095,265 C1060,265 1060,265 1025,265"
+              data-flow-edge="ai:course-outline->decode:course-outline"
+              marker-end="url(#_r_1_)"
+            />
+            <path
+              class=" "
+              d="M745,265 C710,265 710,265 675,265"
+              data-flow-edge="decode:course-outline->outline-check"
+              marker-end="url(#_r_1_)"
+            />
+            <path
+              class=" "
+              d="M395,265 C360,265 360,265 325,265"
+              data-flow-edge="outline-check->version-select"
+              marker-end="url(#_r_1_)"
+            />
+            <path
+              class=" "
+              d="M185,320 L185,380"
+              data-flow-edge="version-select->plan-context-transfer"
+              marker-end="url(#_r_1_)"
+            />
+            <path
+              class=" "
+              d="M325,435 C360,435 360,435 395,435"
+              data-flow-edge="plan-context-transfer->ai:activity-plan"
+              marker-end="url(#_r_1_)"
+            />
+            <path
+              class=" "
+              d="M675,435 C710,435 710,435 745,435"
+              data-flow-edge="ai:activity-plan->decode:activity-plan"
+              marker-end="url(#_r_1_)"
+            />
+            <path
+              class=" "
+              d="M1025,435 C1060,435 1060,435 1095,435"
+              data-flow-edge="decode:activity-plan->plan-gate"
+              marker-end="url(#_r_1_)"
+            />
+            <path
+              class=" "
+              d="M1235,490 L1235,550"
+              data-flow-edge="plan-gate->slot-select"
+              marker-end="url(#_r_1_)"
+            />
+            <path
+              class=" "
+              d="M1095,605 C1060,605 1060,605 1025,605"
+              data-flow-edge="slot-select->activity-context-transfer"
+              marker-end="url(#_r_1_)"
+            />
+            <path
+              class=" "
+              d[39...
+ ❯ Object.getElementError D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getElementError D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:20:35
+ ❯ getMultipleElementsFoundError D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:23:10
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:55:13
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/web/prompt-flow-execution-canvas.test.tsx:9:405
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 15 passed (16)
+   Start at  22:42:22
+   Duration  2.43s (transform 274ms, setup 0ms, import 1.19s, tests 818ms, environment 2.29s)
+

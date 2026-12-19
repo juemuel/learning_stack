@@ -1,0 +1,320 @@
+{
+  "flowId": "flow-d06a3e11-de9f-4fdb-beb7-ddf7469418de",
+  "stepId": "flow-d06a3e11-de9f-4fdb-beb7-ddf7469418de-step-012",
+  "record": {
+    "stepId": "flow-d06a3e11-de9f-4fdb-beb7-ddf7469418de-step-012",
+    "templateStepId": "slot-select",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "slot-select",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T11:28:57.025Z",
+    "finishedAt": "2026-10-11T11:28:57.029Z",
+    "durationMilliseconds": 4,
+    "callStarted": null,
+    "inputHash": "f434bf050d052dd4c6b0916bc7b212c3c084e897f472396a2f035eb06ab290b3",
+    "outputHash": "1d5a1dc9bcd40282e136d08d464856b371266246d6559e67d826c2ccfae7443c",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "plan": {
+      "planId": "plan-518cd8e7bff6a416",
+      "identity": {
+        "courseId": "chinese-metaphysics",
+        "syllabusRevisionId": "syl-850eb684b4c04cf3",
+        "blueprintId": "v1",
+        "learnerId": "default"
+      },
+      "slots": [
+        {
+          "slotId": "slot-0",
+          "order": 0,
+          "title": "阴阳：对立统一的观察语言",
+          "goal": "理解阴阳的概念，学会用阴阳观察事物的对立统一关系。",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "能举例说明阴阳的对立统一关系"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot-1",
+          "order": 1,
+          "title": "五行：五种变化趋势",
+          "goal": "理解五行的概念，掌握木、火、土、金、水的基本特征和相生趋势。",
+          "dependsOn": [
+            "slot-0"
+          ],
+          "requiredCoverage": [
+            "能描述五行的基本特征和相生趋势"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot-2",
+          "order": 2,
+          "title": "生克：相生相克关系",
+          "goal": "理解五行相生相克的含义，学会分析事物之间的支持和制约关系。",
+          "dependsOn": [
+            "slot-1"
+          ],
+          "requiredCoverage": [
+            "能解释五行相生相克的含义和作用"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot-3",
+          "order": 3,
+          "title": "旺相休囚死：旺衰节律",
+          "goal": "理解旺相休囚死的概念，掌握根据季节判断五行力量的方法。",
+          "dependsOn": [
+            "slot-2"
+          ],
+          "requiredCoverage": [
+            "能根据季节判断五行的旺相休囚死"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot-4",
+          "order": 4,
+          "title": "综合：结构关系与整体应用",
+          "goal": "综合运用阴阳五行知识，建立结构图，进行独立符号分类或编码，并做出理性边界判断。",
+          "dependsOn": [
+            "slot-3"
+          ],
+          "requiredCoverage": [
+            "用对立统一、相生相克、旺衰节律建立第一套结构图。",
+            "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。",
+            "独立符号分类或编码",
+            "结构关系解释",
+            "理性边界判断"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        }
+      ],
+      "requiredCoverage": [
+        "能举例说明阴阳的对立统一关系",
+        "能描述五行的基本特征和相生趋势",
+        "能解释五行相生相克的含义和作用",
+        "能根据季节判断五行的旺相休囚死",
+        "用对立统一、相生相克、旺衰节律建立第一套结构图。",
+        "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。",
+        "独立符号分类或编码",
+        "结构关系解释",
+        "理性边界判断"
+      ],
+      "inputHash": "df5b286ff6c19a26b329b55924f06f8066284708c90370035ae244b033b1b2e7",
+      "generatedAt": "2026-10-11T11:28:56.865Z"
+    }
+  },
+  "output": {
+    "templateStepId": "slot-select",
+    "status": "computed",
+    "input": {
+      "plan": {
+        "planId": "plan-518cd8e7bff6a416",
+        "identity": {
+          "courseId": "chinese-metaphysics",
+          "syllabusRevisionId": "syl-850eb684b4c04cf3",
+          "blueprintId": "v1",
+          "learnerId": "default"
+        },
+        "slots": [
+          {
+            "slotId": "slot-0",
+            "order": 0,
+            "title": "阴阳：对立统一的观察语言",
+            "goal": "理解阴阳的概念，学会用阴阳观察事物的对立统一关系。",
+            "dependsOn": [],
+            "requiredCoverage": [
+              "能举例说明阴阳的对立统一关系"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot-1",
+            "order": 1,
+            "title": "五行：五种变化趋势",
+            "goal": "理解五行的概念，掌握木、火、土、金、水的基本特征和相生趋势。",
+            "dependsOn": [
+              "slot-0"
+            ],
+            "requiredCoverage": [
+              "能描述五行的基本特征和相生趋势"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot-2",
+            "order": 2,
+            "title": "生克：相生相克关系",
+            "goal": "理解五行相生相克的含义，学会分析事物之间的支持和制约关系。",
+            "dependsOn": [
+              "slot-1"
+            ],
+            "requiredCoverage": [
+              "能解释五行相生相克的含义和作用"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot-3",
+            "order": 3,
+            "title": "旺相休囚死：旺衰节律",
+            "goal": "理解旺相休囚死的概念，掌握根据季节判断五行力量的方法。",
+            "dependsOn": [
+              "slot-2"
+            ],
+            "requiredCoverage": [
+              "能根据季节判断五行的旺相休囚死"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot-4",
+            "order": 4,
+            "title": "综合：结构关系与整体应用",
+            "goal": "综合运用阴阳五行知识，建立结构图，进行独立符号分类或编码，并做出理性边界判断。",
+            "dependsOn": [
+              "slot-3"
+            ],
+            "requiredCoverage": [
+              "用对立统一、相生相克、旺衰节律建立第一套结构图。",
+              "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。",
+              "独立符号分类或编码",
+              "结构关系解释",
+              "理性边界判断"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          }
+        ],
+        "requiredCoverage": [
+          "能举例说明阴阳的对立统一关系",
+          "能描述五行的基本特征和相生趋势",
+          "能解释五行相生相克的含义和作用",
+          "能根据季节判断五行的旺相休囚死",
+          "用对立统一、相生相克、旺衰节律建立第一套结构图。",
+          "沿原12版本目标逐步教授，先建立关系框架，再迁移到虚构案例。每步根据真实作答调整，不把历史完成视为当前掌握。",
+          "独立符号分类或编码",
+          "结构关系解释",
+          "理性边界判断"
+        ],
+        "inputHash": "df5b286ff6c19a26b329b55924f06f8066284708c90370035ae244b033b1b2e7",
+        "generatedAt": "2026-10-11T11:28:56.865Z"
+      }
+    },
+    "output": {
+      "selected": {
+        "slotId": "slot-0",
+        "order": 0,
+        "title": "阴阳：对立统一的观察语言",
+        "goal": "理解阴阳的概念，学会用阴阳观察事物的对立统一关系。",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "能举例说明阴阳的对立统一关系"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      },
+      "index": 0,
+      "total": 5
+    },
+    "inputHash": "f434bf050d052dd4c6b0916bc7b212c3c084e897f472396a2f035eb06ab290b3",
+    "outputHash": "a9449f080e6dd82f2cbf1d6e63f2c907fd9a6d99b15542a2aa016c96a1b2a565",
+    "changes": [
+      {
+        "target": "selected",
+        "source": "flow.plan",
+        "pointer": "/0",
+        "value": {
+          "slotId": "slot-0",
+          "order": 0,
+          "title": "阴阳：对立统一的观察语言",
+          "goal": "理解阴阳的概念，学会用阴阳观察事物的对立统一关系。",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "能举例说明阴阳的对立统一关系"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        "valueHash": "58b2da1f401dd441bf5f20c60fff88a846d05de71041c0da59add600fab0deb5"
+      }
+    ],
+    "requiredSources": [],
+    "warnings": []
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "f434bf050d052dd4c6b0916bc7b212c3c084e897f472396a2f035eb06ab290b3",
+  "outputHash": "1d5a1dc9bcd40282e136d08d464856b371266246d6559e67d826c2ccfae7443c",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

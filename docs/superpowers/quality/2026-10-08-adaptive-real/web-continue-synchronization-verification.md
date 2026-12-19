@@ -1,0 +1,15 @@
+# Fault-flow continue synchronization verification
+
+Scope: test-only continuation observer and only the fresh recovery mount in the three existing progress/review/next-run storage-failure scenarios. Production source and all original deadlines are unchanged. The first mount, injected fault, pending privacy/read-only checks, two POST paths, endedAt, attempts, provider count, progress, review queue, next-run uniqueness and final generation polling remain.
+
+Historical complete-suite result on c76504070bc4c51ca36290ccdecb0feb1fb0fb13: 886 passed / 2 failed / 5 skipped, 106 files, 210.92 s. Review and next-run scenarios failed at the archived-text default-one-second findByText after fresh Continue, with subsequent cleanup hooks failing. Root retains failed-c765-regression.txt. This was not the whole-case twelve-second timeout or initial fault assertion.
+
+Unchanged focused measurement: `pnpm exec vitest run tests/web/adaptive-http-pages.test.tsx --config adaptive-continue-diagnostic.config.ts --maxWorkers=1 -t 'after review storage failure'`: 1 passed / 3 skipped; test 5.74 s, total 13.14 s. Continue POST parsed body took 226 ms, ensuing GET 218 ms; 100 ms DOM sampler observed archived state 494 ms after POST start. This single pass identifies the async boundary but does not guarantee production latency or disprove the full-suite failure. Raw measurement is web-continue-original-timing.json. All three owned diagnostic setup/config/results files were removed before normal verification.
+
+TDD RED: `pnpm exec vitest run tests/web/continue-refresh-observer.test.ts --maxWorkers=1`: 4 failed as expected against a transparent immediate-resolved stub (early completion, wrong-session completion, missing POST/GET rejection retention). The implemented observer preserves original requests and promises; it never sends requests and only settles after the matching new GET body.
+
+GREEN: `pnpm exec vitest run tests/web/continue-refresh-observer.test.ts tests/web/checkpoint-refresh-observer.test.ts tests/web/adaptive-http-pages.test.tsx --maxWorkers=1`: 3 files / 12 tests passed, 26.63 s.
+
+Associated verification: `pnpm exec vitest run tests/web/continue-refresh-observer.test.ts tests/web/checkpoint-refresh-observer.test.ts tests/web/adaptive-http-pages.test.tsx tests/acceptance/adaptive-generation-tracker.test.ts tests/acceptance/adaptive-activity-learning.test.ts tests/acceptance/adaptive-activity-recovery.test.ts --maxWorkers=1`: 6 files / 27 tests passed, 58.82 s. No parallel heavy tests were running.
+
+Standalone `pnpm typecheck` passed (both TypeScript projects). `git diff --check` passed. Independent reviewer actual three-test-file code gate: Yes, no Critical/Important findings. Design/plan gate was Yes before implementation. Root authorized an exact-path independent commit after these gates. Complete-suite acceptance remains pending root's final maxWorkers=2 run and sequential typecheck/build; focused passes are not represented as a full-suite pass. Real AI generation source attribution remains unchanged.

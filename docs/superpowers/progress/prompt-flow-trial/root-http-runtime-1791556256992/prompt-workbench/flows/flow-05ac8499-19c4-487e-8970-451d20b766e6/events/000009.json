@@ -1,0 +1,10 @@
+{
+  "eventId": "0f81d73b-4bed-4cdc-8c9e-28527e45ee87",
+  "seq": 9,
+  "edgeId": "ai:course-outline->decode:course-outline",
+  "fromStepId": "flow-05ac8499-19c4-487e-8970-451d20b766e6-step-004",
+  "toStepId": "flow-05ac8499-19c4-487e-8970-451d20b766e6-step-005",
+  "status": "entered",
+  "at": "2026-10-09T14:30:57.474Z",
+  "reason": null
+}

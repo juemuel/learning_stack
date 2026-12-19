@@ -1,0 +1,300 @@
+{
+  "activitySnapshotId": "act-snap-be11fb667ca44a45",
+  "identity": {
+    "courseId": "c861919d9a76e1a31",
+    "syllabusRevisionId": "syl-84e6b5bb72aa44fb",
+    "blueprintId": "v2",
+    "learnerId": "default"
+  },
+  "runId": "run-a637445b13134e94",
+  "planId": "plan-0e012787b30741e7",
+  "slotId": "slot1",
+  "activity": {
+    "id": "slot1",
+    "title": "Step 2：复利与单利比较",
+    "kind": "teaching",
+    "purpose": "掌握两年复利计算，理解利息上的利息，比较单利与复利差额",
+    "contentBlocks": [
+      {
+        "type": "heading",
+        "blockId": "slot1-concept-heading",
+        "level": 1,
+        "text": "概念讲解"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot1-concept-prose",
+        "paragraphs": [
+          "在上一步，我们学习了单笔现金流的现值与未来值：今天100元在5%的年利率下，一年后变为105元。那么，如果时间延长到两年，金额会变成多少？这里的关键区别在于，利息是否也能产生利息。复利（Compound Interest）的核心就是“利滚利”——第一年末的利息在第二年也会作为计息基数的一部分。相比之下，单利（Simple Interest）每年只对原始本金计息，利息本身不产生利息。"
+        ]
+      },
+      {
+        "type": "formula",
+        "blockId": "slot1-formula-fv",
+        "latex": "FV = PV \\times (1 + r)^N"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot1-concept-prose2",
+        "paragraphs": [
+          "公式中的指数 N 表示将 (1+r) 连续乘 N 次。以 r=5%、N=2 为例，(1+0.05)^2 = 1.05 × 1.05 = 1.1025，而不是 1 + 0.05×2 = 1.10。理解这一点是区分复利与单利的关键。"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot1-param-table",
+        "headers": [
+          "符号",
+          "含义",
+          "本例值",
+          "单位"
+        ],
+        "rows": [
+          [
+            "PV",
+            "现值（初始本金）",
+            "100",
+            "元"
+          ],
+          [
+            "r",
+            "年利率（小数形式）",
+            "0.05",
+            "无单位"
+          ],
+          [
+            "N",
+            "计息年数",
+            "2",
+            "年"
+          ],
+          [
+            "FV",
+            "两年后未来值",
+            "110.25",
+            "元"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot1-example-heading",
+        "level": 1,
+        "text": "示例"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot1-example-prose",
+        "paragraphs": [
+          "我们用上面的参数逐步展示复利计算过程。"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot1-example-table",
+        "headers": [
+          "年份",
+          "期初值（元）",
+          "利息（元）",
+          "期末值（元）"
+        ],
+        "rows": [
+          [
+            "1",
+            "100",
+            "100 × 0.05 = 5",
+            "105"
+          ],
+          [
+            "2",
+            "105",
+            "105 × 0.05 = 5.25",
+            "110.25"
+          ]
+        ]
+      },
+      {
+        "type": "prose",
+        "blockId": "slot1-example-prose2",
+        "paragraphs": [
+          "如果使用单利，每年的利息都基于本金100元计算：第一年利息5元，第二年利息5元，两年后总额为 100 + 5 + 2×5 = 110 元。复利总额110.25元与单利总额110元的差额为 0.25 元。这 0.25 元正是第二年对第一年利息（5元）所支付的利息（5 × 0.05 = 0.25），即“利息上的利息”。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot1-experiment-heading",
+        "level": 1,
+        "text": "小实验"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot1-experiment-prose",
+        "paragraphs": [
+          "现在我们将计息年数 N 从 2 年改为 3 年，其他参数不变（PV=100元，r=0.05），观察复利的变化。"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot1-experiment-table",
+        "headers": [
+          "年份",
+          "期初值（元）",
+          "利息（元）",
+          "期末值（元）"
+        ],
+        "rows": [
+          [
+            "1",
+            "100",
+            "5",
+            "105"
+          ],
+          [
+            "2",
+            "105",
+            "5.25",
+            "110.25"
+          ],
+          [
+            "3",
+            "110.25",
+            "110.25 × 0.05 ≈ 5.5125",
+            "115.7625"
+          ]
+        ]
+      },
+      {
+        "type": "prose",
+        "blockId": "slot1-experiment-prose2",
+        "paragraphs": [
+          "使用公式直接计算：FV = 100 × (1.05)^3 = 100 × 1.157625 = 115.7625 元。而单利三年后为 100 + 100×0.05×3 = 115 元，差额扩大到 0.7625 元。这个差额不仅包含第三年对前两年利息上的利息（0.25 × 1.05 = 0.2625），还包含第三年对本金利息的再投资（5 × 0.05 = 0.25）等，总额随期数增加而加速增长。这进一步说明，指数 N 代表连乘次数，而非简单乘以 N。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot1-summary-heading",
+        "level": 1,
+        "text": "小结"
+      },
+      {
+        "type": "summary",
+        "blockId": "slot1-summary",
+        "points": [
+          "复利计算中，每期的计息基数包括上期利息，即“利滚利”。",
+          "未来值公式：FV = PV × (1+r)^N，指数 N 表示 (1+r) 连乘 N 次。",
+          "单利公式：FV = PV × (1 + rN)，利息不产生利息。",
+          "两年复利与单利的差额来源于“利息上的利息”，即第二年对第一年利息所计的利息。",
+          "随着期数 N 或利率 r 的增加，复利与单利的差额会加速扩大。"
+        ]
+      }
+    ],
+    "questionBindings": [
+      {
+        "bindingId": "slot1-b1",
+        "questionId": "slot1-q1",
+        "placement": {
+          "anchorBlockId": "slot1-example-prose2"
+        },
+        "required": true,
+        "order": 0
+      },
+      {
+        "bindingId": "slot1-b2",
+        "questionId": "slot1-q2",
+        "placement": "activity-end",
+        "required": true,
+        "order": 1
+      }
+    ],
+    "completionRule": {
+      "type": "required-questions-correct"
+    }
+  },
+  "questions": [
+    {
+      "type": "single-choice",
+      "id": "slot1-q1",
+      "prompt": "为什么复利计算中两年后的差额（0.25元）被称为'利息上的利息'？",
+      "feedback": {
+        "correct": "正确！第二年计息基数为105元（本金+第一年利息），利息为5.25元，比单利利息5元多出0.25元，这0.25元正是第一年利息5元产生的利息（5×0.05）。这精确解释了'利息上的利息'的计算来源。",
+        "incorrect": "请回顾复利与单利的计算过程。重点在于第二年的计息基数是否包含第一年的利息，以及差额的具体数值来源。"
+      },
+      "knowledgePointIds": [
+        "compound_interest_explanation"
+      ],
+      "reviewable": true,
+      "choices": [
+        {
+          "id": "a",
+          "text": "第二年计息时，不仅对本金100元计息，还对第一年利息5元计息，因此第二年利息为5.25元，比单利多出0.25元"
+        },
+        {
+          "id": "b",
+          "text": "因为银行自动将利息再存入，所以产生了额外利息"
+        },
+        {
+          "id": "c",
+          "text": "因为复利公式中的指数导致了差额"
+        },
+        {
+          "id": "d",
+          "text": "因为利率是5%，所以利息的5%就是0.25元"
+        }
+      ],
+      "correctChoiceId": "a"
+    },
+    {
+      "type": "single-choice",
+      "id": "slot1-q2",
+      "prompt": "假设你投资200元，年利率为4%（0.04），按复利计算，两年后未来值是多少？",
+      "feedback": {
+        "correct": "正确！复利计算：FV = 200 × (1.04)^2 = 200 × 1.0816 = 216.32元。注意指数2表示连乘两次。",
+        "incorrect": "请重新计算。复利公式中指数表示连乘，而非乘以期数。同时注意复利需要计算每期的利息生息。"
+      },
+      "knowledgePointIds": [
+        "compound_interest_fv_calculation"
+      ],
+      "reviewable": true,
+      "choices": [
+        {
+          "id": "a",
+          "text": "216.32元（计算：200 × 1.04 × 1.04 = 200 × 1.0816）"
+        },
+        {
+          "id": "b",
+          "text": "216元（单利：200 + 200×0.04×2）"
+        },
+        {
+          "id": "c",
+          "text": "208元（只计了一年利息：200 × 1.04）"
+        },
+        {
+          "id": "d",
+          "text": "416元（错误地将利率乘以期数：200 × 1.04 × 2）"
+        }
+      ],
+      "correctChoiceId": "a"
+    }
+  ],
+  "coveredGoals": [
+    "计算两年复利未来值",
+    "比较单利与复利差额",
+    "解释利息上的利息",
+    "理解指数含义",
+    "迁移应用新参数",
+    "能把不同时间点的现金流换算到同一时点，计算单笔现金流现值和未来值，并解释两年复利与单利的差额来源。"
+  ],
+  "teachingSummary": "本活动以100元、5%利率、2年期为例，演示了复利逐年计算过程，得到未来值110.25元，与单利110元对比，解释了差额0.25元来自利息上的利息（5×0.05）。通过将期数延长至3年的小实验，展示了复利加速增长的特性（差额扩大至0.7625元），并强调了指数表示连乘而非乘以期数。最后通过新参数（200元、4%利率）的迁移检查，巩固复利计算与单复利差额的理解。常见误区包括将指数误作乘数、混淆单利与复利计息基数。",
+  "provenance": {
+    "jobId": "adapt-job-4b2a37113d6d4692",
+    "inputHash": "2b45536a9cad03cab072b6bd7fd666cda852596bbbb00a981cd8bb695e81bd22",
+    "strategy": "adaptive-injected-v1",
+    "generatedAt": "2026-10-08T12:24:41.720Z",
+    "validation": {
+      "gateVersion": "adaptive-activity-v1",
+      "structural": "passed",
+      "semantic": "not-run",
+      "checkedAt": "2026-10-08T12:24:41.720Z"
+    }
+  }
+}

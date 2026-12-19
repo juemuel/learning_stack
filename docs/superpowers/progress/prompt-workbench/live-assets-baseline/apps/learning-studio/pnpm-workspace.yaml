@@ -1,0 +1,4 @@
+# pnpm 11 reads settings from pnpm-workspace.yaml even for single-package projects.
+# This file holds settings only; there is no packages field, so this stays a single package.
+allowBuilds:
+  esbuild: true

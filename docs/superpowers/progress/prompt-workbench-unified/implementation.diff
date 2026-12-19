@@ -1,0 +1,1060 @@
+diff --git a/apps/learning-studio/src/web/components/PromptFlowExecutionCanvas.tsx b/apps/learning-studio/src/web/components/PromptFlowExecutionCanvas.tsx
+index 18791c12..46695f1c 100644
+--- a/apps/learning-studio/src/web/components/PromptFlowExecutionCanvas.tsx
++++ b/apps/learning-studio/src/web/components/PromptFlowExecutionCanvas.tsx
+@@ -1,6 +1,7 @@
+ import { useEffect, useId, useRef, useState, type PointerEvent } from "react";
+ import type { FlowEdgeTemplate, FlowRun, FlowStepTemplate, StepStatus } from "../../shared/prompt-flow-contracts.js";
+ import { businessStageStatusLabel, internalActionLabel, projectBusinessFlow } from "./prompt-flow-business.js";
++import type { PromptTrialStatus } from "./PromptTrialProgress.js";
+ 
+ export const flowStatusLabel: Record<StepStatus, string> = { pending: "待执行", running: "执行中", succeeded: "已执行", failed: "失败", skipped: "跳过", seeded: "前置输入" };
+ export const flowKindLabel = { ai: "AI", process: "结构处理", condition: "条件", gate: "质量门" };
+@@ -8,9 +9,9 @@ type View = { x: number; y: number; zoom: number };
+ const clampZoom = (zoom: number) => Math.max(0.12, Math.min(2, zoom));
+ 
+ /** Registry order lays out the camera; execution truth comes exclusively from the run. */
+-export function PromptFlowExecutionCanvas({ steps, edges, run, selected, onSelect, readInterrupted = false }: {
++export function PromptFlowExecutionCanvas({ steps, edges, run, selected, onSelect, readInterrupted = false, trialStatus }: {
+   steps: FlowStepTemplate[]; edges: FlowEdgeTemplate[]; run: FlowRun | null;
+-  selected: string | null; onSelect: (templateStepId: string) => void; readInterrupted?: boolean;
++  selected: string | null; onSelect: (templateStepId: string) => void; readInterrupted?: boolean; trialStatus?: PromptTrialStatus | null;
+ }) {
+   const viewport = useRef<HTMLDivElement>(null);
+   const [view, setView] = useState<View>({ x: 0, y: 0, zoom: 0.5 });
+@@ -63,9 +64,10 @@ export function PromptFlowExecutionCanvas({ steps, edges, run, selected, onSelec
+         <svg className="prompt-canvas-edges flow-canvas-edges" width={width} height={height} aria-label="业务阶段执行关系"><defs><marker id={marker} markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="currentColor"/></marker></defs>
+           {business.edges.map(edge => { const from = positions.get(edge.from), to = positions.get(edge.to); if (!from || !to) return null; const rowChange = from.y !== to.y, reverse = from.x > to.x; const x1 = from.x + (rowChange ? 130 : reverse ? 0 : 260), y1 = from.y + (rowChange ? 132 : 66), x2 = to.x + (rowChange ? 130 : reverse ? 260 : 0), y2 = to.y + (rowChange ? 0 : 66), midpoint = (x1 + x2) / 2; const skipped = business.stages.find(stage => stage.id === edge.to)?.status === "skipped"; return <path key={`${edge.from}:${edge.to}`} data-flow-edge={edge.templateEdgeIds.join('|')} data-handoff-count={edge.transitions.length} className={`${active && edge.active ? "flow-edge-active" : ""} ${skipped ? "flow-edge-skipped" : ""}`} d={rowChange ? `M${x1},${y1} L${x2},${y2}` : `M${x1},${y1} C${midpoint},${y1} ${midpoint},${y2} ${x2},${y2}`} markerEnd={`url(#${marker})`}/>; })}
+         </svg>
+-        {business.stages.map((stage, index) => { const position = positions.get(stage.id)!, selectedMember = stage.members.some(member => member.templateStepId === selected), currentAction = stage.records.find(record => record.templateStepId === stage.preferredTemplateId); return <button key={stage.id} type="button" data-business-stage={stage.id} data-flow-template={selectedMember ? selected : stage.preferredTemplateId} data-flow-step={currentAction?.stepId} data-step-status={stage.status} className={`prompt-canvas-node flow-canvas-node flow-business-node ${active && stage.active ? "flow-node-active" : ""}`} aria-label={stage.title} aria-pressed={selectedMember} style={{ left: position.x, top: position.y, width: 260, height: 132 }}
++        {business.stages.map((stage, index) => { const position = positions.get(stage.id)!, selectedMember = stage.members.some(member => member.templateStepId === selected), currentAction = stage.records.find(record => record.templateStepId === stage.preferredTemplateId), independent = trialStatus && stage.members.some(member => member.kind === "ai" && member.nodeId === trialStatus.nodeId) ? trialStatus : null; return <button key={stage.id} type="button" data-business-stage={stage.id} data-flow-template={selectedMember ? selected : stage.preferredTemplateId} data-flow-step={currentAction?.stepId} data-step-status={stage.status} data-independent-trial-phase={independent?.phase} className={`prompt-canvas-node flow-canvas-node flow-business-node ${active && stage.active ? "flow-node-active" : ""}`} aria-label={stage.title} aria-pressed={selectedMember} style={{ left: position.x, top: position.y, width: 260, height: 132 }}
+           onPointerDown={event => { pointer.current = { x: event.clientX, y: event.clientY, dragged: false }; }} onPointerMove={event => { if (pointer.current && Math.hypot(event.clientX - pointer.current.x, event.clientY - pointer.current.y) > 5) pointer.current.dragged = true; }} onKeyDown={() => { pointer.current = null; }} onClick={() => { if (pointer.current?.dragged) { pointer.current = null; return; } pointer.current = null; onSelect(stage.preferredTemplateId); }}>
+           <span>{index + 1} · {stage.id === 'activity-draft' && stage.status === 'succeeded' ? '草稿已生成，待编辑' : businessStageStatusLabel[stage.status]}{stage.seeded ? ` · ${stage.source === 'example' ? '示例' : '用户'}前置，学习证据未知` : ''}</span><strong>{stage.title}</strong><small>{stage.description}</small><small>{currentAction && (stage.active || stage.status === 'failed' || stage.status === 'interrupted') ? internalActionLabel(currentAction.templateStepId) : `${stage.members.length} 项内部动作 · 点击查看`}{stage.records.some(record => record.issues.length > 0) ? ' · 有检查提示' : ''}</small>
++          {independent && <span className="prompt-node-trial-badge">{independent.active && <span className="prompt-trial-spinner" aria-hidden="true"/>}独立试跑 · {independent.label}</span>}
+         </button>; })}
+       </div>
+     </div><p className="prompt-canvas-hint">拖动平移 · 滚轮缩放 · 点击业务阶段查看内部处理 · 方向键平移，0 适应全图</p>
+diff --git a/apps/learning-studio/src/web/components/PromptFlowRunPanel.tsx b/apps/learning-studio/src/web/components/PromptFlowRunPanel.tsx
+index b44a9f60..147896a8 100644
+--- a/apps/learning-studio/src/web/components/PromptFlowRunPanel.tsx
++++ b/apps/learning-studio/src/web/components/PromptFlowRunPanel.tsx
+@@ -1,18 +1,20 @@
+-import { useEffect, useRef, useState, type CSSProperties } from "react";
++import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+ import { useSearchParams } from "react-router-dom";
+-import type { PromptBundle, PromptNodeId } from "../../shared/prompt-contracts.js";
++import type { PromptBundle, PromptNodeId, PromptNodeDescriptor } from "../../shared/prompt-contracts.js";
+ import type { FlowKind, FlowPreview, FlowPreviewInput, FlowRun, FlowStartInput, FlowTransferBundle, FlowWorkspace, TransferTemplateId } from "../../shared/prompt-flow-contracts.js";
+ import { ApiError } from "../api/authoring-client.js";
+ import { createPromptFlowClient, type PromptFlowClient } from "../api/prompt-flow-client.js";
+ import { PromptFlowExecutionCanvas, flowKindLabel, flowStatusLabel } from "./PromptFlowExecutionCanvas.js";
+ import { FlowJson, PromptFlowStepDetails } from "./PromptFlowStepDetails.js";
+ import { PromptFlowTransferEditor } from "./PromptFlowTransferEditor.js";
++import type { PromptTrialStatus } from "./PromptTrialProgress.js";
+ import { PromptSidebarResizeHandle } from "./PromptSidebarResizeHandle.js";
+ import { businessNodeLabel, internalActionLabel, projectBusinessFlow } from "./prompt-flow-business.js";
+ 
+ const isRunning = (run: FlowRun | null) => run?.status === "queued" || run?.status === "running";
+ const message = (cause: unknown) => cause instanceof Error ? cause.message : "流程操作失败";
+ const terminalLabel = { queued: "流程已预约", running: "流程执行中", succeeded: "本次试跑完成", failed: "流程失败", interrupted: "流程已中断，未自动续跑" };
++const scopeLabel = (kind: FlowKind) => kind === "compat-version" ? "整版生成（兼容）" : "逐活动生成（仅当前活动）";
+ function FlowElapsed({ startedAt, duration, active }: { startedAt: string | null; duration: number | null; active: boolean }) {
+   const [now, setNow] = useState(Date.now());
+   useEffect(() => { if (!active || !startedAt) return; setNow(Date.now()); const timer = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(timer); }, [active, startedAt]);
+@@ -21,8 +23,17 @@ function FlowElapsed({ startedAt, duration, active }: { startedAt: string | null
+   return <span className="flow-elapsed" aria-live="off">{milliseconds === null ? "耗时待确认" : `${(milliseconds / 1000).toFixed(0)} 秒`}</span>;
+ }
+ 
+-/** Owns flow state independently of the single-node trial. Mounted only in explicit flow mode. */
+-export function PromptFlowRunPanel({ promptBundle, client: suppliedClient, enabled = true, updateSearch }: { promptBundle: PromptBundle; client?: PromptFlowClient; enabled?: boolean; updateSearch?: (change: (next: URLSearchParams) => void) => URLSearchParams }) {
++export type PromptSidebarBridge = {
++  promptNodes?: PromptNodeDescriptor[];
++  onPromptSelect?: (nodeId: PromptNodeId | null) => void;
++  renderPrompt?: (nodeId: PromptNodeId) => ReactNode;
++  renderTest?: (nodeId: PromptNodeId) => ReactNode;
++  trialSummary?: ReactNode;
++  trialStatus?: PromptTrialStatus | null;
++  focusRequest?: { nodeId: PromptNodeId; serial: number; onlyIfIdle?: boolean } | null;
++};
++/** Owns flow/transfer state; prompt and independent trial controls stay in the Page. */
++export function PromptFlowRunPanel({ promptBundle, client: suppliedClient, enabled = true, updateSearch, promptNodes, onPromptSelect, renderPrompt, renderTest, trialSummary, trialStatus, focusRequest }: { promptBundle: PromptBundle; client?: PromptFlowClient; enabled?: boolean; updateSearch?: (change: (next: URLSearchParams) => void) => URLSearchParams } & PromptSidebarBridge) {
+   const [client] = useState(() => suppliedClient ?? createPromptFlowClient());
+   const [workspace, setWorkspace] = useState<FlowWorkspace | null>(null);
+   const [working, setWorking] = useState<FlowTransferBundle | null>(null);
+@@ -47,8 +58,12 @@ export function PromptFlowRunPanel({ promptBundle, client: suppliedClient, enabl
+   const [reading, setReading] = useState(false);
+   const [restoreId, setRestoreId] = useState("builtin-flow-default");
+   const [selected, setSelected] = useState<string | null>(null);
++  const [auxiliary, setAuxiliary] = useState<PromptNodeId | null>(null);
++  const [auxiliaryOpen, setAuxiliaryOpen] = useState(false);
++  const focusedRequest = useRef<number | null>(null);
++  const userSelected = useRef(false);
+   const [settingsOpen, setSettingsOpen] = useState(false);
+-  const [tab, setTab] = useState<"config" | "artifacts" | "trace">("artifacts");
++  const [tab, setTab] = useState<"config" | "artifacts" | "trace" | "prompts" | "test">("artifacts");
+   const [preferredWidth, setPreferredWidth] = useState(420);
+   const [limits, setLimits] = useState({ minimum: 320, maximum: 732 });
+   const region = useRef<HTMLDivElement>(null), sidebar = useRef<HTMLElement>(null);
+@@ -93,7 +108,7 @@ export function PromptFlowRunPanel({ promptBundle, client: suppliedClient, enabl
+     measure(); window.addEventListener("resize", measure); const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure); if (region.current) observer?.observe(region.current);
+     return () => { window.removeEventListener("resize", measure); observer?.disconnect(); };
+   }, [workspace !== null]);
+-  useEffect(() => { if (enabled && selected) sidebar.current?.querySelector<HTMLButtonElement>('[aria-label="关闭流程步骤详情"]')?.focus(); }, [selected, enabled]);
++  useEffect(() => { if (enabled && (selected || auxiliary)) sidebar.current?.querySelector<HTMLButtonElement>('[aria-label="关闭流程步骤详情"]')?.focus(); }, [selected, auxiliary, enabled]);
+   const saved = workspace ? (workspace.draft ?? workspace.active).bundle : null;
+   const dirty = working !== null && JSON.stringify(working) !== JSON.stringify(saved);
+   const visibleRun = run && flowId === run.flowId ? run : null;
+@@ -102,10 +117,27 @@ export function PromptFlowRunPanel({ promptBundle, client: suppliedClient, enabl
+   const selectedStage = business?.stages.find(stage => stage.members.some(member => member.templateStepId === selected));
+   const template = graph?.steps.find(step => step.templateStepId === selected);
+   const record = visibleRun?.steps.find(step => step.templateStepId === selected);
++  const promptNodeId = auxiliary ?? selectedStage?.members.find(member => member.kind === "ai")?.nodeId ?? null;
++  const promptDescription = promptNodes?.find(node => node.id === promptNodeId);
++  const onPromptSelectRef = useRef(onPromptSelect); onPromptSelectRef.current = onPromptSelect;
++  useEffect(() => { onPromptSelectRef.current?.(promptNodeId); }, [promptNodeId]);
++  useEffect(() => {
++    if (!focusRequest || !business || focusedRequest.current === focusRequest.serial) return;
++    focusedRequest.current = focusRequest.serial;
++    if (focusRequest.onlyIfIdle && userSelected.current) return;
++    const member = graph?.steps.find(step => step.kind === "ai" && step.nodeId === focusRequest.nodeId);
++    setSelected(member?.templateStepId ?? null); setAuxiliary(member ? null : focusRequest.nodeId); setTab("test");
++    if (!member) setAuxiliaryOpen(true);
++  }, [focusRequest, graph]);
++  const choose = (id: string, nextTab: typeof tab = "artifacts") => {
++    userSelected.current = true; setAuxiliary(null); setSelected(id); setTab(nextTab);
++  };
+   const sidebarWidth = Math.max(limits.minimum, Math.min(limits.maximum, preferredWidth));
+   const current = visibleRun?.steps.find(step => step.stepId === visibleRun.activeStepId);
+   const currentStage = business?.stages.find(stage => stage.records.some(record => record.stepId === current?.stepId));
+   const phase = submission === "submitting" ? "正在提交流程请求" : submission === "unknown" ? "提交结果未确认，需显式同 key 确认" : readError ? "流程状态读取中断，状态待确认" : visibleRun ? `${terminalLabel[visibleRun.status]}${currentStage && current ? ` · ${currentStage.title} · ${internalActionLabel(current.templateStepId)}` : ""}` : "尚未运行流程";
++  const upcoming = submission === "unknown" && intent.current ? intent.current : { flowKind, startNodeId };
++  const viewingDifferentScope = visibleRun && (visibleRun.flowKind !== upcoming.flowKind || visibleRun.startNodeId !== upcoming.startNodeId);
+   const parse = (text: string, label: string): unknown => { try { return JSON.parse(text); } catch { throw new Error(`${label}必须是有效 JSON，请修正后重试。`); } };
+   const input = (): FlowPreviewInput => {
+     if (!working) throw new Error("处理配置尚未载入");
+@@ -120,7 +152,7 @@ export function PromptFlowRunPanel({ promptBundle, client: suppliedClient, enabl
+     setWorkspace(value);
+     setWorking(current => JSON.stringify(current) === submittedWorking ? structuredClone((value.draft ?? value.active).bundle) : current);
+   };
+-  const close = () => { if (selectedStage) region.current?.querySelector<HTMLButtonElement>(`[data-business-stage="${selectedStage.id}"]`)?.focus(); setSelected(null); };
++  const close = () => { if (auxiliary) region.current?.closest(".flow-run-panel")?.querySelector<HTMLButtonElement>(`[data-aux-node="${auxiliary}"]`)?.focus(); else if (selectedStage) region.current?.querySelector<HTMLButtonElement>(`[data-business-stage="${selectedStage.id}"]`)?.focus(); setSelected(null); setAuxiliary(null); };
+   const start = async () => {
+     if (busyRef.current) return;
+     await action(async () => {
+@@ -128,11 +160,11 @@ export function PromptFlowRunPanel({ promptBundle, client: suppliedClient, enabl
+       intent.current = payload;
+       const token = ++submissionGeneration.current;
+       setSettingsOpen(false); setRun(null); setReadError(null); setSubmission("submitting");
+-      mergeSearch(next => { next.delete("flowId"); next.set("mode", "flow"); });
++      mergeSearch(next => { next.delete("flowId"); });
+       try {
+         const result = await client.start(structuredClone(payload));
+         if (!mounted.current || token !== submissionGeneration.current || (flowTarget.current && flowTarget.current !== result.flowId)) return;
+-        intent.current = null; setSubmission(null); setRun(result); setSelected(null);
++        intent.current = null; setSubmission(null); setRun(result);
+         mergeSearch(next => { next.set("flowId", result.flowId); });
+       } catch (cause) {
+         if (!mounted.current || token !== submissionGeneration.current) return;
+@@ -143,14 +175,18 @@ export function PromptFlowRunPanel({ promptBundle, client: suppliedClient, enabl
+     });
+   };
+   if (!workspace || !working || !graph) return <p role="status">{error ?? "正在读取流程配置…"}</p>;
+-  return <section className="flow-run-panel" aria-label="流程试跑工作区" onKeyDown={event => { if (event.key === "Escape" && selected) { event.preventDefault(); close(); } }}>
++  return <section className="flow-run-panel" aria-label="流程试跑工作区" onKeyDown={event => { if (event.key === "Escape" && (selected || auxiliary)) { event.preventDefault(); close(); } }}>
+     <div className="flow-controls">
++      <div className="flow-unified-toolbar" role="group" aria-label="下一次流程运行"><strong>{submission === "unknown" ? "确认原提交" : "下一次运行"} · {scopeLabel(upcoming.flowKind)} · 起点：{businessNodeLabel(upcoming.startNodeId)}</strong><button type="button" className="button" disabled={busy || isRunning(visibleRun) || !!readError || (!workspace.provider.configured && submission !== "unknown")} onClick={() => void start()}>{submission === "unknown" ? "确认本次流程提交（同 key 原输入）" : "运行流程试跑"}</button><span className="muted">本次仅试跑，未发布</span></div>
++      {viewingDifferentScope && <p className="muted">正在查看的本次记录：{scopeLabel(visibleRun.flowKind)} · 起点：{businessNodeLabel(visibleRun.startNodeId)}。画布保持该冻结记录；运行按钮使用上方下一次输入。</p>}
++      {submission === "unknown" && (flowKind !== upcoming.flowKind || startNodeId !== upcoming.startNodeId) && <p className="muted">确认沿用原 key 与冻结原输入；当前设置仅用于之后的新运行。</p>}
++      <details className="flow-settings"><summary>流程设置与高级输入 · {businessNodeLabel(startNodeId)} · {contextSource === "example" ? "示例输入" : "自定义输入"}{dirty ? " · 处理配置有未保存修改" : ""}</summary>
+       <div className="flow-control-fields">
+-        <label>流程分支<select value={flowKind} onChange={event => { const kind = event.target.value as FlowKind; setFlowKind(kind); setStartNodeId(workspace.allowedStarts[kind][0]!); setSelected(null); }}><option value="adaptive-activity">逐活动生成（仅当前活动）</option><option value="compat-version">整版生成（兼容）</option></select></label>
++        <label>流程分支<select value={flowKind} onChange={event => { const kind = event.target.value as FlowKind; userSelected.current = true; setFlowKind(kind); setStartNodeId(workspace.allowedStarts[kind][0]!); setSelected(null); setAuxiliary(null); }}><option value="adaptive-activity">逐活动生成（仅当前活动）</option><option value="compat-version">整版生成（兼容）</option></select></label>
+         <label>流程起点<select value={startNodeId} onChange={event => setStartNodeId(event.target.value as PromptNodeId)}>{workspace.allowedStarts[flowKind].map(node => <option key={node} value={node}>{businessNodeLabel(node)}</option>)}</select></label>
+         <label>流程输入来源<select value={contextSource} onChange={event => { const source = event.target.value as "example" | "custom"; setContextSource(source); if (source === "custom") setSettingsOpen(true); }}><option value="example">原创流程示例</option><option value="custom">完整自定义 JSON</option></select></label>
+         <div className="prompt-actions flow-start-actions"><button type="button" className="button secondary" disabled={busy} onClick={() => void action(async () => { const payload = input(), signature = formSignature, token = ++previewGeneration.current; const result = await client.preview(payload); if (mounted.current && token === previewGeneration.current && latestForm.current === signature && result.flowKind === payload.flowKind && result.startNodeId === payload.startNodeId) { setPreview(result); setSettingsOpen(true); } })}>预览流程范围（0 AI）</button>
+-          <button type="button" className="button" disabled={busy || isRunning(visibleRun) || !!readError || (!workspace.provider.configured && submission !== "unknown")} onClick={() => void start()}>{submission === "unknown" ? "确认本次流程提交（同 key 原输入）" : "运行流程试跑"}</button></div>
++</div>
+       </div>
+       <p className="flow-working-caption">下一次运行冻结当前编辑提示词与处理配置 · 处理 working：{dirty ? "有未保存修改" : "与保存内容一致"}{preview ? ` · 已预览 AI 预算：${preview.minAICalls}–${preview.maxAICalls} 次` : ""}</p>
+       <details className="flow-advanced-inputs" open={settingsOpen} onToggle={event => setSettingsOpen(event.currentTarget.open)}><summary>高级输入与预览结果</summary><div className="flow-advanced-scroll">
+@@ -158,11 +194,13 @@ export function PromptFlowRunPanel({ promptBundle, client: suppliedClient, enabl
+       <label>后续槽策略<select value={continuationMode} onChange={event => setContinuationMode(event.target.value as FlowStartInput["continuationMode"])}><option value="first-slot-only">仅首槽</option><option value="independent-seed">孤立生成后槽；前置学习未发生</option></select></label>
+       {contextSource === "custom" && <label>流程自定义起始 JSON<textarea value={contextText} onChange={event => setContextText(event.target.value)}/></label>}
+       <details><summary>可选显式教学摘要 / 历史</summary><label><input type="checkbox" checked={historyEnabled} onChange={event => setHistoryEnabled(event.target.checked)}/>使用用户明确提供的摘要（不表示完成或掌握）</label>{historyEnabled && <label>显式教学摘要 JSON<textarea value={historyText} onChange={event => setHistoryText(event.target.value)}/></label>}</details>
+-      <details><summary>版本 / 槽选择器（实际处理配置）</summary><p>索引默认 0；ID 与数量以实际上游产物为准，越界由服务端真实失败。</p>{workspace.safeOps.filter(item => (item.op === "select-version" || item.op === "select-slot") && graph.steps.some(step => step.templateStepId === item.templateStepId)).map(item => <button type="button" className="button secondary" key={item.templateStepId} onClick={() => { setSelected(item.templateStepId); setTab("config"); }}>编辑 {item.op === "select-version" ? "版本" : "槽"}选择器</button>)}</details>
++      <details><summary>版本 / 槽选择器（实际处理配置）</summary><p>索引默认 0；ID 与数量以实际上游产物为准，越界由服务端真实失败。</p>{workspace.safeOps.filter(item => (item.op === "select-version" || item.op === "select-slot") && graph.steps.some(step => step.templateStepId === item.templateStepId)).map(item => <button type="button" className="button secondary" key={item.templateStepId} onClick={() => { choose(item.templateStepId, "config"); }}>编辑 {item.op === "select-version" ? "版本" : "槽"}选择器</button>)}</details>
+       {!workspace.provider.configured && <p>AI 服务未配置，可预览和编辑；已有流程仍可 GET 回看。</p>}
+       {submission === "unknown" && intent.current && <FlowJson title="未确认的原 key 与冻结原输入" value={intent.current}/>}
+       {preview && <section aria-label="流程范围预览"><p>本起点最少 {preview.minAICalls} 次，最多 {preview.maxAICalls} 次 AI 调用。</p><p>版本总数：{preview.versionCount ?? "待实际大纲输出"} · 槽总数：{preview.slotCount ?? "待实际计划输出"}</p><p>prompt hash：<code>{preview.promptHash}</code> · transfer hash：<code>{preview.transferHash}</code></p>{preview.warnings.map((warning, i) => <p role="note" key={i}>{warning}</p>)}<FlowJson title="完整已校验起始 seed" value={preview.startContext}/><FlowJson title="真实 seed 处理结果（缺来源为 deferred）" value={preview.processedSeed}/><FlowJson title="预览实际选择器与来源" value={preview.selections}/>{preview.contextSource === "example" && <button type="button" className="button secondary" onClick={() => { setContextText(JSON.stringify(preview.startContext, null, 2)); setContextSource("custom"); }}>复制示例为自定义输入</button>}</section>}
+       </div></details>
++      </details>
++      <details className="flow-auxiliary" open={auxiliaryOpen} onToggle={event => setAuxiliaryOpen(event.currentTarget.open)}><summary>辅助提示词节点</summary><div className="prompt-actions">{promptNodes?.map(node => <button type="button" className="button secondary" key={node.id} data-aux-node={node.id} onClick={() => { userSelected.current = true; setSelected(null); setAuxiliary(node.id); setTab("prompts"); }}>{node.title}</button>)}</div></details>
+     </div>
+     {error && <p role="alert" className="error-panel">{error}</p>}{notice && <p role="status">{notice}</p>}
+     <div className="flow-phase"><span role="status" aria-live="polite" aria-atomic="true">{phase}</span>{visibleRun && <><FlowElapsed startedAt={current?.startedAt ?? visibleRun.startedAt} duration={isRunning(visibleRun) ? current?.durationMilliseconds ?? null : visibleRun.durationMilliseconds} active={enabled && isRunning(visibleRun) && !readError}/><span>已调用 {visibleRun.actualAICalls} / 最多 {visibleRun.maxAICalls}</span></>}
+@@ -170,27 +208,35 @@ export function PromptFlowRunPanel({ promptBundle, client: suppliedClient, enabl
+     </div>{readError && <p role="alert">{readError}</p>}
+     {visibleRun && <details className="flow-evidence-drawer"><summary>本次记录与冻结配置</summary><div className="flow-evidence-scroll">
+       <details className="flow-run-summary"><summary>本次冻结快照、选择与局部门</summary><p>flow：<code>{visibleRun.flowId}</code> · {visibleRun.flowKind === "compat-version" ? "兼容整版生成" : "单 Activity"} · {visibleRun.contextSource === "example" ? "示例前置" : "用户前置"}</p><p>冻结 prompt hash：<code>{visibleRun.promptHash}</code> · 冻结 transfer hash：<code>{visibleRun.transferHash}</code></p><p>execution hash：<code>{visibleRun.executionHash}</code> · 模型：{visibleRun.model ?? "未记录"}</p><p>后续 working 编辑只用于下一次运行；本次快照保持冻结。</p><FlowJson title="实际版本 / 槽 / 来源" value={visibleRun.selections}/><p>局部门：{visibleRun.validation.scope} · 结构 {visibleRun.validation.structural} · 确定性 {visibleRun.validation.deterministic} · semantic {visibleRun.validation.semantic}</p><p>单 Activity / 未核验已发布历史；未作完整教学质量验收。</p>{visibleRun.error && <p role="alert">{visibleRun.error.code}：{visibleRun.error.message}</p>}{visibleRun.validation.issues.map((issue, i) => <p role="note" key={i}>{issue}</p>)}<FlowJson title="完整最终门结果与版本 / 检查时间" value={visibleRun.validation}/></details>
+-      <details className="flow-step-trace"><summary>本次完整流程轨迹 · 快速处理也可回看</summary>{business?.stages.map(stage => <details key={stage.id}><summary>{stage.title}</summary><ol>{stage.records.map(step => <li key={step.stepId}><button type="button" onClick={() => { setSelected(step.templateStepId); setTab("artifacts"); }}>{internalActionLabel(step.templateStepId)} · {flowStatusLabel[step.status]}</button>{step.reason && <span>{step.reason}</span>}</li>)}</ol></details>)}</details>
++      <details className="flow-step-trace"><summary>本次完整流程轨迹 · 快速处理也可回看</summary>{business?.stages.map(stage => <details key={stage.id}><summary>{stage.title}</summary><ol>{stage.records.map(step => <li key={step.stepId}><button type="button" onClick={() => { choose(step.templateStepId); }}>{internalActionLabel(step.templateStepId)} · {flowStatusLabel[step.status]}</button>{step.reason && <span>{step.reason}</span>}</li>)}</ol></details>)}</details>
+     </div></details>}
+-    <div ref={region} className={`prompt-canvas-workspace flow-canvas-workspace ${template ? "has-sidebar" : ""}`} style={{ "--prompt-sidebar-width": `${sidebarWidth}px` } as CSSProperties}>
+-      <PromptFlowExecutionCanvas steps={graph.steps} edges={graph.edges} run={visibleRun} readInterrupted={!enabled || !!readError || reading} selected={selected} onSelect={id => { setSelected(id); setTab(visibleRun ? "artifacts" : "config"); }}/>
+-      {template && <aside ref={sidebar} className="prompt-node-sidebar" aria-label="流程步骤侧栏"><PromptSidebarResizeHandle width={sidebarWidth} minimum={limits.minimum} maximum={limits.maximum} onResize={setPreferredWidth}/>
+-        <header className="prompt-sidebar-header"><h2>{selectedStage?.title}</h2><button type="button" className="button secondary" aria-label="关闭流程步骤详情" onClick={close}>关闭 ×</button></header>
+-        <div className="prompt-sidebar-tabs" role="group" aria-label="流程步骤分区"><button type="button" aria-pressed={tab === "config"} onClick={() => setTab("config")}>配置与规则</button><button type="button" aria-pressed={tab === "artifacts"} onClick={() => setTab("artifacts")}>输入 / 输出</button><button type="button" aria-pressed={tab === "trace"} onClick={() => setTab("trace")}>运行记录</button></div>
++    {trialSummary}
++    <div ref={region} className={`prompt-canvas-workspace flow-canvas-workspace ${template || auxiliary ? "has-sidebar" : ""}`} style={{ "--prompt-sidebar-width": `${sidebarWidth}px` } as CSSProperties}>
++      <PromptFlowExecutionCanvas steps={graph.steps} edges={graph.edges} run={visibleRun} readInterrupted={!enabled || !!readError || reading} selected={selected} onSelect={id => choose(id)} trialStatus={trialStatus}/>
++      {(template || auxiliary) && <aside ref={sidebar} className="prompt-node-sidebar" aria-label="流程步骤侧栏"><PromptSidebarResizeHandle width={sidebarWidth} minimum={limits.minimum} maximum={limits.maximum} onResize={setPreferredWidth}/>
++        <header className="prompt-sidebar-header"><h2>{auxiliary ? promptDescription?.title ?? auxiliary : selectedStage?.title}</h2><button type="button" className="button secondary" aria-label="关闭流程步骤详情" onClick={close}>关闭 ×</button></header>
++        <div className="prompt-sidebar-tabs" role="group" aria-label="流程步骤分区"><button type="button" aria-pressed={tab === "artifacts"} onClick={() => setTab("artifacts")}>输入与输出</button><button type="button" aria-pressed={tab === "prompts"} onClick={() => setTab("prompts")}>提示词</button><button type="button" aria-pressed={tab === "test"} onClick={() => setTab("test")}>测试效果</button></div>
+         <div className="prompt-sidebar-scroll">
+           <p>{selectedStage?.description}</p>
+-          <details className="flow-stage-internals"><summary>内部处理与检查（{selectedStage?.members.length}）</summary><div className="flow-internal-actions">{selectedStage?.members.map(member => { const actual = selectedStage.records.find(item => item.templateStepId === member.templateStepId); return <button type="button" key={member.templateStepId} aria-pressed={selected === member.templateStepId} onClick={() => setSelected(member.templateStepId)}>{internalActionLabel(member.templateStepId)} · {actual ? flowStatusLabel[actual.status] : "未执行"}{member.readonly ? "" : " · 可配置"}</button>; })}</div></details>
+-          <h3 className="flow-current-action">{internalActionLabel(template.templateStepId)}</h3>
++          {tab === "prompts" && (promptNodeId && renderPrompt ? renderPrompt(promptNodeId) : <p>此阶段没有 AI 提示词；只整理与检查本次结果，可在高级详情查看处理规则。</p>)}
++          {tab === "test" && (promptNodeId && renderTest ? renderTest(promptNodeId) : <p>此阶段没有独立 AI 试跑；整理和检查职责见高级详情。</p>)}
++          {(tab === "artifacts" || tab === "config" || tab === "trace") && <>
++          {tab === "artifacts" && (visibleRun && record ? <PromptFlowStepDetails client={client} flowId={visibleRun.flowId} step={record}/> : visibleRun ? <p>尚无本次执行产物。</p> : <section aria-label="节点输入与输出说明"><h3>输入来源</h3><p>{promptDescription?.inputSources.join("；") ?? template?.inputDescription}</p><h3>输出用途</h3><p>{promptDescription?.outputDescription ?? template?.outputDescription}</p><p className="muted">示例说明 · 不是本次执行产物；尚未执行。</p>{promptDescription && <FlowJson title="明确标记的示例上下文" value={promptDescription.exampleContext}/>}</section>)}
++          <details className="flow-node-advanced" open={tab === "config" || tab === "trace"}><summary>高级节点详情与处理配置</summary>
++          <details className="flow-stage-internals"><summary>内部处理与检查（{selectedStage?.members.length}）</summary><div className="flow-internal-actions">{selectedStage?.members.map(member => { const actual = selectedStage.records.find(item => item.templateStepId === member.templateStepId); return <button type="button" key={member.templateStepId} aria-pressed={selected === member.templateStepId} onClick={() => choose(member.templateStepId, "config")}>{internalActionLabel(member.templateStepId)} · {actual ? flowStatusLabel[actual.status] : "未执行"}{member.readonly ? "" : " · 可配置"}</button>; })}</div></details>
++          {template && <><h3 className="flow-current-action">{internalActionLabel(template.templateStepId)}</h3>
+           <details className="flow-json"><summary>高级步骤标识</summary><p>技术模板：<code>{template.templateStepId}</code></p>{record && <p>真实执行步骤：<code>{record.stepId}</code></p>}</details>
+-          {tab === "config" && <><p>{flowKindLabel[template.kind]} · {template.readonly ? "只读代码保护" : "受限 working 配置"}</p><p>输入：{template.inputDescription}</p><p>输出：{template.outputDescription}</p>{template.kind === "ai" && <p>此 AI 的提示词片段可在“提示词编辑”图中维护；独立当前节点试跑仍只调用该节点。</p>}{!template.readonly && Object.hasOwn(working.steps, template.templateStepId) && <PromptFlowTransferEditor id={template.templateStepId as TransferTemplateId} workspace={workspace} bundle={working} onChange={setWorking} client={client}/>}</>}
+-          {tab === "artifacts" && (visibleRun && record ? <PromptFlowStepDetails client={client} flowId={visibleRun.flowId} step={record}/> : <p>尚无本次执行产物。可在配置与规则中显式预览处理，不会补成本次产物。</p>)}
++          <div className="prompt-actions"><button type="button" className="button secondary" onClick={() => setTab("config")}>配置与规则</button><button type="button" className="button secondary" onClick={() => setTab("trace")}>运行记录</button></div>
++          {(tab === "config" || tab === "artifacts") && <><p>{flowKindLabel[template.kind]} · {template.readonly ? "只读代码保护" : "受限 working 配置"}</p><p>输入：{template.inputDescription}</p><p>输出：{template.outputDescription}</p>{!template.readonly && Object.hasOwn(working.steps, template.templateStepId) && <PromptFlowTransferEditor id={template.templateStepId as TransferTemplateId} workspace={workspace} bundle={working} onChange={setWorking} client={client}/>}</>}
+           {tab === "trace" && (visibleRun && record ? <><FlowJson title="本次实际步骤记录" value={record}/><FlowJson title="此步骤真实 transitions" value={visibleRun.transitions.filter(item => item.fromStepId === record.stepId || item.toStepId === record.stepId)}/></> : <p>尚无运行记录。</p>)}
++          </>}
+           <hr/><section aria-label="处理配置状态"><h3>处理中间配置</h3><p>Working：{dirty ? "有未保存修改" : "与保存内容一致"}</p><p>active：<code>{workspace.active.revisionId}</code> · <code>{workspace.active.transferHash}</code></p><p>saved draft：<code>{workspace.draft?.revisionId ?? "暂无"}</code></p><div className="prompt-actions">
+             <button type="button" className="button" disabled={busy || !dirty} onClick={() => void action(async () => { const submittedWorking = JSON.stringify(working); adopt(await client.saveDraft({ expectedDraftRevisionId: workspace.draft?.revisionId ?? null, bundle: structuredClone(working) }), submittedWorking); setNotice("处理草稿已保存，尚未启用。"); })}>保存处理草稿</button>
+             <button type="button" className="button secondary" disabled={busy || dirty || !workspace.draft || workspace.draft.revisionId === workspace.active.revisionId} onClick={() => void action(async () => { if (!workspace.draft) return; const submittedWorking = JSON.stringify(working); adopt(await client.activate({ expectedDraftRevisionId: workspace.draft.revisionId, expectedActiveRevisionId: workspace.active.revisionId }), submittedWorking); setNotice("处理草稿已启用，仅用于后续新流程。"); })}>启用处理草稿</button>
+             <button type="button" className="button secondary" disabled={busy || !dirty} onClick={() => setWorking(structuredClone(saved!))}>撤销处理修改</button>
+             <button type="button" className="button secondary" disabled={busy} onClick={() => void action(async () => { const value = await client.workspace(); if (mounted.current) { setWorkspace(value); setNotice("已读取处理配置状态，保留 working 修改。"); } })}>重读处理配置（保留编辑）</button>
+           </div><details><summary>处理配置历史恢复</summary><label>处理恢复来源<select value={restoreId} disabled={busy || dirty} onChange={event => setRestoreId(event.target.value)}>{workspace.history.map(item => <option key={item.revisionId} value={item.revisionId}>{item.revisionId} · {item.transferHash}</option>)}</select></label><button type="button" className="button secondary" disabled={busy || dirty} onClick={() => void action(async () => { const submittedWorking = JSON.stringify(working); adopt(await client.restore({ expectedDraftRevisionId: workspace.draft?.revisionId ?? null, revisionId: restoreId }), submittedWorking); setNotice("已恢复处理草稿，尚未启用。"); })}>恢复处理为草稿</button></details></section>
++          </details></>}
+         </div>
+       </aside>}
+     </div>
+diff --git a/apps/learning-studio/src/web/components/PromptFlowStepDetails.tsx b/apps/learning-studio/src/web/components/PromptFlowStepDetails.tsx
+index 01040e5a..c6b2b246 100644
+--- a/apps/learning-studio/src/web/components/PromptFlowStepDetails.tsx
++++ b/apps/learning-studio/src/web/components/PromptFlowStepDetails.tsx
+@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
+ import type { FlowStepDetail, FlowStepRecord } from "../../shared/prompt-flow-contracts.js";
+ import type { PromptFlowClient } from "../api/prompt-flow-client.js";
+ import { flowKindLabel, flowStatusLabel } from "./PromptFlowExecutionCanvas.js";
++import { PromptReadableValue } from "./PromptReadableValue.js";
+ 
+ export function FlowJson({ title, value }: { title: string; value: unknown }) {
+   return <details className="flow-json"><summary>{title}</summary><pre>{JSON.stringify(value, null, 2) ?? "无产物"}</pre></details>;
+@@ -33,8 +34,14 @@ export function PromptFlowStepDetails({ client, flowId, step }: { client: Prompt
+   const gate = visible?.gate && typeof visible.gate === "object" ? visible.gate as Record<string, unknown> : null;
+   const draftDiagnostic = step.templateStepId === "draft-diagnostics";
+   const needsRepair = draftDiagnostic && (diagnostics?.ok === false || gate?.ok === false);
++  let readableOutput: unknown = output && "output" in output ? output.output : visible?.output;
++  let derivedRaw = false;
++  const rawForPreview = typeof readableOutput === "string" ? readableOutput : readableOutput === null ? visible?.raw : null;
++  if (rawForPreview) {
++    try { readableOutput = JSON.parse(rawForPreview); derivedRaw = true; } catch { /* Invalid raw remains available verbatim in advanced details. */ }
++  }
+   return <section aria-label="实际流程步骤详情">
+-    <p>{flowKindLabel[step.kind]} · {flowStatusLabel[step.status]} · {step.durationMilliseconds === null ? "耗时未记录" : `${step.durationMilliseconds} ms`}</p><p><code>{step.stepId}</code></p>
++    <p>{flowKindLabel[step.kind]} · {flowStatusLabel[step.status]} · {step.durationMilliseconds === null ? "耗时未记录" : `${step.durationMilliseconds} ms`}</p>
+     {step.reason && <p>{step.reason}</p>}{step.issues.map((issue, index) => <p role="note" key={index}>{issue}</p>)}
+     {!canRead && <p>此步骤尚无已执行详情。{step.status === "seeded" ? "前置结构来自起始输入，未调用此 AI。" : ""}</p>}
+     {error && <p role="alert">{error}</p>}{canRead && <button className="button secondary" type="button" onClick={() => setAttempt(previous => previous + 1)}>重新读取步骤（GET）</button>}
+@@ -43,6 +50,10 @@ export function PromptFlowStepDetails({ client, flowId, step }: { client: Prompt
+       {needsRepair && <p role="note" className="flow-warning">{typeof output?.warning === "string" ? output.warning : "发现问题，交编辑器修复；教材尚未合格"}。检查执行完成不代表教材合格。</p>}
+       {!draftDiagnostic && gate?.ok === false && <p role="note" className="flow-warning">此质量门未通过；保留实际产物与问题，没有自动修改或重跑。</p>}
+       {visible.outputHash === null && <p>尚无已完成输出；以下是已持久化的实际输入、请求或原文。</p>}
++      <p className="muted">本次实际记录 · 输入与请求保持运行时冻结。</p>
++      <section aria-label="本次实际输入"><h3>本次实际输入</h3><PromptReadableValue value={visible.input}/></section>
++      {readableOutput !== null && readableOutput !== undefined && <section aria-label="本次实际输出"><h3>{derivedRaw ? "原始响应的可读摘要（派生预览，未经后续检查）" : "本次实际输出"}</h3><PromptReadableValue value={readableOutput}/></section>}
++      <details className="flow-advanced-detail"><summary>高级执行详情</summary><p><code>{step.stepId}</code></p>
+       <dl className="flow-hashes"><dt>input hash</dt><dd><code>{visible.inputHash}</code></dd><dt>output hash</dt><dd><code>{visible.outputHash ?? "未产生"}</code></dd><dt>request hash</dt><dd><code>{visible.requestHash ?? "无 AI 请求"}</code></dd><dt>response hash</dt><dd><code>{visible.responseHash ?? "无原始响应"}</code></dd></dl>
+       <FlowJson title="实际处理输入" value={visible.input}/>
+       <FlowJson title="实际步骤完整输出" value={visible.output}/>
+@@ -53,6 +64,7 @@ export function PromptFlowStepDetails({ client, flowId, step }: { client: Prompt
+       {visible.request && <FlowJson title="本次冻结生产请求" value={visible.request}/>}
+       {visible.raw !== null && <details className="flow-json"><summary>AI 原始响应（原文）</summary><pre>{visible.raw}</pre></details>}
+       <FlowJson title="实际 normalization 改动" value={visible.normalization}/><FlowJson title="实际 gate 结果" value={visible.gate}/>
++      </details>
+     </>}
+   </section>;
+ }
+diff --git a/apps/learning-studio/src/web/components/PromptReadableValue.tsx b/apps/learning-studio/src/web/components/PromptReadableValue.tsx
+new file mode 100644
+index 00000000..5d45b6f3
+--- /dev/null
++++ b/apps/learning-studio/src/web/components/PromptReadableValue.tsx
+@@ -0,0 +1,16 @@
++/** A bounded reading preview; complete values stay in the adjacent advanced JSON. */
++export function PromptReadableValue({ value }: { value: unknown }) {
++  if (value === null || value === undefined) return <p>尚无内容。</p>;
++  if (typeof value !== "object") {
++    const text = String(value);
++    return <p className="prompt-readable-text">{text.length > 600 ? `${text.slice(0, 600)}…（完整内容见高级详情）` : text}</p>;
++  }
++  const entries = Array.isArray(value) ? value.map((item, index) => [`[${index}]`, item] as const) : Object.entries(value);
++  const describe = (item: unknown, depth = 0): string => {
++    if (item === null) return "null";
++    if (Array.isArray(item)) return `列表 · ${item.length} 项`;
++    if (typeof item === "object") return depth >= 1 ? Object.keys(item as object).slice(0, 6).join("、") : Object.entries(item as object).slice(0, 4).map(([key, child]) => `${key}：${describe(child, depth + 1)}`).join("；") || "空对象";
++    const text = String(item); return text.length > 300 ? `${text.slice(0, 300)}…` : text;
++  };
++  return <dl className="prompt-readable-fields">{entries.slice(0, 8).map(([key, item]) => <div key={key}><dt>{key}</dt><dd>{describe(item)}</dd></div>)}{entries.length > 8 && <p>另有 {entries.length - 8} 项，完整内容见高级详情。</p>}</dl>;
++}
+diff --git a/apps/learning-studio/src/web/pages/PromptWorkbenchPage.tsx b/apps/learning-studio/src/web/pages/PromptWorkbenchPage.tsx
+index 7c648a76..fa1a78af 100644
+--- a/apps/learning-studio/src/web/pages/PromptWorkbenchPage.tsx
++++ b/apps/learning-studio/src/web/pages/PromptWorkbenchPage.tsx
+@@ -1,11 +1,11 @@
+-import { useEffect, useRef, useState, type CSSProperties } from "react";
++import { useEffect, useRef, useState } from "react";
+ import { useSearchParams } from "react-router-dom";
+ import type { PromptBundle, PromptNodeId, PromptPreview, PromptPreviewInput, PromptTrial, PromptTrialInput, PromptWorkspace } from "../../shared/prompt-contracts.js";
+ import { PromptTrialProgress, acceptedTrialStatus, type PromptTrialStatus } from "../components/PromptTrialProgress.js";
+ import { ApiError } from "../api/authoring-client.js";
+-import { PromptSidebarResizeHandle } from "../components/PromptSidebarResizeHandle.js";
+-import { PromptFlowCanvas } from "../components/PromptFlowCanvas.js";
++
+ import { PromptFlowRunPanel } from "../components/PromptFlowRunPanel.js";
++import { PromptReadableValue } from "../components/PromptReadableValue.js";
+ import { PromptConfigPreviewDialog } from "../components/PromptConfigPreviewDialog.js";
+ import type { PromptFlowClient } from "../api/prompt-flow-client.js";
+ import { createPromptClient, type PromptClient } from "../api/prompt-client.js";
+@@ -23,12 +23,7 @@ export function PromptWorkbenchPage({ client: suppliedClient, flowClient }: { cl
+   const [workspace, setWorkspace] = useState<PromptWorkspace | null>(null);
+   const [working, setWorking] = useState<PromptBundle | null>(null);
+   const [selected, setSelected] = useState<PromptNodeId | null>(null);
+-  const [detailTab, setDetailTab] = useState<"prompts" | "effects">("prompts");
+-  const pageRef = useRef<HTMLElement>(null);
+-  const sidebarRef = useRef<HTMLElement>(null);
+-  const workspaceRef = useRef<HTMLDivElement>(null);
+-  const [preferredSidebarWidth, setPreferredSidebarWidth] = useState(420);
+-  const [sidebarLimits, setSidebarLimits] = useState({ minimum: 320, maximum: 732 });
++  const [focusRequest, setFocusRequest] = useState<{ nodeId: PromptNodeId; serial: number; onlyIfIdle?: boolean } | null>(null);
+   const restoredTrial = useRef<string | null>(null);
+   const [busy, setBusy] = useState(false);
+   const busyRef = useRef(false);
+@@ -58,9 +53,6 @@ export function PromptWorkbenchPage({ client: suppliedClient, flowClient }: { cl
+     return next;
+   };
+   const trialId = search.get("trialId");
+-  const graphMode = search.get("mode") === "prompt" ? "prompt" : search.get("mode") === "flow" || search.has("flowId") ? "flow" : "prompt";
+-  const [flowVisited, setFlowVisited] = useState(graphMode === "flow");
+-  useEffect(() => { if (graphMode === "flow") setFlowVisited(true); }, [graphMode]);
+   const lastTrialIntent = useRef<{ signature: string; input: PromptTrialInput } | null>(null);
+   useEffect(() => {
+     let cancelled = false;
+@@ -70,7 +62,7 @@ export function PromptWorkbenchPage({ client: suppliedClient, flowClient }: { cl
+     return () => { cancelled = true; };
+   }, [client]);
+   useEffect(() => {
+-    if (!trialId || graphMode !== "prompt") return;
++    if (!trialId) return;
+     let cancelled = false;
+     let timer: ReturnType<typeof setTimeout> | undefined;
+     const generation = trialGeneration.current;
+@@ -78,38 +70,32 @@ export function PromptWorkbenchPage({ client: suppliedClient, flowClient }: { cl
+       try {
+         const result = await client.getTrial(trialId);
+         if (cancelled || generation !== trialGeneration.current) return;
++        if (result.trialId !== trialId) throw new Error("试跑身份不匹配");
+         setPollError(null); setReadingStatus(false); setSubmission(null);
+-        setTrial(result);
+-        if (restoredTrial.current !== result.trialId) { restoredTrial.current = result.trialId; setSelected(result.nodeId); setDetailTab("effects"); }
++        receiveTrial(result);
++        if (restoredTrial.current !== result.trialId) { restoredTrial.current = result.trialId; setFocusRequest(previous => ({ nodeId: result.nodeId, serial: (previous?.serial ?? 0) + 1, onlyIfIdle: true })); }
+         if (result.status === "queued" || result.status === "running") timer = setTimeout(() => { void poll(); }, 1000);
+       } catch (cause) { if (!cancelled && generation === trialGeneration.current) { setReadingStatus(false); setPollError(cause instanceof Error ? cause.message : "无法读取试跑记录"); } }
+     };
+     void poll();
+     return () => { cancelled = true; if (timer) clearTimeout(timer); };
+-  }, [client, trialId, readAttempt, graphMode]);
+-  useEffect(() => { if (selected) sidebarRef.current?.querySelector<HTMLButtonElement>('[aria-label="关闭节点详情"]')?.focus(); }, [selected]);
+-  useEffect(() => {
+-    if (!workspace) return;
+-    const measure = () => {
+-      const width = workspaceRef.current?.getBoundingClientRect().width || window.innerWidth;
+-      const overlay = window.innerWidth <= 900;
+-      const maximum = Math.max(1, Math.floor(overlay ? width * 0.92 : width - 292));
+-      setSidebarLimits({ minimum: Math.min(overlay ? 220 : 320, maximum), maximum });
+-    };
+-    measure();
+-    window.addEventListener("resize", measure);
+-    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+-    if (workspaceRef.current) observer?.observe(workspaceRef.current);
+-    return () => { window.removeEventListener("resize", measure); observer?.disconnect(); };
+-  }, [workspace !== null]);
+-  const sidebarWidth = Math.max(sidebarLimits.minimum, Math.min(sidebarLimits.maximum, preferredSidebarWidth));
++  }, [client, trialId, readAttempt]);
+   const saved = workspace ? (workspace.draft ?? workspace.active).bundle : null;
+   const dirty = working !== null && saved !== null && signature(working) !== signature(saved);
+   const trialRunning = trial?.status === "queued" || trial?.status === "running";
+   const trialStatus: PromptTrialStatus | null = submission ? { nodeId: submission.nodeId, phase: submission.phase, label: submission.phase === "submitting" ? "正在提交请求" : submission.phase === "unconfirmed" ? "提交结果未确认" : "提交失败", tone: submission.phase === "submitting" ? "busy" : submission.phase === "unconfirmed" ? "warning" : "error", active: submission.phase === "submitting", startedAt: submission.startedAt, durationMilliseconds: null } : trial ? acceptedTrialStatus(trial, submittedAt) : null;
+   const visibleStatus = pollError && trialStatus ? { ...trialStatus, active: false, phase: "read-interrupted", tone: "warning" as const, label: readingStatus ? "正在重新读取试跑状态" : "状态读取中断，生成状态待确认", durationMilliseconds: null } : trialStatus;
+   const trialButtonLabel = submission?.phase === "submitting" ? "正在提交请求…" : submission?.phase === "unconfirmed" ? "确认本次提交结果（同一请求）" : trialRunning ? "本次试跑正在生成…" : "真实试跑当前节点（1次AI调用）";
+-  const node = workspace?.nodes.find(item => item.id === selected);
++  const [nodeTrials, setNodeTrials] = useState<Partial<Record<PromptNodeId, PromptTrial>>>({});
++  const [previousTrials, setPreviousTrials] = useState<Partial<Record<PromptNodeId, PromptTrial>>>({});
++  const lastTerminal = useRef<Partial<Record<PromptNodeId, PromptTrial>>>({});
++  const receiveTrial = (value: PromptTrial) => {
++    setTrial(value); setNodeTrials(previous => ({ ...previous, [value.nodeId]: value }));
++    if (value.status === "succeeded" || value.status === "failed") lastTerminal.current[value.nodeId] = structuredClone(value);
++  };
++  const previewSignature = JSON.stringify([selected, working, customContext, contextText]);
++  const latestPreviewSignature = useRef(previewSignature); latestPreviewSignature.current = previewSignature;
++  useEffect(() => { previewGeneration.current++; setPreview(null); }, [previewSignature]);
+   const run = async (operation: () => Promise<void>) => {
+     if (busyRef.current) return;
+     busyRef.current = true; setBusy(true); setError(null); setNotice(null);
+@@ -127,81 +113,50 @@ export function PromptWorkbenchPage({ client: suppliedClient, flowClient }: { cl
+   const adopt = (result: PromptWorkspace) => {
+     setWorkspace(result); setWorking(structuredClone((result.draft ?? result.active).bundle)); setPreview(null);
+   };
+-  const closeSidebar = () => {
+-    if (!selected) return;
+-    pageRef.current?.querySelector<HTMLButtonElement>(`[data-prompt-node="${selected}"]`)?.focus();
+-    setSelected(null);
+-  };
+-  return <section ref={pageRef} className="prompt-workbench prompt-canvas-page" onKeyDown={event => { if (event.key === "Escape" && selected && graphMode === "prompt") { event.preventDefault(); closeSidebar(); } }}>
+-    <h1>AI 提示词工作台</h1>
+-    <p className="page-meta">在画布中平移缩放，点击节点打开侧栏。执行关系固定，编辑不改变调用顺序。</p>
+-    {error && <p className="error-panel" role="alert">{error}</p>}
+-    {notice && <p role="status">{notice}</p>}
+-    {!workspace || !working ? <p role="status">{error ? "配置尚未载入，请刷新重试。" : "正在读取提示词配置…"}</p> : <>
+-      <section className="prompt-config-state prompt-config-compact" aria-label="配置状态">
+-        <p className="prompt-config-summary">当前编辑：{working.baseProfile} · {dirty ? "有未保存修改" : "无未保存修改"} · 已保存草稿：{!workspace.draft ? "暂无" : workspace.draft.revisionId === workspace.active.revisionId ? "已启用" : "尚未启用"}</p>
+-        <div className="prompt-actions prompt-config-actions">
+-          <button className="button" disabled={busy || !dirty} onClick={() => void run(async () => {
+-            adopt(await client.saveDraft({ expectedDraftRevisionId: workspace.draft?.revisionId ?? null, bundle: working })); setNotice("草稿已保存，尚未启用。");
+-          })}>保存草稿</button>
+-          <button className="button" disabled={busy || dirty || !workspace.draft || workspace.draft.revisionId === workspace.active.revisionId} onClick={() => void run(async () => {
+-            if (!workspace.draft) return;
+-            adopt(await client.activate({ expectedDraftRevisionId: workspace.draft.revisionId, expectedActiveRevisionId: workspace.active.revisionId })); setNotice("已启用保存的草稿，后续新操作使用此配置。");
+-          })}>启用已保存草稿</button>
+-          <PromptConfigPreviewDialog working={working} active={workspace.active} draft={workspace.draft} dirty={dirty}/>
+-          <button className="button secondary" disabled={busy || !dirty} onClick={() => { setWorking(structuredClone(saved!)); setPreview(null); setNotice("已撤销本地未保存修改。"); }}>撤销本地修改</button>
+-        <details className="prompt-config-more"><summary>更多操作</summary><div className="prompt-config-more-content">
+-        <button className="button secondary" disabled={busy} onClick={() => void run(async () => { setWorkspace(await client.workspace()); setNotice("已重新载入配置状态，保留当前编辑内容。"); })}>重新载入状态</button>
+-        <label>恢复来源<select value={restoreRevisionId} onChange={event => setRestoreRevisionId(event.target.value)} disabled={busy || dirty}>{workspace.history.map(item => <option key={item.revisionId} value={item.revisionId}>{item.title} · {item.baseProfile}{item.createdAt ? ` · ${item.createdAt}` : item.builtin ? " · 内置" : ""}</option>)}</select></label>
+-        <button className="button secondary" disabled={busy || dirty} onClick={() => void run(async () => {
+-          adopt(await client.restore({ expectedDraftRevisionId: workspace.draft?.revisionId ?? null, revisionId: restoreRevisionId })); setNotice("已恢复为草稿，尚未启用。");
+-        })}>恢复为草稿</button>
+-        {dirty && <p className="muted">启用或恢复前，请先保存草稿或撤销本地修改。</p>}
+-        </div></details></div>
+-      </section>
+-      {graphMode === "prompt" && visibleStatus && <div className="prompt-current-trial"><span>当前试跑：{workspace.nodes.find(item => item.id === visibleStatus.nodeId)?.title ?? visibleStatus.nodeId}</span><PromptTrialProgress status={visibleStatus} /><button type="button" className="button secondary" onClick={() => { setSelected(visibleStatus.nodeId); setDetailTab("effects"); }}>查看试跑</button></div>}
+-      {graphMode === "prompt" && pollError && <p className="prompt-trial-read-error"><span>状态读取中断，生成状态待确认</span> · {pollError} <button type="button" className="button secondary" disabled={readingStatus} onClick={() => { setReadingStatus(true); setReadAttempt(previous => previous + 1); }}>重新读取试跑状态</button></p>}
+-      <div className="prompt-graph-modes" role="group" aria-label="工作台画布模式">
+-        <button type="button" className="button secondary" aria-pressed={graphMode === "prompt"} onClick={() => mergeSearch(next => { next.set("mode", "prompt"); })}>提示词编辑</button>
+-        <button type="button" className="button secondary" aria-pressed={graphMode === "flow"} onClick={() => mergeSearch(next => { next.set("mode", "flow"); })}>流程试跑</button>
+-      </div>
+-      {(flowVisited || graphMode === "flow") && <div className="prompt-flow-mode-host" hidden={graphMode !== "flow"}><PromptFlowRunPanel promptBundle={working} client={flowClient} enabled={graphMode === "flow"} updateSearch={mergeSearch}/></div>}
+-      {graphMode === "prompt" && <div ref={workspaceRef} className={`prompt-canvas-workspace ${node ? "has-sidebar" : ""}`} style={{ "--prompt-sidebar-width": `${sidebarWidth}px` } as CSSProperties}>
+-        <PromptFlowCanvas nodes={workspace.nodes} edges={workspace.edges} selected={selected} trialStatus={visibleStatus} onSelect={nodeId => { setSelected(nodeId); setDetailTab("prompts"); setPreview(null); }} />
+-        {node && <aside ref={sidebarRef} className="prompt-node-sidebar" aria-label="所选节点详情">
+-          <PromptSidebarResizeHandle width={sidebarWidth} minimum={sidebarLimits.minimum} maximum={sidebarLimits.maximum} onResize={setPreferredSidebarWidth} />
+-          <header className="prompt-sidebar-header"><h2>{node.title}</h2><button type="button" className="button secondary" aria-label="关闭节点详情" onClick={closeSidebar}>关闭 ×</button></header>
+-          <div className="prompt-sidebar-tabs" role="tablist" aria-label="节点详情分区"><button role="tab" aria-selected={detailTab === "prompts"} onClick={() => setDetailTab("prompts")}>提示词与规则</button><button role="tab" aria-selected={detailTab === "effects"} onClick={() => setDetailTab("effects")}>上下文与效果</button></div>
+-          <div className="prompt-sidebar-scroll">
+-          <div hidden={detailTab !== "prompts"}>
++  const renderPrompt = (nodeId: PromptNodeId) => {
++    const node = workspace?.nodes.find(item => item.id === nodeId);
++    if (!node || !workspace || !working) return null;
++    return <section aria-label="节点提示词">
+           <p>{node.purpose}</p>
+           <details><summary>节点概要与固定约束</summary><dl><dt>触发条件</dt><dd>{node.condition}</dd><dt>输入来源</dt><dd>{node.inputSources.join("；")}</dd><dt>输出</dt><dd>{node.outputDescription}</dd><dt>重试策略</dt><dd>{node.retryDescription}</dd></dl></details>
+           <h3>提示词片段</h3>
+           <p className="muted">仅可编辑指导片段；身份、输出结构、调用条件及评分规则保持代码约束。</p>
+           {workspace.parts.filter(part => part.nodeIds.includes(node.id)).map(part => <section className="prompt-part" key={part.key}>
+             {part.editable ? <label>{part.title}<textarea disabled={busy} value={working.texts[part.key] ?? ""} onChange={event => { setWorking({ ...working, texts: { ...working.texts, [part.key]: event.target.value } }); setPreview(null); }} /></label> : <details><summary>{part.title}（只读保护段）</summary><TextPanel title="保护内容" text={working.texts[part.key] ?? ""} /></details>}
+-            <p className="muted">片段：<code>{part.key}</code> · 变量：{part.variables.join("、") || "无"} · 影响节点：{part.nodeIds.join("、")}</p>
++            <details><summary>片段变量与影响范围</summary><p className="muted">片段：<code>{part.key}</code> · 变量：{part.variables.join("、") || "无"} · 影响节点：{part.nodeIds.join("、")}</p></details>
+           </section>)}
+-          </div><div hidden={detailTab !== "effects"}>
++          </section>;
++  };
++  const renderTest = (nodeId: PromptNodeId) => {
++    const node = workspace?.nodes.find(item => item.id === nodeId);
++    if (!node || !workspace || !working) return null;
++    const nodeTrial = nodeTrials[nodeId], previousTrial = previousTrials[nodeId];
++    const nodeStatus = visibleStatus?.nodeId === nodeId ? visibleStatus : nodeTrial ? acceptedTrialStatus(nodeTrial, null) : null;
++    return <section aria-label="独立节点测试">
+           <h3>上下文与实际请求</h3>
+-          <label><input type="checkbox" disabled={busy} checked={customContext} onChange={event => { setCustomContext(event.target.checked); setPreview(null); }} />使用自定义 JSON 上下文</label>
+-          {customContext ? <label>自定义上下文<textarea disabled={busy} value={contextText} onChange={event => { setContextText(event.target.value); setPreview(null); }} /></label> : <><p>示例上下文 · 原创固定演示，前置结果来自示例，不代表正式课程。</p><details><summary>查看所选节点示例</summary><pre>{JSON.stringify(node.exampleContext, null, 2)}</pre></details></>}
++          <label><input type="checkbox" checked={customContext} onChange={event => { setCustomContext(event.target.checked); setPreview(null); }} />使用自定义 JSON 上下文</label>
++          {customContext ? <label>自定义上下文<textarea value={contextText} onChange={event => { setContextText(event.target.value); setPreview(null); }} /></label> : <><p>示例上下文 · 原创固定演示，前置结果来自示例，不代表正式课程。</p><details><summary>查看所选节点示例</summary><pre>{JSON.stringify(node.exampleContext, null, 2)}</pre></details></>}
+           <div className="prompt-actions">
+-            <button className="button secondary" disabled={busy} onClick={() => void run(async () => { const payload = input(); const generation = ++previewGeneration.current;
++            <button className="button secondary" disabled={busy} onClick={() => void run(async () => { const payload = input(); const generation = ++previewGeneration.current, form = latestPreviewSignature.current;
+               const result = await client.preview(payload);
+-              if (generation === previewGeneration.current && result.nodeId === payload.nodeId) setPreview(result); })}>预览实际请求</button>
+-            <button className={`button prompt-trial-submit ${submission?.phase === "submitting" || trialRunning ? "is-running" : ""}`} disabled={busy || trialRunning || !!pollError || !workspace.provider.configured} onClick={() => void run(async () => {
++              if (pageMounted.current && generation === previewGeneration.current && form === latestPreviewSignature.current && result.nodeId === payload.nodeId) setPreview(result); })}>预览实际请求</button>
++            <button className={`button prompt-trial-submit ${submission?.phase === "submitting" || trialRunning ? "is-running" : ""}`} disabled={busy || trialRunning || !!pollError || !workspace.provider.configured || (submission?.phase === "unconfirmed" && submission.nodeId !== node.id)} onClick={() => void run(async () => {
+               const payload = submission?.phase === "unconfirmed" && lastTrialIntent.current ? lastTrialIntent.current.input : input(); const requestSignature = JSON.stringify(payload);
+-              if (submission?.phase !== "unconfirmed" && lastTrialIntent.current?.signature !== requestSignature) lastTrialIntent.current = { signature: requestSignature, input: { ...payload, clientRequestId: crypto.randomUUID() } };
++              if (submission?.phase !== "unconfirmed") lastTrialIntent.current = { signature: requestSignature, input: { ...payload, clientRequestId: crypto.randomUUID() } };
+               const intent = lastTrialIntent.current;
+               if (!intent) throw new Error("未找到本次试跑请求，请重新选择节点。");
++              if (submission?.phase !== "unconfirmed") {
++                setPreviousTrials(previous => ({ ...previous, [payload.nodeId]: lastTerminal.current[payload.nodeId] ? structuredClone(lastTerminal.current[payload.nodeId]) : undefined }));
++                setNodeTrials(previous => { const next = { ...previous }; delete next[payload.nodeId]; return next; });
++              }
+               const startedAt = submission?.phase === "unconfirmed" ? submission.startedAt : Date.now();
+               const generation = ++trialGeneration.current; setSubmittedAt(startedAt); setTrial(null); setPollError(null); setSubmission({ nodeId: payload.nodeId, startedAt, phase: "submitting" });
+               mergeSearch(next => { next.delete("trialId"); });
+               try {
+                 const result = await client.startTrial(intent.input);
+                 if (!pageMounted.current || generation !== trialGeneration.current) return;
+-                lastTrialIntent.current = null; setSubmission(null); setTrial(result);
++                if (result.nodeId !== payload.nodeId) throw new Error("试跑节点身份不匹配");
++                lastTrialIntent.current = null; setSubmission(null); receiveTrial(result);
+                 restoredTrial.current = result.trialId;
+                 mergeSearch(next => { next.set("trialId", result.trialId); });
+               } catch (cause) {
+@@ -213,16 +168,48 @@ export function PromptWorkbenchPage({ client: suppliedClient, flowClient }: { cl
+           </div>
+           <p className="muted">预览仅组装请求，不调用 AI。真实试跑使用{workspace.provider.model ?? "未配置模型"}，独立保存结果，不修改课程；仅节点试跑，未作完整教学验收。</p>
+           {!workspace.provider.configured && <p>AI 服务未配置，可编辑和预览；真实试跑不可用。</p>}
+-          {preview && preview.nodeId === node.id && <section aria-label="实际请求预览"><h3>实际请求预览</h3><p>{contextLabel(preview.contextSource)} · bundle hash：<code>{preview.bundleHash}</code></p>{preview.warnings.map((warning, index) => <p role="note" key={index}>{warning}</p>)}<TextPanel title="System" text={preview.request.system} /><TextPanel title="User" text={preview.request.user} />{preview.request.providerThinking !== undefined && <p>providerThinking：{String(preview.request.providerThinking)}</p>}</section>}
+-          {visibleStatus && visibleStatus.nodeId === node.id && <section className="prompt-trial" aria-label="节点试跑结果"><h2>节点试跑结果</h2><PromptTrialProgress status={visibleStatus} />
+-            {trial && <><p>上下文：{contextLabel(trial.contextSource)} · 模型：{trial.model ?? "未记录"}</p>{trial.error && <p role="alert">{trial.error}</p>}{trial.validation.issues.map((issue,index)=><p key={index}>{issue}</p>)}
+-              {trial.rawResponse !== null && <TextPanel title="AI 原始响应" text={trial.rawResponse} />}
+-              <details><summary>试跑记录与校验信息</summary><p>trial：<code>{trial.trialId}</code></p><p>bundle hash：<code>{trial.bundleHash}</code></p><p>request hash：<code>{trial.requestHash}</code></p><p>response hash：<code>{trial.responseHash ?? "未返回"}</code></p><p>格式检查：{trial.validation.status}。仅节点试跑，未作完整教学验收。</p></details></>}
++          {preview && preview.nodeId === node.id && <section aria-label="实际请求预览"><h3>实际请求预览</h3><p>{contextLabel(preview.contextSource)} </p><details><summary>预览请求身份</summary><p>bundle hash：<code>{preview.bundleHash}</code></p></details>{preview.warnings.map((warning, index) => <p role="note" key={index}>{warning}</p>)}<TextPanel title="System" text={preview.request.system} /><TextPanel title="User" text={preview.request.user} />{preview.request.providerThinking !== undefined && <p>providerThinking：{String(preview.request.providerThinking)}</p>}</section>}
++          {nodeStatus && <section className="prompt-trial" aria-label="节点试跑结果"><h2>节点试跑结果</h2><PromptTrialProgress status={nodeStatus} />
++            {nodeTrial && <><p>上下文：{contextLabel(nodeTrial.contextSource)} · 模型：{nodeTrial.model ?? "未记录"}</p>{nodeTrial.error && <p role="alert">{nodeTrial.error}</p>}{nodeTrial.validation.issues.map((issue,index)=><p key={index}>{issue}</p>)}
++              {nodeTrial.rawResponse !== null && <><section aria-label="本次测试效果"><h3>本次测试效果</h3><PromptReadableValue value={nodeTrial.parsedOutput ?? nodeTrial.rawResponse}/></section><details><summary>AI 原始响应</summary><TextPanel title="完整 AI 原始响应" text={nodeTrial.rawResponse}/></details></>}
++              <details><summary>试跑记录与校验信息</summary><p>trial：<code>{nodeTrial.trialId}</code></p><p>bundle hash：<code>{nodeTrial.bundleHash}</code></p><p>request hash：<code>{nodeTrial.requestHash}</code></p><p>response hash：<code>{nodeTrial.responseHash ?? "未返回"}</code></p><p>格式检查：{nodeTrial.validation.status}。仅节点试跑，未作完整教学验收。</p></details></>}
+           </section>}
+-          </div></div>
+-        </aside>}
+-      </div>}
+ 
++          {nodeTrial && previousTrial && (nodeTrial.bundleHash !== previousTrial.bundleHash || nodeTrial.requestHash !== previousTrial.requestHash || nodeTrial.contextSource !== previousTrial.contextSource) && <p role="note">本次与上次的配置或请求不同，不能归因于提示词修改本身。</p>}
++          <section className="prompt-trial-comparison" aria-label="上次试跑"><h3>上次试跑</h3>
++            <p className="muted">输入可能不同；这里只对照已观察到的请求与结果，未作完整教学质量评审。</p>
++            {previousTrial ? <><PromptTrialProgress status={acceptedTrialStatus(previousTrial, null)}/><p>上下文：{contextLabel(previousTrial.contextSource)}</p>{previousTrial.error && <p role="alert">{previousTrial.error}</p>}{previousTrial.rawResponse !== null && <><PromptReadableValue value={previousTrial.parsedOutput ?? previousTrial.rawResponse}/><details><summary>上次 AI 原始响应</summary><TextPanel title="完整上次原始响应" text={previousTrial.rawResponse}/></details></>}<details><summary>上次试跑身份与校验</summary><p>{previousTrial.trialId} · 配置 hash：{previousTrial.bundleHash} · request hash：{previousTrial.requestHash}</p><pre>{JSON.stringify(previousTrial.validation, null, 2)}</pre></details></> : <p>暂无上次试跑；刷新后不补造历史，也不追加 AI 调用。</p>}
++          </section></section>;
++  };
++  return <section className="prompt-workbench prompt-canvas-page prompt-unified-page">
++    <h1>AI 提示词工作台</h1>
++    {error && <p className="error-panel" role="alert">{error}</p>}{notice && <p role="status">{notice}</p>}
++    {!workspace || !working ? <p role="status">{error ? "配置尚未载入，请刷新重试。" : "正在读取提示词配置…"}</p> : <>
++      <details className="prompt-unified-config"><summary>配置 · {working.baseProfile} · {dirty ? "有未保存修改" : "无未保存修改"}</summary><section className="prompt-config-state prompt-config-compact" aria-label="配置状态">
++        <p className="prompt-config-summary">当前编辑：{working.baseProfile} · {dirty ? "有未保存修改" : "无未保存修改"} · 已保存草稿：{!workspace.draft ? "暂无" : workspace.draft.revisionId === workspace.active.revisionId ? "已启用" : "尚未启用"}</p>
++        <div className="prompt-actions prompt-config-actions">
++          <button className="button" disabled={busy || !dirty} onClick={() => void run(async () => {
++            adopt(await client.saveDraft({ expectedDraftRevisionId: workspace.draft?.revisionId ?? null, bundle: working })); setNotice("草稿已保存，尚未启用。");
++          })}>保存草稿</button>
++          <button className="button" disabled={busy || dirty || !workspace.draft || workspace.draft.revisionId === workspace.active.revisionId} onClick={() => void run(async () => {
++            if (!workspace.draft) return;
++            adopt(await client.activate({ expectedDraftRevisionId: workspace.draft.revisionId, expectedActiveRevisionId: workspace.active.revisionId })); setNotice("已启用保存的草稿，后续新操作使用此配置。");
++          })}>启用已保存草稿</button>
++          <PromptConfigPreviewDialog working={working} active={workspace.active} draft={workspace.draft} dirty={dirty}/>
++          <button className="button secondary" disabled={busy || !dirty} onClick={() => { setWorking(structuredClone(saved!)); setPreview(null); setNotice("已撤销本地未保存修改。"); }}>撤销本地修改</button>
++        <details className="prompt-config-more"><summary>更多操作</summary><div className="prompt-config-more-content">
++        <button className="button secondary" disabled={busy} onClick={() => void run(async () => { setWorkspace(await client.workspace()); setNotice("已重新载入配置状态，保留当前编辑内容。"); })}>重新载入状态</button>
++        <label>恢复来源<select value={restoreRevisionId} onChange={event => setRestoreRevisionId(event.target.value)} disabled={busy || dirty}>{workspace.history.map(item => <option key={item.revisionId} value={item.revisionId}>{item.title} · {item.baseProfile}{item.createdAt ? ` · ${item.createdAt}` : item.builtin ? " · 内置" : ""}</option>)}</select></label>
++        <button className="button secondary" disabled={busy || dirty} onClick={() => void run(async () => {
++          adopt(await client.restore({ expectedDraftRevisionId: workspace.draft?.revisionId ?? null, revisionId: restoreRevisionId })); setNotice("已恢复为草稿，尚未启用。");
++        })}>恢复为草稿</button>
++        {dirty && <p className="muted">启用或恢复前，请先保存草稿或撤销本地修改。</p>}
++        </div></details></div>
++      </section></details>
++      <div className="prompt-flow-mode-host"><PromptFlowRunPanel promptBundle={working} client={flowClient} updateSearch={mergeSearch}
++        promptNodes={workspace.nodes} onPromptSelect={setSelected} renderPrompt={renderPrompt} renderTest={renderTest} focusRequest={focusRequest} trialStatus={visibleStatus}
++        trialSummary={<>{visibleStatus && <div className="prompt-current-trial"><span>独立节点试跑：{workspace.nodes.find(item => item.id === visibleStatus.nodeId)?.title ?? visibleStatus.nodeId}</span><PromptTrialProgress status={visibleStatus}/><button className="button secondary" type="button" onClick={() => setFocusRequest(previous => ({nodeId:visibleStatus.nodeId,serial:(previous?.serial ?? 0)+1}))}>查看试跑</button></div>}
++        {pollError && <p className="prompt-trial-read-error"><span>状态读取中断，生成状态待确认</span> · {pollError} <button type="button" className="button secondary" disabled={readingStatus} onClick={() => { setReadingStatus(true); setReadAttempt(previous => previous + 1); }}>重新读取试跑状态</button></p>}</>}/></div>
+     </>}
+   </section>;
+ }
+diff --git a/apps/learning-studio/src/web/styles.css b/apps/learning-studio/src/web/styles.css
+index 169358fc..c922f8db 100644
+--- a/apps/learning-studio/src/web/styles.css
++++ b/apps/learning-studio/src/web/styles.css
+@@ -1187,7 +1187,26 @@ h2 {
+ @media (max-width: 700px) { .flow-controls > .flow-control-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flow-controls > .flow-control-fields > label:nth-child(3) { grid-column: 1 / -1; } .flow-advanced-scroll { max-height: 130px; } }
+ 
+ /* Mobile flow content scrolls with the page; toolbar wrapping cannot consume its camera. */
++.prompt-unified-config { flex: 0 0 auto; font-size: 12px; }
++.prompt-unified-config > summary { cursor: pointer; padding: 4px 8px; }
++.prompt-unified-config[open] { max-height: 230px; overflow: auto; }
++.flow-unified-toolbar { display: flex; gap: 8px 14px; align-items: center; flex-wrap: wrap; }
++.flow-settings, .flow-auxiliary { margin-top: 5px; font-size: 12px; }
++.flow-settings[open] { max-height: 240px; overflow: auto; }
++.flow-settings .flow-control-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
++.flow-auxiliary[open] { max-height: 140px; overflow: auto; }
++.flow-node-advanced > summary, .flow-advanced-detail > summary { padding: 8px 0; cursor: pointer; font-weight: 600; }
++.prompt-readable-fields { margin: 0; font-size: 12px; }
++.prompt-readable-fields > div { margin: 6px 0; }
++.prompt-readable-fields dt { color: var(--muted); }
++.prompt-readable-fields dd { margin: 2px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
++.prompt-readable-text { white-space: pre-wrap; overflow-wrap: anywhere; }
++.prompt-trial-comparison { border-top: 1px solid var(--line); margin-top: 12px; }
++.prompt-unified-page .prompt-current-trial { flex: 0 0 auto; padding: 3px 8px; }
++@media (max-width: 700px) { .flow-settings .flow-control-fields { grid-template-columns: minmax(0, 1fr); } .flow-unified-toolbar { gap: 5px 8px; } }
+ .flow-business-node { gap: 3px; padding: 10px; }
++.flow-business-node[data-independent-trial-phase] { gap: 2px; }
++.flow-business-node .prompt-node-trial-badge { font-size: 10px; color: var(--primary); }
+ .flow-business-node > span { white-space: normal; line-height: 1.3; }
+ .flow-business-node > small { flex-shrink: 0; font-size: 12px; line-height: 1.35; }
+ .flow-business-node > small:first-of-type { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+diff --git a/apps/learning-studio/tests/web/PromptWorkbenchPage.test.tsx b/apps/learning-studio/tests/web/PromptWorkbenchPage.test.tsx
+index 485ea6f6..c089b891 100644
+--- a/apps/learning-studio/tests/web/PromptWorkbenchPage.test.tsx
++++ b/apps/learning-studio/tests/web/PromptWorkbenchPage.test.tsx
+@@ -13,27 +13,27 @@ const revision={revisionId:'r1',bundleHash:'hash1',bundle};
+ const workspace:PromptWorkspace={nodes:PROMPT_NODE_IDS.map(id=>({id,title:id,purpose:'用途',condition:'固定条件',inputSources:['真实输入'],outputDescription:'JSON',retryDescription:'既有重试',exampleContext:{seed:'示例'}})),edges:[{from:'activity-draft',to:'activity-editor',condition:'初稿后编辑'}],parts:[{key:'style',title:'教学指导',editable:true,nodeIds:['course-contract','activity-editor'],variables:['seed']},{key:'protected',title:'输出保护',editable:false,nodeIds:['course-contract'],variables:[]}],defaults:revision,active:revision,draft:null,history:[{revisionId:'builtin-default',bundleHash:'hash1',title:'已接受默认',sourceCommit:'3653eb9b',createdAt:null,baseProfile:'accepted',builtin:true}],provider:{configured:true,model:'model'}};
+ const terminal:PromptTrial={trialId:'trial-1',nodeId:'course-contract',bundleHash:'hash1',requestHash:'request-hash',model:'model',contextSource:'example',status:'succeeded',startedAt:null,finishedAt:null,durationMilliseconds:42,rawResponse:'{"real":"response"}',responseHash:'response-hash',parsedOutput:{real:'response'},validation:{status:'shape-passed',issues:[]},error:null};
+ function client():PromptClient{return {workspace:vi.fn(async()=>structuredClone(workspace)),saveDraft:vi.fn(async input=>({...workspace,draft:{...revision,revisionId:'r2',bundle:input.bundle}})),activate:vi.fn(async()=>({...workspace,active:{...revision,revisionId:'r2'},draft:{...revision,revisionId:'r2'}})),restore:vi.fn(async()=>({...workspace,draft:revision})),preview:vi.fn(async input=>({nodeId:input.nodeId,bundleHash:'hash1',request:{system:'实际 system',user:'实际 user'},contextSource:'example' as const,warnings:[]})),startTrial:vi.fn(async()=>({...terminal,status:'queued' as const,rawResponse:null})),getTrial:vi.fn(async()=>terminal)};}
+-function mount(c:PromptClient,path='/author/prompts'){render(<MemoryRouter initialEntries={[path]}><PromptWorkbenchPage client={c}/></MemoryRouter>);}
+-async function open(c:PromptClient) { mount(c); await userEvent.click(await screen.findByRole("button",{name:"course-contract"})); await userEvent.click(screen.getByText("更多操作")); }
++function mount(c:PromptClient,path='/author/prompts'){render(<MemoryRouter initialEntries={[path]}><PromptWorkbenchPage client={c} flowClient={flowClientFixture()}/></MemoryRouter>);}
++async function open(c:PromptClient) { mount(c); await userEvent.click(await screen.findByRole("button",{name:"课程设计"})); await userEvent.click(screen.getByRole('button',{name:'提示词'})); fireEvent.click(screen.getByText(/^配置 ·/)); await userEvent.click(screen.getByText("更多操作")); }
+ let restoreDialog: () => void;
+ beforeEach(() => { restoreDialog = installDialogTestShim(); });
+ afterEach(() => { cleanup(); restoreDialog(); });
+ it('configuration JSON preview separates dirty working, active and saved draft without saving or generation', async () => {
+   const c = client(); c.workspace = vi.fn(async () => ({ ...workspace, draft: { ...revision, revisionId: 'preview-draft', bundleHash: 'saved-draft-hash', bundle: { ...bundle, texts: { ...bundle.texts, style: 'saved draft content' } } } })); mount(c);
+-  fireEvent.click(await screen.findByRole('button', { name: 'course-contract' })); fireEvent.change(screen.getByLabelText('教学指导'), { target: { value: 'unsaved working content' } });
+-  const trigger = screen.getByRole('button', { name: '预览配置文件' }); fireEvent.click(trigger); const dialog = screen.getByRole('dialog', { name: '配置文件预览' }), modal = within(dialog);
++  fireEvent.click(await screen.findByRole('button', { name: '课程设计' })); fireEvent.click(screen.getByRole('button',{name:'提示词'})); fireEvent.change(screen.getByLabelText('教学指导'), { target: { value: 'unsaved working content' } });
++  fireEvent.click(screen.getByText(/^配置 ·/)); const trigger = screen.getByRole('button', { name: '预览配置文件' }); fireEvent.click(trigger); const dialog = screen.getByRole('dialog', { name: '配置文件预览' }), modal = within(dialog);
+   fireEvent.click(modal.getByRole('button', { name: '原始 JSON' })); expect(JSON.parse(modal.getByLabelText('配置 JSON').textContent!).texts.style).toBe('unsaved working content'); expect(modal.getByText(/未保存编辑/)).toBeInTheDocument(); expect(modal.queryByText('saved-draft-hash')).not.toBeInTheDocument();
+   fireEvent.change(modal.getByLabelText('预览内容'), { target: { value: 'active' } }); fireEvent.click(modal.getByRole('button', { name: '原始 JSON' })); fireEvent.click(modal.getByText('版本信息')); expect(JSON.parse(modal.getByLabelText('配置 JSON').textContent!).texts.style).toBe('原指导'); expect(modal.getByText('r1')).toBeInTheDocument();
+   fireEvent.change(modal.getByLabelText('预览内容'), { target: { value: 'draft' } }); fireEvent.click(modal.getByRole('button', { name: '原始 JSON' })); fireEvent.click(modal.getByText('版本信息')); expect(JSON.parse(modal.getByLabelText('配置 JSON').textContent!).texts.style).toBe('saved draft content'); expect(modal.getByText('saved-draft-hash')).toBeInTheDocument();
+   fireEvent.click(modal.getByRole('button', { name: '关闭配置预览' })); expect(trigger).toHaveFocus(); expect(screen.getByLabelText('教学指导')).toHaveValue('unsaved working content'); expect(c.saveDraft).not.toHaveBeenCalled(); expect(c.activate).not.toHaveBeenCalled(); expect(c.restore).not.toHaveBeenCalled(); expect(c.preview).not.toHaveBeenCalled(); expect(c.startTrial).not.toHaveBeenCalled();
+ });
+-it('fixed nodes and protection are visible; shared edits survive selection and remain inactive',async()=>{const c=client();await open(c);await screen.findByRole('button',{name:'course-contract'});expect(PROMPT_NODE_IDS.every(id=>screen.getByRole('button',{name:id}))).toBe(true);expect(screen.getByText('固定 schema')).toBeInTheDocument();const user=userEvent.setup();await user.clear(screen.getByLabelText('教学指导'));await user.type(screen.getByLabelText('教学指导'),'改进');await user.click(screen.getByRole('button',{name:'activity-editor'}));expect(screen.getByLabelText('教学指导')).toHaveValue('改进');expect(screen.getByRole('button',{name:'启用已保存草稿'})).toBeDisabled();expect(c.startTrial).not.toHaveBeenCalled();expect(c.preview).not.toHaveBeenCalled();});
+-it('explicit preview passes working edits and displays actual requests without AI trial',async()=>{const c=client();await open(c);const user=userEvent.setup();await screen.findByLabelText('教学指导');await user.click(screen.getByRole('tab',{name:'上下文与效果'}));await user.click(screen.getByRole('button',{name:'预览实际请求'}));expect(await screen.findByText('实际 system')).toBeInTheDocument();expect(screen.getByText('实际 user')).toBeInTheDocument();expect(screen.getAllByText(/示例上下文/).length).toBeGreaterThan(0);expect(c.startTrial).not.toHaveBeenCalled();});
++it('fixed nodes and protection are visible; shared edits survive selection and remain inactive',async()=>{const c=client();await open(c);await screen.findByRole('button',{name:'课程设计'});fireEvent.click(screen.getByText('辅助提示词节点'));expect(PROMPT_NODE_IDS.every(id=>screen.getByRole('button',{name:id}))).toBe(true);expect(screen.getByText('固定 schema')).toBeInTheDocument();const user=userEvent.setup();await user.clear(screen.getByLabelText('教学指导'));await user.type(screen.getByLabelText('教学指导'),'改进');await user.click(screen.getByRole('button',{name:'教学编辑'}));await user.click(screen.getByRole('button',{name:'提示词'}));expect(screen.getByLabelText('教学指导')).toHaveValue('改进');expect(screen.getByRole('button',{name:'启用已保存草稿'})).toBeDisabled();expect(c.startTrial).not.toHaveBeenCalled();expect(c.preview).not.toHaveBeenCalled();});
++it('explicit preview passes working edits and displays actual requests without AI trial',async()=>{const c=client();await open(c);const user=userEvent.setup();await screen.findByLabelText('教学指导');await user.click(screen.getByRole('button',{name:'测试效果'}));await user.click(screen.getByRole('button',{name:'预览实际请求'}));expect(await screen.findByText('实际 system')).toBeInTheDocument();expect(screen.getByText('实际 user')).toBeInTheDocument();expect(screen.getAllByText(/示例上下文/).length).toBeGreaterThan(0);expect(c.startTrial).not.toHaveBeenCalled();});
+ it('save conflict preserves working and blocks restore instead of dropping edits',async()=>{const c=client();c.saveDraft=vi.fn(async()=>{throw new Error('草稿版本冲突');});await open(c);const user=userEvent.setup();await screen.findByLabelText('教学指导');await user.type(screen.getByLabelText('教学指导'),'新内容');await user.click(screen.getByRole('button',{name:'保存草稿'}));expect(await screen.findByRole('alert')).toHaveTextContent('草稿版本冲突');expect(screen.getByLabelText('教学指导')).toHaveValue('原指导新内容');expect(screen.getByRole('button',{name:'恢复为草稿'})).toBeDisabled();expect(c.activate).not.toHaveBeenCalled();});
+ it('saving is separate from activation; restore only creates a draft',async()=>{const c=client();await open(c);const user=userEvent.setup();await screen.findByLabelText('教学指导');await user.type(screen.getByLabelText('教学指导'),'新内容');await user.click(screen.getByRole('button',{name:'保存草稿'}));expect(await screen.findByText('草稿已保存，尚未启用。')).toBeInTheDocument();expect(c.activate).not.toHaveBeenCalled();expect(screen.getByRole('button',{name:'启用已保存草稿'})).toBeEnabled();await user.click(screen.getByRole('button',{name:'恢复为草稿'}));expect(await screen.findByText('已恢复为草稿，尚未启用。')).toBeInTheDocument();expect(c.activate).not.toHaveBeenCalled();});
+-it('one explicit trial POST polls GET and presents raw result without quality claims',async()=>{const c=client();await open(c);const user=userEvent.setup();await screen.findByLabelText('教学指导');await user.click(screen.getByRole('tab',{name:'上下文与效果'}));await user.click(screen.getByRole('button',{name:'真实试跑当前节点（1次AI调用）'}));expect(await screen.findByText(terminal.rawResponse!)).toBeInTheDocument();expect(c.startTrial).toHaveBeenCalledTimes(1);expect(c.getTrial).toHaveBeenCalled();expect(screen.getAllByText(/未作完整教学验收/).length).toBeGreaterThan(0);expect(screen.getByText('response-hash')).toBeInTheDocument();});
++it('one explicit trial POST polls GET and presents raw result without quality claims',async()=>{const c=client();await open(c);const user=userEvent.setup();await screen.findByLabelText('教学指导');await user.click(screen.getByRole('button',{name:'测试效果'}));await user.click(screen.getByRole('button',{name:'真实试跑当前节点（1次AI调用）'}));expect(await screen.findByText(terminal.rawResponse!)).toBeInTheDocument();expect(c.startTrial).toHaveBeenCalledTimes(1);expect(c.getTrial).toHaveBeenCalled();expect(screen.getAllByText(/未作完整教学验收/).length).toBeGreaterThan(0);expect(screen.getByText('response-hash')).toBeInTheDocument();});
+ it('refresh with trialId only reads existing trial; provider missing disables external trial',async()=>{const c=client();c.workspace=vi.fn(async()=>({...workspace,provider:{configured:false,model:null}}));mount(c,'/author/prompts?trialId=trial-1');await screen.findByText(terminal.rawResponse!);expect(c.startTrial).not.toHaveBeenCalled();expect(c.getTrial).toHaveBeenCalledWith('trial-1');expect(screen.getByRole('button',{name:'真实试跑当前节点（1次AI调用）'})).toBeDisabled();});
+-it('unknown trial response retries explicitly with same clientRequestId and never auto POSTs',async()=>{const c=client();c.startTrial=vi.fn().mockRejectedValueOnce(new Error('network unknown')).mockResolvedValueOnce(terminal);await open(c);const user=userEvent.setup();await screen.findByLabelText('教学指导');await user.click(screen.getByRole('tab',{name:'上下文与效果'}));await user.click(screen.getByRole('button',{name:'真实试跑当前节点（1次AI调用）'}));await screen.findByRole('alert');expect(c.startTrial).toHaveBeenCalledTimes(1);await user.click(screen.getByRole('tab',{name:'上下文与效果'}));await user.click(screen.getByRole('button',{name:'确认本次提交结果（同一请求）'}));await screen.findByText(terminal.rawResponse!);const calls=vi.mocked(c.startTrial).mock.calls;expect(calls[0]![0].clientRequestId).toBe(calls[1]![0].clientRequestId);});
++it('unknown trial response retries explicitly with same clientRequestId and never auto POSTs',async()=>{const c=client();c.startTrial=vi.fn().mockRejectedValueOnce(new Error('network unknown')).mockResolvedValueOnce(terminal);await open(c);const user=userEvent.setup();await screen.findByLabelText('教学指导');await user.click(screen.getByRole('button',{name:'测试效果'}));await user.click(screen.getByRole('button',{name:'真实试跑当前节点（1次AI调用）'}));await screen.findByRole('alert');expect(c.startTrial).toHaveBeenCalledTimes(1);await user.click(screen.getByRole('button',{name:'测试效果'}));await user.click(screen.getByRole('button',{name:'确认本次提交结果（同一请求）'}));await screen.findByText(terminal.rawResponse!);const calls=vi.mocked(c.startTrial).mock.calls;expect(calls[0]![0].clientRequestId).toBe(calls[1]![0].clientRequestId);});
+ 
+ it('activation conflicts preserve saved draft and do not claim success', async () => {
+   const c = client();
+@@ -50,7 +50,7 @@ it('activation conflicts preserve saved draft and do not claim success', async (
+ it('invalid custom context blocks preview and trial before any request', async () => {
+   const c = client(); await open(c); const user = userEvent.setup();
+   await screen.findByLabelText('教学指导');
+-  await user.click(screen.getByRole('tab',{name:'上下文与效果'}));
++  await user.click(screen.getByRole('button',{name:'测试效果'}));
+   await user.click(screen.getByLabelText('使用自定义 JSON 上下文'));
+   await user.clear(screen.getByLabelText('自定义上下文'));
+   await user.type(screen.getByLabelText('自定义上下文'), 'invalid json');
+@@ -71,12 +71,12 @@ it('pending trial polling stops when the page unmounts', async () => {
+ 
+ it('canvas starts without a sidebar; closing and reopening retains edits and returns focus', async () => {
+   const c=client(); mount(c); const user=userEvent.setup();
+-  const button=await screen.findByRole('button',{name:'course-contract'});
+-  expect(screen.queryByRole('complementary',{name:'所选节点详情'})).not.toBeInTheDocument();
+-  await user.click(button); await user.type(screen.getByLabelText('教学指导'),'保留');
+-  await user.click(screen.getByRole('button',{name:'关闭节点详情'}));
+-  expect(screen.queryByRole('complementary',{name:'所选节点详情'})).not.toBeInTheDocument();
+-  expect(button).toHaveFocus(); await user.click(button);
++  const button=await screen.findByRole('button',{name:'课程设计'});
++  expect(screen.queryByRole('complementary',{name:'流程步骤侧栏'})).not.toBeInTheDocument();
++  await user.click(button); await user.click(screen.getByRole('button',{name:'提示词'})); await user.type(screen.getByLabelText('教学指导'),'保留');
++  await user.click(screen.getByRole('button',{name:'关闭流程步骤详情'}));
++  expect(screen.queryByRole('complementary',{name:'流程步骤侧栏'})).not.toBeInTheDocument();
++  expect(button).toHaveFocus(); await user.click(button); await user.click(screen.getByRole('button',{name:'提示词'}));
+   expect(screen.getByLabelText('教学指导')).toHaveValue('原指导保留');
+   await user.keyboard('{Escape}'); expect(button).toHaveFocus();
+   expect(c.startTrial).not.toHaveBeenCalled();
+@@ -84,8 +84,8 @@ it('canvas starts without a sidebar; closing and reopening retains edits and ret
+ it('refreshing a trial opens its actual node sidebar without generating again', async () => {
+   const c=client(); c.getTrial=vi.fn(async()=>({...terminal,nodeId:'activity-editor' as const}));
+   mount(c,'/author/prompts?trialId=trial-1');
+-  await screen.findByRole('complementary',{name:'所选节点详情'});
+-  expect(screen.getByRole('button',{name:'activity-editor'})).toHaveAttribute('aria-pressed','true');
++  await screen.findByRole('complementary',{name:'流程步骤侧栏'});
++  expect(screen.getByRole('button',{name:'教学编辑'})).toHaveAttribute('aria-pressed','true');
+   expect(await screen.findByText(terminal.rawResponse!)).toBeInTheDocument();
+   expect(c.startTrial).not.toHaveBeenCalled();
+ });
+@@ -99,8 +99,8 @@ it('sidebar separator resizes on pointer drag, clamps, ends and preserves width
+   expect(handle).toHaveAttribute('aria-valuenow','570');
+   pointer('pointerup',750); pointer('pointermove',500);
+   expect(handle).toHaveAttribute('aria-valuenow','570');
+-  await user.click(screen.getByRole('button',{name:'关闭节点详情'}));
+-  await user.click(screen.getByRole('button',{name:'course-contract'}));
++  await user.click(screen.getByRole('button',{name:'关闭流程步骤详情'}));
++  await user.click(screen.getByRole('button',{name:'课程设计'})); fireEvent.click(screen.getByRole('button',{name:'提示词'}));
+   expect(screen.getByRole('separator',{name:'调整节点侧栏宽度'})).toHaveAttribute('aria-valuenow','570');
+   const next=screen.getByRole('separator',{name:'调整节点侧栏宽度'});
+   fireEvent(next,new MouseEvent('pointerdown',{bubbles:true,button:0,clientX:600}));
+@@ -113,13 +113,13 @@ it('sidebar separator resizes on pointer drag, clamps, ends and preserves width
+ });
+ it('sidebar resize separator supports keyboard adjustment and default reset without stealing open focus', async () => {
+   const c=client(); mount(c); const user=userEvent.setup();
+-  await user.click(await screen.findByRole('button',{name:'course-contract'}));
+-  expect(screen.getByRole('button',{name:'关闭节点详情'})).toHaveFocus();
++  await user.click(await screen.findByRole('button',{name:'课程设计'})); fireEvent.click(screen.getByRole('button',{name:'提示词'}));
++  expect(screen.getByRole('button',{name:'关闭流程步骤详情'})).toHaveFocus();
+   const handle=screen.getByRole('separator',{name:'调整节点侧栏宽度'});
+   handle.focus(); await user.keyboard('{ArrowLeft}'); expect(handle).toHaveAttribute('aria-valuenow','444');
+   await user.keyboard('{ArrowRight}'); expect(handle).toHaveAttribute('aria-valuenow','420');
+   await user.keyboard('{ArrowLeft}{Home}'); expect(handle).toHaveAttribute('aria-valuenow','420');
+-  await user.keyboard('{Escape}'); expect(screen.getByRole('button',{name:'course-contract'})).toHaveFocus();
++  await user.keyboard('{Escape}'); expect(screen.getByRole('button',{name:'课程设计'})).toHaveFocus();
+ });
+ 
+ 
+@@ -145,15 +145,15 @@ it('deferred trial POST immediately replaces old raw with submitting state on it
+   mount(c,'/author/prompts?trialId=trial-1');const user=userEvent.setup();
+   await screen.findByText(terminal.rawResponse!);
+   await user.click(screen.getByRole('button',{name:'真实试跑当前节点（1次AI调用）'}));
+-  expect(screen.queryByText(terminal.rawResponse!)).not.toBeInTheDocument();
++  expect(within(screen.getByRole('region',{name:'上次试跑'})).getByText(terminal.rawResponse!)).toBeInTheDocument();
+   expect(screen.getAllByText('正在提交请求').length).toBeGreaterThan(0);
+   expect(screen.getByRole('button',{name:'正在提交请求…'})).toBeDisabled();
+-  expect(screen.getByRole('button',{name:'course-contract'})).toHaveAttribute('data-trial-phase','submitting');
+-  await user.click(screen.getByRole('button',{name:'activity-editor'}));
+-  expect(screen.getByRole('button',{name:'activity-editor'})).not.toHaveAttribute('data-trial-phase');
+-  expect(screen.getByRole('button',{name:'course-contract'})).toHaveAttribute('data-trial-phase','submitting');
+-  await user.click(screen.getByRole('button',{name:'关闭节点详情'}));
+-  expect(screen.getByRole('button',{name:'course-contract'})).toHaveAttribute('data-trial-phase','submitting');
++  expect(screen.getByText(/独立节点试跑：course-contract/)).toBeInTheDocument();
++  await user.click(screen.getByRole('button',{name:'教学编辑'}));
++  expect(screen.queryByRole('region',{name:'节点试跑结果'})).not.toBeInTheDocument();
++  expect(screen.getByText(/独立节点试跑：course-contract/)).toBeInTheDocument();
++  await user.click(screen.getByRole('button',{name:'关闭流程步骤详情'}));
++  expect(screen.getByText(/独立节点试跑：course-contract/)).toBeInTheDocument();
+   expect(c.startTrial).toHaveBeenCalledTimes(1);resolve(terminal);
+ });
+ it('GET interruption is explicitly retryable with GET only and never looks like active generation',async()=>{
+@@ -172,120 +172,50 @@ it.each([['succeeded','shape-failed','已返回，格式未通过'],['failed','n
+ it('a delayed preview for A cannot appear in B sidebar after selecting a different node',async()=>{
+  const c=client();let resolve!: (value:Awaited<ReturnType<PromptClient['preview']>>)=>void;
+  c.preview=vi.fn(()=>new Promise<Awaited<ReturnType<PromptClient['preview']>>>(done=>{resolve=done;})); await open(c);const user=userEvent.setup();
+- await user.click(screen.getByRole('tab',{name:'上下文与效果'}));
++ await user.click(screen.getByRole('button',{name:'测试效果'}));
+  await user.click(screen.getByRole('button',{name:'预览实际请求'}));
+- await user.click(screen.getByRole('button',{name:'activity-editor'}));
+- await user.click(screen.getByRole('tab',{name:'上下文与效果'}));
++ await user.click(screen.getByRole('button',{name:'教学编辑'}));
++ await user.click(screen.getByRole('button',{name:'测试效果'}));
+  await act(async()=>resolve({nodeId:'course-contract',bundleHash:'hash1',request:{system:'stale A system',user:'stale A user'},contextSource:'example',warnings:[]}));
+  expect(screen.queryByText('stale A system')).not.toBeInTheDocument();
+  expect(screen.queryByText('stale A user')).not.toBeInTheDocument();
+- expect(screen.getByRole('button',{name:'activity-editor'})).toHaveAttribute('aria-pressed','true');
++ expect(screen.getByRole('button',{name:'教学编辑'})).toHaveAttribute('aria-pressed','true');
+  expect(c.startTrial).not.toHaveBeenCalled();
+ });
+ 
+ import { client as flowClientFixture } from './flow-test-fixtures.js';
+-it('flow mode occupies the primary graph surface and keeps independent trial APIs separate', async () => {
+-  const c = client(), flowClient = flowClientFixture();
+-  render(<MemoryRouter><PromptWorkbenchPage client={c} flowClient={flowClient}/></MemoryRouter>);
+-  await screen.findByRole('region', { name: 'AI 提示词无限画布' });
+-  expect(flowClient.workspace).not.toHaveBeenCalled();
+-  fireEvent.click(screen.getByRole('button', { name: '流程试跑' }));
+-  await screen.findByRole('region', { name: '流程执行无限画布' });
+-  expect(screen.queryByRole('region', { name: 'AI 提示词无限画布' })).not.toBeInTheDocument();
+-  expect(screen.getByRole('region', { name: '流程执行无限画布' }).closest('aside')).toBeNull();
+-  expect(c.startTrial).not.toHaveBeenCalled();
+-  fireEvent.click(screen.getByRole('button', { name: '提示词编辑' }));
+-  await screen.findByRole('region', { name: 'AI 提示词无限画布' });
+-  expect(flowClient.start).not.toHaveBeenCalled();
++it('single business surface keeps independent APIs separate without mode buttons', async()=>{
++ const c=client(), flowClient=flowClientFixture(); render(<MemoryRouter><PromptWorkbenchPage client={c} flowClient={flowClient}/></MemoryRouter>);
++ await screen.findByRole('region',{name:'流程执行无限画布'}); expect(screen.queryByRole('region',{name:'AI 提示词无限画布'})).not.toBeInTheDocument(); expect(screen.queryByRole('group',{name:'工作台画布模式'})).not.toBeInTheDocument(); expect(c.startTrial).not.toHaveBeenCalled(); expect(flowClient.start).not.toHaveBeenCalled();
++});
++it('legacy flow mode restores both GET identities without independent or flow POST',async()=>{
++ const c=client(), flowClient=flowClientFixture(); render(<MemoryRouter initialEntries={['/author/prompts?flowId=flow-1&trialId=trial-1&mode=flow']}><PromptWorkbenchPage client={c} flowClient={flowClient}/></MemoryRouter>);
++ await screen.findByText(terminal.rawResponse!); expect(c.getTrial).toHaveBeenCalledWith('trial-1'); expect(flowClient.get).toHaveBeenCalledWith('flow-1',expect.any(AbortSignal)); expect(c.startTrial).not.toHaveBeenCalled(); expect(flowClient.start).not.toHaveBeenCalled();
+ });
+-it('URL flow mode selects only flow GET polling when both identities are restored', async () => {
+-  const c = client(), flowClient = flowClientFixture();
+-  render(<MemoryRouter initialEntries={['/author/prompts?flowId=flow-1&trialId=trial-1&mode=flow']}><PromptWorkbenchPage client={c} flowClient={flowClient}/></MemoryRouter>);
+-  await screen.findByText('frozen-prompt');
+-  expect(c.getTrial).not.toHaveBeenCalled(); expect(c.startTrial).not.toHaveBeenCalled(); expect(flowClient.start).not.toHaveBeenCalled();
+-});it('flow working edits and an unknown original submission survive returning to prompt editing', async () => {
+-  const c = client(), flowClient = flowClientFixture(); flowClient.start = vi.fn().mockRejectedValueOnce(new Error('unknown network')).mockResolvedValueOnce({ ...(await flowClient.get('confirmed')), flowId: 'confirmed' });
+-  render(<MemoryRouter><PromptWorkbenchPage client={c} flowClient={flowClient}/></MemoryRouter>);
+-  fireEvent.click(await screen.findByRole('button', { name: '流程试跑' }));
+-  fireEvent.click(await screen.findByRole('button', { name: '课程大纲' })); fireEvent.click(screen.getByText(/内部处理与检查/)); fireEvent.click(screen.getByRole('button', { name: /准备大纲输入/ }));
+-  fireEvent.change(screen.getByLabelText('userBrief 来源'), { target: { value: '1' } });
+-  fireEvent.click(screen.getByRole('button', { name: '运行流程试跑' })); await screen.findByText(/提交结果未确认/);
+-  fireEvent.click(screen.getByRole('button', { name: '提示词编辑' })); fireEvent.click(screen.getByRole('button', { name: '流程试跑' }));
+-  expect(await screen.findByLabelText('userBrief 来源')).toHaveValue('1');
+-  fireEvent.click(screen.getByRole('button', { name: '确认本次流程提交（同 key 原输入）' })); await screen.findByText('confirmed');
+-  const calls = vi.mocked(flowClient.start).mock.calls; expect(calls[1]![0]).toEqual(calls[0]![0]);
++it('flow working edits and unknown original submission survive independent prompt selection',async()=>{
++ const c=client(), flowClient=flowClientFixture(); flowClient.start=vi.fn().mockRejectedValueOnce(new Error('unknown network')).mockResolvedValueOnce(flowRunFixture('confirmed'));
++ render(<MemoryRouter><PromptWorkbenchPage client={c} flowClient={flowClient}/></MemoryRouter>); fireEvent.click(await screen.findByRole('button',{name:'课程大纲'})); fireEvent.click(screen.getByText('高级节点详情与处理配置')); fireEvent.click(screen.getByText(/内部处理与检查/)); fireEvent.click(screen.getByRole('button',{name:/准备大纲输入/})); fireEvent.change(screen.getByLabelText('userBrief 来源'),{target:{value:'1'}});
++ fireEvent.click(screen.getByRole('button',{name:'运行流程试跑'})); await screen.findByText(/提交结果未确认/); fireEvent.click(screen.getByRole('button',{name:'课程设计'})); fireEvent.click(screen.getByRole('button',{name:'提示词'})); fireEvent.click(screen.getByRole('button',{name:'课程大纲'})); fireEvent.click(screen.getByText('高级节点详情与处理配置')); fireEvent.click(screen.getByText(/内部处理与检查/)); fireEvent.click(screen.getByRole('button',{name:/准备大纲输入/})); expect(screen.getByLabelText('userBrief 来源')).toHaveValue('1');
++ fireEvent.click(screen.getByRole('button',{name:'确认本次流程提交（同 key 原输入）'})); await waitFor(()=>expect(flowClient.start).toHaveBeenCalledTimes(2)); const calls=vi.mocked(flowClient.start).mock.calls; expect(calls[1]![0]).toEqual(calls[0]![0]); expect(c.startTrial).not.toHaveBeenCalled();
+ });
+ import { useLocation, useSearchParams } from 'react-router-dom';
+-it('configuration status and JSON preview remain available in both modes without duplicate baseline controls', async () => {
+-  const c = client(), flowClient = flowClientFixture();
+-  render(<MemoryRouter><PromptWorkbenchPage client={c} flowClient={flowClient}/></MemoryRouter>);
+-  fireEvent.click(await screen.findByRole('button', { name: 'course-contract' }));
+-  const editable = screen.getAllByRole('textbox')[0]!; fireEvent.change(editable, { target: { value: 'new working prompt' } });
+-  fireEvent.click(screen.getByRole('button', { name: '流程试跑' }));
+-  await screen.findByRole('button', { name: '运行流程试跑' });
+-  const status = screen.getByRole('region', { name: '配置状态' }); expect(status.closest('details')).toBeNull(); expect(within(status).getByText(/当前编辑：accepted/)).toHaveTextContent('有未保存修改');
+-  expect(within(status).getByText(/已保存草稿：暂无/)).toBeInTheDocument(); expect(screen.queryByText(/编辑内容基线：|默认内容 hash：/)).not.toBeInTheDocument();
+-  expect(screen.getByText(/下一次运行冻结当前编辑提示词与处理配置/)).toBeInTheDocument();
+-  expect(screen.getByRole('button', { name: '运行流程试跑' }).closest('details')).toBeNull();
+-  const trigger = screen.getByRole('button', { name: '预览配置文件' }); fireEvent.click(trigger); const dialog = screen.getByRole('dialog', { name: '配置文件预览' }); fireEvent.click(within(dialog).getByRole('button', { name: '原始 JSON' })); expect(JSON.parse(within(dialog).getByLabelText('配置 JSON').textContent!).texts.style).toBe('new working prompt');
+-  fireEvent(dialog, new Event('cancel', { cancelable: true })); expect(trigger).toHaveFocus(); fireEvent.click(screen.getByRole('button', { name: '提示词编辑' })); expect(screen.getByLabelText('教学指导')).toHaveValue('new working prompt'); expect(screen.getByRole('button', { name: '预览配置文件' })).toBeInTheDocument(); expect(flowClient.start).not.toHaveBeenCalled(); expect(c.startTrial).not.toHaveBeenCalled();
++it('configuration foldout preserves dirty working and preview data across sidebar selection',async()=>{
++ const c=client(); await open(c); fireEvent.change(screen.getByLabelText('教学指导'),{target:{value:'new working prompt'}}); expect(screen.getByText(/^配置 ·/)).toHaveTextContent('有未保存修改'); fireEvent.click(screen.getByRole('button',{name:'测试效果'})); const trigger=screen.getByRole('button',{name:'预览配置文件'}); fireEvent.click(trigger); const dialog=screen.getByRole('dialog',{name:'配置文件预览'}); fireEvent.click(within(dialog).getByRole('button',{name:'原始 JSON'})); expect(JSON.parse(within(dialog).getByLabelText('配置 JSON').textContent!).texts.style).toBe('new working prompt'); fireEvent(dialog,new Event('cancel',{cancelable:true})); expect(trigger).toHaveFocus(); fireEvent.click(screen.getByRole('button',{name:'提示词'})); expect(screen.getByLabelText('教学指导')).toHaveValue('new working prompt'); expect(c.startTrial).not.toHaveBeenCalled();
+ });
+ import { run as flowRunFixture } from './flow-test-fixtures.js';
+-function ReviewUrlObserver() {
+-  const location = useLocation(); const [params, setParams] = useSearchParams();
+-  return <><output data-testid="review-current-url">{location.pathname}{location.search}</output><button onClick={() => { const next = new URLSearchParams(params); next.set('inspection', 'latest'); setParams(next); }}>change unrelated query</button><button onClick={() => { const next = new URLSearchParams(params); next.delete('flowId'); setParams(next); }}>clear flow identity</button></>;
+-}
+-it('review R1: completing an independent trial retains running flow GET identity and refreshes GET only', async () => {
+-  const c = client(), flowClient = flowClientFixture(); flowClient.get = vi.fn().mockResolvedValueOnce(flowRunFixture('flow-owned', 'running')).mockResolvedValueOnce(flowRunFixture('flow-owned'));
+-  const v = render(<MemoryRouter initialEntries={['/author/prompts?flowId=flow-owned&mode=flow&inspection=original']}><PromptWorkbenchPage client={c} flowClient={flowClient}/><ReviewUrlObserver/></MemoryRouter>);
+-  await screen.findByText('frozen-prompt'); fireEvent.click(screen.getByRole('button', { name: '提示词编辑' }));
+-  fireEvent.click(await screen.findByRole('button', { name: 'course-contract' })); fireEvent.click(screen.getByRole('tab', { name: '上下文与效果' }));
+-  fireEvent.click(screen.getByRole('button', { name: '真实试跑当前节点（1次AI调用）' })); await screen.findByText(terminal.rawResponse!);
+-  const completedUrl = screen.getByTestId('review-current-url').textContent!;
+-  expect(new URL(completedUrl, 'https://test.invalid').searchParams.get('flowId')).toBe('flow-owned');
+-  expect(new URL(completedUrl, 'https://test.invalid').searchParams.get('inspection')).toBe('original');
+-  fireEvent.click(screen.getByRole('button', { name: '流程试跑' })); await screen.findByText('本次试跑完成');
+-  expect(flowClient.get).toHaveBeenCalledTimes(2); expect(screen.getByRole('button', { name: '重新读取流程状态（GET）' })).toBeInTheDocument();
+-  const refreshedUrl = screen.getByTestId('review-current-url').textContent!; v.unmount();
+-  const refreshedClient = client(), refreshedFlow = flowClientFixture();
+-  render(<MemoryRouter initialEntries={[refreshedUrl]}><PromptWorkbenchPage client={refreshedClient} flowClient={refreshedFlow}/></MemoryRouter>);
+-  await screen.findByText('frozen-prompt'); expect(refreshedClient.startTrial).not.toHaveBeenCalled(); expect(refreshedFlow.start).not.toHaveBeenCalled(); expect(refreshedClient.getTrial).not.toHaveBeenCalled(); expect(refreshedFlow.get).toHaveBeenCalledWith('flow-owned', expect.any(AbortSignal));
++function ReviewUrlObserver() { const location=useLocation(); const [params,setParams]=useSearchParams(); return <><output data-testid="review-current-url">{location.pathname}{location.search}</output><button onClick={()=>{const next=new URLSearchParams(params);next.set('inspection','latest');setParams(next);}}>change unrelated query</button><button onClick={()=>{const next=new URLSearchParams(params);next.delete('flowId');setParams(next);}}>clear flow identity</button></>; }
++it('review R1: independent trial retains running flow GET identity and refreshes both with GET only',async()=>{
++ const c=client(),flowClient=flowClientFixture(); const v=render(<MemoryRouter initialEntries={['/author/prompts?flowId=flow-owned&mode=flow&inspection=original']}><PromptWorkbenchPage client={c} flowClient={flowClient}/><ReviewUrlObserver/></MemoryRouter>); fireEvent.click(await screen.findByRole('button',{name:'课程设计'})); fireEvent.click(screen.getByRole('button',{name:'测试效果'})); fireEvent.click(screen.getByRole('button',{name:'真实试跑当前节点（1次AI调用）'})); await screen.findByText(terminal.rawResponse!); const url=screen.getByTestId('review-current-url').textContent!; const params=new URL(url,'https://test.invalid').searchParams; expect(params.get('flowId')).toBe('flow-owned'); expect(params.get('inspection')).toBe('original'); v.unmount(); const fresh=client(),freshFlow=flowClientFixture(); render(<MemoryRouter initialEntries={[url]}><PromptWorkbenchPage client={fresh} flowClient={freshFlow}/></MemoryRouter>); await screen.findByText(terminal.rawResponse!); expect(fresh.startTrial).not.toHaveBeenCalled(); expect(freshFlow.start).not.toHaveBeenCalled(); expect(fresh.getTrial).toHaveBeenCalledWith('trial-1'); expect(freshFlow.get).toHaveBeenCalledWith('flow-owned',expect.any(AbortSignal));
++});
++it('review R1: late trial POST preserves latest unrelated query and cannot steal selected business node',async()=>{
++ const c=client(),f=flowClientFixture(); let resolve!:(value:PromptTrial)=>void;c.startTrial=vi.fn(()=>new Promise<PromptTrial>(r=>resolve=r)); render(<MemoryRouter initialEntries={['/author/prompts?flowId=flow-owned&mode=prompt&inspection=original']}><PromptWorkbenchPage client={c} flowClient={f}/><ReviewUrlObserver/></MemoryRouter>); fireEvent.click(await screen.findByRole('button',{name:'课程设计'})); fireEvent.click(screen.getByRole('button',{name:'测试效果'})); fireEvent.click(screen.getByRole('button',{name:'真实试跑当前节点（1次AI调用）'})); fireEvent.click(screen.getByRole('button',{name:'教学编辑'})); fireEvent.click(screen.getByRole('button',{name:'change unrelated query'})); await act(async()=>resolve(terminal)); const params=new URL(screen.getByTestId('review-current-url').textContent!,'https://test.invalid').searchParams; expect(params.get('mode')).toBe('prompt');expect(params.get('flowId')).toBe('flow-owned');expect(params.get('inspection')).toBe('latest');expect(params.get('trialId')).toBe('trial-1');expect(screen.getByRole('button',{name:'教学编辑'})).toHaveAttribute('aria-pressed','true');expect(f.start).not.toHaveBeenCalled();
++});
++it('review R1: removing a flow URL identity never leaves a retained run visibly active',async()=>{
++ const c=client(),f=flowClientFixture(); f.get=vi.fn(async id=>flowRunFixture(id,'running'));const v=render(<MemoryRouter initialEntries={['/author/prompts?flowId=flow-owned&mode=flow']}><PromptWorkbenchPage client={c} flowClient={f}/><ReviewUrlObserver/></MemoryRouter>);await waitFor(()=>expect(v.container.querySelector('.flow-node-active')).not.toBeNull());fireEvent.click(screen.getByRole('button',{name:'clear flow identity'}));await waitFor(()=>expect(v.container.querySelector('.flow-node-active')).toBeNull());expect(screen.queryByText('frozen-prompt')).not.toBeInTheDocument();
+ });
+-it('review R1: late single-node POST merges only trialId into the latest mode and unrelated query', async () => {
+-  const c = client(), flowClient = flowClientFixture(); let resolve!: (value: PromptTrial) => void;
+-  c.startTrial = vi.fn(() => new Promise<PromptTrial>(done => { resolve = done; }));
+-  render(<MemoryRouter initialEntries={['/author/prompts?flowId=flow-owned&mode=prompt&inspection=original']}><PromptWorkbenchPage client={c} flowClient={flowClient}/><ReviewUrlObserver/></MemoryRouter>);
+-  fireEvent.click(await screen.findByRole('button', { name: 'course-contract' })); fireEvent.click(screen.getByRole('tab', { name: '上下文与效果' }));
+-  fireEvent.click(screen.getByRole('button', { name: '真实试跑当前节点（1次AI调用）' })); await waitFor(() => expect(c.startTrial).toHaveBeenCalledTimes(1));
+-  fireEvent.click(screen.getByRole('button', { name: '流程试跑' })); await screen.findByText('frozen-prompt');
+-  fireEvent.click(screen.getByRole('button', { name: 'change unrelated query' }));
+-  await act(async () => resolve(terminal));
+-  const result = new URL(screen.getByTestId('review-current-url').textContent!, 'https://test.invalid').searchParams;
+-  expect(result.get('mode')).toBe('flow'); expect(result.get('flowId')).toBe('flow-owned'); expect(result.get('inspection')).toBe('latest'); expect(result.get('trialId')).toBe('trial-1');
+-  expect(screen.getByRole('region', { name: '流程执行无限画布' })).toBeInTheDocument(); expect(c.getTrial).not.toHaveBeenCalled(); expect(flowClient.start).not.toHaveBeenCalled();
++it('review R1: concurrent independent POST completions preserve both identities and latest URL',async()=>{
++ const c=client(),f=flowClientFixture();let trialDone!:(value:PromptTrial)=>void,flowDone!:(value:ReturnType<typeof flowRunFixture>)=>void;c.startTrial=vi.fn(()=>new Promise<PromptTrial>(r=>trialDone=r));f.start=vi.fn(()=>new Promise<ReturnType<typeof flowRunFixture>>(r=>flowDone=r));render(<MemoryRouter initialEntries={['/author/prompts?mode=prompt&inspection=original']}><PromptWorkbenchPage client={c} flowClient={f}/><ReviewUrlObserver/></MemoryRouter>);fireEvent.click(await screen.findByRole('button',{name:'课程设计'}));fireEvent.click(screen.getByRole('button',{name:'测试效果'}));fireEvent.click(screen.getByRole('button',{name:'真实试跑当前节点（1次AI调用）'}));fireEvent.click(screen.getByRole('button',{name:'运行流程试跑'}));fireEvent.click(screen.getByRole('button',{name:'change unrelated query'}));await act(async()=>{trialDone(terminal);flowDone(flowRunFixture('flow-concurrent'));});const params=new URL(screen.getByTestId('review-current-url').textContent!,'https://test.invalid').searchParams;expect(params.get('trialId')).toBe('trial-1');expect(params.get('flowId')).toBe('flow-concurrent');expect(params.get('mode')).toBe('prompt');expect(params.get('inspection')).toBe('latest');expect(c.getTrial).toHaveBeenCalledWith('trial-1');expect(f.get).toHaveBeenCalledWith('flow-concurrent',expect.any(AbortSignal));
+ });
+-it('review R1: removing a flow URL identity never leaves a retained run visibly active', async () => {
+-  const c = client(), flowClient = flowClientFixture(); flowClient.get = vi.fn(async id => flowRunFixture(id, 'running'));
+-  const v = render(<MemoryRouter initialEntries={['/author/prompts?flowId=flow-owned&mode=flow']}><PromptWorkbenchPage client={c} flowClient={flowClient}/><ReviewUrlObserver/></MemoryRouter>);
+-  await waitFor(() => expect(v.container.querySelector('.flow-node-active')).not.toBeNull());
+-  fireEvent.click(screen.getByRole('button', { name: 'clear flow identity' }));
+-  await waitFor(() => expect(v.container.querySelector('.flow-node-active')).toBeNull()); expect(screen.queryByText('frozen-prompt')).not.toBeInTheDocument();
+-});it('review R1: concurrent independent POST completions preserve both identities and the latest mode', async () => {
+-  const c = client(), flowClient = flowClientFixture(); let resolveTrial!: (value: PromptTrial) => void, resolveFlow!: (value: ReturnType<typeof flowRunFixture>) => void;
+-  c.startTrial = vi.fn(() => new Promise<PromptTrial>(done => { resolveTrial = done; })); flowClient.start = vi.fn(() => new Promise<ReturnType<typeof flowRunFixture>>(done => { resolveFlow = done; }));
+-  render(<MemoryRouter initialEntries={['/author/prompts?mode=prompt&inspection=original']}><PromptWorkbenchPage client={c} flowClient={flowClient}/><ReviewUrlObserver/></MemoryRouter>);
+-  fireEvent.click(await screen.findByRole('button', { name: 'course-contract' })); fireEvent.click(screen.getByRole('tab', { name: '上下文与效果' })); fireEvent.click(screen.getByRole('button', { name: '真实试跑当前节点（1次AI调用）' }));
+-  fireEvent.click(screen.getByRole('button', { name: '流程试跑' })); fireEvent.click(await screen.findByRole('button', { name: '运行流程试跑' })); fireEvent.click(screen.getByRole('button', { name: '提示词编辑' })); fireEvent.click(screen.getByRole('button', { name: 'change unrelated query' }));
+-  await act(async () => { resolveTrial(terminal); resolveFlow(flowRunFixture('flow-concurrent')); });
+-  const params = new URL(screen.getByTestId('review-current-url').textContent!, 'https://test.invalid').searchParams;
+-  expect(params.get('trialId')).toBe('trial-1'); expect(params.get('flowId')).toBe('flow-concurrent'); expect(params.get('mode')).toBe('prompt'); expect(params.get('inspection')).toBe('latest'); expect(c.getTrial).toHaveBeenCalledWith('trial-1'); expect(flowClient.get).not.toHaveBeenCalled();
+-});it('review R1: a delayed flow POST preserves the latest prompt mode and is read only on reentry', async () => {
+-  const c = client(), flowClient = flowClientFixture(); let resolve!: (value: ReturnType<typeof flowRunFixture>) => void;
+-  flowClient.start = vi.fn(() => new Promise<ReturnType<typeof flowRunFixture>>(done => { resolve = done; }));
+-  render(<MemoryRouter initialEntries={['/author/prompts?mode=flow&inspection=original']}><PromptWorkbenchPage client={c} flowClient={flowClient}/><ReviewUrlObserver/></MemoryRouter>);
+-  fireEvent.click(await screen.findByRole('button', { name: '运行流程试跑' })); fireEvent.click(screen.getByRole('button', { name: '提示词编辑' })); fireEvent.click(screen.getByRole('button', { name: 'change unrelated query' }));
+-  await act(async () => resolve(flowRunFixture('flow-late', 'running')));
+-  const params = new URL(screen.getByTestId('review-current-url').textContent!, 'https://test.invalid').searchParams;
+-  expect(params.get('mode')).toBe('prompt'); expect(params.get('flowId')).toBe('flow-late'); expect(params.get('inspection')).toBe('latest'); expect(flowClient.get).not.toHaveBeenCalled(); expect(screen.getByRole('region', { name: 'AI 提示词无限画布' })).toBeInTheDocument();
+-  fireEvent.click(screen.getByRole('button', { name: '流程试跑' })); await screen.findByText('本次试跑完成'); expect(flowClient.get).toHaveBeenCalledWith('flow-late', expect.any(AbortSignal)); expect(flowClient.start).toHaveBeenCalledTimes(1); expect(c.startTrial).not.toHaveBeenCalled();
++it('review R1: late flow POST merges only flowId and restores GET without changing legacy mode',async()=>{
++ const c=client(),f=flowClientFixture();let resolve!:(value:ReturnType<typeof flowRunFixture>)=>void;f.start=vi.fn(()=>new Promise<ReturnType<typeof flowRunFixture>>(r=>resolve=r));render(<MemoryRouter initialEntries={['/author/prompts?mode=prompt&inspection=original']}><PromptWorkbenchPage client={c} flowClient={f}/><ReviewUrlObserver/></MemoryRouter>);fireEvent.click(await screen.findByRole('button',{name:'运行流程试跑'}));fireEvent.click(screen.getByRole('button',{name:'change unrelated query'}));await act(async()=>resolve(flowRunFixture('flow-late')));const params=new URL(screen.getByTestId('review-current-url').textContent!,'https://test.invalid').searchParams;expect(params.get('mode')).toBe('prompt');expect(params.get('flowId')).toBe('flow-late');expect(params.get('inspection')).toBe('latest');expect(f.get).toHaveBeenCalledWith('flow-late',expect.any(AbortSignal));expect(f.start).toHaveBeenCalledTimes(1);expect(c.startTrial).not.toHaveBeenCalled();
+ });
+diff --git a/apps/learning-studio/tests/web/prompt-flow-run-panel.test.tsx b/apps/learning-studio/tests/web/prompt-flow-run-panel.test.tsx
+index 651ce821..0de58b17 100644
+--- a/apps/learning-studio/tests/web/prompt-flow-run-panel.test.tsx
++++ b/apps/learning-studio/tests/web/prompt-flow-run-panel.test.tsx
+@@ -18,7 +18,7 @@ it('business stage sidebar folds real internal actions and keeps failed partial
+   const c = client(), failed = run('flow-business-failed', 'failed'); failed.steps[15]!.status = 'failed'; failed.steps[15]!.artifactAvailable = false; failed.steps[15]!.outputHash = null; failed.error = { code: 'INVALID_JSON', stepId: failed.steps[15]!.stepId, message: 'raw decode failed' }; c.get = vi.fn(async () => failed); const d = detail(failed.flowId, 15); c.step = vi.fn(async () => ({ ...d, record: failed.steps[15]!, input: { raw: '真实失败原文' }, output: null, outputHash: null }));
+   mount(c, '/author/prompts?flowId=flow-business-failed'); fireEvent.click(await screen.findByRole('button', { name: '活动起草' }));
+   expect(screen.getByRole('heading', { name: '活动起草' })).toBeInTheDocument(); expect(screen.getByText(/内部处理与检查/).closest('details')).not.toHaveAttribute('open');
+-  await screen.findByText(/真实失败原文/); expect(c.step).toHaveBeenCalledWith('flow-business-failed', 'flow-business-failed-15', expect.any(AbortSignal)); expect(c.start).not.toHaveBeenCalled();
++  await within(await screen.findByRole('region',{name:'本次实际输入'})).findByText('真实失败原文'); expect(c.step).toHaveBeenCalledWith('flow-business-failed', 'flow-business-failed-15', expect.any(AbortSignal)); expect(c.start).not.toHaveBeenCalled();
+   fireEvent.click(screen.getByText(/内部处理与检查/)); expect(within(screen.getByRole('complementary', { name: '流程步骤侧栏' })).getByRole('button', { name: /整理初稿响应/ })).toHaveAttribute('aria-pressed', 'true');
+   expect(screen.getByLabelText('流程起点').querySelector('option[value="activity-draft"]')).toHaveTextContent('活动起草');
+ });
+@@ -39,7 +39,7 @@ it('unknown POST keeps original key/body across edits and only explicit confirma
+ it('reload flowId only GETs and read failure halts animation until explicit GET refresh', async () => { const c = client(); c.get = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce(run('restored', 'running')); const v = mount(c, '/author/prompts?flowId=restored'); await screen.findByText(/流程状态读取中断/); expect(v.container.querySelector('.flow-node-active')).toBeNull(); fireEvent.click(screen.getByRole('button', { name: '重新读取流程状态（GET）' })); await waitFor(() => expect(v.container.querySelector('.flow-node-active')).not.toBeNull()); expect(c.start).not.toHaveBeenCalled(); v.unmount(); });
+ it('transfer edits use registry paths; preview reflects them; CAS conflict keeps edits', async () => { const c = client(); c.saveDraft = vi.fn(async () => { throw new ApiError(409, 'CONFLICT', '处理中间草稿冲突'); }); mount(c); await openOutline(); fireEvent.change(screen.getByLabelText('userBrief 来源'), { target: { value: '1' } }); fireEvent.click(screen.getByRole('button', { name: '预览此处理（0 AI）' })); await screen.findByText(/actual preview marker/); expect(c.processingPreview).toHaveBeenCalledWith(expect.objectContaining({ transferBundle: expect.objectContaining({ steps: expect.objectContaining({ 'outline-input-transfer': expect.objectContaining({ safeOps: expect.arrayContaining([expect.objectContaining({ source: 'flow.contract', pointer: '/competencyGoal' })]) }) }) }) })); fireEvent.click(screen.getByRole('button', { name: '保存处理草稿' })); await screen.findByText('处理中间草稿冲突'); expect(screen.getByLabelText('userBrief 来源')).toHaveValue('1'); expect(c.activate).not.toHaveBeenCalled(); });
+ it('invalid custom/history JSON never submits or substitutes an example', async () => { const { c } = mount(); fireEvent.change(await screen.findByLabelText('流程输入来源'), { target: { value: 'custom' } }); fireEvent.change(screen.getByLabelText('流程自定义起始 JSON'), { target: { value: 'invalid' } }); fireEvent.click(screen.getByRole('button', { name: '运行流程试跑' })); await screen.findByText(/有效 JSON/); expect(c.start).not.toHaveBeenCalled(); });
+-it('obsolete step detail is rejected by both run and step identity', async () => { const c = client(); let resolve!: (value: ReturnType<typeof detail>) => void; c.step = vi.fn().mockImplementationOnce(() => new Promise(r => { resolve = r; })).mockResolvedValueOnce({ ...detail('new', 4), output: { current: 'new detail' } }); const v = render(<PromptFlowStepDetails client={c} flowId="old" step={run('old').steps[3]!}/>); v.rerender(<PromptFlowStepDetails client={c} flowId="new" step={run('new').steps[4]!}/>); await screen.findByText(/new detail/); await act(async () => resolve({ ...detail('old'), output: { obsolete: 'late old detail' } })); expect(screen.queryByText(/late old detail/)).not.toBeInTheDocument(); });
++it('obsolete step detail is rejected by both run and step identity', async () => { const c = client(); let resolve!: (value: ReturnType<typeof detail>) => void; c.step = vi.fn().mockImplementationOnce(() => new Promise(r => { resolve = r; })).mockResolvedValueOnce({ ...detail('new', 4), output: { current: 'new detail' } }); const v = render(<PromptFlowStepDetails client={c} flowId="old" step={run('old').steps[3]!}/>); v.rerender(<PromptFlowStepDetails client={c} flowId="new" step={run('new').steps[4]!}/>); await screen.findByText('new detail'); await act(async () => resolve({ ...detail('old'), output: { obsolete: 'late old detail' } })); expect(screen.queryByText(/late old detail/)).not.toBeInTheDocument(); });
+ it('step details expose the real nested draft diagnostics warning and hashes', async () => { const c = client(), d = detail('flow-1', 16); c.step = vi.fn(async () => ({ ...d, output: { draft: { activity: { id: 'repairable' } }, diagnostics: { ok: false, issues: ['missing completionRule'], scope: 'local-structure-only', semantic: 'not-run', publishedSnapshotsChecked: 0 }, warning: '发现问题，交编辑器修复；教材尚未合格' }, gate: { ok: false, issues: ['missing completionRule'] } })); const v = render(<PromptFlowStepDetails client={c} flowId="flow-1" step={d.record}/>); await waitFor(() => expect(v.container.querySelector('.flow-warning')).toHaveTextContent('发现问题，交编辑器修复')); expect(screen.getByText('input-hash')).toBeInTheDocument(); });
+ it('a fresh explicit run after a terminal run receives a new key and updates the selected flow', async () => {
+   const c = client(); c.start = vi.fn().mockResolvedValueOnce(run('flow-1')).mockResolvedValueOnce(run('flow-2'));
+@@ -81,7 +81,7 @@ it('late detail for another step of the same flow never replaces the current art
+   const c = client(); let resolve!: (value: ReturnType<typeof detail>) => void;
+   c.step = vi.fn().mockImplementationOnce(() => new Promise<ReturnType<typeof detail>>(r => { resolve = r; })).mockResolvedValueOnce({ ...detail('flow-1', 4), output: { current: 'current same-run step' } });
+   const v = render(<PromptFlowStepDetails client={c} flowId="flow-1" step={run().steps[3]!}/>);
+-  v.rerender(<PromptFlowStepDetails client={c} flowId="flow-1" step={run().steps[4]!}/>); await screen.findByText(/current same-run step/);
++  v.rerender(<PromptFlowStepDetails client={c} flowId="flow-1" step={run().steps[4]!}/>); await screen.findByText('current same-run step');
+   await act(async () => resolve({ ...detail(), output: { obsolete: 'wrong previous step' } })); expect(screen.queryByText(/wrong previous step/)).not.toBeInTheDocument();
+ });
+ it('working transfer edits during a run affect only the next submission and keep frozen hashes visible', async () => {
+@@ -132,10 +132,40 @@ it('review minor: compat selector shortcuts address only actual graph steps', as
+ it('review minor: flow detail sections use honest ordinary button semantics', async () => {
+   mount(); await openOutline();
+   expect(screen.getByRole('group', { name: '流程步骤分区' })).toBeInTheDocument();
+-  const button = screen.getByRole('button', { name: '输入 / 输出' }); fireEvent.click(button); expect(button).toHaveAttribute('aria-pressed', 'true'); expect(screen.getByText(/尚无本次执行产物/)).toBeInTheDocument();
++  const button = screen.getByRole('button', { name: '输入与输出' }); fireEvent.click(button); expect(button).toHaveAttribute('aria-pressed', 'true'); expect(screen.getByText(/示例说明.*不是本次执行产物/)).toBeInTheDocument();
+ });
+-it('B1: start and preview actions stay outside collapsed advanced input controls', async () => {
++it('B1: run stays visible while preview and starting selectors remain reachable in settings', async () => {
+   mount(); const button = await screen.findByRole('button', { name: '运行流程试跑' });
+-  expect(button.closest('details')).toBeNull(); expect(screen.getByRole('button', { name: '预览流程范围（0 AI）' }).closest('details')).toBeNull();
++  expect(button.closest('details')).toBeNull(); expect(screen.getByRole('button', { name: '预览流程范围（0 AI）' }).closest('details')).not.toBeNull();
+   expect(screen.getByLabelText('流程起点')).toBeInTheDocument(); expect(screen.getByText('高级输入与预览结果').closest('details')).not.toHaveAttribute('open');
+ });
++function compatRun(id = 'restored-compat') {
++  const value = run(id), base = value.steps[0]!;
++  return { ...value, flowKind: 'compat-version' as const, startNodeId: 'learning-design' as const,
++    steps: flowWorkspaceFixture.registry['compat-version'].steps.map((template, index) => ({ ...base, ...template, stepId: `${id}-${index}`, status: 'succeeded' as const })) };
++}
++it('U1: restored compat record keeps its graph while direct launch describes the actual next form payload', async () => {
++  const c = client(); c.get = vi.fn(async id => id === 'restored-compat' ? compatRun(id) : run(id));
++  mount(c, '/author/prompts?flowId=restored-compat'); await screen.findByRole('button', { name: '学习设计' });
++  const launch = screen.getByRole('group', { name: '下一次流程运行' });
++  expect(launch).toHaveTextContent('逐活动生成（仅当前活动）'); expect(launch).toHaveTextContent('课程设计');
++  expect(screen.getByText(/正在查看的本次记录：整版生成（兼容）/)).toBeInTheDocument();
++  fireEvent.click(within(launch).getByRole('button', { name: '运行流程试跑' }));
++  await waitFor(() => expect(c.start).toHaveBeenCalledWith(expect.objectContaining({ flowKind: 'adaptive-activity', startNodeId: 'course-contract' })));
++});
++it('U1: changing the next branch after a terminal run changes launch scope without replacing the frozen graph', async () => {
++  const c = client(); mount(c, '/author/prompts?flowId=flow-1'); await screen.findByRole('button', { name: '活动定稿' });
++  fireEvent.change(screen.getByLabelText('流程分支'), { target: { value: 'compat-version' } });
++  const launch = screen.getByRole('group', { name: '下一次流程运行' }); expect(launch).toHaveTextContent('整版生成（兼容）'); expect(launch).toHaveTextContent('学习设计');
++  expect(screen.getByRole('button', { name: '活动定稿' })).toBeInTheDocument(); expect(screen.getByText(/正在查看的本次记录：逐活动生成/)).toBeInTheDocument();
++  fireEvent.click(within(launch).getByRole('button', { name: '运行流程试跑' })); await waitFor(() => expect(c.start).toHaveBeenCalledWith(expect.objectContaining({ flowKind: 'compat-version', startNodeId: 'learning-design' })));
++});
++it('U1: unknown confirmation describes and resubmits the frozen original branch and start after later form edits', async () => {
++  const c = client(); c.start = vi.fn().mockRejectedValueOnce(new Error('unknown response')).mockResolvedValueOnce(compatRun('confirmed')); mount(c);
++  fireEvent.change(await screen.findByLabelText('流程分支'), { target: { value: 'compat-version' } }); fireEvent.change(screen.getByLabelText('流程起点'), { target: { value: 'version-content' } });
++  fireEvent.click(screen.getByRole('button', { name: '运行流程试跑' })); await screen.findByText(/提交结果未确认/);
++  fireEvent.change(screen.getByLabelText('流程分支'), { target: { value: 'adaptive-activity' } });
++  const launch = screen.getByRole('group', { name: '下一次流程运行' }); expect(launch).toHaveTextContent('确认原提交'); expect(launch).toHaveTextContent('整版生成（兼容）'); expect(launch).toHaveTextContent('版本创作');
++  expect(screen.getByLabelText('流程分支')).toHaveValue('adaptive-activity'); fireEvent.click(within(launch).getByRole('button', { name: '确认本次流程提交（同 key 原输入）' }));
++  await waitFor(() => expect(c.start).toHaveBeenCalledTimes(2)); const calls = vi.mocked(c.start).mock.calls; expect(calls[1]![0]).toEqual(calls[0]![0]); expect(calls[1]![0]).toMatchObject({ flowKind: 'compat-version', startNodeId: 'version-content' });
++});
+diff --git a/apps/learning-studio/tests/web/prompt-flow-step-details.test.tsx b/apps/learning-studio/tests/web/prompt-flow-step-details.test.tsx
+index f8746ec4..9f3ad2bd 100644
+--- a/apps/learning-studio/tests/web/prompt-flow-step-details.test.tsx
++++ b/apps/learning-studio/tests/web/prompt-flow-step-details.test.tsx
+@@ -1,6 +1,6 @@
+ // @vitest-environment jsdom
+ import '@testing-library/jest-dom/vitest';
+-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
++import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+ import { afterEach, expect, it, vi } from 'vitest';
+ import type { FlowStepDetail, StepStatus } from '../../src/shared/prompt-flow-contracts.js';
+ import { PromptFlowStepDetails } from '../../src/web/components/PromptFlowStepDetails.js';
+@@ -24,7 +24,7 @@ it.each(['running-input', 'delayed-ai', 'gateway-failed', 'decode-failed', 'reco
+   expect(screen.getByRole('button', { name: '重新读取步骤（GET）' })).toBeInTheDocument();
+   if (d.request) expect(screen.getByText(/frozen compiled system/)).toBeInTheDocument();
+   if (d.raw !== null) expect(screen.getByText(/original partial raw/)).toBeInTheDocument();
+-  if (kind === 'decode-failed') expect(screen.getByText(/invalid complete JSON/)).toBeInTheDocument();
++  if (kind === 'decode-failed') expect(within(screen.getByRole('region',{name:'本次实际输入'})).getByText('invalid complete JSON')).toBeInTheDocument();
+   expect(c.start).not.toHaveBeenCalled(); expect(c.preview).not.toHaveBeenCalled(); expect(c.processingPreview).not.toHaveBeenCalled();
+ });
+ it('W1: selected running input checkpoint refreshes when request/call/raw are committed and status fails', async () => {
+diff --git a/apps/learning-studio/tests/web/prompt-workbench-unified.test.tsx b/apps/learning-studio/tests/web/prompt-workbench-unified.test.tsx
+new file mode 100644
+index 00000000..96daa689
+--- /dev/null
++++ b/apps/learning-studio/tests/web/prompt-workbench-unified.test.tsx
+@@ -0,0 +1,67 @@
++// @vitest-environment jsdom
++import '@testing-library/jest-dom/vitest';
++import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
++import { MemoryRouter } from 'react-router-dom';
++import { afterEach, expect, it, vi } from 'vitest';
++import { PromptWorkbenchPage } from '../../src/web/pages/PromptWorkbenchPage.js';
++import { PROMPT_NODE_IDS, type PromptWorkspace, type PromptTrial } from '../../src/shared/prompt-contracts.js';
++import type { PromptClient } from '../../src/web/api/prompt-client.js';
++import { PromptFlowStepDetails } from '../../src/web/components/PromptFlowStepDetails.js';
++import { PromptReadableValue } from '../../src/web/components/PromptReadableValue.js';
++import { client as flowClient, run, detail } from './flow-test-fixtures.js';
++const bundle = {schemaVersion:1 as const, baseProfile:'accepted' as const, texts:{guide:'original',protect:'protected'}};
++const revision = {revisionId:'r1',bundleHash:'hash1',bundle};
++const workspace: PromptWorkspace = {nodes:PROMPT_NODE_IDS.map(id=>({id,title:id,purpose:'node purpose',condition:'fixed condition',inputSources:['preceding real input'],outputDescription:'structured output',retryDescription:'fixed retry',exampleContext:{seed:'labelled example'}})),edges:[],parts:[{key:'guide',title:'教学指导',editable:true,nodeIds:[...PROMPT_NODE_IDS],variables:[]},{key:'protect',title:'保护',editable:false,nodeIds:[...PROMPT_NODE_IDS],variables:[]}],defaults:revision,active:revision,draft:null,history:[],provider:{configured:true,model:'recording'}};
++const result: PromptTrial = {trialId:'t1',nodeId:'course-contract',bundleHash:'hash1',requestHash:'request1',model:'recording',contextSource:'example',status:'succeeded',startedAt:null,finishedAt:null,durationMilliseconds:1,rawResponse:'first actual result',responseHash:'response1',parsedOutput:{text:'first'},validation:{status:'shape-passed',issues:[]},error:null};
++function client(): PromptClient {return {workspace:vi.fn(async()=>structuredClone(workspace)),saveDraft:vi.fn(),activate:vi.fn(),restore:vi.fn(),preview:vi.fn(async input=>({nodeId:input.nodeId,bundleHash:'hash1',request:{system:'actual system',user:'actual user'},contextSource:'example' as const,warnings:[]})),startTrial:vi.fn(async()=>result),getTrial:vi.fn(async()=>result)};}
++function mount(c=client(), f=flowClient(), path='/author/prompts') {return {c,f,...render(<MemoryRouter initialEntries={[path]}><PromptWorkbenchPage client={c} flowClient={f}/></MemoryRouter>)};}
++afterEach(cleanup);
++it('one business canvas opens labelled unexecuted I/O and edits the same working bundle in its sidebar', async()=>{
++ const {c,f}=mount(); fireEvent.click(await screen.findByRole('button',{name:'课程设计'}));
++ expect(screen.queryByRole('region',{name:'AI 提示词无限画布'})).not.toBeInTheDocument();
++ expect(screen.getByText(/示例说明.*不是本次执行产物/)).toBeInTheDocument();
++ fireEvent.click(screen.getByRole('button',{name:'提示词'})); fireEvent.change(screen.getByLabelText('教学指导'),{target:{value:'new guidance'}});
++ fireEvent.click(screen.getByRole('button',{name:'教学编辑'})); fireEvent.click(screen.getByRole('button',{name:'提示词'})); expect(screen.getByLabelText('教学指导')).toHaveValue('new guidance');
++ expect(c.startTrial).not.toHaveBeenCalled(); expect(f.start).not.toHaveBeenCalled();
++});
++it('finalization does not borrow prompts or offer a trial; all auxiliary nodes use the same sidebar', async()=>{
++ const {c}=mount(); fireEvent.click(await screen.findByRole('button',{name:'活动定稿'})); fireEvent.click(screen.getByRole('button',{name:'提示词'})); expect(screen.getByText(/此阶段没有 AI 提示词/)).toBeInTheDocument(); expect(screen.queryByLabelText('教学指导')).not.toBeInTheDocument();
++ fireEvent.click(screen.getByRole('button',{name:'测试效果'})); expect(screen.queryByRole('button',{name:/真实试跑当前节点/})).not.toBeInTheDocument();
++ fireEvent.click(screen.getByText('辅助提示词节点')); fireEvent.click(screen.getByRole('button',{name:'answer-judge'})); expect(screen.getByLabelText('教学指导')).toBeInTheDocument();
++ expect(screen.getAllByRole('complementary')).toHaveLength(1); fireEvent.click(screen.getByRole('button',{name:'关闭流程步骤详情'})); expect(screen.getByRole('button',{name:'answer-judge'})).toHaveFocus(); expect(c.startTrial).not.toHaveBeenCalled();
++});
++it('per-node comparison freezes the prior terminal result only when starting the next explicit test',async()=>{
++ const c=client(); c.startTrial=vi.fn().mockResolvedValueOnce(result).mockResolvedValueOnce({...result,trialId:'t2',rawResponse:'second actual result',bundleHash:'changed'}); c.getTrial=vi.fn(async id=>({...result,trialId:id,rawResponse:id==='t1'?'first actual result':'second actual result',bundleHash:id==='t1'?'hash1':'changed'})); mount(c);
++ fireEvent.click(await screen.findByRole('button',{name:'课程设计'})); fireEvent.click(screen.getByRole('button',{name:'测试效果'})); fireEvent.click(screen.getByRole('button',{name:/真实试跑当前节点/})); await screen.findByText('first actual result'); expect(screen.getByText(/暂无上次试跑/)).toBeInTheDocument();
++ fireEvent.click(screen.getByRole('button',{name:/真实试跑当前节点/})); await screen.findByText('second actual result'); expect(within(screen.getByRole('region',{name:'上次试跑'})).getByText('first actual result')).toBeInTheDocument(); expect(screen.getByText(/输入可能不同/)).toBeInTheDocument();
++ fireEvent.click(screen.getByRole('button',{name:'教学编辑'})); fireEvent.click(screen.getByRole('button',{name:'测试效果'})); expect(screen.queryByText('first actual result')).not.toBeInTheDocument(); expect(screen.queryByText('second actual result')).not.toBeInTheDocument(); expect(c.startTrial).toHaveBeenCalledTimes(2);
++});
++it('both restored identities read GET regardless of legacy mode and late trial polls cannot steal failed internal selection',async()=>{
++ const c=client(), f=flowClient(), failed=run('owned','failed'); failed.steps[15]!.status='failed'; failed.steps[15]!.artifactAvailable=false; failed.error={code:'BAD',message:'decode failed',stepId:failed.steps[15]!.stepId}; f.get=vi.fn(async()=>failed); f.step=vi.fn(async()=>({...detail('owned',15),input:{raw:'actual broken raw'},output:null,outputHash:null})); let resolve!:(value:PromptTrial)=>void; c.getTrial=vi.fn(()=>new Promise<PromptTrial>(r=>resolve=r)); mount(c,f,'/author/prompts?mode=flow&flowId=owned&trialId=t1');
++ fireEvent.click(await screen.findByRole('button',{name:'活动起草'})); await within(await screen.findByRole('region',{name:'本次实际输入'})).findByText('actual broken raw'); await act(async()=>resolve(result)); expect(within(screen.getByRole('region',{name:'本次实际输入'})).getByText('actual broken raw')).toBeInTheDocument(); expect(f.get).toHaveBeenCalled(); expect(c.getTrial).toHaveBeenCalledWith('t1'); expect(f.start).not.toHaveBeenCalled(); expect(c.startTrial).not.toHaveBeenCalled();
++});
++it('a preview resolving after source edits is discarded without replacing the new custom input',async()=>{
++ const c=client(); let resolve!:(value:Awaited<ReturnType<PromptClient['preview']>>)=>void; c.preview=vi.fn(()=>new Promise<Awaited<ReturnType<PromptClient['preview']>>>(r=>resolve=r)); mount(c);
++ fireEvent.click(await screen.findByRole('button',{name:'课程设计'})); fireEvent.click(screen.getByRole('button',{name:'测试效果'})); fireEvent.click(screen.getByRole('button',{name:'预览实际请求'})); fireEvent.click(screen.getByLabelText('使用自定义 JSON 上下文')); fireEvent.change(screen.getByLabelText('自定义上下文'),{target:{value:'{"new":"input"}'}});
++ await act(async()=>resolve({nodeId:'course-contract',bundleHash:'old',request:{system:'stale source system',user:'stale source user'},contextSource:'example',warnings:[]})); expect(screen.queryByText('stale source system')).not.toBeInTheDocument(); expect(screen.getByLabelText('自定义上下文')).toHaveValue('{"new":"input"}'); expect(c.startTrial).not.toHaveBeenCalled();
++});
++it('persisted partial input is readable before output while raw hashes and request stay in advanced details',async()=>{
++ const f=flowClient(), d=detail('partial',0); d.record.status='running'; d.record.artifactAvailable=false; d.output=null; d.outputHash=null; d.input={goal:'Actual partial teaching goal'}; d.request={system:'frozen system',user:'frozen user'}; f.step=vi.fn(async()=>d);
++ render(<PromptFlowStepDetails client={f} flowId='partial' step={d.record}/>); const input=await screen.findByRole('region',{name:'本次实际输入'}); expect(within(input).getByText('Actual partial teaching goal')).toBeVisible(); expect(screen.getByText(/尚无已完成输出/)).toBeInTheDocument(); expect(screen.getByText('高级执行详情')).toBeInTheDocument(); expect(screen.queryByText(/示例说明/)).not.toBeInTheDocument();
++});
++it('a successful AI raw-string output gets a derived reading preview without replacing the original raw',async()=>{
++ const f=flowClient(), d=detail('success',0); const raw='{"competencyGoal":"Actual readable goal","references":[]}'; d.output=raw; d.raw=raw; f.step=vi.fn(async()=>d); render(<PromptFlowStepDetails client={f} flowId='success' step={d.record}/>);
++ const output=await screen.findByRole('region',{name:'本次实际输出'}); expect(within(output).getByText('Actual readable goal')).toBeVisible(); expect(within(output).getByText(/派生预览/)).toBeVisible(); fireEvent.click(screen.getByText('高级执行详情')); fireEvent.click(screen.getByText('AI 原始响应（原文）')); expect(screen.getByText(raw)).toBeVisible();
++});
++it('a late flow POST cannot close a different business node selected during submission',async()=>{
++ const f=flowClient(); let resolve!:(value:ReturnType<typeof run>)=>void; f.start=vi.fn(()=>new Promise<ReturnType<typeof run>>(r=>resolve=r)); mount(client(),f); fireEvent.click(await screen.findByRole('button',{name:'运行流程试跑'})); fireEvent.click(screen.getByRole('button',{name:'教学编辑'})); fireEvent.click(screen.getByRole('button',{name:'提示词'})); await act(async()=>resolve(run('late-flow'))); expect(screen.getByRole('button',{name:'教学编辑'})).toHaveAttribute('aria-pressed','true'); expect(screen.getByLabelText('教学指导')).toBeInTheDocument(); expect(f.start).toHaveBeenCalledTimes(1);
++});
++it('an auxiliary restored trial returns close focus to a visible advanced opener',async()=>{
++ const c=client(); c.getTrial=vi.fn(async()=>({...result,nodeId:'answer-judge' as const})); mount(c,flowClient(),'/author/prompts?trialId=t1'); await screen.findByText(result.rawResponse!); expect(screen.getByRole('button',{name:'answer-judge'}).closest('details')).toHaveAttribute('open'); fireEvent.click(screen.getByRole('button',{name:'关闭流程步骤详情'})); expect(screen.getByRole('button',{name:'answer-judge'})).toHaveFocus(); expect(c.startTrial).not.toHaveBeenCalled();
++});
++it('independent trial marks only its business card without changing real flow status or edges',async()=>{
++ const c=client(); let resolve!:(value:PromptTrial)=>void; c.startTrial=vi.fn(()=>new Promise<PromptTrial>(r=>resolve=r)); mount(c,flowClient(),'/author/prompts?flowId=owned'); const card=await screen.findByRole('button',{name:'课程设计'}); fireEvent.click(card); fireEvent.click(screen.getByRole('button',{name:'测试效果'})); fireEvent.click(screen.getByRole('button',{name:/真实试跑当前节点/})); expect(card).toHaveAttribute('data-independent-trial-phase','submitting'); expect(within(card).getByText(/独立试跑.*正在提交/)).toBeVisible(); expect(card).toHaveAttribute('data-step-status','succeeded'); expect(screen.getByRole('button',{name:'教学编辑'})).not.toHaveAttribute('data-independent-trial-phase'); await act(async()=>resolve(result));
++});
++it('readable structured activity preview includes nested teaching content without replacing full JSON',()=>{
++ render(<PromptReadableValue value={{activity:{title:'Readable activity title',goal:'Actual teaching objective',pages:[{body:'kept in complete JSON'}]}}}/>); expect(screen.getByText(/Readable activity title/)).toBeInTheDocument(); expect(screen.getByText(/Actual teaching objective/)).toBeInTheDocument();
++});

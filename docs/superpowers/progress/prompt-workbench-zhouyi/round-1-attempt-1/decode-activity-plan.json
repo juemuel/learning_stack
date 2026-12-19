@@ -1,0 +1,76 @@
+{
+  "flowId": "flow-507a2553-4b2e-4c41-9c73-7bec06ccd5ef",
+  "stepId": "flow-507a2553-4b2e-4c41-9c73-7bec06ccd5ef-step-010",
+  "record": {
+    "stepId": "flow-507a2553-4b2e-4c41-9c73-7bec06ccd5ef-step-010",
+    "templateStepId": "decode:activity-plan",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:activity-plan",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T01:06:28.924Z",
+    "finishedAt": "2026-10-11T01:06:28.926Z",
+    "durationMilliseconds": 2,
+    "callStarted": null,
+    "inputHash": "b2f5d7bb156272ac510447292ab5ef6f654f1deb7168f782be9d2c4d040bccc4",
+    "outputHash": "a647e68c6d1f3ac9ee4601c91d1cd539a837a96ccb8e1a8a1844d9868198d3b5",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\n  \"slots\": [\n    {\n      \"slotId\": \"slot0\",\n      \"order\": 0,\n      \"title\": \"周易的基本构成\",\n      \"goal\": \"能描述周易的基本构成\",\n      \"dependsOn\": [],\n      \"requiredCoverage\": [\n        \"建立对周易的整体印象，了解其结构与历史背景\",\n        \"能描述周易的基本构成\"\n      ],\n      \"requiredSections\": [\n        \"背景介绍\",\n        \"基本概念\"\n      ]\n    },\n    {\n      \"slotId\": \"slot1\",\n      \"order\": 1,\n      \"title\": \"学习周易的意义\",\n      \"goal\": \"能描述周易的基本构成，能说明学习周易的意义。\",\n      \"dependsOn\": [\n        \"slot0\"\n      ],\n      \"requiredCoverage\": [\n        \"能说明学习周易的意义\",\n        \"能描述周易的基本构成，能说明学习周易的意义。\"\n      ],\n      \"requiredSections\": [\n        \"基本概念\"\n      ]\n    }\n  ],\n  \"requiredCoverage\": [\n    \"建立对周易的整体印象，了解其结构与历史背景\",\n    \"能描述周易的基本构成\",\n    \"能说明学习周易的意义\",\n    \"能描述周易的基本构成，能说明学习周易的意义。\"\n  ]\n}"
+  },
+  "output": {
+    "slots": [
+      {
+        "slotId": "slot0",
+        "order": 0,
+        "title": "周易的基本构成",
+        "goal": "能描述周易的基本构成",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "建立对周易的整体印象，了解其结构与历史背景",
+          "能描述周易的基本构成"
+        ],
+        "requiredSections": [
+          "背景介绍",
+          "基本概念"
+        ]
+      },
+      {
+        "slotId": "slot1",
+        "order": 1,
+        "title": "学习周易的意义",
+        "goal": "能描述周易的基本构成，能说明学习周易的意义。",
+        "dependsOn": [
+          "slot0"
+        ],
+        "requiredCoverage": [
+          "能说明学习周易的意义",
+          "能描述周易的基本构成，能说明学习周易的意义。"
+        ],
+        "requiredSections": [
+          "基本概念"
+        ]
+      }
+    ],
+    "requiredCoverage": [
+      "建立对周易的整体印象，了解其结构与历史背景",
+      "能描述周易的基本构成",
+      "能说明学习周易的意义",
+      "能描述周易的基本构成，能说明学习周易的意义。"
+    ]
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "b2f5d7bb156272ac510447292ab5ef6f654f1deb7168f782be9d2c4d040bccc4",
+  "outputHash": "a647e68c6d1f3ac9ee4601c91d1cd539a837a96ccb8e1a8a1844d9868198d3b5",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

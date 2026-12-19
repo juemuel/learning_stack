@@ -1,0 +1,152 @@
+diff --git a/apps/learning-studio/src/web/components/PromptConfigPreviewDialog.tsx b/apps/learning-studio/src/web/components/PromptConfigPreviewDialog.tsx
+index 12768172..ab1852ed 100644
+--- a/apps/learning-studio/src/web/components/PromptConfigPreviewDialog.tsx
++++ b/apps/learning-studio/src/web/components/PromptConfigPreviewDialog.tsx
+@@ -1,24 +1,29 @@
+ import type { PromptBundle, PromptRevision } from '../../shared/prompt-contracts.js';
+ import { useId, useRef, useState } from 'react';
++import { PromptConfigJsonTree } from './PromptConfigJsonTree.js';
+ type Source = 'working' | 'active' | 'draft';
+ export function PromptConfigPreviewDialog({ working, active, draft, dirty }: { working: PromptBundle; active: PromptRevision; draft: PromptRevision | null; dirty: boolean }) {
+   const dialog = useRef<HTMLDialogElement>(null), opener = useRef<HTMLButtonElement>(null), closeButton = useRef<HTMLButtonElement>(null);
+   const titleId = useId();
+   const [source, setSource] = useState<Source>('working');
++  const [view, setView] = useState<'tree' | 'raw'>('tree');
++  const [session, setSession] = useState(0);
+   const savedWorking = !dirty ? [draft, active].find(item => item && JSON.stringify(item.bundle) === JSON.stringify(working)) : null;
+   const revision = source === 'active' ? active : source === 'draft' ? draft : savedWorking;
+   const bundle = source === 'working' ? working : revision?.bundle;
+   const close = () => dialog.current?.close();
+   return <>
+-    <button type="button" className="button secondary" ref={opener} onClick={() => { if (!dialog.current || dialog.current.open) return; setSource('working'); dialog.current.showModal(); closeButton.current?.focus(); }}>预览配置文件</button>
++    <button type="button" className="button secondary" ref={opener} onClick={() => { if (!dialog.current || dialog.current.open) return; setSource('working'); setView('tree'); setSession(previous => previous + 1); dialog.current.showModal(); closeButton.current?.focus(); }}>预览配置文件</button>
+     <dialog ref={dialog} className="prompt-config-dialog" aria-labelledby={titleId} aria-modal="true" onCancel={event => { event.preventDefault(); event.stopPropagation(); close(); }} onClose={() => { if (opener.current?.isConnected) opener.current.focus(); }} onKeyDown={event => { if (event.key === 'Escape') event.stopPropagation(); }}>
+       <header className="prompt-config-dialog-header"><h2 id={titleId}>配置文件预览</h2><button type="button" className="button secondary" ref={closeButton} onClick={close}>关闭配置预览</button></header>
+       <div className="prompt-config-dialog-info">
+-        <label>预览内容<select value={source} onChange={event => setSource(event.target.value as Source)}><option value="working">当前编辑</option><option value="active">当前生效</option><option value="draft" disabled={!draft}>已保存草稿{draft ? '' : '（暂无）'}</option></select></label>
+-        <p>这是配置数据的只读 JSON 表示，预览不会保存或启用配置。</p>
+-        {source === 'working' && dirty ? <p>未保存编辑 · 尚无此编辑版本的 ID / hash。</p> : revision ? <dl className="prompt-config-dialog-metadata"><dt>版本 ID</dt><dd><code>{revision.revisionId}</code></dd><dt>配置 hash</dt><dd><code>{revision.bundleHash}</code></dd></dl> : <p>{source === 'draft' ? '暂无已保存草稿。' : '尚无与当前编辑完全一致的保存记录。'}</p>}
++        <div className="prompt-config-dialog-controls"><label className="prompt-config-source">预览内容<select value={source} onChange={event => { setSource(event.target.value as Source); setView('tree'); setSession(previous => previous + 1); }}><option value="working">当前编辑</option><option value="active">当前生效</option><option value="draft" disabled={!draft}>已保存草稿{draft ? '' : '（暂无）'}</option></select></label>
++          <div className="prompt-config-view-switch" role="group" aria-label="配置预览方式"><button type="button" className="button secondary" aria-pressed={view === 'tree'} onClick={() => setView('tree')}>树形视图</button><button type="button" className="button secondary" aria-pressed={view === 'raw'} onClick={() => setView('raw')}>原始 JSON</button></div>
++        </div>
++        <p className="prompt-config-preview-state">{source === 'working' && dirty ? '未保存编辑' : source === 'active' ? '当前生效' : source === 'draft' ? '已保存草稿' : '当前编辑'} · 只读预览，不保存或启用</p>
++        <details key={`${source}:${session}`} className="prompt-config-version"><summary>版本信息</summary>{revision ? <dl className="prompt-config-dialog-metadata"><dt>版本 ID</dt><dd><code>{revision.revisionId}</code></dd><dt>配置 hash</dt><dd><code>{revision.bundleHash}</code></dd></dl> : <p>{source === 'working' && dirty ? '此编辑版本尚未保存，没有版本 ID / hash。' : source === 'draft' ? '暂无已保存草稿。' : '尚无与当前编辑完全一致的保存记录。'}</p>}</details>
+       </div>
+-      {bundle && <pre className="prompt-config-json" aria-label="配置 JSON" tabIndex={0}>{JSON.stringify(bundle, null, 2)}</pre>}
++      {bundle && <div className="prompt-config-reading"><div hidden={view !== 'tree'}><PromptConfigJsonTree key={`${source}:${session}`} value={bundle}/></div><pre className="prompt-config-json" hidden={view !== 'raw'} aria-label="配置 JSON" tabIndex={0}>{JSON.stringify(bundle, null, 2)}</pre></div>}
+     </dialog>
+   </>;
+ }
+diff --git a/apps/learning-studio/src/web/styles.css b/apps/learning-studio/src/web/styles.css
+index a89772da..85e36614 100644
+--- a/apps/learning-studio/src/web/styles.css
++++ b/apps/learning-studio/src/web/styles.css
+@@ -1123,19 +1123,44 @@ h2 {
+ .prompt-config-more-content { position: absolute; right: 0; top: 100%; z-index: 5; width: min(360px, calc(100vw - 44px)); max-height: 40dvh; overflow: auto; padding: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 20px #24344b25; }
+ .prompt-config-more-content label { display: block; margin: 8px 0; }
+ .prompt-config-more-content select { display: block; width: 100%; margin-top: 4px; }
+-.prompt-config-dialog { width: min(860px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--line); border-radius: 10px; color: var(--text); background: var(--panel); }
++.prompt-config-dialog { width: min(860px, calc(100vw - 24px)); height: min(760px, calc(100dvh - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--line); border-radius: 10px; color: var(--text); background: var(--panel); }
+ .prompt-config-dialog[open] { display: flex; flex-direction: column; }
+ .prompt-config-dialog::backdrop { background: #18223480; }
+ .prompt-config-dialog-header { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+ .prompt-config-dialog-header h2 { font-size: 18px; margin: 0; }
+ .prompt-config-dialog-header .button { flex: 0 0 auto; }
+ .prompt-config-dialog-info { flex: 0 0 auto; padding: 8px 16px; font-size: 12px; }
+-.prompt-config-dialog-info label { display: flex; align-items: center; gap: 8px; }
+-.prompt-config-dialog-info select { padding: 5px 8px; }
++.prompt-config-dialog-info .prompt-config-source { display: inline-flex; flex-direction: row; width: auto; max-width: 100%; align-items: center; justify-content: flex-start; gap: 8px; margin: 0; text-align: left; }
++.prompt-config-dialog-info select { display: inline-block; width: auto; max-width: 100%; margin: 0; padding: 5px 8px; }
+ .prompt-config-dialog-info p { margin: 6px 0; }
+ .prompt-config-dialog-metadata { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 8px; margin: 6px 0; }
+ .prompt-config-dialog-metadata dd { margin: 0; overflow-wrap: anywhere; }
+-.prompt-config-dialog .prompt-config-json { flex: 1 1 auto; min-height: 0; max-height: 55dvh; overflow: auto; margin: 0; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: anywhere; background: #f4f6f9; font-size: 12px; border-top: 1px solid var(--line); }
++.prompt-config-dialog-controls { display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 8px 18px; }
++.prompt-config-view-switch { display: flex; gap: 4px; }
++.prompt-config-view-switch [aria-pressed="true"] { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
++.prompt-config-preview-state { color: var(--muted); }
++.prompt-config-version { font-size: 11px; }
++.prompt-config-version > summary { cursor: pointer; color: var(--muted); }
++.prompt-config-version[open] { max-height: 100px; overflow: auto; }
++.prompt-config-reading { flex: 1 1 auto; min-height: 0; overflow: auto; border-top: 1px solid var(--line); background: #f4f6f9; overscroll-behavior: contain; }
++.prompt-config-dialog .prompt-config-json { min-height: 0; max-height: none; margin: 0; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: anywhere; background: transparent; font-size: 12px; }
++.prompt-config-reading [hidden] { display: none; }
++.prompt-json-tree-toolbar { position: sticky; top: 0; z-index: 1; display: flex; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--line); background: #f4f6f9; }
++.prompt-json-tree-toolbar .button, .prompt-config-view-switch .button { font-size: 12px; min-height: 28px; padding: 3px 8px; }
++.prompt-json-root, .prompt-json-children { list-style: none; margin: 0; padding: 8px 12px; font-family: monospace; font-size: 12px; }
++.prompt-json-children { padding: 0 0 0 16px; margin-left: 7px; border-left: 1px solid var(--line); }
++.prompt-json-toggle { display: flex; align-items: flex-start; gap: 6px; width: 100%; min-height: 28px; padding: 4px 6px; border: 0; border-radius: 4px; background: transparent; text-align: left; font: inherit; color: var(--text); cursor: pointer; }
++.prompt-json-toggle:hover { background: #e8edf5; }
++.prompt-json-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
++.prompt-json-key { min-width: 0; overflow-wrap: anywhere; }
++.prompt-json-type { color: var(--muted); margin-left: auto; flex: 0 0 auto; }
++.prompt-json-string-summary { display: block; color: var(--muted); padding: 0 6px 5px 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
++.prompt-json-leaf { display: flex; align-items: flex-start; gap: 6px; padding: 4px 6px; min-height: 28px; }
++.prompt-json-value { min-width: 0; overflow-wrap: anywhere; }
++.prompt-json-string { margin: 4px 6px 8px 22px; padding: 10px; border: 1px solid var(--line); border-radius: 5px; background: white; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
++.prompt-json-value.prompt-json-string { margin: 0; padding: 0; border: 0; background: transparent; }
++.prompt-json-number, .prompt-json-boolean { color: #294f96; }
++.prompt-json-null { color: var(--muted); }
+ @media (max-width: 700px) { .prompt-config-more-content { position: fixed; top: auto; right: 12px; margin-top: 6px; } .prompt-config-dialog-header { padding: 10px; gap: 8px; } .prompt-config-dialog-header h2 { font-size: 16px; } .prompt-config-dialog-info { padding: 8px 10px; } }
+ .flow-controls > .flow-control-fields { display: grid; grid-template-columns: repeat(3, minmax(120px, 1fr)) minmax(280px, auto); align-items: end; gap: 8px; margin-top: 0; }
+ .flow-controls > .flow-control-fields > label { margin: 0; }
+diff --git a/apps/learning-studio/tests/web/PromptConfigPreviewDialog.test.tsx b/apps/learning-studio/tests/web/PromptConfigPreviewDialog.test.tsx
+index 94098313..f154ccb7 100644
+--- a/apps/learning-studio/tests/web/PromptConfigPreviewDialog.test.tsx
++++ b/apps/learning-studio/tests/web/PromptConfigPreviewDialog.test.tsx
+@@ -9,16 +9,25 @@ const draft = { revisionId: 'draft-2', bundleHash: 'draft-hash', bundle: { schem
+ const working = { ...draft.bundle, texts: { guidance: 'unsaved working text\n长 JSON 原文' } };
+ let restore: () => void;
+ beforeEach(() => { restore = installDialogTestShim(); }); afterEach(() => { cleanup(); restore(); });
++it('configuration tree is the default view and resets expansion on source changes and reopening', () => {
++  render(<PromptConfigPreviewDialog working={working} active={active} draft={draft} dirty/>); const trigger = screen.getByRole('button', { name: '预览配置文件' }); fireEvent.click(trigger);
++  expect(screen.getByRole('region', { name: '配置树形视图' })).toBeInTheDocument(); expect(screen.getByRole('button', { name: /texts.*对象/ })).toHaveAttribute('aria-expanded', 'true');
++  fireEvent.click(screen.getByRole('button', { name: '折叠全部' })); expect(screen.getByRole('button', { name: /配置.*对象/ })).toHaveAttribute('aria-expanded', 'false');
++  fireEvent.change(screen.getByLabelText('预览内容'), { target: { value: 'active' } }); expect(screen.getByRole('button', { name: /texts.*对象/ })).toHaveAttribute('aria-expanded', 'true');
++  fireEvent.click(screen.getByRole('button', { name: '原始 JSON' })); expect(screen.getByLabelText('配置 JSON').textContent).toBe(JSON.stringify(active.bundle, null, 2));
++  fireEvent.click(screen.getByRole('button', { name: '关闭配置预览' })); fireEvent.click(trigger); expect(screen.getByRole('button', { name: '树形视图' })).toHaveAttribute('aria-pressed', 'true'); expect(screen.getByRole('button', { name: /texts.*对象/ })).toHaveAttribute('aria-expanded', 'true');
++  expect(screen.getByText('版本信息').closest('details')).not.toHaveAttribute('open');
++});
+ it('configuration preview renders exact dirty JSON and independent revision metadata for each source', () => {
+   render(<PromptConfigPreviewDialog working={working} active={active} draft={draft} dirty/>); fireEvent.click(screen.getByRole('button', { name: '预览配置文件' })); const modal = within(screen.getByRole('dialog', { name: '配置文件预览' }));
+-  expect(modal.getByLabelText('配置 JSON').textContent).toBe(JSON.stringify(working, null, 2)); expect(modal.getByText(/未保存编辑/)).toBeInTheDocument(); expect(modal.queryByText('draft-hash')).toBeNull();
+-  fireEvent.change(modal.getByLabelText('预览内容'), { target: { value: 'active' } }); expect(JSON.parse(modal.getByLabelText('配置 JSON').textContent!)).toEqual(active.bundle); expect(modal.getByText('active-hash')).toBeInTheDocument();
+-  fireEvent.change(modal.getByLabelText('预览内容'), { target: { value: 'draft' } }); expect(JSON.parse(modal.getByLabelText('配置 JSON').textContent!)).toEqual(draft.bundle); expect(modal.getByText('draft-2')).toBeInTheDocument();
++  fireEvent.click(modal.getByRole('button', { name: '原始 JSON' })); expect(modal.getByLabelText('配置 JSON').textContent).toBe(JSON.stringify(working, null, 2)); expect(modal.getByText(/未保存编辑/)).toBeInTheDocument(); expect(modal.queryByText('draft-hash')).toBeNull();
++  fireEvent.change(modal.getByLabelText('预览内容'), { target: { value: 'active' } }); fireEvent.click(modal.getByRole('button', { name: '原始 JSON' })); fireEvent.click(modal.getByText('版本信息')); expect(JSON.parse(modal.getByLabelText('配置 JSON').textContent!)).toEqual(active.bundle); expect(modal.getByText('active-hash')).toBeInTheDocument();
++  fireEvent.change(modal.getByLabelText('预览内容'), { target: { value: 'draft' } }); fireEvent.click(modal.getByRole('button', { name: '原始 JSON' })); fireEvent.click(modal.getByText('版本信息')); expect(JSON.parse(modal.getByLabelText('配置 JSON').textContent!)).toEqual(draft.bundle); expect(modal.getByText('draft-2')).toBeInTheDocument();
+ });
+ it('configuration preview disables an absent draft and resets to working on reopen', () => {
+   render(<PromptConfigPreviewDialog working={working} active={active} draft={null} dirty/>); const trigger = screen.getByRole('button', { name: '预览配置文件' }); fireEvent.click(trigger);
+   expect(screen.getByRole('option', { name: /已保存草稿/ })).toBeDisabled(); fireEvent.change(screen.getByLabelText('预览内容'), { target: { value: 'active' } }); fireEvent.click(screen.getByRole('button', { name: '关闭配置预览' })); expect(trigger).toHaveFocus();
+-  fireEvent.click(trigger); expect(screen.getByLabelText('预览内容')).toHaveValue('working'); expect(JSON.parse(screen.getByLabelText('配置 JSON').textContent!)).toEqual(working);
++  fireEvent.click(trigger); expect(screen.getByLabelText('预览内容')).toHaveValue('working'); fireEvent.click(screen.getByRole('button', { name: '原始 JSON' })); expect(JSON.parse(screen.getByLabelText('配置 JSON').textContent!)).toEqual(working);
+ });
+ it('configuration native cancel closes and restores opener focus without bubbling Escape', () => {
+   let parentKeys = 0; render(<div onKeyDown={() => { parentKeys++; }}><PromptConfigPreviewDialog working={working} active={active} draft={draft} dirty/></div>); const trigger = screen.getByRole('button', { name: '预览配置文件' }); fireEvent.click(trigger); const dialog = screen.getByRole('dialog', { name: '配置文件预览' });
+diff --git a/apps/learning-studio/tests/web/PromptWorkbenchPage.test.tsx b/apps/learning-studio/tests/web/PromptWorkbenchPage.test.tsx
+index e2ca39dc..485ea6f6 100644
+--- a/apps/learning-studio/tests/web/PromptWorkbenchPage.test.tsx
++++ b/apps/learning-studio/tests/web/PromptWorkbenchPage.test.tsx
+@@ -22,9 +22,9 @@ it('configuration JSON preview separates dirty working, active and saved draft w
+   const c = client(); c.workspace = vi.fn(async () => ({ ...workspace, draft: { ...revision, revisionId: 'preview-draft', bundleHash: 'saved-draft-hash', bundle: { ...bundle, texts: { ...bundle.texts, style: 'saved draft content' } } } })); mount(c);
+   fireEvent.click(await screen.findByRole('button', { name: 'course-contract' })); fireEvent.change(screen.getByLabelText('教学指导'), { target: { value: 'unsaved working content' } });
+   const trigger = screen.getByRole('button', { name: '预览配置文件' }); fireEvent.click(trigger); const dialog = screen.getByRole('dialog', { name: '配置文件预览' }), modal = within(dialog);
+-  expect(JSON.parse(modal.getByLabelText('配置 JSON').textContent!).texts.style).toBe('unsaved working content'); expect(modal.getByText(/未保存编辑/)).toBeInTheDocument(); expect(modal.queryByText('saved-draft-hash')).not.toBeInTheDocument();
+-  fireEvent.change(modal.getByLabelText('预览内容'), { target: { value: 'active' } }); expect(JSON.parse(modal.getByLabelText('配置 JSON').textContent!).texts.style).toBe('原指导'); expect(modal.getByText('r1')).toBeInTheDocument();
+-  fireEvent.change(modal.getByLabelText('预览内容'), { target: { value: 'draft' } }); expect(JSON.parse(modal.getByLabelText('配置 JSON').textContent!).texts.style).toBe('saved draft content'); expect(modal.getByText('saved-draft-hash')).toBeInTheDocument();
++  fireEvent.click(modal.getByRole('button', { name: '原始 JSON' })); expect(JSON.parse(modal.getByLabelText('配置 JSON').textContent!).texts.style).toBe('unsaved working content'); expect(modal.getByText(/未保存编辑/)).toBeInTheDocument(); expect(modal.queryByText('saved-draft-hash')).not.toBeInTheDocument();
++  fireEvent.change(modal.getByLabelText('预览内容'), { target: { value: 'active' } }); fireEvent.click(modal.getByRole('button', { name: '原始 JSON' })); fireEvent.click(modal.getByText('版本信息')); expect(JSON.parse(modal.getByLabelText('配置 JSON').textContent!).texts.style).toBe('原指导'); expect(modal.getByText('r1')).toBeInTheDocument();
++  fireEvent.change(modal.getByLabelText('预览内容'), { target: { value: 'draft' } }); fireEvent.click(modal.getByRole('button', { name: '原始 JSON' })); fireEvent.click(modal.getByText('版本信息')); expect(JSON.parse(modal.getByLabelText('配置 JSON').textContent!).texts.style).toBe('saved draft content'); expect(modal.getByText('saved-draft-hash')).toBeInTheDocument();
+   fireEvent.click(modal.getByRole('button', { name: '关闭配置预览' })); expect(trigger).toHaveFocus(); expect(screen.getByLabelText('教学指导')).toHaveValue('unsaved working content'); expect(c.saveDraft).not.toHaveBeenCalled(); expect(c.activate).not.toHaveBeenCalled(); expect(c.restore).not.toHaveBeenCalled(); expect(c.preview).not.toHaveBeenCalled(); expect(c.startTrial).not.toHaveBeenCalled();
+ });
+ it('fixed nodes and protection are visible; shared edits survive selection and remain inactive',async()=>{const c=client();await open(c);await screen.findByRole('button',{name:'course-contract'});expect(PROMPT_NODE_IDS.every(id=>screen.getByRole('button',{name:id}))).toBe(true);expect(screen.getByText('固定 schema')).toBeInTheDocument();const user=userEvent.setup();await user.clear(screen.getByLabelText('教学指导'));await user.type(screen.getByLabelText('教学指导'),'改进');await user.click(screen.getByRole('button',{name:'activity-editor'}));expect(screen.getByLabelText('教学指导')).toHaveValue('改进');expect(screen.getByRole('button',{name:'启用已保存草稿'})).toBeDisabled();expect(c.startTrial).not.toHaveBeenCalled();expect(c.preview).not.toHaveBeenCalled();});
+@@ -227,7 +227,7 @@ it('configuration status and JSON preview remain available in both modes without
+   expect(within(status).getByText(/已保存草稿：暂无/)).toBeInTheDocument(); expect(screen.queryByText(/编辑内容基线：|默认内容 hash：/)).not.toBeInTheDocument();
+   expect(screen.getByText(/下一次运行冻结当前编辑提示词与处理配置/)).toBeInTheDocument();
+   expect(screen.getByRole('button', { name: '运行流程试跑' }).closest('details')).toBeNull();
+-  const trigger = screen.getByRole('button', { name: '预览配置文件' }); fireEvent.click(trigger); const dialog = screen.getByRole('dialog', { name: '配置文件预览' }); expect(JSON.parse(within(dialog).getByLabelText('配置 JSON').textContent!).texts.style).toBe('new working prompt');
++  const trigger = screen.getByRole('button', { name: '预览配置文件' }); fireEvent.click(trigger); const dialog = screen.getByRole('dialog', { name: '配置文件预览' }); fireEvent.click(within(dialog).getByRole('button', { name: '原始 JSON' })); expect(JSON.parse(within(dialog).getByLabelText('配置 JSON').textContent!).texts.style).toBe('new working prompt');
+   fireEvent(dialog, new Event('cancel', { cancelable: true })); expect(trigger).toHaveFocus(); fireEvent.click(screen.getByRole('button', { name: '提示词编辑' })); expect(screen.getByLabelText('教学指导')).toHaveValue('new working prompt'); expect(screen.getByRole('button', { name: '预览配置文件' })).toBeInTheDocument(); expect(flowClient.start).not.toHaveBeenCalled(); expect(c.startTrial).not.toHaveBeenCalled();
+ });
+ import { run as flowRunFixture } from './flow-test-fixtures.js';

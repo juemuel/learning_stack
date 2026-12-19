@@ -1,0 +1,25 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/prompts/prompt-flow-faults.test.ts (11 tests | 1 failed) 2728ms
+   × absent seed history records explicit empty sources instead of claiming supplied history 444ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/prompts/prompt-flow-faults.test.ts > absent seed history records explicit empty sources instead of claiming supplied history
+AssertionError: expected 'flow.seedHistory' to be 'empty-summaries' // Object.is equality
+
+Expected: "empty-summaries"
+Received: "flow.seedHistory"
+
+ ❯ tests/prompts/prompt-flow-faults.test.ts:36:49
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  22:01:06
+   Duration  3.20s (transform 214ms, setup 0ms, import 339ms, tests 2.73s, environment 0ms)
+

@@ -1,0 +1,87 @@
+$ vitest run
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/syllabus/additional-legacy-adaptive-import.test.ts (20 tests | 9 failed) 3195ms
+   × preserves CFA bytes, appends standard events, imports exact twelve routes and only historical completion 188ms
+   × replays read-only while preserving later progress and sessions 189ms
+   × rejects changed source on verified replay 230ms
+   × rejects changed summary on verified replay 262ms
+   × rejects changed contract on verified replay 284ms
+   × rejects changed scope on verified replay 219ms
+   × rejects changed pointer on verified replay 195ms
+   × rejects changed course on verified replay 239ms
+   × rejects changed event on verified replay 228ms
+ ❯ tests/acceptance/adaptive-activity-learning.test.ts (3 tests | 1 failed) 11190ms
+   × adaptive activation completes every planned slot, archives actual questions, reviews and bootstraps next version 5199ms
+ ❯ tests/acceptance/adaptive-activity-recovery.test.ts (9 tests | 1 failed) 13519ms
+   × actual buildServer restart replays archive-before-session and preserves original completion time and review identities 5314ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/acceptance/adaptive-activity-learning.test.ts > adaptive activation completes every planned slot, archives actual questions, reviews and bootstraps next version
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/acceptance/adaptive-activity-learning.test.ts:14:1
+     12|   })));
+     13| }
+     14| it("adaptive activation completes every planned slot, archives actual …
+       | ^
+     15|   const before = await legacyHashes();
+     16|   const h = await httpHarness(undefined, { observeGeneration: true });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  tests/acceptance/adaptive-activity-recovery.test.ts > actual buildServer restart replays archive-before-session and preserves original completion time and review identities
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/acceptance/adaptive-activity-recovery.test.ts:33:1
+     31|   expect(h.provider!.inputs).toHaveLength(calls);
+     32| });
+     33| it("actual buildServer restart replays archive-before-session and pres…
+       | ^
+     34|   const h = await httpHarness(); await h.activate();
+     35|   let view = await eventually(h.view, v => v.activities.length === 1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  tests/syllabus/additional-legacy-adaptive-import.test.ts > preserves CFA bytes, appends standard events, imports exact twelve routes and only historical completion
+Error: Invalid activated import packages
+ ❯ verifyAdditionalLegacyAdaptiveImport src/modules/syllabus/additional-legacy-adaptive-import.ts:120:172
+
+ ❯ Module.importAdditionalLegacyAdaptiveCourse src/modules/syllabus/additional-legacy-adaptive-import.ts:282:10
+ ❯ tests/syllabus/additional-legacy-adaptive-import.test.ts:26:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  tests/syllabus/additional-legacy-adaptive-import.test.ts > replays read-only while preserving later progress and sessions
+Error: Invalid activated import packages
+ ❯ verifyAdditionalLegacyAdaptiveImport src/modules/syllabus/additional-legacy-adaptive-import.ts:120:172
+
+ ❯ Module.importAdditionalLegacyAdaptiveCourse src/modules/syllabus/additional-legacy-adaptive-import.ts:282:10
+ ❯ tests/syllabus/additional-legacy-adaptive-import.test.ts:48:40
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  tests/syllabus/additional-legacy-adaptive-import.test.ts > rejects changed source on verified replay
+ FAIL  tests/syllabus/additional-legacy-adaptive-import.test.ts > rejects changed summary on verified replay
+ FAIL  tests/syllabus/additional-legacy-adaptive-import.test.ts > rejects changed contract on verified replay
+ FAIL  tests/syllabus/additional-legacy-adaptive-import.test.ts > rejects changed scope on verified replay
+ FAIL  tests/syllabus/additional-legacy-adaptive-import.test.ts > rejects changed pointer on verified replay
+ FAIL  tests/syllabus/additional-legacy-adaptive-import.test.ts > rejects changed course on verified replay
+ FAIL  tests/syllabus/additional-legacy-adaptive-import.test.ts > rejects changed event on verified replay
+Error: Invalid activated import packages
+ ❯ verifyAdditionalLegacyAdaptiveImport src/modules/syllabus/additional-legacy-adaptive-import.ts:120:172
+
+ ❯ Module.importAdditionalLegacyAdaptiveCourse src/modules/syllabus/additional-legacy-adaptive-import.ts:282:10
+ ❯ tests/syllabus/additional-legacy-adaptive-import.test.ts:67:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+
+ Test Files  3 failed | 108 passed | 1 skipped (112)
+      Tests  11 failed | 928 passed | 5 skipped (944)
+   Start at  03:46:32
+   Duration  15.83s (transform 10.16s, setup 0ms, import 41.36s, tests 204.61s, environment 27.66s)
+
+[ELIFECYCLE] Test failed. See above for more details.

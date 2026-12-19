@@ -1,0 +1,491 @@
+{
+  "flowId": "flow-f363e8a0-3b8f-43b0-8254-004e60339439",
+  "stepId": "flow-f363e8a0-3b8f-43b0-8254-004e60339439-step-002",
+  "record": {
+    "stepId": "flow-f363e8a0-3b8f-43b0-8254-004e60339439-step-002",
+    "templateStepId": "contract-materialize-and-gate",
+    "kind": "gate",
+    "nodeId": null,
+    "operationId": "contract-materialize-and-gate",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-10T23:22:17.648Z",
+    "finishedAt": "2026-10-10T23:22:17.805Z",
+    "durationMilliseconds": 157,
+    "callStarted": null,
+    "inputHash": "7db2bf3f6a578b4200b1ab4ec6067afbd266c16c64e70e3c43d721fc8fd93095",
+    "outputHash": "3987fe560e2ea96c5e97f5118fb86151ca25d7e1346a094be33be55aa7044ca5",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "decoded": {
+      "intent": {
+        "subject": "从零开始掌握清晰工作汇报的技能",
+        "inferredGoals": [
+          "理解工作汇报的目的、受众和基本要素",
+          "掌握汇报的结构与逻辑组织方法",
+          "学会撰写简洁、有说服力的汇报内容",
+          "学习视觉化呈现与数据可视化",
+          "提升口头汇报的表达与互动能力",
+          "能够独立完成并展示一份清晰的工作汇报"
+        ],
+        "inferredLearnerBoundary": [
+          "不涉及特定行业或岗位的专业知识",
+          "不包括高级演讲技巧如即兴演讲或辩论",
+          "不深入探讨汇报软件的高级功能"
+        ],
+        "inferredDomainMode": "professional-communication"
+      },
+      "contract": {
+        "courseMode": "training",
+        "learnerLevel": "beginner",
+        "competencyGoal": "能够独立制作、呈现并评估一份结构清晰、内容准确的工作汇报",
+        "competencyVerbs": [
+          "制作",
+          "呈现",
+          "评估"
+        ],
+        "progression": [
+          {
+            "stage": "基础认知",
+            "purpose": "理解工作汇报的目的、受众和基本要素",
+            "expectedEvidence": [
+              "能列举汇报的关键组成部分"
+            ]
+          },
+          {
+            "stage": "结构设计",
+            "purpose": "学会搭建清晰的汇报逻辑框架",
+            "expectedEvidence": [
+              "能绘制汇报结构图"
+            ]
+          },
+          {
+            "stage": "内容撰写",
+            "purpose": "掌握如何组织数据和文字以支持论点",
+            "expectedEvidence": [
+              "能撰写汇报大纲"
+            ]
+          },
+          {
+            "stage": "视觉化呈现",
+            "purpose": "学习使用图表和排版增强可读性",
+            "expectedEvidence": [
+              "能制作幻灯片草稿"
+            ]
+          },
+          {
+            "stage": "表达与演练",
+            "purpose": "练习口头汇报，提升表达流畅度",
+            "expectedEvidence": [
+              "能进行模拟汇报"
+            ]
+          },
+          {
+            "stage": "综合实践",
+            "purpose": "独立完成一份完整的工作汇报",
+            "expectedEvidence": [
+              "提交一份完整汇报作品"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "工作汇报技能",
+          "rationale": "通过系统化训练，从零构建汇报能力",
+          "expectedScope": "涵盖书面与口头汇报的基本全流程"
+        },
+        "assessment": {
+          "purpose": "检验学习成果，提供反馈以促进改进",
+          "formats": [
+            "single-choice",
+            "short-answer",
+            "self-check"
+          ],
+          "relationshipPattern": "形成性评估与总结性评估结合",
+          "feedbackMode": "即时反馈与延迟反馈结合"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "引入",
+            "概念讲解",
+            "示范",
+            "练习",
+            "总结"
+          ],
+          "optionalSections": [
+            "案例分析",
+            "拓展阅读"
+          ],
+          "excludedSections": [
+            "高级演讲技巧"
+          ],
+          "loadRules": [
+            {
+              "metric": "每周练习时间",
+              "target": "2小时",
+              "maximum": 5,
+              "unit": "小时"
+            }
+          ]
+        },
+        "interactionPolicy": {
+          "pacing": "循序渐进，每周一个主题",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "完成前一阶段练习并通过后进入下一阶段"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "完成所有练习题目"
+          ],
+          "masteryEvidence": [
+            "独立完成一份汇报作品并达到评分标准"
+          ],
+          "reviewTrigger": "当测试成绩低于阈值时触发复习",
+          "promotionRule": "通过综合评估后视为掌握"
+        },
+        "grounding": {
+          "userSources": [],
+          "authorityBoundary": "无官方大纲，基于通用教学原则推导",
+          "freshnessRequirement": "无"
+        }
+      },
+      "assumptions": [
+        {
+          "key": "learnerBackground",
+          "value": "学习者无工作经验汇报基础，可能是在校学生或职场新人",
+          "source": "ai-inferred",
+          "confidence": "high",
+          "userCorrectionImpact": "local"
+        },
+        {
+          "key": "courseDuration",
+          "value": "课程预计持续6周",
+          "source": "ai-inferred",
+          "confidence": "low",
+          "userCorrectionImpact": "syllabus-wide"
+        },
+        {
+          "key": "reportTypes",
+          "value": "课程涵盖书面周报和口头汇报",
+          "source": "ai-inferred",
+          "confidence": "medium",
+          "userCorrectionImpact": "contract-wide"
+        },
+        {
+          "key": "assessmentMethod",
+          "value": "评估以选择题、简答和实操作品为主",
+          "source": "ai-inferred",
+          "confidence": "high",
+          "userCorrectionImpact": "local"
+        },
+        {
+          "key": "contentDepth",
+          "value": "内容深度适中，适合零基础，不涉及复杂理论",
+          "source": "ai-inferred",
+          "confidence": "high",
+          "userCorrectionImpact": "contract-wide"
+        }
+      ],
+      "evidence": [
+        {
+          "rulePath": "competencyGoal",
+          "source": "ai-inferred",
+          "note": "基于用户'从零学会做清晰的工作汇报'的意图推导"
+        },
+        {
+          "rulePath": "progression",
+          "source": "ai-inferred",
+          "note": "根据循序渐进原则设计阶段"
+        },
+        {
+          "rulePath": "contentPolicy.requiredSections",
+          "source": "ai-inferred",
+          "note": "根据通用教学模式推导，确保各阶段适用"
+        },
+        {
+          "rulePath": "assessment.formats",
+          "source": "ai-inferred",
+          "note": "根据能力目标选择合适的评估形式"
+        },
+        {
+          "rulePath": "interactionPolicy.pacing",
+          "source": "ai-inferred",
+          "note": "基于用户'循序渐进'的要求"
+        }
+      ],
+      "unresolved": [
+        {
+          "key": "courseDuration",
+          "reason": "用户未指定课程时长",
+          "severity": "needs-confirmation"
+        },
+        {
+          "key": "reportTypes",
+          "reason": "未明确是书面还是口头汇报为主",
+          "severity": "needs-confirmation"
+        },
+        {
+          "key": "specificIndustry",
+          "reason": "未指定是否针对特定行业（如互联网、金融等）",
+          "severity": "informational"
+        }
+      ]
+    },
+    "context": {
+      "courseId": "workbench-user-course",
+      "draftRevision": 0,
+      "seed": {
+        "seed": "我想从零学会做清晰的工作汇报，请循序渐进地教我。",
+        "references": [],
+        "source": "user"
+      }
+    },
+    "promptHash": "e674e4169a8579a44f32cf26226187dd288e45ea3030e1d9f92d0ba6a0906004"
+  },
+  "output": {
+    "courseId": "workbench-user-course",
+    "seed": {
+      "seed": "我想从零学会做清晰的工作汇报，请循序渐进地教我。",
+      "references": [],
+      "source": "user"
+    },
+    "draftRevision": 0,
+    "contract": {
+      "courseMode": "training",
+      "learnerLevel": "beginner",
+      "competencyGoal": "能够独立制作、呈现并评估一份结构清晰、内容准确的工作汇报",
+      "competencyVerbs": [
+        "制作",
+        "呈现",
+        "评估"
+      ],
+      "progression": [
+        {
+          "stage": "基础认知",
+          "purpose": "理解工作汇报的目的、受众和基本要素",
+          "expectedEvidence": [
+            "能列举汇报的关键组成部分"
+          ]
+        },
+        {
+          "stage": "结构设计",
+          "purpose": "学会搭建清晰的汇报逻辑框架",
+          "expectedEvidence": [
+            "能绘制汇报结构图"
+          ]
+        },
+        {
+          "stage": "内容撰写",
+          "purpose": "掌握如何组织数据和文字以支持论点",
+          "expectedEvidence": [
+            "能撰写汇报大纲"
+          ]
+        },
+        {
+          "stage": "视觉化呈现",
+          "purpose": "学习使用图表和排版增强可读性",
+          "expectedEvidence": [
+            "能制作幻灯片草稿"
+          ]
+        },
+        {
+          "stage": "表达与演练",
+          "purpose": "练习口头汇报，提升表达流畅度",
+          "expectedEvidence": [
+            "能进行模拟汇报"
+          ]
+        },
+        {
+          "stage": "综合实践",
+          "purpose": "独立完成一份完整的工作汇报",
+          "expectedEvidence": [
+            "提交一份完整汇报作品"
+          ]
+        }
+      ],
+      "learningUnit": {
+        "label": "工作汇报技能",
+        "rationale": "通过系统化训练，从零构建汇报能力",
+        "expectedScope": "涵盖书面与口头汇报的基本全流程"
+      },
+      "assessment": {
+        "purpose": "检验学习成果，提供反馈以促进改进",
+        "formats": [
+          "single-choice",
+          "short-answer",
+          "self-check"
+        ],
+        "relationshipPattern": "形成性评估与总结性评估结合",
+        "feedbackMode": "即时反馈与延迟反馈结合"
+      },
+      "contentPolicy": {
+        "requiredSections": [
+          "引入",
+          "概念讲解",
+          "示范",
+          "练习",
+          "总结"
+        ],
+        "optionalSections": [
+          "案例分析",
+          "拓展阅读"
+        ],
+        "excludedSections": [
+          "高级演讲技巧"
+        ],
+        "loadRules": [
+          {
+            "metric": "每周练习时间",
+            "target": "2小时",
+            "maximum": 5,
+            "unit": "小时"
+          }
+        ]
+      },
+      "grounding": {
+        "userSources": [],
+        "authorityBoundary": "无官方大纲，基于通用教学原则推导",
+        "freshnessRequirement": "无"
+      },
+      "interactionPolicy": {
+        "pacing": "循序渐进，每周一个主题",
+        "attemptBeforeFeedback": true,
+        "progressionRule": "完成前一阶段练习并通过后进入下一阶段"
+      },
+      "masteryPolicy": {
+        "completionEvidence": [
+          "完成所有练习题目"
+        ],
+        "masteryEvidence": [
+          "独立完成一份汇报作品并达到评分标准"
+        ],
+        "reviewTrigger": "当测试成绩低于阈值时触发复习",
+        "promotionRule": "通过综合评估后视为掌握"
+      }
+    },
+    "assumptions": [
+      {
+        "key": "learnerBackground",
+        "value": "学习者无工作经验汇报基础，可能是在校学生或职场新人",
+        "source": "ai-inferred",
+        "confidence": "high",
+        "userCorrectionImpact": "local"
+      },
+      {
+        "key": "courseDuration",
+        "value": "课程预计持续6周",
+        "source": "ai-inferred",
+        "confidence": "low",
+        "userCorrectionImpact": "syllabus-wide"
+      },
+      {
+        "key": "reportTypes",
+        "value": "课程涵盖书面周报和口头汇报",
+        "source": "ai-inferred",
+        "confidence": "medium",
+        "userCorrectionImpact": "contract-wide"
+      },
+      {
+        "key": "assessmentMethod",
+        "value": "评估以选择题、简答和实操作品为主",
+        "source": "ai-inferred",
+        "confidence": "high",
+        "userCorrectionImpact": "local"
+      },
+      {
+        "key": "contentDepth",
+        "value": "内容深度适中，适合零基础，不涉及复杂理论",
+        "source": "ai-inferred",
+        "confidence": "high",
+        "userCorrectionImpact": "contract-wide"
+      }
+    ],
+    "evidence": [
+      {
+        "rulePath": "competencyGoal",
+        "source": "ai-inferred",
+        "note": "基于用户'从零学会做清晰的工作汇报'的意图推导"
+      },
+      {
+        "rulePath": "progression",
+        "source": "ai-inferred",
+        "note": "根据循序渐进原则设计阶段"
+      },
+      {
+        "rulePath": "contentPolicy.requiredSections",
+        "source": "ai-inferred",
+        "note": "根据通用教学模式推导，确保各阶段适用"
+      },
+      {
+        "rulePath": "assessment.formats",
+        "source": "ai-inferred",
+        "note": "根据能力目标选择合适的评估形式"
+      },
+      {
+        "rulePath": "interactionPolicy.pacing",
+        "source": "ai-inferred",
+        "note": "基于用户'循序渐进'的要求"
+      }
+    ],
+    "unresolved": [
+      {
+        "key": "courseDuration",
+        "reason": "用户未指定课程时长",
+        "severity": "needs-confirmation"
+      },
+      {
+        "key": "reportTypes",
+        "reason": "未明确是书面还是口头汇报为主",
+        "severity": "needs-confirmation"
+      },
+      {
+        "key": "specificIndustry",
+        "reason": "未指定是否针对特定行业（如互联网、金融等）",
+        "severity": "informational"
+      },
+      {
+        "key": "domain-mode-mismatch",
+        "reason": "CourseIntent.inferredDomainMode（professional-communication）与 LearningDesignContract.courseMode（training）不一致；两者均为解释标签，仅记录诊断",
+        "severity": "informational"
+      }
+    ],
+    "updatedAt": "2026-10-10T23:22:17.805Z"
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "7db2bf3f6a578b4200b1ab4ec6067afbd266c16c64e70e3c43d721fc8fd93095",
+  "outputHash": "3987fe560e2ea96c5e97f5118fb86151ca25d7e1346a094be33be55aa7044ca5",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": {
+    "ok": true,
+    "issues": [],
+    "unresolved": [
+      {
+        "key": "courseDuration",
+        "reason": "用户未指定课程时长",
+        "severity": "needs-confirmation"
+      },
+      {
+        "key": "reportTypes",
+        "reason": "未明确是书面还是口头汇报为主",
+        "severity": "needs-confirmation"
+      },
+      {
+        "key": "specificIndustry",
+        "reason": "未指定是否针对特定行业（如互联网、金融等）",
+        "severity": "informational"
+      },
+      {
+        "key": "domain-mode-mismatch",
+        "reason": "CourseIntent.inferredDomainMode（professional-communication）与 LearningDesignContract.courseMode（training）不一致；两者均为解释标签，仅记录诊断",
+        "severity": "informational"
+      }
+    ]
+  }
+}

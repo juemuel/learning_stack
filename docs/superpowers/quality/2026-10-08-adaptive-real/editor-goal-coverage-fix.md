@@ -1,0 +1,13 @@
+# Iteration8 冻结目标具体条件遗漏：提示词修订记录
+
+实际语义RED：独立审阅iteration8最终后继request05拒收，冻结request01 slot2.goal及契约对应purpose明确指定第三期小实验逐期展开，final.activity.purpose也声称满足，但actualExperiment只有保持两年、利率5%变10%的另一实验。其两年算术、新题168.54以及对200未折现/不确定性的实际错误补讲已改善，不能抵消具体目标遗漏。
+
+只读对照request05.input.json的context、request05.raw.txt实际block及request01规划后定位：原editor清单4只逐条检查requiredCoverage/requiredSections，draft提示又强调exactly requiredCoverage。第三期更具体条件在slot.goal和契约purpose中，却未进入强制实际展开清单。标签闭合不代表教学要求完整。
+
+最小generic修订：draft/editor共同将slot.goal、requiredCoverage、requiredSections及当前slot范围内契约purpose作为正文约束。明确抽取目标指定的期限、期数、参数、过程及观察任务；另一参数或期限的同类实验不能替代；activity.purpose/teachingSummary的声明不是覆盖证据。编辑真实补齐对应正文后再复核全部数值、条件及检查题隔离，coveredGoals仍逐字copy原requiredCoverage，不加字段/证书或调用。
+
+没有生产固定CFA数值、数学判定器、新semantic通过声明；不改raw/published/history。程序只改变送给真实AI的指令，下一轮实际输出是否遵守仍需真实采样与独立教学审阅。
+
+验证策略：按父补充要求不保留镜像提示字面的断言。此前尝试过此类测试并出现1 failed/33 passed，但该失败仅证明文案缺失，不能当作语义RED，因此删除。以上真实iteration8独立拒收为有效语义RED。强化现有provider请求集成测试，以独立字符串断言指定goal和相关purpose完整进入draft/editor，保留次数、捕获元数据、最终payload身份、strict门及失败边界验证；这些回归只验证请求与流程，不声称模型已覆盖目标。
+
+修订后provider/normalization/driver三个聚焦文件58 tests通过（--maxWorkers=4，2.30秒）；项目typecheck通过。diffcheck首次发现新EOF空行，清除后重新检查通过。未进行任何真实外呼，等待review_final定向审阅。

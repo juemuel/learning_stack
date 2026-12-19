@@ -1,0 +1,212 @@
+{
+  "activity": {
+    "id": "slot0",
+    "title": "今天存多少，一年后够用",
+    "kind": "teaching",
+    "purpose": "用一期计息和折现比较今天与一年后的钱。",
+    "contentBlocks": [
+      {
+        "type": "heading",
+        "blockId": "slot0-block1",
+        "level": 1,
+        "text": "概念讲解"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot0-block2",
+        "paragraphs": [
+          "假设你有一个储蓄账户，年利率是5%。今天存100元，一年后账户里会有多少钱？反过来，如果一年后你需要105元，今天应该存多少？",
+          "现值（PV）是钱今天的价值，终值（FV）是一年后的价值。利率r表示钱每年的增长比例，比如5%就是r=0.05。",
+          "一期计息的公式很简单：终值等于现值乘以（1加利率），即 FV = PV × (1 + r)。反过来，现值等于终值除以（1加利率），即 PV = FV ÷ (1 + r)。这个除法过程就叫折现。这里我们假设资金安全，不考虑风险差异，否则不能直接比较。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot0-block3",
+        "level": 1,
+        "text": "示例"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot0-block4",
+        "paragraphs": [
+          "我们看一个具体例子。假设今天存100元，年利率5%。"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot0-block5",
+        "headers": [
+          "符号",
+          "含义",
+          "值",
+          "单位"
+        ],
+        "rows": [
+          [
+            "PV",
+            "现值",
+            "100",
+            "元"
+          ],
+          [
+            "FV",
+            "终值",
+            "105",
+            "元"
+          ],
+          [
+            "r",
+            "年利率",
+            "0.05",
+            ""
+          ],
+          [
+            "N",
+            "计息期间",
+            "1",
+            "年"
+          ]
+        ]
+      },
+      {
+        "type": "formula",
+        "blockId": "slot0-block6",
+        "latex": "FV = PV \\times (1 + r) = 100 \\times (1 + 0.05) = 105 \\text{元}"
+      },
+      {
+        "type": "formula",
+        "blockId": "slot0-block7",
+        "latex": "PV = \\frac{FV}{1 + r} = \\frac{105}{1 + 0.05} = 100 \\text{元}"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot0-block8",
+        "paragraphs": [
+          "计算显示，今天的100元等于一年后的105元。反过来，一年后的105元在今天只值100元，因为钱可以赚利息。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot0-block9",
+        "level": 1,
+        "text": "小实验"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot0-block10",
+        "paragraphs": [
+          "现在我们做一个小实验。原条件：一年后需要105元，利率5%，今天存100元。",
+          "改变：将利率从5%提高到10%。其他不变。",
+          "计算新现值：PV = 105 ÷ (1 + 0.10) = 105 ÷ 1.10 ≈ 95.45元。",
+          "观察：利率升高后，今天需要存的钱从100元减少到约95.45元。这是因为钱增长更快了，所以达到同一目标需要更少的初始资金。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot0-block11",
+        "level": 1,
+        "text": "小结"
+      },
+      {
+        "type": "summary",
+        "blockId": "slot0-block12",
+        "points": [
+          "一期计息公式：FV = PV × (1 + r)，PV = FV ÷ (1 + r)。",
+          "折现原因：在正利率下，今天存的钱可以增长，所以未来钱的今天价值更小。",
+          "利率变化：利率越高，现值越小，因为钱增长更快。"
+        ]
+      }
+    ],
+    "questionBindings": [
+      {
+        "bindingId": "slot0-binding1",
+        "questionId": "slot0-q1",
+        "placement": "activity-end",
+        "required": true,
+        "order": 0
+      },
+      {
+        "bindingId": "slot0-binding2",
+        "questionId": "slot0-q2",
+        "placement": "activity-end",
+        "required": true,
+        "order": 1
+      }
+    ],
+    "completionRule": {
+      "type": "required-questions-correct"
+    }
+  },
+  "questions": [
+    {
+      "id": "slot0-q1",
+      "type": "single-choice",
+      "prompt": "小明一年后需要200元，银行年利率4%。今天他应该存多少元？（保留两位小数）",
+      "choices": [
+        {
+          "id": "a",
+          "text": "200元"
+        },
+        {
+          "id": "b",
+          "text": "208元"
+        },
+        {
+          "id": "c",
+          "text": "192.31元"
+        },
+        {
+          "id": "d",
+          "text": "5000元"
+        }
+      ],
+      "correctChoiceId": "c",
+      "feedback": {
+        "correct": "正确！计算现值：PV = 200 ÷ (1 + 0.04) = 200 ÷ 1.04 ≈ 192.31元。这是因为钱会赚利息，所以今天存更少。",
+        "incorrect": "请检查你的计算。记得现值公式是PV = FV ÷ (1 + r)，利率要转成小数。常见错误是忘记除以(1+r)或误用乘法。"
+      },
+      "knowledgePointIds": [
+        "一期现值计算"
+      ],
+      "reviewable": true
+    },
+    {
+      "id": "slot0-q2",
+      "type": "single-choice",
+      "prompt": "为什么在正利率下，现值（今天需要存的钱）通常小于终值（一年后的钱）？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "因为银行会扣手续费"
+        },
+        {
+          "id": "b",
+          "text": "因为今天存的钱可以赚利息，所以未来需要更少"
+        },
+        {
+          "id": "c",
+          "text": "因为通货膨胀使钱贬值"
+        },
+        {
+          "id": "d",
+          "text": "因为钱会自然减少"
+        }
+      ],
+      "correctChoiceId": "b",
+      "feedback": {
+        "correct": "正确！因为今天存的钱在一年里会赚利息，所以达到同一未来目标需要更少的初始资金。这就是折现的原因。",
+        "incorrect": "请回想折现的核心：在正利率下，钱会增长，所以未来的钱在今天不那么值钱。选项A、C、D与本题条件无关。"
+      },
+      "knowledgePointIds": [
+        "折现原因"
+      ],
+      "reviewable": true
+    }
+  ],
+  "coveredGoals": [
+    "用一期计息和折现比较今天与一年后的钱。",
+    "用不同于例题的新参数独立计算一期现值，并判断折现原因。"
+  ],
+  "teachingSummary": "本活动教授了一期计息和折现的基本概念与计算。通过示例，学习者掌握了公式FV = PV × (1 + r)和PV = FV ÷ (1 + r)，并理解在正利率下，现值小于终值的原因是钱会赚利息。小实验展示了利率变化对现值的影响：利率升高，现值降低。迁移检查使用新参数（200元、4%利率）检测独立计算能力，原因检查则巩固折现的逻辑。"
+}

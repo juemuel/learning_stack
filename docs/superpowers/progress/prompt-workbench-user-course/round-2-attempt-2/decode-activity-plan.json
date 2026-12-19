@@ -1,0 +1,62 @@
+{
+  "flowId": "flow-e5babc79-4a16-4a2a-99e9-c64b3a61f140",
+  "stepId": "flow-e5babc79-4a16-4a2a-99e9-c64b3a61f140-step-010",
+  "record": {
+    "stepId": "flow-e5babc79-4a16-4a2a-99e9-c64b3a61f140-step-010",
+    "templateStepId": "decode:activity-plan",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:activity-plan",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-10T23:10:27.731Z",
+    "finishedAt": "2026-10-10T23:10:27.736Z",
+    "durationMilliseconds": 5,
+    "callStarted": null,
+    "inputHash": "2973dbdaae66c1c97b6252753c0733fe34f0fe740cf2d6ec437f9c09b03a1ad7",
+    "outputHash": "daf4faea9c4d15b936ab536133c0cc7a3812cb80ea2befb678041d3bd215e949",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "{\n  \"slots\": [\n    {\n      \"slotId\": \"slot0\",\n      \"order\": 0,\n      \"title\": \"基础认知\",\n      \"goal\": \"了解工作汇报的目的、基本要素和常见问题\",\n      \"dependsOn\": [],\n      \"requiredCoverage\": [\n        \"了解工作汇报的目的、基本要素和常见问题\",\n        \"完成课程导入测验\",\n        \"能复述汇报基本要素\",\n        \"能复述汇报基本要素，完成课程导入测验\"\n      ],\n      \"requiredSections\": [\n        \"课程介绍\",\n        \"基础认知\"\n      ]\n    }\n  ],\n  \"requiredCoverage\": [\n    \"了解工作汇报的目的、基本要素和常见问题\",\n    \"完成课程导入测验\",\n    \"能复述汇报基本要素\",\n    \"能复述汇报基本要素，完成课程导入测验\"\n  ]\n}"
+  },
+  "output": {
+    "slots": [
+      {
+        "slotId": "slot0",
+        "order": 0,
+        "title": "基础认知",
+        "goal": "了解工作汇报的目的、基本要素和常见问题",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "了解工作汇报的目的、基本要素和常见问题",
+          "完成课程导入测验",
+          "能复述汇报基本要素",
+          "能复述汇报基本要素，完成课程导入测验"
+        ],
+        "requiredSections": [
+          "课程介绍",
+          "基础认知"
+        ]
+      }
+    ],
+    "requiredCoverage": [
+      "了解工作汇报的目的、基本要素和常见问题",
+      "完成课程导入测验",
+      "能复述汇报基本要素",
+      "能复述汇报基本要素，完成课程导入测验"
+    ]
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "2973dbdaae66c1c97b6252753c0733fe34f0fe740cf2d6ec437f9c09b03a1ad7",
+  "outputHash": "daf4faea9c4d15b936ab536133c0cc7a3812cb80ea2befb678041d3bd215e949",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

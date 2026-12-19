@@ -1,0 +1,55 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/learning/completed-version-details.test.ts (11 tests | 1 failed) 137ms
+     × fails closed when the entire learned snapshot directory is absent 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/learning/completed-version-details.test.ts > completed version read-only details > fails closed when the entire learned snapshot directory is absent
+AssertionError: promise resolved "{ courseId: 'course', …(7) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "activities": [],
++   "blueprint": {
++     "id": "v1",
++     "order": 0,
++     "purpose": "学习",
++     "title": "完成版",
++   },
++   "completedAt": "2026-10-09T00:00:00.000Z",
++   "courseId": "course",
++   "legacyAssets": [
++     {
++       "id": "v1-lesson",
++       "kind": "lesson",
++       "label": "旧教材",
++       "versionId": "v1",
++     },
++   ],
++   "source": "legacy-html",
++   "summary": null,
++   "syllabusRevisionId": "syl-one",
+  }
+
+ ❯ tests/learning/completed-version-details.test.ts:87:87
+     85|     // No snapshot directory exists: the real ended session still prov…
+     86|     h.service.deps.learning=learning;h.versions.readSnapshot.mockResol…
+     87|     await expect(h.service.getCompletedVersionDetails('course','v1',h.…
+       |                                                                                       ^
+     88|     expect(h.catalog.getCourse).not.toHaveBeenCalled();
+     89|   } finally { await rm(taskRoot,{recursive:true,force:true}); }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  10:45:14
+   Duration  599ms (transform 144ms, setup 0ms, import 326ms, tests 137ms, environment 0ms)
+

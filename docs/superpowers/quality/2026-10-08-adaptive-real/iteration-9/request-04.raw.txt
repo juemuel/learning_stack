@@ -1,0 +1,250 @@
+```json
+{
+  "activity": {
+    "id": "slot-compounding",
+    "title": "Step 2：复利",
+    "kind": "teaching",
+    "purpose": "掌握复利逐年余额计算及单复利差额的经济含义，能独立计算两年复利并解释差额来源",
+    "contentBlocks": [
+      {
+        "type": "heading",
+        "blockId": "slot-compounding-block-1",
+        "level": 1,
+        "text": "概念讲解"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-compounding-block-2",
+        "paragraphs": [
+          "在进入复利之前，我们先回顾上一步的要点。你曾对“一年后 250 元在 5% 利率下的现值”产生困惑，一度算出 237.50 元，经过纠正，你掌握了正确的折现公式 PV = FV / (1 + r)，即 250 / 1.05 ≈ 238.10 元。你也理解了折现的经济含义：今天的钱可以投资增值，所以未来相同金额在今天等值金额更少（在正利率下）。你还练习了 200 元在 4% 利率下的现值计算，巩固了这一概念。现在，我们将进入 Step 2：复利，看看当资金投资多期时，利息本身也能产生利息，这就是复利的核心。"
+        ]
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-compounding-block-3",
+        "paragraphs": [
+          "复利（Compound Interest）是指不仅本金要计算利息，之前各期产生的利息也要计算利息，俗称“利滚利”。与之相对的是单利（Simple Interest），单利只在本金上计算利息，前期利息不再产生利息。理解复利的关键在于：每一期的期末余额会成为下一期的计息基础，利息在时间维度上不断叠加。"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot-compounding-block-4",
+        "headers": ["符号", "含义", "本例值", "单位"],
+        "rows": [
+          ["PV", "现值（初始投资）", "100", "元"],
+          ["r", "年利率（需转换为小数）", "5% = 0.05", "无单位"],
+          ["N", "投资期数", "2", "年"],
+          ["FV", "未来值（期末余额）", "待计算", "元"]
+        ]
+      },
+      {
+        "type": "formula",
+        "blockId": "slot-compounding-block-5",
+        "latex": "FV = PV \\times (1 + r)^N"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-compounding-block-6",
+        "paragraphs": [
+          "公式中的指数 N 表示将 (1 + r) 连续自乘 N 次，而不是乘以 N。例如当 N = 2 时，(1 + r)^2 = (1 + r) × (1 + r)。这一设计正是复利“利滚利”的数学体现：每一期的乘法都在前一期的基础上再次放大余额。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-compounding-block-7",
+        "level": 1,
+        "text": "示例"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-compounding-block-8",
+        "paragraphs": [
+          "我们以 100 元初始投资，年利率 5%，投资 2 年为例，完整展示复利与单利的计算过程。"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot-compounding-block-9",
+        "headers": ["期数", "期初余额", "本期利息", "期末余额"],
+        "rows": [
+          ["第1年", "100.00", "100 × 5% = 5.00", "105.00"],
+          ["第2年", "105.00", "105 × 5% = 5.25", "110.25"]
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot-compounding-block-10",
+        "headers": ["期数", "期初余额", "本期利息", "期末余额"],
+        "rows": [
+          ["第1年", "100.00", "100 × 5% = 5.00", "105.00"],
+          ["第2年", "100.00", "100 × 5% = 5.00", "110.00"]
+        ]
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-compounding-block-11",
+        "paragraphs": [
+          "对比两个表格，复利两年后余额为 110.25 元，单利为 110.00 元，差额为 0.25 元。这 0.25 元正是第二年利息 5.25 元比单利利息 5.00 元多出的部分，它来源于第一年利息 5 元在第二年产生的利息（5 × 5% = 0.25），即“利息上的利息”。单利下，第一年的 5 元利息在第二年不再产生任何利息。"
+        ]
+      },
+      {
+        "type": "formula",
+        "blockId": "slot-compounding-block-12",
+        "latex": "FV = 100 \\times (1 + 0.05)^2 = 100 \\times 1.05^2 = 100 \\times (1.05 \\times 1.05) = 100 \\times 1.1025 = 110.25"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-compounding-block-13",
+        "paragraphs": [
+          "单利计算：FV = 100 × (1 + 2 × 0.05) = 100 × 1.10 = 110.00 元。注意单利公式中的 2 × 0.05 是直接将利率乘以期数，而不是连续自乘。"
+        ]
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-compounding-block-14",
+        "paragraphs": [
+          "常见错误提醒：如果误将指数 N 当作乘数，会得到 100 × (1 + 0.05 × 2) = 110 元，恰好等于单利结果；如果只计算一期就停止，会得到 105 元。这两个数值都不能正确反映两年的复利增长。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-compounding-block-15",
+        "level": 1,
+        "text": "小实验"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-compounding-block-16",
+        "paragraphs": [
+          "现在，我们保持其他参数不变，将投资期延长至 3 年，观察复利效应的变化。初始投资仍为 100 元，年利率 5%。"
+        ]
+      },
+      {
+        "type": "table",
+        "blockId": "slot-compounding-block-17",
+        "headers": ["期数", "期初余额", "本期利息", "期末余额"],
+        "rows": [
+          ["第3年", "110.25", "110.25 × 5% = 5.5125", "115.7625"]
+        ]
+      },
+      {
+        "type": "formula",
+        "blockId": "slot-compounding-block-18",
+        "latex": "FV = 100 \\times (1 + 0.05)^3 = 100 \\times 1.05^3 = 100 \\times 1.157625 = 115.7625"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot-compounding-block-19",
+        "paragraphs": [
+          "单利三年后：FV = 100 × (1 + 3 × 0.05) = 115.00 元。差额从两年的 0.25 元扩大至三年的 0.7625 元（115.7625 - 115.00），这说明复利产生的“利息上的利息”会随期数增加而加速累积。如果用图表呈现，复利曲线会随时间向上弯曲，而单利曲线则呈直线。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot-compounding-block-20",
+        "level": 1,
+        "text": "小结"
+      },
+      {
+        "type": "summary",
+        "blockId": "slot-compounding-block-21",
+        "points": [
+          "复利公式：FV = PV × (1 + r)^N，指数 N 表示 (1+r) 连续自乘 N 次，不是乘以 N。",
+          "单利公式：FV = PV × (1 + N × r)，利息始终基于初始本金。",
+          "复利比单利多出的收益来自“利息上的利息”：前期利息在后期继续产生利息。",
+          "参数单位必须一致：利率 r 与期数 N 的时间口径要匹配（如年利率对应年数）。",
+          "复利效应随期数增加而放大：期数越长，复利与单利的差额越大。",
+          "常见误区：混淆复利与单利、将指数当作乘数、忽略百分比转小数、误将一年结果当作两年结果。"
+        ]
+      }
+    ],
+    "questionBindings": [
+      {
+        "bindingId": "slot-compounding-binding-1",
+        "questionId": "slot-compounding-q1",
+        "placement": "activity-end",
+        "required": true,
+        "order": 0
+      },
+      {
+        "bindingId": "slot-compounding-binding-2",
+        "questionId": "slot-compounding-q2",
+        "placement": "activity-end",
+        "required": true,
+        "order": 1
+      }
+    ],
+    "completionRule": {
+      "type": "required-questions-correct"
+    }
+  },
+  "questions": [
+    {
+      "id": "slot-compounding-q1",
+      "type": "single-choice",
+      "prompt": "假设你将 120 元存入银行，年利率为 5%，请问两年后你能连本带息取出多少元（即求未来值 FV）？",
+      "feedback": {
+        "correct": "正确！计算方法是使用复利公式：FV = 120 × (1 + 0.05)^2 = 120 × 1.1025 = 132.30 元。注意单利结果为 132.00 元，而 126.00 元是一年后的值，120.00 元是本金。",
+        "incorrect": "不对。请检查你的计算：你是否错误地使用了单利公式，或者只计算了一期？请回忆复利公式 FV = PV × (1 + r)^N，其中指数 N 表示连续乘 N 次，不是乘以 N。"
+      },
+      "knowledgePointIds": ["compound-interest-fv-calc"],
+      "reviewable": true,
+      "choices": [
+        {
+          "id": "q1-c1",
+          "text": "132.00 元"
+        },
+        {
+          "id": "q1-c2",
+          "text": "132.30 元"
+        },
+        {
+          "id": "q1-c3",
+          "text": "126.00 元"
+        },
+        {
+          "id": "q1-c4",
+          "text": "120.00 元"
+        }
+      ],
+      "correctChoiceId": "q1-c2"
+    },
+    {
+      "id": "slot-compounding-q2",
+      "type": "single-choice",
+      "prompt": "关于复利比单利多出的收益，下列解释最准确的是：",
+      "feedback": {
+        "correct": "正确。复利的核心就是利息计入本金，产生“利息上的利息”，而单利只在初始本金上计息。",
+        "incorrect": "不对。请理解复利与单利的本质区别：复利下前期利息在后期也产生利息，而单利下利息始终基于初始本金。通货膨胀、利率变化或计算频率都不是这里差额的来源。"
+      },
+      "knowledgePointIds": ["compound-vs-simple-interest"],
+      "reviewable": true,
+      "choices": [
+        {
+          "id": "q2-c1",
+          "text": "复利产生了“利息上的利息”，即第一年的利息在第二年也产生利息，而单利只在本金上计息。"
+        },
+        {
+          "id": "q2-c2",
+          "text": "复利是因为银行给了更高的利率，实际上和单利计算一样。"
+        },
+        {
+          "id": "q2-c3",
+          "text": "复利多出的收益来自通货膨胀导致的货币贬值。"
+        },
+        {
+          "id": "q2-c4",
+          "text": "复利只是计算更频繁，实际上和单利没有区别。"
+        }
+      ],
+      "correctChoiceId": "q2-c1"
+    }
+  ],
+  "coveredGoals": [
+    "能把不同时间点的现金流换算到同一时点，计算单笔现金流现值和未来值，并解释两年复利与单利的差额来源。",
+    "掌握复利逐年余额计算及单复利差额的经济含义",
+    "独立用全新数值计算两年FV并选择正确解释单复利差额来源"
+  ],
+  "teachingSummary": "本活动承接上一步的折现计算，进入复利主题。我们以 100 元、年利率 5%、投资 2 年为例，详细对比了复利和单利的逐年余额计算：复利下两年后为 110.25 元，单利下为 110.00 元，差额 0.25 元来自第二年利息 5.25 元比单利利息 5.00 元多出的部分，即第一年利息 5 元在第二年产生的利息（利息上的利息）。通过第三期小实验（115.7625 元 vs 115.00 元，差额 0.7625 元），展示了复利效应随期数增加而扩大。参数表明确了 PV、r、N、FV 的含义和单位。公式 FV = PV (1+r)^N 中的指数 N 表示连续乘 N 次，而非乘以 N。常见误区包括将复利误认为单利、混淆一年和两年的值、以及错误理解差额来源（如归因于通货膨胀或利率变化）。迁移检查点使用新参数（120 元、5%、两年）检验独立计算能力和经济含义理解。"
+}
+```

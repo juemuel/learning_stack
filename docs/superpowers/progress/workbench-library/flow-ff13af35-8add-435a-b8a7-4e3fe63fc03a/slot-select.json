@@ -1,0 +1,348 @@
+{
+  "flowId": "flow-ff13af35-8add-435a-b8a7-4e3fe63fc03a",
+  "stepId": "flow-ff13af35-8add-435a-b8a7-4e3fe63fc03a-step-012",
+  "record": {
+    "stepId": "flow-ff13af35-8add-435a-b8a7-4e3fe63fc03a-step-012",
+    "templateStepId": "slot-select",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "slot-select",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T18:39:50.417Z",
+    "finishedAt": "2026-10-11T18:39:50.424Z",
+    "durationMilliseconds": 7,
+    "callStarted": null,
+    "inputHash": "323821fa784e54aaa41ffad889b03c171d8afec3a36ea245665768e86bf4d74a",
+    "outputHash": "f863c97468fe23ee456ef85a3c1da6410459232447ff095787d305377367ef45",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "plan": {
+      "planId": "plan-1e393b78907a15d2",
+      "identity": {
+        "courseId": "cfa--level-1",
+        "syllabusRevisionId": "syl-00b188c8058340e3",
+        "blueprintId": "v2",
+        "learnerId": "default"
+      },
+      "slots": [
+        {
+          "slotId": "slot0",
+          "order": 0,
+          "title": "计算器基础与现值终值概念",
+          "goal": "学会使用计算器，掌握现值与终值的含义、单位及双向一期代入方法。",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "计算器基本操作",
+            "现值与终值含义及单位",
+            "双向一期代入"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot1",
+          "order": 1,
+          "title": "复利计算与利息再生",
+          "goal": "理解复利逐期基数、前期利息再生息、指数重复因子，并能进行公平单利比较与可观察参数实验。",
+          "dependsOn": [
+            "slot0"
+          ],
+          "requiredCoverage": [
+            "复利逐期基数",
+            "前期利息再生息",
+            "指数重复因子",
+            "公平单利比较",
+            "可观察参数实验"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot2",
+          "order": 2,
+          "title": "收益率分析",
+          "goal": "掌握收益率的概念与计算方法。",
+          "dependsOn": [
+            "slot1"
+          ],
+          "requiredCoverage": [
+            "收益率概念"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot3",
+          "order": 3,
+          "title": "统计描述基础",
+          "goal": "理解基础统计量及其描述方法。",
+          "dependsOn": [
+            "slot2"
+          ],
+          "requiredCoverage": [
+            "统计描述基础"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        {
+          "slotId": "slot4",
+          "order": 4,
+          "title": "概率基础与综合应用",
+          "goal": "理解概率基础，并综合应用所学解决实际问题。",
+          "dependsOn": [
+            "slot3"
+          ],
+          "requiredCoverage": [
+            "概率基础",
+            "打牢计算器逻辑、货币时间价值和基础统计。",
+            "完成各版本目标并根据真实作答调整下一活动",
+            "独立迁移练习",
+            "唯一原因判断与实际作答反馈"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        }
+      ],
+      "requiredCoverage": [
+        "计算器基本操作",
+        "现值与终值含义及单位",
+        "双向一期代入",
+        "复利逐期基数",
+        "前期利息再生息",
+        "指数重复因子",
+        "公平单利比较",
+        "可观察参数实验",
+        "收益率概念",
+        "统计描述基础",
+        "概率基础",
+        "打牢计算器逻辑、货币时间价值和基础统计。",
+        "完成各版本目标并根据真实作答调整下一活动",
+        "独立迁移练习",
+        "唯一原因判断与实际作答反馈"
+      ],
+      "inputHash": "d6c988a0a9bb4bf44b0e1be38eeac130c10b9affffe9eb0529662dcdf578547c",
+      "generatedAt": "2026-10-11T18:39:50.400Z"
+    }
+  },
+  "output": {
+    "templateStepId": "slot-select",
+    "status": "computed",
+    "input": {
+      "plan": {
+        "planId": "plan-1e393b78907a15d2",
+        "identity": {
+          "courseId": "cfa--level-1",
+          "syllabusRevisionId": "syl-00b188c8058340e3",
+          "blueprintId": "v2",
+          "learnerId": "default"
+        },
+        "slots": [
+          {
+            "slotId": "slot0",
+            "order": 0,
+            "title": "计算器基础与现值终值概念",
+            "goal": "学会使用计算器，掌握现值与终值的含义、单位及双向一期代入方法。",
+            "dependsOn": [],
+            "requiredCoverage": [
+              "计算器基本操作",
+              "现值与终值含义及单位",
+              "双向一期代入"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot1",
+            "order": 1,
+            "title": "复利计算与利息再生",
+            "goal": "理解复利逐期基数、前期利息再生息、指数重复因子，并能进行公平单利比较与可观察参数实验。",
+            "dependsOn": [
+              "slot0"
+            ],
+            "requiredCoverage": [
+              "复利逐期基数",
+              "前期利息再生息",
+              "指数重复因子",
+              "公平单利比较",
+              "可观察参数实验"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot2",
+            "order": 2,
+            "title": "收益率分析",
+            "goal": "掌握收益率的概念与计算方法。",
+            "dependsOn": [
+              "slot1"
+            ],
+            "requiredCoverage": [
+              "收益率概念"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot3",
+            "order": 3,
+            "title": "统计描述基础",
+            "goal": "理解基础统计量及其描述方法。",
+            "dependsOn": [
+              "slot2"
+            ],
+            "requiredCoverage": [
+              "统计描述基础"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          },
+          {
+            "slotId": "slot4",
+            "order": 4,
+            "title": "概率基础与综合应用",
+            "goal": "理解概率基础，并综合应用所学解决实际问题。",
+            "dependsOn": [
+              "slot3"
+            ],
+            "requiredCoverage": [
+              "概率基础",
+              "打牢计算器逻辑、货币时间价值和基础统计。",
+              "完成各版本目标并根据真实作答调整下一活动",
+              "独立迁移练习",
+              "唯一原因判断与实际作答反馈"
+            ],
+            "requiredSections": [
+              "概念讲解",
+              "示例",
+              "小实验",
+              "小结"
+            ]
+          }
+        ],
+        "requiredCoverage": [
+          "计算器基本操作",
+          "现值与终值含义及单位",
+          "双向一期代入",
+          "复利逐期基数",
+          "前期利息再生息",
+          "指数重复因子",
+          "公平单利比较",
+          "可观察参数实验",
+          "收益率概念",
+          "统计描述基础",
+          "概率基础",
+          "打牢计算器逻辑、货币时间价值和基础统计。",
+          "完成各版本目标并根据真实作答调整下一活动",
+          "独立迁移练习",
+          "唯一原因判断与实际作答反馈"
+        ],
+        "inputHash": "d6c988a0a9bb4bf44b0e1be38eeac130c10b9affffe9eb0529662dcdf578547c",
+        "generatedAt": "2026-10-11T18:39:50.400Z"
+      }
+    },
+    "output": {
+      "selected": {
+        "slotId": "slot0",
+        "order": 0,
+        "title": "计算器基础与现值终值概念",
+        "goal": "学会使用计算器，掌握现值与终值的含义、单位及双向一期代入方法。",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "计算器基本操作",
+          "现值与终值含义及单位",
+          "双向一期代入"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      },
+      "index": 0,
+      "total": 5
+    },
+    "inputHash": "323821fa784e54aaa41ffad889b03c171d8afec3a36ea245665768e86bf4d74a",
+    "outputHash": "eafc4a7ad654c5e67275e66316532fde3e8adaf1eda5a950e5d7176e51884234",
+    "changes": [
+      {
+        "target": "selected",
+        "source": "flow.plan",
+        "pointer": "/0",
+        "value": {
+          "slotId": "slot0",
+          "order": 0,
+          "title": "计算器基础与现值终值概念",
+          "goal": "学会使用计算器，掌握现值与终值的含义、单位及双向一期代入方法。",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "计算器基本操作",
+            "现值与终值含义及单位",
+            "双向一期代入"
+          ],
+          "requiredSections": [
+            "概念讲解",
+            "示例",
+            "小实验",
+            "小结"
+          ]
+        },
+        "valueHash": "141a9710fe60b8c77cdea8cce4b59e4ae380dc8e74329b78d46acd19b6e43aa7"
+      }
+    ],
+    "requiredSources": [],
+    "warnings": []
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "323821fa784e54aaa41ffad889b03c171d8afec3a36ea245665768e86bf4d74a",
+  "outputHash": "f863c97468fe23ee456ef85a3c1da6410459232447ff095787d305377367ef45",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

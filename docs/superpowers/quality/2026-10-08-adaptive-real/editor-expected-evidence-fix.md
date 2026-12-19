@@ -1,0 +1,9 @@
+# Iteration10 契约检测要求遗漏：通用提示词修订
+
+语义RED来自真实iteration10独立审阅：request02.user.learningDesign.progression[0].expectedEvidence指定在不同于例题的现金流上独立计算一期现值并解释折现。request03最终只设置新未来值计算200×1.07和折现除法方向识别题，没有独立新案例现值计算。固定通用量表允许未来值迁移题，但当前冻结契约更具体，不能漏掉其现值检测。正文或摘要声称互逆教学不等于实际完成该项检测。
+
+只读比较真实请求和最终题干/选项确认缺项；根因是前次通用修订显式提取slot.goal、requiredCoverage、章节与当前范围内契约purpose，但未将progression.expectedEvidence纳入逐项检查。此次仅补充draft/editor指令共同核对当前slot范围内expectedEvidence的实际能力和结果量检测。独立新案例计算不能用另一结果量计算或方法/公式/方向识别替代；遵守已有允许题型、不泄题，解释能力按指定要求另检测。前次具体期限/参数及真实展开规则保留。
+
+未写固定CFA数字或模型答案、未加schema/判题器/调用、未改真实raw或published，未变更semantic:not-run。既有两阶段请求集成断言加强expectedEvidence完整进入原draft和editor context，保留原请求冻结、原文metadata、最终payload、严格门和失败边界。没有提示词字面断言，也不把离线GREEN当作模型已遵守：实际semantic验收仍需新真实输出独立审阅。
+
+验证：provider/normalization/driver三个聚焦文件58 tests通过（--maxWorkers=4，2.18秒）；项目typecheck及diffcheck通过。等待独立review_final定向审阅，未进行真实外呼。

@@ -1,0 +1,122 @@
+{
+  "flowId": "flow-b1fb9463-d8dc-409c-9eff-766ca8cdaa83",
+  "stepId": "flow-b1fb9463-d8dc-409c-9eff-766ca8cdaa83-step-010",
+  "record": {
+    "stepId": "flow-b1fb9463-d8dc-409c-9eff-766ca8cdaa83-step-010",
+    "templateStepId": "decode:activity-plan",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "decode:activity-plan",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T18:02:42.924Z",
+    "finishedAt": "2026-10-11T18:02:42.930Z",
+    "durationMilliseconds": 6,
+    "callStarted": null,
+    "inputHash": "b3dc48e5dd95abeaeb85a00d1d1c50f2cfeb9a037442510975ae3e8476a0aae7",
+    "outputHash": "0bf0cba050a539f560aad73b95aea666292f53bdca813543543ff8bde6845022",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "raw": "```json\n{\n  \"slots\": [\n    {\n      \"slotId\": \"slot-0\",\n      \"order\": 0,\n      \"title\": \"货币时间价值基础：现值与终值\",\n      \"goal\": \"掌握货币时间价值的现值与终值含义、单位及双向一期代入计算。\",\n      \"dependsOn\": [],\n      \"requiredCoverage\": [\n        \"掌握货币时间价值的现值与终值含义、单位及双向一期代入计算。\"\n      ],\n      \"requiredSections\": [\n        \"概念讲解\",\n        \"示例\",\n        \"小结\"\n      ]\n    },\n    {\n      \"slotId\": \"slot-1\",\n      \"order\": 1,\n      \"title\": \"复利机制、指数因子与单利比较实验\",\n      \"goal\": \"理解复利的逐期基数、前期利息再生息机制，掌握指数重复因子，并能进行公平单利比较与参数实验。\",\n      \"dependsOn\": [\n        \"slot-0\"\n      ],\n      \"requiredCoverage\": [\n        \"理解复利的逐期基数、前期利息再生息机制，掌握指数重复因子，并能进行公平单利比较与参数实验。\"\n      ],\n      \"requiredSections\": [\n        \"概念讲解\",\n        \"示例\",\n        \"小实验\",\n        \"小结\"\n      ]\n    },\n    {\n      \"slotId\": \"slot-2\",\n      \"order\": 2,\n      \"title\": \"收益率计算与统计描述基础\",\n      \"goal\": \"掌握收益率计算及基础统计描述方法。\",\n      \"dependsOn\": [\n        \"slot-1\"\n      ],\n      \"requiredCoverage\": [\n        \"掌握收益率计算及基础统计描述方法。\"\n      ],\n      \"requiredSections\": [\n        \"概念讲解\",\n        \"示例\",\n        \"小实验\",\n        \"小结\"\n      ]\n    },\n    {\n      \"slotId\": \"slot-3\",\n      \"order\": 3,\n      \"title\": \"概率基础与综合迁移应用\",\n      \"goal\": \"理解概率基础，并综合应用前述知识解决实际问题，完成独立迁移练习与唯一原因判断。\",\n      \"dependsOn\": [\n        \"slot-2\"\n      ],\n      \"requiredCoverage\": [\n        \"打牢计算器逻辑、货币时间价值和基础统计。\",\n        \"完成各版本目标并根据真实作答调整下一活动\",\n        \"独立迁移练习\",\n        \"唯一原因判断与实际作答反馈\",\n        \"理解概率基础，并综合应用前述知识解决实际问题。\"\n      ],\n      \"requiredSections\": [\n        \"概念讲解\",\n        \"示例\",\n        \"小实验\",\n        \"小结\"\n      ]\n    }\n  ],\n  \"requiredCoverage\": [\n    \"打牢计算器逻辑、货币时间价值和基础统计。\",\n    \"完成各版本目标并根据真实作答调整下一活动\",\n    \"独立迁移练习\",\n    \"唯一原因判断与实际作答反馈\",\n    \"掌握货币时间价值的现值与终值含义、单位及双向一期代入计算。\",\n    \"理解复利的逐期基数、前期利息再生息机制，掌握指数重复因子，并能进行公平单利比较与参数实验。\",\n    \"掌握收益率计算及基础统计描述方法。\",\n    \"理解概率基础，并综合应用前述知识解决实际问题。\"\n  ]\n}\n```"
+  },
+  "output": {
+    "slots": [
+      {
+        "slotId": "slot-0",
+        "order": 0,
+        "title": "货币时间价值基础：现值与终值",
+        "goal": "掌握货币时间价值的现值与终值含义、单位及双向一期代入计算。",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "掌握货币时间价值的现值与终值含义、单位及双向一期代入计算。"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小结"
+        ]
+      },
+      {
+        "slotId": "slot-1",
+        "order": 1,
+        "title": "复利机制、指数因子与单利比较实验",
+        "goal": "理解复利的逐期基数、前期利息再生息机制，掌握指数重复因子，并能进行公平单利比较与参数实验。",
+        "dependsOn": [
+          "slot-0"
+        ],
+        "requiredCoverage": [
+          "理解复利的逐期基数、前期利息再生息机制，掌握指数重复因子，并能进行公平单利比较与参数实验。"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      },
+      {
+        "slotId": "slot-2",
+        "order": 2,
+        "title": "收益率计算与统计描述基础",
+        "goal": "掌握收益率计算及基础统计描述方法。",
+        "dependsOn": [
+          "slot-1"
+        ],
+        "requiredCoverage": [
+          "掌握收益率计算及基础统计描述方法。"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      },
+      {
+        "slotId": "slot-3",
+        "order": 3,
+        "title": "概率基础与综合迁移应用",
+        "goal": "理解概率基础，并综合应用前述知识解决实际问题，完成独立迁移练习与唯一原因判断。",
+        "dependsOn": [
+          "slot-2"
+        ],
+        "requiredCoverage": [
+          "打牢计算器逻辑、货币时间价值和基础统计。",
+          "完成各版本目标并根据真实作答调整下一活动",
+          "独立迁移练习",
+          "唯一原因判断与实际作答反馈",
+          "理解概率基础，并综合应用前述知识解决实际问题。"
+        ],
+        "requiredSections": [
+          "概念讲解",
+          "示例",
+          "小实验",
+          "小结"
+        ]
+      }
+    ],
+    "requiredCoverage": [
+      "打牢计算器逻辑、货币时间价值和基础统计。",
+      "完成各版本目标并根据真实作答调整下一活动",
+      "独立迁移练习",
+      "唯一原因判断与实际作答反馈",
+      "掌握货币时间价值的现值与终值含义、单位及双向一期代入计算。",
+      "理解复利的逐期基数、前期利息再生息机制，掌握指数重复因子，并能进行公平单利比较与参数实验。",
+      "掌握收益率计算及基础统计描述方法。",
+      "理解概率基础，并综合应用前述知识解决实际问题。"
+    ]
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "b3dc48e5dd95abeaeb85a00d1d1c50f2cfeb9a037442510975ae3e8476a0aae7",
+  "outputHash": "0bf0cba050a539f560aad73b95aea666292f53bdca813543543ff8bde6845022",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

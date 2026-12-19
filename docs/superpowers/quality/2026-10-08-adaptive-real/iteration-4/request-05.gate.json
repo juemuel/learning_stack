@@ -1,0 +1,8 @@
+{
+  "stage": "raw-before-compile",
+  "ok": false,
+  "errorCode": "QUALITY_GATE_FAILED",
+  "issues": [
+    "missing slot section: 概念讲解"
+  ]
+}

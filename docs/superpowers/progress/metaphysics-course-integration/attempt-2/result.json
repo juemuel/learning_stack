@@ -1,0 +1,13 @@
+{
+  "codeRevision": "1867d3d0",
+  "runId": "run-0173ede5f8d04036",
+  "jobId": "adapt-job-752c1262400b4b33",
+  "attemptNo": 2,
+  "published": true,
+  "structuralGate": "passed",
+  "independentQuality": "failed",
+  "reason": "Relationship checkpoint leaves compared pairs and direction unspecified",
+  "actualProviderResponses": 2,
+  "userAttempts": 0,
+  "inputHash": "bad63d7e064b9ddb78d196539c64df8e5547196dfa8b3ad1132cc7bb329a2a0e"
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "file": "scripts/start-learning-studio.ps1",
+    "beforeHash": null,
+    "afterHash": "758e7efa245b08954309572f7fa272ccaf877d353d506cfb47b9cf6ac4f67d1b",
+    "applied": true
+  },
+  {
+    "file": "AGENTS.md",
+    "beforeHash": null,
+    "afterHash": "6753f2d08dcb7c809c3bec7562b72c75f4fa0aee66290b22956b2bca1bcb447d",
+    "applied": true
+  },
+  {
+    "file": "apps/learning-studio/tests/scripts/local-workspace-start.test.ts",
+    "beforeHash": null,
+    "afterHash": "85336af5ac9f885be62e4bc20ffd3e3a39fa5b23e02bef9ce0347a43012d66fc",
+    "applied": true
+  },
+  {
+    "file": "apps/learning-studio/README.md",
+    "beforeHash": "1f1c5cf170126fafa45016ae49cf020e6a7a4594726aab12ae0020382017b6d5",
+    "afterHash": "deec87fc1633f301659174aea40d0e9199f4a044cb9f7ae41e5e05de6a1ba85d",
+    "applied": true
+  }
+]

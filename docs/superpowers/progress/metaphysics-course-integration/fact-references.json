@@ -1,0 +1,21 @@
+{
+  "calendarReference": {
+    "title": "香港天文台：天干和地支",
+    "url": "https://www.hko.gov.hk/sc/gts/time/stemsandbranches.htm",
+    "supports": ["十干十二支顺序", "六十干支循环", "十二时辰"]
+  },
+  "traditionalRuleReferences": [
+    {
+      "title": "三命通会卷五：论古人立印食官财名义（原文）",
+      "url": "https://zh.wikisource.org/zh-hant/三命通會/卷五",
+      "location": "首节，以甲乙为例及五行展转生克的段落",
+      "supports": ["十干的五行分组", "甲阳乙阴", "五行生克循环作为传统约定"]
+    },
+    {
+      "title": "三命通会卷一：论五行生剋（原文）",
+      "url": "https://zh.wikisource.org/zh-hant/三命通會/卷一",
+      "supports": ["五行生克作为历史符号系统规则"]
+    }
+  ],
+  "interpretationLimit": "古籍仅用来核对传统规则，不以其预测、医学、人事比附等段落证明现实效力、科学因果或个人结论。课程象意简化必须保留约定和理性边界。"
+}

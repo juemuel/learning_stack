@@ -1,0 +1,437 @@
+{
+  "flowId": "flow-d30eeb36-476d-4d89-b0ca-4243353a2483",
+  "stepId": "flow-d30eeb36-476d-4d89-b0ca-4243353a2483-step-011",
+  "record": {
+    "stepId": "flow-d30eeb36-476d-4d89-b0ca-4243353a2483-step-011",
+    "templateStepId": "plan-gate",
+    "kind": "gate",
+    "nodeId": null,
+    "operationId": "plan-gate",
+    "status": "failed",
+    "reason": "unallocated section: 结构化框架; unallocated section: 书面撰写技巧; unallocated section: 口头表达技巧; unallocated section: 案例与实践",
+    "startedAt": "2026-10-10T23:16:27.009Z",
+    "finishedAt": "2026-10-10T23:16:27.015Z",
+    "durationMilliseconds": 6,
+    "callStarted": null,
+    "inputHash": "d1a06f493d3d8cfc248e85388e35cf17b016cb75317fd20e2d18dfc53e60667c",
+    "outputHash": "88c0a58b5ca4dfd8bfd99384ccdb8c7892a265e3587b0f11736e8675dadb8818",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": [
+      "unallocated section: 结构化框架",
+      "unallocated section: 书面撰写技巧",
+      "unallocated section: 口头表达技巧",
+      "unallocated section: 案例与实践"
+    ]
+  },
+  "input": {
+    "context": {
+      "identity": {
+        "courseId": "flow-trial",
+        "syllabusRevisionId": "syl-flowtrial",
+        "blueprintId": "v1",
+        "learnerId": "default"
+      },
+      "contractRevisionId": "ctr-flowtrial",
+      "learningDesign": {
+        "courseMode": "work-report-skills",
+        "learnerLevel": "beginner",
+        "competencyGoal": "能够独立分析工作内容，组织清晰结构，并制作出重点突出的工作汇报。",
+        "competencyVerbs": [
+          "分析",
+          "组织",
+          "制作"
+        ],
+        "progression": [
+          {
+            "stage": "建立认知",
+            "purpose": "理解工作汇报的核心要素与价值",
+            "expectedEvidence": [
+              "能列出汇报的关键要素",
+              "能区分汇报类型"
+            ]
+          },
+          {
+            "stage": "结构化思维",
+            "purpose": "掌握金字塔原理，学会搭建汇报框架",
+            "expectedEvidence": [
+              "能运用金字塔原理搭建框架",
+              "能识别逻辑漏洞"
+            ]
+          },
+          {
+            "stage": "书面汇报",
+            "purpose": "学习撰写简洁有力的书面报告",
+            "expectedEvidence": [
+              "能独立撰写一份结构完整的书面汇报"
+            ]
+          },
+          {
+            "stage": "口头汇报",
+            "purpose": "提升口头表达与演示技巧",
+            "expectedEvidence": [
+              "能流畅进行5-10分钟的口头汇报"
+            ]
+          },
+          {
+            "stage": "综合应用",
+            "purpose": "整合所学，应对复杂汇报场景",
+            "expectedEvidence": [
+              "能在模拟场景中完成一次综合汇报"
+            ]
+          }
+        ],
+        "learningUnit": {
+          "label": "工作汇报基础",
+          "rationale": "作为课程起点，建立对汇报的整体认识",
+          "expectedScope": "了解汇报定义、常见类型、核心要素"
+        },
+        "assessment": {
+          "purpose": "评估学习者对工作汇报知识与技能的掌握程度，包括理解、应用和创造",
+          "formats": [
+            "single-choice",
+            "multiple-choice",
+            "short-answer"
+          ],
+          "relationshipPattern": "形成性评价与总结性评价相结合，每个阶段后设置小测验，课程末设置综合评估",
+          "feedbackMode": "提供答案解析与个性化改进建议"
+        },
+        "contentPolicy": {
+          "requiredSections": [
+            "汇报概念与类型",
+            "结构化框架",
+            "书面撰写技巧",
+            "口头表达技巧",
+            "案例与实践"
+          ],
+          "optionalSections": [
+            "高级演讲技巧",
+            "跨文化沟通",
+            "数字化工具应用"
+          ],
+          "excludedSections": [
+            "特定行业专业知识",
+            "高级修辞学",
+            "过于复杂的视觉设计"
+          ],
+          "loadRules": [
+            {
+              "metric": "每单元核心概念数量",
+              "target": "3-5",
+              "maximum": 5,
+              "unit": "个"
+            }
+          ]
+        },
+        "grounding": {
+          "userSources": [],
+          "authorityBoundary": "基于通用职场沟通理论，不涉及特定公司文化或行业标准",
+          "freshnessRequirement": "建议每两年更新案例与模板"
+        },
+        "interactionPolicy": {
+          "pacing": "循序渐进，每阶段包含学习、练习、反馈环节",
+          "attemptBeforeFeedback": true,
+          "progressionRule": "完成前一阶段练习且正确率达到80%方可解锁下一阶段"
+        },
+        "masteryPolicy": {
+          "completionEvidence": [
+            "完成所有阶段练习",
+            "提交最终汇报作品"
+          ],
+          "masteryEvidence": [
+            "在模拟评估中获得85分以上",
+            "能独立完成一份结构完整、逻辑清晰的汇报"
+          ],
+          "reviewTrigger": "当某阶段评估正确率低于80%时，触发复习推荐",
+          "promotionRule": "通过最终综合评估即可结业"
+        }
+      },
+      "teachingNorms": {
+        "languageStyle": "专业清晰、鼓励引导、适合初学者",
+        "learningDesign": {
+          "courseMode": "work-report-skills",
+          "learnerLevel": "beginner",
+          "competencyGoal": "能够独立分析工作内容，组织清晰结构，并制作出重点突出的工作汇报。",
+          "competencyVerbs": [
+            "分析",
+            "组织",
+            "制作"
+          ],
+          "progression": [
+            {
+              "stage": "建立认知",
+              "purpose": "理解工作汇报的核心要素与价值",
+              "expectedEvidence": [
+                "能列出汇报的关键要素",
+                "能区分汇报类型"
+              ]
+            },
+            {
+              "stage": "结构化思维",
+              "purpose": "掌握金字塔原理，学会搭建汇报框架",
+              "expectedEvidence": [
+                "能运用金字塔原理搭建框架",
+                "能识别逻辑漏洞"
+              ]
+            },
+            {
+              "stage": "书面汇报",
+              "purpose": "学习撰写简洁有力的书面报告",
+              "expectedEvidence": [
+                "能独立撰写一份结构完整的书面汇报"
+              ]
+            },
+            {
+              "stage": "口头汇报",
+              "purpose": "提升口头表达与演示技巧",
+              "expectedEvidence": [
+                "能流畅进行5-10分钟的口头汇报"
+              ]
+            },
+            {
+              "stage": "综合应用",
+              "purpose": "整合所学，应对复杂汇报场景",
+              "expectedEvidence": [
+                "能在模拟场景中完成一次综合汇报"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "工作汇报基础",
+            "rationale": "作为课程起点，建立对汇报的整体认识",
+            "expectedScope": "了解汇报定义、常见类型、核心要素"
+          },
+          "assessment": {
+            "purpose": "评估学习者对工作汇报知识与技能的掌握程度，包括理解、应用和创造",
+            "formats": [
+              "single-choice",
+              "multiple-choice",
+              "short-answer"
+            ],
+            "relationshipPattern": "形成性评价与总结性评价相结合，每个阶段后设置小测验，课程末设置综合评估",
+            "feedbackMode": "提供答案解析与个性化改进建议"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "汇报概念与类型",
+              "结构化框架",
+              "书面撰写技巧",
+              "口头表达技巧",
+              "案例与实践"
+            ],
+            "optionalSections": [
+              "高级演讲技巧",
+              "跨文化沟通",
+              "数字化工具应用"
+            ],
+            "excludedSections": [
+              "特定行业专业知识",
+              "高级修辞学",
+              "过于复杂的视觉设计"
+            ],
+            "loadRules": [
+              {
+                "metric": "每单元核心概念数量",
+                "target": "3-5",
+                "maximum": 5,
+                "unit": "个"
+              }
+            ]
+          },
+          "grounding": {
+            "userSources": [],
+            "authorityBoundary": "基于通用职场沟通理论，不涉及特定公司文化或行业标准",
+            "freshnessRequirement": "建议每两年更新案例与模板"
+          },
+          "interactionPolicy": {
+            "pacing": "循序渐进，每阶段包含学习、练习、反馈环节",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "完成前一阶段练习且正确率达到80%方可解锁下一阶段"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "完成所有阶段练习",
+              "提交最终汇报作品"
+            ],
+            "masteryEvidence": [
+              "在模拟评估中获得85分以上",
+              "能独立完成一份结构完整、逻辑清晰的汇报"
+            ],
+            "reviewTrigger": "当某阶段评估正确率低于80%时，触发复习推荐",
+            "promotionRule": "通过最终综合评估即可结业"
+          }
+        },
+        "interactionRules": [
+          "循序渐进：每阶段包含学习、练习、反馈三个环节",
+          "先尝试后反馈：学习者须完成练习才能查看答案解析与改进建议",
+          "进度解锁：完成前一阶段练习且正确率达到80%方可解锁下一阶段",
+          "评估方式：采用单选题、多选题和简答题进行形成性与总结性评价",
+          "综合评估：课程末设置综合汇报作品评估，通过即可结业"
+        ],
+        "requiredContentSections": [
+          "汇报概念与类型",
+          "结构化框架",
+          "书面撰写技巧",
+          "口头表达技巧",
+          "案例与实践"
+        ]
+      },
+      "blueprint": {
+        "id": "v1",
+        "title": "建立认知",
+        "introduction": "了解工作汇报的基本概念、类型和核心要素，认识汇报的价值。",
+        "learningGoal": "能列出汇报的关键要素，能区分汇报类型。",
+        "scope": "汇报的定义与重要性；常见汇报类型（如周报、月报、项目报告等）；汇报的核心要素（目标、受众、内容、结构等）。",
+        "estimatedStudyTime": "2小时",
+        "boundaries": {
+          "professional": [
+            "基于通用职场沟通理论",
+            "不涉及特定公司文化或行业标准"
+          ],
+          "safety": [
+            "避免涉及公司机密与个人隐私"
+          ],
+          "copyright": [
+            "引用案例需注明出处"
+          ]
+        }
+      },
+      "previousSummaries": []
+    },
+    "output": {
+      "slots": [
+        {
+          "slotId": "slot0",
+          "order": 0,
+          "title": "汇报的定义与重要性",
+          "goal": "理解汇报的定义和重要性",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "理解汇报的基本概念"
+          ],
+          "requiredSections": [
+            "汇报概念与类型"
+          ]
+        },
+        {
+          "slotId": "slot1",
+          "order": 1,
+          "title": "常见汇报类型",
+          "goal": "能区分常见的汇报类型",
+          "dependsOn": [
+            "slot0"
+          ],
+          "requiredCoverage": [
+            "识别周报、月报等常见类型"
+          ],
+          "requiredSections": [
+            "汇报概念与类型"
+          ]
+        },
+        {
+          "slotId": "slot2",
+          "order": 2,
+          "title": "汇报的核心要素与综合理解",
+          "goal": "能列出汇报的关键要素，能区分汇报类型",
+          "dependsOn": [
+            "slot1"
+          ],
+          "requiredCoverage": [
+            "理解工作汇报的核心要素与价值",
+            "能列出汇报的关键要素",
+            "能区分汇报类型",
+            "能列出汇报的关键要素，能区分汇报类型。"
+          ],
+          "requiredSections": [
+            "汇报概念与类型"
+          ]
+        }
+      ],
+      "requiredCoverage": [
+        "理解汇报的基本概念",
+        "识别周报、月报等常见类型",
+        "理解工作汇报的核心要素与价值",
+        "能列出汇报的关键要素",
+        "能区分汇报类型",
+        "能列出汇报的关键要素，能区分汇报类型。"
+      ]
+    }
+  },
+  "output": {
+    "slots": [
+      {
+        "slotId": "slot0",
+        "order": 0,
+        "title": "汇报的定义与重要性",
+        "goal": "理解汇报的定义和重要性",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "理解汇报的基本概念"
+        ],
+        "requiredSections": [
+          "汇报概念与类型"
+        ]
+      },
+      {
+        "slotId": "slot1",
+        "order": 1,
+        "title": "常见汇报类型",
+        "goal": "能区分常见的汇报类型",
+        "dependsOn": [
+          "slot0"
+        ],
+        "requiredCoverage": [
+          "识别周报、月报等常见类型"
+        ],
+        "requiredSections": [
+          "汇报概念与类型"
+        ]
+      },
+      {
+        "slotId": "slot2",
+        "order": 2,
+        "title": "汇报的核心要素与综合理解",
+        "goal": "能列出汇报的关键要素，能区分汇报类型",
+        "dependsOn": [
+          "slot1"
+        ],
+        "requiredCoverage": [
+          "理解工作汇报的核心要素与价值",
+          "能列出汇报的关键要素",
+          "能区分汇报类型",
+          "能列出汇报的关键要素，能区分汇报类型。"
+        ],
+        "requiredSections": [
+          "汇报概念与类型"
+        ]
+      }
+    ],
+    "requiredCoverage": [
+      "理解汇报的基本概念",
+      "识别周报、月报等常见类型",
+      "理解工作汇报的核心要素与价值",
+      "能列出汇报的关键要素",
+      "能区分汇报类型",
+      "能列出汇报的关键要素，能区分汇报类型。"
+    ]
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "d1a06f493d3d8cfc248e85388e35cf17b016cb75317fd20e2d18dfc53e60667c",
+  "outputHash": "88c0a58b5ca4dfd8bfd99384ccdb8c7892a265e3587b0f11736e8675dadb8818",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": {
+    "ok": false,
+    "errorCode": "QUALITY_GATE_FAILED",
+    "issues": [
+      "unallocated section: 结构化框架",
+      "unallocated section: 书面撰写技巧",
+      "unallocated section: 口头表达技巧",
+      "unallocated section: 案例与实践"
+    ]
+  }
+}

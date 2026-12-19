@@ -1,0 +1,7 @@
+[
+  {
+    "name": "wrong-then-correct",
+    "status": "failed",
+    "reason": "Generation {\"status\":\"failed\",\"jobId\":\"adapt-job-81256f9cd9e64925\",\"slotId\":\"slot-tvm\",\"errorCode\":\"AI_UNAVAILABLE\"}"
+  }
+]

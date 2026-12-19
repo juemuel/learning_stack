@@ -1,0 +1,149 @@
+{
+  "flowId": "flow-848d796d-3e79-4a51-af7b-bf2271ae4884",
+  "stepId": "flow-848d796d-3e79-4a51-af7b-bf2271ae4884-step-012",
+  "record": {
+    "stepId": "flow-848d796d-3e79-4a51-af7b-bf2271ae4884-step-012",
+    "templateStepId": "slot-select",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "slot-select",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-09T14:30:58.348Z",
+    "finishedAt": "2026-10-09T14:30:58.351Z",
+    "durationMilliseconds": 3,
+    "callStarted": null,
+    "inputHash": "428fd85aecba0559c30e960552baabbcdeee2c20a8a779be67f68abddaa46bea",
+    "outputHash": "7a99f555f470f75cfdca44e1e511a1746b35d7bfafce186347aba322baa17f72",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "plan": {
+      "planId": "plan-d2d5b18593349efe",
+      "identity": {
+        "courseId": "flow-trial",
+        "syllabusRevisionId": "syl-flowtrial",
+        "blueprintId": "v1",
+        "learnerId": "default"
+      },
+      "slots": [
+        {
+          "slotId": "fixture-slot",
+          "order": 0,
+          "title": "plan-marker",
+          "goal": "能计算复利终值并解释变化 contract-marker",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "能计算复利终值并解释变化 contract-marker"
+          ],
+          "requiredSections": [
+            "讲解",
+            "例子",
+            "小结"
+          ]
+        }
+      ],
+      "requiredCoverage": [
+        "能计算复利终值并解释变化 contract-marker"
+      ],
+      "inputHash": "45afebda7860050404f7532cf68a8b1cf1bfe701f8702eb0c3c7799c9827c5a1",
+      "generatedAt": "2026-10-09T14:30:58.337Z"
+    }
+  },
+  "output": {
+    "templateStepId": "slot-select",
+    "status": "computed",
+    "input": {
+      "plan": {
+        "planId": "plan-d2d5b18593349efe",
+        "identity": {
+          "courseId": "flow-trial",
+          "syllabusRevisionId": "syl-flowtrial",
+          "blueprintId": "v1",
+          "learnerId": "default"
+        },
+        "slots": [
+          {
+            "slotId": "fixture-slot",
+            "order": 0,
+            "title": "plan-marker",
+            "goal": "能计算复利终值并解释变化 contract-marker",
+            "dependsOn": [],
+            "requiredCoverage": [
+              "能计算复利终值并解释变化 contract-marker"
+            ],
+            "requiredSections": [
+              "讲解",
+              "例子",
+              "小结"
+            ]
+          }
+        ],
+        "requiredCoverage": [
+          "能计算复利终值并解释变化 contract-marker"
+        ],
+        "inputHash": "45afebda7860050404f7532cf68a8b1cf1bfe701f8702eb0c3c7799c9827c5a1",
+        "generatedAt": "2026-10-09T14:30:58.337Z"
+      }
+    },
+    "output": {
+      "selected": {
+        "slotId": "fixture-slot",
+        "order": 0,
+        "title": "plan-marker",
+        "goal": "能计算复利终值并解释变化 contract-marker",
+        "dependsOn": [],
+        "requiredCoverage": [
+          "能计算复利终值并解释变化 contract-marker"
+        ],
+        "requiredSections": [
+          "讲解",
+          "例子",
+          "小结"
+        ]
+      },
+      "index": 0,
+      "total": 1
+    },
+    "inputHash": "428fd85aecba0559c30e960552baabbcdeee2c20a8a779be67f68abddaa46bea",
+    "outputHash": "8aafeb0b4dc5a5605fc2185c67bd7b38737a08b98a175be5ceccb21283fefcab",
+    "changes": [
+      {
+        "target": "selected",
+        "source": "flow.plan",
+        "pointer": "/0",
+        "value": {
+          "slotId": "fixture-slot",
+          "order": 0,
+          "title": "plan-marker",
+          "goal": "能计算复利终值并解释变化 contract-marker",
+          "dependsOn": [],
+          "requiredCoverage": [
+            "能计算复利终值并解释变化 contract-marker"
+          ],
+          "requiredSections": [
+            "讲解",
+            "例子",
+            "小结"
+          ]
+        },
+        "valueHash": "64c8fc668fc93dc6ef0c582c06bb9643ce10872c37d3617dd9589c081bc913a3"
+      }
+    ],
+    "requiredSources": [],
+    "warnings": []
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "428fd85aecba0559c30e960552baabbcdeee2c20a8a779be67f68abddaa46bea",
+  "outputHash": "7a99f555f470f75cfdca44e1e511a1746b35d7bfafce186347aba322baa17f72",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null,
+  "artifactHash": "451f5da1fedb88786c9b59bd3dc1d3b05fc69b1fd73d32ad15a5882b66091056"
+}

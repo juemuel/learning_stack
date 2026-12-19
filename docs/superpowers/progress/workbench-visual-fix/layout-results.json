@@ -1,0 +1,56 @@
+[
+  {
+    "title": "工作台1280",
+    "width": 1280,
+    "height": 800,
+    "mainWidth": 1064,
+    "maxWidth": "none",
+    "canvasHeight": 560,
+    "canvasPercent": 70,
+    "barBottom": 168,
+    "canvasTop": 201,
+    "overflow": false
+  },
+  {
+    "title": "工作台1440",
+    "width": 1440,
+    "height": 900,
+    "mainWidth": 1224,
+    "maxWidth": "none",
+    "canvasHeight": 660,
+    "canvasPercent": 73.33333333333333,
+    "barBottom": 168,
+    "canvasTop": 201,
+    "overflow": false
+  },
+  {
+    "title": "工作台520",
+    "width": 520,
+    "height": 800,
+    "mainWidth": 520,
+    "maxWidth": "none",
+    "canvasHeight": 558,
+    "canvasPercent": 69.75,
+    "barBottom": 170,
+    "canvasTop": 203,
+    "overflow": false
+  },
+  {
+    "title": "课程1440",
+    "width": 1440,
+    "height": 900,
+    "mainWidth": 1209,
+    "maxWidth": "none",
+    "canvasPercent": null,
+    "overflow": false
+  },
+  {
+    "title": "课程520",
+    "width": 520,
+    "height": 800,
+    "mainWidth": 505,
+    "maxWidth": "none",
+    "canvasPercent": null,
+    "overflow": false
+  }
+]

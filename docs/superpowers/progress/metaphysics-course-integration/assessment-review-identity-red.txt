@@ -1,0 +1,664 @@
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/adaptive/adaptive-assessment-review.test.ts (31 tests | 7 failed) 1354ms
+   × even matching malformed question identities fail before normalization: missing ID 45ms
+   × even matching malformed question identities fail before normalization: null question 42ms
+   × even matching malformed question identities fail before normalization: nonobject question 42ms
+   × even matching malformed question identities fail before normalization: duplicate ID 40ms
+   × even matching malformed question identities fail before normalization: empty ID 40ms
+   × even matching malformed question identities fail before normalization: illegal ID 44ms
+   × even matching malformed question identities fail before normalization: too long ID 42ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > even matching malformed question identities fail before normalization: missing ID
+AssertionError: promise resolved "{ …(4) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "activity": {
++     "completionRule": {
++       "type": "required-questions-correct",
++     },
++     "contentBlocks": [
++       {
++         "blockId": "slot-0-body",
++         "paragraphs": [
++           "在新符号组合中分类并编码",
++         ],
++         "type": "prose",
++       },
++     ],
++     "id": "slot-0",
++     "kind": "reading",
++     "purpose": "在新符号组合中分类并编码",
++     "questionBindings": [
++       {
++         "bindingId": "b0",
++         "order": 0,
++         "placement": "activity-end",
++         "questionId": "q1",
++         "required": true,
++       },
++       {
++         "bindingId": "b1",
++         "order": 1,
++         "placement": "activity-end",
++         "questionId": "q2",
++         "required": true,
++       },
++     ],
++     "title": "Classify",
++   },
++   "coveredGoals": [
++     "在新符号组合中分类并编码",
++   ],
++   "questions": [
++     {
++       "accepted": {
++         "normalize": "trim",
++         "values": [
++           "类别",
++         ],
++       },
++       "aiEnhanceFeedback": false,
++       "feedback": {
++         "correct": "依据分类规则",
++         "incorrect": "回看条件",
++       },
++       "knowledgePointIds": [],
++       "prompt": "按给定规则分类",
++       "reviewable": true,
++       "type": "short-answer",
++     },
++     {
++       "accepted": {
++         "normalize": "trim",
++         "values": [
++           "类别",
++         ],
++       },
++       "aiEnhanceFeedback": false,
++       "feedback": {
++         "correct": "依据分类规则",
++         "incorrect": "回看条件",
++       },
++       "id": "q2",
++       "knowledgePointIds": [],
++       "prompt": "按给定规则分类",
++       "reviewable": true,
++       "type": "short-answer",
++     },
++   ],
++   "teachingSummary": "Concept, terminology, example and derivation retained.",
+  }
+
+ ❯ tests/adaptive/adaptive-assessment-review.test.ts:141:50
+    139|   else edited.questions[0].id = "q".repeat(129);
+    140|   const p = pipeline([edited, edited, edited]);
+    141|   await expect(p.generator.generateActivity(ctx)).rejects.toMatchObjec…
+       |                                                  ^
+    142|   expect(p.normalizations).toEqual([]);
+    143| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > even matching malformed question identities fail before normalization: null question
+AssertionError: promise resolved "{ …(4) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "activity": {
++     "completionRule": {
++       "type": "required-questions-correct",
++     },
++     "contentBlocks": [
++       {
++         "blockId": "slot-0-body",
++         "paragraphs": [
++           "在新符号组合中分类并编码",
++         ],
++         "type": "prose",
++       },
++     ],
++     "id": "slot-0",
++     "kind": "reading",
++     "purpose": "在新符号组合中分类并编码",
++     "questionBindings": [
++       {
++         "bindingId": "b0",
++         "order": 0,
++         "placement": "activity-end",
++         "questionId": "q1",
++         "required": true,
++       },
++       {
++         "bindingId": "b1",
++         "order": 1,
++         "placement": "activity-end",
++         "questionId": "q2",
++         "required": true,
++       },
++     ],
++     "title": "Classify",
++   },
++   "coveredGoals": [
++     "在新符号组合中分类并编码",
++   ],
++   "questions": [
++     null,
++     {
++       "accepted": {
++         "normalize": "trim",
++         "values": [
++           "类别",
++         ],
++       },
++       "aiEnhanceFeedback": false,
++       "feedback": {
++         "correct": "依据分类规则",
++         "incorrect": "回看条件",
++       },
++       "id": "q2",
++       "knowledgePointIds": [],
++       "prompt": "按给定规则分类",
++       "reviewable": true,
++       "type": "short-answer",
++     },
++   ],
++   "teachingSummary": "Concept, terminology, example and derivation retained.",
+  }
+
+ ❯ tests/adaptive/adaptive-assessment-review.test.ts:141:50
+    139|   else edited.questions[0].id = "q".repeat(129);
+    140|   const p = pipeline([edited, edited, edited]);
+    141|   await expect(p.generator.generateActivity(ctx)).rejects.toMatchObjec…
+       |                                                  ^
+    142|   expect(p.normalizations).toEqual([]);
+    143| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > even matching malformed question identities fail before normalization: nonobject question
+AssertionError: promise resolved "{ …(4) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "activity": {
++     "completionRule": {
++       "type": "required-questions-correct",
++     },
++     "contentBlocks": [
++       {
++         "blockId": "slot-0-body",
++         "paragraphs": [
++           "在新符号组合中分类并编码",
++         ],
++         "type": "prose",
++       },
++     ],
++     "id": "slot-0",
++     "kind": "reading",
++     "purpose": "在新符号组合中分类并编码",
++     "questionBindings": [
++       {
++         "bindingId": "b0",
++         "order": 0,
++         "placement": "activity-end",
++         "questionId": "q1",
++         "required": true,
++       },
++       {
++         "bindingId": "b1",
++         "order": 1,
++         "placement": "activity-end",
++         "questionId": "q2",
++         "required": true,
++       },
++     ],
++     "title": "Classify",
++   },
++   "coveredGoals": [
++     "在新符号组合中分类并编码",
++   ],
++   "questions": [
++     "not a question",
++     {
++       "accepted": {
++         "normalize": "trim",
++         "values": [
++           "类别",
++         ],
++       },
++       "aiEnhanceFeedback": false,
++       "feedback": {
++         "correct": "依据分类规则",
++         "incorrect": "回看条件",
++       },
++       "id": "q2",
++       "knowledgePointIds": [],
++       "prompt": "按给定规则分类",
++       "reviewable": true,
++       "type": "short-answer",
++     },
++   ],
++   "teachingSummary": "Concept, terminology, example and derivation retained.",
+  }
+
+ ❯ tests/adaptive/adaptive-assessment-review.test.ts:141:50
+    139|   else edited.questions[0].id = "q".repeat(129);
+    140|   const p = pipeline([edited, edited, edited]);
+    141|   await expect(p.generator.generateActivity(ctx)).rejects.toMatchObjec…
+       |                                                  ^
+    142|   expect(p.normalizations).toEqual([]);
+    143| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > even matching malformed question identities fail before normalization: duplicate ID
+AssertionError: promise resolved "{ …(4) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "activity": {
++     "completionRule": {
++       "type": "required-questions-correct",
++     },
++     "contentBlocks": [
++       {
++         "blockId": "slot-0-body",
++         "paragraphs": [
++           "在新符号组合中分类并编码",
++         ],
++         "type": "prose",
++       },
++     ],
++     "id": "slot-0",
++     "kind": "reading",
++     "purpose": "在新符号组合中分类并编码",
++     "questionBindings": [
++       {
++         "bindingId": "b0",
++         "order": 0,
++         "placement": "activity-end",
++         "questionId": "q1",
++         "required": true,
++       },
++       {
++         "bindingId": "b1",
++         "order": 1,
++         "placement": "activity-end",
++         "questionId": "q2",
++         "required": true,
++       },
++     ],
++     "title": "Classify",
++   },
++   "coveredGoals": [
++     "在新符号组合中分类并编码",
++   ],
++   "questions": [
++     {
++       "accepted": {
++         "normalize": "trim",
++         "values": [
++           "类别",
++         ],
++       },
++       "aiEnhanceFeedback": false,
++       "feedback": {
++         "correct": "依据分类规则",
++         "incorrect": "回看条件",
++       },
++       "id": "q1",
++       "knowledgePointIds": [],
++       "prompt": "按给定规则分类",
++       "reviewable": true,
++       "type": "short-answer",
++     },
++     {
++       "accepted": {
++         "normalize": "trim",
++         "values": [
++           "类别",
++         ],
++       },
++       "aiEnhanceFeedback": false,
++       "feedback": {
++         "correct": "依据分类规则",
++         "incorrect": "回看条件",
++       },
++       "id": "q1",
++       "knowledgePointIds": [],
++       "prompt": "按给定规则分类",
++       "reviewable": true,
++       "type": "short-answer",
++     },
++   ],
++   "teachingSummary": "Concept, terminology, example and derivation retained.",
+  }
+
+ ❯ tests/adaptive/adaptive-assessment-review.test.ts:141:50
+    139|   else edited.questions[0].id = "q".repeat(129);
+    140|   const p = pipeline([edited, edited, edited]);
+    141|   await expect(p.generator.generateActivity(ctx)).rejects.toMatchObjec…
+       |                                                  ^
+    142|   expect(p.normalizations).toEqual([]);
+    143| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > even matching malformed question identities fail before normalization: empty ID
+AssertionError: promise resolved "{ …(4) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "activity": {
++     "completionRule": {
++       "type": "required-questions-correct",
++     },
++     "contentBlocks": [
++       {
++         "blockId": "slot-0-body",
++         "paragraphs": [
++           "在新符号组合中分类并编码",
++         ],
++         "type": "prose",
++       },
++     ],
++     "id": "slot-0",
++     "kind": "reading",
++     "purpose": "在新符号组合中分类并编码",
++     "questionBindings": [
++       {
++         "bindingId": "b0",
++         "order": 0,
++         "placement": "activity-end",
++         "questionId": "q1",
++         "required": true,
++       },
++       {
++         "bindingId": "b1",
++         "order": 1,
++         "placement": "activity-end",
++         "questionId": "q2",
++         "required": true,
++       },
++     ],
++     "title": "Classify",
++   },
++   "coveredGoals": [
++     "在新符号组合中分类并编码",
++   ],
++   "questions": [
++     {
++       "accepted": {
++         "normalize": "trim",
++         "values": [
++           "类别",
++         ],
++       },
++       "aiEnhanceFeedback": false,
++       "feedback": {
++         "correct": "依据分类规则",
++         "incorrect": "回看条件",
++       },
++       "id": "",
++       "knowledgePointIds": [],
++       "prompt": "按给定规则分类",
++       "reviewable": true,
++       "type": "short-answer",
++     },
++     {
++       "accepted": {
++         "normalize": "trim",
++         "values": [
++           "类别",
++         ],
++       },
++       "aiEnhanceFeedback": false,
++       "feedback": {
++         "correct": "依据分类规则",
++         "incorrect": "回看条件",
++       },
++       "id": "q2",
++       "knowledgePointIds": [],
++       "prompt": "按给定规则分类",
++       "reviewable": true,
++       "type": "short-answer",
++     },
++   ],
++   "teachingSummary": "Concept, terminology, example and derivation retained.",
+  }
+
+ ❯ tests/adaptive/adaptive-assessment-review.test.ts:141:50
+    139|   else edited.questions[0].id = "q".repeat(129);
+    140|   const p = pipeline([edited, edited, edited]);
+    141|   await expect(p.generator.generateActivity(ctx)).rejects.toMatchObjec…
+       |                                                  ^
+    142|   expect(p.normalizations).toEqual([]);
+    143| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > even matching malformed question identities fail before normalization: illegal ID
+AssertionError: promise resolved "{ …(4) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "activity": {
++     "completionRule": {
++       "type": "required-questions-correct",
++     },
++     "contentBlocks": [
++       {
++         "blockId": "slot-0-body",
++         "paragraphs": [
++           "在新符号组合中分类并编码",
++         ],
++         "type": "prose",
++       },
++     ],
++     "id": "slot-0",
++     "kind": "reading",
++     "purpose": "在新符号组合中分类并编码",
++     "questionBindings": [
++       {
++         "bindingId": "b0",
++         "order": 0,
++         "placement": "activity-end",
++         "questionId": "q1",
++         "required": true,
++       },
++       {
++         "bindingId": "b1",
++         "order": 1,
++         "placement": "activity-end",
++         "questionId": "q2",
++         "required": true,
++       },
++     ],
++     "title": "Classify",
++   },
++   "coveredGoals": [
++     "在新符号组合中分类并编码",
++   ],
++   "questions": [
++     {
++       "accepted": {
++         "normalize": "trim",
++         "values": [
++           "类别",
++         ],
++       },
++       "aiEnhanceFeedback": false,
++       "feedback": {
++         "correct": "依据分类规则",
++         "incorrect": "回看条件",
++       },
++       "id": "bad/id",
++       "knowledgePointIds": [],
++       "prompt": "按给定规则分类",
++       "reviewable": true,
++       "type": "short-answer",
++     },
++     {
++       "accepted": {
++         "normalize": "trim",
++         "values": [
++           "类别",
++         ],
++       },
++       "aiEnhanceFeedback": false,
++       "feedback": {
++         "correct": "依据分类规则",
++         "incorrect": "回看条件",
++       },
++       "id": "q2",
++       "knowledgePointIds": [],
++       "prompt": "按给定规则分类",
++       "reviewable": true,
++       "type": "short-answer",
++     },
++   ],
++   "teachingSummary": "Concept, terminology, example and derivation retained.",
+  }
+
+ ❯ tests/adaptive/adaptive-assessment-review.test.ts:141:50
+    139|   else edited.questions[0].id = "q".repeat(129);
+    140|   const p = pipeline([edited, edited, edited]);
+    141|   await expect(p.generator.generateActivity(ctx)).rejects.toMatchObjec…
+       |                                                  ^
+    142|   expect(p.normalizations).toEqual([]);
+    143| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/adaptive/adaptive-assessment-review.test.ts > even matching malformed question identities fail before normalization: too long ID
+AssertionError: promise resolved "{ …(4) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "activity": {
++     "completionRule": {
++       "type": "required-questions-correct",
++     },
++     "contentBlocks": [
++       {
++         "blockId": "slot-0-body",
++         "paragraphs": [
++           "在新符号组合中分类并编码",
++         ],
++         "type": "prose",
++       },
++     ],
++     "id": "slot-0",
++     "kind": "reading",
++     "purpose": "在新符号组合中分类并编码",
++     "questionBindings": [
++       {
++         "bindingId": "b0",
++         "order": 0,
++         "placement": "activity-end",
++         "questionId": "q1",
++         "required": true,
++       },
++       {
++         "bindingId": "b1",
++         "order": 1,
++         "placement": "activity-end",
++         "questionId": "q2",
++         "required": true,
++       },
++     ],
++     "title": "Classify",
++   },
++   "coveredGoals": [
++     "在新符号组合中分类并编码",
++   ],
++   "questions": [
++     {
++       "accepted": {
++         "normalize": "trim",
++         "values": [
++           "类别",
++         ],
++       },
++       "aiEnhanceFeedback": false,
++       "feedback": {
++         "correct": "依据分类规则",
++         "incorrect": "回看条件",
++       },
++       "id": "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
++       "knowledgePointIds": [],
++       "prompt": "按给定规则分类",
++       "reviewable": true,
++       "type": "short-answer",
++     },
++     {
++       "accepted": {
++         "normalize": "trim",
++         "values": [
++           "类别",
++         ],
++       },
++       "aiEnhanceFeedback": false,
++       "feedback": {
++         "correct": "依据分类规则",
++         "incorrect": "回看条件",
++       },
++       "id": "q2",
++       "knowledgePointIds": [],
++       "prompt": "按给定规则分类",
++       "reviewable": true,
++       "type": "short-answer",
++     },
++   ],
++   "teachingSummary": "Concept, terminology, example and derivation retained.",
+  }
+
+ ❯ tests/adaptive/adaptive-assessment-review.test.ts:141:50
+    139|   else edited.questions[0].id = "q".repeat(129);
+    140|   const p = pipeline([edited, edited, edited]);
+    141|   await expect(p.generator.generateActivity(ctx)).rejects.toMatchObjec…
+       |                                                  ^
+    142|   expect(p.normalizations).toEqual([]);
+    143| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 24 passed (31)
+   Start at  04:56:09
+   Duration  1.72s (transform 135ms, setup 0ms, import 234ms, tests 1.35s, environment 0ms)
+

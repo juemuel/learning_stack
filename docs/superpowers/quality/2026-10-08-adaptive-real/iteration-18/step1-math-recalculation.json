@@ -1,0 +1,88 @@
+{
+  "source": "final editor raw03 explicit values/options/feedback",
+  "calculations": [
+    {
+      "expression": "100*1.05",
+      "actual": 105,
+      "stated": 105,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100*1.10",
+      "actual": 110.00000000000001,
+      "stated": 110,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "100*1.02",
+      "actual": 102,
+      "stated": 102,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "500*1.04",
+      "actual": 520,
+      "stated": 520,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "520/1.04",
+      "actual": 500,
+      "stated": 500,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "500*0.04",
+      "actual": 20,
+      "stated": 20,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "500*1.06",
+      "actual": 530,
+      "stated": 530,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "530-520",
+      "actual": 10,
+      "stated": 10,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "520/1.06",
+      "actual": 490.566037735849,
+      "stated": 490.57,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "515/1.03",
+      "actual": 500,
+      "stated": 500,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "515-515*0.03",
+      "actual": 499.55,
+      "stated": 499.55,
+      "arithmeticAgrees": true
+    },
+    {
+      "expression": "515*1.03",
+      "actual": 530.45,
+      "stated": 530.45,
+      "arithmeticAgrees": true
+    }
+  ],
+  "actualWrong": {
+    "cause": "multiplier greater than1 leadsPV>FV",
+    "calculation": "515"
+  },
+  "correct": {
+    "cause": "investment equivalence",
+    "calculation": "500"
+  },
+  "wrongOperationInference": "numeric choice515 is observed equal FV; no claimed psychological procedure",
+  "semanticAcceptance": "independent review pending",
+  "contentModified": false
+}

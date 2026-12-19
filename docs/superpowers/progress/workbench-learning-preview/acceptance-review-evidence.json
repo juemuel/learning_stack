@@ -1,0 +1,45 @@
+{
+  "flowId": "flow-d06a3e11-de9f-4fdb-beb7-ddf7469418de",
+  "courseId": "wce0997457ad5d66cf",
+  "candidateEligible": true,
+  "formalPayloadMatches": true,
+  "planSlotsMatch": true,
+  "contentHashValid": true,
+  "questionsHashValid": true,
+  "formalIdentityValid": true,
+  "provenanceMatches": true,
+  "importStrategy": "workbench-candidate-import-v1",
+  "activityCount": 1,
+  "plannedSlots": 5,
+  "session": {
+    "attempts": 0,
+    "activityProgress": [],
+    "startedAt": null,
+    "endedAt": null
+  },
+  "evidenceFiles": [],
+  "jobChecks": [
+    {
+      "jobId": "adapt-job-2b0fcedba826c70b",
+      "kind": "plan",
+      "status": "succeeded",
+      "hashValid": true,
+      "identityValid": true,
+      "hasFakeEvidence": false
+    },
+    {
+      "jobId": "adapt-job-705a73fb8dd9b26f",
+      "kind": "activity",
+      "status": "succeeded",
+      "hashValid": true,
+      "identityValid": true,
+      "hasFakeEvidence": false
+    }
+  ],
+  "baselineFiles": 56,
+  "baselineChanged": [],
+  "formalApiStatus": 200,
+  "formalQuestionCount": 1,
+  "formalLeaks": [],
+  "formalActivityMatches": true
+}

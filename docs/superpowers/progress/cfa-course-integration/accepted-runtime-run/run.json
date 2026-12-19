@@ -1,0 +1,21 @@
+{
+  "courseId": "cfa--level-1",
+  "syllabusRevisionId": "syl-00b188c8058340e3",
+  "blueprintId": "v2",
+  "learnerId": "default",
+  "runId": "run-afce7e7ad2ee4728",
+  "sessionId": "sess-6eb3fe1e91b24710",
+  "runtimeMode": "adaptive-activity",
+  "state": "pending",
+  "planId": "plan-2a8879bc9f824eb0",
+  "activityRefs": [
+    {
+      "slotId": "slot0",
+      "activitySnapshotId": "act-snap-f2453ed4f4464aa5",
+      "inputHash": "dd40c1f60d795626ccee38ef71778139cfb610633f5fc280b3decfcaf8366564",
+      "jobId": "adapt-job-7b78ea18965144cb"
+    }
+  ],
+  "completionArchiveId": null,
+  "createdAt": "2026-10-08T18:41:40.874Z"
+}

@@ -1,0 +1,361 @@
+$ vitest run "--maxWorkers=2"
+
+ RUN  v4.1.11 C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio
+
+ ❯ tests/web/adaptive-http-pages.test.tsx (4 tests | 2 failed) 39259ms
+   × fresh React mount repairs HTTP completion after review storage failure without replaying learning 13174ms
+   × fresh React mount repairs HTTP completion after next-run storage failure without replaying learning 14200ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/web/adaptive-http-pages.test.tsx > fresh React mount repairs HTTP completion after review storage failure without replaying learning
+ FAIL  tests/web/adaptive-http-pages.test.tsx > fresh React mount repairs HTTP completion after next-run storage failure without replaying learning
+TestingLibraryElementError: Unable to find an element with the text: /本版本已完成并归档/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="version-learning"
+    >
+      <a
+        class="back-link"
+        data-discover="true"
+        href="/learn/courses/cd728668d88c54fe3"
+      >
+        ← 返回课程总览
+      </a>
+      <h1>
+        v1
+         · 
+        完成收尾中
+      </h1>
+      <p
+        class="page-meta"
+      >
+        进度：
+        3
+        /
+        3
+         个活动已完成
+      </p>
+      <div
+        class="version-learning-body"
+      >
+        <nav
+          class="version-learning-rail"
+        >
+          <ul
+            aria-label="学习步骤"
+          >
+            <li>
+              <button
+                class="rail-done"
+                type="button"
+              >
+                ✓ 
+                协议夹具步骤 1
+              </button>
+            </li>
+            <li>
+              <button
+                class="rail-done"
+                type="button"
+              >
+                ✓ 
+                协议夹具步骤 2
+              </button>
+            </li>
+            <li>
+              <button
+                class="rail-done"
+                type="button"
+              >
+                ✓ 
+                协议夹具步骤 3
+              </button>
+            </li>
+          </ul>
+        </nav>
+        <div
+          class="version-learning-content"
+        >
+          <div
+            class="version-learning-activity activity-done"
+            id="step-0"
+          >
+            <h2>
+              协议夹具步骤 1
+               
+              <span
+                class="muted"
+              >
+                step-0
+                 · 已完成
+              </span>
+              <button
+                aria-expanded="false"
+                class="button secondary activity-review-toggle"
+                type="button"
+              >
+                展开回看
+              </button>
+            </h2>
+          </div>
+          <div
+            class="version-learning-activity activity-done"
+            id="step-1"
+          >
+            <h2>
+              协议夹具步骤 2
+               
+              <span
+                class="muted"
+              >
+                step-1
+                 · 已完成
+              </span>
+              <button
+                aria-expanded="false"
+                class="button secondary activity-review-toggle"
+                type="button"
+              >
+                展开回看
+              </button>
+            </h2>
+          </div>
+          <div
+            class="version-learning-activity activity-done"
+            id="step-2"
+          >
+            <h2>
+              协议夹具步骤 3
+               
+              <span
+                class="muted"
+              >
+                step-2
+                 · 已完成
+              </span>
+              <button
+                aria-expanded="false"
+                class="button secondary activity-review-toggle"
+                type="button"
+              >
+                展开回看
+              </button>
+            </h2>
+          </div>
+          <div
+            aria-live="polite"
+            class="adaptive-generation"
+          >
+            <p
+              role="status"
+            >
+              活动已完成，课程进度、复习或下一版本仍需收尾。
+            </p>
+            <button
+              class="button"
+              disabled=""
+              type="button"
+            >
+              继续完成收尾
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="version-learning"
+    >
+      <a
+        class="back-link"
+        data-discover="true"
+        href="/learn/courses/cd728668d88c54fe3"
+      >
+        ← 返回课程总览
+      </a>
+      <h1>
+        v1
+         · 
+        完成收尾中
+      </h1>
+      <p
+        class="page-meta"
+      >
+        进度：
+        3
+        /
+        3
+         个活动已完成
+      </p>
+      <div
+        class="version-learning-body"
+      >
+        <nav
+          class="version-learning-rail"
+        >
+          <ul
+            aria-label="学习步骤"
+          >
+            <li>
+              <button
+                class="rail-done"
+                type="button"
+              >
+                ✓ 
+                协议夹具步骤 1
+              </button>
+            </li>
+            <li>
+              <button
+                class="rail-done"
+                type="button"
+              >
+                ✓ 
+                协议夹具步骤 2
+              </button>
+            </li>
+            <li>
+              <button
+                class="rail-done"
+                type="button"
+              >
+                ✓ 
+                协议夹具步骤 3
+              </button>
+            </li>
+          </ul>
+        </nav>
+        <div
+          class="version-learning-content"
+        >
+          <div
+            class="version-learning-activity activity-done"
+            id="step-0"
+          >
+            <h2>
+              协议夹具步骤 1
+               
+              <span
+                class="muted"
+              >
+                step-0
+                 · 已完成
+              </span>
+              <button
+                aria-expanded="false"
+                class="button secondary activity-review-toggle"
+                type="button"
+              >
+                展开回看
+              </button>
+            </h2>
+          </div>
+          <div
+            class="version-learning-activity activity-done"
+            id="step-1"
+          >
+            <h2>
+              协议夹具步骤 2
+               
+              <span
+                class="muted"
+              >
+                step-1
+                 · 已完成
+              </span>
+              <button
+                aria-expanded="false"
+                class="button secondary activity-review-toggle"
+                type="button"
+              >
+                展开回看
+              </button>
+            </h2>
+          </div>
+          <div
+            class="version-learning-activity activity-done"
+            id="step-2"
+          >
+            <h2>
+              协议夹具步骤 3
+               
+              <span
+                class="muted"
+              >
+                step-2
+                 · 已完成
+              </span>
+              <button
+                aria-expanded="false"
+                class="button secondary activity-review-toggle"
+                type="button"
+              >
+                展开回看
+              </button>
+            </h2>
+          </div>
+          <div
+            aria-live="polite"
+            class="adaptive-generation"
+          >
+            <p
+              role="status"
+            >
+              活动已完成，课程进度、复习或下一版本仍需收尾。
+            </p>
+            <button
+              class="button"
+              disabled=""
+              type="button"
+            >
+              继续完成收尾
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/proj/learning_stack/apps/learning-studio/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/web/adaptive-http-pages.test.tsx:151:16
+    149|   await h.view(); expect(await h.store.readSession(sessionId)).toEqual…
+    150|   mount(); await user.click(await screen.findByRole("button", { name: …
+    151|   await screen.findByText(/本版本已完成并归档/);
+       |                ^
+    152|   expect((await h.view()).completion).toEqual({ status: "completed" });
+    153|   expect(completionPosts).toEqual(["/api/learning/sessions/" + session…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/web/adaptive-http-pages.test.tsx > fresh React mount repairs HTTP completion after review storage failure without replaying learning
+ FAIL  tests/web/adaptive-http-pages.test.tsx > fresh React mount repairs HTTP completion after next-run storage failure without replaying learning
+Error: Hook timed out in 10000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ tests/acceptance/adaptive-http-fixture.ts:24:1
+     22| import { observeGenerationExecutions } from "./adaptive-generation-tra…
+     23| const cleanups: Array<() => Promise<void>> = [];
+     24| afterEach(async () => { for (const cleanup of cleanups.splice(0).rever…
+       | ^
+     25| export async function httpHarness(provider: ProtocolProvider | null = …
+     26|   const root = await mkdtemp(join(tmpdir(), "adaptive-acceptance-"));
+ ❯ tests/web/adaptive-http-pages.test.tsx:15:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+
+ Test Files  1 failed | 104 passed | 1 skipped (106)
+      Tests  2 failed | 886 passed | 5 skipped (893)
+   Start at  00:51:37
+   Duration  210.92s (transform 9.41s, setup 0ms, import 72.68s, tests 239.95s, environment 59.52s)
+
+[ELIFECYCLE] Test failed. See above for more details.

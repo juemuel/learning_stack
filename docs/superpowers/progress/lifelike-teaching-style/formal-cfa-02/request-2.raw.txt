@@ -1,0 +1,203 @@
+```json
+{
+  "activity": {
+    "id": "slot0",
+    "title": "货币时间价值基础：PV与FV",
+    "kind": "teaching",
+    "purpose": "解释现值(PV)与终值(FV)的含义、单位及适用条件，掌握双向一期代入计算，建立计算器逻辑基础。",
+    "contentBlocks": [
+      {
+        "type": "heading",
+        "blockId": "slot0-concept-h",
+        "level": 2,
+        "text": "概念讲解"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot0-concept-prose",
+        "paragraphs": [
+          "小王手里有 1000 元，他想知道如果存入银行，一年后能拿到多少钱。这个“一年后的金额”就是终值（Future Value, FV）。反过来，如果小王希望一年后拿到 1050 元，今天需要存多少钱呢？这个“今天需要的金额”就是现值（Present Value, PV）。",
+          "PV 和 FV 都用货币单位表示，比如元。它们之间的转换依赖利率 r 和期数 N。在这一节，我们只看一期，即 N = 1。利率 r 是每期利息与本金的比率，用小数表示（例如 5% 写成 0.05）。"
+        ]
+      },
+      {
+        "type": "formula",
+        "blockId": "slot0-concept-fv",
+        "latex": "FV = PV \\times (1 + r)"
+      },
+      {
+        "type": "formula",
+        "blockId": "slot0-concept-pv",
+        "latex": "PV = \\frac{FV}{1 + r}"
+      },
+      {
+        "type": "table",
+        "blockId": "slot0-concept-table",
+        "headers": [
+          "符号",
+          "含义",
+          "本例值",
+          "单位"
+        ],
+        "rows": [
+          [
+            "PV",
+            "现值",
+            "1000",
+            "元"
+          ],
+          [
+            "FV",
+            "终值",
+            "1050",
+            "元"
+          ],
+          [
+            "r",
+            "每期利率",
+            "0.05",
+            "无单位（小数）"
+          ],
+          [
+            "N",
+            "计息期数",
+            "1",
+            "期"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot0-example-h",
+        "level": 2,
+        "text": "示例"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot0-example-prose",
+        "paragraphs": [
+          "假设小王今天投入 1000 元，年利率 5%，一期后的终值为：",
+          "FV = 1000 × (1 + 0.05) = 1050 元。",
+          "如果小王希望一期后收到 1050 元，今天需要投入的金额为：",
+          "PV = 1050 ÷ (1 + 0.05) = 1000 元。",
+          "这两个计算展示了 PV 与 FV 的双向转换：已知现值求终值用乘法，已知终值求现值用除法。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot0-experiment-h",
+        "level": 2,
+        "text": "小实验"
+      },
+      {
+        "type": "prose",
+        "blockId": "slot0-experiment-prose",
+        "paragraphs": [
+          "保持现值 PV = 1000 元不变，将利率从 5% 降到 3%，重新计算终值：",
+          "FV = 1000 × (1 + 0.03) = 1030 元。",
+          "与原结果 1050 元相比，终值减少了 20 元。这说明在一期情况下，终值随利率下降而线性减少：减少量 = PV × Δr = 1000 × (-0.02) = -20 元。",
+          "注意这里改变的是利率，保持不变的是现值 PV 和期数 N。"
+        ]
+      },
+      {
+        "type": "heading",
+        "blockId": "slot0-summary-h",
+        "level": 2,
+        "text": "小结"
+      },
+      {
+        "type": "summary",
+        "blockId": "slot0-summary-block",
+        "points": [
+          "现值 PV 是未来现金流折算到今天的价值，终值 FV 是今天投入在未来的价值。",
+          "两者单位均为货币单位，转换依赖利率 r 和期数 N。",
+          "双向一期公式：FV = PV × (1 + r)，PV = FV ÷ (1 + r)。",
+          "在正利率下，现值小于未来名义金额；利率变化会直接影响终值大小。"
+        ]
+      },
+      {
+        "type": "callout",
+        "blockId": "slot0-callout",
+        "tone": "info",
+        "text": "本活动中的计算仅用于教学，不构成投资建议。"
+      }
+    ],
+    "questionBindings": [
+      {
+        "bindingId": "slot0-binding1",
+        "questionId": "slot0-q1",
+        "placement": "activity-end",
+        "required": true,
+        "order": 0
+      },
+      {
+        "bindingId": "slot0-binding2",
+        "questionId": "slot0-q2",
+        "placement": "activity-end",
+        "required": true,
+        "order": 1
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "slot0-q1",
+      "type": "single-choice",
+      "prompt": "在利率为正的情况下，关于现值(PV)，以下说法正确的是：",
+      "choices": [
+        {
+          "id": "slot0-q1-a",
+          "text": "现值是未来现金流在今天的价值，它总是大于未来金额。"
+        },
+        {
+          "id": "slot0-q1-b",
+          "text": "现值是未来现金流折算到今天的价值，其大小与利率和期数有关。"
+        },
+        {
+          "id": "slot0-q1-c",
+          "text": "现值就是今天手里的钱，与未来无关。"
+        },
+        {
+          "id": "slot0-q1-d",
+          "text": "现值计算时不需要考虑利率。"
+        }
+      ],
+      "correctChoiceId": "slot0-q1-b",
+      "feedback": {
+        "correct": "正确。现值是把未来的钱按利率折回今天，所以利率和期数会影响它。在正利率下，现值会小于未来金额。",
+        "incorrect": "请回顾概念讲解中关于现值定义和计算公式的段落，特别注意利率和期数对现值的影响，以及现值与未来金额的大小关系。"
+      },
+      "knowledgePointIds": [
+        "pv-meaning"
+      ],
+      "reviewable": true
+    },
+    {
+      "id": "slot0-q2",
+      "type": "short-answer",
+      "prompt": "小丽今天投入 1200 元，年利率 4%，一期后的终值是多少？只输入数字，不写单位或千分位。",
+      "accepted": {
+        "normalize": "trim",
+        "values": [
+          "1248",
+          "1248.00"
+        ]
+      },
+      "aiEnhanceFeedback": false,
+      "feedback": {
+        "correct": "正确。1200 × (1 + 0.04) = 1248，这是终值。",
+        "incorrect": "请检查你是否把利率百分比转换成了小数，再确认乘法计算。注意，利率 4% 要写成 0.04。"
+      },
+      "knowledgePointIds": [
+        "pv-calc"
+      ],
+      "reviewable": true
+    }
+  ],
+  "coveredGoals": [
+    "理解PV与FV的含义、单位与适用条件",
+    "进行双向一期代入计算"
+  ],
+  "teachingSummary": "本活动通过小王的储蓄情境引入了现值与终值的概念，明确了单位与适用条件。利用参数表列出了 PV、FV、r、N 的含义与示例值，并通过双向一期代入计算展示了公式应用。小实验中保持现值不变、改变利率，观察到终值的线性变化，强调了哪些量固定、哪些量改变。最后总结了核心公式与结论，并声明本内容不构成投资建议。"
+}
+```

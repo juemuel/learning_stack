@@ -1,0 +1,8 @@
+{
+  "bundleHash": "848eb122fa4553e010fd2f33e6c7fe5a40e91cfa39db81ee358ed199c69e54fc",
+  "beforeBytes": 91671,
+  "afterBytes": 66158,
+  "contextEqual": true,
+  "originalSystemPreserved": true,
+  "originalRequestSource": "contract-adapter-extended-editor-timeout.json"
+}

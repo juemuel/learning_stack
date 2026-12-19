@@ -1,0 +1,32 @@
+{
+  "questionId": "q2-transfer",
+  "prompt": "请使用事实—准则—行动框架，分析以下案例：研究员小王在整理历史数据时，发现了一份未公开的内部预测报告，显示公司下季度利润将大幅增长。他的同事在微信群里转发了这份报告的部分内容。请写出：(1) 事实；(2) 可能涉及的准则；(3) 有边界的合规行动。并简要解释每一步的原因。",
+  "sourceFunction": "apps/learning-studio/src/shared/question-judging.ts#judgeAnswer",
+  "results": [
+    {
+      "answer": "事实",
+      "ruleResult": "correct"
+    },
+    {
+      "answer": "准则",
+      "ruleResult": "correct"
+    },
+    {
+      "answer": "行动",
+      "ruleResult": "correct"
+    },
+    {
+      "answer": "未公开",
+      "ruleResult": "correct"
+    },
+    {
+      "answer": "信息披露",
+      "ruleResult": "correct"
+    },
+    {
+      "answer": "合规",
+      "ruleResult": "correct"
+    }
+  ],
+  "note": "真实生产函数离线判定；未启动课程会话、未外呼AI、未修改学习进度。该短答为可选题，不能据此宣称单词答案解锁整版。"
+}

@@ -1,0 +1,184 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner:
+  - paragraph: Learning Studio
+  - navigation "工作区切换":
+    - link "学习":
+      - /url: /learn/courses
+    - link "制作":
+      - /url: /author/courses
+- navigation "工作区导航":
+  - paragraph: 学习
+  - link "课程":
+    - /url: /learn/courses
+  - paragraph: 制作
+  - link "课程库":
+    - /url: /author/courses
+  - link "用 AI 创建课程":
+    - /url: /author/syllabus/new
+  - link "AI 提示词":
+    - /url: /author/prompts
+- main:
+  - heading "AI 提示词工作台" [level=1]
+  - generic "配置 · 已保存未启用草稿"
+  - option "原始兼容"
+  - option "精简去重" [selected]
+  - option "正式默认（已接受基线） · accepted · 内置" [selected]
+  - option "开发实验基线（未作教学验收） · development · 内置"
+  - option "配置版本 05afb7f80c · accepted · 2026-10-10T23:44:30.745Z"
+  - option "配置版本 087899294f · accepted · 2026-10-11T01:34:47.662Z"
+  - option "配置版本 0f42555f23 · accepted · 2026-10-10T23:45:22.869Z"
+  - option "配置版本 166587aa59 · accepted · 2026-10-10T23:06:33.951Z"
+  - option "配置版本 19ced2b1c2 · accepted · 2026-10-11T07:18:14.937Z"
+  - option "配置版本 1cce3bb3e4 · accepted · 2026-10-10T23:25:59.816Z"
+  - option "配置版本 1cff32a8f5 · accepted · 2026-10-11T09:34:08.098Z"
+  - option "配置版本 1fa1741da1 · accepted · 2026-10-11T01:08:51.675Z"
+  - option "配置版本 3c88ef4841 · accepted · 2026-10-11T09:58:34.982Z"
+  - option "配置版本 4e04774495 · accepted · 2026-10-10T23:58:54.232Z"
+  - option "配置版本 5b96c66ba0 · accepted · 2026-10-11T00:02:36.512Z"
+  - option "配置版本 698729089e · accepted · 2026-10-11T01:22:08.333Z"
+  - option "配置版本 7110f9be96 · accepted · 2026-10-11T09:30:39.084Z"
+  - option "配置版本 848eb122fa · accepted · 2026-10-11T07:09:26.769Z"
+  - option "配置版本 92d886a184 · accepted · 2026-10-11T00:06:10.699Z"
+  - option "配置版本 9d8ba06d7d · accepted · 2026-10-10T23:34:03.206Z"
+  - option "配置版本 a685c75c08 · accepted · 2026-10-10T22:43:59.654Z"
+  - option "配置版本 b6d27a21da · accepted · 2026-10-11T09:43:09.439Z"
+  - option "配置版本 b76f8ff3c2 · accepted · 2026-10-10T22:54:29.495Z"
+  - option "配置版本 cfab544334 · accepted · 2026-10-10T23:12:59.596Z"
+  - option "配置版本 e1a2cdacbb · accepted · 2026-10-11T07:31:15.709Z"
+  - option "配置版本 e674e4169a · accepted · 2026-10-10T23:21:23.977Z"
+  - option "配置版本 f771da0122 · accepted · 2026-10-10T23:18:23.117Z"
+  - region "流程试跑工作区":
+    - text: 创作来源
+    - combobox "创作来源":
+      - option "新课程需求" [selected]
+      - option "基于已有课程"
+    - heading "①填写课程需求" [level=3]
+    - paragraph: ②运行 → ③点节点查看结果
+    - text: 你想学什么
+    - textbox "你想学什么":
+      - /placeholder: 例如：我想从零学习一个主题，请循序渐进地教我。
+    - group "下一次流程运行":
+      - strong: 下一次运行 · 逐活动生成（仅当前活动） · 起点：课程设计
+      - button "运行流程试跑"
+      - button "新主题"
+      - generic: 本次仅试跑，未发布
+    - paragraph: 正在查看的本次记录：逐活动生成（仅当前活动） · 起点：活动规划。画布保持该冻结记录；运行按钮使用上方下一次输入。
+    - paragraph: 生成课程设计与大纲、目标版本的活动路线及首个活动定稿；不会一次生成全部活动，也不会自动发布。
+    - generic "流程设置与高级输入 · 课程设计 · 你的课程需求"
+    - option "逐活动生成（仅当前活动）" [selected]
+    - option "整版生成（兼容）"
+    - option "课程设计" [selected]
+    - option "课程大纲"
+    - option "活动规划"
+    - option "活动起草"
+    - option "教学编辑"
+    - option "题目复核"
+    - option "一句课程需求" [selected]
+    - option "原创流程示例"
+    - option "完整自定义 JSON"
+    - option "仅首槽" [selected]
+    - option "孤立生成后槽；前置学习未发生"
+    - generic "辅助提示词节点"
+    - status: 本次试跑完成
+    - generic: 流程总耗时：352.094 秒
+    - generic: 已调用 4 / 最多 4
+    - button "重新读取流程状态（GET）"
+    - link "预览学习效果":
+      - /url: /author/prompts/flows/flow-d06a3e11-de9f-4fdb-beb7-ddf7469418de/preview
+    - link "查看课程预览":
+      - /url: /author/prompts/flows/flow-d06a3e11-de9f-4fdb-beb7-ddf7469418de/preview?view=course
+    - generic: 采用本次实际定稿 · 预览试答不计入进度
+    - button "从本次教学编辑继续试跑"
+    - generic "本次记录与冻结配置"
+    - toolbar "流程画布视角工具":
+      - button "放大流程画布": +
+      - button "缩小流程画布": −
+      - status "流程画布缩放比例": 60%
+      - button "适应流程全图"
+      - button "居中流程画布"
+      - button "定位当前步骤" [disabled]
+      - checkbox "跟随当前步骤" [checked]
+      - text: 跟随当前步骤
+    - region "流程执行无限画布":
+      - img "业务阶段执行关系"
+      - button "课程设计":
+        - generic: 1 · 使用前置输入 · 用户前置，学习证据未知
+        - strong: 课程设计
+        - generic: 明确课程目标与教学要求
+        - generic: 3 项内部动作 · 点击查看
+      - button "课程大纲":
+        - generic: 2 · 使用前置输入 · 用户前置，学习证据未知
+        - strong: 课程大纲
+        - generic: 形成课程大纲并选择目标版本
+        - generic: 5 项内部动作 · 点击查看
+      - button "活动规划":
+        - generic: 3 · 已执行 · 用户前置，学习证据未知
+        - strong: 活动规划
+        - generic: 规划所选版本的活动顺序
+        - generic: 5 项内部动作 · 点击查看
+      - button "活动起草":
+        - generic: 4 · 初稿已生成
+        - strong: 活动起草
+        - generic: 生成当前活动初稿，交编辑器修订
+        - generic: 4 项内部动作 · 点击查看
+      - button "教学编辑":
+        - generic: 5 · 已执行
+        - strong: 教学编辑
+        - generic: 修订初稿中的教学内容与结构
+        - generic: 2 项内部动作 · 点击查看
+      - button "题目复核":
+        - generic: 6 · 已执行
+        - strong: 题目复核
+        - generic: 按需复核并修订题目
+        - generic: 4 项内部动作 · 点击查看
+      - button "活动定稿" [pressed]:
+        - generic: 7 · 已执行
+        - strong: 活动定稿
+        - generic: 整理并检查本次试跑结果，尚未发布
+        - generic: 2 项内部动作 · 点击查看
+    - paragraph: 拖动平移 · 滚轮缩放 · 点击业务阶段查看内部处理 · 方向键平移，0 适应全图
+    - complementary "流程步骤侧栏":
+      - separator "调整节点侧栏宽度"
+      - heading "活动定稿" [level=2]
+      - button "关闭流程步骤详情" [active]: 关闭 ×
+      - group "流程步骤分区":
+        - button "输入与输出" [pressed]
+        - button "提示词"
+        - button "测试效果"
+      - paragraph: 整理并检查本次试跑结果，尚未发布
+      - region "实际流程步骤详情":
+        - paragraph:
+          - text: 质量门 · 已执行 ·
+          - generic: 本步骤耗时：0.004 秒
+        - button "重新读取步骤（GET）"
+        - paragraph: 本次实际记录 · 输入与请求保持运行时冻结。
+        - region "本次实际输入":
+          - heading "本次实际输入" [level=3]
+          - generic "context · 对象 · 13 项"
+          - generic "payload · 对象 · 4 项"
+          - generic "published · 列表 · 0 项"
+          - text: semanticReviewer
+          - paragraph: "null"
+        - region "本次实际输出":
+          - heading "本次实际输出" [level=3]
+          - paragraph: 本次试跑教材 · 未发布 · 结构检查不代表完整教学质量验收。
+          - generic "活动（activity） · 对象 · 7 项"
+          - text: id
+          - paragraph: slot-0
+          - text: 标题（title）
+          - paragraph: 阴阳：对立统一的观察语言
+          - text: 种类（kind）
+          - paragraph: lesson
+          - text: 用途（purpose）
+          - paragraph: 让学习者通过虚构人物的具体观察任务，理解阴阳作为对立统一关系的含义，并能举例说明。
+          - generic "教材内容（contentBlocks） · 列表 · 11 项"
+          - generic "题目关联（questionBindings） · 列表 · 1 项"
+          - generic "完成规则（completionRule） · 对象 · 1 项"
+          - generic "题目（questions） · 列表 · 1 项"
+          - generic "覆盖目标（coveredGoals） · 列表 · 1 项"
+          - text: 教学摘要（teachingSummary）
+          - paragraph: 本节课通过虚构人物小林在公园观察的任务，引入了阴阳作为对立统一观察语言的概念。用天与地、昼与夜、冷与热、动与静四组示例展示了对立双方如何相互定义。随后通过热水杯和加入冷水的小实验，让学习者亲身体验阴阳关系的可变性与不变性。最后总结了阴阳不是标签、不直接等同于力量强弱等关键边界。通过一道单选题检测学习者能否在新情境中识别对立统一关系，强调相互依存而非孤立或比较。
+        - generic "高级执行详情"
+      - generic "高级节点详情与处理配置"
+      - option "builtin-flow-default · dbd522033ecf9c66779d796f54d5bb9aaa66f1a1ff4a38c89601d7fa0d817c10" [selected]

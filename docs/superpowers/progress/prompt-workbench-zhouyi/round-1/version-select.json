@@ -1,0 +1,578 @@
+{
+  "flowId": "flow-460b57f6-6683-40e9-aeeb-e19f7d347557",
+  "stepId": "flow-460b57f6-6683-40e9-aeeb-e19f7d347557-step-007",
+  "record": {
+    "stepId": "flow-460b57f6-6683-40e9-aeeb-e19f7d347557-step-007",
+    "templateStepId": "version-select",
+    "kind": "process",
+    "nodeId": null,
+    "operationId": "version-select",
+    "status": "succeeded",
+    "reason": null,
+    "startedAt": "2026-10-11T01:12:14.599Z",
+    "finishedAt": "2026-10-11T01:12:14.602Z",
+    "durationMilliseconds": 3,
+    "callStarted": null,
+    "inputHash": "abd5fd1252cc0df8937965e28791f61a5b2f71a9854de9a8b036ea5a8dc0415f",
+    "outputHash": "af5b794fdd28481726495edbb46e2aa27b5349f11f13b440ed62301e09273e79",
+    "requestHash": null,
+    "responseHash": null,
+    "artifactAvailable": true,
+    "issues": []
+  },
+  "input": {
+    "outline": {
+      "title": "周易从零入门教程",
+      "description": "本课程旨在帮助零基础学习者循序渐进地掌握周易基本原理，能够独立解读简单卦象，并运用周易分析生活情境。课程分为入门、卦象卦辞、易理哲学、基础占卜、应用实践五个阶段，通过概念讲解、案例示范、课堂练习和总结回顾，结合形成性与总结性评估，确保学习效果。",
+      "teachingNorms": {
+        "languageStyle": "中文，通俗易懂，注重概念解析与实例结合",
+        "learningDesign": {
+          "courseMode": "structured-tutorial",
+          "learnerLevel": "absolute-beginner",
+          "competencyGoal": "能够独立解读简单卦象，并运用周易基本原理分析生活情境",
+          "competencyVerbs": [
+            "解读",
+            "分析",
+            "运用",
+            "解释"
+          ],
+          "progression": [
+            {
+              "stage": "周易入门",
+              "purpose": "建立对周易整体框架和基本概念的认识",
+              "expectedEvidence": [
+                "能列举阴阳、八卦、六十四卦的基本含义",
+                "能说明周易的结构：卦、爻、卦辞、爻辞"
+              ]
+            },
+            {
+              "stage": "卦象与卦辞",
+              "purpose": "学习卦象、卦辞和爻辞的解读",
+              "expectedEvidence": [
+                "能识别常见卦象并解释其象征",
+                "能背诵部分卦辞和爻辞"
+              ]
+            },
+            {
+              "stage": "易理与哲学",
+              "purpose": "理解周易的核心思想与变化原理",
+              "expectedEvidence": [
+                "能阐述阴阳、五行、变易等概念",
+                "能运用易理解释简单现象"
+              ]
+            },
+            {
+              "stage": "基础占卜",
+              "purpose": "学会起卦和初步断卦",
+              "expectedEvidence": [
+                "能演示起卦过程",
+                "能根据卦象和爻辞进行简单判断"
+              ]
+            },
+            {
+              "stage": "应用与实践",
+              "purpose": "将周易应用于实际生活决策",
+              "expectedEvidence": [
+                "能结合具体问题分析卦象",
+                "能撰写简短的应用心得"
+              ]
+            }
+          ],
+          "learningUnit": {
+            "label": "周易基础单元",
+            "rationale": "帮助学习者从零建立系统认知",
+            "expectedScope": "涵盖周易基本概念、卦象、易理、占卜与应用"
+          },
+          "assessment": {
+            "purpose": "检验学习效果，巩固知识，提供反馈",
+            "formats": [
+              "single-choice",
+              "short-answer",
+              "self-check"
+            ],
+            "relationshipPattern": "形成性评估与总结性评估结合，每阶段有小测验，课程结束有综合测试",
+            "feedbackMode": "即时反馈与延迟反馈结合，提供解析与学习建议"
+          },
+          "contentPolicy": {
+            "requiredSections": [
+              "概念讲解",
+              "案例示范",
+              "课堂练习",
+              "总结回顾"
+            ],
+            "optionalSections": [
+              "拓展阅读",
+              "历史背景",
+              "名家解读"
+            ],
+            "excludedSections": [
+              "深奥象数推演",
+              "学术考据"
+            ],
+            "loadRules": [
+              {
+                "metric": "每课时长",
+                "target": "45分钟",
+                "maximum": 60,
+                "unit": "分钟"
+              },
+              {
+                "metric": "每阶段练习题量",
+                "target": "10题",
+                "maximum": 15,
+                "unit": "题"
+              }
+            ]
+          },
+          "grounding": {
+            "userSources": [
+              "用户输入：从零学习周易，循序渐进"
+            ],
+            "authorityBoundary": "以通行本《周易》为基准，参考主流注释本",
+            "freshnessRequirement": "使用最新印刷版教材，避免过时解读"
+          },
+          "interactionPolicy": {
+            "pacing": "循序渐进，每阶段预留复习时间",
+            "attemptBeforeFeedback": true,
+            "progressionRule": "完成前一阶段评估且正确率达70%以上方可进入下一阶段"
+          },
+          "masteryPolicy": {
+            "completionEvidence": [
+              "完成所有阶段练习",
+              "通过每阶段测验"
+            ],
+            "masteryEvidence": [
+              "能独立解读陌生卦象",
+              "能应用周易分析实际问题"
+            ],
+            "reviewTrigger": "当阶段测验正确率低于70%时，触发复习",
+            "promotionRule": "完成本阶段所有学习任务且测验达标，可晋升下一阶段"
+          }
+        },
+        "interactionRules": [
+          "每阶段包含概念讲解、案例示范、课堂练习、总结回顾",
+          "形成性评估与总结性评估结合，每阶段有小测验，课程结束有综合测试",
+          "即时反馈与延迟反馈结合，提供解析与学习建议",
+          "完成前一阶段评估且正确率达70%以上方可进入下一阶段",
+          "当阶段测验正确率低于70%时，触发复习",
+          "每课时长45分钟，最多60分钟",
+          "每阶段练习题量10题，最多15题"
+        ],
+        "requiredContentSections": [
+          "概念讲解",
+          "案例示范",
+          "课堂练习",
+          "总结回顾"
+        ]
+      },
+      "versionBlueprints": [
+        {
+          "id": "v1",
+          "title": "周易入门",
+          "introduction": "建立对周易整体框架和基本概念的认识",
+          "learningGoal": "能列举阴阳、八卦、六十四卦的基本含义，能说明周易的结构：卦、爻、卦辞、爻辞",
+          "scope": "学习阴阳、八卦、六十四卦的基本概念，了解周易的结构：卦、爻、卦辞、爻辞",
+          "estimatedStudyTime": "3-4 小时",
+          "boundaries": {
+            "professional": [
+              "以通行本《周易》为基准，参考主流注释本"
+            ],
+            "safety": [
+              "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+            ],
+            "copyright": [
+              "使用最新印刷版教材，避免过时解读"
+            ]
+          }
+        },
+        {
+          "id": "v2",
+          "title": "卦象与卦辞",
+          "introduction": "学习卦象、卦辞和爻辞的解读",
+          "learningGoal": "能识别常见卦象并解释其象征，能背诵部分卦辞和爻辞",
+          "scope": "识别常见卦象并解释象征，学习卦辞和爻辞，背诵部分重要辞句",
+          "estimatedStudyTime": "4-5 小时",
+          "boundaries": {
+            "professional": [
+              "以通行本《周易》为基准，参考主流注释本"
+            ],
+            "safety": [
+              "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+            ],
+            "copyright": [
+              "使用最新印刷版教材，避免过时解读"
+            ]
+          }
+        },
+        {
+          "id": "v3",
+          "title": "易理与哲学",
+          "introduction": "理解周易的核心思想与变化原理",
+          "learningGoal": "能阐述阴阳、五行、变易等概念，能运用易理解释简单现象",
+          "scope": "学习阴阳、五行、变易等核心概念，理解周易哲学，运用易理解释简单现象",
+          "estimatedStudyTime": "4-5 小时",
+          "boundaries": {
+            "professional": [
+              "以通行本《周易》为基准，参考主流注释本"
+            ],
+            "safety": [
+              "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+            ],
+            "copyright": [
+              "使用最新印刷版教材，避免过时解读"
+            ]
+          }
+        },
+        {
+          "id": "v4",
+          "title": "基础占卜",
+          "introduction": "学会起卦和初步断卦",
+          "learningGoal": "能演示起卦过程，能根据卦象和爻辞进行简单判断",
+          "scope": "学习起卦方法（如揲卦、梅花易数等），演示起卦过程，根据卦象和爻辞进行简单断卦",
+          "estimatedStudyTime": "3-4 小时",
+          "boundaries": {
+            "professional": [
+              "以通行本《周易》为基准，参考主流注释本"
+            ],
+            "safety": [
+              "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+            ],
+            "copyright": [
+              "使用最新印刷版教材，避免过时解读"
+            ]
+          }
+        },
+        {
+          "id": "v5",
+          "title": "应用与实践",
+          "introduction": "将周易应用于实际生活决策",
+          "learningGoal": "能结合具体问题分析卦象，能撰写简短的应用心得",
+          "scope": "结合实际生活问题，分析卦象，应用周易原理进行决策，撰写应用心得",
+          "estimatedStudyTime": "3-4 小时",
+          "boundaries": {
+            "professional": [
+              "以通行本《周易》为基准，参考主流注释本"
+            ],
+            "safety": [
+              "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+            ],
+            "copyright": [
+              "使用最新印刷版教材，避免过时解读"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "output": {
+    "templateStepId": "version-select",
+    "status": "computed",
+    "input": {
+      "outline": {
+        "title": "周易从零入门教程",
+        "description": "本课程旨在帮助零基础学习者循序渐进地掌握周易基本原理，能够独立解读简单卦象，并运用周易分析生活情境。课程分为入门、卦象卦辞、易理哲学、基础占卜、应用实践五个阶段，通过概念讲解、案例示范、课堂练习和总结回顾，结合形成性与总结性评估，确保学习效果。",
+        "teachingNorms": {
+          "languageStyle": "中文，通俗易懂，注重概念解析与实例结合",
+          "learningDesign": {
+            "courseMode": "structured-tutorial",
+            "learnerLevel": "absolute-beginner",
+            "competencyGoal": "能够独立解读简单卦象，并运用周易基本原理分析生活情境",
+            "competencyVerbs": [
+              "解读",
+              "分析",
+              "运用",
+              "解释"
+            ],
+            "progression": [
+              {
+                "stage": "周易入门",
+                "purpose": "建立对周易整体框架和基本概念的认识",
+                "expectedEvidence": [
+                  "能列举阴阳、八卦、六十四卦的基本含义",
+                  "能说明周易的结构：卦、爻、卦辞、爻辞"
+                ]
+              },
+              {
+                "stage": "卦象与卦辞",
+                "purpose": "学习卦象、卦辞和爻辞的解读",
+                "expectedEvidence": [
+                  "能识别常见卦象并解释其象征",
+                  "能背诵部分卦辞和爻辞"
+                ]
+              },
+              {
+                "stage": "易理与哲学",
+                "purpose": "理解周易的核心思想与变化原理",
+                "expectedEvidence": [
+                  "能阐述阴阳、五行、变易等概念",
+                  "能运用易理解释简单现象"
+                ]
+              },
+              {
+                "stage": "基础占卜",
+                "purpose": "学会起卦和初步断卦",
+                "expectedEvidence": [
+                  "能演示起卦过程",
+                  "能根据卦象和爻辞进行简单判断"
+                ]
+              },
+              {
+                "stage": "应用与实践",
+                "purpose": "将周易应用于实际生活决策",
+                "expectedEvidence": [
+                  "能结合具体问题分析卦象",
+                  "能撰写简短的应用心得"
+                ]
+              }
+            ],
+            "learningUnit": {
+              "label": "周易基础单元",
+              "rationale": "帮助学习者从零建立系统认知",
+              "expectedScope": "涵盖周易基本概念、卦象、易理、占卜与应用"
+            },
+            "assessment": {
+              "purpose": "检验学习效果，巩固知识，提供反馈",
+              "formats": [
+                "single-choice",
+                "short-answer",
+                "self-check"
+              ],
+              "relationshipPattern": "形成性评估与总结性评估结合，每阶段有小测验，课程结束有综合测试",
+              "feedbackMode": "即时反馈与延迟反馈结合，提供解析与学习建议"
+            },
+            "contentPolicy": {
+              "requiredSections": [
+                "概念讲解",
+                "案例示范",
+                "课堂练习",
+                "总结回顾"
+              ],
+              "optionalSections": [
+                "拓展阅读",
+                "历史背景",
+                "名家解读"
+              ],
+              "excludedSections": [
+                "深奥象数推演",
+                "学术考据"
+              ],
+              "loadRules": [
+                {
+                  "metric": "每课时长",
+                  "target": "45分钟",
+                  "maximum": 60,
+                  "unit": "分钟"
+                },
+                {
+                  "metric": "每阶段练习题量",
+                  "target": "10题",
+                  "maximum": 15,
+                  "unit": "题"
+                }
+              ]
+            },
+            "grounding": {
+              "userSources": [
+                "用户输入：从零学习周易，循序渐进"
+              ],
+              "authorityBoundary": "以通行本《周易》为基准，参考主流注释本",
+              "freshnessRequirement": "使用最新印刷版教材，避免过时解读"
+            },
+            "interactionPolicy": {
+              "pacing": "循序渐进，每阶段预留复习时间",
+              "attemptBeforeFeedback": true,
+              "progressionRule": "完成前一阶段评估且正确率达70%以上方可进入下一阶段"
+            },
+            "masteryPolicy": {
+              "completionEvidence": [
+                "完成所有阶段练习",
+                "通过每阶段测验"
+              ],
+              "masteryEvidence": [
+                "能独立解读陌生卦象",
+                "能应用周易分析实际问题"
+              ],
+              "reviewTrigger": "当阶段测验正确率低于70%时，触发复习",
+              "promotionRule": "完成本阶段所有学习任务且测验达标，可晋升下一阶段"
+            }
+          },
+          "interactionRules": [
+            "每阶段包含概念讲解、案例示范、课堂练习、总结回顾",
+            "形成性评估与总结性评估结合，每阶段有小测验，课程结束有综合测试",
+            "即时反馈与延迟反馈结合，提供解析与学习建议",
+            "完成前一阶段评估且正确率达70%以上方可进入下一阶段",
+            "当阶段测验正确率低于70%时，触发复习",
+            "每课时长45分钟，最多60分钟",
+            "每阶段练习题量10题，最多15题"
+          ],
+          "requiredContentSections": [
+            "概念讲解",
+            "案例示范",
+            "课堂练习",
+            "总结回顾"
+          ]
+        },
+        "versionBlueprints": [
+          {
+            "id": "v1",
+            "title": "周易入门",
+            "introduction": "建立对周易整体框架和基本概念的认识",
+            "learningGoal": "能列举阴阳、八卦、六十四卦的基本含义，能说明周易的结构：卦、爻、卦辞、爻辞",
+            "scope": "学习阴阳、八卦、六十四卦的基本概念，了解周易的结构：卦、爻、卦辞、爻辞",
+            "estimatedStudyTime": "3-4 小时",
+            "boundaries": {
+              "professional": [
+                "以通行本《周易》为基准，参考主流注释本"
+              ],
+              "safety": [
+                "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+              ],
+              "copyright": [
+                "使用最新印刷版教材，避免过时解读"
+              ]
+            }
+          },
+          {
+            "id": "v2",
+            "title": "卦象与卦辞",
+            "introduction": "学习卦象、卦辞和爻辞的解读",
+            "learningGoal": "能识别常见卦象并解释其象征，能背诵部分卦辞和爻辞",
+            "scope": "识别常见卦象并解释象征，学习卦辞和爻辞，背诵部分重要辞句",
+            "estimatedStudyTime": "4-5 小时",
+            "boundaries": {
+              "professional": [
+                "以通行本《周易》为基准，参考主流注释本"
+              ],
+              "safety": [
+                "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+              ],
+              "copyright": [
+                "使用最新印刷版教材，避免过时解读"
+              ]
+            }
+          },
+          {
+            "id": "v3",
+            "title": "易理与哲学",
+            "introduction": "理解周易的核心思想与变化原理",
+            "learningGoal": "能阐述阴阳、五行、变易等概念，能运用易理解释简单现象",
+            "scope": "学习阴阳、五行、变易等核心概念，理解周易哲学，运用易理解释简单现象",
+            "estimatedStudyTime": "4-5 小时",
+            "boundaries": {
+              "professional": [
+                "以通行本《周易》为基准，参考主流注释本"
+              ],
+              "safety": [
+                "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+              ],
+              "copyright": [
+                "使用最新印刷版教材，避免过时解读"
+              ]
+            }
+          },
+          {
+            "id": "v4",
+            "title": "基础占卜",
+            "introduction": "学会起卦和初步断卦",
+            "learningGoal": "能演示起卦过程，能根据卦象和爻辞进行简单判断",
+            "scope": "学习起卦方法（如揲卦、梅花易数等），演示起卦过程，根据卦象和爻辞进行简单断卦",
+            "estimatedStudyTime": "3-4 小时",
+            "boundaries": {
+              "professional": [
+                "以通行本《周易》为基准，参考主流注释本"
+              ],
+              "safety": [
+                "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+              ],
+              "copyright": [
+                "使用最新印刷版教材，避免过时解读"
+              ]
+            }
+          },
+          {
+            "id": "v5",
+            "title": "应用与实践",
+            "introduction": "将周易应用于实际生活决策",
+            "learningGoal": "能结合具体问题分析卦象，能撰写简短的应用心得",
+            "scope": "结合实际生活问题，分析卦象，应用周易原理进行决策，撰写应用心得",
+            "estimatedStudyTime": "3-4 小时",
+            "boundaries": {
+              "professional": [
+                "以通行本《周易》为基准，参考主流注释本"
+              ],
+              "safety": [
+                "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+              ],
+              "copyright": [
+                "使用最新印刷版教材，避免过时解读"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "output": {
+      "selected": {
+        "id": "v1",
+        "title": "周易入门",
+        "introduction": "建立对周易整体框架和基本概念的认识",
+        "learningGoal": "能列举阴阳、八卦、六十四卦的基本含义，能说明周易的结构：卦、爻、卦辞、爻辞",
+        "scope": "学习阴阳、八卦、六十四卦的基本概念，了解周易的结构：卦、爻、卦辞、爻辞",
+        "estimatedStudyTime": "3-4 小时",
+        "boundaries": {
+          "professional": [
+            "以通行本《周易》为基准，参考主流注释本"
+          ],
+          "safety": [
+            "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+          ],
+          "copyright": [
+            "使用最新印刷版教材，避免过时解读"
+          ]
+        }
+      },
+      "index": 0,
+      "total": 5
+    },
+    "inputHash": "abd5fd1252cc0df8937965e28791f61a5b2f71a9854de9a8b036ea5a8dc0415f",
+    "outputHash": "b8932b5652d5f034e80e6977dfeef49962f7ee13736267974f67bb98cf1e8ea5",
+    "changes": [
+      {
+        "target": "selected",
+        "source": "flow.outline",
+        "pointer": "/0",
+        "value": {
+          "id": "v1",
+          "title": "周易入门",
+          "introduction": "建立对周易整体框架和基本概念的认识",
+          "learningGoal": "能列举阴阳、八卦、六十四卦的基本含义，能说明周易的结构：卦、爻、卦辞、爻辞",
+          "scope": "学习阴阳、八卦、六十四卦的基本概念，了解周易的结构：卦、爻、卦辞、爻辞",
+          "estimatedStudyTime": "3-4 小时",
+          "boundaries": {
+            "professional": [
+              "以通行本《周易》为基准，参考主流注释本"
+            ],
+            "safety": [
+              "内容为学习与象征性分析，不构成专业建议；避免绝对化与宿命论表达"
+            ],
+            "copyright": [
+              "使用最新印刷版教材，避免过时解读"
+            ]
+          }
+        },
+        "valueHash": "459bfeada06643ea4191bd6fe3ee2b5e7faef17b48feeb0b3b8a1856151dd446"
+      }
+    ],
+    "requiredSources": [],
+    "warnings": []
+  },
+  "request": null,
+  "raw": null,
+  "callStarted": null,
+  "inputHash": "abd5fd1252cc0df8937965e28791f61a5b2f71a9854de9a8b036ea5a8dc0415f",
+  "outputHash": "af5b794fdd28481726495edbb46e2aa27b5349f11f13b440ed62301e09273e79",
+  "requestHash": null,
+  "responseHash": null,
+  "normalization": [],
+  "gate": null
+}

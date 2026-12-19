@@ -1,0 +1,29 @@
+{
+  "gate": {
+    "ok": false,
+    "issues": [
+      "低置信度假设 time_availability 未在 unresolved 中以同 key 声明为 needs-confirmation/blocking",
+      "evidence.rulePath 锚点非法（intent.subject）：必须指向 Contract 顶层字段"
+    ]
+  },
+  "normalization": [
+    {
+      "index": 1,
+      "from": "contract.progression",
+      "to": "progression",
+      "reason": "verified-contract-prefix"
+    },
+    {
+      "index": 2,
+      "from": "contract.contentPolicy.requiredSections",
+      "to": "contentPolicy.requiredSections",
+      "reason": "verified-contract-prefix"
+    },
+    {
+      "index": 3,
+      "from": "contract.assessment.formats",
+      "to": "assessment.formats",
+      "reason": "verified-contract-prefix"
+    }
+  ]
+}

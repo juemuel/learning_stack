@@ -1,0 +1,13 @@
+$ pnpm build:web && pnpm build:server
+$ vite build
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 141 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/web/index.html                   0.46 kB │ gzip:   0.29 kB
+dist/web/assets/index-Dx9eTDfc.css   14.58 kB │ gzip:   3.51 kB
+dist/web/assets/index-DEevjrmu.js   410.02 kB │ gzip: 122.38 kB
+
+✓ built in 369ms
+$ tsc -p tsconfig.server.json

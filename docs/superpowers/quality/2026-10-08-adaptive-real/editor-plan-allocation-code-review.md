@@ -1,0 +1,11 @@
+# 私有规划候选与机制核查修复：独立代码gate
+
+范围1051b1ea→057ba8133cba75d97fd1fff716273736e67e5f5d，仅generator、provider测试及报告三文件。结论：**Yes，可启动计划内wrong-only iteration12真实采样。Critical/Important无。** 未重跑全套测试或调用AI。
+
+buildPlanRequest同步map后JSON.stringify原progression，只有读取，没有修改caller的stage、purpose、expectedEvidence或其他上下文。私有coverageAllocationCandidates逐字保留原值，不trim，不程序预选stage或制造已分配slots/requiredCoverage。新增实际builder测试覆盖原文前导空白、当前与后续stage、blueprint.scope和没有伪造分配字段。
+
+PLAN指令要求模型按当前blueprint.scope/boundaries选择相关候选，再把完整purpose和每条expectedEvidence分配到所属slot及top union；跨范围候选不是预批准目标。公开plan schema没有新增字段。draft/editor仍按冻结local义务实际教/检测，标签不等于正文覆盖。
+
+generic单选因果链语义与实验参数/当期结果/下期输入区分均针对已有缺陷，没有加入本课程固定数字或答案。diff不改外呼次数、原文审计、解析、发布、semantic:not-run。
+
+作者报告59聚焦测试、typecheck、三个脚本严格TS及diff检查通过。它们验证请求数据与流程，不证明模型实际逐字分配、合理选范围或教完；iteration12须先看真实plan，再审最终两步和UI。历史direct已通过产物仍单独标明来源，不冒称新prompt所有路径普遍达标。

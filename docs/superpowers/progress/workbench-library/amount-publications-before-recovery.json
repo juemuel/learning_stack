@@ -1,0 +1,14 @@
+{
+  "publications": [
+    {
+      "flowId": "flow-296e7ed7-758f-464c-9767-30c0e45ed00c",
+      "outputHash": "642fc48df9e48b767e906109d627c83da5532d4b57536eaba4bcb57ff9012634",
+      "title": "工作台验收 · CFA TVM渐进检查点",
+      "createdAt": "2026-10-11T19:13:29.444Z",
+      "state": "pending",
+      "result": null,
+      "availability": "unknown"
+    }
+  ],
+  "issues": []
+}

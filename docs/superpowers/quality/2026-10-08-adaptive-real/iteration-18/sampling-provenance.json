@@ -1,0 +1,39 @@
+{
+  "samplingCodeSha": "940e260d4d9c0ffeae96a6edafe07135f1078118",
+  "mode": "wrong-only",
+  "maxGenerationCalls": 5,
+  "model": "dots3-note-prev",
+  "timeoutMs": 360000,
+  "runtimeRoot": "C:\\Users\\juemuel\\AppData\\Local\\Temp\\adaptive-real-quality-j7WSE2",
+  "base": "http://127.0.0.1:4448",
+  "providerThinking": {
+    "internalPlan": false,
+    "internalDraft": false,
+    "internalEditor": true,
+    "actualApiKeyBranch": false,
+    "wireEnableThinkingMapped": false,
+    "actualAuthBranch": "Bearer",
+    "wireProviderBodyApiKeyOptions": false
+  },
+  "thinkingFlagIsNotReasoningEvidence": true,
+  "rubric": "fixed existing seven-dimension rubric",
+  "publicSyntheticInputs": true,
+  "realLearnerData": false,
+  "internalRetries": 0,
+  "strictParser": true,
+  "contentAcceptance": "independent reviewer pending",
+  "priorTotals": {
+    "generation": 94,
+    "raw": 90,
+    "failed": 4,
+    "modelsGET": 1,
+    "normalization": 0
+  },
+  "safeConfigVerification": {
+    "source": "same loadDotEnvFile+aiGatewayConfigFromEnv read-only separate process; same original file, existing timeout process override; no network",
+    "apiKeyHeaderIsApiKey": false,
+    "apiKeyHeaderName": "omitted; gateway defaults to Authorization Bearer",
+    "timeoutMs": 360000,
+    "networkCalls": 0
+  }
+}

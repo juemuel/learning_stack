@@ -1,0 +1,14 @@
+[
+  {
+    "file": "src/web/pages/CourseMapEditorPage.tsx",
+    "beforeHash": "4f9b545bc90774c4c0d57f86c97f6726be989f02c8eb2195f2b3d1e4e30f0e2a",
+    "afterHash": "88eb9b87b1e43bea354f8b919d522be7c6d4be0175754e7aa525369a79ef8a48",
+    "applied": true
+  },
+  {
+    "file": "src/web/styles.css",
+    "beforeHash": "668da044594b9080ce3d26ff896bfbdbb0f77bb250724b71246cf8ad0353e72b",
+    "afterHash": "8aca2d1bb31dfd01b0311d9363c57c1d37cb012e1442f1e3cb6a456f0911a702",
+    "applied": true
+  }
+]

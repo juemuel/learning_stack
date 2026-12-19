@@ -1,0 +1,34 @@
+[
+  {
+    "candidate": "scripts/start-learning-studio.ps1",
+    "target": "D:/proj/learning_stack/scripts/start-learning-studio.ps1",
+    "installation": "new fixed launcher",
+    "beforePresent": false,
+    "beforeSha256": null,
+    "candidateSha256": "758e7efa245b08954309572f7fa272ccaf877d353d506cfb47b9cf6ac4f67d1b"
+  },
+  {
+    "candidate": "AGENTS.md",
+    "target": "D:/proj/learning_stack/AGENTS.md",
+    "installation": "create only if absent; otherwise merge without overwriting",
+    "beforePresent": false,
+    "beforeSha256": null,
+    "candidateSha256": "56763c11e5b7d38a305017868fc0ca41df1ab6c55c885969f85a931e4e1fe81b"
+  },
+  {
+    "candidate": "tests/scripts/local-workspace-start.test.ts",
+    "target": "D:/proj/learning_stack/apps/learning-studio/tests/scripts/local-workspace-start.test.ts",
+    "installation": "new focused Windows test",
+    "beforePresent": false,
+    "beforeSha256": null,
+    "candidateSha256": "85336af5ac9f885be62e4bc20ffd3e3a39fa5b23e02bef9ce0347a43012d66fc"
+  },
+  {
+    "candidate": "README-start.md",
+    "target": "D:/proj/learning_stack/apps/learning-studio/README.md",
+    "installation": "append/merge local-start section, preserve existing README",
+    "beforePresent": true,
+    "beforeSha256": "92040e7cb708ffea3a238cc82467daec97dc62262678666daf7c71dd7832ca5a",
+    "candidateSha256": "b67de3faa493f4ea1abd71a691a60c57cc6c91d6d4d27aea37ad90303e2d432a"
+  }
+]

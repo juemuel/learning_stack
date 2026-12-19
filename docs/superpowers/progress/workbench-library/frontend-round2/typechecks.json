@@ -1,0 +1,26 @@
+[
+  {
+    "executable": "D:/Dev/runtimes/node/current/node.exe",
+    "args": [
+      "node_modules/typescript/bin/tsc",
+      "--noEmit"
+    ],
+    "cwd": "C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio",
+    "status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "executable": "D:/Dev/runtimes/node/current/node.exe",
+    "args": [
+      "node_modules/typescript/bin/tsc",
+      "-p",
+      "tsconfig.server.json",
+      "--noEmit"
+    ],
+    "cwd": "C:/Users/juemuel/.codex/worktrees/adaptive-activity/learning_stack/apps/learning-studio",
+    "status": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

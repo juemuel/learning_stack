@@ -1,0 +1,342 @@
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/before/src/modules/prompts/workbench-library-routes.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/src/modules/prompts/workbench-library-routes.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/before/src/modules/prompts/workbench-library-service.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/src/modules/prompts/workbench-library-service.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/before/src/shared/workbench-library-contracts.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/src/shared/workbench-library-contracts.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/before/tests/prompts/workbench-library.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/tests/prompts/workbench-library.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/src/modules/prompts/workbench-archive-routes.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/src/modules/prompts/workbench-archive-service.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/src/modules/prompts/workbench-archive-store.ts', LF will be replaced by CRLF the next time Git touches it
+diff --git a/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/src/modules/prompts/workbench-archive-routes.ts b/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/src/modules/prompts/workbench-archive-routes.ts
+new file mode 100644
+index 0000000..4be5775
+--- /dev/null
++++ b/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/src/modules/prompts/workbench-archive-routes.ts
+@@ -0,0 +1,9 @@
++import type {FastifyInstance} from 'fastify';
++import {WorkbenchArchiveService} from './workbench-archive-service.js';
++import {PromptWorkbenchError} from './prompt-store.js';
++export async function registerWorkbenchArchiveRoutes(app:FastifyInstance,service:WorkbenchArchiveService):Promise<void>{
++ app.put('/api/prompt-workbench/flows/:flowId/archive',async(request,reply)=>{
++  try{return await service.setArchived((request.params as {flowId:string}).flowId,request.body);}
++  catch(error){if(error instanceof PromptWorkbenchError)return reply.code(error.status).send({code:error.code,message:error.message});return reply.code(503).send({code:'ARCHIVE_WRITE_FAILED',message:'归档状态未确认，请确认同一操作结果'});}
++ });
++}
+diff --git a/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/src/modules/prompts/workbench-archive-service.ts b/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/src/modules/prompts/workbench-archive-service.ts
+new file mode 100644
+index 0000000..694fe24
+--- /dev/null
++++ b/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/src/modules/prompts/workbench-archive-service.ts
+@@ -0,0 +1,20 @@
++import {join} from 'node:path';
++import {z} from 'zod';
++import type {WorkbenchArchiveResult} from '../../shared/workbench-library-contracts.js';
++import {WorkbenchArchiveStore} from './workbench-archive-store.js';
++import {PromptFlowStore} from './prompt-flow-store.js';
++import {PromptWorkbenchError} from './prompt-store.js';
++export const workbenchArchiveMutationSchema=z.object({archived:z.boolean()}).strict();
++export class WorkbenchArchiveService {
++ private readonly metadata:WorkbenchArchiveStore;
++ constructor(runtimeRoot:string,private readonly flows:PromptFlowStore){this.metadata=new WorkbenchArchiveStore(join(runtimeRoot,'prompt-workbench','library-archive'));}
++ read(flowId:string){return this.metadata.read(flowId);}
++ async setArchived(flowId:string,input:unknown):Promise<WorkbenchArchiveResult>{
++  const body=workbenchArchiveMutationSchema.safeParse(input);
++  if(!body.success)throw new PromptWorkbenchError(400,'INVALID_ARCHIVE_REQUEST');
++  return this.metadata.setArchived(flowId,body.data.archived,async()=>{
++   const {run}=await this.flows.compact(flowId);
++   if(run.status==='queued'||run.status==='running')throw new PromptWorkbenchError(409,'FLOW_NOT_TERMINAL','运行中的创作记录不能归档或恢复');
++  });
++ }
++}
+diff --git a/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/src/modules/prompts/workbench-archive-store.ts b/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/src/modules/prompts/workbench-archive-store.ts
+new file mode 100644
+index 0000000..457e6a9
+--- /dev/null
++++ b/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/src/modules/prompts/workbench-archive-store.ts
+@@ -0,0 +1,48 @@
++import {readFile} from 'node:fs/promises';
++import {join,resolve} from 'node:path';
++import {z} from 'zod';
++import {atomicPromptWrite,PromptWorkbenchError} from './prompt-store.js';
++import type {WorkbenchArchiveResult} from '../../shared/workbench-library-contracts.js';
++
++const flowIdPattern=/^flow-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
++const common={schemaVersion:z.literal(1),flowId:z.string().regex(flowIdPattern)};
++const metadataSchema=z.discriminatedUnion('archived',[
++ z.object({...common,archived:z.literal(true),archivedAt:z.string().datetime()}).strict(),
++ z.object({...common,archived:z.literal(false),archivedAt:z.null()}).strict()
++]);
++export interface WorkbenchArchiveState {flowId:string;archived:boolean|null;archivedAt:string|null;issue:string|null;}
++// Metadata readers and writers share one queue per normalized absolute path across instances.
++const operations=new Map<string,Promise<void>>();
++async function coordinated<T>(file:string,action:()=>Promise<T>):Promise<T>{
++ const absolute=resolve(file),key=process.platform==='win32'?absolute.toLowerCase():absolute;
++ const previous=operations.get(key)??Promise.resolve(),operation=previous.then(action,action),tail=operation.then(()=>{},()=>{});
++ operations.set(key,tail);
++ try{return await operation;}finally{if(operations.get(key)===tail)operations.delete(key);}
++}
++export class WorkbenchArchiveStore {
++ constructor(readonly root:string){}
++ private file(flowId:string):string{if(!flowIdPattern.test(flowId))throw new PromptWorkbenchError(404,'FLOW_NOT_FOUND');return join(this.root,flowId+'.json');}
++ private async readState(file:string,flowId:string):Promise<WorkbenchArchiveState>{
++  try{
++   const state=metadataSchema.parse(JSON.parse(await readFile(file,'utf8')));
++   if(state.flowId!==flowId)throw new Error('Archive identity mismatch');
++   return {flowId,archived:state.archived,archivedAt:state.archivedAt,issue:null};
++  }catch(error){
++   if((error as NodeJS.ErrnoException).code==='ENOENT')return {flowId,archived:false,archivedAt:null,issue:null};
++   return {flowId,archived:null,archivedAt:null,issue:'归档状态不可读取或校验失败；请检查归档元数据'};
++  }
++ }
++ read(flowId:string):Promise<WorkbenchArchiveState>{const file=this.file(flowId);return coordinated(file,()=>this.readState(file,flowId));}
++ setArchived(flowId:string,archived:boolean,beforeWrite:()=>Promise<void>):Promise<WorkbenchArchiveResult>{
++  const file=this.file(flowId);
++  return coordinated(file,async()=>{
++   const previous=await this.readState(file,flowId);
++   if(previous.archived===null)throw new PromptWorkbenchError(409,'ARCHIVE_RECOVERY_REQUIRED',previous.issue!);
++   // Even a no-op must verify the actual flow identity and terminal state.
++   await beforeWrite();
++   if(previous.archived===archived)return {flowId,archived,archivedAt:previous.archivedAt};
++   const result={flowId,archived,archivedAt:archived?new Date().toISOString():null};
++   await atomicPromptWrite(file,{schemaVersion:1,...result});return result;
++  });
++ }
++}
+diff --git a/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/before/src/modules/prompts/workbench-library-routes.ts b/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/src/modules/prompts/workbench-library-routes.ts
+index 616922d..dbce8e6 100644
+--- a/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/before/src/modules/prompts/workbench-library-routes.ts
++++ b/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/src/modules/prompts/workbench-library-routes.ts
+@@ -1,10 +1,12 @@
++import {registerWorkbenchArchiveRoutes} from './workbench-archive-routes.js';
+ import type {FastifyInstance,FastifyReply} from 'fastify';
+ import {z} from 'zod';
+ import {WorkbenchLibraryService} from './workbench-library-service.js';
+ import {PromptWorkbenchError} from './prompt-store.js';
+-const querySchema=z.object({limit:z.string().regex(/^[1-9][0-9]*$/).transform(Number).optional(),cursor:z.string().optional(),query:z.string().optional(),status:z.enum(['queued','running','succeeded','failed','interrupted']).optional()}).strict();
++const querySchema=z.object({limit:z.string().regex(/^[1-9][0-9]*$/).transform(Number).optional(),cursor:z.string().optional(),query:z.string().optional(),status:z.enum(['queued','running','succeeded','failed','interrupted']).optional(),archive:z.enum(['active','archived','all']).optional()}).strict();
+ export async function registerWorkbenchLibraryRoutes(app:FastifyInstance,service:WorkbenchLibraryService):Promise<void>{
+  const guard=async(reply:FastifyReply,action:()=>Promise<unknown>)=>{try{return await action();}catch(e){if(e instanceof PromptWorkbenchError)return reply.code(e.status).send({code:e.code,message:e.message});return reply.code(409).send({code:'RECOVERY_REQUIRED',message:'记录库不可读取'});}};
++ await registerWorkbenchArchiveRoutes(app,service.archiveService);
+  const prefix='/api/prompt-workbench';
+  app.get(prefix+'/flows',async(request,reply)=>guard(reply,()=>{const parsed=querySchema.safeParse(request.query);if(!parsed.success)throw new PromptWorkbenchError(400,'INVALID_LIBRARY_REQUEST');return service.list(parsed.data);}));
+  app.get(prefix+'/flows/:flowId/publications',async(request,reply)=>guard(reply,()=>service.publications((request.params as {flowId:string}).flowId)));
+diff --git a/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/before/src/modules/prompts/workbench-library-service.ts b/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/src/modules/prompts/workbench-library-service.ts
+index 7966c9f..8d1d57b 100644
+--- a/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/before/src/modules/prompts/workbench-library-service.ts
++++ b/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/src/modules/prompts/workbench-library-service.ts
+@@ -1,3 +1,4 @@
++import {WorkbenchArchiveService} from './workbench-archive-service.js';
+ import {join} from 'node:path';
+ import {readFile} from 'node:fs/promises';
+ import {z} from 'zod';
+@@ -16,7 +17,7 @@ import {CourseLock} from '../authoring/course-lock.js';
+ 
+ const flowIdPattern=/^flow-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+ const date=z.string().refine(s=>Number.isFinite(Date.parse(s)));
+-export const workbenchFlowListSchema=z.object({limit:z.number().int().min(1).max(100).optional(),cursor:z.string().min(1).max(2048).optional(),query:z.string().max(200).optional(),status:z.enum(['queued','running','succeeded','failed','interrupted']).optional()}).strict();
++export const workbenchFlowListSchema=z.object({limit:z.number().int().min(1).max(100).optional(),cursor:z.string().min(1).max(2048).optional(),query:z.string().max(200).optional(),status:z.enum(['queued','running','succeeded','failed','interrupted']).optional(),archive:z.enum(['active','archived','all']).optional()}).strict();
+ const cursorSchema=z.object({v:z.literal(1),startedAt:date.nullable(),flowId:z.string().regex(flowIdPattern),filterHash:z.string().regex(/^[a-f0-9]{64}$/)}).strict();
+ async function bytes(file:string):Promise<Buffer|null>{try{return await readFile(file);}catch(e){if((e as NodeJS.ErrnoException).code==='ENOENT')return null;throw e;}}
+ function invalid():never{throw new PromptWorkbenchError(400,'INVALID_LIBRARY_REQUEST','Invalid library pagination or filter');}
+@@ -27,9 +28,11 @@ function before(a:{startedAt:string|null;flowId:string},b:{startedAt:string|null
+ }
+ export interface WorkbenchLibraryServiceOptions {runtimeRoot:string;candidates?:WorkbenchCandidateStore;flows?:PromptFlowStore;}
+ export class WorkbenchLibraryService {
++ readonly archiveService:WorkbenchArchiveService;
+  private readonly flows:PromptFlowStore;private readonly candidates:WorkbenchCandidateStore;private readonly syllabus:SyllabusStore;private readonly publisher:WorkbenchCandidatePublisher;
+  constructor(private readonly options:WorkbenchLibraryServiceOptions){
+   this.flows=options.flows??new PromptFlowStore(join(options.runtimeRoot,'prompt-workbench','flows'));
++  this.archiveService=new WorkbenchArchiveService(options.runtimeRoot,this.flows);
+   this.candidates=options.candidates??new WorkbenchCandidateStore(join(options.runtimeRoot,'prompt-workbench','candidates'));
+   this.syllabus=new SyllabusStore(join(options.runtimeRoot,'syllabus'),join(options.runtimeRoot,'versions'));
+   this.publisher=new WorkbenchCandidatePublisher(options.runtimeRoot,this.candidates,new CourseLock());
+@@ -76,8 +79,8 @@ export class WorkbenchLibraryService {
+  }
+  async list(input:WorkbenchFlowListInput={}):Promise<WorkbenchFlowPage>{
+warning: in the working copy of 'D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/tests/prompts/workbench-archive.test.ts', LF will be replaced by CRLF the next time Git touches it
+   const parsed=workbenchFlowListSchema.safeParse(input);if(!parsed.success)invalid();
+-  const {limit=30,cursor,status}=parsed.data,query=parsed.data.query?.trim().toLocaleLowerCase()??'';
+-  const filterHash=contentHash({query,status:status??null});let anchor:z.infer<typeof cursorSchema>|null=null;
++  const {limit=30,cursor,status,archive='active'}=parsed.data,query=parsed.data.query?.trim().toLocaleLowerCase()??'';
++  const filterHash=contentHash({query,status:status??null,archive});let anchor:z.infer<typeof cursorSchema>|null=null;
+   if(cursor){try{if(!/^[A-Za-z0-9_-]+$/.test(cursor))invalid();const bytes=Buffer.from(cursor,'base64url');if(bytes.toString('base64url')!==cursor)invalid();anchor=cursorSchema.parse(JSON.parse(bytes.toString('utf8')));if(anchor.filterHash!==filterHash)invalid();}catch{invalid();}}
+   const index=await this.publicationIndex(),records:WorkbenchFlowSummary[]=[];
+   for(const flowId of await this.flows.listIds()){
+@@ -92,9 +95,12 @@ export class WorkbenchLibraryService {
+    }catch{summary.issue='创作记录校验失败或不可读取';}
+    if(index.issues.some(issue=>issue.flowId===null||issue.flowId===flowId))summary.issue=[summary.issue,'发布凭据校验失败；部分关联不可确认'].filter(Boolean).join('；');
+    if(publications.some(p=>p.state==='completed'&&p.availability==='unknown'))summary.issue=[summary.issue,'部分正式课程校验失败，暂不可跳转'].filter(Boolean).join('；');
++   const archiveState=await this.archiveService.read(flowId);
++   summary={...summary,archived:archiveState.archived,archivedAt:archiveState.archivedAt};
++   if(archiveState.issue)summary.issue=[summary.issue,archiveState.issue].filter(Boolean).join('；');
+    records.push(summary);
+   }
+-  const selected=records.filter(r=>(!status||r.status===status)&&(!query||[r.title,r.flowId,r.source?.title,r.source?.courseId,...r.publications.map(p=>p.title)].some(value=>value?.toLocaleLowerCase().includes(query)))).sort(before).filter(r=>!anchor||before(r,anchor)>0);
++  const selected=records.filter(r=>(r.archived===null||archive==='all'||(archive==='archived'?r.archived===true:r.archived===false))&&(!status||r.status===status)&&(!query||[r.title,r.flowId,r.source?.title,r.source?.courseId,...r.publications.map(p=>p.title)].some(value=>value?.toLocaleLowerCase().includes(query)))).sort(before).filter(r=>!anchor||before(r,anchor)>0);
+   const page=selected.slice(0,limit),last=page.at(-1);
+   return {records:page,nextCursor:selected.length>limit&&last?Buffer.from(JSON.stringify({v:1,startedAt:last.startedAt,flowId:last.flowId,filterHash})).toString('base64url'):null};
+  }
+diff --git a/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/before/src/shared/workbench-library-contracts.ts b/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/src/shared/workbench-library-contracts.ts
+index 8a88b10..3236b23 100644
+--- a/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/before/src/shared/workbench-library-contracts.ts
++++ b/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/src/shared/workbench-library-contracts.ts
+@@ -12,8 +12,10 @@ export interface WorkbenchFlowSummary {
+  flowKind:FlowKind|null;startNodeId:PromptNodeId|null;actualAICalls:number|null;
+  source:{courseId:string;title:string;blueprintId:string}|null;
+  publications:WorkbenchPublication[];issue:string|null;
++ archived?:boolean|null;archivedAt?:string|null;
+ }
+ export interface WorkbenchFlowPage {records:WorkbenchFlowSummary[];nextCursor:string|null;}
+ export interface WorkbenchPublicationsResult {publications:WorkbenchPublication[];issues:string[];}
+-export interface WorkbenchFlowListInput {limit?:number;cursor?:string;query?:string;status?:FlowStatus;}
++export interface WorkbenchFlowListInput {limit?:number;cursor?:string;query?:string;status?:FlowStatus;archive?:'active'|'archived'|'all';}
++export interface WorkbenchArchiveResult {flowId:string;archived:boolean;archivedAt:string|null;}
+ export interface WorkbenchCourseOrigin {courseId:string;flowId:string;title:string;}
+diff --git a/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/tests/prompts/workbench-archive.test.ts b/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/tests/prompts/workbench-archive.test.ts
+new file mode 100644
+index 0000000..3133926
+--- /dev/null
++++ b/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/tests/prompts/workbench-archive.test.ts
+@@ -0,0 +1,127 @@
++import {afterEach,expect,it,vi} from 'vitest';
++import {mkdtemp,readdir,readFile,writeFile,mkdir,rm} from 'node:fs/promises';
++import {join} from 'node:path';
++import {tmpdir} from 'node:os';
++import Fastify from 'fastify';
++import {contentHash} from '../../src/modules/prompts/prompt-bundle.js';
++import {PromptFlowService} from '../../src/modules/prompts/prompt-flow-service.js';
++import {PromptFlowStore} from '../../src/modules/prompts/prompt-flow-store.js';
++import {WorkbenchLibraryService} from '../../src/modules/prompts/workbench-library-service.js';
++import {WorkbenchCandidateService} from '../../src/modules/prompts/workbench-candidate-service.js';
++import {registerWorkbenchLibraryRoutes} from '../../src/modules/prompts/workbench-library-routes.js';
++import * as promptStore from '../../src/modules/prompts/prompt-store.js';
++import {recordingFlowGateway,flowInput,waitForFlow} from './fixtures/prompt-flow-fixtures.js';
++const roots:string[]=[];
++afterEach(async()=>{vi.restoreAllMocks();await Promise.all(roots.splice(0).map(root=>rm(root,{recursive:true,force:true,maxRetries:10})));});
++async function setup(){
++ const root=await mkdtemp(join(tmpdir(),'archive-library-'));roots.push(root);const rec=recordingFlowGateway();
++ const flows=await PromptFlowService.open({root:join(root,'prompt-workbench'),gateway:rec.gateway,model:'recorded'});
++ const library=new WorkbenchLibraryService({runtimeRoot:root});
++ const first=await flows.start(flowInput({contextSource:'custom',startContext:{courseId:'user-course',draftRevision:0,seed:{seed:'归档测试',references:[],source:'user'}}})),run=await waitForFlow(flows,first.flowId);
++ return {root,rec,flows,library,run};
++}
++async function tree(root:string,prefix=''):Promise<Record<string,string>>{
++ const out:Record<string,string>={};for(const entry of await readdir(join(root,prefix),{withFileTypes:true}).catch(()=>[])){
++  const rel=join(prefix,entry.name);if(entry.isDirectory())Object.assign(out,await tree(root,rel));else out[rel]=contentHash((await readFile(join(root,rel))).toString('base64'));
++ }return out;
++}
++const set=(library:WorkbenchLibraryService,id:string,archived:boolean)=>(library as any).archiveService.setArchived(id,{archived});
++const archivePath=(root:string,id:string)=>join(root,'prompt-workbench','library-archive',id+'.json');
++it('missing metadata is fully returned as active and GET creates no files',async()=>{
++ const f=await setup(),before=await tree(f.root),calls=f.rec.nodes.length;
++ expect((await f.library.list()).records[0]).toMatchObject({archived:false,archivedAt:null});
++ expect((await f.library.list({archive:'archived'} as any)).records).toEqual([]);
++ expect(await tree(f.root)).toEqual(before);expect(f.rec.nodes).toHaveLength(calls);
++});
++it('terminal archive/restore persists across new instances, retains true timestamp and alters only metadata',async()=>{
++ const f=await setup(),before=await tree(f.root),calls=f.rec.nodes.length;
++ const first=await set(f.library,f.run.flowId,true);expect(first).toEqual({flowId:f.run.flowId,archived:true,archivedAt:expect.any(String)});
++ const file=archivePath(f.root,f.run.flowId),bytes=await readFile(file,'utf8');
++ expect(await set(new WorkbenchLibraryService({runtimeRoot:f.root}),f.run.flowId,true)).toEqual(first);expect(await readFile(file,'utf8')).toBe(bytes);
++ expect((await f.library.list()).records).toEqual([]);expect((await f.library.list({archive:'archived'} as any)).records[0]).toMatchObject(first);
++ const reset=await set(f.library,f.run.flowId,false);expect(reset).toEqual({flowId:f.run.flowId,archived:false,archivedAt:null});
++ expect(await set(f.library,f.run.flowId,false)).toEqual(reset);expect((await f.library.list()).records[0]).toMatchObject(reset);
++ const after=await tree(f.root);delete after[join('prompt-workbench','library-archive',f.run.flowId+'.json')];expect(after).toEqual(before);expect(f.rec.nodes).toHaveLength(calls);
++});
++it.each(['queued','running'] as const)('rejects %s archive and restore using actual compact status',async status=>{
++ const f=await setup(),store=new PromptFlowStore(join(f.root,'prompt-workbench','flows')),run=await f.flows.get(f.run.flowId);run.status=status;await store.write(run);
++ const before=await tree(f.root);for(const archived of [true,false])await expect(set(f.library,run.flowId,archived)).rejects.toMatchObject({status:409,code:'FLOW_NOT_TERMINAL'});
++ expect(await tree(f.root)).toEqual(before);
++});
++it('archive filtering precedes pagination and scope binds cursors',async()=>{
++ const f=await setup(),ids=[f.run.flowId];
++ for(let i=0;i<3;i++){const run=await f.flows.start(flowInput());ids.push((await waitForFlow(f.flows,run.flowId)).flowId);}
++ await set(f.library,ids[0],true);await set(f.library,ids[2],true);
++ const active=await f.library.list({limit:1});expect(active.nextCursor).not.toBeNull();
++ const next=await f.library.list({limit:1,cursor:active.nextCursor!});expect(next.nextCursor).toBeNull();
++ expect(new Set([...active.records,...next.records].map(r=>r.flowId))).toEqual(new Set([ids[1],ids[3]]));
++ const archived=await f.library.list({archive:'archived',limit:1} as any);expect(archived.nextCursor).not.toBeNull();
++ const archivedNext=await f.library.list({archive:'archived',limit:1,cursor:archived.nextCursor!} as any);
++ expect(new Set([...archived.records,...archivedNext.records].map(r=>r.flowId))).toEqual(new Set([ids[0],ids[2]]));
++ for(const archive of ['archived','all'])await expect(f.library.list({archive,cursor:active.nextCursor!} as any)).rejects.toMatchObject({status:400});
++ expect((await f.library.list({archive:'all'} as any)).records).toHaveLength(4);
++});
++it.each(['{broken','null',JSON.stringify({schemaVersion:1,flowId:'wrong',archived:true,archivedAt:'2026-10-12T00:00:00.000Z'})])('corrupt metadata %s remains unknown and visible in every scope, rejecting all mutations',async raw=>{
++ const f=await setup(),file=archivePath(f.root,f.run.flowId);await mkdir(join(file,'..'),{recursive:true});await writeFile(file,raw);const before=await tree(f.root);
++ for(const archive of ['active','archived','all'])expect((await f.library.list({archive} as any)).records[0]).toMatchObject({flowId:f.run.flowId,archived:null,archivedAt:null,issue:expect.stringContaining('归档')});
++ for(const archived of [true,false])await expect(set(f.library,f.run.flowId,archived)).rejects.toMatchObject({status:409,code:'ARCHIVE_RECOVERY_REQUIRED'});
++ expect(await tree(f.root)).toEqual(before);
++});
++it('archive mutation refuses missing or corrupt flow instead of creating orphan metadata',async()=>{
++ const f=await setup();await expect(set(f.library,'flow-00000000-0000-0000-0000-000000000000',true)).rejects.toMatchObject({status:404});
++ await writeFile(join(f.root,'prompt-workbench','flows',f.run.flowId,'run.json'),'{broken');
++ await expect(set(f.library,f.run.flowId,true)).rejects.toMatchObject({status:409});
++ await expect(readFile(archivePath(f.root,f.run.flowId))).rejects.toMatchObject({code:'ENOENT'});
++});
++it('same normalized absolute metadata path coordinates reads and competing writes across instances',async()=>{
++ const f=await setup(),second=new WorkbenchLibraryService({runtimeRoot:process.platform==='win32'?join(f.root,'.').toUpperCase():join(f.root,'.')});
++ let enter!:()=>void,release!:()=>void;const entered=new Promise<void>(resolve=>{enter=resolve;}),blocked=new Promise<void>(resolve=>{release=resolve;});
++ const actual=promptStore.atomicPromptWrite;let intercepted=false;
++ vi.spyOn(promptStore,'atomicPromptWrite').mockImplementation(async(file,value)=>{
++  if(file===archivePath(f.root,f.run.flowId)&&!intercepted){intercepted=true;enter();await blocked;}await actual(file,value);
++ });
++ const first=set(f.library,f.run.flowId,true);await entered;
++ let readDone=false,writeDone=false;
++ const read=(second as any).archiveService.read(f.run.flowId).then((v:any)=>{readDone=true;return v;});
++ const restore=set(second,f.run.flowId,false).then((v:any)=>{writeDone=true;return v;});
++ await new Promise<void>(resolve=>setImmediate(resolve));expect(readDone).toBe(false);expect(writeDone).toBe(false);
++ release();await first;expect(await read).toMatchObject({archived:true});expect(await restore).toMatchObject({archived:false,archivedAt:null});
++ expect((await f.library.list()).records[0].archived).toBe(false);
++});
++it('archive does not filter publication or trusted origin',async()=>{
++ const f=await setup(),candidates=new WorkbenchCandidateService({runtimeRoot:f.root,flows:f.flows}),candidate=await candidates.candidate(f.run.flowId);
++ const published=await candidates.publish(f.run.flowId,{clientRequestId:'archive-origin',title:'保留课程',expectedOutputHash:candidate.outputHash});
++ const before=await f.library.publications(f.run.flowId),origin=await f.library.origin(published.courseId);
++ await set(f.library,f.run.flowId,true);expect(await f.library.publications(f.run.flowId)).toEqual(before);expect(await f.library.origin(published.courseId)).toEqual(origin);
++});
++it('unreadable archive path and inconsistent boolean/timestamp metadata remain unknown without repair',async()=>{
++ const f=await setup(),file=archivePath(f.root,f.run.flowId);await mkdir(file,{recursive:true});
++ expect((await f.library.list()).records[0]).toMatchObject({archived:null,archivedAt:null});
++ await expect(set(f.library,f.run.flowId,false)).rejects.toMatchObject({code:'ARCHIVE_RECOVERY_REQUIRED'});
++ await rm(file,{recursive:true});
++ for(const fields of [{archived:true,archivedAt:null},{archived:false,archivedAt:'2026-10-12T00:00:00.000Z'},{archived:true,archivedAt:'not-a-date'}]){
++  await writeFile(file,JSON.stringify({schemaVersion:1,flowId:f.run.flowId,...fields}));
++  expect((await f.library.list({archive:'archived'} as any)).records[0]).toMatchObject({archived:null,archivedAt:null});
++  await expect(set(f.library,f.run.flowId,true)).rejects.toMatchObject({code:'ARCHIVE_RECOVERY_REQUIRED'});
++ }
++});
++it('failed archive write reports unconfirmed state, changes no flow bytes, and permits the same-target operation',async()=>{
++ const f=await setup(),before=await tree(f.root),app=Fastify();await registerWorkbenchLibraryRoutes(app,f.library);
++ const writing=vi.spyOn(promptStore,'atomicPromptWrite').mockRejectedValueOnce(new Error('metadata write failure'));
++ const url='/api/prompt-workbench/flows/'+f.run.flowId+'/archive';
++ expect((await app.inject({method:'PUT',url,payload:{archived:true}})).json()).toMatchObject({code:'ARCHIVE_WRITE_FAILED'});
++ expect(await tree(f.root)).toEqual(before);writing.mockRestore();
++ expect((await app.inject({method:'PUT',url,payload:{archived:true}})).json()).toMatchObject({flowId:f.run.flowId,archived:true});
++ await app.close();
++});
++it('PUT body/path and list scope are strict, returning only the archive DTO',async()=>{
++ const f=await setup(),app=Fastify();await registerWorkbenchLibraryRoutes(app,f.library);
++ const url='/api/prompt-workbench/flows/'+f.run.flowId+'/archive';
++ for(const payload of [{},{archived:'true'},{archived:null},{archived:true,extra:true}])expect((await app.inject({method:'PUT',url,payload})).statusCode).toBe(400);
++ for(const flowId of ['flow-invalid','..%2Fescape'])expect((await app.inject({method:'PUT',url:'/api/prompt-workbench/flows/'+flowId+'/archive',payload:{archived:true}})).statusCode).toBe(404);
++ expect((await app.inject({url:'/api/prompt-workbench/flows?archive=other'})).statusCode).toBe(400);
++ const result=await app.inject({method:'PUT',url,payload:{archived:true}});expect(result.statusCode).toBe(200);
++ expect(Object.keys(result.json()).sort()).toEqual(['flowId','archived','archivedAt'].sort());
++ expect((await app.inject({url:'/api/prompt-workbench/flows?archive=archived'})).json().records[0].archived).toBe(true);
++ await app.close();
++});
+diff --git a/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/before/tests/prompts/workbench-library.test.ts b/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/tests/prompts/workbench-library.test.ts
+index 4bdb4f8..8e10fe4 100644
+--- a/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/before/tests/prompts/workbench-library.test.ts
++++ b/D:/proj/learning_stack/docs/superpowers/progress/workbench-archive/backend/after/tests/prompts/workbench-library.test.ts
+@@ -108,7 +108,7 @@ it('GET routes expose only DTOs and reject invalid query/cursor while leaving di
+  const {registerWorkbenchLibraryRoutes}=await import('../../src/modules/prompts/workbench-library-routes.js');await registerWorkbenchLibraryRoutes(app,f.library);
+  const before=await tree(f.root),calls=f.recording.nodes.length;
+  const list=await app.inject({url:'/api/prompt-workbench/flows'});expect(list.statusCode).toBe(200);
+- expect(Object.keys(list.json().records[0]).sort()).toEqual(['flowId','title','startedAt','status','flowKind','startNodeId','actualAICalls','source','publications','issue'].sort());
++ expect(Object.keys(list.json().records[0]).sort()).toEqual(['flowId','title','startedAt','status','flowKind','startNodeId','actualAICalls','source','publications','issue','archived','archivedAt'].sort());
+  expect(list.body).not.toMatch(/rawResponse|generationResponseRaw|clientRequestId|promptBundle|keyHash|requestHash|activityPayload/);
+  expect((await app.inject({url:'/api/prompt-workbench/flows/'+run.flowId+'/publications'})).json()).toEqual({publications:[],issues:[]});
+  expect((await app.inject({url:'/api/prompt-workbench/courses/external-course/origin?flowId='+run.flowId})).json()).toEqual({origin:null});

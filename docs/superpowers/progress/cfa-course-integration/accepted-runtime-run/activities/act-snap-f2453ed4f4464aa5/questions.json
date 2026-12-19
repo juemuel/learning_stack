@@ -1,0 +1,66 @@
+[
+  {
+    "type": "single-choice",
+    "id": "slot0-q1",
+    "prompt": "关于现值(PV)与终值(FV)的关系及应用条件，以下说法正确的是：",
+    "feedback": {
+      "correct": "完全正确。在正利率下，由于资金可以投资增值，今天的资金比等额的未来资金更具价值，这体现了货币的时间价值。",
+      "incorrect": "需要重新审视PV与FV的关系。选项A忽略了负利率或资金贬值的可能性；选项C中现值的计算必须依赖折现率；选项D中在不考虑通胀的理论模型中，零利率下PV等于FV。"
+    },
+    "knowledgePointIds": [
+      "slot0-pv-fv-meaning"
+    ],
+    "reviewable": true,
+    "choices": [
+      {
+        "id": "slot0-q1-c1",
+        "text": "终值总是大于现值，因为时间总是增加价值。"
+      },
+      {
+        "id": "slot0-q1-c2",
+        "text": "在正利率下，今天的100元比一年后的100元更值钱，因为今天的100元可以投资产生利息。"
+      },
+      {
+        "id": "slot0-q1-c3",
+        "text": "现值是未来资金在今天的价值，它不需要考虑利率的变化。"
+      },
+      {
+        "id": "slot0-q1-c4",
+        "text": "如果利率为零，现值与终值不相等，因为通货膨胀依然存在。"
+      }
+    ],
+    "correctChoiceId": "slot0-q1-c2"
+  },
+  {
+    "type": "single-choice",
+    "id": "slot0-q2",
+    "prompt": "假设你计划在一年后获得一笔1200元的终值(FV)。已知年利率为8%（按单期计算）。请问这笔资金在今天的现值(PV)是多少？（结果保留两位小数）",
+    "feedback": {
+      "correct": "计算正确。根据现值公式 PV = FV / (1 + r)，代入数值 PV = 1200 / (1 + 0.08) = 1200 / 1.08 ≈ 1111.11元。",
+      "incorrect": "计算有误。请重新检查公式代入。选项B是用终值直接减去8%的利息（1200 x (1 - 0.08)），这是常见的错误逻辑；选项C错误地将终值乘以了 (1+r)；请务必使用除法折现。"
+    },
+    "knowledgePointIds": [
+      "slot0-pv-fv-calculation"
+    ],
+    "reviewable": true,
+    "choices": [
+      {
+        "id": "slot0-q2-c1",
+        "text": "1111.11元"
+      },
+      {
+        "id": "slot0-q2-c2",
+        "text": "1104.00元"
+      },
+      {
+        "id": "slot0-q2-c3",
+        "text": "1296.00元"
+      },
+      {
+        "id": "slot0-q2-c4",
+        "text": "1120.00元"
+      }
+    ],
+    "correctChoiceId": "slot0-q2-c1"
+  }
+]

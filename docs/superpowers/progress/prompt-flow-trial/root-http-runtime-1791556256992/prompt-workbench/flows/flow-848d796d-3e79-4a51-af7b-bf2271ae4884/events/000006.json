@@ -1,0 +1,10 @@
+{
+  "eventId": "6e09ef4a-c654-4f41-bb39-8c5888483d48",
+  "seq": 6,
+  "edgeId": "contract-materialize-and-gate->outline-input-transfer",
+  "fromStepId": "flow-848d796d-3e79-4a51-af7b-bf2271ae4884-step-002",
+  "toStepId": "flow-848d796d-3e79-4a51-af7b-bf2271ae4884-step-003",
+  "status": "completed",
+  "at": "2026-10-09T14:30:58.054Z",
+  "reason": null
+}

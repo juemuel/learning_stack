@@ -1,0 +1,4 @@
+# Preserve exact provider bytes for rawHash verification on Windows checkouts.
+*.raw.txt -text
+# Retain whitespace emitted by test runners in immutable diagnostic logs.
+*-regression.txt whitespace=-blank-at-eol,-blank-at-eof
