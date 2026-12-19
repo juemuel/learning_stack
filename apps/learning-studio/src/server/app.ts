@@ -169,6 +169,10 @@ export async function buildServer(options: BuildServerOptions): Promise<FastifyI
     await authoring.startupRecovery();
     await syllabus.startupRecovery();
     await generation.startupGenerationRecovery();
+    // Eager Task 5（design 2026-09-24 §6）：generation 恢复之后、开始监听之前，对已激活但首版本
+    // 既无快照也无 Job 的课程补调度一次（已有 Job 含 failed 只保留状态，不自动重试）。
+    const compensation = await versionPrefetch.startupCompensation((message) => app.log.warn(message));
+    if (compensation.scheduled > 0) app.log.info(`[prefetch] startup compensation scheduled ${compensation.scheduled} first version(s)`);
     // S-D 复习轨：共享存储实例 + 钩子注入（completeVersion 锁内单向派生，与主线解耦）
 
     const reviewNow = (): Date => new Date();

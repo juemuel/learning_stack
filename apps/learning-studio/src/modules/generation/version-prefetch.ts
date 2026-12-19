@@ -1,7 +1,8 @@
 import type { GenerationService, TriggerResult } from "./generation-service.js";
+import { runtimeModeOf } from "../../shared/adaptive-contracts.js";
 
 /** 预生成触发原因：只进日志与验收，不参与业务身份（design 2026-09-24 §3）。 */
-export type PrefetchReason = "syllabus-activated" | "version-completed";
+export type PrefetchReason = "syllabus-activated" | "version-completed" | "startup-compensation";
 
 export type PrefetchResult = {
   courseId: string;
@@ -30,6 +31,35 @@ export interface VersionGenerationStatus {
   jobId?: string;
   snapshotId?: string;
   errorCode?: string;
+}
+
+/** 启动补偿扫描（design §6）：单门课程不满足补调度条件的原因。 */
+export type CompensationSkipReason = "not-activated" | "no-blueprint" | "runtime-mode";
+
+export interface StartupCompensationResult {
+  courseId: string;
+  syllabusRevisionId?: string;
+  blueprintId?: string;
+  /**
+   * scheduled = 本次补建 Job；existing-snapshot / existing-job = 已有快照或 Job（含 failed，
+   * 只保留状态不重试）；skipped = 不满足补调度条件；failed = 读取或调度失败。
+   */
+  outcome: "scheduled" | "existing-snapshot" | "existing-job" | "skipped" | "failed";
+  jobId?: string;
+  /** existing-job：被保留的 Job 状态。 */
+  jobStatus?: VersionGenerationStatus["status"];
+  skippedBecause?: CompensationSkipReason;
+  errorCode?: string;
+}
+
+export interface StartupCompensationSummary {
+  scanned: number;
+  scheduled: number;
+  existingSnapshot: number;
+  existingJob: number;
+  skipped: number;
+  failed: number;
+  results: StartupCompensationResult[];
 }
 
 /** 稳定幂等 key：同一 (syllabusRevisionId, blueprintId) 永远同一 key（design §3）。 */
@@ -97,6 +127,80 @@ export class GenerationBackedPrefetchScheduler implements VersionPrefetchSchedul
       const code = (error as { code?: string }).code ?? "SCHEDULER_ERROR";
       console.warn(`[prefetch] schedule failed (${input.reason} ${input.blueprintId}):`, code);
       return { ...base, outcome: "failed", errorCode: code };
+    }
+  }
+
+  /**
+   * 启动补偿扫描（design §6；在 startupGenerationRecovery 之后、开始监听之前调用一次）：
+   * 每门当前激活大纲的首版本——无快照且无同身份 Job 才补调度；已有 Job（含 failed）只保留
+   * 状态、不自动重试；已有快照不覆盖。只处理 version-snapshot 运行模式（adaptive-activity
+   * 不走版本预生成）。单门课程的读取或调度失败只记日志，不阻塞启动。
+   */
+  async startupCompensation(
+    warn: (message: string) => void = (message) => console.warn(message)
+  ): Promise<StartupCompensationSummary> {
+    const summary: StartupCompensationSummary = {
+      scanned: 0, scheduled: 0, existingSnapshot: 0, existingJob: 0, skipped: 0, failed: 0, results: []
+    };
+    const counter = {
+      scheduled: "scheduled",
+      "existing-snapshot": "existingSnapshot",
+      "existing-job": "existingJob",
+      skipped: "skipped",
+      failed: "failed"
+    } as const;
+    for (const courseId of await this.generation.deps.syllabus.listCourseIds()) {
+      const result = await this.compensateCourse(courseId, warn);
+      summary.scanned += 1;
+      summary[counter[result.outcome]] += 1;
+      summary.results.push(result);
+    }
+    return summary;
+  }
+
+  private async compensateCourse(
+    courseId: string,
+    warn: (message: string) => void
+  ): Promise<StartupCompensationResult> {
+    try {
+      const syllabus = this.generation.deps.syllabus;
+      const pointer = await syllabus.readCurrentPointer(courseId);
+      if (pointer.syllabusRevisionId === null || pointer.revisionNumber === null) {
+        return { courseId, outcome: "skipped", skippedBecause: "not-activated" };
+      }
+      const scoped = { courseId, syllabusRevisionId: pointer.syllabusRevisionId };
+      const revision = await syllabus.readRevision(courseId, `rev-${pointer.revisionNumber}`);
+      // 已激活的大纲包读不回来 = 完整性异常：无法补调度，记日志交运维裁决
+      if (revision === null) {
+        warn(`[prefetch] startup compensation cannot read the activated revision of course ${courseId}`);
+        return { ...scoped, outcome: "failed", errorCode: "REVISION_UNREADABLE" };
+      }
+      if (revision.content.versionBlueprints.length === 0) {
+        return { ...scoped, outcome: "skipped", skippedBecause: "no-blueprint" };
+      }
+      if (runtimeModeOf(revision.content) !== "version-snapshot") {
+        return { ...scoped, outcome: "skipped", skippedBecause: "runtime-mode" };
+      }
+      const first = revision.content.versionBlueprints[0]!;
+      const targeted = { ...scoped, blueprintId: first.id };
+      const status = await this.generationStatusForVersion(courseId, pointer.syllabusRevisionId, first.id);
+      if (status.status === "succeeded") return { ...targeted, outcome: "existing-snapshot" };
+      // 同身份 Job 一律保留（queued/running 由 generation recovery 接管；failed 不自动重试）
+      if (status.status !== "not-started") {
+        return { ...targeted, outcome: "existing-job", jobId: status.jobId, jobStatus: status.status, errorCode: status.errorCode };
+      }
+      const scheduled = await this.schedule({
+        courseId,
+        syllabusRevisionId: pointer.syllabusRevisionId,
+        blueprintId: first.id,
+        reason: "startup-compensation"
+      });
+      // 检查与调度之间出现同身份 Job 或快照（并发激活/手动入口）时调度器回答 existing-*，不重复建 Job
+      return { ...targeted, outcome: scheduled.outcome, jobId: scheduled.jobId, jobStatus: scheduled.status, errorCode: scheduled.errorCode };
+    } catch (error) {
+      const code = (error as { code?: string }).code ?? "COMPENSATION_ERROR";
+      warn(`[prefetch] startup compensation failed for course ${courseId}: ${error instanceof Error ? error.message : String(error)}`);
+      return { courseId, outcome: "failed", errorCode: code };
     }
   }
 

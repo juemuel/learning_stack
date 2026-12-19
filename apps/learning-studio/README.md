@@ -200,6 +200,29 @@ LEARNING_STUDIO_AI_API_KEY=your-key
 LEARNING_STUDIO_AI_AUTH_HEADER=api-key
 ```
 
+### 版本生成时序（Eager Version Generation，2026-09-24）
+
+适用于 `version-snapshot` 运行模式的课程；`adaptive-activity` 课程走逐 Activity 生成，不在本节规则内。
+
+- **激活大纲 = 最终确认**：`activate` 成功后大纲立即冻结，`fineTune` / 再次激活 /
+  `generateOutlineFromContract` 统一返回 `409 SYLLABUS_LOCKED`。激活后发现大纲不合适的出路是新建课程。
+- **激活后预生成第一个 Version**：激活事务提交并释放课程锁后，服务端调度 v1 的持久化 Generation Job
+  （不等待 AI 完成，激活接口立即返回）。
+- **完成后预生成相邻下一个 Version**：`completeVersion` 完成 progress/session/review 落盘并释放课程锁后，
+  调度紧邻的下一个 Version；最后一个版本不调度，不提前生成全部 Version。
+- **学习页不触发生成、不轮询**：只读取已生成快照，或一次性展示既有 Job 状态（生成中 / 失败 / 未开始）
+  并引导返回课程总览。
+- **Job 异步失败不回滚主线**：激活与版本完成不因生成失败而撤销。失败保留可见的 Job 状态，课程总览
+  提供原 Job 的重试入口（不重建业务身份）；对 `not-started` 且无 Job 的版本提供手动「开始生成」
+  （幂等，再点不建第二个 Job）。
+- **存量课程补偿**：启动时在 generation 恢复之后扫描每门已激活大纲，首版本既无快照也无 Job 的补调度
+  一次；已有 Job（含失败）只保留状态、不自动重试；已有快照不覆盖。
+- **双路径纪律**：`POST /api/courses/:courseId/versions/:blueprintId/generation` 保持 fail-fast
+  （未配置 provider → `503 AI_UNAVAILABLE`，不建 Job）；服务端预生成走 persist-then-fail（Job 先落盘，
+  再以可见的 `failed(AI_UNAVAILABLE)` 收场）。
+- **成本提示（明示）**：激活即预生成意味着**每门课激活即消耗一次真实生成**，即使用户从不学习；
+  每完成一个版本再消耗下一次。这是产品取舍。
+
 ### 运行时布局
 
 ```text
@@ -224,7 +247,9 @@ succeeded / failed(retryable) / recovery-required+隔离）；review 恢复对�
 已结束 LearningSession 幂等补齐缺失项后删标记——无会话/快照不可读 → 标记保留告警
 （fail-closed）。adaptive 先重放所有作答事实，再所有完成事实，然后对账发布引用和任务、
 补齐最早未完成版 pending/bootstrap，最后恢复两种来源的复习标记。锁内 primitive 不递归加锁，
-调度与 provider 在锁外；失败任务仅显式重试。
+调度与 provider 在锁外；失败任务仅显式重试。legacy generation 恢复之后紧接一次 version-snapshot
+存量补偿扫描（首版本无快照且无 Job 的课程补调度，已有 Job 含失败只保留状态，见「版本生成时序」）；
+扫描中单门课程读取或调度失败只记日志，不阻塞启动。
 
 ## 说明
 
