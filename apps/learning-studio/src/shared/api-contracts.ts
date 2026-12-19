@@ -107,7 +107,10 @@ export type AuthoringErrorCode =
   | "REVIEW_QUEUE_EMPTY"
   | "REVIEW_SESSION_NOT_FOUND"
   | "REVIEW_ITEM_NOT_FOUND"
-  | "INVALID_REVIEW_MODE";
+  | "INVALID_REVIEW_MODE"
+  | "INVALID_TUTOR_REQUEST"
+  | "TUTOR_BUSY"
+  | "TUTOR_LIMIT";
 
 /** Legacy entries reuse the full Slice 1 CourseSummary shape, tagged with source. */
 export type LegacyLearningCourseSummary = CourseSummary & { source: "legacy" };
@@ -156,8 +159,9 @@ export interface IntegrityResult {
 }
 import type { Activity } from './version-contracts.js';
 import type { VersionBlueprint } from './syllabus-contracts.js';
+import type { LearningEvidenceSummary } from './learning-evidence-contracts.js';
 
-/** Completed history deliberately excludes questions, grading rules and learner evidence. */
+/** Completed history excludes grading rules, original answers and private learner evidence. */
 export interface CompletedVersionDetails {
   courseId: string;
   syllabusRevisionId: string;
@@ -167,4 +171,5 @@ export interface CompletedVersionDetails {
   activities: Array<Pick<Activity, 'id' | 'title' | 'purpose' | 'contentBlocks'>>;
   summary: string | null;
   legacyAssets: LegacyAssetSummary[];
+  learningEvidence?: LearningEvidenceSummary | null;
 }

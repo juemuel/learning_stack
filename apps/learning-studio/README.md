@@ -126,6 +126,16 @@ sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; fo
 
 ## 工作区
 
+### 今日学习与误区档案（2026-10-25）
+
+- 默认学习首页 `/learn` 聚合已激活 AI 课程的下一章、真实章节完成进度和到期复习；可切换继续学习或优先复习。原课程列表保留在 `/learn/courses`。
+- 首页同时保留其他已有课程与旧版资料入口，同 ID 课程去重；课程目录与 AI 状态独立降级。
+- `/learn/mistakes` 展示完成章节后归档的学习错题、历史原题、来源章节标识、连续通过次数与实际复习记录；可按课程和巩固状态筛选。不会生成错误原因诊断或新题。
+- 学习区与制作区使用独立导航；手机宽度保留工作区内的横向导航。
+- 两个新查询端点 `/api/learning/home` 与 `/api/review/courses/:courseId/mistakes` 只读，不触发 AI、生成或学习状态写入。现有服务需要加载新服务端代码后提供这些端点。
+- 产品方向及第一轮范围见 [方向与设计](../../docs/superpowers/specs/2026-10-25-learning-experience-round-one-design.md)，验收见 [实施记录](../../docs/superpowers/progress/2026-10-25-learning-experience-round-one.md)。
+- 已完成章节详情展示“本章学习证据”：按不可变来源与检查点汇总实际作答、最终答对、订正和待巩固记录，自评/回忆单列；历史未保存作答时明确说明。证据查询不读原始答案或私有 Evidence，不新增 AI 调用。见 [学习证据设计](../../docs/superpowers/specs/2026-10-25-learning-evidence-design.md)。
+
 - **学习**（`/learn/courses`）：课程卡片、课程详情、AI 课程 Version 学习页（会话/断点/完成解锁）、legacy 沙箱查看器。
 - **制作**（`/author/courses`）：课程库（AI 课程 + 只读导入报告）。
 - **用 AI 创建大纲**（`/author/syllabus/new`）：普通用户唯一的新建课程入口（NL 描述 + 参考资料）。
@@ -217,6 +227,8 @@ succeeded / failed(retryable) / recovery-required+隔离）；review 恢复对�
 调度与 provider 在锁外；失败任务仅显式重试。
 
 ## 说明
+
+- **就地追问助教（2026-10-25）**：AI 课程当前活动和展开回看的活动中可点“问助教”，引用正文、自由提问或换例子。每个新问题先给提示，再主动推进至思路引导和完整讲解。问答独立保存在 runtime 的 `tutor/threads`，刷新可恢复；GET/展开/轮询只读，只有显式提问或重试调用现有配置的 AI 网关。问答不改变作答、进度、复习或学习证据；旧 HTML 继续只读展示。未配置 AI 时仍可回看问答。服务重启前可用 `/api/learning/tutor/status` 核对 activeRequests=0。
 
 - AI 课程保存学习进度（LearningSession 断点 + 主线完成状态）；legacy 课程不保存进度，只读展示。
 - **复习分轨（S-D，2026-09-21）**：Version 完成时按学习表现单向派生复习项（错题 + reviewable 题，

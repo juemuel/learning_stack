@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {TeachingSections} from "../components/TeachingSections.js";
 export {TeachingSections} from "../components/TeachingSections.js";
 import {ActivityTeachingView} from "../components/ActivityTeachingView.js";
+import {ActivityTutor} from "../components/ActivityTutor.js";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ApiError } from "../api/authoring-client.js";
 import { createLearningClient, type LearningClient, type LearningViewDTO, type VersionStatus } from "../api/learning-client.js";
@@ -58,21 +59,23 @@ function ActivityRail({
   currentActivityId,
   onReview
 }: {
-  activities: Array<{ id: string; title: string }>;
+  activities: Array<{ id: string; title: string; goal?: string; purpose?: string }>;
   progress: LearningViewDTO["session"]["activityProgress"];
   currentActivityId: string | null;
   onReview?: (activityId: string) => void;
 }) {
   return (
-    <nav className="version-learning-rail">
+    <nav className="version-learning-rail" aria-label="完整活动目录">
+      <div className="activity-directory-heading"><h2>本版本学习路线</h2><p>已完成 {progress.filter(entry => entry.state === "completed").length} / {activities.length}</p></div>
       <ul aria-label="学习步骤">
-        {activities.map((activity) => {
+        {activities.map((activity, index) => {
           const entry = progress.find((item) => item.activityId === activity.id);
           const done = entry?.state === "completed";
           const isCurrent = activity.id === currentActivityId;
           if (done) {
             return (
-              <li key={activity.id}>
+              <li key={activity.id} className="activity-directory-item is-completed">
+                <div className="activity-directory-meta"><span>活动 {index + 1}</span><span>已完成</span></div>
                 <button
                   type="button"
                   className="rail-done"
@@ -83,21 +86,26 @@ function ActivityRail({
                 >
                   ✓ {activity.title}
                 </button>
+                {(activity.goal ?? activity.purpose) && <p className="activity-directory-goal">{activity.goal ?? activity.purpose}</p>}
               </li>
             );
           }
           if (isCurrent) {
             return (
-              <li key={activity.id}>
+              <li key={activity.id} className="activity-directory-item is-current" aria-current="step">
+                <div className="activity-directory-meta"><span>活动 {index + 1}</span><span>当前学习</span></div>
                 <span className="rail-current">当前 · {activity.title}</span>
+                {(activity.goal ?? activity.purpose) && <p className="activity-directory-goal">{activity.goal ?? activity.purpose}</p>}
               </li>
             );
           }
           return (
-            <li key={activity.id}>
+            <li key={activity.id} className="activity-directory-item">
+              <div className="activity-directory-meta"><span>活动 {index + 1}</span><span>未开始</span></div>
               <span className="rail-locked" aria-disabled="true">
                 {activity.title}
               </span>
+              {(activity.goal ?? activity.purpose) && <p className="activity-directory-goal">{activity.goal ?? activity.purpose}</p>}
             </li>
           );
         })}
@@ -128,6 +136,7 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
   const [client] = useState<LearningClient>(() => clientProp ?? createLearningClient());
   const [phase, setPhase] = useState<Phase>({ kind: "booting" });
   const [view, setView] = useState<LearningViewDTO | null>(null);
+  const [versionDetails, setVersionDetails] = useState<VersionStatus | null>(null);
   /** 已完成活动的回看展开集合（design 2026-09-23 验收裁定：默认折叠，轨道/标题可展开）。 */
   const [expandedCompleted, setExpandedCompleted] = useState<ReadonlySet<string>>(new Set());
   const [actionError, setActionError] = useState<string | null>(null);
@@ -176,6 +185,7 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
           const statuses = await client.versionStatuses(courseId);
           const index = statuses.versions.findIndex((v) => v.blueprintId === blueprintId);
           versionStatus = statuses.versions[index];
+          if (!stale) setVersionDetails(versionStatus ?? null);
           if (versionStatus === undefined) {
             if (!stale) setPhase({ kind: "error", message: "当前大纲中不存在该版本", stage: "session" });
             return;
@@ -316,6 +326,9 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
           <Link className="button secondary" to={`/review/courses/${courseId}`}>
             去复习
           </Link>
+          <Link className="button secondary" to={`/learn/courses/${courseId}/versions/${blueprintId}/details`}>
+            查看本章学习证据
+          </Link>
           <Link className="button secondary" to={`/author/syllabus/${courseId}`}>
             返回课程大纲
           </Link>
@@ -342,11 +355,14 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
     : currentActivity === null;
   const completionPending = adaptive && learningView.completion?.status === "pending";
   const multiActivity = plannedActivities.length > 1;
+  const showDirectory = adaptive ? plannedActivities.length > 0 : multiActivity;
   const awaitingPublication = adaptive && learningView.generation.status === "succeeded"
     && !allCompleted && currentActivity === null;
   const sourceFor = (activityId: string) => adaptive
     ? learningView.activitySources.find(entry => entry.activityId === activityId)?.source.activitySnapshotId
     : undefined;
+  const tutorSourceFor = (activityId: string) => learningView.runtimeMode === "adaptive-activity"
+    ? sourceFor(activityId) : learningView.session.snapshotId;
   const mutate = async (action: string, payload: unknown, operation: (key: string) => Promise<void>) => {
     if (actionBusy) return;
     setActionBusy(true); setActionError(null);
@@ -371,7 +387,11 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
       <Link to={`/learn/courses/${courseId}`} className="back-link">
         ← 返回课程总览
       </Link>
-      <h1>{blueprintId} · {completionPending ? "完成收尾中" : learningView.session.endedAt !== null ? "已完成" : "学习中"}</h1>
+      <header className="version-learning-heading">
+        <p className="version-learning-eyebrow">{blueprintId} · {completionPending ? "完成收尾中" : learningView.session.endedAt !== null ? "已完成" : "学习中"}</p>
+        <h1>{adaptive ? versionDetails?.title ?? blueprintId : blueprintId} · {completionPending ? "完成收尾中" : learningView.session.endedAt !== null ? "已完成" : "学习中"}</h1>
+        {versionDetails?.learningGoal && <p className="version-learning-goal"><strong>本版本目标</strong><span>{versionDetails.learningGoal}</span></p>}
+      </header>
       {multiActivity && (
         <p className="page-meta">
           进度：{completedCount}/{plannedActivities.length} 个活动已完成
@@ -391,7 +411,7 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
         </div>
       )}
       <div className="version-learning-body">
-        {multiActivity && (
+        {showDirectory && (
           <ActivityRail
             activities={plannedActivities}
             progress={learningView.session.activityProgress}
@@ -433,7 +453,7 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
                 </button>
               </h2>
               {reviewExpanded && (
-                <>
+                <ActivityTutor sessionId={learningView.session.sessionId} activityId={activity.id} sourceId={tutorSourceFor(activity.id)!}>
                   <p className="muted">{activity.purpose}</p>
                   <div>
                     <TeachingSections blocks={activity.contentBlocks} />
@@ -441,7 +461,7 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
                   <p className="muted" role="status">
                     ✓ 本活动已完成
                   </p>
-                </>
+                </ActivityTutor>
               )}
             </div>
           );
@@ -454,7 +474,7 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
             <p className="muted">{activity.purpose}</p>
 
             {isCurrent && (
-              <div>
+              <ActivityTutor sessionId={learningView.session.sessionId} activityId={activity.id} sourceId={tutorSourceFor(activity.id)!}>
                 <ActivityQuestions
                   activity={activity}
                   questions={learningView.questions}
@@ -487,7 +507,7 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
                     完成检查点
                   </button>
                 )}
-              </div>
+              </ActivityTutor>
             )}
           </div>
         );
@@ -501,7 +521,7 @@ export function VersionLearningPage({ client: clientProp }: { client?: LearningC
           setView(await client.getLearningView(learningView.session.sessionId));
         })}>继续完成收尾</button>
       </div>}
-      {learningView.session.endedAt !== null && !completionPending && <p role="status">本版本已完成并归档。<Link to={`/review/courses/${courseId}`}>去复习</Link></p>}
+      {learningView.session.endedAt !== null && !completionPending && <p role="status">本版本已完成并归档。<Link to={`/review/courses/${courseId}`}>去复习</Link>{" · "}<Link to={`/learn/courses/${courseId}/versions/${blueprintId}/details`}>查看本章学习证据</Link></p>}
       {allCompleted && learningView.session.endedAt === null && !completionPending && (
         <div>
           <h2>本版本全部活动已达成</h2>

@@ -17,6 +17,7 @@ import type { AdaptiveLearningView, AdaptiveSessionRecord, RunIdentity } from ".
 import { adaptiveSessionIdSchema, runtimeModeOf } from "../../shared/adaptive-contracts.js";
 import { sanitizeQuestion } from "../../shared/question-judging.js";
 import { AuthoringError } from "../authoring/errors.js";
+import { buildLearningEvidence } from "../learning/learning-evidence.js";
 import type { CourseLock } from "../authoring/course-lock.js";
 import type { LearningStore } from "../learning/learning-store.js";
 import type { SyllabusStore } from "../syllabus/syllabus-store.js";
@@ -46,7 +47,7 @@ export class AdaptiveLearningService {
   }
 
   /** Only completed, archived published sources; no allocation, replay or scheduling. */
-  async getCompletedContent(identity: RunIdentity, completedAt: string | null): Promise<Pick<import("../../shared/api-contracts.js").CompletedVersionDetails, "activities" | "summary"> | null> {
+  async getCompletedContent(identity: RunIdentity, completedAt: string | null): Promise<Pick<import("../../shared/api-contracts.js").CompletedVersionDetails, "activities" | "summary" | "learningEvidence"> | null> {
     try {
       const run = await this.deps.store.findRun(identity);
       if (!run) return null;
@@ -77,7 +78,10 @@ export class AdaptiveLearningService {
             || !snapshot.activity.questionBindings.some(binding => binding.bindingId === attempt.bindingId && binding.questionId === attempt.questionId);
         })) throw new Error("completed activity source mismatch");
       return { activities: snapshots.map(({ activity: { id, title, purpose, contentBlocks } }) => ({ id, title, purpose, contentBlocks })),
-        summary: snapshots.map(snapshot => snapshot.teachingSummary).join("\n\n") || null };
+        summary: snapshots.map(snapshot => snapshot.teachingSummary).join("\n\n") || null,
+        learningEvidence: buildLearningEvidence(snapshots.map(snapshot => ({ sourceId: snapshot.activitySnapshotId,
+          activity: snapshot.activity, questions: snapshot.questions ?? [] })),
+          session.attempts.map(attempt => ({ ...attempt, sourceId: attempt.activitySnapshotId }))) };
     } catch { throw new AuthoringError(409, "RECOVERY_REQUIRED"); }
   }
   async completeVersion(sessionId: string, key: string): Promise<CompleteVersionResult> {
@@ -315,7 +319,7 @@ export class AdaptiveLearningService {
         attempts: session.attempts.map(({ attemptId, activityId, questionId, bindingId, result, submittedAt, judgedBy }) => ({ attemptId, activityId, questionId, bindingId, result, submittedAt, ...(judgedBy ? { judgedBy } : {}) })) },
       activities: published.map(snapshot => snapshot.activity), questions: published.flatMap(snapshot => snapshot.questions.map(sanitizeQuestion)),
       activitySources: published.map(snapshot => ({ activityId: snapshot.activity.id, source: { kind: "activity-snapshot", runId: run.runId, activitySnapshotId: snapshot.activitySnapshotId } })),
-      slots: (plan?.slots ?? []).map(slot => ({ slotId: slot.slotId, title: slot.title, state: activityProgress.find(entry => entry.activityId === slot.slotId)!.state, ready: run.activityRefs.some(ref => ref.slotId === slot.slotId) })),
+      slots: (plan?.slots ?? []).map(slot => ({ slotId: slot.slotId, title: slot.title, goal: slot.goal, state: activityProgress.find(entry => entry.activityId === slot.slotId)!.state, ready: run.activityRefs.some(ref => ref.slotId === slot.slotId) })),
       generation: run.state === "recovery-required" ? { status: "recovery-required", errorCode: "RECOVERY_REQUIRED" } : await this.deps.generation.statusForRun(run.runId)
     };
   }
@@ -536,7 +540,7 @@ export class AdaptiveLearningService {
       const session = run ? await this.deps.store.readSession(run.sessionId) : null;
       const completionPending = run ? (await this.intents.listPendingCompletionIntents(run.sessionId)).length > 0 : false;
       const generation: JobSummary = run?.state === "recovery-required" ? { status: "recovery-required", errorCode: "RECOVERY_REQUIRED" } : run ? await this.deps.generation.statusForRun(run.runId) : { status: "not-started" };
-      return { blueprintId: blueprint.id, title: blueprint.title, hasSnapshot: false, completed: (progress?.completedBlueprintIds.includes(blueprint.id) ?? false) && !completionPending,
+      return { blueprintId: blueprint.id, title: blueprint.title, learningGoal: blueprint.learningGoal, hasSnapshot: false, completed: (progress?.completedBlueprintIds.includes(blueprint.id) ?? false) && !completionPending,
         runtimeMode: "adaptive-activity" as const, ...(run ? { sessionId: run.sessionId, runId: run.runId } : {}),
         ready: (run?.activityRefs.length ?? 0) > 0, plannedCount: plan?.slots.length ?? 0, readyCount: run?.activityRefs.length ?? 0,
         completedCount: session?.activityProgress.filter(entry => entry.state === "completed").length ?? 0,

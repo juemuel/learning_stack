@@ -95,6 +95,7 @@ function fetchMockFor(options: FetchOptions = {}): ReturnType<typeof vi.fn> {
 }
 
 async function renderCatalog(fetchMock: ReturnType<typeof vi.fn>): Promise<ReturnType<typeof userEvent.setup>> {
+  window.history.replaceState({}, "", "/learn/courses");
   vi.stubGlobal("fetch", fetchMock);
   render(<App />);
   const user = userEvent.setup();

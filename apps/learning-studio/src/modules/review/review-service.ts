@@ -10,6 +10,7 @@ import type { VersionStore } from "../generation/version-store.js";
 import { newReviewSessionId, reviewSessionSchema, type ReviewItem, type ReviewSessionRecord } from "./review-schema.js";
 import type { ReviewStore } from "./review-store.js";
 import { applyReviewResult, toReviewResult } from "./scheduler.js";
+import type { MistakeArchiveDTO, MistakeArchiveEntry } from "../../shared/learning-home-contracts.js";
 
 /** 单次复习会话上界（spec §3.2：至多 20 个 items）。 */
 export const MAX_REVIEW_SESSION_ITEMS = 20;
@@ -110,6 +111,41 @@ export class ReviewService {
         .filter((item) => item.status !== "mastered" && new Date(item.nextReviewAt).getTime() <= now)
         .sort((a, b) => (a.nextReviewAt < b.nextReviewAt ? -1 : a.nextReviewAt > b.nextReviewAt ? 1 : 0));
       return Promise.all(items.map(async (item) => this.queueEntry(item)));
+    });
+  }
+
+  /** Archived learning mistakes, including mastered entries; no answers or private evidence. */
+  async mistakes(courseId: string): Promise<MistakeArchiveDTO> {
+    return this.deps.lock.withLock(courseId, async () => {
+      const [items, sessions] = await Promise.all([
+        this.deps.review.listItems(courseId), this.deps.review.listSessions(courseId)
+      ]);
+      const histories = new Map<string, MistakeArchiveEntry["history"]>();
+      for (const session of sessions) {
+        for (const item of session.items) {
+          if (!item.answered || item.result === null) continue;
+          const history = histories.get(item.itemId) ?? [];
+          history.push({ sessionStartedAt: session.startedAt, result: item.result });
+          histories.set(item.itemId, history);
+        }
+      }
+      const entries = await Promise.all(items.filter(item => item.origin === "wrong-answer").map(async (item): Promise<MistakeArchiveEntry> => {
+        let question: SanitizedQuestion | null = null;
+        try {
+          const resolved = await this.resolver.resolve(courseId, normalizeReviewSource(item), item.questionId);
+          question = sanitizeQuestion(resolved.question);
+        } catch {
+          // Keep the learning fact even if its historical content cannot be read.
+        }
+        return {
+          itemId: item.itemId, sourceBlueprintId: item.sourceBlueprintId, sourceActivityId: item.sourceActivityId,
+          status: item.status, passStreak: item.passStreak, nextReviewAt: item.nextReviewAt,
+          createdAt: item.createdAt, updatedAt: item.updatedAt, question,
+          history: (histories.get(item.itemId) ?? []).sort((a, b) => a.sessionStartedAt.localeCompare(b.sessionStartedAt))
+        };
+      }));
+      entries.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || a.itemId.localeCompare(b.itemId));
+      return { courseId, entries };
     });
   }
 

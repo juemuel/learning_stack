@@ -14,6 +14,7 @@ import { AuthoringError } from "../authoring/errors.js";
 import { judgeAnswer, sanitizeQuestion, type SanitizedQuestion } from "../../shared/question-judging.js";
 import type { AnswerJudge, AnswerJudgeVerdict } from "./answer-judge.js";
 import { newAttemptId, newSessionId } from "./ids.js";
+import { buildLearningEvidence } from "./learning-evidence.js";
 import type { LearningStore } from "./learning-store.js";
 import type { SyllabusStore } from "../syllabus/syllabus-store.js";
 import type { VersionStore } from "../generation/version-store.js";
@@ -120,7 +121,7 @@ export class LearningService {
     if (progress && (progress.courseId !== courseId || progress.syllabusRevisionId !== syllabusRevisionId)) throw new AuthoringError(409, "SYLLABUS_CHANGED");
     if (!progress?.completedBlueprintIds.includes(blueprintId)) throw new AuthoringError(409, "VERSION_LOCKED");
     const completedAt = progress.completedAt[blueprintId] ?? null;
-    const base = { courseId, syllabusRevisionId, blueprint, completedAt, legacyAssets: [] };
+    const base = { courseId, syllabusRevisionId, blueprint, completedAt, legacyAssets: [], learningEvidence: null };
     const adaptive = this.deps.adaptive
       ? await this.deps.adaptive.getCompletedContent({ courseId, syllabusRevisionId, blueprintId, learnerId: "default" }, completedAt)
       : null;
@@ -138,11 +139,22 @@ export class LearningService {
         || await this.deps.versions.fileSha256(courseId, syllabusRevisionId, blueprintId, snapshotId, "content") !== snapshot.manifest.contentSha256
         || await this.deps.versions.fileSha256(courseId, syllabusRevisionId, blueprintId, snapshotId, "questions") !== snapshot.manifest.questionsSha256
         || snapshot.content.activities.some(activity => !session.activityProgress?.some(entry => entry.activityId === activity.id && entry.state === "completed"))) throw new AuthoringError(409, "RECOVERY_REQUIRED");
-      learned.push(snapshot);
+      learned.push({ snapshot, session });
     }
     if (learned.length > 1) throw new AuthoringError(409, "RECOVERY_REQUIRED");
-    const snapshot = learned[0];
-    if (snapshot) return { ...base, source: "version-snapshot", activities: snapshot.content.activities.map(({ id, title, purpose, contentBlocks }) => ({ id, title, purpose, contentBlocks })), summary: snapshot.manifest.metadata.summaryForNextVersion };
+    const learnedSource = learned[0];
+    if (learnedSource) {
+      const { snapshot, session } = learnedSource;
+      if (session.attempts !== undefined && !Array.isArray(session.attempts)) throw new AuthoringError(409, "RECOVERY_REQUIRED");
+      return { ...base, source: "version-snapshot",
+        activities: snapshot.content.activities.map(({ id, title, purpose, contentBlocks }) => ({ id, title, purpose, contentBlocks })),
+        summary: snapshot.manifest.metadata.summaryForNextVersion,
+        learningEvidence: Array.isArray(session.attempts) ? buildLearningEvidence(
+          snapshot.content.activities.map(activity => ({ sourceId: session.snapshotId, activity, questions: snapshot.questions.questions })),
+          session.attempts.map(attempt => ({ ...attempt, sourceId: session.snapshotId }))
+        ) : null
+      };
+    }
     const legacyCourse = catalog ? await catalog.getCourse(courseId) : null;
     const legacyAssets = (legacyCourse?.versions.find(version => version.id === blueprintId)?.legacyAssets ?? [])
       .filter(asset => asset.versionId === blueprintId && (asset.kind === "lesson" || asset.kind === "summary"));

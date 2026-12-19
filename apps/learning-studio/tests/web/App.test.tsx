@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import "@testing-library/jest-dom/vitest";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { App } from "../../src/web/app/App.js";
@@ -79,6 +79,8 @@ function createFetchMock(options: { failCourses?: boolean } = {}): FetchMock {
     const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
     const method = init?.method ?? "GET";
 
+    if (url === "/api/learning/home") return jsonResponse({ generatedAt: "2026-10-25T00:00:00.000Z", courses: [] });
+
     if (url === "/api/courses" && method === "GET") {
       if (options.failCourses) throw new TypeError("Failed to fetch");
       return jsonResponse({
@@ -120,12 +122,24 @@ afterEach(() => {
 });
 
 async function renderApp(fetchMock: FetchMock = createFetchMock()) {
+  window.history.replaceState({}, "", "/learn/courses");
   vi.stubGlobal("fetch", fetchMock);
   render(<App />);
   return userEvent.setup();
 }
 
 describe("Learning Studio workspace shell", () => {
+  it("defaults to today's learning with only learner navigation and switches to author tools", async () => {
+    vi.stubGlobal("fetch", createFetchMock());
+    render(<App />);
+    expect(await screen.findByRole("heading", { name: "今日学习" })).toBeInTheDocument();
+    const nav = screen.getByRole("navigation", { name: "工作区导航" });
+    expect(within(nav).getByRole("link", { name: "误区档案" })).toHaveAttribute("href", "/learn/mistakes");
+    expect(within(nav).queryByRole("link", { name: "AI 提示词" })).not.toBeInTheDocument();
+    await userEvent.setup().click(screen.getByRole("link", { name: "制作" }));
+    expect(within(nav).getByRole("link", { name: "AI 提示词" })).toBeInTheDocument();
+    expect(within(nav).queryByRole("link", { name: "误区档案" })).not.toBeInTheDocument();
+  });
   it("defaults to the 学习 workspace and lists courses without technical paths", async () => {
     await renderApp();
 
@@ -198,8 +212,8 @@ describe("Learning Studio workspace shell", () => {
     const sideNav = document.querySelector(".side-nav") as HTMLElement;
     const navLinks = Array.from(sideNav.querySelectorAll("a"));
     const navHrefs = navLinks.map((link) => link.getAttribute("href"));
-    expect(navHrefs).toEqual(["/learn/courses", "/author/courses", "/author/syllabus/new", "/author/prompts"]);
-    expect(navLinks.map((link) => link.textContent)).toEqual(["课程", "课程库", "用 AI 创建课程", "AI 提示词"]);
+    expect(navHrefs).toEqual(["/author/courses", "/author/syllabus/new", "/author/prompts"]);
+    expect(navLinks.map((link) => link.textContent)).toEqual(["课程库", "用 AI 创建课程", "AI 提示词"]);
     expect(sideNav.textContent).not.toContain("发布记录");
     expect(sideNav.textContent).not.toContain("内部诊断");
     expect(sideNav.textContent).not.toContain("AI 任务");

@@ -1,6 +1,8 @@
 import {WorkbenchLearningPreviewPage} from "../pages/WorkbenchLearningPreviewPage.js";
 import { PromptWorkbenchPage } from "../pages/PromptWorkbenchPage.js";
-import { BrowserRouter, Navigate, NavLink, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Link, Navigate, NavLink, Route, Routes, useLocation } from "react-router-dom";
+import { LearningHomePage } from "../pages/LearningHomePage.js";
+import { MistakeArchivePage } from "../pages/MistakeArchivePage.js";
 import { AuthoringCoursesPage } from "../pages/AuthoringCoursesPage.js";
 import { AuthorRevisionsPage } from "../pages/AuthorRevisionsPage.js";
 import { CourseCatalogPage } from "../pages/CourseCatalogPage.js";
@@ -20,10 +22,12 @@ import { ReviewSessionPage } from "../pages/ReviewSessionPage.js";
  * Workspace shell: 学习 / 制作. 学习 lists imported courses and opens legacy HTML
  * read-only; 制作 hosts the merged course library (legacy read-only rows + authored
  * drafts/published) with routes for the create wizard, map editor, and revision
- * history. No dashboard statistics or fake learning progress.
+ * history. The learning home derives counts from stored course/review facts.
  */
 function WorkspaceLayout() {
-  const isPromptWorkbench = useLocation().pathname === "/author/prompts";
+  const { pathname } = useLocation();
+  const isPromptWorkbench = pathname === "/author/prompts";
+  const isAuthorWorkspace = pathname.startsWith("/author");
   return (
     <>
       <div className="app-shell">
@@ -33,22 +37,29 @@ function WorkspaceLayout() {
         <header className="workspace-bar">
           <p className="app-title">Learning Studio</p>
           <nav className="workspace-switch" aria-label="工作区切换">
-            <NavLink to="/learn/courses">学习</NavLink>
-            <NavLink to="/author/courses">制作</NavLink>
+            <Link to="/learn" aria-current={!isAuthorWorkspace ? "page" : undefined}>学习</Link>
+            <Link to="/author/courses" aria-current={isAuthorWorkspace ? "page" : undefined}>制作</Link>
           </nav>
         </header>
         <div className="workspace-body">
           <nav className="side-nav" aria-label="工作区导航">
-            <p className="side-nav-group">学习</p>
-            <NavLink to="/learn/courses">课程</NavLink>
-            <p className="side-nav-group">制作</p>
-            <NavLink to="/author/courses">课程库</NavLink>
-            <NavLink to="/author/syllabus/new">用 AI 创建课程</NavLink>
-            <NavLink to="/author/prompts">AI 提示词</NavLink>
+            {isAuthorWorkspace ? <>
+              <p className="side-nav-group">制作</p>
+              <NavLink to="/author/courses">课程库</NavLink>
+              <NavLink to="/author/syllabus/new">用 AI 创建课程</NavLink>
+              <NavLink to="/author/prompts">AI 提示词</NavLink>
+            </> : <>
+              <p className="side-nav-group">学习</p>
+              <NavLink to="/learn" end>今日学习</NavLink>
+              <NavLink to="/learn/courses">课程</NavLink>
+              <NavLink to="/learn/mistakes">误区档案</NavLink>
+            </>}
           </nav>
           <main className={`content ${isPromptWorkbench ? "content-prompt-canvas" : ""}`} id="main-content">
             <Routes>
-              <Route path="/" element={<Navigate to="/learn/courses" replace />} />
+              <Route path="/" element={<Navigate to="/learn" replace />} />
+              <Route path="/learn" element={<LearningHomePage />} />
+              <Route path="/learn/mistakes" element={<MistakeArchivePage />} />
               <Route path="/learn/courses" element={<CourseCatalogPage />} />
               <Route path="/learn/courses/:courseId" element={<CourseDetailPage />} />
               <Route path="/learn/courses/:courseId/versions/:blueprintId" element={<VersionLearningPage />} />

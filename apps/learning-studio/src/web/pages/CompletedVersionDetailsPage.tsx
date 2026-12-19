@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import type { CompletedVersionDetails } from "../../shared/api-contracts.js";
 import { createLearningClient, type LearningClient } from "../api/learning-client.js";
 import { TeachingSections } from "./VersionLearningPage.js";
+import { LearningEvidencePanel } from "../components/LearningEvidencePanel.js";
 
 /** Completed versions only read saved material; no learning session or generation is started. */
 export function CompletedVersionDetailsPage({ client: suppliedClient }: { client?: LearningClient }) {
@@ -31,7 +32,13 @@ export function CompletedVersionDetailsPage({ client: suppliedClient }: { client
       <p className="sandbox-note">已完成 · 只读查看，不会写入学习进度或重新生成内容。</p>
       <p>学习目标：{details.blueprint.learningGoal}</p>
       <p className="muted">预计学习时间：{details.blueprint.estimatedStudyTime} · 完成时间：{details.completedAt ? new Date(details.completedAt).toLocaleString("zh-CN") : "未记录"}</p>
-      {details.activities.map(activity => <section className="teaching-panel" key={activity.id}>
+      <LearningEvidencePanel evidence={details.learningEvidence}/>
+      <nav className="completed-next-actions" aria-label="学习后的下一步">
+        <Link className="button secondary" to={`/learn/courses/${encodeURIComponent(courseId)}`}>查看课程进度</Link>
+        <Link className="button secondary" to={`/review/courses/${encodeURIComponent(courseId)}`}>前往复习</Link>
+        <Link to="/learn/mistakes">回看误区档案 →</Link>
+      </nav>
+      {details.activities.map(activity => <section className="teaching-panel" id={`completed-activity-${activity.id}`} key={activity.id}>
         <h2>{activity.title}</h2><p className="muted">{activity.purpose}</p>
         <TeachingSections blocks={activity.contentBlocks} />
       </section>)}

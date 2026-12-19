@@ -59,6 +59,11 @@ export async function registerReviewRoutes(app: FastifyInstance, service: Review
     });
   });
 
+  app.get("/api/review/courses/:courseId/mistakes", async (request, reply) => {
+    reply.header("Cache-Control", "no-store");
+    return guard(reply, async () => service.mistakes(requireCourseId((request.params as Record<string, string>).courseId)));
+  });
+
   app.post("/api/review/sessions", async (request, reply) => {
     return guard(reply, async () => {
       const body = (request.body ?? {}) as { courseId?: unknown; mode?: unknown };

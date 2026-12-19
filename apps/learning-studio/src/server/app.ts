@@ -51,6 +51,12 @@ import { createReviewItemsFromSession } from "../modules/review/item-creation.js
 import { recoverReviewMarkers } from "../modules/review/rebuild.js";
 import { ReviewService } from "../modules/review/review-service.js";
 import { registerReviewRoutes } from "../modules/review/review-routes.js";
+import { LearningHomeService } from "../modules/learning/learning-home-service.js";
+import { registerLearningHomeRoutes } from "../modules/learning/learning-home-routes.js";
+import { TutorContextResolver } from "../modules/tutor/tutor-context.js";
+import { TutorStore } from "../modules/tutor/tutor-store.js";
+import { TutorService } from "../modules/tutor/tutor-service.js";
+import { registerTutorRoutes } from "../modules/tutor/tutor-routes.js";
 import { ReviewStore } from "../modules/review/review-store.js";
 import type { CourseCatalog } from "../shared/api-contracts.js";
 
@@ -69,6 +75,7 @@ export interface BuildServerOptions {
   adaptiveGenerator?: AdaptiveGenerationStrategy | null;
   promptTrialGateway?: AIGateway | null;
   promptTrialModel?: string;
+  tutorGateway?: AIGateway | null;
   /** 显式注入简答题 AI 判定（测试/开发）；缺省按环境装配；null/未配置 AI → 静默降级 rule 判定（design §6.4，非 503）。 */
   answerJudge?: AnswerJudge | null;
 }
@@ -205,8 +212,12 @@ export async function buildServer(options: BuildServerOptions): Promise<FastifyI
     await registerSyllabusRoutes(app, syllabus);
     await registerGenerationRoutes(app, generation);
     await registerLearningRoutes(app, learning, adaptiveLearning, options.catalog);
+    await registerTutorRoutes(app, new TutorService({ store: new TutorStore(join(options.runtimeRoot, "tutor", "threads")),
+      resolver: new TutorContextResolver(learning, adaptiveLearning), gateway: options.tutorGateway !== undefined ? options.tutorGateway
+        : trialConfig === null ? null : new HttpAIGateway(trialConfig) }));
     const review = new ReviewService({ review: reviewStore, versions: versionStore, resolver: reviewResolver, lock, now: reviewNow });
     await registerReviewRoutes(app, review);
+    await registerLearningHomeRoutes(app, new LearningHomeService({ syllabus, learning, review, catalog: options.catalog }));
     await registerPublishedLearningRoutes(app, { published });
   }
 
