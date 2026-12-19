@@ -1,9 +1,12 @@
 /** Read-only model capability check; print only HTTP status and model IDs, never credentials or body. */
 import http from 'node:http';
 import https from 'node:https';
+import {dirname,resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {loadDotEnvFile} from '../src/server/config.js';
 import {aiGatewayConfigFromEnv,resolvePublicEndpoint,AIGatewayError} from '../src/modules/ai/ai-gateway.js';
-loadDotEnvFile('D:/proj/learning_stack/apps/learning-studio/.env');
+const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+loadDotEnvFile(resolve(repoRoot, 'apps/learning-studio/.env'));
 try {
   const config=aiGatewayConfigFromEnv(process.env);if(!config)throw new Error('missing');
   const {url,addresses}=await resolvePublicEndpoint(config.baseUrl);

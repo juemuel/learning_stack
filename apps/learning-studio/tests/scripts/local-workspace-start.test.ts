@@ -3,8 +3,9 @@ import {spawnSync} from 'node:child_process';
 import {copyFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {basename,dirname,join,resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 
-const repository=resolve('D:/proj/learning_stack');
+const repository=fileURLToPath(new URL('../../../../',import.meta.url));
 const launcher=join(repository,'scripts','start-learning-studio.ps1');
 const temporary:string[]=[];
 const normalized=(path:string)=>path.replaceAll('\\','/').toLowerCase();
@@ -22,8 +23,8 @@ describe.runIf(process.platform==='win32')('fixed D learning service launcher',(
  it('resolves every source/config/data path from its own location even when caller cwd is OS temp',()=>{
   const result=invoke(launcher,['-CheckOnly']);expect(result.error).toBeUndefined();expect(result.status,result.stderr).toBe(0);
   const paths=JSON.parse(result.stdout.trim());
-  expect(normalized(paths.RepositoryRoot)).toBe('d:/proj/learning_stack');
-  for(const [key,suffix] of Object.entries({AppDirectory:'apps/learning-studio',DataDirectory:'data',RuntimeDirectory:'.learning-studio/cfa-adaptive',EnvironmentFile:'apps/learning-studio/.env',PackageFile:'apps/learning-studio/package.json',StartEntry:'apps/learning-studio/scripts/start-cfa-learning.ts',TsxEntry:'apps/learning-studio/node_modules/tsx/dist/cli.mjs',ViteEntry:'apps/learning-studio/node_modules/vite/bin/vite.js',WebDirectory:'apps/learning-studio/dist/web'}))expect(normalized(paths[key])).toBe('d:/proj/learning_stack/'+suffix);
+  expect(normalized(paths.RepositoryRoot)).toBe(normalized(repository).replace(/\/+$/,''));
+  for(const [key,suffix] of Object.entries({AppDirectory:'apps/learning-studio',DataDirectory:'data',RuntimeDirectory:'.learning-studio/cfa-adaptive',EnvironmentFile:'apps/learning-studio/.env',PackageFile:'apps/learning-studio/package.json',StartEntry:'apps/learning-studio/scripts/start-cfa-learning.ts',TsxEntry:'apps/learning-studio/node_modules/tsx/dist/cli.mjs',ViteEntry:'apps/learning-studio/node_modules/vite/bin/vite.js',WebDirectory:'apps/learning-studio/dist/web'}))expect(normalized(paths[key])).toBe(normalized(join(repository,suffix)));
   expect(paths.CourseId).toBe('cfa--level-1');expect(paths.Port).toBe(4450);expect(paths.SkipBuild).toBe(false);expect(paths.AiTimeoutMs).toBe(240000);
   expect(Object.keys(paths).sort()).toEqual(['RepositoryRoot','AppDirectory','DataDirectory','RuntimeDirectory','EnvironmentFile','PackageFile','StartEntry','TsxEntry','ViteEntry','WebDirectory','NodeExecutable','CourseId','Port','SkipBuild','AiTimeoutMs'].sort());
  });

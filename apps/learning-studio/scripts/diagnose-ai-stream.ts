@@ -1,12 +1,14 @@
 import http from 'node:http';
 import https from 'node:https';
 import {readFile} from 'node:fs/promises';
-import {resolve as resolvePath} from 'node:path';
+import {dirname,resolve as resolvePath} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {loadDotEnvFile} from '../src/server/config.js';
 import {aiGatewayConfigFromEnv,resolvePublicEndpoint} from '../src/modules/ai/ai-gateway.js';
 
 // Bounded probe: no learner content, credentials or provider URL are printed.
-loadDotEnvFile('D:/proj/learning_stack/apps/learning-studio/.env');
+const repoRoot=resolvePath(dirname(fileURLToPath(import.meta.url)),'../..');
+loadDotEnvFile(resolvePath(repoRoot,'apps/learning-studio/.env'));
 const config=aiGatewayConfigFromEnv(process.env);
 if(!config)throw new Error('AI provider is not configured');
 try {
@@ -16,7 +18,7 @@ try {
  let messages:Array<{role:string;content:string}>=[{role:'user',content:'Reply with exactly OK.'}];
  if(process.argv[2]){
   const path=resolvePath(process.argv[2]);
-  if(!path.toLowerCase().startsWith('d:\\proj\\learning_stack\\.learning-studio\\'))throw new Error('Probe input must be a workspace flow record');
+  if(!path.toLowerCase().startsWith(resolvePath(repoRoot,'.learning-studio').toLowerCase()+'\\'))throw new Error('Probe input must be a workspace flow record');
   const detail=JSON.parse(await readFile(path,'utf8'));
   if(typeof detail.request?.system!=='string'||typeof detail.request?.user!=='string')throw new Error('Flow record has no request');
   messages=[{role:'system',content:detail.request.system},{role:'user',content:detail.request.user}];

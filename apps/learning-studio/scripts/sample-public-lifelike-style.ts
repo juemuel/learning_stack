@@ -1,5 +1,6 @@
 import { readFile, writeFile, mkdir, readdir, appendFile } from 'node:fs/promises';
-import { resolve, join, relative, isAbsolute } from 'node:path';
+import { resolve, join, relative, isAbsolute, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { AIAdaptiveGenerator } from '../src/modules/adaptive/ai-adaptive-generator.js';
 import { validateActivity } from '../src/modules/adaptive/adaptive-quality-gate.js';
@@ -14,15 +15,17 @@ function within(root: string, target: string): boolean {
   const part = relative(resolve(root), target);
   return part.length > 0 && part !== '..' && !part.startsWith('..\\') && !part.startsWith('../') && !isAbsolute(part);
 }
-if (inputPath !== resolve('D:/proj/learning_stack/docs/superpowers/progress/lifelike-teaching-style/public-demo-input.json')) throw new Error('Only the original public demo fixture is permitted; formal inputs are forbidden');
-if (!within('D:/proj/learning_stack/docs/superpowers/progress/lifelike-teaching-style', output)) throw new Error('Output must be an isolated evidence subdirectory');
+const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const repoRoot = resolve(appRoot, '../..');
+if (inputPath !== resolve(repoRoot, 'docs/superpowers/progress/lifelike-teaching-style/public-demo-input.json')) throw new Error('Only the original public demo fixture is permitted; formal inputs are forbidden');
+if (!within(join(repoRoot, 'docs/superpowers/progress/lifelike-teaching-style'), output)) throw new Error('Output must be an isolated evidence subdirectory');
 await mkdir(output, { recursive: true });
 if ((await readdir(output)).length) throw new Error('Output directory must be fresh; do not overwrite evidence');
 const originalInput = await readFile(inputPath, 'utf8');
 const context = JSON.parse(originalInput).context as ActivityContext;
 if (!context?.slot || context.slot.order !== 0 || context.history.length || context.evidence.length) throw new Error('This bounded experiment requires the actual first activity with no invented learner evidence');
 await writeFile(join(output, 'frozen-input.json'), originalInput);
-loadDotEnvFile('D:/proj/learning_stack/apps/learning-studio/.env');
+loadDotEnvFile(resolve(appRoot, '.env'));
 const configured = aiGatewayConfigFromEnv(process.env);
 if (!configured) throw new Error('Real provider missing');
 const gateway = new HttpAIGateway({ ...configured, timeoutMs: 360000 });

@@ -3,6 +3,9 @@ import {ACCEPTED_PROMPTS,DEVELOPMENT_PROMPTS,createPromptSnapshot,contentHash} f
 import {compilePromptRequest} from '../../src/modules/prompts/prompt-compiler.js';
 import {examplePromptContext} from '../../src/modules/prompts/prompt-examples.js';
 import {readFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const library=fileURLToPath(new URL('../../../../docs/superpowers/progress/workbench-library/',import.meta.url));
 
 it.each([ACCEPTED_PROMPTS,DEVELOPMENT_PROMPTS].flatMap(bundle=>['activity-draft','activity-editor','activity-assessment'].map(node=>({bundle,node:node as 'activity-draft'|'activity-editor'|'activity-assessment',profile:bundle.baseProfile}))))('$profile / $node receives migrated reproducible operations and evidence-bounded extrapolation rules',async({bundle,node})=>{
  const {withProgressiveCheckpointGuidance}=await import('../../src/modules/prompts/activity-checkpoint-guidance.js');
@@ -26,7 +29,7 @@ it.each([ACCEPTED_PROMPTS,DEVELOPMENT_PROMPTS].flatMap(bundle=>['activity-draft'
 });
 
 it('the reviewed device-operation flow keeps its original frozen prompt and execution hashes',async()=>{
- const snapshot=JSON.parse(await readFile('D:/proj/learning_stack/docs/superpowers/progress/workbench-library/flow-54bd0445-aaf9-4aa2-a499-4a5599b7ca4c/snapshot.json','utf8'));
+ const snapshot=JSON.parse(await readFile(join(library,'flow-54bd0445-aaf9-4aa2-a499-4a5599b7ca4c/snapshot.json'),'utf8'));
  expect(createPromptSnapshot(snapshot.prepared.prompt.bundle).bundleHash).toBe(snapshot.prepared.prompt.bundleHash);
  expect(contentHash(snapshot.prepared)).toBe(snapshot.executionHash);
 });
@@ -121,25 +124,25 @@ it('guidance migration is idempotent and preserves each bundle edits, layout and
 
 it('previous frozen defaults still validate with unchanged schemas and hash',async()=>{
  for(const profile of ['accepted','development']){
-  const old=JSON.parse(await readFile('D:/proj/learning_stack/docs/superpowers/progress/workbench-library/backend/before/src/modules/prompts/defaults/'+profile+'.json','utf8'));
+  const old=JSON.parse(await readFile(join(library,'backend/before/src/modules/prompts/defaults/'+profile+'.json'),'utf8'));
   expect(createPromptSnapshot(old).bundleHash).toBe(contentHash(old));
  }
 });
 
 it('the failed real acceptance flow retains its original frozen prompt hash',async()=>{
- const snapshot=JSON.parse(await readFile('D:/proj/learning_stack/docs/superpowers/progress/workbench-library/flow-ee5290ab-b228-474a-a124-8b3ebb1ea710/snapshot.json','utf8'));
+ const snapshot=JSON.parse(await readFile(join(library,'flow-ee5290ab-b228-474a-a124-8b3ebb1ea710/snapshot.json'),'utf8'));
  expect(createPromptSnapshot(snapshot.prepared.prompt.bundle).bundleHash).toBe(snapshot.prepared.prompt.bundleHash);
  expect(contentHash(snapshot.prepared)).toBe(snapshot.executionHash);
 });
 
 it('the successful but pedagogically rejected acceptance flow keeps its frozen prompt and execution hashes',async()=>{
- const snapshot=JSON.parse(await readFile('D:/proj/learning_stack/docs/superpowers/progress/workbench-library/flow-750ab0d0-5219-40ce-8740-61cb18e04e43/snapshot.json','utf8'));
+ const snapshot=JSON.parse(await readFile(join(library,'flow-750ab0d0-5219-40ce-8740-61cb18e04e43/snapshot.json'),'utf8'));
  expect(createPromptSnapshot(snapshot.prepared.prompt.bundle).bundleHash).toBe(snapshot.prepared.prompt.bundleHash);
  expect(contentHash(snapshot.prepared)).toBe(snapshot.executionHash);
 });
 
 it('the reviewed numeric acceptance flow keeps its original frozen prompt and execution hashes',async()=>{
- const snapshot=JSON.parse(await readFile('D:/proj/learning_stack/docs/superpowers/progress/workbench-library/flow-b1fb9463-d8dc-409c-9eff-766ca8cdaa83/snapshot.json','utf8'));
+ const snapshot=JSON.parse(await readFile(join(library,'flow-b1fb9463-d8dc-409c-9eff-766ca8cdaa83/snapshot.json'),'utf8'));
  expect(createPromptSnapshot(snapshot.prepared.prompt.bundle).bundleHash).toBe(snapshot.prepared.prompt.bundleHash);
  expect(contentHash(snapshot.prepared)).toBe(snapshot.executionHash);
 });

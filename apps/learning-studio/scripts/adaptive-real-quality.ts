@@ -1,7 +1,8 @@
 /** Opt-in real AI quality experiment. Manual teaching inputs; plans/bodies are real provider outputs. */
 import { mkdtemp, writeFile, appendFile, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { simulatedAnswers, prepareQualityOutput, recordAndAssertSimulatedJudgment, assertQualityRequestAllowed, qualityGenerationWaitBudget, parseQualityResponse } from './adaptive-real-quality-inputs.js';
 import { buildServer } from '../src/server/app.js';
@@ -15,9 +16,11 @@ import type { ContractGenerator } from '../src/modules/syllabus/contract-generat
 import type { OutlineGenerator } from '../src/modules/syllabus/outline-generator.js';
 import type { LearningDesignContract } from '../src/shared/syllabus-contracts.js';
 
-const output = resolve(process.argv[3] ?? 'D:/proj/learning_stack/docs/superpowers/quality/2026-10-08-adaptive-real/baseline');
+const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const repoRoot = resolve(appRoot, '../..');
+const output = resolve(process.argv[3] ?? join(repoRoot, 'docs/superpowers/quality/2026-10-08-adaptive-real/baseline'));
 await prepareQualityOutput(output);
-loadDotEnvFile('D:/proj/learning_stack/apps/learning-studio/.env');
+loadDotEnvFile(resolve(appRoot, '.env'));
 const config = aiGatewayConfigFromEnv(process.env);
 if (!config) throw new Error('Real AI configuration missing');
 const runtimeRoot = await mkdtemp(join(tmpdir(), 'adaptive-real-quality-'));

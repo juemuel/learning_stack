@@ -2,17 +2,19 @@ import { mkdtemp, mkdir, readFile, writeFile, readdir, rm } from 'node:fs/promis
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { afterAll, expect, it, vi } from 'vitest';
 import { SyllabusStore } from '../../src/modules/syllabus/syllabus-store.js';
 import { LearningStore } from '../../src/modules/learning/learning-store.js';
+const repositoryRoot = fileURLToPath(new URL('../../../../', import.meta.url));
 const importer = await import('../../src/modules/syllabus/additional-legacy-adaptive-import.js').catch(() => null);
 const roots: string[] = [];
 afterAll(async () => { for (const root of roots) { if (!resolve(root).startsWith(resolve(tmpdir()) + '\\')) throw new Error('unsafe cleanup'); await rm(root, { recursive: true, force: true }); } });
 async function fixture() {
  const root = await mkdtemp(join(tmpdir(), 'metaphysics-import-')); roots.push(root);
  const docs = join(root, 'data', 'chinese-metaphysics', 'docs'); await mkdir(docs, {recursive: true});
- for (const file of ['course-state.json', 'v1_summary.md', 'v1_summary.html', 'v1_learn.md', 'v1_learn.html', 'progress.html']) await writeFile(join(docs, file), await readFile(join('D:/proj/learning_stack/data/chinese-metaphysics/docs', file)));
- await writeFile(join(root,'data','chinese-metaphysics','README.md'),await readFile('D:/proj/learning_stack/data/chinese-metaphysics/README.md'));
+ for (const file of ['course-state.json', 'v1_summary.md', 'v1_summary.html', 'v1_learn.md', 'v1_learn.html', 'progress.html']) await writeFile(join(docs, file), await readFile(join(repositoryRoot, 'data/chinese-metaphysics/docs', file)));
+ await writeFile(join(root,'data','chinese-metaphysics','README.md'),await readFile(join(repositoryRoot, 'data/chinese-metaphysics/README.md')));
  const runtimeRoot = join(root, 'runtime'); await mkdir(join(runtimeRoot, 'syllabus', 'cfa--level-1'), {recursive: true});
  await writeFile(join(runtimeRoot, 'syllabus', 'cfa--level-1', 'sentinel.json'), 'existing CFA package');
  await writeFile(join(runtimeRoot, 'legacy-adaptive-import.json'), 'existing CFA report');
